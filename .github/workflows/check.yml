@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A cancelled run does not save its build, so runs on main are left to finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -40,15 +41,26 @@ jobs:
       - name: Build and check
         # Shorter than the job limit, which would also cancel the steps that save the build.
         timeout-minutes: 325
-        run: python3 -I check.py --cache
-      - name: Report disk use
+        # Memory and disk go to the live log, because later steps do not run if the runner itself dies.
+        run: |
+          while true; do
+            echo "resources: $(free -m | awk '/^Mem/ {print $7}') MiB memory available, $(df -m --output=avail . | tail -n 1 | tr -d ' ') MiB disk free"
+            sleep 60 > /dev/null 2>&1  # An open output would hold the step after the build.
+          done &
+          trap "kill $!" EXIT
+          # timeout also stops the Lake processes, which must not write while the build is saved.
+          timeout 320m python3 -I check.py --cache 2>&1 | tee "$RUNNER_TEMP/check.log"
+      - name: Summarize the build
         if: ${{ !cancelled() }}
         run: |
-          df -h .
+          if [ -f "$RUNNER_TEMP/check.log" ]; then
+            python3 -I scripts/build_summary.py "$RUNNER_TEMP/check.log" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
           du -sh .lake/build || true
       - name: Save local build
-        # Also after a failure or a step timeout, so that a rerun continues from the finished modules.
-        if: ${{ !cancelled() }}
+        # Not for pull requests: a later commit could pass on build output left by an earlier one.
+        # Also after a failure or a time limit, so that a rerun continues from the finished modules.
+        if: ${{ !cancelled() && github.event_name == 'push' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/build

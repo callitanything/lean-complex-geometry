@@ -30,14 +30,25 @@ def run(*cmd, quiet=False, threads=None):
     env = os.environ.copy()
     if threads is not None:
         env["LEAN_NUM_THREADS"] = str(threads)
-    result = subprocess.run(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True)
-    if result.returncode or re.search(r"declaration uses .sorry.", result.stdout):
-        print(result.stdout, file=sys.stderr)
+    # Not subprocess.run: it holds the output until the end, so a build killed by a
+    # time limit would leave no trace of its progress.
+    lines = []
+    with subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True) as process:
+        try:
+            for line in process.stdout:
+                lines.append(line)
+                if not quiet:
+                    print(line, end="", flush=True)
+        except BaseException:
+            process.kill()
+            raise
+    output = "".join(lines)
+    if process.returncode or re.search(r"declaration uses .sorry.", output):
+        if quiet:
+            print(output, file=sys.stderr)
         raise SystemExit(f"Failed: {' '.join(cmd)}")
-    if not quiet:
-        print(result.stdout, end="", flush=True)
-    return result.stdout
+    return output
 
 
 def inventory():
