@@ -1,0 +1,31 @@
+# Contributing to Complex geometry in Lean
+
+You can contribute a proof, a missing hypothesis, a reference to an existing formalization or an example that makes a theorem easier to use.
+
+## Choose a first contribution
+
+Read the [main theorems](MainTheorems.md) and check [existing issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. If you want to take on part of a larger theorem, comment with the lemma you plan to prove. Development can be ahead of the public snapshot. A short discussion helps us agree on definitions and avoid duplicate work.
+
+For a new theorem, give the mathematical statement, hypotheses, a precise reference and a proposed Lean statement or module. Mention any definitions that other proofs would need to share. A single useful lemma makes a good first pull request. Small documentation corrections can go straight to a pull request.
+
+If you find a problem, include the declaration name, the revision and a minimal example or the source passage that shows the discrepancy.
+
+## Check a Lean change
+
+Use the versions in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Follow [Getting started](README.md#getting-started) for the first build. During development you can build a single module and its dependencies, for example:
+
+```sh
+lake build +ComplexGeometry.LineBundle.CurveInterpolation
+```
+
+- Put new proofs under [ComplexGeometry](ComplexGeometry) and add new public modules to [ComplexGeometry.lean](ComplexGeometry.lean). Keep imports local to the results you use.
+- State the hypotheses explicitly. A lemma with an extra assumption can be useful when its name and documentation make that dependence clear.
+- Give a use case in [Tests/Examples.lean](Tests/Examples.lean) and add a `#print axioms` entry for each new public theorem to [Tests/Axioms.lean](Tests/Axioms.lean).
+- The checker permits only `propext`, `Classical.choice` and `Quot.sound` as axioms. It rejects proof placeholders, new axioms and `native_decide`, including the corresponding keywords in Lean comments.
+- Discuss changes to shared definitions, dependency versions or [vendored sources](vendor/README.md) before implementing them. For borrowed material, identify the source, revision, license and changes.
+
+## Submit a pull request
+
+Explain what the change proves, how it fits the larger goal and what remains. Link the issue if there is one. Run `python3 -I check.py` for a Lean change and report the result. If resource limits prevent a full run, list the checks you ran and what is still unverified. For documentation changes, check links and compare statements with the linked Lean declarations.
+
+Original code and documentation in this project use the [Apache License 2.0](LICENSE). Preserve third-party notices and only submit material you have the right to contribute.

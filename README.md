@@ -13,9 +13,20 @@ See [Main theorems](MainTheorems.md) for precise hypotheses, formulas and links 
 
 ## What is missing?
 
-The full Enriques–Kodaira classification remains unfinished. In particular, the elliptic surface results start with a holomorphic map to a curve. This version does not construct the fibration from algebraic dimension one.
+These are planned results and gaps in the public library. Some special cases are already available.
 
-The library also lacks Noether's formula for arbitrary compact complex surfaces and the general analytic Hirzebruch–Riemann–Roch theorem.
+- **Dolbeault cohomology on complex manifolds.** Resolve holomorphic vector bundles by smooth forms and compare Dolbeault and sheaf cohomology in every degree. For compact Hermitian manifolds, prove elliptic regularity, orthogonal decomposition and existence and uniqueness of harmonic representatives.
+- **Cohomology of compact complex manifolds.** Extend the [real de Rham comparison in degree one](ComplexGeometry/Manifold/FirstDeRham.lean) to all degrees. Construct the Frölicher spectral sequence and Bott–Chern cohomology, with their comparison maps.
+- **Hodge theory on compact Kähler manifolds.** Prove the Kähler identities, Hodge decomposition and symmetry, the $\partial\bar\partial$ lemma, hard Lefschetz and the Hodge index theorem for compact Kähler surfaces.
+- **Kodaira vanishing and embedding on compact complex manifolds.** Prove the Bochner–Kodaira–Nakano identity, vanishing for the canonical bundle twisted by a positive line bundle, and projective embedding by sufficiently high powers of a positive line bundle. Compact Riemann surfaces already have [vanishing for the canonical bundle twisted by a positive-degree line bundle](ComplexGeometry/LineBundle/CurveCanonicalDegree.lean) and [jet interpolation](ComplexGeometry/LineBundle/CurveInterpolation.lean).
+- **Duality beyond line bundles on curves.** Establish Serre duality in every degree for holomorphic vector bundles on compact complex manifolds. Identify the dualizing sheaf and prove duality on compact effective Cartier divisors, including nonreduced divisors.
+- **Characteristic classes and index formulas.** Compare Chern–Weil classes with integral Chern classes after change of coefficients. Identify the top tangent Chern number with the Euler characteristic. Prove analytic Hirzebruch–Riemann–Roch for compact complex manifolds, Noether's formula for compact complex surfaces and the corresponding threefold formulas.
+- **Coherent sheaves and proper maps.** Extend the direct image results to singular analytic spaces and prove cohomology and base change for proper flat families over smooth curves under local constancy of fibre cohomology dimensions.
+- **Enriques–Kodaira classification of compact complex surfaces.** Establish the general growth bounds for the canonical ring and complete the classification by algebraic dimension. This release assumes a fibration in the elliptic surface results. Constructing it from algebraic dimension one is in progress. Recognition of minimal class VII surfaces with second Betti number zero as Hopf or Inoue surfaces is a separate goal.
+
+## Contributing
+
+We welcome proofs, mathematical references, examples and corrections. See the [contribution guide](CONTRIBUTING.md) and [open issues](https://github.com/callitanything/lean-complex-geometry/issues). For a substantial proof, please discuss the statement and the first lemma before starting.
 
 ## Getting started
 
