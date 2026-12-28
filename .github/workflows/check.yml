@@ -1,0 +1,55 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install elan
+        # The installer script is fixed to a commit; it downloads the latest release of elan.
+        # The Lean toolchain comes from lean-toolchain, so elan installs no default.
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore local build
+        # Only this package's own output. Mathlib comes from its own cache.
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Build and check
+        # Shorter than the job limit, which would also cancel the steps that save the build.
+        timeout-minutes: 325
+        run: python3 -I check.py --cache
+      - name: Report disk use
+        if: ${{ !cancelled() }}
+        run: |
+          df -h .
+          du -sh .lake/build || true
+      - name: Save local build
+        # Also after a failure or a step timeout, so that a rerun continues from the finished modules.
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
