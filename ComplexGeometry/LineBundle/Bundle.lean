@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Cocycle
-public import ComplexGeometry.Manifold.Compact
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Compact
 
 /-!
 # The holomorphic bundle of a line cocycle

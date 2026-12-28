@@ -4,25 +4,26 @@ This Lean 4 library formalizes theorems about compact complex surfaces, compact 
 
 ## Selected results
 
-- **Compact relatively minimal elliptic surfaces.** The [canonical bundle formula](MainTheorems.md#relatively-minimal-elliptic-surfaces) accounts for multiple fibres and gives criteria for Kodaira dimensions zero and one.
+- **Compact complex surfaces of algebraic dimension one.** Every such connected surface admits an [elliptic fibration](MainTheorems.md#compact-complex-surfaces-of-algebraic-dimension-one). Its Kodaira dimension and first Betti number determine which of [six types](MainTheorems.md#classification-of-the-minimal-model) occurs on every minimal model.
+- **Compact relatively minimal elliptic surfaces.** The [canonical bundle formula](MainTheorems.md#relatively-minimal-elliptic-surfaces) accounts for multiple fibres and gives criteria for Kodaira dimensions zero and one. The [Euler characteristic criterion](MainTheorems.md#euler-characteristic-and-local-triviality-of-a-relatively-minimal-compact-elliptic-surface) distinguishes smooth fibre supports from local triviality.
 - **Compact complex surfaces.** [Minimal models](MainTheorems.md#minimal-models-of-compact-complex-surfaces) exist. For connected surfaces of nonnegative Kodaira dimension, the isomorphism compatible with the contraction maps is unique. The [divisor formulas](MainTheorems.md#effective-divisors-on-compact-complex-surfaces) cover local intersection multiplicities and arithmetic adjunction, including nonreduced divisors.
 - **[Holomorphic line bundles on compact Riemann surfaces](MainTheorems.md#line-bundles-on-compact-riemann-surfaces).** Riemann–Roch computes the Euler characteristic from the degree and genus. Serre duality identifies the dual of the first cohomology group via residues.
 - **Complex manifolds.** The [proper mapping and finiteness theorems](MainTheorems.md#analytic-sets-and-coherent-sheaves-on-complex-manifolds) cover images of analytic sets, coherence of higher direct images and finite-dimensionality of coherent sheaf cohomology on compact manifolds.
 
-See [Main theorems](MainTheorems.md) for precise hypotheses, formulas and links to the Lean proofs.
+See [Main theorems](MainTheorems.md) for precise hypotheses, formulas and links to the Lean proofs. For individual imports, see the [directory guide and migration table](MIGRATION.md).
 
 ## What is missing?
 
 These are planned results and gaps in the public library. Some special cases are already available.
 
 - **Dolbeault cohomology on complex manifolds.** Resolve holomorphic vector bundles by smooth forms and compare Dolbeault and sheaf cohomology in every degree. For compact Hermitian manifolds, prove elliptic regularity, orthogonal decomposition and existence and uniqueness of harmonic representatives.
-- **Cohomology of compact complex manifolds.** Extend the [real de Rham comparison in degree one](ComplexGeometry/Manifold/FirstDeRham.lean) to all degrees. Construct the Frölicher spectral sequence and Bott–Chern cohomology, with their comparison maps.
+- **Cohomology of compact complex manifolds.** Extend the [real de Rham comparison in degree one](ComplexGeometry/Manifold/OneForm/Cohomology/FirstDeRham.lean) to all degrees. Construct the Frölicher spectral sequence and Bott–Chern cohomology, with their comparison maps.
 - **Hodge theory on compact Kähler manifolds.** Prove the Kähler identities, Hodge decomposition and symmetry, the $\partial\bar\partial$ lemma, hard Lefschetz and the Hodge index theorem for compact Kähler surfaces.
-- **Kodaira vanishing and embedding on compact complex manifolds.** Prove the Bochner–Kodaira–Nakano identity, vanishing for the canonical bundle twisted by a positive line bundle, and projective embedding by sufficiently high powers of a positive line bundle. Compact Riemann surfaces already have [vanishing for the canonical bundle twisted by a positive-degree line bundle](ComplexGeometry/LineBundle/CurveCanonicalDegree.lean) and [jet interpolation](ComplexGeometry/LineBundle/CurveInterpolation.lean).
+- **Kodaira vanishing and embedding on compact complex manifolds.** Prove the Bochner–Kodaira–Nakano identity, vanishing for the canonical bundle twisted by a positive line bundle, and projective embedding by sufficiently high powers of a positive line bundle. Compact Riemann surfaces already have [vanishing for the canonical bundle twisted by a positive-degree line bundle](ComplexGeometry/Curve/Canonical/CurveCanonicalDegree.lean) and [jet interpolation](ComplexGeometry/Curve/LinearSeries/Interpolation.lean).
 - **Duality beyond line bundles on curves.** Establish Serre duality in every degree for holomorphic vector bundles on compact complex manifolds. Identify the dualizing sheaf and prove duality on compact effective Cartier divisors, including nonreduced divisors.
 - **Characteristic classes and index formulas.** Compare Chern–Weil classes with integral Chern classes after change of coefficients. Identify the top tangent Chern number with the Euler characteristic. Prove analytic Hirzebruch–Riemann–Roch for compact complex manifolds, Noether's formula for compact complex surfaces and the corresponding threefold formulas.
 - **Coherent sheaves and proper maps.** Extend the direct image results to singular analytic spaces and prove cohomology and base change for proper flat families over smooth curves under local constancy of fibre cohomology dimensions.
-- **Enriques–Kodaira classification of compact complex surfaces.** Establish the general growth bounds for the canonical ring and complete the classification by algebraic dimension. This release assumes a fibration in the elliptic surface results. Constructing it from algebraic dimension one is in progress. Recognition of minimal class VII surfaces with second Betti number zero as Hopf or Inoue surfaces is a separate goal.
+- **Enriques–Kodaira classification of compact complex surfaces.** Establish the general growth bounds for the canonical ring, complete the branches of algebraic dimensions zero and two, and combine the three branches into the ten-class theorem for minimal surfaces. Recognition of minimal class VII surfaces with second Betti number zero as Hopf or Inoue surfaces is a separate goal.
 
 ## Contributing
 
@@ -43,7 +44,7 @@ import ComplexGeometry
 open ComplexGeometry
 
 #check LineCocycle.exists_elliptic_dual_formula
-#check nonempty_minimalModel
+#check classification_of_algebraicDimension_one
 #check LineCocycle.intersectionNumber_eq_sum_localIntersection
 #check IsCoherent.higherDirectImage
 ```

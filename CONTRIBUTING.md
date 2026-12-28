@@ -15,10 +15,10 @@ If you find a problem, include the declaration name, the revision and a minimal 
 Use the versions in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Follow [Getting started](README.md#getting-started) for the first build. During development you can build a single module and its dependencies, for example:
 
 ```sh
-lake build +ComplexGeometry.LineBundle.CurveInterpolation
+lake build +ComplexGeometry.Curve.LinearSeries.Interpolation
 ```
 
-- Put new proofs under [ComplexGeometry](ComplexGeometry) and add new public modules to [ComplexGeometry.lean](ComplexGeometry.lean). Keep imports local to the results you use.
+- Put new proofs in the [directory for their mathematical subject](MIGRATION.md#explore-the-library) under [ComplexGeometry](ComplexGeometry) and add new public modules to [ComplexGeometry.lean](ComplexGeometry.lean). Keep imports local to the results you use.
 - State the hypotheses explicitly. A lemma with an extra assumption can be useful when its name and documentation make that dependence clear.
 - Give a use case in [Tests/Examples.lean](Tests/Examples.lean) and add a `#print axioms` entry for each new public theorem to [Tests/Axioms.lean](Tests/Axioms.lean).
 - The checker permits only `propext`, `Classical.choice` and `Quot.sound` as axioms. It rejects proof placeholders, new axioms and `native_decide`, including the corresponding keywords in Lean comments.
