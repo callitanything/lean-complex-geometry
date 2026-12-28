@@ -1,0 +1,487 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Topology/VectorBundle/Hom.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Topology.VectorBundle.Constructions
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.FiniteDimensional
+public import TauCeti.Topology.VectorBundle.Coordinates
+public import TauCeti.Topology.VectorBundle.RestrictScalars
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import TauCeti.Topology.VectorBundle.Trivialization
+
+/-!
+# Continuous bundle homomorphisms and their inverses
+
+For a bundle with finite-dimensional model source, continuity of a fibrewise linear map
+on total spaces is equivalent to continuity as a section of Mathlib's Hom bundle. This rests on
+continuity in coordinates: read in linear trivializations, a fibrewise continuous linear map over
+a map of bases, with finite-dimensional model source and continuous total-space map, is a
+continuous family of linear maps between the model fibres
+(`TauCeti.continuousOn_continuousLinearMapAt_comp_symmL`).
+Consequently a continuous fibrewise linear equivalence, or one whose underlying continuous linear
+maps form a continuous Hom-bundle section, gives a homeomorphism of total spaces
+(`TauCeti.bundleHomeomorph`, `TauCeti.bundleHomeomorphOfHom`): continuity of the inverse need not
+be supplied separately. So a section is continuous exactly when its image under a continuous
+fibrewise linear equivalence is (`TauCeti.continuous_totalSpaceMk_iff_bundleHomeomorph`), and the
+inverse equivalence carries continuous sections to continuous sections
+(`TauCeti.continuous_totalSpaceMk_bundle_symm`).
+
+We also prove local continuity of inversion for Hom-bundle sections with a Banach model
+source. This local result does not require finite rank or invertibility away from the
+point under consideration. The inverse is Mathlib's `ContinuousLinearMap.inverse`,
+which is zero at noninvertible maps. In the same generality, invertibility of the fibre
+maps is an open condition along a continuous Hom-bundle section, composition of
+continuous Hom-bundle sections is continuous, and a `σ`-semilinear Hom-bundle section whose
+preferred-frame coordinate expression is locally constant around each frame centre is continuous
+(`TauCeti.continuous_hom_bundle_of_inCoordinates_eq_const`). Read in the trivializations at a
+fixed point, a continuous Hom-bundle section is a continuous family of operators on their common
+base set (`TauCeti.continuousOn_inCoordinates`).
+
+Real-linear Hom bundles, and more generally Hom bundles over a normed field extension, carry
+the larger scalar field on their values whenever the target bundle does.
+`Bundle.ContinuousLinearMap.vectorBundleOfNormedAlgebra` registers this structure on the existing
+Hom atlas; the source bundle needs only the smaller field. Restricting scalars from `𝕝` to `𝕜`
+commutes with the Hom-bundle coordinate change `continuousLinearMapCoordChange`
+(`Bundle.Pretrivialization.restrictScalars_continuousLinearMapCoordChange_apply`).
+
+For two vector bundle cores, a section of Mathlib's Hom bundle between them is continuous
+exactly when it is continuous in every pair of a source chart and a target chart, on their
+common domain, with chart expressions `VectorBundleCore.inChartCoordinates`
+(`VectorBundleCore.continuous_hom_bundle_iff_forall_continuousOn`). Both directions read the
+section through the local trivializations of the two charts
+(`VectorBundleCore.inChartCoordinates_eq_localTriv_comp` in
+`TauCeti.Topology.VectorBundle.Coordinates`).
+
+In the trivializations at a point, the coordinate expression of a bilinear fibre map evaluated on
+the coordinates of two fibre vectors is the coordinate of its value on them
+(`ContinuousLinearMap.inCoordinates_apply_continuousLinearMapAt₂`); for a bilinear fibre map with
+values in a fixed space this is its value on the two fibre vectors
+(`ContinuousLinearMap.inCoordinates_apply_continuousLinearMapAt₂_eq_apply`). Conversely, the
+Hom-bundle vector with coordinates `T` in these trivializations sends a fibre vector to the vector
+whose coordinates are `T` applied to its coordinates (`TauCeti.hom_trivializationAt_symm_apply`).
+
+Read in the trivializations of a fibrewise product bundle `E₂ ×ᵇ E₃`, a linear map into the
+product is the `prod` of the readings of its two components, at every point of both base sets
+(`ContinuousLinearMap.inCoordinates_prod_eq`, `ContinuousLinearMap.inCoordinates_prod`).
+
+The coordinate argument uses `ContinuousLinearMap.inCoordinates_inverse` and parallels
+the smooth inverse argument in `TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic`.
+For the classical finite-rank bundle-isomorphism criterion see Hatcher,
+*Vector Bundles and K-Theory*, §1.1.
+-/
+
+public section
+
+open Bundle FiberBundle Set
+open scoped Topology
+
+namespace Bundle.Pretrivialization
+
+variable {B 𝕜 𝕝 F₁ F₂ : Type*} [TopologicalSpace B]
+  [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕝] [NormedAlgebra 𝕜 𝕝]
+  [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedSpace 𝕝 F₁] [IsScalarTower 𝕜 𝕝 F₁]
+  [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] [NormedSpace 𝕝 F₂] [IsScalarTower 𝕜 𝕝 F₂]
+  {V₁ V₂ : B → Type*}
+  [∀ x, AddCommGroup (V₁ x)] [∀ x, Module 𝕜 (V₁ x)] [∀ x, Module 𝕝 (V₁ x)]
+  [∀ x, AddCommGroup (V₂ x)] [∀ x, Module 𝕜 (V₂ x)] [∀ x, Module 𝕝 (V₂ x)]
+  [TopologicalSpace (TotalSpace F₁ V₁)] [TopologicalSpace (TotalSpace F₂ V₂)]
+
+end Bundle.Pretrivialization
+
+section OfInCoordinates
+
+/-! ### Fibre maps between moving base points
+
+A family of fibre maps `ϕ m : V (b₁ m) →L[𝕜] W (b₂ m)` over two base maps is read through the
+preferred trivializations centred at `b₁ m₀` and `b₂ m₀`, as in Mathlib's
+`ContinuousAt.clm_apply_of_inCoordinates`. Continuity of this coordinate expression within a set
+at `m₀` is preserved by composition and inversion, and makes invertibility an open condition at
+`m₀` relative to the set. The Hom-bundle lemmas below are the case of a single base map. -/
+
+open ContinuousLinearMap
+
+variable {𝕜 M B B' B'' F F' F'' : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace M]
+  [TopologicalSpace B] [TopologicalSpace B'] [TopologicalSpace B'']
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  [NormedAddCommGroup F''] [NormedSpace 𝕜 F'']
+  {V : B → Type*} [∀ x, AddCommMonoid (V x)] [∀ x, Module 𝕜 (V x)]
+  [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
+  [FiberBundle F V] [VectorBundle 𝕜 F V]
+  {W : B' → Type*} [∀ x, AddCommMonoid (W x)] [∀ x, Module 𝕜 (W x)]
+  [∀ x, TopologicalSpace (W x)] [TopologicalSpace (TotalSpace F' W)]
+  [FiberBundle F' W] [VectorBundle 𝕜 F' W]
+  {U : B'' → Type*} [∀ x, AddCommMonoid (U x)] [∀ x, Module 𝕜 (U x)]
+  [∀ x, TopologicalSpace (U x)] [TopologicalSpace (TotalSpace F'' U)]
+  [FiberBundle F'' U] [VectorBundle 𝕜 F'' U]
+  {b₁ : M → B} {b₂ : M → B'} {b₃ : M → B''} {s : Set M} {m₀ : M}
+
+variable [CompleteSpace F] {ϕ : ∀ m, V (b₁ m) →L[𝕜] W (b₂ m)}
+
+/-- Inversion preserves continuity within `s` at `m₀` in coordinates of a family of fibre maps
+invertible at `m₀`. No continuity of the base maps is needed. Only the model source must be
+complete. -/
+theorem ContinuousWithinAt.inCoordinates_clm_inverse
+    (hϕ : ContinuousWithinAt
+      (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) s m₀)
+    (hm₀ : (ϕ m₀).IsInvertible) :
+    ContinuousWithinAt
+      (fun m ↦ inCoordinates F' W F V (b₂ m₀) (b₂ m) (b₁ m₀) (b₁ m) (ϕ m).inverse) s m₀ := by
+  have h₁ := mem_baseSet_trivializationAt F V (b₁ m₀)
+  have h₂ := mem_baseSet_trivializationAt F' W (b₂ m₀)
+  have hinv := (isInvertible_inCoordinates_iff h₁ h₂).2 hm₀
+  -- The inverse in coordinates is the inverse of the coordinate expression, and inversion is
+  -- continuous at an invertible map.
+  exact ((hinv.contDiffAt_map_inverse (n := 0)).continuousAt.comp_continuousWithinAt
+    (f := fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) hϕ)
+    |>.congr_of_eventuallyEq (.of_forall fun m ↦ inCoordinates_inverse (ϕ m))
+      (inCoordinates_inverse (ϕ m₀))
+
+end OfInCoordinates
+
+namespace TauCeti
+
+section Fiberwise
+
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {B : Type*} [TopologicalSpace B]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)]
+  [∀ b, Module 𝕜 (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
+  {B' : Type*} [TopologicalSpace B']
+  {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  {E' : B' → Type*} [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommMonoid (E' b)]
+  [∀ b, Module 𝕜 (E' b)] [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E']
+  {g : B' → B} {φ : ∀ b', E' b' →L[𝕜] E (g b')}
+
+/-- **A fibrewise linear map is continuous in coordinates.** Let the model fibre `F'` of `E'` be
+finite-dimensional over a complete field `𝕜`. Read in linear trivializations `e'` of `E'` and `e`
+of `E`, a family of continuous linear maps `φ b' : E'_{b'} → E_{g b'}` over a map of bases `g`,
+with continuous total-space map, is a continuous family of linear maps `F' → F` on the set of
+points `x` of the base set of `e'` with `g x` in the base set of `e`. -/
+theorem continuousOn_continuousLinearMapAt_comp_symmL [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F']
+    (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd))
+    (e : Trivialization F (π F E)) [e.IsLinear 𝕜] (e' : Trivialization F' (π F' E'))
+    [e'.IsLinear 𝕜] :
+    ContinuousOn (fun x ↦ (e.continuousLinearMapAt 𝕜 (g x)).comp
+      ((φ x).comp (e'.symmL 𝕜 x))) (e'.baseSet ∩ g ⁻¹' e.baseSet) := by
+  refine continuousOn_clm_apply.2 fun v ↦ ?_
+  -- Pointwise, the map is `x ↦ (e (φ (e'⁻¹ (x, v)))).2`, a composite of maps continuous on the
+  -- relevant sets.
+  have hsymm : ContinuousOn (fun x ↦ TotalSpace.mk' F' x (e'.symm x v)) e'.baseSet :=
+    e'.continuousOn_symm.comp (continuous_id.prodMk continuous_const).continuousOn
+      fun x hx ↦ ⟨hx, mem_univ v⟩
+  have hcomp : ContinuousOn (fun x ↦ (e (TotalSpace.mk' F (g x) (φ x (e'.symm x v)))).2)
+      (e'.baseSet ∩ g ⁻¹' e.baseSet) :=
+    continuous_snd.comp_continuousOn <| e.continuousOn.comp
+      ((hφ.comp_continuousOn hsymm).mono inter_subset_left) fun x hx ↦ e.mem_source.2 hx.2
+  refine hcomp.congr fun x hx ↦ ?_
+  simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, e'.symmL_apply hx.1,
+    Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 e hx.2]
+
+end Fiberwise
+
+end TauCeti
+
+section
+
+variable {𝕜 B F₁ F₂ M : Type*} [NontriviallyNormedField 𝕜]
+  [TopologicalSpace B] [TopologicalSpace M]
+  [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
+  [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
+  {E₁ : B → Type*} {E₂ : B → Type*}
+  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
+  [∀ x, TopologicalSpace (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
+  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
+  [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
+  [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
+
+namespace TauCeti
+
+/-- For a finite-dimensional model source, a fibrewise continuous linear map is continuous
+on total spaces exactly when it is continuous as a section of the Hom bundle. The target
+need not have finite rank. -/
+theorem continuous_hom_bundle_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
+    (ϕ : ∀ x, E₁ x →L[𝕜] E₂ x) :
+    Continuous (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) x (ϕ x)) ↔
+      Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (ϕ p.proj p.snd)) := by
+  constructor
+  · intro hϕ
+    exact (hϕ.comp (continuous_proj F₁ E₁)).clm_bundle_apply continuous_id
+  · intro hϕ
+    refine continuous_iff_continuousAt.mpr fun x ↦ ?_
+    rw [continuousAt_hom_bundle]
+    -- In the trivializations at `x`, the coordinate expression of `ϕ` is continuous on the
+    -- common base set, a neighbourhood of `x`.
+    let e₁ := trivializationAt F₁ E₁ x
+    let e₂ := trivializationAt F₂ E₂ x
+    have hx : e₁.baseSet ∩ id ⁻¹' e₂.baseSet ∈ 𝓝 x :=
+      (e₁.open_baseSet.inter e₂.open_baseSet).mem_nhds
+        ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
+    exact ⟨continuousAt_id,
+      (continuousOn_continuousLinearMapAt_comp_symmL (g := id) hϕ e₂ e₁).continuousAt hx⟩
+
+/-- On the common base set of the trivializations at `x₀`, the coordinate expressions of a
+continuous Hom-bundle section in these fixed trivializations form a continuous family of
+operators. -/
+theorem continuousOn_inCoordinates {ϕ : ∀ x, E₁ x →L[𝕜] E₂ x}
+    (hϕ : Continuous fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (ϕ x))
+    (x₀ : B) :
+    ContinuousOn (fun x ↦ ContinuousLinearMap.inCoordinates F₁ E₁ F₂ E₂ x₀ x x₀ x (ϕ x))
+      ((trivializationAt F₁ E₁ x₀).baseSet ∩ (trivializationAt F₂ E₂ x₀).baseSet) := by
+  let e := trivializationAt (F₁ →L[𝕜] F₂) (fun x ↦ E₁ x →L[𝕜] E₂ x) x₀
+  -- The section stays in the source of `e` over its base set, the common base set.
+  have hmaps : MapsTo (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (ϕ x))
+      ((trivializationAt F₁ E₁ x₀).baseSet ∩ (trivializationAt F₂ E₂ x₀).baseSet) e.source :=
+    fun x hx ↦ by rwa [e.mem_source, hom_trivializationAt_baseSet]
+  -- The fibre coordinate of `e` is the coordinate expression in the trivializations at `x₀`.
+  refine (e.continuousOn.comp hϕ.continuousOn hmaps).snd.congr fun x _ ↦ ?_
+  simp only [Function.comp_apply, e, hom_trivializationAt_apply]
+
+end TauCeti
+
+section Invertible
+
+variable [CompleteSpace F₁]
+  {b : M → B} {ϕ : ∀ m, E₁ (b m) →L[𝕜] E₂ (b m)} {s : Set M} {x : M}
+
+end Invertible
+
+section Inverse
+
+variable [CompleteSpace F₁]
+  [∀ x, IsTopologicalAddGroup (E₁ x)] [∀ x, ContinuousSMul 𝕜 (E₁ x)]
+  {b : M → B} {ϕ : ∀ m, E₁ (b m) →L[𝕜] E₂ (b m)} {s : Set M} {x : M}
+
+/-- Inversion of a continuous Hom-bundle section is continuous within a set at any point
+where the fibre map is invertible. Only the model source must be complete. -/
+theorem ContinuousWithinAt.clm_bundle_inverse
+    (hϕ : ContinuousWithinAt
+      (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun y ↦ E₁ y →L[𝕜] E₂ y)
+        (b m) (ϕ m)) s x)
+    (hx : (ϕ x).IsInvertible) :
+    ContinuousWithinAt
+      (fun m ↦ TotalSpace.mk' (F₂ →L[𝕜] F₁) (E := fun y ↦ E₂ y →L[𝕜] E₁ y)
+        (b m) (ϕ m).inverse) s x := by
+  rw [continuousWithinAt_hom_bundle] at hϕ ⊢
+  exact ⟨hϕ.1, hϕ.2.inCoordinates_clm_inverse hx⟩
+
+/-- Inversion of a continuous Hom-bundle section is continuous at a point where its fibre
+map is invertible. -/
+theorem ContinuousAt.clm_bundle_inverse
+    (hϕ : ContinuousAt (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂)
+      (E := fun y ↦ E₁ y →L[𝕜] E₂ y) (b m) (ϕ m)) x)
+    (hx : (ϕ x).IsInvertible) :
+    ContinuousAt (fun m ↦ TotalSpace.mk' (F₂ →L[𝕜] F₁)
+      (E := fun y ↦ E₂ y →L[𝕜] E₁ y) (b m) (ϕ m).inverse) x := by
+  rw [← continuousWithinAt_univ] at hϕ ⊢
+  exact hϕ.clm_bundle_inverse hx
+
+/-- Inversion preserves continuity of a fibrewise invertible Hom-bundle section. -/
+theorem Continuous.clm_bundle_inverse
+    (hϕ : Continuous (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂)
+      (E := fun y ↦ E₁ y →L[𝕜] E₂ y) (b m) (ϕ m)))
+    (hinv : ∀ x, (ϕ x).IsInvertible) :
+    Continuous (fun m ↦ TotalSpace.mk' (F₂ →L[𝕜] F₁)
+      (E := fun y ↦ E₂ y →L[𝕜] E₁ y) (b m) (ϕ m).inverse) :=
+  continuous_iff_continuousAt.mpr fun x ↦ hϕ.continuousAt.clm_bundle_inverse (hinv x)
+
+end Inverse
+
+section Comp
+
+variable {F₃ : Type*} [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
+  {E₃ : B → Type*} [∀ x, AddCommGroup (E₃ x)] [∀ x, Module 𝕜 (E₃ x)]
+  [∀ x, TopologicalSpace (E₃ x)] [TopologicalSpace (TotalSpace F₃ E₃)]
+  [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
+  [∀ x, IsTopologicalAddGroup (E₃ x)] [∀ x, ContinuousSMul 𝕜 (E₃ x)]
+  {b : M → B} {ψ : ∀ m, E₂ (b m) →L[𝕜] E₃ (b m)} {ϕ : ∀ m, E₁ (b m) →L[𝕜] E₂ (b m)}
+  {s : Set M} {x : M}
+
+end Comp
+
+namespace TauCeti
+
+variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
+
+section
+
+omit [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
+
+/-- A continuous fibrewise linear equivalence with finite-dimensional model source has a
+continuous inverse on total spaces. No compactness or separation of the base is needed. -/
+theorem continuous_bundle_symm (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
+    (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (e p.proj p.snd))) :
+    Continuous (fun p : TotalSpace F₂ E₂ ↦ TotalSpace.mk' F₁ p.proj ((e p.proj).symm p.snd)) := by
+  let := FiniteDimensional.completeSpace 𝕜 F₁
+  have : ∀ x, IsTopologicalAddGroup (E₁ x) := VectorBundle.isTopologicalAddGroup 𝕜 F₁ E₁
+  have : ∀ x, ContinuousSMul 𝕜 (E₁ x) := VectorBundle.continuousSMul 𝕜 F₁ E₁
+  have : ∀ x, IsTopologicalAddGroup (E₂ x) := VectorBundle.isTopologicalAddGroup 𝕜 F₂ E₂
+  have : ∀ x, ContinuousSMul 𝕜 (E₂ x) := VectorBundle.continuousSMul 𝕜 F₂ E₂
+  have h := (continuous_hom_bundle_iff (fun x ↦ (e x).toContinuousLinearMap)).mpr he
+  have hi := h.clm_bundle_inverse (fun x ↦ ContinuousLinearMap.isInvertible_equiv)
+  have ha := (hi.comp (continuous_proj F₂ E₂)).clm_bundle_apply continuous_id
+  simpa only [ContinuousLinearMap.inverse_equiv, ContinuousLinearEquiv.coe_coe] using ha
+
+/-- The homeomorphism of total spaces induced by a continuous family of fibrewise linear
+equivalences. Continuity of the inverse follows from finite dimensionality. -/
+def bundleHomeomorph (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
+    (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (e p.proj p.snd))) :
+    TotalSpace F₁ E₁ ≃ₜ TotalSpace F₂ E₂ where
+  toFun p := ⟨p.proj, e p.proj p.snd⟩
+  invFun p := ⟨p.proj, (e p.proj).symm p.snd⟩
+  left_inv p := by simp
+  right_inv p := by simp
+  continuous_toFun := he
+  continuous_invFun := continuous_bundle_symm e he
+
+@[simp]
+theorem bundleHomeomorph_apply (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
+    (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (e p.proj p.snd)))
+    (p : TotalSpace F₁ E₁) : bundleHomeomorph e he p = ⟨p.proj, e p.proj p.snd⟩ :=
+  (rfl)
+
+@[simp]
+theorem bundleHomeomorph_symm_apply (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
+    (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (e p.proj p.snd)))
+    (p : TotalSpace F₂ E₂) : (bundleHomeomorph e he).symm p = ⟨p.proj, (e p.proj).symm p.snd⟩ :=
+  (rfl)
+
+end
+
+section
+
+variable (e : ∀ x, E₁ x ≃L[𝕜] E₂ x) (he : Continuous (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂)
+  (E := fun y ↦ E₁ y →L[𝕜] E₂ y) x (e x).toContinuousLinearMap))
+
+end
+
+end TauCeti
+
+end
+
+namespace VectorBundleCore
+
+variable {𝕜 B F G ι κ : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+
+section inChartCoordinates
+
+variable {Z : VectorBundleCore 𝕜 B F ι} {W : VectorBundleCore 𝕜 B G κ}
+
+end inChartCoordinates
+
+end VectorBundleCore
+
+namespace TauCeti
+
+section ConstantCoordinates
+
+variable {𝕜₁ 𝕜₂ B F₁ F₂ : Type*} [NontriviallyNormedField 𝕜₁] [NontriviallyNormedField 𝕜₂]
+  {σ : 𝕜₁ →+* 𝕜₂} [RingHomIsometric σ]
+  [TopologicalSpace B]
+  [NormedAddCommGroup F₁] [NormedSpace 𝕜₁ F₁]
+  [NormedAddCommGroup F₂] [NormedSpace 𝕜₂ F₂]
+  {E₁ : B → Type*} {E₂ : B → Type*}
+  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜₁ (E₁ x)] [∀ x, TopologicalSpace (E₁ x)]
+  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜₂ (E₂ x)] [∀ x, TopologicalSpace (E₂ x)]
+  [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜₂ (E₂ x)]
+  [TopologicalSpace (TotalSpace F₁ E₁)] [FiberBundle F₁ E₁] [VectorBundle 𝕜₁ F₁ E₁]
+  [TopologicalSpace (TotalSpace F₂ E₂)] [FiberBundle F₂ E₂] [VectorBundle 𝕜₂ F₂ E₂]
+
+/-- A section of the `σ`-semilinear Hom bundle is continuous whenever its coordinate expression in
+each preferred frame pair is locally constant around the frame centre. Topological counterpart of
+`TauCeti.contMDiff_hom_bundle_of_inCoordinates_eq_const`. -/
+theorem continuous_hom_bundle_of_inCoordinates_eq_const
+    {ϕ : ∀ x, E₁ x →SL[σ] E₂ x} {c : B → F₁ →SL[σ] F₂}
+    (hϕ : ∀ a x, x ∈ (trivializationAt F₁ E₁ a).baseSet →
+      x ∈ (trivializationAt F₂ E₂ a).baseSet →
+      ContinuousLinearMap.inCoordinates F₁ E₁ F₂ E₂ a x a x (ϕ x) = c a) :
+    Continuous (fun x ↦ TotalSpace.mk' (F₁ →SL[σ] F₂) x (ϕ x)) := by
+  refine continuous_iff_continuousAt.mpr fun a ↦ ?_
+  rw [continuousAt_hom_bundle]
+  refine ⟨continuousAt_id, (continuousAt_const (y := c a)).congr_of_eventuallyEq ?_⟩
+  filter_upwards [(trivializationAt F₁ E₁ a).open_baseSet.mem_nhds
+    (mem_baseSet_trivializationAt F₁ E₁ a), (trivializationAt F₂ E₂ a).open_baseSet.mem_nhds
+    (mem_baseSet_trivializationAt F₂ E₂ a)] with x hx₁ hx₂
+  exact hϕ a x hx₁ hx₂
+
+end ConstantCoordinates
+
+end TauCeti
+
+section TwoVariables
+
+variable {𝕜 B F₁ F₂ F₃ : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
+  [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
+  [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
+  {E₁ : B → Type*} [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
+  [∀ x, TopologicalSpace (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
+  [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
+  {E₂ : B → Type*} [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
+  {E₃ : B → Type*} [∀ x, AddCommGroup (E₃ x)] [∀ x, Module 𝕜 (E₃ x)]
+  [∀ x, TopologicalSpace (E₃ x)] [TopologicalSpace (TotalSpace F₃ E₃)]
+  [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
+  [∀ x, IsTopologicalAddGroup (E₃ x)] [∀ x, ContinuousSMul 𝕜 (E₃ x)]
+
+end TwoVariables
+
+section HomFrame
+variable {𝕜 B F G : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+  {V L : B → Type*}
+  [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)]
+  [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle 𝕜 F V]
+  [∀ x, AddCommGroup (L x)] [∀ x, Module 𝕜 (L x)] [∀ x, TopologicalSpace (L x)]
+  [TopologicalSpace (TotalSpace G L)] [FiberBundle G L] [VectorBundle 𝕜 G L]
+  [∀ x, IsTopologicalAddGroup (L x)] [∀ x, ContinuousSMul 𝕜 (L x)]
+
+end HomFrame
+
+section ScalarExtensionHom
+
+variable {𝕜 𝕜' B F G : Type*} [NontriviallyNormedField 𝕜]
+  [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] [TopologicalSpace B]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace 𝕜' G] [IsScalarTower 𝕜 𝕜' G]
+  {V W : B → Type*}
+  [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)]
+  [∀ x, AddCommGroup (W x)] [∀ x, Module 𝕜 (W x)] [∀ x, Module 𝕜' (W x)]
+  [∀ x, IsScalarTower 𝕜 𝕜' (W x)] [∀ x, TopologicalSpace (W x)]
+  [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul 𝕜 (W x)]
+  [∀ x, ContinuousConstSMul 𝕜' (W x)]
+  [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle 𝕜 F V]
+  [TopologicalSpace (TotalSpace G W)] [FiberBundle G W]
+  [VectorBundle 𝕜 G W] [VectorBundle 𝕜' G W]
+
+end ScalarExtensionHom
+
+section InCoordinates
+
+variable {𝕜 B B' F₁ F₂ F₃ : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
+  [TopologicalSpace B']
+  [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
+  [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
+  {E₁ : B → Type*} [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
+  [∀ x, TopologicalSpace (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
+  [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
+  {E₂ : B' → Type*} [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
+  {E₃ : B' → Type*} [∀ x, AddCommGroup (E₃ x)] [∀ x, Module 𝕜 (E₃ x)]
+  [∀ x, TopologicalSpace (E₃ x)] [TopologicalSpace (TotalSpace F₃ E₃)]
+  [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
+
+end InCoordinates

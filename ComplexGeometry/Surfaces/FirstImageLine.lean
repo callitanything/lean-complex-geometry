@@ -1,0 +1,64 @@
+module
+
+public import ComplexGeometry.Surfaces.FirstImageRank
+public import ComplexGeometry.Manifold.SingleRegularFibre
+public import ComplexGeometry.LineBundle.FrameCoverIso
+
+/-!
+# The first image line of a genus one fibration
+-/
+
+@[expose] public noncomputable section
+
+open Function Filter Set TopologicalSpace IsManifold
+open scoped ContDiff Manifold Topology
+
+namespace ComplexGeometry
+
+open CategoryTheory Limits
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [T2Space X]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [PreconnectedSpace X] (hpr : IsProperMap p)
+  [PreconnectedSpace B] (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
+  (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+  (hc : IsConnected (p ⁻¹' {c}))
+
+open Module LineCocycle HolomorphicModule
+
+include hpr hc
+
+theorem finrank_divisorStructure_of_one_regularFibre (b : B) :
+    finrank ℂ (moduleCohomology (divisorStructureModule (fibreDivisorSection hp b)) 1) =
+      (regularFibreAtlas e hp c hd).genus := by
+  have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
+  have ha (y : B) := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc y).isConnected
+  exact (finrank_divisorStructure_fibre_eq_of_proper hp b hpr ha d c).trans
+    (finrank_divisorStructure_regular hp c e hd)
+
+theorem firstImageRank_of_one_regularFibre (b : B) :
+    finrank ℂ (moduleFibre (holomorphicFirstDirectImage hp) b) =
+      (regularFibreAtlas e hp c hd).genus := by
+  have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
+  have ha (y : B) := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc y).isConnected
+  exact (firstImageBaseChange hp b hpr ha d).finrank_eq.trans
+    (finrank_divisorStructure_of_one_regularFibre hp hpr e c hd hc b)
+
+theorem nonempty_firstImage_frameCover (hg : (regularFibreAtlas e hp c hd).genus = 1) :
+    Nonempty (FrameCover (holomorphicFirstDirectImage hp) B) := by
+  have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
+  have ha (y : B) := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc y).isConnected
+  exact nonempty_frameCover_of_finrank_moduleFibre
+    (exists_freeTuple_holomorphicFirstDirectImage hp hpr ha d) c
+    ((firstImageRank_of_one_regularFibre hp hpr e c hd hc c).trans hg)
+
+/-- One connected regular fibre of genus one suffices to realize the
+first higher direct image of the structure sheaf by a holomorphic line. -/
+theorem exists_firstImageLine_of_genus_one (hg : (regularFibreAtlas e hp c hd).genus = 1) :
+    ∃ R : LineCocycle ℂ B B, Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage hp) := by
+  obtain ⟨C⟩ := nonempty_firstImage_frameCover hp hpr e c hd hc hg
+  exact ⟨C.line,⟨C.moduleIso⟩⟩
+
+end ComplexGeometry

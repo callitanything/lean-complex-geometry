@@ -1,0 +1,64 @@
+module
+
+public import ComplexGeometry.Manifold.HorizontalCurve
+public import ComplexGeometry.Manifold.SliceAtlas
+public import ComplexGeometry.Manifold.EmbeddedDifferential
+public import ComplexGeometry.LineBundle.HypersurfaceCartier
+public import ComplexGeometry.Surfaces.FibrePrincipalParts
+
+/-!
+# The principal parts boundary for a smooth horizontal curve in its embedded atlas
+-/
+
+@[expose] public noncomputable section
+
+open Function Filter Set TopologicalSpace IsManifold
+open scoped ContDiff Manifold Topology
+
+namespace ComplexGeometry
+
+open CategoryTheory LineCocycle LineCocycle.IsDefiningSection
+
+open Metric Manifold
+
+variable {X E B : Type} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [ChartedSpace E X] [TopologicalSpace B] [ChartedSpace ℂ B]
+  {p : X → B} {b : B} {x : X}
+
+variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {D : Set X} (hD : IsSmoothHorizontalCurve E p D)
+  (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+
+namespace IsSmoothHorizontalCurve
+
+omit [TopologicalSpace B] [ChartedSpace ℂ B] in
+theorem defining :
+    IsDefiningSection (hD.smooth.canonicalSection e) (range (Subtype.val : D → X)) := by
+  rw [Subtype.range_coe]
+  exact hD.smooth.isDefiningSection e
+
+/-- The boundary using the divisor line of the horizontal curve itself. -/
+def boundary :
+    letI := hD.smooth.embeddedAtlas.chartedSpace
+    let j := hD.smooth.embeddedAtlas.contMDiff_val
+    (holomorphicPushforward hp).obj ((holomorphicPushforward j).obj
+      ((hD.smooth.line e).pullback j).moduleSheaf) ⟶ holomorphicFirstDirectImage hp := by
+  let := hD.smooth.embeddedAtlas.chartedSpace
+  let := hD.smooth.embeddedAtlas.isManifold
+  exact principalPartsBoundary hD.smooth.embeddedAtlas.contMDiff_val (hD.defining e) e
+    hD.smooth.closed.isClosedEmbedding_subtypeVal hD.smooth.embeddedAtlas.injective_mfderiv_val hp
+
+theorem eventually_surjective_boundary [T2Space X] [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
+    (hpr : IsProperMap p) (hc : Dense {x | (fibreDivisorSection hp b).val x ≠ 0})
+    (hv : Subsingleton (moduleCohomology
+      (divisorModule (fibreDivisorSection hp b) (hD.smooth.line e)) 1)) :
+    ∀ᶠ y in 𝓝 b, Surjective (moduleStalkMap y (hD.boundary hp e)) := by
+  let := hD.smooth.embeddedAtlas.chartedSpace
+  let := hD.smooth.embeddedAtlas.isManifold
+  exact eventually_surjective_principalPartsBoundary hD.smooth.embeddedAtlas.contMDiff_val
+    (hD.defining e) e hD.smooth.closed.isClosedEmbedding_subtypeVal
+    hD.smooth.embeddedAtlas.injective_mfderiv_val hp hpr b hc hv
+
+end IsSmoothHorizontalCurve
+
+end ComplexGeometry

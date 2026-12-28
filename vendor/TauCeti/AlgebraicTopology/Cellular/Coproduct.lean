@@ -1,0 +1,114 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/AlgebraicTopology/Cellular/Coproduct.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import TauCeti.AlgebraicTopology.Cellular.CharacteristicMap
+public import TauCeti.AlgebraicTopology.Singular.Additivity
+public import TauCeti.AlgebraicTopology.Singular.DiskSphere
+public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+import TauCeti.Topology.Constructions.SumProd
+
+/-!
+# The cellular chain group is a coproduct of copies of the coefficients, one per cell
+
+For a relative CW complex and coefficients `R` in an abelian category in which coproducts indexed
+by the `n`-cells are exact (for instance modules over a ring), the cellular chain group
+`Hₙ(Xⁿ, Xⁿ⁻¹)` is the coproduct of one copy of `R` for each `n`-cell
+(`TauCeti.cellularChainGroupIso`), so both it and the degree-`n` term of the cellular chain complex
+are projective when `R` is (`TauCeti.projective_cellularChainGroup`,
+`TauCeti.projective_cellularChainComplex_X`).  For modules over a ring `k`, this is the direct sum
+of copies of the coefficient module `R`, one per `n`-cell; when `R = k`, it is the free `k`-module
+on the `n`-cells.
+
+The identification is induced by maps: the summand of the cell `j` is the image of the relative
+homology `Hₙ(Dⁿ, Sⁿ⁻¹) ≅ R` of the Euclidean disk pair under the characteristic map of `j`
+(`TauCeti.ι_cellularChainGroupIso_inv`).  It combines three facts.
+
+* The characteristic maps identify `Hₙ(Xⁿ, Xⁿ⁻¹)` with the relative homology of the disjoint union
+  `∐ⱼ (Dⁿ, Sⁿ⁻¹)` of closed unit balls of the sup norm on `Fin n → ℝ` relative to their boundary
+  spheres (`TauCeti.cellularChainGroupIsoSigmaDiskPair`).
+* That disjoint union is isomorphic, as a pair, to the disjoint union of copies of the Euclidean
+  disk pair `TauCeti.diskBoundaryPair n` (`TauCeti.sigmaDiskBoundaryPairIso`), through the radial
+  rescaling `ContinuousLinearEquiv.unitBallHomeomorph` of the coordinate identification of
+  `EuclideanSpace ℝ (Fin n)` with `Fin n → ℝ`.
+* Relative singular homology is additive (`TopPair.isColimitCofanSingularHomology`), and the
+  Euclidean disk pair has `Hₙ(Dⁿ, Sⁿ⁻¹) ≅ R` (`TauCeti.singularHomologyDiskBoundaryPairIso`).
+
+The same ingredients show that the relative homology of `∐ᵢ (Dⁿ, Sⁿ⁻¹)` vanishes outside degree
+`n` (`TauCeti.isZero_singularHomology_sigmaDiskPair_of_ne`).
+
+## References
+
+* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 2.2, Lemma 2.34.
+-/
+
+public section
+
+noncomputable section
+
+open CategoryTheory Limits Metric Set Topology Topology.RelCWComplex
+
+universe w v u
+
+namespace TauCeti
+
+section DiskPair
+
+variable (ι : Type w) (n : ℕ)
+
+private def sigmaDiskHomeomorph :
+    (TopPair.sigma fun _ : ι ↦ diskBoundaryPair.{w} n).fst ≃ₜ
+      Σ _ : ι, closedBall (0 : Fin n → ℝ) 1 :=
+  Homeomorph.sigmaCongrRight fun _ ↦ diskHomeomorphClosedBall n
+
+/-- The disjoint union of copies, indexed by `ι`, of the Euclidean disk pair
+`TauCeti.diskBoundaryPair n` is isomorphic to `TauCeti.sigmaDiskPair ι n`, the disjoint union of
+closed unit balls of the sup norm on `Fin n → ℝ` relative to their unit spheres.  On each summand
+the isomorphism is the radial rescaling `ContinuousLinearEquiv.unitBallHomeomorph` of the
+coordinate identification `EuclideanSpace.equiv`. -/
+def sigmaDiskBoundaryPairIso :
+    TopPair.sigma (fun _ : ι ↦ diskBoundaryPair.{w} n) ≅ sigmaDiskPair ι n :=
+  TopPair.isoOfSubsetRange (TopPair.sigma fun _ : ι ↦ diskBoundaryPair.{w} n) ≪≫
+    TopPair.ofSubsetIso (sigmaDiskHomeomorph ι n) fun p ↦ by
+      rw [TopPair.mem_range_sigma_map, diskBoundaryPair_map,
+        show sigmaDiskHomeomorph ι n p = ⟨p.1, diskHomeomorphClosedBall n p.2⟩ from
+          Homeomorph.sigmaCongrRight_apply _ p]
+      exact (norm_diskHomeomorphClosedBall_eq_one_iff p.2).symm
+
+end DiskPair
+
+variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [RelCWComplex C D]
+  {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
+
+/-- The relative singular homology of the disjoint union `∐ᵢ (Dⁿ, Sⁿ⁻¹)` of disk pairs vanishes
+outside degree `n`, when coproducts indexed by `ι` are exact. -/
+lemma isZero_singularHomology_sigmaDiskPair_of_ne (ι : Type w)
+    [HasExactColimitsOfShape (Discrete ι) A] {n k : ℕ} (hk : k ≠ n) :
+    IsZero ((sigmaDiskPair ι n).singularHomology R k) := by
+  have h : IsZero ((TopPair.sigma fun _ : ι ↦ diskBoundaryPair.{w} n).singularHomology R k) :=
+    (TopPair.isColimitCofanSingularHomology _ A R k).isZero_pt
+      (Functor.isZero _ fun _ ↦ isZero_singularHomology_diskBoundaryPair_of_ne R hk)
+  exact h.of_iso ((SSetPair.homologyFunctor R k).mapIso
+    (TopPair.toSSetPair.mapIso (sigmaDiskBoundaryPairIso ι n))).symm
+
+/-- **The cellular chain group is a coproduct of copies of the coefficients**: if coproducts
+indexed by the `n`-cells are exact in `A`, then `Hₙ(Xⁿ, Xⁿ⁻¹)` is the coproduct of one copy of `R`
+for each `n`-cell.  The summand of a cell is the image of `Hₙ(Dⁿ, Sⁿ⁻¹) ≅ R` under its
+characteristic map (`TauCeti.ι_cellularChainGroupIso_inv`). -/
+def cellularChainGroupIso (n : ℕ) [HasExactColimitsOfShape (Discrete (cell C n)) A] :
+    cellularChainGroup C R n ≅ ∐ fun _ : cell C n ↦ R :=
+  cellularChainGroupIsoSigmaDiskPair C R n ≪≫
+    (SSetPair.homologyFunctor R n).mapIso
+      (TopPair.toSSetPair.mapIso (sigmaDiskBoundaryPairIso (cell C n) n).symm) ≪≫
+    (TopPair.isColimitCofanSingularHomology _ A R n).coconePointUniqueUpToIso
+      (colimit.isColimit _) ≪≫
+    Sigma.mapIso fun _ ↦ singularHomologyDiskBoundaryPairIso R n
+
+end TauCeti

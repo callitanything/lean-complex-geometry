@@ -1,0 +1,137 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/AlgebraicTopology/Singular/Cubical/ChainComplex.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.Algebra.Homology.HomologicalComplex
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.Topology.Category.TopCat.Basic
+public import TauCeti.Algebra.Homology.ModuleCat.Basic
+public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalization
+
+/-!
+# The normalized cubical chain complex functor
+
+The normalized cubical chains of a topological space, with their boundary, form a chain complex
+of modules over the coefficient ring, and continuous maps induce chain maps.  This packages the
+concrete normalized cubical chains of `TauCeti.AlgebraicTopology.Singular.Cubical.Normalized` as a
+functor `TopCat ⥤ ChainComplex (ModuleCat R) ℕ`, the form in which they are compared with the
+simplicial singular chain complex. The raw cubical chains, degenerate cubes included, likewise form
+a functor, with the normalization quotient a natural chain map onto the normalized chains.
+
+## Main definitions
+
+* `TauCeti.normalizedCubicalChainComplex R`: the functor sending a space to its normalized cubical
+  chain complex with coefficients in `R`.
+* `TauCeti.rawCubicalChainComplex k`: the raw cubical chain complex functor.
+* `TauCeti.rawCubicalChainComplexπ k`: the normalization quotient, a natural chain map to the
+  normalized cubical chains.
+
+## Main results
+
+* `TauCeti.isZero_normalizedCubicalChainComplex_obj_of_isEmpty`: the normalized cubical chains of
+  an empty space vanish.
+* `TauCeti.isZero_normalizedCubicalChainComplex_homology_of_isEmpty`: and so does its normalized
+  cubical homology.
+* `TauCeti.NormalizedCubicalChain.exists_boundary_eq_of_isZero_homology`: if the normalized
+  cubical homology vanishes in dimension `n + 1`, every `(n + 1)`-cycle is a boundary.
+* `TauCeti.normalizedCubicalChainComplex_homologyπ_eq_iff`: two cycles have the same homology
+  class exactly when the difference of their chains is a boundary.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open CategoryTheory
+
+universe u r w
+
+namespace TauCeti
+
+section Normalized
+
+variable (R : Type u) [Ring R]
+
+/-- The **normalized cubical chain complex** of a topological space, with coefficients in `R`. -/
+def normalizedCubicalChainComplexObj (X : TopCat.{u}) : ChainComplex (ModuleCat.{u} R) ℕ :=
+  ChainComplex.of (fun n ↦ ModuleCat.of R (NormalizedCubicalChain X R n))
+    (fun n ↦ ModuleCat.ofHom (NormalizedCubicalChain.boundary X R n))
+    fun n ↦ by
+      rw [← ModuleCat.ofHom_comp, NormalizedCubicalChain.boundary_boundary]
+      rfl
+
+/-- The **normalized cubical chain complex functor**, with coefficients in `R`. -/
+def normalizedCubicalChainComplex : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} R) ℕ where
+  obj X := normalizedCubicalChainComplexObj R X
+  map f := ChainComplex.ofHom
+    (fun n ↦ ModuleCat.ofHom (NormalizedCubicalChain.map R f.hom n)) fun n ↦ by
+      simp only [normalizedCubicalChainComplexObj, ChainComplex.of_d,
+        ← ModuleCat.ofHom_comp, NormalizedCubicalChain.map_boundary]
+  map_id X := by
+    ext n x
+    simp [normalizedCubicalChainComplexObj]
+  map_comp f g := by
+    ext n x
+    simp [normalizedCubicalChainComplexObj, NormalizedCubicalChain.map_comp]
+
+variable {R}
+
+@[simp]
+theorem normalizedCubicalChainComplex_obj_d_apply (X : TopCat.{u}) (n : ℕ)
+    (x : NormalizedCubicalChain X R (n + 1)) :
+    ((normalizedCubicalChainComplex R).obj X).d (n + 1) n x =
+      NormalizedCubicalChain.boundary X R n x := by
+  simp only [normalizedCubicalChainComplex, normalizedCubicalChainComplexObj, ChainComplex.of_d]
+  rfl
+
+/-- The concrete identification of a term of the normalized cubical chain complex with the
+corresponding module of normalized cubical chains. -/
+def normalizedCubicalChainComplexXEquiv (X : TopCat.{u}) (n : ℕ) :
+    ((normalizedCubicalChainComplex R).obj X).X n ≃ₗ[R] NormalizedCubicalChain X R n :=
+  LinearEquiv.refl R _
+
+/-- The inverse concrete identification acts as the identity on normalized cubical chains. -/
+@[simp]
+theorem normalizedCubicalChainComplexXEquiv_symm_apply (X : TopCat.{u}) (n : ℕ)
+    (g : NormalizedCubicalChain X R n) :
+    (normalizedCubicalChainComplexXEquiv X n).symm g = g :=
+  rfl
+
+@[simp]
+theorem normalizedCubicalChainComplex_map_f_apply {X Y : TopCat.{u}} (f : X ⟶ Y) (n : ℕ)
+    (x : NormalizedCubicalChain X R n) :
+    ((normalizedCubicalChainComplex R).map f).f n x = NormalizedCubicalChain.map R f.hom n x :=
+  (rfl)
+
+/-- The terms of the normalized cubical chain complex are projective modules. -/
+instance (X : TopCat.{u}) (n : ℕ) :
+    Module.Projective R (((normalizedCubicalChainComplex R).obj X).X n) :=
+  inferInstanceAs (Module.Projective R (NormalizedCubicalChain X R n))
+
+end Normalized
+
+/-! ### The raw cubical chain complex functor -/
+
+section Raw
+
+open Finsupp
+
+variable (k : Type u) [Ring k]
+
+variable {k}
+
+variable (k)
+
+variable {k}
+
+end Raw
+
+end TauCeti

@@ -1,0 +1,214 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Geometry/Manifold/MFDeriv/RestrictScalars.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Tangent.Space
+import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
+import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Chart
+import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+
+/-!
+# Restricting the scalars of manifold derivatives
+
+Let `E` and `E'` be normed spaces over two fields `𝕜` and `𝕜'`, compatibly: for instance `𝕜'` is a
+normed algebra over `𝕜` and the actions form scalar towers. A boundaryless model `I` over `𝕜'` and
+its scalar restriction `I.restrictScalars 𝕜` have the same coordinate maps and use the same charted
+space. This file shows that a map which is
+differentiable for boundaryless models over `𝕜'` is differentiable for their scalar restrictions
+over `𝕜`, and that its derivative for the scalar restrictions is its derivative for the models over
+`𝕜'` with scalars restricted to `𝕜`. The proofs follow `ContMDiffWithinAt.restrictScalars` and its
+companions in `TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars`: rewrite the extended charts
+with `ModelWithCorners.extChartAt_restrictScalars` and restrict the scalars of the derivative in
+charts. The derivative comparisons and the differentiability criteria are the manifold versions of
+those in `Mathlib.Analysis.Calculus.FDeriv.RestrictScalars`: `HasFDerivWithinAt.restrictScalars`,
+`HasFDerivAt.restrictScalars`, `HasFDerivWithinAt.of_restrictScalars`,
+`hasFDerivAt_of_restrictScalars`, `DifferentiableWithinAt.restrictScalars_fderivWithin`,
+`DifferentiableAt.fderiv_restrictScalars`, `differentiableWithinAt_iff_restrictScalars` and
+`differentiableAt_iff_restrictScalars`.
+
+The tangent spaces `TangentSpace I x` and `TangentSpace (I.restrictScalars 𝕜) x` are both
+definitionally the model space `E`, but their module instances are over different fields: the
+second is only a `𝕜`-module. The derivative comparisons are stated with
+`ContinuousLinearMap.restrictScalarsTangent` from
+`TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Tangent.Space`, which turns a
+`𝕜'`-linear map between tangent spaces for `I` and `I'` into the same map, `𝕜`-linear between the
+tangent spaces for their scalar restrictions. Like `ContinuousLinearMap.restrictScalars`, the
+derivative comparisons need only the scalar compatibility condition `LinearMap.CompatibleSMul`,
+which scalar towers provide; in charts they use
+`TauCeti.hasFDerivAtFilter_restrictScalars_iff`. The comparison of the derivatives of inverse
+charts needs this scalar compatibility condition as well, and of the manifold structures only the
+`C¹` structure `IsManifold I 1 M` for the model over `𝕜'`. The tangent coordinate changes of the
+two models are compared in
+`TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Tangent.CoordChange`.
+
+The main example is a holomorphic map between complex manifolds modelled on `𝓘(ℂ, E)` and
+`𝓘(ℂ, E')`: its real derivative is its complex derivative regarded as an `ℝ`-linear map.
+
+For the self models, at a point where a map is differentiable over the larger field, the fibrewise
+linear equivalence `TauCeti.tangentSpaceRestrictScalarsSelfLinearEquiv` intertwines its manifold and
+vector-valued derivatives over the two fields.
+
+## Main results
+
+* `TauCeti.hasMFDerivWithinAt_restrictScalars_iff`, `TauCeti.hasMFDerivAt_restrictScalars_iff`:
+  the scalar restriction of a `𝕜'`-linear map is a derivative for the scalar restrictions of
+  boundaryless models over `𝕜'` exactly when the map is a derivative for the models over `𝕜'`.
+* `HasMFDerivWithinAt.restrictScalars`, `HasMFDerivAt.restrictScalars`: the scalar restriction of a
+  derivative for boundaryless models over `𝕜'` is a derivative for their scalar restrictions.
+* `MDifferentiableWithinAt.restrictScalars`, `MDifferentiableAt.restrictScalars`,
+  `MDifferentiableOn.restrictScalars`, `MDifferentiable.restrictScalars`: differentiability for
+  boundaryless models over `𝕜'` implies differentiability for their scalar restrictions to `𝕜`.
+* `HasMFDerivWithinAt.of_restrictScalars`, `HasMFDerivAt.of_restrictScalars`: conversely, a
+  `𝕜'`-linear map whose scalar restriction is a derivative for the scalar restrictions is a
+  derivative for the models over `𝕜'`.
+* `MDifferentiableWithinAt.restrictScalars_mfderivWithin` and
+  `MDifferentiableAt.mfderiv_restrictScalars`: at a point where the map is differentiable for the
+  models over `𝕜'` (within the set, for the first, which also needs a set with unique derivatives
+  for the scalar restriction of the source model, `UniqueMDiffWithinAt (I.restrictScalars 𝕜) s x`),
+  the derivative for the scalar restrictions is the scalar restriction of the derivative for the
+  models over `𝕜'`.
+* `TauCeti.mdifferentiableWithinAt_iff_restrictScalars` (for a set with
+  `UniqueMDiffWithinAt (I.restrictScalars 𝕜) s x`) and
+  `TauCeti.mdifferentiableAt_iff_restrictScalars`: a map differentiable for the scalar
+  restrictions is differentiable for the models over `𝕜'` exactly when its derivative for the
+  scalar restrictions is the scalar restriction of a `𝕜'`-linear map.
+* `TauCeti.injective_mfderiv_restrictScalars`, `TauCeti.injective_mvfderiv_restrictScalars`,
+  `MDifferentiableAt.injective_mfderiv_restrictScalars_iff`,
+  `MDifferentiableAt.injective_mvfderiv_restrictScalars_iff`: if the derivative for boundaryless
+  models over `𝕜'` is injective, so is the derivative for their scalar restrictions, and at a point
+  where the map is differentiable for the models over `𝕜'`, injectivity of the derivatives over `𝕜`
+  and over `𝕜'` are equivalent.
+* `MDifferentiableAt.mfderiv_restrictScalars_eq_zero_iff`: at a point where the map is
+  differentiable for the models over `𝕜'`, its derivatives over `𝕜` and over `𝕜'` vanish together.
+* `ModelWithCorners.mfderivWithin_extChartAt_symm_smul`: for a boundaryless model `I` over `𝕜'`,
+  the scalar compatibility condition `LinearMap.CompatibleSMul E E 𝕜 𝕜'` and a manifold with
+  `IsManifold I 1 M`, the derivative for `I.restrictScalars 𝕜` of the inverse of a chart at points
+  of the chart target, read in the model spaces, is `𝕜'`-linear.
+  `TauCeti.mfderivWithin_extChartAt_symm_smul` states this for a manifold charted by `E` with the
+  self models `𝓘(𝕜', E)` and `𝓘(𝕜, E)`, whose tangent spaces are `E`, without the model casts,
+  as the commutation of the derivative with `c • ContinuousLinearMap.id 𝕜 E`.
+* `MDifferentiableAt.mfderiv_modelWithCornersSelf_restrictScalars_apply`: for the self models, at a
+  point where the map is differentiable over the larger field, its derivatives over the two fields
+  agree on every vector.
+* `MDifferentiableAt.mfderiv_modelWithCornersSelf_smul`: for the self models, at a point where the
+  map is differentiable over the larger field, its derivative over the smaller field is linear over
+  the larger one.
+* `MDifferentiableAt.mfderiv_restrictScalarsSelf_apply` and
+  `MDifferentiableAt.mvfderiv_restrictScalarsSelf_apply`: for the self models, at a point where the
+  map is differentiable over the larger field, its derivatives over the two fields agree through
+  `TauCeti.tangentSpaceRestrictScalarsSelfLinearEquiv`.
+-/
+
+public section
+
+open Set
+open scoped Manifold
+
+variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace 𝕜' E]
+  {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [NormedSpace 𝕜' E']
+
+section Boundaryless
+
+variable {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
+  {I : ModelWithCorners 𝕜' E H} {I' : ModelWithCorners 𝕜' E' H'} [I.Boundaryless] [I'.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : Type*} [TopologicalSpace N]
+  [ChartedSpace H' N] {f : M → N} {s : Set M} {x : M}
+
+variable (𝕜)
+
+/- As for `ContinuousLinearMap.restrictScalars`, the derivative comparisons only need `𝕜`-scalars to
+commute with `𝕜'`-linear maps; scalar towers provide this. The derivative of a map is the same
+`o`-condition over either field. -/
+variable [LinearMap.CompatibleSMul E E' 𝕜 𝕜']
+
+/-- For boundaryless models over `𝕜'`, the scalar restriction `f'.restrictScalarsTangent 𝕜` of a
+`𝕜'`-linear map `f'` is a derivative of `f` within a set at a point for the scalar restrictions to
+`𝕜` if and only if `f'` is a derivative of `f` within that set at that point for the models over
+`𝕜'`: in charts, both say that `f'` satisfies the same `o`-condition. -/
+theorem TauCeti.hasMFDerivWithinAt_restrictScalars_iff
+    {f' : TangentSpace I x →L[𝕜'] TangentSpace I' (f x)} :
+    HasMFDerivWithinAt (I.restrictScalars 𝕜) (I'.restrictScalars 𝕜) f s x
+        (f'.restrictScalarsTangent 𝕜) ↔ HasMFDerivWithinAt I I' f s x f' := by
+  rw [HasMFDerivWithinAt,
+    ContinuousLinearMap.tangentSpaceCastModel_comp_restrictScalarsTangent_comp]
+  simp only [writtenInExtChartAt, ModelWithCorners.extChartAt_restrictScalars,
+    ModelWithCorners.coe_restrictScalars]
+  exact and_congr_right' (TauCeti.hasFDerivAtFilter_restrictScalars_iff 𝕜)
+
+/-- For boundaryless models over `𝕜'`, the scalar restriction `f'.restrictScalarsTangent 𝕜` of a
+`𝕜'`-linear map `f'` is a derivative of `f` at a point for the scalar restrictions to `𝕜` if and
+only if `f'` is a derivative of `f` at that point for the models over `𝕜'`. -/
+theorem TauCeti.hasMFDerivAt_restrictScalars_iff
+    {f' : TangentSpace I x →L[𝕜'] TangentSpace I' (f x)} :
+    HasMFDerivAt (I.restrictScalars 𝕜) (I'.restrictScalars 𝕜) f x (f'.restrictScalarsTangent 𝕜) ↔
+      HasMFDerivAt I I' f x f' := by
+  simpa only [hasMFDerivWithinAt_univ] using
+    TauCeti.hasMFDerivWithinAt_restrictScalars_iff 𝕜 (s := univ)
+
+/-- If `f'` is a derivative of `f` at a point for boundaryless models over `𝕜'`, then its scalar
+restriction `f'.restrictScalarsTangent 𝕜` is a derivative of `f` at that point for their scalar
+restrictions to `𝕜`. -/
+theorem HasMFDerivAt.restrictScalars {f' : TangentSpace I x →L[𝕜'] TangentSpace I' (f x)}
+    (h : HasMFDerivAt I I' f x f') :
+    HasMFDerivAt (I.restrictScalars 𝕜) (I'.restrictScalars 𝕜) f x (f'.restrictScalarsTangent 𝕜) :=
+  (TauCeti.hasMFDerivAt_restrictScalars_iff 𝕜).2 h
+
+/-- At a point where `f` is differentiable for boundaryless models over `𝕜'`, the derivative of `f`
+for their scalar restrictions to `𝕜` is the scalar restriction of its derivative for the models
+over `𝕜'`. For instance, the real derivative of a holomorphic map is its complex derivative. -/
+theorem MDifferentiableAt.mfderiv_restrictScalars (h : MDifferentiableAt I I' f x) :
+    mfderiv (I.restrictScalars 𝕜) (I'.restrictScalars 𝕜) f x =
+      (mfderiv I I' f x).restrictScalarsTangent 𝕜 :=
+  (h.hasMFDerivAt.restrictScalars 𝕜).mfderiv
+
+end Boundaryless
+
+namespace ModelWithCorners
+
+variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜' E H) [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+  [LinearMap.CompatibleSMul E E 𝕜 𝕜']
+
+variable (𝕜)
+
+end ModelWithCorners
+
+namespace TauCeti
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {x : M}
+
+variable (𝕜)
+
+variable [LinearMap.CompatibleSMul E E 𝕜 𝕜'] [IsManifold 𝓘(𝕜', E) 1 M]
+
+end TauCeti
+
+namespace MDifferentiableAt
+
+variable (R : Type*) {A : Type*}
+  [NontriviallyNormedField R] [NontriviallyNormedField A] [Algebra R A]
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace A E] [NormedSpace R E]
+  [IsScalarTower R A E] {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace A F] [NormedSpace R F]
+  [IsScalarTower R A F] {N : Type*} [TopologicalSpace N] [ChartedSpace F N]
+
+/-- At a point where `f` is differentiable over the larger field `A`, its derivatives for the self
+models over `R` and over `A` agree on every vector of `E`. For instance, the real derivative of a
+holomorphic map between complex manifolds charted by complex vector spaces is its complex
+derivative. -/
+theorem mfderiv_modelWithCornersSelf_restrictScalars_apply {f : M → N} {x : M}
+    (hf : MDifferentiableAt 𝓘(A, E) 𝓘(A, F) f x) (v : E) :
+    mfderiv 𝓘(R, E) 𝓘(R, F) f x v = mfderiv 𝓘(A, E) 𝓘(A, F) f x v := by
+  have h := DFunLike.congr_fun (hf.mfderiv_restrictScalars R) v
+  rw [modelWithCornersSelf_restrictScalars, modelWithCornersSelf_restrictScalars] at h
+  exact h.trans (ContinuousLinearMap.restrictScalarsTangent_apply _ _)
+
+end MDifferentiableAt

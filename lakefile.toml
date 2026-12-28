@@ -1,0 +1,60 @@
+name = "complex_geometry_foundation"
+version = "0.1.0"
+defaultTargets = ["ComplexGeometry"]
+
+[leanOptions]
+autoImplicit = false
+warn.sorry = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "ComplexGeometry"
+
+# Source subsets. See vendor/README.md for the revision and regeneration procedure.
+[[lean_lib]]
+name = "PaperLib"
+globs = ["PaperLib.+"]
+srcDir = "vendor"
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3}
+
+[[lean_lib]]
+name = "TauCeti"
+globs = ["TauCeti.+"]
+srcDir = "vendor"
+leanOptions = {autoImplicit = true}
+
+[[lean_lib]]
+name = "CompactSections"
+srcDir = "vendor"
+
+[[lean_lib]]
+name = "ANNS"
+globs = ["ANNS.+"]
+srcDir = "vendor"
+
+[[lean_lib]]
+name = "SeveralComplexVariables"
+globs = ["SeveralComplexVariables.+"]
+srcDir = "vendor"
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "ComplexAnalysis"
+globs = ["ComplexAnalysis.+"]
+srcDir = "vendor"
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "ToMathlib"
+globs = ["ToMathlib.+"]
+srcDir = "vendor"
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "Oka"
+globs = ["Oka.+"]
+srcDir = "vendor"

@@ -1,0 +1,249 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Geometry/Manifold/DifferentialForm/ExtDeriv.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
+public import TauCeti.Analysis.Calculus.DifferentialForm.Const
+public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Basic
+public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+public import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import TauCeti.Topology.Algebra.Module.Alternating.Basic
+public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+
+/-!
+# The exterior derivative of differential forms on manifolds
+
+A rough form `φ : RoughForm I M F k` with values in a fixed normed space is read in the
+preferred extended chart at `x₀` as the flat form `φ.inChartAt x₀ : E → E [⋀^Fin k]→L[ℝ] F`:
+its pullback along `(extChartAt I x₀).symm`, with derivatives taken within `range I`. The
+exterior derivative `mextDerivWithin φ s x` is Mathlib's flat exterior derivative
+`extDerivWithin` of the coordinate expression in the chart at `x` itself, taken within
+`(extChartAt I x).symm ⁻¹' s ∩ range I` at the chart point of `x`; tangent vectors at `x` are
+read in that same chart. `mextDeriv φ` is the version on the whole manifold. This is the
+construction of Mathlib's manifold Lie bracket `VectorField.mlieBracketWithin`, transposed to
+forms. Like `mfderiv`, both are total, with junk values where the form is not differentiable;
+the real hypotheses are carried by the theorems. Working within `range I` makes the
+definition meaningful at boundary and corner points.
+
+The file proves the basic calculus of this operator: locality in the set and in the form,
+additivity and homogeneity, agreement with Mathlib's `extDerivWithin` over the model space
+`𝓘(ℝ, E)`, and the identification of the exterior derivative of the `0`-form of a function with
+the manifold derivative `mvfderivWithin` of the function. Consequently the `0`-form of a
+differentiable function is closed exactly when the function is locally constant.
+
+## Main declarations
+
+* `TauCeti.RoughForm.inChartAt`: the coordinate expression of a rough form in a chart.
+* `TauCeti.mextDerivWithin`, `TauCeti.mextDeriv`: the exterior derivative of a rough form.
+* `TauCeti.mextDerivWithin_congr_of_eventuallyEq`, `TauCeti.mextDerivWithin_congr_set`: locality.
+* `TauCeti.mextDerivWithin_add`, `TauCeti.mextDerivWithin_smul`: linearity.
+* `TauCeti.mextDerivWithin_eq_extDerivWithin`, `TauCeti.mextDeriv_eq_extDeriv`: over the model
+  space, the manifold exterior derivative is the flat one.
+* `TauCeti.mextDerivWithin_ofFunction`, `TauCeti.mextDeriv_ofFunction`,
+  `TauCeti.mextDeriv_ofFunction_apply`: the exterior derivative of a function is its manifold
+  derivative.
+* `TauCeti.mextDeriv_ofFunction_continuousLinearMap`: on the model space, the exterior
+  derivative of a continuous linear map is the associated constant `1`-form.
+* `TauCeti.mextDeriv_ofFunction_eq_zero_iff`: the `0`-form of a differentiable function is closed
+  exactly when the function is locally constant.
+* `TauCeti.mextDeriv_ofFunction_snd_apply`: the differential of the second coordinate of `M × F`
+  reads the second coordinate of a tangent vector.
+* `TauCeti.mextDeriv_eq_zero_of_finrank_le`: on a manifold of dimension at most `k`, the exterior
+  derivative of every `k`-form vanishes.
+
+## References
+
+* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer, 2013, Chapter 14.
+-/
+
+public section
+
+noncomputable section
+
+open Set Filter
+open scoped Manifold Topology
+
+namespace TauCeti
+
+variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
+
+/-! ### The coordinate expression of a form in a chart -/
+
+namespace RoughForm
+
+/-- The coordinate expression of a rough form in the preferred extended chart at `x₀`: its
+pullback along `(extChartAt I x₀).symm`, with the derivative taken within `range I`. At a
+chart coordinate `z`, tangent vectors at `(extChartAt I x₀).symm z` are thus fed to the form in
+the coordinates of the chart at `x₀`. Outside the chart target the value is junk. -/
+def inChartAt (φ : RoughForm I M F k) (x₀ : M) : E → E [⋀^Fin k]→L[ℝ] F :=
+  bundleMpullbackWithin 𝓘(ℝ, E) I (extChartAt I x₀).symm (range I) φ
+
+theorem inChartAt_apply (φ : RoughForm I M F k) (x₀ : M) (z : E) (v : Fin k → E) :
+    φ.inChartAt x₀ z v =
+      φ ((extChartAt I x₀).symm z)
+        (fun i ↦ mfderivWithin 𝓘(ℝ, E) I (extChartAt I x₀).symm (range I) z (v i)) :=
+  bundleMpullbackWithin_apply _ _ φ z v
+
+@[simp]
+theorem inChartAt_zero (x₀ : M) : (0 : RoughForm I M F k).inChartAt x₀ = 0 :=
+  bundleMpullbackWithin_zero _ _
+
+@[simp]
+theorem inChartAt_add (φ η : RoughForm I M F k) (x₀ : M) :
+    (φ + η).inChartAt x₀ = φ.inChartAt x₀ + η.inChartAt x₀ :=
+  bundleMpullbackWithin_add _ _ φ η
+
+/-- The coordinate expression commutes with scalar multiplication of the coefficients, by any
+scalars acting continuously on the coefficient space and commuting with the real action. -/
+@[simp]
+theorem inChartAt_smul {S : Type*} [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F]
+    [SMulCommClass ℝ S F] (c : S) (φ : RoughForm I M F k) (x₀ : M) :
+    (c • φ).inChartAt x₀ = c • φ.inChartAt x₀ :=
+  bundleMpullbackWithin_smul _ _ c φ
+
+/-- Scalar localization of a form multiplies its coordinate expression by the pulled-back scalar. -/
+theorem inChartAt_fun_smul (f : M → ℝ) (φ : RoughForm I M F k) (α : M) (y : E) :
+    inChartAt (I := I) (fun x ↦ f x • φ x) α y =
+      f ((extChartAt I α).symm y) • φ.inChartAt α y := by
+  ext v
+  simp only [inChartAt_apply, smul_apply]
+
+/-- At the centre of its own chart, the coordinate expression of a form is its value there. -/
+theorem inChartAt_extChartAt_self [IsManifold I 1 M] (φ : RoughForm I M F k) (x : M) :
+    φ.inChartAt x (extChartAt I x x) = φ x := by
+  ext v
+  rw [inChartAt_apply, mfderivWithin_range_extChartAt_symm, extChartAt_to_inv]
+  rfl
+
+end RoughForm
+
+/-! ### The exterior derivative -/
+
+/-- The exterior derivative of a rough form within a set `s`, at a point `x`: the flat exterior
+derivative of the coordinate expression of the form in the chart at `x`, within
+`(extChartAt I x).symm ⁻¹' s ∩ range I` at the chart point of `x`. Tangent vectors at `x` are
+read in the chart at `x`. Total, with junk values where the form is not differentiable. -/
+def mextDerivWithin (φ : RoughForm I M F k) (s : Set M) (x : M) :
+    TangentSpace I x [⋀^Fin (k + 1)]→L[ℝ] F :=
+  extDerivWithin (E := E) (φ.inChartAt x) ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x)
+
+/-- The exterior derivative of a rough form. -/
+def mextDeriv (φ : RoughForm I M F k) : RoughForm I M F (k + 1) :=
+  fun x ↦ mextDerivWithin φ univ x
+
+variable {φ η : RoughForm I M F k} {s t : Set M} {x : M}
+
+theorem mextDerivWithin_def (φ : RoughForm I M F k) (s : Set M) (x : M) :
+    mextDerivWithin φ s x =
+      extDerivWithin (E := E) (φ.inChartAt x) ((extChartAt I x).symm ⁻¹' s ∩ range I)
+        (extChartAt I x x) := (rfl)
+
+@[simp]
+theorem mextDerivWithin_univ (φ : RoughForm I M F k) :
+    mextDerivWithin φ univ = mextDeriv φ := (rfl)
+
+theorem mextDeriv_def (φ : RoughForm I M F k) (x : M) :
+    mextDeriv φ x = extDerivWithin (E := E) (φ.inChartAt x) (range I) (extChartAt I x x) := by
+  rw [← mextDerivWithin_univ, mextDerivWithin_def, preimage_univ, univ_inter]
+
+/-- For a boundaryless model, the exterior derivative of a rough form at `x` is the flat exterior
+derivative of its coordinate expression in the chart at `x`. -/
+theorem mextDeriv_eq_extDeriv_inChartAt [I.Boundaryless] (φ : RoughForm I M F k) (x : M) :
+    mextDeriv φ x = extDeriv (E := E) (φ.inChartAt x) (extChartAt I x x) := by
+  rw [mextDeriv_def, I.range_eq_univ, extDerivWithin_univ]
+
+/-! ### Locality -/
+
+/-- The exterior derivative within a set only depends on the form near the point within the
+set, and at the point. -/
+theorem mextDerivWithin_congr_of_eventuallyEq (h : ∀ᶠ y in 𝓝[s] x, φ y = η y)
+    (hx : φ x = η x) :
+    mextDerivWithin φ s x = mextDerivWithin η s x := by
+  rw [mextDerivWithin_def, mextDerivWithin_def]
+  apply Filter.EventuallyEq.extDerivWithin_eq
+  · apply nhdsWithin_mono _ inter_subset_left
+    filter_upwards [(continuousAt_extChartAt_symm x).continuousWithinAt.preimage_mem_nhdsWithin''
+      h (by simp)] with z hz
+    ext v
+    simp only [RoughForm.inChartAt_apply]
+    rw [hz]
+  -- at the chart point, `(extChartAt I x).symm (extChartAt I x x) = x`
+  · ext v
+    simp only [RoughForm.inChartAt_apply]
+    rw [show φ ((extChartAt I x).symm (extChartAt I x x)) =
+        η ((extChartAt I x).symm (extChartAt I x x)) by rw [extChartAt_to_inv]; exact hx]
+
+/-- The exterior derivative only depends on the germ of the form. -/
+theorem mextDeriv_congr_of_eventuallyEq (h : ∀ᶠ y in 𝓝 x, φ y = η y) :
+    mextDeriv φ x = mextDeriv η x := by
+  rw [← mextDerivWithin_univ, ← mextDerivWithin_univ]
+  exact mextDerivWithin_congr_of_eventuallyEq (h.filter_mono nhdsWithin_le_nhds) h.self_of_nhds
+
+/-! ### Linearity -/
+
+@[simp]
+theorem mextDerivWithin_zero (s : Set M) (x : M) :
+    mextDerivWithin (0 : RoughForm I M F k) s x = 0 := by
+  rw [mextDerivWithin_def, RoughForm.inChartAt_zero]
+  exact congrFun (ContinuousAlternatingMap.extDerivWithin_const 0 _) _
+
+@[simp]
+theorem mextDeriv_zero : mextDeriv (0 : RoughForm I M F k) = 0 :=
+  funext fun x ↦ mextDerivWithin_zero univ x
+
+/-- The exterior derivative is additive on forms whose coordinate expressions in the chart at the
+point are differentiable there. -/
+theorem mextDerivWithin_add (hs : UniqueMDiffWithinAt I s x)
+    (hφ : DifferentiableWithinAt ℝ (φ.inChartAt x) ((extChartAt I x).symm ⁻¹' s ∩ range I)
+      (extChartAt I x x))
+    (hη : DifferentiableWithinAt ℝ (η.inChartAt x) ((extChartAt I x).symm ⁻¹' s ∩ range I)
+      (extChartAt I x x)) :
+    mextDerivWithin (φ + η) s x = mextDerivWithin φ s x + mextDerivWithin η s x := by
+  rw [mextDerivWithin_def, RoughForm.inChartAt_add]
+  exact extDerivWithin_add hs hφ hη
+
+/-- The exterior derivative is additive on forms whose coordinate expressions in the chart at the
+point are differentiable within `range I` there. -/
+theorem mextDeriv_add
+    (hφ : DifferentiableWithinAt ℝ (φ.inChartAt x) (range I) (extChartAt I x x))
+    (hη : DifferentiableWithinAt ℝ (η.inChartAt x) (range I) (extChartAt I x x)) :
+    mextDeriv (φ + η) x = mextDeriv φ x + mextDeriv η x := by
+  simp only [← mextDerivWithin_univ]
+  exact mextDerivWithin_add (uniqueMDiffWithinAt_univ I) (by simpa using hφ) (by simpa using hη)
+
+/-- The exterior derivative commutes with scalar multiplication of the coefficients wherever
+derivatives within the set are unique; no differentiability of the form is needed. The scalars
+are those of a division semiring acting continuously on the coefficient space and commuting with
+the real action, such as `ℝ` itself or `ℂ` on complex coefficients. -/
+@[simp]
+theorem mextDerivWithin_smul {R : Type*} [DivisionSemiring R] [Module R F]
+    [SMulCommClass ℝ R F] [ContinuousConstSMul R F] (c : R) (hs : UniqueMDiffWithinAt I s x) :
+    mextDerivWithin (c • φ) s x = c • mextDerivWithin φ s x := by
+  rw [mextDerivWithin_def, RoughForm.inChartAt_smul]
+  exact extDerivWithin_smul_field c _ hs
+
+/-- The exterior derivative commutes with scalar multiplication of the coefficients by a
+division semiring acting continuously and commuting with the real action. -/
+@[simp]
+theorem mextDeriv_smul {R : Type*} [DivisionSemiring R] [Module R F]
+    [SMulCommClass ℝ R F] [ContinuousConstSMul R F] (c : R) (φ : RoughForm I M F k) :
+    mextDeriv (c • φ) = c • mextDeriv φ :=
+  funext fun _ ↦ mextDerivWithin_smul c (uniqueMDiffWithinAt_univ I)
+
+/-! ### The model space -/
+
+/-! ### Functions -/
+
+/-! ### Forms of top degree -/
+
+end TauCeti

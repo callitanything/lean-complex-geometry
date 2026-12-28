@@ -1,0 +1,238 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/MeasureTheory/Function/Holder.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+import Mathlib.Analysis.InnerProductSpace.Continuous
+public import Mathlib.Algebra.Order.Module.PositiveLinearMap
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+
+/-!
+# Hölder estimates for pointwise pairings
+
+Consequences of Mathlib's Hölder estimates for the pairings used in duality and weak
+integration-by-parts arguments:
+
+* `MeasureTheory.MemLp.integrable_apply`: evaluating an `L^p` function with values in continuous
+  linear maps `V →L[𝕜] W` on a `V`-valued `L^q` function, for Hölder conjugate exponents, gives
+  an integrable function. This supplies the integrability needed to split integrals in weak
+  integration-by-parts formulas. It specializes Mathlib's bilinear Hölder estimate
+  `ContinuousLinearMap.memLp_of_bilin` to evaluation.
+* `MeasureTheory.eLpNorm_clm_apply_le`: Hölder's inequality
+  `‖x ↦ f x (g x)‖_{Lᶜ} ≤ ‖f‖_{Lᵃ} ‖g‖_{Lᵇ}` for evaluation, and
+  `MeasureTheory.eLpNorm_clm_apply_const_le`, evaluation at a fixed vector.
+* `MeasureTheory.MemLp.clm_comp`: the pointwise composition of fields of continuous linear maps in
+  `Lᵖ` and `L^q` lies in `L^r` for a Hölder triple `(p, q, r)`; in particular two `L^∞` fields
+  compose to an `L^∞` field.
+* `MeasureTheory.MemLp.integrable_bilinear_apply`: more generally, an essentially bounded field of
+  continuous bilinear maps applied to an `L^p` function and an `L^q` function is integrable.
+* `MeasureTheory.MemLp.integrable_inner_of_holderConjugate`: Hölder's inequality makes the
+  pointwise inner product `⟪h, g⟫` of `h ∈ L^q` and `g ∈ L^{q'}` integrable.
+* `MeasureTheory.MemLp.integrable_inner_apply_mul_inner_apply`: a product `⟪a, A v⟫ ⟪b, B w⟫` of
+  matrix coefficients of operator fields `A ∈ Lᵖ` and `B ∈ L^q` with Hölder conjugate exponents is
+  integrable.
+* `ContinuousLinearMap.lpPairing_mul_eq_integral`: the Hölder pairing
+  `ContinuousLinearMap.lpPairing` of the multiplication of a complete normed algebra is the
+  integral of the product.
+* `ContinuousLinearMap.integrableOn_of_bilin_of_continuousOn_of_ae_mem`: a continuous bilinear
+  pairing of a function integrable on a set `s` with a function continuous on a compact set `K` of
+  full measure for `μ.restrict s` is integrable on `s`.
+* `ContinuousLinearMap.integrable_of_bilin_of_continuousOn`: a continuous bilinear pairing of a
+  function integrable on a compact set `K` and vanishing almost everywhere off `K` with a function
+  continuous on `K` is integrable.
+* `ContinuousLinearMap.norm_holder_le`: Hölder's inequality `‖B.holder r f g‖ ≤ ‖f‖ * ‖g‖` for a
+  bilinear map `B` with `‖B x y‖ ≤ ‖x‖ * ‖y‖`.
+* `TauCeti.enorm_integral_smul_le`: Hölder's inequality `‖∫ a • f‖ ≤ ‖a‖_p ‖f‖_q` for the
+  Bochner integral of a pointwise scalar multiple, for any boundedly acting scalars, and
+  `TauCeti.enorm_integral_clm_apply_le`: `‖∫ x, f x (g x) ∂μ‖ₑ ≤ eLpNorm f p μ * eLpNorm g q μ`
+  for a field `f` of continuous linear maps, which bounds the integral pairing of dual-valued with
+  vector-valued functions.
+* `TauCeti.eNorm_integral_smul_sub_integral_smul_le`: against an integrable weight, the integrals
+  of two products `a • b` and `f • g` of `L^∞` functions differ by at most
+  `‖b‖_∞ ∫ |ψ| ‖a - f‖ + ‖f‖_∞ ∫ |ψ| ‖b - g‖`.
+* `MeasureTheory.AEStronglyMeasurable.eLpNorm_le_mul_eLpNorm_mul_eLpNorm_of_ae_eNorm_le`:
+  Hölder's inequality `‖h‖_r ≤ c ‖f‖_p ‖g‖_q` for a function `h` with `‖h‖ ≤ c ‖f‖ ‖g‖` almost
+  everywhere.
+* `TauCeti.lintegral_enorm_mul_enorm_le`: Hölder's inequality `∫ ‖f‖ ‖g‖ ≤ ‖f‖_p ‖g‖_q` for
+  the lower integral of a product of norms, for `1/p + 1/q = 1`.
+* `TauCeti.lintegral_enorm_mul_enorm_mul_enorm_le`, its Bochner form
+  `TauCeti.integral_norm_mul_norm_mul_norm_le` and
+  `MeasureTheory.MemLp.integrable_norm_mul_norm_mul_norm`: Hölder's inequality in three factors,
+  `∫ |w| |g| |f| ≤ ‖w‖_p ‖g‖_r ‖f‖_q` for `1/p + 1/q = 1/s` and `1/r + 1/s = 1`, and the resulting
+  integrability; `TauCeti.integrable_const_add_norm_mul_norm_mul_norm`: `(C + ‖d‖) ‖g‖ ‖f‖` is
+  integrable for `d ∈ Lᵖ`, `g ∈ L²` and `f ∈ L² ∩ L^q` with `1/p + 1/q = 1/2`.
+* `TauCeti.norm_integral_inner_apply_le_of_holderTriple`: Hölder's inequality
+  `|∫ ⟪U(x) u(x), v(x)⟫| ≤ ‖v‖_p ‖U‖₂ ‖u‖_s` for `1/p + 1/s = 1/2`, which bounds convective
+  integrands.
+* `MeasureTheory.Lp.sum_smul` and `MeasureTheory.Lp.smul_sum`: the heterogeneous scalar
+  multiplication `Lᵖ × L^q → Lʳ` distributes over finite sums in each factor.
+* `MeasureTheory.Lp.lpSMul_comm`, `MeasureTheory.Lp.lpSMulₗ`, `MeasureTheory.Lp.tendsto_lpSMul`,
+  and `MeasureTheory.Lp.continuous_lpSMul`: commutativity over a commutative normed ring, bilinear
+  map packaging, and joint continuity of heterogeneous `Lp` scalar multiplication.
+* `MeasureTheory.MemLp.toLp_smul_toLp`: the product of the classes of `f` and `g` is the class of
+  `f • g`; `MeasureTheory.Lp.one_smul`: the constant one of `L^∞` acts trivially.
+* `TauCeti.bochnerDualMap`: the integral pairing `L^q(μ; X⋆) →L[𝕜] (Lᵖ(μ; X))⋆`,
+  `g ↦ (f ↦ ∫ g s (f s) dμ)`, of Bochner spaces for Hölder conjugate exponents, as Mathlib's
+  `ContinuousLinearMap.lpPairing` of the evaluation map. It is a contraction
+  (`TauCeti.norm_bochnerDualMap_apply_le`), its value is the integral of any almost everywhere
+  equal representatives (`TauCeti.bochnerDualMap_apply_of_ae_eq`), and it is natural in the
+  target (`ContinuousLinearMap.bochnerDualMap_apply_compLp`). Its isometry and norming properties
+  are in `TauCeti.MeasureTheory.Function.Lp.BochnerDual`.
+* `MeasureTheory.Lp.smul_eq_smul_of_ae_eq`: products of almost everywhere equal factors agree,
+  even across different Hölder triples with the same target exponent. For different target
+  exponents they agree almost everywhere (`MeasureTheory.Lp.smul_ae_eq_smul_of_ae_eq`).
+-/
+
+public section
+
+open Filter
+open scoped ENNReal Topology
+
+namespace MeasureTheory.MemLp
+
+variable {α 𝕜 : Type*} [MeasurableSpace α] [NontriviallyNormedField 𝕜] {μ : Measure α}
+  {p q : ℝ≥0∞} [p.HolderConjugate q]
+
+section Evaluation
+
+variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W]
+  [NormedSpace 𝕜 W] {f : α → V →L[𝕜] W} {g : α → V}
+
+end Evaluation
+
+section Composition
+
+variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+
+end Composition
+
+section Bilinear
+
+variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G] {B : α → E →L[𝕜] F →L[𝕜] G}
+  {f : α → E} {g : α → F}
+
+end Bilinear
+
+end MeasureTheory.MemLp
+
+namespace MeasureTheory
+
+open scoped InnerProductSpace
+
+variable {α 𝕜 H : Type*} [MeasurableSpace α] [RCLike 𝕜] [NormedAddCommGroup H]
+  [InnerProductSpace 𝕜 H] {μ : Measure α}
+
+end MeasureTheory
+
+namespace ContinuousLinearMap
+
+open MeasureTheory
+
+variable {α 𝕜 R : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing R] [NormedSpace 𝕜 R]
+  [IsScalarTower 𝕜 R R] [SMulCommClass 𝕜 R R] [NormedSpace ℝ R] [SMulCommClass ℝ 𝕜 R]
+  [CompleteSpace R] {mα : MeasurableSpace α} {μ : Measure α} {q q' : ℝ≥0∞} [Fact (1 ≤ q)]
+  [Fact (1 ≤ q')] [q.HolderConjugate q']
+
+end ContinuousLinearMap
+
+namespace ContinuousLinearMap
+
+open MeasureTheory
+
+end ContinuousLinearMap
+
+namespace ContinuousLinearMap
+
+open MeasureTheory
+
+variable {α 𝕜 E F G : Type*} [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedAddCommGroup F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] [NormedSpace 𝕜 G] {μ : Measure α}
+
+/-- A continuous bilinear pairing of a function integrable on a set `s` with a function continuous
+on a compact set `K` of full measure for `μ.restrict s` (that is, `∀ᵐ x ∂μ.restrict s, x ∈ K`) is
+integrable on `s`. Neither `s` nor `K` needs to be measurable. -/
+theorem integrableOn_of_bilin_of_continuousOn_of_ae_mem (B : E →L[𝕜] F →L[𝕜] G) {f : α → E}
+    {g : α → F} {s K : Set α} (hf : IntegrableOn f s μ) (hg : ContinuousOn g K)
+    (hK : IsCompact K) (hsK : ∀ᵐ x ∂μ.restrict s, x ∈ K) :
+    IntegrableOn (fun x ↦ B (f x) (g x)) s μ := by
+  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hg
+  -- `K` need not be measurable, so measure `g` on a measurable `T ⊆ K` of full measure.
+  obtain ⟨T, hTae, hTm, hTK⟩ := hsK.exists_measurable_mem
+  have hgT : AEStronglyMeasurable g ((μ.restrict s).restrict T) :=
+    (hg.aestronglyMeasurable_of_subset_isCompact hK hTm hTK).mono_measure
+      (Measure.restrict_mono subset_rfl Measure.restrict_le_self)
+  rw [Measure.restrict_eq_self_of_ae_mem hTae] at hgT
+  exact B.integrable_of_bilin_of_bdd_right C hf hgT (hsK.mono fun x hx ↦ hC x hx)
+
+/-- A continuous bilinear pairing of a function integrable on a compact set `K` and vanishing
+almost everywhere off `K` with a function continuous on `K` is integrable. The domain need not be
+Hausdorff, and `K` need not be measurable. -/
+theorem integrable_of_bilin_of_continuousOn (B : E →L[𝕜] F →L[𝕜] G) {f : α → E} {K : Set α}
+    (hf : IntegrableOn f K μ) (hK : IsCompact K) (hfK : ∀ᵐ x ∂μ, x ∉ K → f x = 0) {g : α → F}
+    (hg : ContinuousOn g K) : Integrable (fun x => B (f x) (g x)) μ := by
+  have hfi := hf.integrable_of_ae_notMem_eq_zero hfK
+  -- `K` need not be measurable, so integrate over the support of `f` instead: it is
+  -- null-measurable, and almost all of it lies in `K`.
+  refine (B.integrableOn_of_bilin_of_continuousOn_of_ae_mem (s := Function.support f)
+    hfi.integrableOn hg hK ?_).integrable_of_forall_notMem_eq_zero fun x hx ↦ ?_
+  · filter_upwards [ae_restrict_mem₀ hfi.aestronglyMeasurable.nullMeasurableSet_support,
+      ae_restrict_of_ae hfK] with x hx hxK
+    exact by_contra fun h ↦ Function.mem_support.mp hx (hxK h)
+  · simp [Function.notMem_support.mp hx]
+
+end ContinuousLinearMap
+
+namespace ContinuousLinearMap
+
+open MeasureTheory
+
+end ContinuousLinearMap
+
+namespace MeasureTheory.Lp
+
+variable {α ι 𝕜 E : Type*} {mα : MeasurableSpace α} {μ : Measure α} {p q r : ℝ≥0∞}
+  [p.HolderTriple q r] [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
+
+end MeasureTheory.Lp
+
+namespace MeasureTheory.AEStronglyMeasurable
+
+end MeasureTheory.AEStronglyMeasurable
+
+namespace TauCeti
+
+open MeasureTheory
+
+section Pairing
+
+variable {𝕜 S X : Type*} [NontriviallyNormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
+  [CompleteSpace 𝕜] [MeasurableSpace S] {μ : Measure S}
+  [NormedAddCommGroup X] [NormedSpace 𝕜 X] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
+  [q.HolderConjugate p]
+
+end Pairing
+
+end TauCeti
+
+namespace ContinuousLinearMap
+
+open MeasureTheory TauCeti
+
+variable {𝕜 S X Y : Type*} [NontriviallyNormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
+  [CompleteSpace 𝕜] [MeasurableSpace S] {μ : Measure S}
+  [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
+  {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [q.HolderConjugate p]
+
+end ContinuousLinearMap

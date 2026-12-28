@@ -1,0 +1,681 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/AlgebraicTopology/Singular/Relative.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+public import Mathlib.Topology.Category.TopCat.EpiMono
+public import Mathlib.Topology.Category.TopPair
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
+public import TauCeti.AlgebraicTopology.SimplicialSet.Restrict
+public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+public import TauCeti.AlgebraicTopology.Singular.Basic
+public import TauCeti.Topology.Category.TopCat.Subspace
+public import TauCeti.Topology.Category.TopCat.Opens
+public import TauCeti.Topology.Category.TopPair
+
+/-!
+# Relative singular chains
+
+This file sends a topological pair to the corresponding pair of singular simplicial sets and
+defines its relative singular chain complex.  The complex is the cokernel of the inclusion of the
+singular chains of the subspace into those of the ambient space.  In an abelian coefficient
+category this gives the short exact sequence of chain complexes used to construct the connecting
+morphisms in relative singular homology.  For any preadditive coefficient category with
+coproducts, the relative singular chain complex is identified with the cokernel of that inclusion
+(`TopPair.cokernelSingularChainComplexIso`), and this identification commutes with maps of pairs
+(`TopPair.cokernelSingularChainComplexIso_naturality`).  A simplex of the singular pair restricted
+to a subcomplex of the ambient simplicial set comes from the subspace exactly when its image lies
+in the subspace (`TopPair.mem_range_restrict_hom_app_iff`).
+
+The quotient map on zeroth homology is an epimorphism already for preadditive coefficients with
+coproducts and homology. Degree equalities induce canonical isomorphisms on relative homology
+(`TopPair.singularHomologyCongrDegreeIso`). The relative singular chains are additive in the
+coefficient object (the `Functor.Additive` instance on `TopPair.singularChainComplexFunctor`).
+
+In abelian coefficients, the long exact sequence of a pair gives five lemmas comparing maps of
+pairs: on relative homology (`TopPair.isIso_singularHomologyMap_of_isIso`) and on the homology of
+the ambient spaces when the relative homology vanishes (`TopPair.isIso_homologyMap_fst_of_isZero`).
+The five lemma for the ambient spaces, `TopPair.isIso_homologyMap_fst_of_isIso`, is the case of
+the zero objects of its form modulo a Serre class, in
+`TauCeti.AlgebraicTopology.Singular.SerreClass`.
+
+A morphism of coefficients `φ : R ⟶ R'` induces maps of relative singular homology
+(`TopPair.singularHomologyCoefficientMap`), compatible with the maps induced by maps of pairs and
+with the connecting morphisms (`TopPair.singularHomologyδ_coefficient_naturality`).
+
+The construction follows the quotient-chain presentation in Eilenberg--Steenrod, *Foundations of
+Algebraic Topology*, Chapters I--III, and is implemented using Mathlib's `SSetPair` relative-chain
+functor.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open Simplicial CategoryTheory Limits TopologicalSpace
+
+universe w v u
+
+namespace TopPair
+
+/-- The inclusion of the subspace of a topological pair is a monomorphism, since an embedding is
+injective. -/
+instance (P : TopPair.{w}) : Mono P.map :=
+  (TopCat.mono_iff_injective _).mpr P.isEmbedding_map.injective
+
+/-- An embedding of topological spaces induces a monomorphism of singular simplicial sets. -/
+instance (P : TopPair.{w}) : Mono (TopCat.toSSet.map P.map) := Functor.map_mono _ _
+
+/-- The singular simplicial-set pair associated to a topological pair. -/
+def toSSetPair : TopPair.{w} ⥤ SSetPair.{w} :=
+  MorphismProperty.Comma.lift
+    (MorphismProperty.Arrow.forget TopCat.isEmbedding ⊤ ⊤ ⋙ TopCat.toSSet.mapArrow)
+    (fun P ↦ inferInstanceAs (Mono (TopCat.toSSet.map P.map)))
+    (fun _ ↦ trivial) (fun _ ↦ trivial)
+
+@[simp]
+lemma toSSetPair_obj_left (P : TopPair.{w}) :
+    (toSSetPair.obj P).left = TopCat.toSSet.obj P.snd := rfl
+
+@[simp]
+lemma toSSetPair_obj_right (P : TopPair.{w}) :
+    (toSSetPair.obj P).right = TopCat.toSSet.obj P.fst := rfl
+
+@[simp]
+lemma toSSetPair_obj_hom (P : TopPair.{w}) :
+    (toSSetPair.obj P).hom = TopCat.toSSet.map P.map := rfl
+
+@[simp]
+lemma toSSetPair_map_left {P P' : TopPair.{w}} (f : P ⟶ P') :
+    (toSSetPair.map f).left = TopCat.toSSet.map (Hom.snd f) := rfl
+
+@[simp]
+lemma toSSetPair_map_right {P P' : TopPair.{w}} (f : P ⟶ P') :
+    (toSSetPair.map f).right = TopCat.toSSet.map (Hom.fst f) := rfl
+
+/-- A simplex of the singular pair of `P` restricted to a subcomplex `S` comes from the subspace
+exactly when its image lies in the subspace. -/
+lemma mem_range_restrict_hom_app_iff (P : TopPair.{w}) (S : (toSSetPair.obj P).right.Subcomplex)
+    {n : SimplexCategoryᵒᵖ} (x : ((toSSetPair.obj P).restrict S).right.obj n) :
+    x ∈ Set.range (((toSSetPair.obj P).restrict S).hom.app n) ↔
+      Set.range (P.fst.toSSetObjEquiv n x.val) ⊆ Set.range P.map :=
+  (SSetPair.mem_range_restrict_hom_app_iff _ _ x).trans
+    (P.isEmbedding_map.isInducing.mem_range_toSSet_map_app_iff n x.val)
+
+section ofInclusionMap
+
+variable {X : TopCat.{w}} {A₁ C₁ A₂ C₂ : Set X} (h₁ : C₁ ⊆ A₁) (h₂ : C₂ ⊆ A₂) (hA : A₁ ⊆ A₂)
+  (hg : ∀ x : A₁, (x : X) ∈ C₁ → (ContinuousMap.inclusion hA x : X) ∈ C₂)
+
+/-- On singular simplicial sets of subspaces, the map of pairs `(A₁, C₁) ⟶ (A₂, C₂)` induced by
+the inclusion `A₁ ⊆ A₂` is the map induced by the inclusion `C₁ ⊆ C₂`. -/
+lemma toSSetPair_map_ofInclusionMap_inclusion_left (hC : C₁ ⊆ C₂) :
+    (toSSetPair.map (ofInclusionMap h₁ h₂ (ContinuousMap.inclusion hA) hg)).left =
+      TopCat.toSSet.map (TopCat.ofHom (ContinuousMap.inclusion hC)) := by
+  rw [toSSetPair_map_left]
+  congr 1
+  ext x
+  exact Subtype.ext (ofInclusionMap_snd_apply _ _ x)
+
+/-- On the ambient singular simplicial sets, the map of pairs `(A₁, C₁) ⟶ (A₂, C₂)` induced by
+the inclusion `A₁ ⊆ A₂` is the map induced by that inclusion. -/
+lemma toSSetPair_map_ofInclusionMap_inclusion_right :
+    (toSSetPair.map (ofInclusionMap h₁ h₂ (ContinuousMap.inclusion hA) hg)).right =
+      TopCat.toSSet.map (TopCat.ofHom (ContinuousMap.inclusion hA)) := by
+  rw [toSSetPair_map_right]
+  congr 1
+  ext x
+  exact ofInclusionMap_fst_apply _ _ x
+
+/-- The map of pairs induced by an inclusion of subspaces is a monomorphism on the ambient
+singular simplicial sets. -/
+lemma mono_toSSetPair_map_ofInclusionMap_inclusion_right :
+    Mono (toSSetPair.map (ofInclusionMap h₁ h₂ (ContinuousMap.inclusion hA) hg)).right := by
+  rw [toSSetPair_map_ofInclusionMap_inclusion_right]
+  exact Functor.map_mono _ _
+
+end ofInclusionMap
+
+section ofInclusionMapRestrict
+
+variable {X Y : TopCat.{w}} (f : X ⟶ Y) {A₁ C₁ : Set X} {A₂ C₂ : Set Y} (h₁ : C₁ ⊆ A₁)
+  (h₂ : C₂ ⊆ A₂) (hfA : Set.MapsTo f A₁ A₂) (hfC : Set.MapsTo f C₁ C₂)
+
+/-- On the singular simplicial sets of the subspaces, the map of pairs `(A₁, C₁) ⟶ (A₂, C₂)`
+induced by the restriction of `f` is the map induced by the restriction of `f` to `C₁`. -/
+lemma toSSetPair_map_ofInclusionMap_restrict_left :
+    (toSSetPair.map (ofInclusionMap h₁ h₂ ⟨hfA.restrict, f.hom.continuous.restrict hfA⟩
+        fun _ hx ↦ hfC hx)).left =
+      TopCat.toSSet.map (TopCat.ofHom ⟨hfC.restrict, f.hom.continuous.restrict hfC⟩) := by
+  rw [toSSetPair_map_left]
+  congr 1
+  ext x
+  exact Subtype.ext (ofInclusionMap_snd_apply _ _ x)
+
+/-- On the ambient singular simplicial sets, the map of pairs `(A₁, C₁) ⟶ (A₂, C₂)` induced by
+the restriction of `f` is the map induced by that restriction. -/
+lemma toSSetPair_map_ofInclusionMap_restrict_right :
+    (toSSetPair.map (ofInclusionMap h₁ h₂ ⟨hfA.restrict, f.hom.continuous.restrict hfA⟩
+        fun _ hx ↦ hfC hx)).right =
+      TopCat.toSSet.map (TopCat.ofHom ⟨hfA.restrict, f.hom.continuous.restrict hfA⟩) := by
+  rw [toSSetPair_map_right]
+  congr 1
+  ext x
+  exact ofInclusionMap_fst_apply _ _ x
+
+end ofInclusionMapRestrict
+
+variable (C : Type u) [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
+
+/-- The relative singular chain complex functor on topological pairs. -/
+@[no_expose]
+noncomputable def singularChainComplexFunctor :
+    C ⥤ TopPair.{w} ⥤ ChainComplex C ℕ :=
+  SSetPair.chainComplexFunctor C ⋙
+    (Functor.whiskeringLeft _ _ _).obj toSSetPair
+
+variable {C} (P P' : TopPair.{w}) (f : P ⟶ P') (R : C)
+
+/-- Open inclusions induce monomorphisms of singular chains in each degree. -/
+instance _root_.TopCat.mono_chainComplexMap_inclusion'_f {X : TopCat.{w}} (U : Opens X)
+    (R : C) (q : ℕ) :
+    Mono ((SSet.chainComplexMap (TopCat.toSSet.map (Opens.inclusion' U)) R).f q) :=
+  inferInstanceAs (Mono ((SSet.chainComplexMap
+    (TopPair.toSSetPair.obj (TopPair.ofSubset (U : Set X))).hom R).f q))
+
+
+/-- The relative singular chain complex of a topological pair. -/
+noncomputable abbrev singularChainComplex : ChainComplex C ℕ :=
+  (toSSetPair.obj P).chainComplex R
+
+@[simp]
+lemma singularChainComplexFunctor_obj_obj :
+    ((singularChainComplexFunctor C).obj R).obj P = P.singularChainComplex R := by
+  rw [singularChainComplexFunctor.eq_def, singularChainComplex.eq_def,
+    SSetPair.chainComplex.eq_def, Functor.comp_obj, Functor.whiskeringLeft_obj_obj,
+    Functor.comp_obj]
+
+/-- The relative singular chain complex functor is the relative chain complex functor of the
+singular simplicial-set pair. -/
+lemma singularChainComplexFunctor_obj_eq_toSSetPair_comp :
+    (singularChainComplexFunctor C).obj R =
+      toSSetPair ⋙ (SSetPair.chainComplexFunctor C).obj R := by
+  rw [singularChainComplexFunctor.eq_def]
+  rfl
+
+variable {P P'} in
+/-- The chain map on relative singular chains induced by a map of topological pairs. -/
+noncomputable abbrev singularChainComplexMap :
+    P.singularChainComplex R ⟶ P'.singularChainComplex R :=
+  SSetPair.chainComplexMap (toSSetPair.map f) R
+
+variable {P P'} in
+/-- Relative singular chains send a composite of maps of pairs to the composite of the induced
+chain maps. -/
+@[reassoc]
+lemma singularChainComplexMap_comp {P'' : TopPair.{w}} (g : P' ⟶ P'') :
+    singularChainComplexMap (f ≫ g) R =
+      singularChainComplexMap f R ≫ singularChainComplexMap g R := by
+  simp only [singularChainComplexMap, SSetPair.chainComplexMap, Functor.map_comp]
+
+@[simp]
+lemma singularChainComplexFunctor_obj_map :
+    ((singularChainComplexFunctor C).obj R).map f =
+      eqToHom (singularChainComplexFunctor_obj_obj (C := C) P R) ≫
+        singularChainComplexMap f R ≫
+          eqToHom (singularChainComplexFunctor_obj_obj (C := C) P' R).symm := by
+  apply (conj_eqToHom_iff_heq _ _ (singularChainComplexFunctor_obj_obj (C := C) P R)
+    (singularChainComplexFunctor_obj_obj (C := C) P' R)).2
+  rw [singularChainComplexFunctor.eq_def, Functor.comp_obj,
+    Functor.whiskeringLeft_obj_obj, Functor.comp_map, singularChainComplexMap.eq_def]
+
+/-- The quotient map from ambient singular chains to relative singular chains. -/
+noncomputable abbrev singularChainComplexπ :
+    (toSSetPair.obj P).right.chainComplex R ⟶ P.singularChainComplex R :=
+  (toSSetPair.obj P).chainComplexπ R
+
+/-- The quotient map from ambient to relative singular chains is natural in maps of pairs. -/
+@[simp]
+lemma singularChainComplexπ_pair_naturality
+    {P Q : TopPair.{w}} (f : P ⟶ Q) (M : C) :
+    SSet.chainComplexMap (TopCat.toSSet.map (Hom.fst f)) M ≫
+        Q.singularChainComplexπ M =
+      P.singularChainComplexπ M ≫ singularChainComplexMap f M := by
+  have h : SSet.chainComplexMap (toSSetPair.map f).right M ≫
+      Q.singularChainComplexπ M =
+        P.singularChainComplexπ M ≫ singularChainComplexMap f M :=
+    ((SSetPair.chainComplexFunctorπ C).app M).naturality (toSSetPair.map f)
+  rwa [toSSetPair_map_right] at h
+
+/-- A map of pairs `(X, A) ⟶ (X, B)` given by the identity of `X` carries the quotient map to the
+relative singular chains of `(X, A)` to the quotient map to those of `(X, B)`. -/
+@[reassoc]
+lemma singularChainComplexπ_comp_singularChainComplexMap_of_fst_eq_id {X A B : TopCat.{w}}
+    {i : A ⟶ X} {j : B ⟶ X} {hi : Topology.IsEmbedding i} {hj : Topology.IsEmbedding j}
+    (f : TopPair.of i hi ⟶ TopPair.of j hj) (hf : Hom.fst f = 𝟙 X) :
+    (TopPair.of i hi).singularChainComplexπ R ≫ singularChainComplexMap f R =
+      (TopPair.of j hj).singularChainComplexπ R := by
+  rw [← singularChainComplexπ_pair_naturality, hf]
+  exact (congrArg (· ≫ _) ((TopCat.toSSet ⋙ (SSet.chainComplexFunctor C).obj R).map_id X)).trans
+    (Category.id_comp _)
+
+@[simp]
+lemma chainComplexMap_comp_singularChainComplexπ :
+    SSet.chainComplexMap (TopCat.toSSet.map P.map) R ≫ P.singularChainComplexπ R = 0 := by
+  rw [← toSSetPair_obj_hom]
+  exact (toSSetPair.obj P).chainComplex_condition R
+
+/-- A simplex lying in the subspace of a pair vanishes in relative singular chains. -/
+lemma ιChainComplex_comp_singularChainComplexπ_eq_zero {n : ℕ}
+    (σ : (TopCat.toSSet.obj P.fst) _⦋n⦌)
+    (hσ : Set.range (P.fst.toSSetObjEquiv _ σ) ⊆ Set.range P.map) :
+    (TopCat.toSSet.obj P.fst).ιChainComplex σ ≫ (P.singularChainComplexπ R).f n = 0 := by
+  obtain ⟨τ, hτ⟩ := (P.isEmbedding_map.isInducing.mem_range_toSSet_map_app_iff _ σ).2 hσ
+  -- The relative quotient source is the ambient singular chains after toSSetPair unfolds.
+  erw [← hτ, ← SSet.ι_chainComplexMap_f, Category.assoc, ← HomologicalComplex.comp_f,
+    chainComplexMap_comp_singularChainComplexπ, HomologicalComplex.zero_f, comp_zero]
+
+variable {P P'} in
+/-- A map of pairs `f : (X, A) ⟶ (X', A')` whose map of ambient spaces factors through the
+subspace `A'` induces the zero map on relative singular chains. -/
+lemma singularChainComplexMap_eq_zero_of_fac (g : P.fst ⟶ P'.snd) (hg : g ≫ P'.map = Hom.fst f) :
+    singularChainComplexMap f R = 0 := by
+  have h : SSet.chainComplexMap (TopCat.toSSet.map (Hom.fst f)) R =
+      SSet.chainComplexMap (TopCat.toSSet.map g) R ≫
+        SSet.chainComplexMap (TopCat.toSSet.map P'.map) R := by
+    rw [← hg, Functor.map_comp]
+    exact Functor.map_comp _ _ _
+  rw [← cancel_epi (P.singularChainComplexπ R), comp_zero,
+    ← singularChainComplexπ_pair_naturality, h]
+  -- `rw [Category.assoc]` fails here: the ambient chain complex of `P'` appears both as
+  -- `(toSSetPair.obj P').right.chainComplex R` and as `(TopCat.toSSet.obj P'.fst).chainComplex R`.
+  exact (Category.assoc _ _ _).trans
+    ((congrArg (_ ≫ ·) (chainComplexMap_comp_singularChainComplexπ P' R)).trans comp_zero)
+
+/-- The cokernel cofork presenting the relative singular chain complex as the quotient of the
+ambient singular chains by the subspace singular chains. -/
+noncomputable abbrev cokernelCoforkSingularChainComplex :
+    CokernelCofork (SSet.chainComplexMap (toSSetPair.obj P).hom R) :=
+  (toSSetPair.obj P).cokernelCoforkChainComplex R
+
+/-- The relative singular chain complex is the cokernel of the map from the singular chains of
+the subspace to those of the ambient space. -/
+@[no_expose]
+noncomputable def isColimitCokernelCoforkSingularChainComplex :
+    IsColimit (P.cokernelCoforkSingularChainComplex R) :=
+  (toSSetPair.obj P).isColimitCokernelCoforkChainComplex R
+
+/-- The chain complex sequence of a topological pair: subspace chains, ambient chains, and
+relative chains. -/
+noncomputable abbrev singularChainComplexShortComplex : ShortComplex (ChainComplex C ℕ) :=
+  (toSSetPair.obj P).chainComplexShortComplex R
+
+section
+
+variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
+  (P : TopPair.{w}) (R : A)
+
+/-- The singular chain sequence of a topological pair is short exact. -/
+lemma shortExact_singularChainComplexShortComplex :
+    (P.singularChainComplexShortComplex R).ShortExact :=
+  (toSSetPair.obj P).shortExact_chainComplexShortComplex R
+
+end
+
+section Homology
+
+variable [CategoryWithHomology C]
+
+/-- The relative singular homology of a topological pair in degree `n`. -/
+protected noncomputable abbrev singularHomology (n : ℕ) : C :=
+  (toSSetPair.obj P).homology R n
+
+variable {P P'} in
+/-- The map on relative singular homology induced by a map of topological pairs. -/
+protected noncomputable abbrev singularHomologyMap (n : ℕ) :
+    P.singularHomology R n ⟶ P'.singularHomology R n :=
+  SSetPair.homologyMap (toSSetPair.map f) R n
+
+/-- Relative singular homology sends the identity map of a pair to the identity. -/
+@[simp]
+lemma singularHomologyMap_id (n : ℕ) : P.singularHomologyMap (𝟙 P) R n = 𝟙 _ := by
+  rw [TopPair.singularHomologyMap, CategoryTheory.Functor.map_id, SSetPair.homologyMap_id]
+
+variable {P P'} in
+/-- Relative singular homology sends a composite of maps of pairs to the composite of the induced
+maps. -/
+@[reassoc]
+lemma singularHomologyMap_comp {P'' : TopPair.{w}} (g : P' ⟶ P'') (n : ℕ) :
+    P.singularHomologyMap (f ≫ g) R n =
+      P.singularHomologyMap f R n ≫ P'.singularHomologyMap g R n := by
+  rw [TopPair.singularHomologyMap, Functor.map_comp, SSetPair.homologyMap_comp]
+
+variable {P P'} in
+/-- An isomorphism of topological pairs induces an isomorphism on relative singular homology. -/
+@[simps]
+noncomputable def singularHomologyMapIso (e : P ≅ P') (n : ℕ) :
+    P.singularHomology R n ≅ P'.singularHomology R n where
+  hom := P.singularHomologyMap e.hom R n
+  inv := P'.singularHomologyMap e.inv R n
+  hom_inv_id := by rw [← singularHomologyMap_comp, e.hom_inv_id, singularHomologyMap_id]
+  inv_hom_id := by rw [← singularHomologyMap_comp, e.inv_hom_id, singularHomologyMap_id]
+
+variable {P P'} in
+/-- A map of pairs `f : (X, A) ⟶ (X', A')` whose map of ambient spaces factors through the
+subspace `A'` induces the zero map on relative singular homology. -/
+lemma singularHomologyMap_eq_zero_of_fac (g : P.fst ⟶ P'.snd) (hg : g ≫ P'.map = Hom.fst f)
+    (n : ℕ) : P.singularHomologyMap f R n = 0 := by
+  rw [TopPair.singularHomologyMap, SSetPair.homologyMap,
+    ← singularChainComplexMap, singularChainComplexMap_eq_zero_of_fac f R g hg,
+    HomologicalComplex.homologyMap_zero]
+
+/-- Whether the relative singular homology of a pair of subspaces vanishes only depends on the
+subspaces, not on how they are written. -/
+lemma isZero_singularHomology_ofInclusion_congr {X : TopCat.{w}} {A A' S S' : Set X}
+    (h : S ⊆ A) (h' : S' ⊆ A') (hA : A = A') (hS : S = S') (n : ℕ) :
+    IsZero ((ofInclusion h).singularHomology R n) ↔
+      IsZero ((ofInclusion h').singularHomology R n) := by
+  subst hA hS
+  rfl
+
+/-- Relative singular homology as a functor on topological pairs. -/
+@[no_expose]
+noncomputable def singularHomologyFunctor (n : ℕ) : TopPair.{w} ⥤ C :=
+  toSSetPair ⋙ SSetPair.homologyFunctor R n
+
+@[simp]
+lemma singularHomologyFunctor_obj (n : ℕ) :
+    (singularHomologyFunctor R n).obj P = P.singularHomology R n := by
+  rw [singularHomologyFunctor.eq_def, singularHomology.eq_def, Functor.comp_obj,
+    SSetPair.homologyFunctor_obj]
+
+@[simp]
+lemma singularHomologyFunctor_map (n : ℕ) :
+    (singularHomologyFunctor R n).map f =
+      eqToHom (singularHomologyFunctor_obj P R n) ≫
+        P.singularHomologyMap f R n ≫
+          eqToHom (singularHomologyFunctor_obj P' R n).symm := by
+  apply (conj_eqToHom_iff_heq _ _ (singularHomologyFunctor_obj P R n)
+    (singularHomologyFunctor_obj P' R n)).2
+  rw [singularHomologyFunctor.eq_def, Functor.comp_map, singularHomologyMap.eq_def,
+    SSetPair.homologyFunctor_map]
+
+/-- Relative singular homology is the relative homology of the singular simplicial-set pair. -/
+lemma singularHomologyFunctor_eq_toSSetPair_comp (n : ℕ) :
+    singularHomologyFunctor R n = toSSetPair ⋙ SSetPair.homologyFunctor R n := by
+  rw [singularHomologyFunctor.eq_def]
+
+/-- Relative singular homology is obtained by applying homology to the relative singular chain
+complex functor. -/
+lemma singularHomologyFunctor_eq_chainComplexFunctor (n : ℕ) :
+    singularHomologyFunctor R n =
+      (singularChainComplexFunctor C).obj R ⋙
+        HomologicalComplex.homologyFunctor C (ComplexShape.down ℕ) n := by
+  apply CategoryTheory.Functor.ext
+  · intro Q Q' g
+    simp only [Functor.comp_map]
+    rw [singularChainComplexFunctor_obj_map]
+    rw [Functor.map_comp, Functor.map_comp, eqToHom_map, eqToHom_map]
+    simp only [HomologicalComplex.homologyFunctor_map]
+    rw [singularHomologyFunctor_map]
+    simp only [← Category.assoc, eqToHom_trans]
+    apply eq_of_heq
+    simp only [singularHomologyMap.eq_def, eqToHom_comp_heq_iff,
+      comp_eqToHom_heq_iff, heq_eqToHom_comp_iff, heq_comp_eqToHom_iff]
+    -- After unfolding `singularHomologyMap` and stripping the `eqToHom` casts, both sides are
+    -- the same homology map, so the `HEq` goal closes by `rfl`.
+    rfl
+  · intro Q
+    exact (singularHomologyFunctor_obj Q R n).trans <|
+      (congrArg (fun K : ChainComplex C ℕ ↦ K.homology n)
+        (singularChainComplexFunctor_obj_obj (C := C) Q R)).symm
+
+/-- The map from ambient singular homology to relative singular homology. -/
+noncomputable abbrev singularHomologyπ (n : ℕ) :
+    (toSSetPair.obj P).right.homology R n ⟶ P.singularHomology R n :=
+  (toSSetPair.obj P).homologyπ R n
+
+/-- The map from ambient zeroth homology to relative zeroth homology is an epimorphism. -/
+instance : Epi (P.singularHomologyπ R 0) :=
+  HomologicalComplex.epi_homologyMap_of_epi_of_not_rel (P.singularChainComplexπ R) 0 (by simp)
+
+@[simp]
+lemma homologyMap_comp_singularHomologyπ (n : ℕ) :
+    SSet.homologyMap (TopCat.toSSet.map P.map) R n ≫ P.singularHomologyπ R n = 0 := by
+  rw [← toSSetPair_obj_hom]
+  exact (toSSetPair.obj P).homologyMap_hom_homologyπ R n
+
+variable {P P'} in
+/-- The map from ambient to relative singular homology is natural in maps of pairs. -/
+@[simp, reassoc]
+lemma singularHomologyπ_naturality (n : ℕ) :
+    SSet.homologyMap (TopCat.toSSet.map (Hom.fst f)) R n ≫ P'.singularHomologyπ R n =
+      P.singularHomologyπ R n ≫ TopPair.singularHomologyMap f R n :=
+  SSetPair.homologyπ_naturality (toSSetPair.map f) R n
+
+/-- For subsets `S' ⊆ S` of `X`, the map `Hₙ(X) ⟶ Hₙ(X, S)` factors through `Hₙ(X) ⟶ Hₙ(X, S')`,
+via the map induced by the identity of `X` as a map of pairs `(X, S') ⟶ (X, S)`. -/
+@[reassoc]
+lemma singularHomologyπ_comp_singularHomologyMap_ofSubsetMap_id {X : TopCat.{w}}
+    {S S' : Set X} (h : Set.MapsTo (𝟙 X) S' S) (n : ℕ) :
+    (ofSubset S').singularHomologyπ R n ≫ TopPair.singularHomologyMap (ofSubsetMap (𝟙 X) h) R n =
+      (ofSubset S).singularHomologyπ R n := by
+  have hid : SSet.homologyMap (TopCat.toSSet.map (Hom.fst (ofSubsetMap (𝟙 X) h))) R n = 𝟙 _ := by
+    rw [ofSubsetMap_fst]
+    exact (congrArg (SSet.homologyMap · R n) (TopCat.toSSet.map_id X)).trans
+      (SSet.homologyMap_id _ R n)
+  rw [← singularHomologyπ_naturality, hid]
+  exact Category.id_comp _
+
+end Homology
+
+section LongExactSequence
+
+variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
+  (P : TopPair.{w}) (R : A)
+
+/-- The connecting morphism from relative singular homology in degree `n` to the singular homology
+of the subspace in degree `m`, where `m + 1 = n`. -/
+noncomputable abbrev singularHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
+    P.singularHomology R n ⟶ (toSSetPair.obj P).left.homology R m :=
+  (toSSetPair.obj P).homologyδ R n m h
+
+@[simp]
+lemma singularHomologyδ_comp (n m : ℕ) (h : m + 1 = n := by lia) :
+    P.singularHomologyδ R n m h ≫ SSet.homologyMap (TopCat.toSSet.map P.map) R m = 0 := by
+  rw [← toSSetPair_obj_hom]
+  exact (toSSetPair.obj P).homologyδ_comp R n m h
+
+@[simp]
+lemma singularHomologyπ_comp_singularHomologyδ
+    (n m : ℕ) (h : m + 1 = n := by lia) :
+    P.singularHomologyπ R n ≫ P.singularHomologyδ R n m h = 0 :=
+  (toSSetPair.obj P).comp_homologyδ R n m h
+
+/-- Exactness at subspace homology in the long exact sequence of a topological pair. -/
+lemma singularHomology_exact_subspace (n m : ℕ) (h : m + 1 = n := by lia) :
+    (ShortComplex.mk _ _ (P.singularHomologyδ_comp R n m h)).Exact :=
+  (toSSetPair.obj P).homology_exact₁ R n m h
+
+/-- Exactness at ambient homology in the long exact sequence of a topological pair. -/
+lemma singularHomology_exact_space (n : ℕ) :
+    (ShortComplex.mk _ _ (P.homologyMap_comp_singularHomologyπ R n)).Exact :=
+  (toSSetPair.obj P).homology_exact₂ R n
+
+/-- Exactness at relative homology in the long exact sequence of a topological pair. -/
+lemma singularHomology_exact_relative (n m : ℕ) (h : m + 1 = n := by lia) :
+    (ShortComplex.mk _ _ (P.singularHomologyπ_comp_singularHomologyδ R n m h)).Exact :=
+  (toSSetPair.obj P).homology_exact₃ R n m h
+
+/-- If `Hₙ₊₁(X, A)` vanishes, the inclusion of the subspace induces a monomorphism
+`Hₙ(A) ⟶ Hₙ(X)`. -/
+lemma mono_homologyMap_map_of_isZero {n : ℕ} (h : IsZero (P.singularHomology R (n + 1))) :
+    Mono (SSet.homologyMap (TopCat.toSSet.map P.map) R n) :=
+  (P.singularHomology_exact_subspace R (n + 1) n).mono_g (h.eq_of_src _ _)
+
+/-- The connecting morphism of the long exact sequence of a topological pair is natural: for a
+map of pairs `f : (X, A) ⟶ (X', A')`, following `Hₙ(X, A) ⟶ Hₘ(A)` by the map induced by `f` on
+`Hₘ(A)` agrees with following the map induced by `f` on `Hₙ(X, A)` by `Hₙ(X', A') ⟶ Hₘ(A')`. -/
+@[reassoc]
+lemma singularHomologyδ_naturality {P P' : TopPair.{w}} (f : P ⟶ P') (n m : ℕ)
+    (h : m + 1 = n := by lia) :
+    P.singularHomologyδ R n m h ≫ SSet.homologyMap (TopCat.toSSet.map (Hom.snd f)) R m =
+      TopPair.singularHomologyMap f R n ≫ P'.singularHomologyδ R n m h :=
+  SSetPair.homologyδ_naturality (toSSetPair.map f) R n m h
+
+/-- **The five lemma for relative singular homology.** A map of pairs `f : (X, A) ⟶ (X', A')`
+inducing isomorphisms `Hₙ(X) ≅ Hₙ(X')` and `Hₙ(A) ≅ Hₙ(A')`, and also `Hₘ(X) ≅ Hₘ(X')` and
+`Hₘ(A) ≅ Hₘ(A')` for `m + 1 = n`, induces an isomorphism `Hₙ(X, A) ≅ Hₙ(X', A')`. -/
+lemma isIso_singularHomologyMap_of_isIso {P P' : TopPair.{w}} (f : P ⟶ P') (n : ℕ)
+    (hfst : IsIso (SSet.homologyMap (TopCat.toSSet.map (Hom.fst f)) R n))
+    (hsnd : IsIso (SSet.homologyMap (TopCat.toSSet.map (Hom.snd f)) R n))
+    (hfst' : ∀ m, m + 1 = n → IsIso (SSet.homologyMap (TopCat.toSSet.map (Hom.fst f)) R m))
+    (hsnd' : ∀ m, m + 1 = n → IsIso (SSet.homologyMap (TopCat.toSSet.map (Hom.snd f)) R m)) :
+    IsIso (TopPair.singularHomologyMap f R n) := by
+  have := HomologicalComplex.HomologySequence.isIso_homologyMap_τ₃
+    (SSetPair.chainComplexShortComplexMap (toSSetPair.map f) R)
+    ((toSSetPair.obj P).shortExact_chainComplexShortComplex R)
+    ((toSSetPair.obj P').shortExact_chainComplexShortComplex R) n
+  simp only [SSetPair.chainComplexShortComplexMap_τ₁, SSetPair.chainComplexShortComplexMap_τ₂,
+    SSetPair.chainComplexShortComplexMap_τ₃, ComplexShape.down_Rel] at this
+  -- The homology maps of these chain maps are `SSet.homologyMap` and
+  -- `TopPair.singularHomologyMap` by definition.
+  have h₁ : IsIso (HomologicalComplex.homologyMap
+      (SSet.chainComplexMap (toSSetPair.map f).left R) n) := hsnd
+  exact this inferInstance hfst hsnd' fun m hm ↦
+    have : IsIso (HomologicalComplex.homologyMap
+        (SSet.chainComplexMap (toSSetPair.map f).right R) m) := hfst' m hm
+    inferInstance
+
+end LongExactSequence
+
+section CoefficientMap
+
+variable [CategoryWithHomology C] {R} {R' : C} (φ : R ⟶ R')
+
+/-- The map `Hₙ(X, A; R) ⟶ Hₙ(X, A; R')` of relative singular homology induced by a morphism of
+coefficients `φ : R ⟶ R'`. -/
+def singularHomologyCoefficientMap (P : TopPair.{w}) (n : ℕ) :
+    P.singularHomology R n ⟶ P.singularHomology R' n :=
+  HomologicalComplex.homologyMap (((SSetPair.chainComplexFunctor C).map φ).app (toSSetPair.obj P)) n
+
+lemma singularHomologyCoefficientMap_def (P : TopPair.{w}) (n : ℕ) :
+    P.singularHomologyCoefficientMap φ n = HomologicalComplex.homologyMap
+      (((SSetPair.chainComplexFunctor C).map φ).app (toSSetPair.obj P)) n :=
+  (rfl)
+
+/-- The maps of relative singular homology induced by maps of pairs commute with changes of
+coefficients. -/
+@[reassoc]
+lemma singularHomologyMap_singularHomologyCoefficientMap {P P' : TopPair.{w}} (f : P ⟶ P')
+    (n : ℕ) :
+    TopPair.singularHomologyMap f R n ≫ P'.singularHomologyCoefficientMap φ n =
+      P.singularHomologyCoefficientMap φ n ≫ TopPair.singularHomologyMap f R' n := by
+  simp only [singularHomologyCoefficientMap, ← HomologicalComplex.homologyMap_comp]
+  exact congrArg (HomologicalComplex.homologyMap · n)
+    (((SSetPair.chainComplexFunctor C).map φ).naturality (toSSetPair.map f))
+
+section Abelian
+
+variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] {R R' : A}
+  (φ : R ⟶ R')
+
+/-- **The connecting morphism `Hₙ(X, A) ⟶ Hₘ(A)` of a topological pair is natural in the
+coefficients.** -/
+@[reassoc]
+lemma singularHomologyδ_coefficient_naturality (P : TopPair.{w}) (n m : ℕ) (h : m + 1 = n) :
+    P.singularHomologyδ R n m h ≫
+        ((AlgebraicTopology.singularHomologyFunctor A m).map φ).app P.snd =
+      P.singularHomologyCoefficientMap φ n ≫ P.singularHomologyδ R' n m h :=
+  SSetPair.homologyδ_coefficient_naturality φ (toSSetPair.obj P) n m h
+
+end Abelian
+
+end CoefficientMap
+
+section OpenSupport
+
+open TopologicalSpace
+
+variable {R}
+
+variable {X : TopCat.{w}} (U : Opens X) (A : Set X)
+
+/-- The original subspace paired with the inverse image of the relative subset. -/
+abbrev openSubspacePair : TopPair.{w} :=
+  TopPair.ofSubset (Opens.inclusion' U ⁻¹' (A : Set X))
+
+/-- The map of original relative pairs induced by the open inclusion. -/
+def openSubspaceInclusion :
+    openSubspacePair U A ⟶ TopPair.ofSubset (A : Set X) :=
+  TopPair.ofSubsetMap (Opens.inclusion' U) (fun _ hx ↦ hx)
+
+variable (S : (TopCat.toSSet.obj X).Subcomplex)
+
+/-- Enlarging the relative subset induces a map of the native restricted pairs. -/
+def restrictSubsetMap
+    {A B : Set X} (hAB : A ⊆ B) :
+    (TopPair.toSSetPair.obj (TopPair.ofSubset A)).restrict S ⟶
+      (TopPair.toSSetPair.obj (TopPair.ofSubset B)).restrict S :=
+  SSetPair.restrictMap (TopPair.toSSetPair.map (TopPair.ofSubsetMap (𝟙 X) hAB)) (by
+    erw [TopPair.toSSetPair_map_right, TopPair.ofSubsetMap_fst, CategoryTheory.Functor.map_id,
+      SSet.Subcomplex.preimage_id]
+    exact le_refl S)
+
+/-- The ambient map of a support restriction is the identity. -/
+@[simp]
+lemma restrictSubsetMap_right
+    {A B : Set X} (hAB : A ⊆ B) : (restrictSubsetMap S hAB).right = 𝟙 S.toSSet := by
+  ext i σ
+  apply Subtype.ext
+  erw [restrictSubsetMap, SSetPair.restrictMap_right_app_coe]
+  erw [TopPair.toSSetPair_map_right, TopPair.ofSubsetMap_fst, CategoryTheory.Functor.map_id]
+  -- The identity natural transformation evaluates to the original simplex.
+  rfl
+
+/-- Relative quotient maps commute with support restriction. -/
+@[reassoc]
+lemma chainComplexπ_restrictSubsetMap
+    {A B : Set X} (hAB : A ⊆ B) :
+    ((TopPair.toSSetPair.obj (TopPair.ofSubset A)).restrict S).chainComplexπ R ≫
+      SSetPair.chainComplexMap (restrictSubsetMap S hAB) R =
+      ((TopPair.toSSetPair.obj (TopPair.ofSubset B)).restrict S).chainComplexπ R := by
+  erw [← SSetPair.chainComplexπ_naturality, restrictSubsetMap_right]
+  erw [SSet.chainComplexMap_id, Category.id_comp]
+
+/-- Support change commutes with the original relative-chain inclusion. -/
+lemma chainComplexMap_restrictSubsetMap_comp_restrictι
+    {A B : Set X} (hAB : A ⊆ B) :
+    SSetPair.chainComplexMap (restrictSubsetMap S hAB) R ≫
+      SSetPair.chainComplexMap ((TopPair.toSSetPair.obj (TopPair.ofSubset B)).restrictι S) R =
+    SSetPair.chainComplexMap ((TopPair.toSSetPair.obj (TopPair.ofSubset A)).restrictι S) R ≫
+      TopPair.singularChainComplexMap (TopPair.ofSubsetMap (𝟙 X) hAB) R := by
+  have hc : restrictSubsetMap S hAB ≫ (TopPair.toSSetPair.obj (TopPair.ofSubset B)).restrictι S =
+      (TopPair.toSSetPair.obj (TopPair.ofSubset A)).restrictι S ≫
+        TopPair.toSSetPair.map (TopPair.ofSubsetMap (𝟙 X) hAB) :=
+    SSetPair.restrictMap_comp_restrictι _ _
+  have h := congrArg (fun f ↦ SSetPair.chainComplexMap f R) hc
+  simpa only [CategoryTheory.Functor.map_comp] using h
+
+/-- Successive support restrictions compose. -/
+@[reassoc (attr := simp)]
+lemma chainComplexMap_restrictSubsetMap_comp
+    {A B C : Set X} (hAB : A ⊆ B) (hBC : B ⊆ C) :
+    SSetPair.chainComplexMap (restrictSubsetMap S hAB) R ≫
+      SSetPair.chainComplexMap (restrictSubsetMap S hBC) R =
+      SSetPair.chainComplexMap (restrictSubsetMap S (hAB.trans hBC)) R := by
+  apply (cancel_epi (((toSSetPair.obj (ofSubset A)).restrict S).chainComplexπ R)).1
+  erw [chainComplexπ_restrictSubsetMap_assoc, chainComplexπ_restrictSubsetMap,
+    chainComplexπ_restrictSubsetMap]
+
+end OpenSupport
+
+end TopPair

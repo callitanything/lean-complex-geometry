@@ -1,0 +1,178 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Topology/Homotopy/Cube/Radius.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+public import TauCeti.Topology.Homotopy.Cube.Basic
+
+/-!
+# Radial coordinates on the cube
+
+Mathlib's generalized loops `Ω^ N X x` are continuous maps `I^N → X` that are constant on the
+cube boundary `Cube.boundary N = {y | ∃ i, y i = 0 ∨ y i = 1}`. Arguments that shrink a
+generalized loop into the middle of the cube and fill the resulting collar — the standard way
+to move the base point of a higher homotopy group along a path — need a numerical grip on how
+far a cube point is from the boundary. This file supplies it, for a finite index type.
+
+The `sup` distance to the centre is the right measure: on `I^N` with `N` finite, the product
+metric *is* the `sup` metric, so
+
+* `TauCeti.cubeRadius z = 2 * dist z TauCeti.cubeCenter`
+
+is continuous for free, takes values in `[0, 1]`, vanishes at the centre, and equals `1`
+exactly on the boundary (`TauCeti.cubeRadius_eq_one_iff`). Radial rescaling by a factor `s` is
+`TauCeti.cubeScale`, defined with `Set.projIcc` so that it is total and jointly continuous, and
+it multiplies the radius by `s` as long as the result still fits in the cube
+(`TauCeti.cubeRadius_cubeScale`). In particular a point of radius `r > 0` is scaled by `1 / r`
+onto the boundary, which is what makes the collar constructions glue continuously. Pushing up
+and then rescaling also contracts the open box `{1} × I^N ∪ I × ∂I^N` of `I × I^N` onto the
+centre of its top face (`TauCeti.openBoxContraction`), for any index type, and moving the top
+face along straight lines contracts it onto any point of its top face
+(`TauCeti.openBoxContractionTo`).
+
+The radius is also the sup norm of the image of a cube point under the affine homeomorphism
+`TauCeti.cubeHomeomorphClosedBall` of the cube onto the closed unit ball of `N → ℝ`
+(`TauCeti.norm_cubeHomeomorphClosedBall`), so that homeomorphism carries the boundary of the cube
+onto the unit sphere (`TauCeti.norm_cubeHomeomorphClosedBall_eq_one_iff`). For `N = Fin (n + 1)`,
+splitting off the first coordinate identifies the closed unit ball with the cube `I × I^(Fin n)`
+(`TauCeti.closedBallHomeomorphProd`), and its unit sphere with `TauCeti.Cube.prodBoundary`.
+
+## Main declarations
+
+* `TauCeti.cubeCenter`, `TauCeti.cubeRadius`: the centre of `I^N` and the `sup` radius around
+  it.
+* `TauCeti.cubeRadius_le_one` and `TauCeti.cubeRadius_eq_one_iff`: the radius is at most one,
+  with equality exactly on `Cube.boundary N`; off the boundary `1 - r²` is positive
+  (`TauCeti.one_sub_cubeRadius_sq_pos`).
+* `TauCeti.cubeScale`: radial rescaling of a cube point, and `TauCeti.cubeRadius_cubeScale`: it
+  scales the radius. Rescaling by `s ≥ 1` maps the points of radius at most `1 / s` bijectively
+  onto the cube (`TauCeti.cubeScale_injOn`, `TauCeti.exists_cubeScale_eq`).
+* `TauCeti.openBoxContraction`: the contraction of the open box of `I × I^N` onto the centre of
+  its top face, which keeps the open box inside itself (`TauCeti.openBoxContraction_mem_openBox`).
+* `TauCeti.openBoxContractionTo`: the contraction of the open box onto an arbitrary point `(1, c)`
+  of its top face, which keeps each face `t j = c j` of the cube inside itself
+  (`TauCeti.openBoxContractionTo_update`).
+* `TauCeti.norm_cubeHomeomorphClosedBall_eq_one_iff`: the cube homeomorphism onto the closed unit
+  ball of the sup norm carries `Cube.boundary N` onto the unit sphere.
+* `TauCeti.closedBallHomeomorphProd`: the closed unit ball of the sup norm on `Fin (n + 1) → ℝ` is
+  homeomorphic to `I × I^(Fin n)`, carrying the unit sphere onto `Cube.prodBoundary (Fin n)`.
+* `TauCeti.squareHomeomorphClosedBall`, `TauCeti.coe_squareHomeomorphClosedBall_apply`, and
+  `TauCeti.norm_squareHomeomorphClosedBall_eq_one_iff`:
+  identification of `I × I` with the closed unit ball of any two-dimensional real normed space,
+  carrying `TauCeti.squareBoundary` onto the unit sphere, inducing
+  `TauCeti.squareBoundaryHomeomorphSphere` and `TauCeti.coe_squareBoundaryHomeomorphSphere_apply`.
+-/
+
+public section
+noncomputable section
+
+namespace TauCeti
+
+open scoped unitInterval Topology Topology.Homotopy
+
+variable {N : Type*}
+
+/-! ### The centre of the cube and radial rescaling -/
+
+/-- The centre of the cube `I^N`, all of whose coordinates are `1 / 2`. -/
+def cubeCenter : I^N := fun _ => ⟨1 / 2, by norm_num, by norm_num⟩
+
+/-! ### Contracting the open box -/
+
+/-! ### The `sup` radius -/
+
+variable [Fintype N]
+
+/-- The `sup` radius of a cube point around the centre of the cube, normalised so that the
+boundary has radius one. -/
+def cubeRadius (z : I^N) : ℝ := 2 * dist z (cubeCenter : I^N)
+
+theorem cubeRadius_def (z : I^N) : cubeRadius z = 2 * dist z (cubeCenter : I^N) := by
+  unfold cubeRadius
+  rfl
+
+theorem cubeRadius_nonneg (z : I^N) : 0 ≤ cubeRadius z := by
+  rw [cubeRadius_def]; positivity
+
+omit [Fintype N] in
+theorem dist_apply_cubeCenter (z : I^N) (i : N) :
+    dist (z i) ((cubeCenter : I^N) i) = |(z i : ℝ) - 1 / 2| := by
+  rw [Subtype.dist_eq, Real.dist_eq]; rfl
+
+theorem cubeRadius_le_one (z : I^N) : cubeRadius z ≤ 1 := by
+  have h_one : (1 : ℝ) = 2 * (1 / 2) := by norm_num
+  rw [cubeRadius_def, h_one]
+  gcongr
+  rw [dist_pi_le_iff (by norm_num)]
+  intro i
+  rw [dist_apply_cubeCenter, abs_le]
+  have h0 := (z i).property.1
+  have h1 := (z i).property.2
+  constructor <;> linarith
+
+/-- A cube point has radius one exactly when it lies on the boundary of the cube. -/
+theorem cubeRadius_eq_one_iff (z : I^N) : cubeRadius z = 1 ↔ z ∈ Cube.boundary N := by
+  constructor
+  · intro h
+    by_contra hz
+    simp only [Cube.boundary, Set.mem_ofPred_eq, not_exists, not_or] at hz
+    have hlt : dist z (cubeCenter : I^N) < 1 / 2 := by
+      rw [dist_pi_lt_iff (by norm_num)]
+      intro i
+      rw [dist_apply_cubeCenter, abs_lt]
+      have h0 := (z i).property.1
+      have h1 := (z i).property.2
+      have e0 : (z i : ℝ) ≠ 0 := fun hc => (hz i).1 (Subtype.ext hc)
+      have e1 : (z i : ℝ) ≠ 1 := fun hc => (hz i).2 (Subtype.ext hc)
+      constructor <;> [rcases h0.lt_or_eq with h | h; rcases h1.lt_or_eq with h | h] <;>
+        first
+          | linarith
+          | exact absurd h.symm e0
+          | exact absurd h e1
+    rw [cubeRadius_def] at h
+    linarith
+  · rintro ⟨i, hi⟩
+    refine le_antisymm (cubeRadius_le_one z) ?_
+    have h_one : (1 : ℝ) = 2 * (1 / 2) := by norm_num
+    rw [cubeRadius_def, h_one]
+    gcongr
+    refine le_trans ?_ (dist_le_pi_dist z (cubeCenter : I^N) i)
+    rw [dist_apply_cubeCenter]
+    rcases hi with hi | hi <;> rw [hi] <;> norm_num
+
+/-! ### The cube as the closed unit ball of the sup norm -/
+
+/-- The radius of a cube point is the sup norm of its image under the affine homeomorphism
+`TauCeti.cubeHomeomorphClosedBall` onto the closed unit ball: coordinatewise,
+`|2 * t - 1| = 2 * |t - 1 / 2|`. -/
+theorem norm_cubeHomeomorphClosedBall (y : I^N) :
+    ‖(cubeHomeomorphClosedBall N y : N → ℝ)‖ = cubeRadius y := by
+  have hcoord (i : N) :
+      ‖(cubeHomeomorphClosedBall N y : N → ℝ) i‖ = 2 * dist (y i) ((cubeCenter : I^N) i) := by
+    rw [coe_cubeHomeomorphClosedBall_apply, dist_apply_cubeCenter, Real.norm_eq_abs,
+      ← abs_two, ← abs_mul, abs_two]
+    congr 1
+    ring
+  refine le_antisymm ((pi_norm_le_iff_of_nonneg (cubeRadius_nonneg y)).2 fun i ↦ ?_) ?_
+  · rw [hcoord, cubeRadius_def]
+    gcongr
+    exact dist_le_pi_dist y cubeCenter i
+  · rw [cubeRadius_def, ← le_div_iff₀' two_pos, dist_pi_le_iff (by positivity)]
+    intro i
+    rw [le_div_iff₀' two_pos, ← hcoord]
+    exact norm_le_pi_norm _ i
+
+/-- The homeomorphism `TauCeti.cubeHomeomorphClosedBall` sends a cube point to the unit sphere of
+the sup norm exactly when it lies on the boundary of the cube. -/
+theorem norm_cubeHomeomorphClosedBall_eq_one_iff (y : I^N) :
+    ‖(cubeHomeomorphClosedBall N y : N → ℝ)‖ = 1 ↔ y ∈ Cube.boundary N := by
+  rw [norm_cubeHomeomorphClosedBall, cubeRadius_eq_one_iff]
+
+end TauCeti

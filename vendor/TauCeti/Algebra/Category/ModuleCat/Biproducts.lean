@@ -1,0 +1,190 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Algebra/Category/ModuleCat/Biproducts.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+public import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.RingTheory.Finiteness.Basic
+
+/-!
+# The carrier of a biproduct in `ModuleCat`
+
+For an additive functor `F` to modules, an element of `F.obj (⨁ f)` is the sum of the images of
+its components, so `F` has finitely generated value on a finite biproduct of objects with finitely
+generated values.
+
+A finite biproduct in `ModuleCat A` is the dependent function type `∀ i, P i`, through its
+biproduct projections (Mathlib's `ModuleCat.biproductIsoPi` records this for index types in
+`Type`). Over a finite index type the external direct sum `⨁ i, P i` is the same module
+(`DirectSum.linearEquivFunOnFintype`), so a finite biproduct, indexed by a finite type in any
+universe, is also the external direct sum of the carriers of its summands. This file records that
+identification, together with the two lemmas that characterise it: its components are the
+biproduct projections, and it sends a biproduct inclusion to the corresponding direct-sum
+inclusion.
+
+This is the transport along which results about `DirectSum` decompositions of a module — the
+Krull-Schmidt theorem among them — can be read as results about biproducts in `ModuleCat A`.
+
+For a binary biproduct, Mathlib's `ModuleCat.biprodIsoProd` identifies `M ⊞ N` with the product
+module `M × N`; this file also records that it reads off the two biproduct projections and
+carries the biproduct inclusions to `LinearMap.inl` and `LinearMap.inr`. A finite biproduct of
+finitely generated modules over an arbitrary ring is finitely generated
+(`ModuleCat.finite_biproduct`), and so is each summand of a finitely generated biproduct
+(`ModuleCat.finite_of_finite_biproduct`).
+
+## Main definitions
+
+* `TauCeti.biproductDirectSumEquiv`: the carrier of a finite biproduct in `ModuleCat A` is the
+  external direct sum of the carriers of the summands.
+
+## Main results
+
+* `CategoryTheory.Functor.sum_map_ι_map_π_apply`: for an additive functor `F` to modules, an
+  element of `F.obj (⨁ f)` is the sum of the images of its components.
+* `CategoryTheory.Functor.finite_obj_biproduct`: such a functor has finitely generated value on a
+  finite biproduct of objects with finitely generated values.
+* `CategoryTheory.Functor.map_biproductDesc_map_ι_apply`: for a functor to modules,
+  `biproduct.desc g` after the `j`-th inclusion acts on values as `g j`.
+
+* `TauCeti.component_biproductDirectSumEquiv`: its `i`-th component is the `i`-th biproduct
+  projection.
+* `TauCeti.biproductDirectSumEquiv_ι`: it carries the `i`-th biproduct inclusion to the `i`-th
+  direct-sum inclusion.
+* `ModuleCat.biprodIsoProd_hom_apply`: the coordinates of `ModuleCat.biprodIsoProd` are the
+  biproduct projections.
+* `ModuleCat.inl_comp_biprodIsoProd_hom`, `ModuleCat.inr_comp_biprodIsoProd_hom`: under
+  `ModuleCat.biprodIsoProd`, the binary biproduct inclusions are `LinearMap.inl` and
+  `LinearMap.inr`.
+* `ModuleCat.biprod_lift_comp_biprodIsoProd_hom`, `ModuleCat.biprodIsoProd_hom_comp_ofHom_coprod`:
+  under `ModuleCat.biprodIsoProd`, `biprod.lift f g` and `biprod.desc f g` are the pair map
+  `f.hom.prod g.hom` and the sum map `f.hom.coprod g.hom`.
+* `ModuleCat.finite_biproduct`: a finite biproduct of finitely generated modules is finitely
+  generated.
+* `ModuleCat.finite_of_finite_biproduct`: the summands of a finitely generated biproduct are
+  finitely generated.
+
+* `ModuleCat.biprod_inl_fst_apply`, `ModuleCat.biprod_inr_fst_apply`,
+  `ModuleCat.biprod_inl_snd_apply`, `ModuleCat.biprod_inr_snd_apply` and
+  `ModuleCat.biprod_inl_fst_add_inr_snd_apply`: the binary biproduct projections and inclusions on
+  elements.
+-/
+
+public section
+
+namespace CategoryTheory.Functor
+
+open CategoryTheory.Limits
+
+variable {C : Type*} [Category* C] [Preadditive C] {R : Type*} [Ring R] (F : C ⥤ ModuleCat R)
+  [F.Additive]
+
+/-- For an additive functor to modules, an element of the value on a finite biproduct is the sum
+of the images of its components. -/
+theorem sum_map_ι_map_π_apply {ι : Type*} [Fintype ι] (f : ι → C) [HasBiproduct f]
+    (v : F.obj (⨁ f)) :
+    ∑ j, (F.map (biproduct.ι f j)).hom ((F.map (biproduct.π f j)).hom v) = v := by
+  have := congrArg (fun φ ↦ (F.map φ).hom v) (biproduct.total (f := f))
+  simp only [F.map_sum, F.map_comp, F.map_id, ModuleCat.hom_sum, ModuleCat.hom_comp,
+    ModuleCat.hom_id, LinearMap.sum_apply, LinearMap.comp_apply,
+    LinearMap.id_apply] at this
+  exact this
+
+/-- An additive functor to modules has finitely generated value on a finite biproduct of objects
+with finitely generated values. -/
+instance finite_obj_biproduct {ι : Type*} [Finite ι] (f : ι → C) [HasBiproduct f]
+    [∀ j, Module.Finite R (F.obj (f j))] : Module.Finite R (F.obj (⨁ f)) := by
+  have := Fintype.ofFinite ι
+  refine Module.Finite.of_surjective
+    (∑ j, (F.map (biproduct.ι f j)).hom ∘ₗ LinearMap.proj (R := R) j) fun v ↦ ?_
+  refine ⟨fun j ↦ (F.map (biproduct.π f j)).hom v, ?_⟩
+  simpa using F.sum_map_ι_map_π_apply f v
+
+end CategoryTheory.Functor
+
+namespace CategoryTheory.Functor
+
+open CategoryTheory.Limits
+
+variable {C : Type*} [Category* C] {R : Type*} [Ring R] (F : C ⥤ ModuleCat R)
+
+end CategoryTheory.Functor
+
+namespace TauCeti
+
+open CategoryTheory CategoryTheory.Limits DirectSum
+
+universe u v
+
+variable {A : Type u} [Ring A] {ι : Type*} [Finite ι] (P : ι → ModuleCat.{v} A)
+
+end TauCeti
+
+namespace ModuleCat
+
+open CategoryTheory CategoryTheory.Limits
+
+universe u v
+
+variable {R : Type u} [Ring R] (M N : ModuleCat.{v} R)
+
+/-- The identification of the biproduct with the product module has the two biproduct
+projections as its coordinates. -/
+@[simp]
+theorem biprodIsoProd_hom_apply (x : ↑(M ⊞ N)) :
+    (biprodIsoProd M N).hom x = ((biprod.fst : M ⊞ N ⟶ M) x, (biprod.snd : M ⊞ N ⟶ N) x) := by
+  obtain ⟨y, rfl⟩ := (ConcreteCategory.bijective_of_isIso (biprodIsoProd M N).inv).2 x
+  ext <;> simp [← ConcreteCategory.comp_apply]
+
+variable {M N}
+
+@[simp]
+theorem biprod_inl_fst_apply (x : M) :
+    (biprod.fst : M ⊞ N ⟶ M) ((biprod.inl : M ⟶ M ⊞ N) x) = x := by
+  rw [← ConcreteCategory.comp_apply, biprod.inl_fst, id_apply]
+
+@[simp]
+theorem biprod_inr_fst_apply (y : N) :
+    (biprod.fst : M ⊞ N ⟶ M) ((biprod.inr : N ⟶ M ⊞ N) y) = 0 := by
+  simp [← ConcreteCategory.comp_apply]
+
+@[simp]
+theorem biprod_inl_snd_apply (x : M) :
+    (biprod.snd : M ⊞ N ⟶ N) ((biprod.inl : M ⟶ M ⊞ N) x) = 0 := by
+  simp [← ConcreteCategory.comp_apply]
+
+@[simp]
+theorem biprod_inr_snd_apply (y : N) :
+    (biprod.snd : M ⊞ N ⟶ N) ((biprod.inr : N ⟶ M ⊞ N) y) = y := by
+  rw [← ConcreteCategory.comp_apply, biprod.inr_snd, id_apply]
+
+/-- An element of a binary biproduct is the sum of the inclusions of its two components. -/
+theorem biprod_inl_fst_add_inr_snd_apply (x : ↑(M ⊞ N)) :
+    (biprod.inl : M ⟶ M ⊞ N) ((biprod.fst : M ⊞ N ⟶ M) x) +
+      (biprod.inr : N ⟶ M ⊞ N) ((biprod.snd : M ⊞ N ⟶ N) x) = x := by
+  simpa only [hom_add, LinearMap.add_apply, ConcreteCategory.comp_apply, id_apply] using
+    ConcreteCategory.congr_hom (biprod.total (X := M) (Y := N)) x
+
+/-- A finite biproduct of finitely generated modules in `ModuleCat R` is finitely generated. -/
+theorem finite_biproduct {ι : Type*} [Finite ι] (V : ι → ModuleCat.{v} R)
+    [∀ i, Module.Finite R (V i)] :
+    Module.Finite R (⨁ V : ModuleCat.{v} R) :=
+  have (i : ι) : Module.Finite R ((𝟭 (ModuleCat.{v} R)).obj (V i)) :=
+    inferInstanceAs (Module.Finite R (V i))
+  (𝟭 (ModuleCat.{v} R)).finite_obj_biproduct V
+
+/-- A summand of a finitely generated biproduct in `ModuleCat R` is finitely generated: it is the
+image of the projection onto it. -/
+theorem finite_of_finite_biproduct {ι : Type*} (V : ι → ModuleCat.{v} R) [HasBiproduct V]
+    [Module.Finite R (⨁ V : ModuleCat.{v} R)] (i : ι) : Module.Finite R (V i) :=
+  Module.Finite.of_surjective (biproduct.π V i).hom fun x ↦
+    ⟨(biproduct.ι V i).hom x, by rw [← ConcreteCategory.comp_apply, biproduct.ι_π_self, id_apply]⟩
+
+end ModuleCat

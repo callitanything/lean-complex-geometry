@@ -1,0 +1,212 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Geometry/Manifold/DifferentialForm/Support.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import TauCeti.Geometry.Manifold.DifferentialForm.Chart
+public import TauCeti.Geometry.Manifold.Boundary.Basic
+public import Mathlib.Topology.Maps.Proper.Basic
+
+/-!
+# Topological support of rough differential forms
+
+This file establishes how the topological support of a rough differential form behaves under
+scalar multiplication, pullback, exterior differentiation and finite decompositions.
+Pullback along a continuous open map with invertible derivative carries the support to its
+preimage.
+A form supported in the source of an open partial homeomorphism `e` and agreeing there with the
+pullback of `φ` along a map that coincides with `e` on that source has its support carried by `e`
+into that of `φ`, and compact when the support of `φ` is compact and lies in the target of `e`.
+Locality of the exterior derivative
+preserves support and compact support without any regularity assumption. A rough form is a dependent
+function whose fibre at `x` is
+`TangentSpace I x [⋀^Fin k]→L[ℝ] F`, so Mathlib's `tsupport` is used with the model-space codomain
+`E [⋀^Fin k]→L[ℝ] F` supplied explicitly.
+
+Weights summing to one on the support of a form give a finite form decomposition.
+Extension by zero in a chart preserves compact support when the form is supported inside that
+chart; on its target the extension has the same germ within the model range.
+
+The restriction of a rough form to a set `s`, extended by zero (`TauCeti.RoughForm.indicator`), has
+support in both the support of the form and the closure of `s`, and pulls back along any map to
+the restriction of the pulled back form to the preimage of `s`
+(`TauCeti.RoughForm.mpullback_indicator`).
+-/
+
+public section
+
+noncomputable section
+
+open Filter Set Function
+open scoped Manifold Topology
+
+namespace TauCeti
+
+variable {E H X E' H' Y F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
+  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+  {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace Y] [ChartedSpace H' Y]
+  [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] {k : ℕ}
+
+namespace RoughForm
+
+section SMul
+
+variable [ContinuousConstSMul ℝ F]
+
+end SMul
+
+/-- The zero form has compact topological support. -/
+theorem isCompact_tsupport_zero :
+    IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) (0 : RoughForm I X F k)) := by
+  -- Identify the dependent zero section with a fixed-codomain zero function so that
+  -- the function `tsupport_zero` simplification applies.
+  change IsCompact (_root_.tsupport (0 : X → E [⋀^Fin k]→L[ℝ] F))
+  simp
+
+/-- The sum of two forms with compact topological support has compact topological support. -/
+theorem isCompact_tsupport_add [ContinuousAdd F] {φ ψ : RoughForm I X F k}
+    (hφ : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) φ))
+    (hψ : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) ψ)) :
+    IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) (φ + ψ)) :=
+  -- The dependent tangent fibres are definitionally the model space `E`, so the form is a
+  -- function with the fixed codomain from which `HasCompactSupport.add` infers its argument.
+  HasCompactSupport.add (f := (show X → E [⋀^Fin k]→L[ℝ] F from φ)) hφ hψ
+
+section Indicator
+
+end Indicator
+
+end RoughForm
+
+end TauCeti
+
+namespace OpenPartialHomeomorph
+
+open TauCeti
+
+variable {E H X E' H' Y F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
+  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+  {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace Y] [ChartedSpace H' Y]
+  [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [ContinuousAdd F] [ContinuousConstSMul ℝ F]
+  {k : ℕ} (e : OpenPartialHomeomorph X Y) {f : X → Y}
+
+end OpenPartialHomeomorph
+
+namespace TauCeti.RoughForm
+
+variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
+
+/-- Locality of the actual exterior derivative prevents enlargement of a form's support.
+No regularity assumption is needed. -/
+theorem tsupport_mextDeriv_subset (φ : RoughForm I M F k) :
+    _root_.tsupport (α := E [⋀^Fin (k + 1)]→L[ℝ] F) (TauCeti.mextDeriv φ) ⊆
+      _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) φ := by
+  -- Expose support as a closure: its dependent form fibres do not match function-support lemmas.
+  change closure {x | TauCeti.mextDeriv φ x ≠ 0} ⊆ _
+  apply closure_minimal _ (_root_.isClosed_tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ)
+  intro x hx
+  by_contra hnot
+  have hz : ∀ᶠ y in 𝓝 x, φ y = (0 : RoughForm I M F k) y := by
+    have hn := (_root_.isClosed_tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ).isOpen_compl
+    filter_upwards [hn.mem_nhds hnot] with y hy
+    exact _root_.image_eq_zero_of_notMem_tsupport (α := E [⋀^Fin _]→L[ℝ] F) hy
+  have heq := mextDeriv_congr_of_eventuallyEq hz
+  rw [mextDeriv_zero] at heq
+  exact hx heq
+
+/-- Compact support is preserved by the actual exterior derivative, without a regularity
+assumption. -/
+theorem isCompact_tsupport_mextDeriv {φ : RoughForm I M F k}
+    (hφ : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) φ)) :
+    IsCompact (_root_.tsupport (α := E [⋀^Fin (k + 1)]→L[ℝ] F) (TauCeti.mextDeriv φ)) :=
+  hφ.of_isClosed_subset (_root_.isClosed_tsupport (α := E [⋀^Fin _]→L[ℝ] F) _)
+    (φ.tsupport_mextDeriv_subset)
+
+variable {ι : Type*}
+
+end TauCeti.RoughForm
+
+namespace TauCeti
+
+variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
+
+/-- The coordinate extension of a form supported inside a chart has support inside the compact
+coordinate image of the original support. -/
+theorem RoughForm.tsupport_indicator_inChartAt_subset (φ : RoughForm I M F k) (α : M)
+    (hc : IsCompact (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ)) (hs :
+    (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ) ⊆ (extChartAt I α).source) :
+    _root_.tsupport ((extChartAt I α).target.indicator (φ.inChartAt α)) ⊆
+      (extChartAt I α) '' (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ) := by
+  classical
+  have hK := hc.image_of_continuousOn ((continuousOn_extChartAt α).mono hs)
+  apply closure_minimal _ hK.isClosed
+  intro z hz
+  have ht : z ∈ (extChartAt I α).target := by
+    by_contra ht
+    exact hz (indicator_of_notMem ht _)
+  refine ⟨(extChartAt I α).symm z, ?_, (extChartAt I α).right_inv ht⟩
+  apply _root_.subset_tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ
+  intro hzero
+  apply hz
+  rw [indicator_of_mem ht]
+  ext v
+  rw [RoughForm.inChartAt_apply, hzero]
+  rfl
+
+/-- The zero extension of a compact chart-supported form has no support outside the target. -/
+theorem RoughForm.notMem_tsupport_indicator_inChartAt (φ : RoughForm I M F k) (α : M)
+    (hc : IsCompact (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ)) (hs :
+    (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ) ⊆ (extChartAt I α).source)
+    {z : E} (hz : z ∉ (extChartAt I α).target) :
+    z ∉ _root_.tsupport ((extChartAt I α).target.indicator (φ.inChartAt α)) := by
+  intro ht
+  obtain ⟨x, hx, rfl⟩ := φ.tsupport_indicator_inChartAt_subset α hc hs ht
+  exact hz ((extChartAt I α).map_source (hs hx))
+
+/-- Compact support survives extension by zero from a chart containing the form's support. -/
+theorem RoughForm.hasCompactSupport_indicator_inChartAt (φ : RoughForm I M F k) (α : M)
+    (hc : IsCompact (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ)) (hs :
+    (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ) ⊆ (extChartAt I α).source) :
+    HasCompactSupport ((extChartAt I α).target.indicator (φ.inChartAt α)) :=
+  (hc.image_of_continuousOn ((continuousOn_extChartAt α).mono hs)).of_isClosed_subset
+    (_root_.isClosed_tsupport _) (φ.tsupport_indicator_inChartAt_subset α hc hs)
+
+/-- On the target, extension by zero has the same germ within the model range as the original
+coordinate form. -/
+theorem RoughForm.indicator_inChartAt_eventuallyEq (φ : RoughForm I M F k) (α : M)
+    {z : E} (hz : z ∈ (extChartAt I α).target) :
+    (extChartAt I α).target.indicator (φ.inChartAt α) =ᶠ[𝓝[range I] z] φ.inChartAt α := by
+  classical
+  filter_upwards [extChartAt_target_mem_nhdsWithin_of_mem hz] with y hy
+  exact indicator_of_mem hy _
+
+/-- The zero extension of a compact chart-supported form whose support avoids the boundary
+is supported inside the interior of the coordinate target. -/
+theorem RoughForm.tsupport_indicator_inChartAt_subset_interior [IsManifold I 1 M]
+    (φ : RoughForm I M F k) (α : M) (hc : IsCompact (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ))
+    (hs : (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ) ⊆ (extChartAt I α).source)
+    (hd : Disjoint (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] F) φ) (I.boundary M)) :
+    _root_.tsupport ((extChartAt I α).target.indicator (φ.inChartAt α)) ⊆
+      interior (extChartAt I α).target := by
+  intro y hy
+  obtain ⟨x, hx, rfl⟩ := φ.tsupport_indicator_inChartAt_subset α hc hs hy
+  apply mem_interior_iff_mem_nhds.mpr
+  exact ModelWithCorners.extChartAt_target_mem_nhds_of_isInteriorPoint (k := 1)
+    one_ne_zero α (hs hx)
+    ((I.isInteriorPoint_iff_not_isBoundaryPoint x).mpr
+      (fun hb ↦ Set.disjoint_left.mp hd hx hb))
+
+end TauCeti

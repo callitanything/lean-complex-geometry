@@ -1,0 +1,247 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Analysis/Normed/Module/Exhaustion.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.MetricSpace.Thickening
+public import TauCeti.Topology.FilledIn
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Analysis.Normed.Module.Convex
+import TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Topology.ConnectedComponents
+import TauCeti.Topology.Frontier
+import TauCeti.Topology.Sets.Opens
+
+/-!
+# Filled compact exhaustions of open sets
+
+Every open subset `Ω` of a proper real seminormed space has an exhaustion by compact sets
+`K n ⊆ interior (K (n + 1))`, each of which is filled in `Ω` in the sense of `TauCeti.IsFilledIn`:
+no connected component of `Ω \ K n` is relatively compact in `Ω`
+(`IsOpen.exists_isFilledIn_compact_exhaustion`). Such an exhaustion is the device which turns
+Runge-type approximation on compact sets into global constructions and solutions of equations on
+all of `Ω`: successive local solutions are corrected by global approximants with summable errors
+on the stages `K n`.
+
+For any subset `Ω` of a seminormed group `E`, `TauCeti.filledExhaustion Ω n` is the explicit stage
+
+`K n = closedBall 0 (n + 1) \ thickening (n + 1 : ℝ)⁻¹ Ωᶜ`,
+
+consisting of the points of norm at most `n + 1` at extended distance at least `(n + 1)⁻¹` from
+`Ωᶜ`. Each stage is closed and bounded, lies in `Ω`, and satisfies
+`K n ⊆ interior (K (n + 1))`, with union `⋃ n, K n = interior Ω` (`= Ω` when `Ω` is open).
+Consequently every compact subset of an open set `Ω` lies in `interior (K n)` for some `n`
+(`IsOpen.exists_subset_interior_filledExhaustion`).
+
+In a proper space each stage is compact (`TauCeti.isCompact_filledExhaustion`). In a real
+seminormed space, `IsOpen.isFilledIn_closedBall_sdiff_thickening` shows without properness that
+removing any thickening of `Ωᶜ` from a closed ball of nonnegative radius produces a set filled in
+an open set `Ω`: a point outside the stage either lies outside the ball, hence outside the filled
+hull of the ball and so of the stage, or is joined to a point of `Ωᶜ` by a short segment avoiding
+the stage. Combining both properties yields `IsOpen.exists_isFilledIn_compact_exhaustion` on proper
+real seminormed spaces.
+
+## Main declarations
+
+* `TauCeti.filledExhaustion`: the explicit exhaustion stages
+  `closedBall 0 (n + 1) \ thickening (n + 1 : ℝ)⁻¹ Ωᶜ`.
+* `TauCeti.mem_filledExhaustion_iff`, `TauCeti.norm_le_of_mem_filledExhaustion`,
+  `TauCeti.le_edist_of_mem_filledExhaustion`, and `TauCeti.le_dist_of_mem_filledExhaustion`:
+  membership and norm/complement-distance bounds on each stage.
+* `TauCeti.filledExhaustion_subset_interior_succ`, `TauCeti.filledExhaustion_subset_interior`,
+  `TauCeti.filledExhaustion_monotone`, `TauCeti.filledExhaustion_mono`,
+  `TauCeti.iUnion_filledExhaustion`, `IsOpen.iUnion_filledExhaustion`,
+  `IsOpen.exists_subset_interior_filledExhaustion`, and `IsOpen.exists_subset_filledExhaustion`:
+  monotonicity, interior nesting, union, and compact cofinality.
+* `TauCeti.summable_of_forall_norm_le_filledExhaustion`: pointwise convergence of a series whose
+  `k`-th term is bounded on the `k`-th stage by a summable sequence.
+* `TauCeti.isCompact_filledExhaustion`: compactness of each stage in a proper space.
+* `IsOpen.isFilledIn_closedBall_sdiff_thickening` and `IsOpen.isFilledIn_filledExhaustion`:
+  filledness of `closedBall a r \ thickening δ Ωᶜ` and of each exhaustion stage in an open `Ω`.
+* `IsOpen.filledCompactExhaustion`: the stages of an open set `Ω` in a proper space, as a
+  Mathlib `CompactExhaustion` of the subtype `Ω`.
+* `IsOpen.exists_isFilledIn_compact_exhaustion`: an open set in a proper real seminormed space has
+  a compact exhaustion by sets filled in it.
+
+## References
+
+* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.3.
+* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., Theorem 1.3.9.
+* A. Rainer, *Advanced Complex Analysis*, Theorem 12.1.
+-/
+
+public section
+
+open Bornology Metric Set
+
+namespace TauCeti
+
+section Stages
+
+variable {E : Type*} [SeminormedAddCommGroup E]
+
+/-- The `n`th canonical filled-exhaustion stage of `Ω`:
+`closedBall 0 (n + 1) \ thickening (n + 1 : ℝ)⁻¹ Ωᶜ`, consisting of the points of norm at most
+`n + 1` at extended distance at least `(n + 1)⁻¹` from `Ωᶜ`. -/
+noncomputable def filledExhaustion (Ω : Set E) (n : ℕ) : Set E :=
+  closedBall 0 (n + 1) \ thickening (n + 1 : ℝ)⁻¹ Ωᶜ
+
+theorem filledExhaustion_def (Ω : Set E) (n : ℕ) :
+    filledExhaustion Ω n = closedBall 0 (n + 1) \ thickening (n + 1 : ℝ)⁻¹ Ωᶜ :=
+  (rfl)
+
+/-- Membership in `filledExhaustion Ω n` in terms of norm and extended distance to `Ωᶜ`. -/
+@[grind =]
+theorem mem_filledExhaustion_iff {Ω : Set E} {n : ℕ} {x : E} :
+    x ∈ filledExhaustion Ω n ↔
+      ‖x‖ ≤ n + 1 ∧ ENNReal.ofReal (n + 1 : ℝ)⁻¹ ≤ infEDist x Ωᶜ := by
+  rw [filledExhaustion_def, mem_sdiff, mem_closedBall_zero_iff, mem_thickening_iff_infEDist_lt,
+    not_lt]
+
+/-- Every point of `filledExhaustion Ω n` is at extended distance at least
+`ENNReal.ofReal (n + 1 : ℝ)⁻¹` from any point outside `Ω`. -/
+theorem le_edist_of_mem_filledExhaustion {Ω : Set E} {n : ℕ} {x y : E}
+    (hx : x ∈ filledExhaustion Ω n) (hy : y ∉ Ω) :
+    ENNReal.ofReal (n + 1 : ℝ)⁻¹ ≤ edist x y :=
+  (mem_filledExhaustion_iff.mp hx).2.trans (infEDist_le_edist_of_mem hy)
+
+/-- Every point of `filledExhaustion Ω n` is at distance at least `(n + 1 : ℝ)⁻¹` from any point
+outside `Ω`. -/
+theorem le_dist_of_mem_filledExhaustion {Ω : Set E} {n : ℕ} {x y : E}
+    (hx : x ∈ filledExhaustion Ω n) (hy : y ∉ Ω) :
+    (n + 1 : ℝ)⁻¹ ≤ dist x y := by
+  have h := le_edist_of_mem_filledExhaustion hx hy
+  rw [edist_dist] at h
+  exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp h
+
+/-- Every stage `filledExhaustion Ω n` lies in `Ω`. -/
+theorem filledExhaustion_subset (Ω : Set E) (n : ℕ) : filledExhaustion Ω n ⊆ Ω := fun x hx ↦ by
+  by_contra hxΩ
+  have h := le_dist_of_mem_filledExhaustion hx hxΩ
+  rw [dist_self] at h
+  exact h.not_gt (by positivity)
+
+/-- Each stage `filledExhaustion Ω n` lies in the interior of the next stage
+`filledExhaustion Ω (n + 1)`. -/
+theorem filledExhaustion_subset_interior_succ (Ω : Set E) (n : ℕ) :
+    filledExhaustion Ω n ⊆ interior (filledExhaustion Ω (n + 1)) := by
+  -- `K n` lies in the open set `ball 0 (n + 2) \ cthickening (n + 2)⁻¹ Ωᶜ ⊆ K (n + 1)`.
+  have hopen : IsOpen (ball (0 : E) (n + 1 + 1) \ cthickening (n + 1 + 1 : ℝ)⁻¹ Ωᶜ) :=
+    isOpen_ball.sdiff isClosed_cthickening
+  refine Subset.trans ?_ (hopen.subset_interior_iff.mpr ?_)
+  · intro x hx
+    rw [filledExhaustion_def] at hx
+    refine ⟨mem_ball_zero_iff.mpr ((mem_closedBall_zero_iff.mp hx.1).trans_lt (by linarith)),
+      fun h ↦ hx.2 (cthickening_subset_thickening' (by positivity) ?_ _ h)⟩
+    gcongr
+    linarith
+  · simp only [filledExhaustion_def, Nat.cast_add, Nat.cast_one]
+    exact sdiff_subset_sdiff ball_subset_closedBall (thickening_subset_cthickening _ _)
+
+/-- The stages `filledExhaustion Ω n` increase with `n`. -/
+theorem filledExhaustion_monotone (Ω : Set E) : Monotone (filledExhaustion Ω) :=
+  monotone_nat_of_le_succ fun n ↦
+    (filledExhaustion_subset_interior_succ Ω n).trans interior_subset
+
+/-- For any set `Ω`, the union of the stages `filledExhaustion Ω n` is `interior Ω`. -/
+theorem iUnion_filledExhaustion (Ω : Set E) : ⋃ n, filledExhaustion Ω n = interior Ω := by
+  refine Subset.antisymm (iUnion_subset fun n ↦ (filledExhaustion_subset_interior_succ Ω n).trans
+    (interior_mono (filledExhaustion_subset Ω (n + 1)))) fun x hx ↦ ?_
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp hx)
+  obtain ⟨n, hn⟩ := exists_nat_ge (max ‖x‖ ε⁻¹)
+  have hn₁ : ‖x‖ ≤ n := (le_max_left _ _).trans hn
+  have hn₂ : ε⁻¹ < n + 1 := ((le_max_right _ _).trans hn).trans_lt (by linarith)
+  refine mem_iUnion.mpr ⟨n, ?_⟩
+  rw [filledExhaustion_def]
+  refine ⟨mem_closedBall_zero_iff.mpr (by linarith), fun h ↦ ?_⟩
+  obtain ⟨y, hy, hxy⟩ := mem_thickening_iff.mp h
+  refine hy (hball ?_)
+  rw [mem_ball, dist_comm]
+  exact hxy.trans (inv_lt_of_inv_lt₀ hε hn₂)
+
+/-- For an open set `Ω`, the stages `filledExhaustion Ω n` have union `Ω`. -/
+theorem _root_.IsOpen.iUnion_filledExhaustion {Ω : Set E} (hΩ : IsOpen Ω) :
+    ⋃ n, filledExhaustion Ω n = Ω := by
+  rw [TauCeti.iUnion_filledExhaustion, hΩ.interior_eq]
+
+end Stages
+
+section Compact
+
+variable {E : Type*} [SeminormedAddCommGroup E] [ProperSpace E]
+
+/-- In a proper space, each stage `filledExhaustion Ω n` is compact. -/
+theorem isCompact_filledExhaustion (Ω : Set E) (n : ℕ) : IsCompact (filledExhaustion Ω n) := by
+  rw [filledExhaustion_def]
+  exact (isCompact_closedBall _ _).diff isOpen_thickening
+
+end Compact
+
+end TauCeti
+
+section CompactExhaustion
+
+open TauCeti
+
+variable {E : Type*} [SeminormedAddCommGroup E] [ProperSpace E] {Ω : Set E}
+
+end CompactExhaustion
+
+section Filled
+
+open TauCeti
+
+variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- **A closed ball minus a thickening of `Ωᶜ` is filled in `Ω`.** In a real seminormed space, for
+any open set `Ω`, radius `0 ≤ r`, and `δ : ℝ`, no connected component of
+`Ω \ (closedBall a r \ thickening δ Ωᶜ)` has compact closure contained in `Ω`. -/
+theorem IsOpen.isFilledIn_closedBall_sdiff_thickening {Ω : Set E} (hΩ : IsOpen Ω) (a : E)
+    {r : ℝ} (hr : 0 ≤ r) (δ : ℝ) :
+    IsFilledIn (closedBall a r \ thickening δ Ωᶜ) Ω := by
+  set K := closedBall a r \ thickening δ Ωᶜ
+  have hKclosed : IsClosed K := isClosed_closedBall.sdiff isOpen_thickening
+  rw [isFilledIn_iff]
+  rintro x hx ⟨hcpt, hcl⟩
+  set C := connectedComponentIn (Ω \ K) x
+  have hfrK : frontier C ⊆ K :=
+    (hΩ.frontier_connectedComponentIn_sdiff_subset_closure hcl).trans hKclosed.closure_subset
+  by_cases hxb : x ∈ closedBall a r
+  · have hxt : x ∈ thickening δ Ωᶜ := by_contra fun hxt ↦ hx.2 ⟨hxb, hxt⟩
+    obtain ⟨y, hy, hxy⟩ := mem_thickening_iff.mp hxt
+    have hseg : segment ℝ x y ⊆ C :=
+      (convex_segment x y).isPreconnected.subset_of_disjoint_frontier
+        (disjoint_left.mpr fun z hzS hzfr ↦ (hfrK hzfr).2 <| mem_thickening_iff.mpr
+          ⟨y, hy, (mem_closedBall.mp (segment_subset_closedBall_right x y hzS)).trans_lt hxy⟩)
+        ⟨x, left_mem_segment ℝ x y, mem_connectedComponentIn hx⟩
+    exact hy (hcl (subset_closure (hseg (right_mem_segment ℝ x y))))
+  · exact hxb (closedConvexHull_min subset_rfl (convex_closedBall a r) isClosed_closedBall
+      (filledHull_subset_closedConvexHull (nonempty_closedBall.mpr hr)
+        (filledHull_mono sdiff_subset
+          (subset_filledHull_of_frontier_subset (hcpt.isBounded.subset subset_closure) hfrK
+            (mem_connectedComponentIn hx)))))
+
+/-- Every stage `filledExhaustion Ω n` of an open set `Ω` in a real seminormed space is filled in
+`Ω`. -/
+theorem IsOpen.isFilledIn_filledExhaustion {Ω : Set E} (hΩ : IsOpen Ω) (n : ℕ) :
+    IsFilledIn (filledExhaustion Ω n) Ω := by
+  rw [filledExhaustion_def]
+  exact hΩ.isFilledIn_closedBall_sdiff_thickening 0 (by positivity) _
+
+end Filled
+
+section Exhaustion
+
+open TauCeti
+
+variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
+
+end Exhaustion

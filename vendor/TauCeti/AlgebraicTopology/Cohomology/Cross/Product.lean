@@ -1,0 +1,289 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/AlgebraicTopology/Cohomology/Cross/Product.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import TauCeti.Algebra.Homology.Monoidal.Homology.Kronecker
+public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
+public import TauCeti.AlgebraicTopology.Singular.CrossProduct
+public import TauCeti.AlgebraicTopology.Singular.ModuleChains.HomologyCross
+
+public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
+public import TauCeti.AlgebraicTopology.Singular.EilenbergZilber
+
+/-!
+# Cross products in singular cohomology
+
+The external product sends classes on `X` and `Y` to a class on `X × Y`. It uses the
+Alexander–Whitney map with a coefficient pairing `M ⊗ N ⟶ P`, and is natural in both spaces.
+Pulling it back along the diagonal gives the cup product. Equivalently, the external product
+is the cup product of the pullbacks along the two projections; along any other coefficient
+morphism `u`, that cup product is the external product followed by the coefficient change induced
+by `u` (`TauCeti.singularCup_fst_snd_eq_homologyMap_singularCross`).
+
+The Eilenberg–Zilber isomorphism identifies cohomology of the product with cohomology of
+`Hom(C(X; R) ⊗ C(Y; S), P)`. Under this isomorphism the external product is represented by
+the tensor product of cocycles. This comparison uses the shuffle–Alexander–Whitney chain
+homotopy; it does not assert a Künneth decomposition of cohomology.
+
+The Kronecker pairing of the external product with the homology cross product is the product of
+the Kronecker pairings, `⟨a × b, x × y⟩ = μ (⟨a, x⟩ ⊗ ⟨b, y⟩)`
+(`TopCat.singularHomologyCross_comp_singularKronecker_singularCross`), and it vanishes when the
+degrees of `a` and `x` differ
+(`TopCat.singularHomologyCross_comp_singularKronecker_singularCross_of_ne`).  Under
+Eilenberg–Zilber both cross products are represented by tensor products, so this is the
+algebraic identity `ChainComplex.homologyCross_comp_kronecker_cup`.
+
+It follows that the cup product of the pullbacks along the two projections, taken along a
+diagonal `u : T ⟶ R ⊗ S` of the chain coefficients, evaluates to `μ (⟨a, x⟩ ⊗ ⟨b, y⟩)` on every
+class that `u` carries to `x × y`
+(`TopCat.singularKronecker_singularCup_fst_snd_of_map_eq_singularHomologyCross`). For any
+commutative ring `k` of coefficients this reads `⟨pr₁^* a ⌣ pr₂^* b, x × y⟩ = ⟨a, x⟩ ⟨b, y⟩`, where
+the homology cross product `x × y ∈ Hₙ(X × Y; k)` is read with coefficients `k` instead of `k ⊗ k`
+(`TopCat.singularKronecker_singularCup_fst_snd_singularHomologyCross`). This detects nonzero cup
+products on products of spaces over any commutative ring, without a Künneth isomorphism.
+
+A class pulled back along the second projection `pr₂ : X × Y → Y` evaluates to zero on every cross
+product `a × b` whose first factor `a` has positive degree
+(`TopCat.singularKronecker_singularCohomologyMap_snd_singularHomologyCrossBilinear_eq_zero`):
+`⟨pr₂^* ψ, a × b⟩ = ⟨ψ, pr₂_*(a × b)⟩`, and `pr₂_*(a × b) = 0`. For instance, on `S¹ × Y`, every
+class pulled back from `Y` vanishes on the summand `[S¹] × H₁(Y)` of `H₂(S¹ × Y)`.
+
+## References
+
+* A. Hatcher, *Algebraic Topology*, Section 3.2, for cross products and the diagonal formula.
+* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
+
+The construction uses `TauCeti.ChainComplex.cup`, and the comparison uses
+`TopCat.eilenbergZilberHomotopyEquiv` and `HomotopyEquiv.linearYonedaFunctorMap`.
+-/
+
+public section
+
+noncomputable section
+
+open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory HomologicalComplex
+
+universe w v u
+
+namespace TauCeti
+
+attribute [local instance] hasFiniteCoproducts_of_hasCoproducts
+attribute [local instance] HasFiniteBiproducts.of_hasFiniteCoproducts
+
+variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C]
+  [MonoidalCategory C] [MonoidalPreadditive C]
+  (k : Type*) {R S M N P : C}
+
+section CrossProduct
+
+variable [CommRing k] [Linear k C] [MonoidalLinear k C]
+
+/-- The bilinear external product in singular cohomology, induced by the Alexander–Whitney
+map and the coefficient pairing `μ`. -/
+def singularCross (X Y : TopCat.{w}) (μ : M ⊗ N ⟶ P) (p q n : ℕ) (h : p + q = n) :
+    X.singularCohomology R k M p →ₗ[k] Y.singularCohomology S k N q →ₗ[k]
+      (X ⊗ Y).singularCohomology (R ⊗ S) k P n :=
+  ChainComplex.cup k (TopCat.alexanderWhitney X Y R S) μ p q n h
+
+/-- The external product is the cohomology cup product along Alexander–Whitney. -/
+lemma singularCross_def (X Y : TopCat.{w}) (μ : M ⊗ N ⟶ P)
+    (p q n : ℕ) (h : p + q = n) :
+    singularCross k X Y μ p q n h =
+      ChainComplex.cup k (TopCat.alexanderWhitney X Y R S) μ p q n h :=
+  (rfl)
+
+/-- The external product is the cup product of pullbacks along the two projections. -/
+lemma singularCross_eq_singularCup (X Y : TopCat.{w}) (μ : M ⊗ N ⟶ P)
+    (p q n : ℕ) (h : p + q = n)
+    (a : X.singularCohomology R k M p) (b : Y.singularCohomology S k N q) :
+    singularCross k X Y μ p q n h a b =
+      (X ⊗ Y).singularCup k (𝟙 (R ⊗ S)) μ p q n h
+        (TopCat.singularCohomologyMap (fst X Y) p a)
+        (TopCat.singularCohomologyMap (snd X Y) q b) := by
+  have hdiag : lift (𝟙 (X ⊗ Y)) (𝟙 (X ⊗ Y)) ≫ (fst X Y ⊗ₘ snd X Y) = 𝟙 (X ⊗ Y) := by
+    ext <;> simp
+  have hD := TopCat.alexanderWhitney_naturality (fst X Y) (snd X Y) R S
+  have hD' : TopCat.alexanderWhitney X Y R S =
+      (X ⊗ Y).alexanderWhitneyDiagonal (𝟙 (R ⊗ S)) ≫
+        HomologicalComplex.tensorHom
+          (SSet.chainComplexMap (TopCat.toSSet.map (fst X Y)) R)
+          (SSet.chainComplexMap (TopCat.toSSet.map (snd X Y)) S) := by
+    rw [alexanderWhitneyDiagonal_def, (SSet.chainComplexFunctor C).map_id]
+    simp only [NatTrans.id_app, Category.id_comp, Category.assoc]
+    -- The singular-chain tensor notation is Mathlib's totalized tensor morphism.
+    have hD'' : SSet.chainComplexMap (TopCat.toSSet.map (fst X Y ⊗ₘ snd X Y)) (R ⊗ S) ≫
+        TopCat.alexanderWhitney X Y R S =
+      TopCat.alexanderWhitney (X ⊗ Y) (X ⊗ Y) R S ≫
+        HomologicalComplex.tensorHom
+          (SSet.chainComplexMap (TopCat.toSSet.map (fst X Y)) R)
+          (SSet.chainComplexMap (TopCat.toSSet.map (snd X Y)) S) := hD
+    rw [← hD'']
+    rw [← Category.assoc, ← ((SSet.chainComplexFunctor C).obj (R ⊗ S)).map_comp,
+      ← TopCat.toSSet.map_comp, hdiag, TopCat.toSSet.map_id,
+      ((SSet.chainComplexFunctor C).obj (R ⊗ S)).map_id, Category.id_comp]
+  simpa [singularCross_def, singularCup_def] using
+    (ChainComplex.cup_naturality (TopCat.alexanderWhitney X Y R S) μ
+      ((X ⊗ Y).alexanderWhitneyDiagonal (𝟙 (R ⊗ S))) (𝟙 _) _ _
+      (by simpa using hD') p q n h a b).symm
+
+end CrossProduct
+
+section EilenbergZilber
+
+variable [Ring k] [Linear k C]
+  [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
+  [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
+
+/-- The Eilenberg–Zilber isomorphism on cohomology with arbitrary target coefficients `P`.
+Its forward map is pullback along the shuffle map, and its inverse is pullback along
+Alexander–Whitney. -/
+def singularEilenbergZilberCohomologyIso (X Y : TopCat.{w}) (R S P : C) (n : ℕ) :
+    (X ⊗ Y).singularCohomology (R ⊗ S) k P n ≅
+      (_root_.ChainComplex.linearYonedaObj
+        (HomologicalComplex.tensorObj ((TopCat.toSSet.obj X).chainComplex R)
+          ((TopCat.toSSet.obj Y).chainComplex S)) k P).homology n :=
+  (_root_.HomotopyEquiv.linearYonedaFunctorMap k P
+    (TopCat.eilenbergZilberHomotopyEquiv X Y R S).symm).toHomologyIso n
+
+/-- The forward Eilenberg–Zilber comparison is induced by precomposition with the shuffle map. -/
+@[simp]
+lemma singularEilenbergZilberCohomologyIso_hom (X Y : TopCat.{w}) (R S P : C) (n : ℕ) :
+    (singularEilenbergZilberCohomologyIso k X Y R S P n).hom =
+      homologyMap
+        (K := (X ⊗ Y).singularCochainComplex (R ⊗ S) k P)
+        (L := _root_.ChainComplex.linearYonedaObj
+          (HomologicalComplex.tensorObj ((TopCat.toSSet.obj X).chainComplex R)
+            ((TopCat.toSSet.obj Y).chainComplex S)) k P)
+        ((ChainComplex.linearYonedaFunctor k P).map (TopCat.shuffle X Y R S).op) n := by
+  simp only [singularEilenbergZilberCohomologyIso, _root_.HomotopyEquiv.toHomologyIso,
+    _root_.HomotopyEquiv.linearYonedaFunctorMap_hom, _root_.HomotopyEquiv.symm_hom,
+    TopCat.eilenbergZilberHomotopyEquiv_inv]
+  rfl
+
+end EilenbergZilber
+
+section Comparison
+
+variable [CommRing k] [Linear k C] [MonoidalLinear k C]
+  [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
+  [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
+
+/-- Under Eilenberg–Zilber, the external product is the class of the tensor product of cocycles.
+Here the cup product along the identity is the product on the tensor chain complex itself. -/
+lemma singularEilenbergZilberCohomologyIso_hom_singularCross (X Y : TopCat.{w})
+    (μ : M ⊗ N ⟶ P) (p q n : ℕ) (h : p + q = n)
+    (a : X.singularCohomology R k M p) (b : Y.singularCohomology S k N q) :
+    (singularEilenbergZilberCohomologyIso k X Y R S P n).hom
+        (singularCross k X Y μ p q n h a b) =
+      ChainComplex.cup k (𝟙 (HomologicalComplex.tensorObj ((TopCat.toSSet.obj X).chainComplex R)
+        ((TopCat.toSSet.obj Y).chainComplex S))) μ p q n h a b := by
+  rw [singularEilenbergZilberCohomologyIso_hom]
+  exact (ChainComplex.cup_precomp (TopCat.alexanderWhitney X Y R S) μ
+    (TopCat.shuffle X Y R S) p q n h a b).symm.trans
+      (ChainComplex.cup_eq_of_homotopy _ μ
+        (TopCat.shuffleAlexanderWhitneyHomotopy X Y R S) p q n h a b)
+
+end Comparison
+
+end TauCeti
+
+namespace TopCat
+
+open AlgebraicTopology
+
+attribute [local instance] hasFiniteCoproducts_of_hasCoproducts
+attribute [local instance] HasFiniteBiproducts.of_hasFiniteCoproducts
+
+section KroneckerPairing
+
+variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C]
+  [MonoidalCategory C] [MonoidalPreadditive C]
+  {k : Type*} [CommRing k] [Linear k C] [MonoidalLinear k C]
+  [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
+  [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
+  {R S M N P : C} (μ : M ⊗ N ⟶ P)
+
+/-- The Kronecker pairing on `X × Y` of the cohomology cross product, restricted along the shuffle
+map, is the Kronecker pairing on the tensor product of singular chain complexes of the cross
+product of cocycles, by Eilenberg–Zilber. -/
+private lemma homologyMap_shuffle_comp_singularKronecker_singularCross (X Y : TopCat.{w})
+    (p q n : ℕ) (h : p + q = n)
+    (a : X.singularCohomology R k M p) (b : Y.singularCohomology S k N q) :
+    homologyMap (shuffle X Y R S) n ≫
+        TauCeti.ChainComplex.kronecker k ((toSSet.obj (X ⊗ Y)).chainComplex (R ⊗ S)) P n
+          (TauCeti.singularCross k X Y μ p q n h a b) =
+      TauCeti.ChainComplex.kronecker k
+        (HomologicalComplex.tensorObj ((toSSet.obj X).chainComplex R)
+          ((toSSet.obj Y).chainComplex S)) P n
+        (TauCeti.ChainComplex.cup k (𝟙 (HomologicalComplex.tensorObj
+          ((toSSet.obj X).chainComplex R) ((toSSet.obj Y).chainComplex S))) μ p q n h a b) := by
+  rw [← TauCeti.singularEilenbergZilberCohomologyIso_hom_singularCross,
+    TauCeti.singularEilenbergZilberCohomologyIso_hom]
+  exact (TauCeti.ChainComplex.kronecker_naturality (k := k) (shuffle X Y R S) n _).symm
+
+variable (X Y : TopCat.{w}) (p q : ℕ)
+  [PreservesColimitsOfShape WalkingParallelPair
+    (tensorLeft (((toSSet.obj X).chainComplex R).homology p))]
+  [PreservesColimitsOfShape WalkingParallelPair
+    (tensorRight (((toSSet.obj Y).chainComplex S).cycles q))]
+  [PreservesColimitsOfShape WalkingParallelPair
+    (tensorRight (((toSSet.obj Y).chainComplex S).X ((ComplexShape.down ℕ).prev q)))]
+
+/-- **The Kronecker pairing of cross products**, `⟨a × b, x × y⟩ = μ (⟨a, x⟩ ⊗ ⟨b, y⟩)`: the
+evaluation of the cohomology cross product `a × b ∈ Hⁿ(X × Y; R ⊗ S, P)` on the image of the
+homology cross product `Hₚ(X; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)` is the tensor product of the
+evaluations of `a` and `b`, followed by the coefficient pairing `μ`. -/
+theorem singularHomologyCross_comp_singularKronecker_singularCross (n : ℕ) (h : p + q = n)
+    (a : X.singularCohomology R k M p) (b : Y.singularCohomology S k N q) :
+    singularHomologyCross X Y R S p q n h ≫
+        (X ⊗ Y).singularKronecker k n (TauCeti.singularCross k X Y μ p q n h a b) =
+      (X.singularKronecker k p a ⊗ₘ Y.singularKronecker k q b) ≫ μ := by
+  simp only [singularHomologyCross_def, singularKronecker_def]
+  -- the homology cross product is the algebraic one followed by the shuffle map
+  exact (Category.assoc _ _ _).trans
+    ((_ ≫= homologyMap_shuffle_comp_singularKronecker_singularCross μ X Y p q n h a b).trans
+      (ChainComplex.homologyCross_comp_kronecker_cup _ _ μ p q n h a b))
+
+end KroneckerPairing
+
+section CupProduct
+
+/-- **The cup product of pullbacks along the projections, evaluated on a cross product.** Let
+`u : T ⟶ R ⊗ S` be a diagonal of the chain coefficients and `μ : M ⊗ N ⟶ P` a pairing of the
+cochain values, in modules over a commutative ring `K`, linear over any ring `k`. For
+`a ∈ Hᵖ(X; R, M)`, `b ∈ H^q(Y; S, N)`, `x ∈ Hₚ(X; R)` and `y ∈ H_q(Y; S)`, and a class
+`c ∈ Hₙ(X × Y; T)` which `u` carries to the homology cross product `x × y`, the cup product
+`pr₁^* a ⌣ pr₂^* b` along `u` and `μ` evaluates on `c` to `μ (⟨a, x⟩ ⊗ ⟨b, y⟩)`. For an
+isomorphism `u`, such as the identification `ULift ℤ ≅ ULift ℤ ⊗ ULift ℤ` of integral
+coefficients, `c` is the image of `x × y` under `u⁻¹`. -/
+theorem singularKronecker_singularCup_fst_snd_of_map_eq_singularHomologyCross {K : Type w}
+    [CommRing K] {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} K)]
+    [MonoidalLinear k (ModuleCat.{w} K)] (X Y : TopCat.{w}) {R S T M N P : ModuleCat.{w} K}
+    (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ P) {p q n : ℕ} (h : p + q = n)
+    (a : X.singularCohomology R k M p) (b : Y.singularCohomology S k N q)
+    (x : ((singularHomologyFunctor (ModuleCat.{w} K) p).obj R).obj X)
+    (y : ((singularHomologyFunctor (ModuleCat.{w} K) q).obj S).obj Y)
+    (c : ((singularHomologyFunctor (ModuleCat.{w} K) n).obj T).obj (X ⊗ Y))
+    (hc : ((singularHomologyFunctor (ModuleCat.{w} K) n).map u).app (X ⊗ Y) c =
+      singularHomologyCross X Y R S p q n h (x ⊗ₜ y)) :
+    (X ⊗ Y).singularKronecker k n ((X ⊗ Y).singularCup k u μ p q n h
+        (TopCat.singularCohomologyMap (CartesianMonoidalCategory.fst X Y) p a)
+        (TopCat.singularCohomologyMap (CartesianMonoidalCategory.snd X Y) q b)) c =
+      μ (X.singularKronecker k p a x ⊗ₜ Y.singularKronecker k q b y) := by
+  -- The cup product along `u` is the cross product pulled back along the coefficient change `u`.
+  rw [← Category.comp_id u, singularCup_precomp, ← TauCeti.singularCross_eq_singularCup,
+    singularKronecker_singularCohomologyChainCoefficientMap, ConcreteCategory.comp_apply, hc]
+  exact ConcreteCategory.congr_hom
+    (singularHomologyCross_comp_singularKronecker_singularCross μ X Y p q n h a b) (x ⊗ₜ y)
+
+variable {k : Type w} [CommRing k] (X Y : TopCat.{w})
+
+end CupProduct
+
+end TopCat

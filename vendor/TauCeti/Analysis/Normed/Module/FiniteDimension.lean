@@ -1,0 +1,209 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Analysis/Normed/Module/FiniteDimension.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.LocallyConvex.Polar
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import TauCeti.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import Mathlib.Analysis.Normed.Module.Span
+
+/-!
+# Finite-dimensional normed spaces
+
+Over a complete nontrivially normed field every linear functional on a finite-dimensional normed
+space is continuous, so the continuous dual `E →L[𝕜] 𝕜` coincides with the algebraic dual
+`Module.Dual 𝕜 E`. Mathlib records that coincidence as the linear equivalence
+`LinearMap.toContinuousLinearMap`; this file reads off consequences of it that dimension counts
+need: every continuous functional on a space injecting into it extends to it, hence the annihilator
+of a subspace in the continuous dual has the complementary dimension, and the subspace is its
+common kernel. That the continuous dual has the same dimension as the space,
+`ContinuousLinearMap.dual_finrank_eq`, holds for any finite-dimensional Hausdorff topological vector
+space and is in `TauCeti.Topology.Algebra.Module.FiniteDimension`.
+
+Two complements of the same space in a finite-dimensional space are continuously linearly
+isomorphic. This allows pointwise choices of complements to be identified with a single model.
+Any nonzero vector over `ℝ` or `ℂ` is the last basis vector `(0, 1)` of suitable linear
+coordinates `E ≃ E' × 𝕜`.
+In real dimension one, equal-norm vectors agree up to sign; in particular, a nonzero-radius
+sphere consists of two antipodal points. A one-dimensional normed space over `ℝ` or `ℂ` is
+linearly isometric to its scalars.
+
+A linear endomorphism of a finite-dimensional normed space that is bounded below by `c > 0` is
+injective, hence invertible, and its inverse is bounded by `c⁻¹`. Over any complete nontrivially
+normed field, the determinant of an endomorphism of a space of dimension `n` is bounded by the
+`n`-th power of its operator norm; applied to a left inverse `g` of `f`, this bounds `‖det f‖`
+below by `(‖g‖ ^ n)⁻¹`, and likewise for the Jacobians of locally inverse differentiable maps.
+
+Rescaled coordinates send any compact subset of a finite-dimensional real normed space into an
+arbitrarily small ball of `Fin n → ℝ`.
+
+A family of bases whose vectors depend continuously on a parameter has frame and coordinate maps
+that depend continuously on the parameter in the operator norm. Conversely, near a point where a
+continuous family of vectors in subspaces of constant dimension is linearly independent, the
+vectors span those subspaces.
+
+## Main results
+
+* `ContinuousLinearMap.surjective_compL_flip_of_injective`: precomposition with an injective map
+  into a finite-dimensional space is surjective on continuous duals.
+* `StrongDual.finrank_add_finrank_polarSubmodule`: a subspace and its annihilator in the continuous
+  dual have complementary dimensions.
+* `StrongDual.mem_iff_forall_mem_polarSubmodule`: a subspace is the common kernel of its
+  annihilator in the continuous dual.
+* `TauCeti.finiteDimensional_of_finite_sphere`: a real normed space with a finite unit sphere is
+  finite-dimensional.
+* `TauCeti.nonempty_continuousLinearEquiv_of_prod_continuousLinearEquiv`: complements of
+  the same space in a finite-dimensional space are isomorphic.
+* `TauCeti.exists_continuousLinearEquiv_prod_apply_eq`: linear coordinates `E ≃ E' × 𝕜` sending a
+  given nonzero vector to `(0, 1)`.
+* `TauCeti.exists_isOpen_linearIndependent_span_range_eq`: a continuous family of vectors in
+  subspaces of constant dimension, linearly independent at a point, spans the subspaces nearby.
+* `TauCeti.continuous_det_div_conj`: the determinant phase `det A / conj (det A)` of a continuous
+  family of continuous linear automorphisms varies continuously.
+* `Module.Basis.continuous_equivFunL_symm_of_continuous`,
+  `Module.Basis.continuous_equivFunL_of_continuous`: a family of bases whose vectors depend
+  continuously on a parameter has continuously varying frame and coordinate maps.
+* `Module.Basis.isBounded_of_norm_apply_le`: a set of continuous linear maps whose values on a
+  finite basis are uniformly bounded is bounded.
+* `ContinuousLinearEquiv.piRing_apply`, `ContinuousLinearEquiv.piRing_symm_apply`: the
+  identification of maps out of a coordinate space with their values on the standard basis.
+* `IsCompact.exists_continuousLinearEquiv_mapsTo_ball`: linear coordinates sending a compact set
+  into a given ball around the origin.
+* `ContinuousLinearMap.norm_det_le_opNorm_pow`: over a complete nontrivially normed field,
+  `‖det f‖ ≤ ‖f‖ ^ n` in dimension `n`.
+* `ContinuousLinearMap.inv_pow_le_norm_det_of_comp_eq_id`,
+  `ContinuousLinearMap.inv_pow_le_abs_det_of_comp_eq_id`: if `g ∘L f = id` and `‖g‖ ≤ L`, then
+  `(L ^ n)⁻¹ ≤ ‖det f‖`.
+* `DifferentiableAt.inv_pow_le_norm_det_fderiv_of_comp_eventuallyEq_id`,
+  `DifferentiableAt.inv_pow_le_abs_det_fderiv_of_comp_eventuallyEq_id`: the corresponding Jacobian
+  lower bound for maps satisfying `g ∘ f =ᶠ[𝓝 x] id`.
+-/
+
+public section
+
+namespace TauCeti
+
+variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+/-- Over a complete field, two complements of the same space `V` in a finite-dimensional space `W`
+are continuously linearly isomorphic: both have dimension `finrank W - finrank V`. -/
+theorem nonempty_continuousLinearEquiv_of_prod_continuousLinearEquiv {V W F : Type*}
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    [AddCommGroup V] [TopologicalSpace V] [Module 𝕜 V]
+    [AddCommGroup W] [TopologicalSpace W] [Module 𝕜 W]
+    [FiniteDimensional 𝕜 W] {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+    (e : (V × F) ≃L[𝕜] W) (e' : (V × F') ≃L[𝕜] W) : Nonempty (F ≃L[𝕜] F') := by
+  have : FiniteDimensional 𝕜 (V × F) := e.symm.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional 𝕜 (V × F') := e'.symm.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional 𝕜 F :=
+    .of_injective (LinearMap.inr 𝕜 V F) LinearMap.inr_injective
+  have : FiniteDimensional 𝕜 F' :=
+    .of_injective (LinearMap.inr 𝕜 V F') LinearMap.inr_injective
+  have : FiniteDimensional 𝕜 V :=
+    .of_injective (LinearMap.inl 𝕜 V F) LinearMap.inl_injective
+  apply FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq
+  have h := e.toLinearEquiv.finrank_eq.trans e'.toLinearEquiv.finrank_eq.symm
+  rw [Module.finrank_prod, Module.finrank_prod] at h
+  omega
+
+/-- In a one-dimensional real normed space, vectors of equal norm agree up to sign. -/
+theorem eq_or_eq_neg_of_norm_eq_of_finrank_eq_one
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (h : Module.finrank ℝ V = 1) {x y : V} (hn : ‖x‖ = ‖y‖) :
+    x = y ∨ x = -y := by
+  by_cases hy : y = 0
+  · left
+    simpa [hy] using hn
+  obtain ⟨c, rfl⟩ := exists_smul_eq_of_finrank_eq_one h hy x
+  have hc : |c| = 1 := by
+    simpa [norm_smul, Real.norm_eq_abs, norm_ne_zero_iff.mpr hy] using hn
+  rcases (abs_eq (by positivity : (0 : ℝ) ≤ 1)).mp hc with hc | hc <;>
+    simp [hc]
+
+section Star
+
+open scoped ComplexConjugate
+
+variable {𝕜 E X : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [StarRing 𝕜]
+  [ContinuousStar 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace X]
+
+end Star
+
+end TauCeti
+
+namespace Module.Basis
+
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {Y : Type*} [TopologicalSpace Y] {ι : Type*} [Finite ι] {B : Y → Basis ι 𝕜 F}
+
+end Module.Basis
+
+namespace ContinuousLinearEquiv
+
+variable {𝕜 E ι : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Fintype ι] [DecidableEq ι]
+
+end ContinuousLinearEquiv
+
+namespace ContinuousLinearMap
+
+variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+
+/-- The determinant of a continuous linear endomorphism is bounded by a constant multiple of the
+`n`-th power of its operator norm, where `n = finrank 𝕜 E`: the determinant is continuous at `0`
+and homogeneous of degree `n`. -/
+private theorem exists_norm_det_le_mul_opNorm_pow :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ f : E →L[𝕜] E, ‖f.det‖ ≤ C * ‖f‖ ^ Module.finrank 𝕜 E := by
+  rcases Nat.eq_zero_or_pos (Module.finrank 𝕜 E) with hn | hn
+  · refine ⟨1, zero_le_one, fun f ↦ ?_⟩
+    rw [det, LinearMap.det_eq_one_of_finrank_eq_zero hn, hn, pow_zero, norm_one, one_mul]
+  have hdet0 : (0 : E →L[𝕜] E).det = 0 := by
+    rw [det, toLinearMap_zero, LinearMap.det_zero, zero_pow hn.ne']
+  -- A ball of radius `δ` around `0` on which the determinant has norm less than one.
+  obtain ⟨δ, hδ, hball⟩ := Metric.continuousAt_iff.mp
+    (continuous_det (𝕜 := 𝕜) (E := E)).continuousAt 1 one_pos
+  obtain ⟨c, hc⟩ := NormedField.exists_one_lt_norm 𝕜
+  refine ⟨(δ⁻¹ * ‖c‖) ^ Module.finrank 𝕜 E, by positivity, fun f ↦ ?_⟩
+  rcases eq_or_ne f 0 with rfl | hf
+  · rw [hdet0, norm_zero]
+    positivity
+  -- Rescale `f` into that ball and use `det (d • f) = d ^ n * det f`.
+  obtain ⟨d, hd, hdf, -, hdinv⟩ := rescale_to_shell hc hδ hf
+  have hlt : ‖d‖ ^ Module.finrank 𝕜 E * ‖f.det‖ < 1 := by
+    have h := hball (x := d • f) (by rwa [dist_zero_right])
+    rw [dist_eq_norm, hdet0, sub_zero] at h
+    simpa [det, LinearMap.det_smul] using h
+  calc ‖f.det‖ ≤ ‖d‖⁻¹ ^ Module.finrank 𝕜 E := by
+        rw [inv_pow, ← one_div, le_div_iff₀' (by positivity)]
+        exact hlt.le
+    _ ≤ (δ⁻¹ * ‖c‖ * ‖f‖) ^ Module.finrank 𝕜 E := by gcongr
+    _ = (δ⁻¹ * ‖c‖) ^ Module.finrank 𝕜 E * ‖f‖ ^ Module.finrank 𝕜 E := mul_pow _ _ _
+
+end ContinuousLinearMap
+
+namespace DifferentiableAt
+
+variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+
+end DifferentiableAt
+
+namespace LinearMap
+
+variable {K V : Type*} [DivisionRing K] [NormedAddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+end LinearMap
+
+end

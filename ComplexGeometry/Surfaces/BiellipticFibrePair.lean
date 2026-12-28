@@ -1,0 +1,54 @@
+module
+
+public import ComplexGeometry.Surfaces.BiellipticSurjection
+public import ComplexGeometry.Manifold.FibrePairDifferential
+public import ComplexGeometry.Manifold.RegularFibre
+public import ComplexGeometry.Manifold.TubeProjection
+
+/-!
+# Joint submersion along a regular bi-elliptic fibre
+-/
+
+public section
+
+open Filter Function Set TopologicalSpace IsManifold
+open scoped ContDiff Manifold Topology
+
+namespace ComplexGeometry
+
+open Module
+
+variable {E F : Type*} {X B : Type}
+  [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  (e : E ≃ₗ[ℂ] F × ℂ) {p : X → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
+  {U : Opens B} {K : Submodule ℤ ℂ} [DiscreteTopology K] [IsZLattice ℝ K]
+  {f : fibreTube hp.continuous U → EllipticQuotient K}
+  (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f)
+
+include hf in
+theorem surjective_mfderiv_pair_of_biellipticFibre (a : U)
+    (hd : ∀ x, p x = a.val → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
+    (hF : let A := regularFibreAtlas e hp a.val hd
+          letI := A.chartedSpace
+          IsBiellipticSurface F ↥(p ⁻¹' {a.val}))
+    (hs : Surjective (f ∘ fibreToTube hp a)) (x : fibreTube hp.continuous U)
+    (hx : tubeProjection hp.continuous U x = a) :
+    Surjective (mfderiv 𝓘(ℂ, E) (𝓘(ℂ).prod 𝓘(ℂ))
+      (fun y ↦ (f y, tubeProjection hp.continuous U y)) x) := by
+  let A := regularFibreAtlas e hp a.val hd
+  let := A.chartedSpace
+  let := A.isManifold
+  obtain ⟨z, rfl⟩ : x ∈ range (fibreToTube hp a) := by
+    rw [range_fibreToTube hp a]
+    exact hx
+  apply surjective_mfderiv_pair_of_fibre (contMDiff_tubeProjection hp U) hf
+    (contMDiff_fibreToTube hp a A.contMDiff_val)
+    (tubeProjection_fibreToTube hp a) z
+  · exact surjective_mfderiv_tubeProjection hp _ (hd z.val z.property)
+  · exact hF.surjective_mfderiv_of_surjective
+      (hf.comp (contMDiff_fibreToTube hp a A.contMDiff_val)) hs z
+
+end ComplexGeometry

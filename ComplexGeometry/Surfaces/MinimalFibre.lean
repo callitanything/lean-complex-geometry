@@ -1,0 +1,50 @@
+module
+
+public import ComplexGeometry.Surfaces.MinimalSurface
+public import ComplexGeometry.LineBundle.RegularChern
+
+/-!
+# Minimality of the smooth surface fibres of a holomorphic map
+-/
+
+public section
+
+open Function Module
+open scoped Manifold ContDiff
+
+namespace ComplexGeometry
+
+variable {F D E : Type*}
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
+  [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+
+variable {M : Type} {B : Type*}
+  [TopologicalSpace M] [T2Space M] [ParacompactSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+  [TopologicalSpace B] [T1Space B] [ChartedSpace D B] [IsManifold 𝓘(ℂ, D) ∞ B]
+
+variable (e : E ≃ₗ[ℂ] F × D) {p : M → B}
+  (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, D) ∞ p) (b : B)
+  (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, D) p x))
+
+theorem regularFibre_isMinimal_of_rationalFirstChern_eq_zero (hF : finrank ℂ F = 2)
+    (hc : (canonicalLine E M).rationalFirstChern = 0) :
+    letI := (regularFibreAtlas e hp b hy).chartedSpace
+    letI := (regularFibreAtlas e hp b hy).isManifold
+    IsMinimalSurface F ↥(p ⁻¹' {b}) := by
+  let A := regularFibreAtlas e hp b hy
+  let := A.chartedSpace
+  let := A.isManifold
+  let := paracompactSpace_fibre hp.continuous b
+  exact isMinimalSurface_of_rationalFirstChern_eq_zero hF
+    (regularFibre_rationalFirstChern_eq_zero e hp b hy hc)
+
+theorem regularFibre_isMinimal_of_bettiNumber_eq_zero (hF : finrank ℂ F = 2)
+    (hb : bettiNumber M 2 = 0) :
+    letI := (regularFibreAtlas e hp b hy).chartedSpace
+    letI := (regularFibreAtlas e hp b hy).isManifold
+    IsMinimalSurface F ↥(p ⁻¹' {b}) :=
+  regularFibre_isMinimal_of_rationalFirstChern_eq_zero e hp b hy hF
+    ((canonicalLine E M).rationalFirstChern_eq_zero_of_bettiNumber_eq_zero hb)
+
+end ComplexGeometry

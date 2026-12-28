@@ -1,0 +1,74 @@
+module
+
+public import ComplexGeometry.LineBundle.RegularFibreDimension
+public import ComplexGeometry.LineBundle.Compact
+public import ComplexGeometry.LineBundle.PicardOrder
+
+/-!
+# Triviality on a single regular fibre
+
+The canonical order gives a test for every signed power. The
+dimension statement also needs a nonempty connected compact fibre.
+-/
+
+@[expose] public noncomputable section
+
+open Filter Function Set TopologicalSpace IsManifold
+open scoped ContDiff Manifold Topology
+
+namespace ComplexGeometry.LineCocycle
+
+variable {E F ι : Type*} {M B : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
+  (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
+
+/-- Triviality of the restricted line for the intrinsic atlas of a regular fibre. -/
+def IsTrivialOnRegularFibre (L : LineCocycle E M ι) (b : B)
+    (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) : Prop :=
+  let C := regularFibreAtlas e hp b hd
+  letI := C.chartedSpace
+  letI := C.isManifold
+  (L.pullback C.contMDiff_val).IsTrivial
+
+variable {L : LineCocycle E M ι} {b : B} {hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)}
+
+theorem IsTrivialOnRegularFibre.dimension_eq_one (h : L.IsTrivialOnRegularFibre e hp b hd)
+    (hc : IsCompact (p ⁻¹' {b})) (hconn : IsConnected (p ⁻¹' {b})) :
+    regularFibreSectionDimension e hp L b hd = 1 := by
+  let A := regularFibreAtlas e hp b hd
+  let := A.chartedSpace
+  let := A.isManifold
+  let : CompactSpace ↥(p ⁻¹' {b}) := isCompact_iff_compactSpace.mp hc
+  let : ConnectedSpace ↥(p ⁻¹' {b}) := isConnected_iff_connectedSpace.mp hconn
+  exact h.finrank_eq_one
+
+theorem isTrivialOnRegularFibre_canonical_iff (b : B)
+    (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) :
+    (canonicalLine E M).IsTrivialOnRegularFibre e hp b hd ↔
+      (regularFibreAtlas e hp b hd).order = 1 := by
+  let A := regularFibreAtlas e hp b hd
+  let := A.chartedSpace
+  let := A.isManifold
+  change ((canonicalLine E M).pullback A.contMDiff_val).IsTrivial ↔
+    canonicalOrder F ↥(p ⁻¹' {b}) = 1
+  rw [(regularFibreAdjunction e hp b hd).isTrivial_iff,
+    (canonicalLine F ↥(p ⁻¹' {b})).isTrivial_iff_orderOf_eq_one,
+    orderOf_canonicalLine]
+
+theorem isTrivialOnRegularFibre_canonicalPower_iff (b : B)
+    (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) (m : ℤ) :
+    ((canonicalLine E M).power m).IsTrivialOnRegularFibre e hp b hd ↔
+      ((regularFibreAtlas e hp b hd).order : ℤ) ∣ m := by
+  let A := regularFibreAtlas e hp b hd
+  let := A.chartedSpace
+  let := A.isManifold
+  change (((canonicalLine E M).power m).pullback A.contMDiff_val).IsTrivial ↔
+    (canonicalOrder F ↥(p ⁻¹' {b}) : ℤ) ∣ m
+  rw [pullback_power, ((regularFibreAdjunction e hp b hd).power m).isTrivial_iff,
+    (canonicalLine F ↥(p ⁻¹' {b})).isTrivial_power_iff, orderOf_canonicalLine]
+
+end ComplexGeometry.LineCocycle

@@ -1,0 +1,55 @@
+module
+
+public import ComplexGeometry.Surfaces.EllipticBundle
+public import ComplexGeometry.Topology.Betti
+public import ComplexGeometry.Manifold.KodairaDimension
+public import ComplexGeometry.Manifold.Order
+
+/-!
+# Surface classes defined by the first Betti number and complex geometry
+
+These are the definitions on pp. 244–245 of *Compact Complex Surfaces*.
+The elliptic curves are given by their presentations as complex tori.
+Class VII includes nonminimal surfaces.
+-/
+
+@[expose] public section
+
+open Module
+open scoped Manifold ContDiff
+
+namespace ComplexGeometry
+
+variable (E Y : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace Y] [ChartedSpace E Y]
+
+/-- A compact connected Hausdorff complex manifold of dimension two. -/
+structure IsCompactComplexSurface : Prop where
+  manifold : IsManifold 𝓘(ℂ, E) ∞ Y
+  hausdorff : T2Space Y
+  compact : CompactSpace Y
+  connected : ConnectedSpace Y
+  dimension : finrank ℂ E = 2
+
+/-- A locally trivial holomorphic elliptic bundle over an elliptic curve
+with first Betti number two. -/
+def IsBiellipticSurface : Prop :=
+  IsCompactComplexSurface E Y ∧ firstBettiNumber Y = 2 ∧ HasEllipticBundle E Y
+
+/-- A locally trivial holomorphic elliptic bundle over an elliptic curve
+with first Betti number three. -/
+def IsPrimaryKodairaSurface : Prop :=
+  IsCompactComplexSurface E Y ∧ firstBettiNumber Y = 3 ∧ HasEllipticBundle E Y
+
+variable [IsManifold 𝓘(ℂ, E) ∞ Y]
+
+/-- A compact complex surface of Kodaira dimension minus infinity and first
+Betti number one. -/
+def IsClassVII : Prop :=
+  IsCompactComplexSurface E Y ∧ kodairaDimension E Y = ⊥ ∧ firstBettiNumber Y = 1
+
+/-- The first Betti number formulation of the definition of an Enriques surface. -/
+def IsEnriquesSurface : Prop :=
+  IsCompactComplexSurface E Y ∧ firstBettiNumber Y = 0 ∧ canonicalOrder E Y = 2
+
+end ComplexGeometry

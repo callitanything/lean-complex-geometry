@@ -1,0 +1,23 @@
+# Declarations and modules that shake.py must keep although it finds no use of them.
+# One entry per line:
+#   decl <module> <full declaration name>
+#   module <module>
+# Add an entry when a pruned module does not build, with the reason in a comment.
+# Restricting complex bundles to real scalars is needed during elaboration.
+# The local instances can disappear from the stored proofs by proof irrelevance.
+decl TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass TauCeti.instVectorBundleRealComplexEulerClass
+decl TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv TauCeti.instVectorBundleRealComplexEulerClassFiberwise
+decl TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv TauCeti.instVectorBundleRealComplexEulerClassFiberwise'
+decl TauCeti.Topology.VectorBundle.Orientation.Complex.DisjointZeros TauCeti.instVectorBundleRealDisjointZeros₁
+decl TauCeti.Topology.VectorBundle.Orientation.Complex.DisjointZeros TauCeti.instVectorBundleRealDisjointZeros₂
+decl TauCeti.Topology.VectorBundle.Orientation.Complex.DisjointZeros TauCeti.instVectorBundleRealDisjointZeros₃
+decl TauCeti.Geometry.Manifold.Complex.EulerClass TauCeti.instVectorBundleRealTangentSpaceComplex
+# Coercions needed when elaborating sections as functions are reduced
+# to their underlying maps in the stored proofs.
+decl TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic TauCeti.holomorphicStructureSheafModules.holomorphicModuleSectionsCoeFun
+# Applying an absolutely continuous closed curve uses its extension to the real line.
+decl TauCeti.Analysis.Contour.Cycle.Basic TauCeti.Contour.AbsolutelyContinuousClosedCurve.instCoeFunForallRealComplex
+# The inferred coercion can disappear after reduction to a projection or an underlying map.
+decl TauCeti.Analysis.Complex.RiemannSurface.Degree TauCeti.RiemannSurface.FiniteHolomorphicMap.instCoeFunForall
+decl TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic TauCeti.holomorphicStructureSheaf.instCoeFunCarrierObjOppositeOpensCarrierOfCommRingCatObjFunctorIsSheafGrothendieckTopologyForallSubtypeMemUnopComplex
+decl TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Basic TauCeti.holomorphicSectionSheaf.instCoeFunCarrierComplexObjOppositeOpensCarrierOfModuleCatObjFunctorIsSheafGrothendieckTopologyForallValMemUnop
