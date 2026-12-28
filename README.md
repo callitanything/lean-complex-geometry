@@ -63,7 +63,7 @@ rev = "<commit>"
 
 Replace `<commit>` with the full hash of the revision you are using. Match the Lean and Mathlib versions in [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml). In the consuming project run `lake update complex_geometry`, then `lake exe cache get` for Mathlib and `lake build`. This package has no binary cache, so the first build compiles the modules you import and their dependencies in this repository.
 
-The vendored libraries keep their upstream module names: `ANNS`, `CompactSections`, `ComplexAnalysis`, `Oka`, `PaperLib`, `SeveralComplexVariables`, `TauCeti` and `ToMathlib`. Modules with the same name from an upstream package conflict with them. A project that depends on this package should therefore not also depend on the upstream packages.
+The vendored libraries `ANNS`, `ComplexAnalysis`, `Oka`, `PaperLib`, `SeveralComplexVariables`, `TauCeti` and `ToMathlib` keep their upstream module names. Modules with the same name from an upstream package conflict with them. A project that depends on this package should therefore not also depend on those upstream packages.
 
 ## Verification
 

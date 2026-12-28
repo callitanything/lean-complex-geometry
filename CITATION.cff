@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the theorem or module you used and the commit you read. Cite the original source for a result from the literature."
+message: "Please cite the theorem or module you used and the commit you used. Cite the original source for a result from the literature."
 type: software
 title: "Complex geometry in Lean"
 abstract: "A Lean 4 library of theorems about compact complex surfaces, compact Riemann surfaces and coherent sheaves on complex manifolds."
