@@ -167,6 +167,8 @@ class Analyzer:
 
     def __init__(self, work, oleans, jobs):
         self.work, self.project_digest = work, build_roots(oleans, jobs)
+        # A single command-line argument cannot hold all fully qualified module names.
+        self.roots = ",".join(LIBS + ROOTS)
         work.mkdir(parents=True, exist_ok=True)
         text = (HERE / "Analyze.lean").read_bytes()
         self.key = hashlib.sha256(text).hexdigest()[:16]
@@ -192,8 +194,8 @@ class Analyzer:
             # Retry the analysis alone, preserving the upstream options for verification.
             for extra in ([], ["synthInstance.maxHeartbeats=200000", "maxHeartbeats=2000000"]):
                 run = subprocess.run(
-                    [self.exe, module, path, tmp, ",".join(LIBS + ROOTS), *options, *DIAGNOSTICS, *extra],
-                    cwd=path.parent, text=True, capture_output=True,
+                    [self.exe, module, path, tmp, "-", *options, *DIAGNOSTICS, *extra],
+                    cwd=path.parent, input=self.roots, text=True, capture_output=True,
                     env={**os.environ, "LEAN_PATH": self.path})
                 if not run.returncode:
                     break

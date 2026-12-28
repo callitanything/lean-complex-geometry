@@ -2,6 +2,31 @@
 
 This guide selects results from the [library](README.md). All manifolds here are finite-dimensional, complex and Hausdorff. A curve is smooth unless it is described as a divisor. The linked Lean declarations are in the `ComplexGeometry` namespace.
 
+## Compact complex surfaces of algebraic dimension one
+
+Let $X$ be a compact connected complex surface. Its [algebraic dimension](ComplexGeometry/Manifold/Meromorphic/AlgebraicDimension.lean) is the transcendence degree of its field of meromorphic functions over $\mathbb C$. Assume $a(X)=1$.
+
+### Existence and descent of the elliptic fibration
+
+There is a proper holomorphic surjection $p:X\to B$ onto a compact connected Riemann surface, with connected fibres and regular fibres of genus one. The construction works on the original surface, without assuming minimality or the existence of a section. See [`isEllipticSurface_of_algebraicDimension_one`](ComplexGeometry/Surface/AlgebraicDimension/One/Fibration.lean) and Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter VI, Proposition 5.1.
+
+For every [minimal model](ComplexGeometry/Surface/AlgebraicDimension/One/Descent.lean) $\pi:X\to Y$, one has $a(Y)=1$. There is a unique relatively minimal elliptic fibration $q:Y\to B$ with $q\circ\pi=p$. If $\pi$ contracts $r$ curves in successive point blowdowns, then [$K_Y^2=0$ and $K_X^2=-r$](ComplexGeometry/Surface/AlgebraicDimension/One/CanonicalSquare.lean).
+
+### Classification of the minimal model
+
+The [six alternatives](ComplexGeometry/Surface/AlgebraicDimension/One/MinimalModels.lean) concern $Y$. The [recognition theorem](ComplexGeometry/Surface/AlgebraicDimension/One/ModelClassification.lean) distinguishes them using the Kodaira dimension $\kappa(X)$ and first Betti number $b_1(X)$ of the original surface.
+
+| Invariants of $X$ | Type of $Y$ |
+|---|---|
+| $\kappa(X)=1$ | Properly elliptic |
+| $\kappa(X)=-\infty$ | Class VII |
+| $\kappa(X)=0$, $b_1(X)=0$ | K3 |
+| $\kappa(X)=0$, $b_1(X)=1$ | Secondary Kodaira |
+| $\kappa(X)=0$, $b_1(X)=3$ | Primary Kodaira |
+| $\kappa(X)=0$, $b_1(X)=4$ | Complex torus |
+
+For a minimal $X$, see [`IsMinimalSurface.recognition_of_algebraicDimension_one`](ComplexGeometry/Surface/AlgebraicDimension/One/Recognition.lean). The class VII case stops at that class.
+
 ## Relatively minimal elliptic surfaces
 
 ### Canonical bundle formula for relatively minimal compact elliptic surfaces
@@ -14,9 +39,9 @@ K_X\simeq p^*(K_B\otimes R^\vee)\otimes
 \qquad \deg R=-\chi(\mathcal O_X).
 $$
 
-[`LineCocycle.exists_elliptic_dual_formula`](ComplexGeometry/Surfaces/EllipticDualFormula.lean) also computes the direct images of all nonnegative powers of the canonical bundle and the dimensions of their spaces of global sections. See Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter V, Theorem 12.1 and Proposition 12.2. The [twelfth-power tests](ComplexGeometry/Surfaces/EllipticTwelfthPower.lean) over a genus-zero base assume $\chi(\mathcal O_X)\ge 0$.
+[`LineCocycle.exists_elliptic_dual_formula`](ComplexGeometry/Surface/Elliptic/Canonical/BundleFormula.lean) also computes the direct images of all nonnegative powers of the canonical bundle and the dimensions of their spaces of global sections. See Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter V, Theorem 12.1 and Proposition 12.2. The [twelfth-power tests](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) over a genus-zero base take $\chi(\mathcal O_X)\ge 0$ as an input. The [Euler bound](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) supplies it here.
 
-The [residue pairing](ComplexGeometry/Surfaces/EllipticImageDuality.lean) identifies $p_*K_X$ with $K_B\otimes R^\vee$. The proof then computes the contribution of each multiple fibre to the evaluation map.
+The [residue pairing](ComplexGeometry/Surface/Elliptic/DirectImage/ImageDuality.lean) identifies $p_*K_X$ with $K_B\otimes R^\vee$. The proof then computes the contribution of each multiple fibre to the evaluation map.
 
 ### Kodaira dimension of a relatively minimal elliptic surface
 
@@ -28,7 +53,13 @@ $$
 
 Then $\kappa(X)=1$ exactly when $d>0$, and $\kappa(X)=0$ exactly when $K_X$ is torsion. Neither criterion assumes a sign for $\chi(\mathcal O_X)$.
 
-See [`ellipticDegree_eq_sum`](ComplexGeometry/Surfaces/EllipticDegree.lean) and the [two Kodaira dimension criteria](ComplexGeometry/Surfaces/EllipticKodairaCriteria.lean).
+See [`ellipticDegree_eq_sum`](ComplexGeometry/Surface/Elliptic/KodairaDimension/Degree.lean) and the [two Kodaira dimension criteria](ComplexGeometry/Surface/Elliptic/KodairaDimension/KodairaCriteria.lean).
+
+### Euler characteristic and local triviality of a relatively minimal compact elliptic surface
+
+For a relatively minimal [elliptic fibration](ComplexGeometry/Surface/Elliptic/Basic.lean) on a compact connected complex surface, the [holomorphic Euler characteristic](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) is nonnegative. It vanishes exactly when [every fibre has smooth support](ComplexGeometry/Surface/Elliptic/Discriminant/EulerSmoothSupport.lean). This allows multiple fibres.
+
+The map is a [holomorphic fibre bundle with a fixed elliptic curve as fibre](ComplexGeometry/Surface/Elliptic/LocalProduct/BundleCriterion.lean) exactly when $\chi(\mathcal O_X)=0$ and there are no multiple fibres.
 
 ## Minimal models of compact complex surfaces
 
@@ -36,13 +67,13 @@ See [`ellipticDegree_eq_sum`](ComplexGeometry/Surfaces/EllipticDegree.lean) and 
 
 Every compact complex surface admits a finite sequence of point blowdowns to a minimal surface. Each step lowers the second Betti number by one. The composite preserves the first Betti number, the canonical ring and all plurigenera.
 
-See [`exists_minimalModel`](ComplexGeometry/Surfaces/MinimalReduction.lean).
+See [`exists_minimalModel`](ComplexGeometry/Surface/MinimalModel/Reduction.lean).
 
 ### Uniqueness for connected surfaces of nonnegative Kodaira dimension
 
 Let $X$ be compact and connected with $\kappa(X)\ge 0$. Given two such reductions $p:X\to Y$ and $q:X\to Z$, there is a unique biholomorphism $u:Y\to Z$ with $u\circ p=q$.
 
-See [`MinimalModel.existsUnique_equiv`](ComplexGeometry/Surfaces/MinimalUniqueness.lean).
+See [`MinimalModel.existsUnique_equiv`](ComplexGeometry/Surface/MinimalModel/Uniqueness.lean).
 
 ## Effective divisors on compact complex surfaces
 
@@ -56,7 +87,7 @@ $$
 
 where $f_x$ and $g_x$ are local equations with their multiplicities. The left side is a cohomological pairing. The formula allows tangencies and singularities.
 
-See [`LineCocycle.intersectionNumber_eq_sum_localIntersection`](ComplexGeometry/LineBundle/ProperIntersection.lean).
+See [`LineCocycle.intersectionNumber_eq_sum_localIntersection`](ComplexGeometry/Surface/Intersection/Cycle/ProperIntersection.lean).
 
 ### Arithmetic adjunction for singular and nonreduced divisors
 
@@ -66,9 +97,9 @@ $$
 2p_a(D)-2=D\cdot(D+K_X).
 $$
 
-The proof uses point blowups to [resolve the support of the strict transform](ComplexGeometry/Surfaces/DivisorResolution.lean) and descends the formula while keeping track of multiplicities.
+The proof uses point blowups to [resolve the support of the strict transform](ComplexGeometry/Surface/Resolution/DivisorResolution.lean) and descends the formula while keeping track of multiplicities.
 
-See [`LineCocycle.arithmeticGenus_adjunction`](ComplexGeometry/LineBundle/ArithmeticAdjunction.lean).
+See [`LineCocycle.arithmeticGenus_adjunction`](ComplexGeometry/Surface/Adjunction/ArithmeticAdjunction.lean).
 
 ## Line bundles on compact Riemann surfaces
 
@@ -80,7 +111,7 @@ $$
 \dim H^0(C,L)-\dim H^1(C,L)=\deg L+1-g.
 $$
 
-The degree is defined using divisors. See [`LineCocycle.riemannRoch`](ComplexGeometry/LineBundle/RiemannRoch.lean).
+The degree is defined using divisors. See [`LineCocycle.riemannRoch`](ComplexGeometry/Curve/RiemannRoch/Basic.lean).
 
 ### Serre duality for line bundles on compact Riemann surfaces
 
@@ -90,7 +121,7 @@ $$
 H^0(C,K_C\otimes L^\vee)\simeq H^1(C,L)^\vee.
 $$
 
-The Lean statement uses maps from $L$ to $K_C$ on the left. See [`LineCocycle.serreDuality`](ComplexGeometry/LineBundle/CurveSerreDuality.lean) and [naturality of the pairing](ComplexGeometry/LineBundle/CurveSerreNaturality.lean).
+The Lean statement uses maps from $L$ to $K_C$ on the left. See [`LineCocycle.serreDuality`](ComplexGeometry/Curve/SerreDuality/Basic.lean) and [naturality of the pairing](ComplexGeometry/Curve/SerreDuality/Naturality.lean).
 
 ## Analytic sets and coherent sheaves on complex manifolds
 
@@ -98,22 +129,22 @@ The Lean statement uses maps from $L$ to $K_C$ on the left. See [`LineCocycle.se
 
 Let $f:X\to Y$ be holomorphic between complex manifolds and $S\subseteq X$ analytic. If the restriction to $S$ is proper, then $f(S)$ is analytic in $Y$.
 
-See [`IsAnalyticSubset.image_of_properOn`](ComplexGeometry/Manifold/Remmert.lean).
+See [`IsAnalyticSubset.image_of_properOn`](ComplexGeometry/AnalyticSet/Remmert.lean).
 
 ### Grauert's direct image theorem for proper maps of complex manifolds
 
 For a proper holomorphic map $f:X\to Y$ of complex manifolds and a coherent sheaf $\mathcal F$ on $X$, the sheaf $R^q f_*\mathcal F$ is coherent for every $q\ge 0$.
 
-See [`IsCoherent.higherDirectImage`](ComplexGeometry/Sheaf/Grauert.lean).
+See [`IsCoherent.higherDirectImage`](ComplexGeometry/Sheaf/Coherent/Grauert.lean).
 
 ### Cartan–Serre finiteness for coherent sheaves on compact complex manifolds
 
 If $X$ is compact and $\mathcal F$ is coherent, then $H^q(X,\mathcal F)$ is finite-dimensional over $\mathbb C$ for every $q\ge 0$.
 
-See [`IsCoherent.finiteDimensional_cohomology`](ComplexGeometry/Sheaf/CartanSerre.lean).
+See [`IsCoherent.finiteDimensional_cohomology`](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean).
 
 ## Holomorphic elliptic bundles over elliptic curves
 
 For a holomorphic fibre bundle with elliptic base and elliptic fibre, the first Betti number is 2, 3 or 4. These cases give a bi-elliptic surface, a primary Kodaira surface or a complex torus, respectively. This classification requires the bundle structure. The existence of one smooth elliptic fibre alone does not supply it.
 
-See [`HasEllipticBundle.classification`](ComplexGeometry/Surfaces/EllipticTorus.lean).
+See [`HasEllipticBundle.classification`](ComplexGeometry/Surface/EllipticBundle/Torus.lean).

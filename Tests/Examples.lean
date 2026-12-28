@@ -10668,4 +10668,1569 @@ example {R : LineCocycle ℂ B B} (ρ : R.moduleSheaf ≅ holomorphicFirstDirect
 
 end EllipticOrbifoldTests
 
+section PencilIntersectionTests
+
+open LineCocycle
+
+variable {E X ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] [CompactSpace X]
+  {A : LineCocycle E X ι} {s t : A.sections} (D : IsCompactDivisor s)
+  (d : finrank ℂ E = 2)
+
+include D d in
+example (M : LineCocycle E X ι) :
+    M.intersectionNumber d A + 1 - arithmeticGenus s +
+      finrank ℂ (M.cohomology 1) - finrank ℂ ((A.homLine M).cohomology 1) ≤
+    (finrank ℂ M.sections : ℤ) - finrank ℂ (A.homLine M).sections :=
+  D.intersectionNumber_le_section_difference d M
+
+include D d in
+example {r : ℤ} (hsq : 0 ≤ A.intersectionNumber d A)
+    (hb : ∀ {κ : Type} (M : LineCocycle E X κ),
+      (finrank ℂ M.sections : ℤ) - finrank ℂ (A.homLine M).sections ≤ r) :
+    (canonicalLine E X).intersectionNumber d A = 0 :=
+  D.intersectionNumber_eq_zero_of_section_bound d hsq hb _
+
+variable (h : ∀ j : ↥(divisorComponents s), ∀ {κ : Type} (M : LineCocycle E X κ),
+      ∀ v : M.sections, (∃ x ∈ j.val, v.val x ≠ 0) →
+        ∀ u : M.sections, ∃ c : ℂ, ∀ x ∈ j.val, u.val x = c * v.val x)
+
+include D h in
+example (M : LineCocycle E X ι) :
+    (finrank ℂ M.sections : ℤ) - finrank ℂ (A.homLine M).sections ≤
+      ∑ᶠ j : ↥(divisorComponents s), (D.weight j : ℤ) :=
+  D.finrank_sub_le_sum_weight h M
+
+include D d h in
+example (ht : ∀ j : ↥(divisorComponents s), ∃ x ∈ j.val, t.val x ≠ 0)
+    (x : X) (hx : s.val x = 0) : t.val x ≠ 0 := by
+  intro hz
+  have hm : x ∈ commonZeros s t := ⟨hx, hz⟩
+  rw [D.commonZeros_eq_empty_of_proportional d h ht] at hm
+  exact hm.elim
+
+end PencilIntersectionTests
+
+section MeromorphicFieldTests
+
+open Filter Function holomorphicGerms
+open scoped Topology
+
+variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] (x : M)
+
+example : UniqueFactorizationMonoid (holomorphicGerms E x) := inferInstance
+
+example (F : meromorphicFunctions E M) :
+    ∃ f g : M → ℂ, ∀ᶠ y in 𝓝 x, ComplexGeometry.MeromorphicFunction.ReducedAt E F.val f g y :=
+  ComplexGeometry.MeromorphicFunction.exists_reduced_representatives F x
+
+-- The denominator of the reciprocal vanishes at the origin.
+example : ∃ F : meromorphicFunctions ℂ ℂ,
+    ComplexGeometry.MeromorphicFunction.RepresentsAt ℂ F.val 1 id 0 := by
+  let u := fun z : ℂ ↦ toFraction ℂ z 1 / toFraction ℂ z (ofFun contMDiffAt_id)
+  have h (z : ℂ) : ComplexGeometry.MeromorphicFunction.RepresentsAt ℂ u 1 id z := by
+    refine ⟨contMDiffAt_const, contMDiffAt_id, ?_, rfl⟩
+    rw [Ne, ofFun_eq_zero_iff]
+    intro he
+    obtain rfl : z = 0 := he.self_of_nhds
+    have ht : ∀ᶠ y in 𝓝[≠] (0 : ℂ), y = 0 := he.filter_mono nhdsWithin_le_nhds
+    obtain ⟨y, hy, hne⟩ := (ht.and self_mem_nhdsWithin).exists
+    exact hne hy
+  exact ⟨⟨u, fun _ ↦ ⟨1, id, Eventually.of_forall h⟩⟩, h 0⟩
+
+example [PreconnectedSpace M] (F G : meromorphicFunctions E M)
+    (he : F.val x = G.val x) : F = G :=
+  meromorphicFunctions.injective_germ (E := E) x he
+
+variable [ConnectedSpace M]
+
+example : Field (meromorphicFunctions E M) := inferInstance
+
+example (F : meromorphicFunctions E M) : (F⁻¹).val x = (F.val x)⁻¹ :=
+  map_inv₀ (meromorphicFunctions.germ E x) F
+
+example : Injective (algebraMap ℂ (meromorphicFunctions E M)) :=
+  meromorphicFunctions.injective_constants E M
+
+example (h : algebraicDimension E M = 1) :
+    ∃ F : meromorphicFunctions E M, ∀ c : ℂ, F ≠ algebraMap ℂ (meromorphicFunctions E M) c :=
+  exists_nonconstant_meromorphicFunction E M (by rw [h]; exact one_ne_zero)
+
+end MeromorphicFieldTests
+
+section PencilBasePointTests
+
+open LineCocycle holomorphicGerms
+
+variable {E X : Type} {ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] {A : LineCocycle E X ι} {s t : A.sections}
+
+example (F : meromorphicFunctions E X) :
+    ∃ (L : LineCocycle E X X) (u v : L.sections) (hv : Dense {x | v.val x ≠ 0}),
+      meromorphicQuotient u v hv = F ∧
+      ∀ x, IsRelPrime (sectionGerm u x) (sectionGerm v x) :=
+  exists_reduced_sections F
+
+example (ht : Dense {x | t.val x ≠ 0}) (c : ℂ) :
+    meromorphicQuotient s t ht = algebraMap ℂ (meromorphicFunctions E X) c ↔ s = c • t :=
+  meromorphicQuotient_eq_constant_iff ht c
+
+example (ht : Dense {x | t.val x ≠ 0}) {x : X} (hsx : s.val x = 0) (htx : t.val x ≠ 0) :
+    ∃ g : holomorphicGerms E x, toFraction E x g = (meromorphicQuotient s t ht).val x ∧
+      value g = 0 := by
+  obtain ⟨g, he, hg⟩ := exists_germ_meromorphicQuotient s t ht htx
+  exact ⟨g, he, by rw [hg, hsx, zero_div]⟩
+
+variable [ConnectedSpace X] (ha : algebraicDimension E X ≤ 1)
+  {K : LineCocycle E X κ} {v : K.sections}
+
+include ha in
+example (hs : s ≠ 0) (ht : t ≠ 0) (hv : v ≠ 0) (u : K.sections) :
+    ∃ Z : Set ℂ, Z.Finite ∧
+      ∀ x, s.val x = 0 → t.val x ≠ 0 → v.val x ≠ 0 → u.val x / v.val x ∈ Z :=
+  finite_ratios_along_zero ha hs ht hv u
+
+include ha in
+example {C : Set X} (hC : IsIrreducibleAnalyticSubset E C)
+    (hs : s ≠ 0) (hz : ∀ x ∈ C, s.val x = 0)
+    (ht : ∃ x ∈ C, t.val x ≠ 0) (hv : ∃ x ∈ C, v.val x ≠ 0) (u : K.sections) :
+    ∃ c : ℂ, ∀ x ∈ C, u.val x = c * v.val x :=
+  proportional_on_pencil_member ha hs hC hz ht hv u
+
+variable [T2Space X] [CompactSpace X] (d : finrank ℂ E = 2)
+
+include ha d
+
+example (hs : s ≠ 0) (hf : (commonZeros s t).Finite) :
+    (canonicalLine E X).intersectionNumber d A = 0 :=
+  intersectionNumber_eq_zero_of_pencil d ha hs hf _
+
+example (h : ∀ x, IsRelPrime (sectionGerm s x) (sectionGerm t x)) :
+    commonZeros s t = ∅ :=
+  commonZeros_eq_empty_of_isRelPrime d ha h
+
+example (F : meromorphicFunctions E X) :
+    ∃ (L : LineCocycle E X X) (u v : L.sections) (hv : Dense {x | v.val x ≠ 0}),
+      meromorphicQuotient u v hv = F ∧ commonZeros u v = ∅ :=
+  exists_sections_without_commonZeros d ha F
+
+end PencilBasePointTests
+
+section AlgebraicPencilTests
+
+open LineCocycle RiemannSphere Function
+open scoped RiemannSphere
+
+variable {E X : Type} {ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] {A : LineCocycle E X ι}
+  (s t : A.sections) (h : commonZeros s t = ∅)
+
+example (x : X) : pencilMap s t h x = infinity ↔ t.val x = 0 :=
+  pencilMap_eq_infinity_iff s t h
+
+example (x : X) (c : ℂ) : pencilMap s t h x = ↑c ↔ s.val x = c * t.val x :=
+  pencilMap_eq_coe_iff s t h c
+
+example : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (pencilMap s t h) := contMDiff_pencilMap s t h
+
+variable [T2Space X] [CompactSpace X] [ConnectedSpace X] (d : finrank ℂ E = 2)
+  (ha : algebraicDimension E X = 1)
+
+example (ht : t ≠ 0) (hn : ∀ c : ℂ, s ≠ c • t) : Surjective (pencilMap s t h) :=
+  surjective_pencilMap s t h ht hn
+
+include d ha in
+example : ∃ f : X → RiemannSphere, ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ f ∧ Surjective f :=
+  exists_sphere_map_of_algebraicDimension_one d ha
+
+variable {B C : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B]
+  [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ) ∞ C]
+  [T2Space C] [CompactSpace C] [ConnectedSpace C]
+  {p : X → B} {q : X → C} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  (hq : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ q) (hc : ∀ z, IsConnected (p ⁻¹' {z}))
+
+include ha hc
+
+include d in
+example (b : B) : arithmeticGenus (fibreDivisorSection hp b) = 1 :=
+  arithmeticGenus_fibre_eq_one_of_algebraicDimension_le_one hp b ha.le hc d
+
+example (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : B)
+    (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    (regularFibreAtlas e hp b hd).genus = 1 :=
+  genus_regularFibre_eq_one_of_algebraicDimension_le_one hp b ha.le hc e hd
+
+include d hp hq
+
+example : ∃! g : B → C, ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ g ∧ g ∘ p = q :=
+  existsUnique_curve_factor_of_algebraicDimension_le_one hp ha.le hq d hc
+
+example (ht : ∀ z, IsConnected (q ⁻¹' {z})) :
+    ∃! φ : B ≃ₘ⟮𝓘(ℂ),𝓘(ℂ)⟯ C, ∀ x, φ (p x) = q x :=
+  existsUnique_curve_equiv_of_algebraicDimension_le_one hp ha.le hq d hc ht
+
+end AlgebraicPencilTests
+
+section PuncturedDiscRootTests
+
+open ComplexGeometry.UpperDisc Function
+
+variable {X Y B : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace B]
+  [PathConnectedSpace X] [LocallyPathConnectedSpace X]
+
+example {q : Y → B} {p : C(X,B)} (hq : IsCoveringMap q) (hp : HasLocalProducts p)
+    {x : X} {y : Y} (he : q y = p x)
+    (hl : (FundamentalGroup.map p x).range =
+      (FundamentalGroup.mapOfEq ⟨q,hq.continuous⟩ he).range) :
+    ∃ r : C(X,Y), r x = y ∧ q ∘ r = p ∧ IsPathConnected (r ⁻¹' {y}) :=
+  hp.exists_lift_with_pathConnected_fibre hq he hl
+
+example : IsCoveringMap (UpperDisc.power (show 0 < 3 by decide)) := covering_power (by decide)
+
+example (y : disc) :
+    Nat.card {x : disc // UpperDisc.power (show 0 < 3 by decide) x = y} = 3 :=
+  card_fibre_power (by decide) y
+
+example (x : upper) : Infinite {z : upper // proj z = proj x} := infinite_fibre_proj x
+
+example {f : C(X,disc)} (hp : IsProperMap f) (ho : IsOpenMap f)
+    {x : X} (hx : f x = proj start) : 0 < (FundamentalGroup.map f x).range.index :=
+  index_pos_of_proper_open hp ho hx
+
+example {f : C(X,disc)} (hp : IsProperMap f) (ho : IsOpenMap f)
+    (hs : Surjective f) (hl : HasLocalProducts f) :
+    ∃ (n : ℕ) (hn : 0 < n) (r : C(X,disc)), UpperDisc.power hn ∘ r = f ∧
+      Surjective r ∧ ∃ y, IsPathConnected (r ⁻¹' {y}) :=
+  exists_root_of_local_products hp ho hs hl
+
+end PuncturedDiscRootTests
+
+section ConnectedDiscRootTests
+
+open Function TopologicalSpace ComplexGeometry.UpperDisc
+
+variable {X Y B : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace B]
+
+example [T2Space B] [LocallyCompactSpace B] {f : X → B} (hf : Continuous f)
+    {U : Opens B} (hU : (U : Set B) ⊆ range f) (hp : IsProperMap (Set.rangeFactorization f)) :
+    IsProperMap (tubeProjection hf U) :=
+  isProperMap_tubeProjection_of_subset_range hf hU hp
+
+example {r : C(X,Y)} {q : C(Y,B)} {a b : Y} (hq : IsCoveringMap q)
+    (hp : HasLocalProducts (q.comp r)) (γ : Path a b) (ha : IsPathConnected (r ⁻¹' {a})) :
+    IsPathConnected (r ⁻¹' {b}) :=
+  isPathConnected_fibre_of_covered_path hq hp γ ha
+
+example [PathConnectedSpace X] [LocallyPathConnectedSpace X]
+    {f : C(X,disc)} (hp : IsProperMap f) (ho : IsOpenMap f)
+    (hs : Surjective f) (hl : HasLocalProducts f) :
+    ∃ (n : ℕ) (hn : 0 < n) (r : C(X,disc)), UpperDisc.power hn ∘ r = f ∧
+      ∀ y, IsPathConnected (r ⁻¹' {y}) :=
+  exists_root_with_pathConnected_fibres hp ho hs hl
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] {g : X → ℂ}
+  (hg : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ g)
+
+include hg
+
+example (hd : Dense {x | g x ≠ 0}) {f : X → ℂ}
+    (hf : ∀ y, g y ≠ 0 → ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f y ∧ ‖f y‖ ≤ 1) :
+    ∃! F : X → ℂ, ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ F ∧ ∀ y, g y ≠ 0 → F y = f y :=
+  existsUnique_extension_of_bounded_dense hg hd hf
+
+example {U : Opens X} (hd : Dense (U : Set X)) (hU : ∀ x, x ∈ U ↔ g x ≠ 0)
+    {r : U → ℂ} (hr : Continuous r) (hb : ∀ x, ‖r x‖ ≤ 1)
+    (he : ∀ x : U, r x ^ 2 = g x.val) :
+    ∃! F : X → ℂ, ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ F ∧
+      (∀ x : U, F x.val = r x) ∧ ∀ x, F x ^ 2 = g x :=
+  existsUnique_extension_of_continuous_root hg hd hU (by decide) hr hb he
+
+example [T2Space X] [PreconnectedSpace X] (hr : range g = Metric.ball (0 : ℂ) 1)
+    (hp : IsProperMap (Set.rangeFactorization g)) (hz : IsConnected (g ⁻¹' {0}))
+    (hd : ∀ x, g x ≠ 0 → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) g x)) :
+    ∃ (n : ℕ) (F : X → ℂ), 0 < n ∧ ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ F ∧
+      (∀ x, F x ^ n = g x) ∧ range F = Metric.ball (0 : ℂ) 1 ∧
+      ∀ w, IsPreconnected (F ⁻¹' {w}) :=
+  exists_connected_root hg hr hp hz hd
+
+end ConnectedDiscRootTests
+
+section FibreComponentSpaceTests
+
+open Function TopologicalSpace FibreComponentSpace
+
+variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B] (p : X → B)
+
+example (x : X) :
+    project p ⁻¹' {project p x} = connectedComponentIn (p ⁻¹' {p x}) x :=
+  fibre_project p x
+
+example : base p ∘ project p = p := rfl
+
+example (z : FibreComponentSpace p) : IsConnected (project p ⁻¹' {z}) :=
+  isConnected_fibre_project p z
+
+example (b : B) : Nat.card ↥(base p ⁻¹' {b}) = Nat.card (ConnectedComponents ↥(p ⁻¹' {b})) :=
+  card_fibre_base p b
+
+example (hp : IsProperMap p) (b : B) [LocallyConnectedSpace ↥(p ⁻¹' {b})] :
+    (base p ⁻¹' {b}).Finite := finite_fibre_base p b hp
+
+example [T2Space X] (hp : IsProperMap p) (hl : ∀ b, LocallyConnectedSpace ↥(p ⁻¹' {b})) :
+    IsProperMap (project p) := isProperMap_project hp hl
+
+example [T2Space X] (hp : IsProperMap p) (hl : ∀ b, LocallyConnectedSpace ↥(p ⁻¹' {b})) :
+    T2Space (FibreComponentSpace p) := FibreComponentSpace.t2Space hp hl
+
+example {U : Opens X} (hs : project p ⁻¹' (project p '' (U : Set X)) = (U : Set X))
+    {g : U → ℂ} (hg : Continuous g) (hc : ∀ w, IsPreconnected (g ⁻¹' {w}))
+    (he : ∀ x y : U, g x = g y → p x.val = p y.val)
+    (hf : ∀ x : U, (g '' {y : U | p y.val = p x.val}).Finite) (x y : U) :
+    project p x.val = project p y.val ↔ g x = g y :=
+  project_eq_iff_of_finite_image hs hg hc he hf x y
+
+end FibreComponentSpaceTests
+
+section SteinFactorizationCurveTests
+
+open Function TopologicalSpace FibreComponentSpace
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  (hpr : IsProperMap p) (ho : IsOpenMap p)
+
+example (b : B) : LocallyConnectedSpace ↥(p ⁻¹' {b}) :=
+  locallyConnectedSpace_fibre hp b
+
+variable [T2Space X]
+
+example (z : FibreComponentSpace p) :
+    ∃ a : OpenPartialHomeomorph (FibreComponentSpace p) ℂ,
+      z ∈ a.source ∧ IsCurveQuotientChart E (project p) a :=
+  exists_quotient_chart hp hpr ho z
+
+example : IsOpenMap (project p) := isOpenMap_project hp hpr ho
+
+example : T2Space (FibreComponentSpace p) :=
+  FibreComponentSpace.t2Space hpr (locallyConnectedSpace_fibre hp)
+
+variable [SecondCountableTopology X] (d : E ≃ₗ[ℂ] ℂ × ℂ)
+
+example :
+    ∃ _ : ChartedSpace ℂ (FibreComponentSpace p), IsManifold 𝓘(ℂ) ∞ (FibreComponentSpace p) ∧
+      ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (project p) ∧ ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (base p) :=
+  exists_curve_atlas hp hpr ho d
+
+example [ConnectedSpace X] [T2Space B] [Nontrivial B] (hs : Surjective p) :
+    ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace ℂ C) (q : X → C) (r : C → B),
+      ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ q ∧ ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ r ∧ r ∘ q = p ∧
+      (∀ c, IsConnected (q ⁻¹' {c})) ∧ ∀ b, (r ⁻¹' {b}).Finite := by
+  obtain ⟨C,t,c,_,_,_,_,q,r,hq,hr,he,_,_,_,_,hc,hf,_⟩ :=
+    exists_stein_factorization_curve hp hpr hs d
+  exact ⟨C,t,c,q,r,hq,hr,he,hc,hf⟩
+
+end SteinFactorizationCurveTests
+
+section AlgebraicDimensionOneTests
+
+open Function LineCocycle CategoryTheory
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  (d : finrank ℂ E = 2) (ha : algebraicDimension E X = 1)
+
+include d ha in
+example : IsEllipticSurface E X :=
+  isEllipticSurface_of_algebraicDimension_one d ha
+
+include d ha in
+example :
+    ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
+      (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
+      (p : X → B) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p), IsProperMap p ∧ Surjective p ∧
+      (∀ b, IsConnected (p ⁻¹' {b})) ∧
+      ∃ S : Set B, S.Finite ∧ Dense Sᶜ ∧ ∀ b ∉ S, ∃ (e : E ≃ₗ[ℂ] ℂ × ℂ)
+        (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)),
+        (regularFibreAtlas e hp b hd).genus = 1 := by
+  obtain ⟨B,t,c,m,hT,hK,hC,hn,p,h⟩ := exists_ellipticFibration_of_algebraicDimension_one d ha
+  obtain ⟨e,_⟩ := h.regular_genus
+  obtain ⟨S,hS,hD,hg⟩ := h.off_finite e
+  refine ⟨B,t,c,m,hT,hK,hC,hn,p,h.holomorphic,h.proper,h.surjective,h.connected,S,hS,hD,?_⟩
+  intro b hb
+  obtain ⟨hd,_,he⟩ := hg b hb
+  exact ⟨e,hd,he⟩
+
+include ha in
+example (hm : IsMinimalSurface E X) :
+    ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
+      (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
+      (p : X → B) (h : IsEllipticFibration E p) (R : LineCocycle ℂ B B),
+        IsRelativelyMinimal E p ∧ Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage h.holomorphic) ∧
+        structureEulerChar E X = -R.degree := by
+  obtain ⟨B,t,c,m,hT,hK,hC,hn,p,h,hr,_,R,hR,hχ,_⟩ :=
+    hm.exists_elliptic_formula_of_algebraicDimension_one ha
+  exact ⟨B,t,c,m,hT,hK,hC,hn,p,h,R,hr,hR,hχ⟩
+
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B] {p : X → B}
+
+variable (h : IsEllipticFibration E p) (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : B)
+
+example : Surjective p := h.surjective
+
+example : ∃ (c : B) (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)),
+    IsConnected (p ⁻¹' {c}) ∧ (regularFibreAtlas e h.holomorphic c hd).genus = 1 :=
+  h.exists_regularFibre_of_equiv e
+
+example (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    (regularFibreAtlas e h.holomorphic b hd).genus = 1 :=
+  h.genus_eq_one e b hd
+
+example : arithmeticGenus (fibreDivisorSection h.holomorphic b) = 1 :=
+  h.arithmeticGenus_eq_one b
+
+example (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
+    (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hc : IsConnected (p ⁻¹' {b})) (hg : (regularFibreAtlas e hp b hd).genus = 1) :
+    IsEllipticFibration E p :=
+  IsEllipticFibration.of_regularFibre hp hpr e b hd hc hg
+
+include ha h in
+example : IsRelativelyMinimal E p ↔ IsMinimalSurface E X :=
+  h.isRelativelyMinimal_iff_of_algebraicDimension_le_one ha.le
+
+variable {C : Type} [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ) ∞ C]
+  [T2Space C] [CompactSpace C] [ConnectedSpace C] {q : X → C}
+
+include ha h in
+example (h' : IsEllipticFibration E q) : ∃! φ : B ≃ₘ⟮𝓘(ℂ),𝓘(ℂ)⟯ C, ∀ x, φ (p x) = q x :=
+  h.existsUnique_equiv ha.le h'
+
+end AlgebraicDimensionOneTests
+
+section VerticalFieldTests
+
+open Function LineCocycle CategoryTheory
+
+example :
+    surfaceVector (LinearEquiv.refl ℂ (ℂ × ℂ)) (LinearMap.fst ℂ ℂ ℂ) = (0,-1) := by
+  simp [surfaceVector_apply]
+
+example :
+    surfaceVector (LinearEquiv.refl ℂ (ℂ × ℂ)) (LinearMap.snd ℂ ℂ ℂ) = (1,0) := by
+  simp [surfaceVector_apply]
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [CompactSpace X] [PreconnectedSpace X] [Nontrivial B] (hs : Surjective p)
+  {κ : Type*} (R : LineCocycle ℂ B κ)
+  (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
+  (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+  {x : X} {i j : κ} (hi : p x ∈ R.domain i)
+
+include hi
+
+example : IsHolomorphicVectorFieldAt (verticalField hp hs R U hU e i) x :=
+  holomorphic_verticalField hp hs R U hU e hi
+
+example : modelDifferential E ℂ p x (verticalField hp hs R U hU e i x) = 0 :=
+  modelDifferential_verticalField hp hs R U hU e hi
+
+example (hj : p x ∈ R.domain j) :
+    R.factor i j (p x) • verticalField hp hs R U hU e j x = verticalField hp hs R U hU e i x := by
+  rw [verticalField_change hp hs R U hU e hi hj,smul_smul,
+    mul_inv_cancel₀ (R.factor_ne_zero hi hj),one_smul]
+
+example (h : ¬ Surjective (sectionDifferential (primitiveFibreSection hp hs (p x)) x)) :
+    verticalField hp hs R U hU e i x = 0 :=
+  Classical.byContradiction fun hn ↦ h ((verticalField_ne_zero_iff hp hs R U hU e hi).mp hn)
+
+example (h : Surjective (sectionDifferential (primitiveFibreSection hp hs (p x)) x)) :
+    verticalField hp hs R U hU e i x ≠ 0 :=
+  (verticalField_ne_zero_iff hp hs R U hU e hi).mpr h
+
+omit hi in
+example [T2Space X] [CompactSpace B] [ConnectedSpace B]
+    (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p) :
+    ∃ (L : LineCocycle ℂ B B)
+      (u : ((L.homLine (canonicalLine ℂ B)).pullback f.holomorphic).Hom (canonicalLine E X)),
+      Nonempty (L.moduleSheaf ≅ holomorphicFirstDirectImage f.holomorphic) ∧
+      structureEulerChar E X = -L.degree ∧ IsPrimitiveCorrection f.holomorphic f.surjective u :=
+  f.exists_vertical_form hm
+
+end VerticalFieldTests
+
+section VerticalPeriodTests
+
+open Function LineCocycle Filter
+open scoped NNReal Topology
+
+example {W : ℂ → ℂ} (h : LipschitzOnWith 1 W Set.univ)
+    {γ : ℝ → ℂ} {z : ℂ} (hd : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt γ (z * W (γ t)) t)
+    (he : γ 1 = γ 0) (hz : z ≠ 0) (hn : W (γ 0) ≠ 0) :
+    1 ≤ ‖z‖ := by
+  simpa using one_le_norm_mul_of_return h (z := z) (γ := γ) (mapsTo_univ _ _) hd he hz hn
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [CompactSpace X] [PreconnectedSpace X] [Nontrivial B] (hs : Surjective p)
+  {κ : Type*} (R : LineCocycle ℂ B κ)
+  (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
+  (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+  [T2Space X] {i : κ} {b : B} (hi : b ∈ R.domain i)
+
+example {v : X → E} {a : X} (hv : IsHolomorphicVectorFieldAt v a) (ha : v a = 0) :
+    ∀ᶠ x in 𝓝 a, ∀ γ : ℂ → X, IsHolomorphicTrajectory v γ → γ 0 = x →
+      (∀ w : ℂ, ∃ z : ℂ, ‖z‖ ≤ 1 ∧ γ z = γ w) → v x = 0 :=
+  hv.eventually_stationary ha zero_le_one
+
+include hi in
+example : ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ c in 𝓝 b,
+    (∀ y, p y = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p y)) →
+    ∀ γ : ℂ → X, IsHolomorphicTrajectory (verticalField hp hs R U hU e i) γ →
+      p (γ 0) = c → ∀ z : ℂ, z ≠ 0 → γ z = γ 0 → δ ≤ ‖z‖ :=
+  exists_vertical_period_bound hp hs R U hU e hi
+
+include hi in
+example (L : Submodule ℤ ℂ) [DiscreteTopology L] [IsZLattice ℝ L]
+    (hb : ∀ᶠ c in 𝓝 b,
+      (∀ y, p y = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p y)) →
+      ∀ x, p x = c → ∃ γ : ℂ → X,
+        IsHolomorphicTrajectory (verticalField hp hs R U hU e i) γ ∧ γ 0 = x ∧
+          ∀ v ∈ L, Periodic γ v) :
+    IsDefiningSection (primitiveFibreSection hp hs b) (p ⁻¹' {b}) := by
+  apply isDefiningSection_primitiveFibre_of_periods hp hs R U hU e hi L (M := 1)
+  filter_upwards [hb] with c hc
+  intro hd x hx
+  obtain ⟨γ,hγ,he,hper⟩ := hc hd x hx
+  exact ⟨γ,1,hγ,he,one_ne_zero,by simp,fun v hv ↦ by simpa using hper v hv⟩
+
+example (hm : fibreMultiplicity hp hs b = 1)
+    (h : IsDefiningSection (primitiveFibreSection hp hs b) (p ⁻¹' {b})) :
+    ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) :=
+  (regularValue_iff_primitiveFibre hp hs b).mpr ⟨hm,h⟩
+
+example [CompactSpace B] [ConnectedSpace B] (f : IsEllipticFibration E p)
+    (h : IsDefiningSection (primitiveFibreSection f.holomorphic f.surjective b) (p ⁻¹' {b})) :
+    ∃ a : EmbeddedAtlas ℂ E (p ⁻¹' {b}), a.genus = 1 :=
+  f.exists_genus_one_atlas b h
+
+end VerticalPeriodTests
+
+section TimeCoordinateTests
+
+open Filter Function Metric
+open scoped Topology
+
+example (a b : ℂ) :
+    HasDerivAt (fun w ↦ discPrimitive a (fun z : ℂ × ℂ ↦ z.1 * z.2) (w,b)) (a * b) a :=
+  (eventually_discPrimitive (p := (a,b)) (f := fun z ↦ z.1 * z.2)
+    (Eventually.of_forall fun _ ↦ contDiffAt_fst.mul contDiffAt_snd)).self_of_nhds.2
+
+example (z : ℂ × ℂ) (hz : z.2 ≠ 0) :
+    ∃ G : ℂ × ℂ → ℂ × ℂ, IsLocalDiffeomorphAt 𝓘(ℂ,ℂ × ℂ) 𝓘(ℂ,ℂ × ℂ) ∞ G z ∧
+      (∀ w, (G w).2 = w.2) ∧ ∀ᶠ w in 𝓝 z, fderiv ℂ G w (w.2,0) = (1,0) :=
+  exists_product_time_coordinate (f := Prod.snd) (Eventually.of_forall fun _ ↦ contDiffAt_snd) hz
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace B] [ChartedSpace ℂ B]
+  {V : X → E} {p : X → B} {x : X} {γ η : ℂ → X}
+
+example (h : IsHolomorphicTrajectory V γ) (a : ℂ) :
+    IsHolomorphicTrajectory V (fun z ↦ γ (z + a)) :=
+  isHolomorphicTrajectory_iff_forall.mpr fun z ↦
+    (isHolomorphicTrajectory_iff_forall.mp h (z + a)).translate
+
+example [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ B] [FiniteDimensional ℂ E]
+    (e : E ≃ₗ[ℂ] ℂ × ℂ) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+    (hd : Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) (hn : V x ≠ 0)
+    (hv : ∀ y, IsHolomorphicVectorFieldAt V y)
+    (ht : ∀ y, modelDifferential E ℂ p y (V y) = 0) :
+    HasFibreTimeCoordinate ℂ p V x :=
+  exists_fibre_time_coordinate e hp hd (Eventually.of_forall hv) hn (Eventually.of_forall ht)
+
+example (h : HasFibreTimeCoordinate ℂ p V x) (hp : Continuous p) :
+    ∃ r : ℝ, 0 < r ∧ ∃ F : ℂ → X → X,
+      ∀ t ∈ ball (0 : ℂ) r, p (F t x) = p x ∧ IsTrajectoryAt V (fun z ↦ F z x) t := by
+  obtain ⟨r,hr,F,hF⟩ := h.exists_flow_disc hp
+  exact ⟨r,hr,F,fun t ht ↦ ⟨(hF.self_of_nhds t ht).projection,(hF.self_of_nhds t ht).trajectory⟩⟩
+
+example [T2Space X] (h : IsHolomorphicTrajectory V γ) (k : IsHolomorphicTrajectory V η)
+    (he : γ 0 = η 0) (hv : ∀ t, HasFibreTimeCoordinate ℂ p V (γ t)) : γ = η :=
+  funext fun z ↦ eqOn_trajectory_of_time_coordinates isOpen_univ isPreconnected_univ
+    (fun t _ ↦ isHolomorphicTrajectory_iff_forall.mp h t)
+    (fun t _ ↦ isHolomorphicTrajectory_iff_forall.mp k t)
+    (fun t _ ↦ hv t) (mem_univ 0) he (mem_univ z)
+
+example [T2Space X] (hp : IsProperMap p) (b : B)
+    (h : ∀ x, HasFibreTimeCoordinate ℂ p V x) :
+    ∃ r : ℝ, 0 < r ∧ ∃ F : ℂ → X → X,
+      ∀ x, p x = b → ∀ t ∈ ball (0 : ℂ) r, IsFibreFlowAt p V F t x := by
+  obtain ⟨W,_,hb,_,r,hr,F,hF⟩ :=
+    exists_common_fibre_flow hp isOpen_univ (fun x _ ↦ h x) (mem_univ b)
+  exact ⟨r,hr,F,fun x hx ↦ hF x (hx ▸ hb)⟩
+
+end TimeCoordinateTests
+
+section EntireFibreFlowTests
+
+open Function LineCocycle Filter
+open scoped Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] {p : X → B} {V : X → E}
+  {F G : ℂ → X → X} {S : Set B} {b : B}
+
+example (h : IsEntireFibreFlow p V S F) {x : X} (hx : p x ∈ S) (a t : ℂ) :
+    F (a - t) (F t x) = F a x := by rw [h.add x hx,sub_add_cancel]
+
+example (h : IsEntireFibreFlow p V S F) (hb : b ∈ S) (x : ↥(p ⁻¹' {b})) (t : ℂ) :
+    h.orbit hb (h.orbit hb x t) (-t) = x := by rw [h.orbit_add,neg_add_cancel,h.orbit_zero]
+
+example (h : IsEntireFibreFlow p V S F) (hb : b ∈ S)
+    (A : EmbeddedAtlas ℂ E (p ⁻¹' {b})) (hn : ∀ y, p y = b → V y ≠ 0)
+    (hc : IsPreconnected (p ⁻¹' {b})) {x : X} (hx : p x = b) {s t : ℂ} :
+    s - t ∈ timePeriods p F b ↔ F s x = F t x := by
+  rw [h.timePeriods_eq hb A hn hc hx]
+  exact h.sub_mem_periods_iff (hx ▸ hb)
+
+example (h : IsEntireFibreFlow p V S F) (hb : b ∈ S)
+    (A : EmbeddedAtlas ℂ E (p ⁻¹' {b})) (hn : ∀ y, p y = b → V y ≠ 0)
+    (hc : IsPreconnected (p ⁻¹' {b})) {x : X} (hx : p x = b)
+    [CompactSpace ↥(p ⁻¹' {b})] :
+    Submodule.span ℝ (timePeriods p F b : Set ℂ) = ⊤ := by
+  obtain ⟨_,hl⟩ := h.timePeriods_lattice hb A hn hc hx
+  exact hl.span_top
+
+example {t : ℂ}
+    (ht : t ∈ timePeriods p F b) (x : X) (hx : p x = b) (s : ℂ) :
+    F (s + t) x = F s x := (mem_timePeriods.mp ht x hx) s
+
+variable [T2Space X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [CompactSpace X] [PreconnectedSpace X] [Nontrivial B] (hs : Surjective p)
+  {κ : Type*} (R : LineCocycle ℂ B κ)
+  (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
+  (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+  {i j : κ} (hi : b ∈ verticalFlowDomain hp R e i)
+
+include hi in
+example (hc : IsPreconnected (p ⁻¹' {b})) :
+    ∃ H, IsEntireFibreFlow p (verticalField hp hs R U hU e i) (verticalFlowDomain hp R e i) H ∧
+      ∃ _ : DiscreteTopology (timePeriods p H b), IsZLattice ℝ (timePeriods p H b) := by
+  obtain ⟨H,hH⟩ := exists_vertical_flow hp hs R U hU e i
+  exact ⟨H,hH,vertical_flow_lattice hp hs R U hU e hH hi hc⟩
+
+variable (hF : IsEntireFibreFlow p (verticalField hp hs R U hU e i) (verticalFlowDomain hp R e i) F)
+  (hG : IsEntireFibreFlow p (verticalField hp hs R U hU e j) (verticalFlowDomain hp R e j) G)
+
+include hi hF hG in
+example (hj : b ∈ verticalFlowDomain hp R e j) (t : ℂ) (ht : t ∈ timePeriods p F b) :
+    R.factor i j b * t ∈ timePeriods p G b :=
+  (vertical_timePeriods_change hp hs R U hU e hF hG hi hj t).mpr ht
+
+include hF in
+example (hb : b ∈ R.domain i) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ c in 𝓝 b, c ∈ verticalFlowDomain hp R e i →
+      ∀ t ∈ timePeriods p F c, ‖t‖ < δ → t = 0 := by
+  obtain ⟨δ,hδ,h⟩ := exists_timePeriods_bound hp hs R U hU e hF hb
+  exact ⟨δ,hδ,h.mono fun _ hc h' t ht hn ↦ Classical.byContradiction fun he ↦ hn.not_ge (hc h' t ht he)⟩
+
+end EntireFibreFlowTests
+
+section LocalPeriodTests
+
+open Function Filter Metric LineCocycle
+open scoped Topology
+
+example (Λ : Submodule ℤ ℂ) [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
+    ∃ u v : ℂ, LinearIndependent ℝ ![u,v] ∧ Submodule.span ℤ {u,v} = Λ := by
+  obtain ⟨P,hP⟩ := exists_periodPair Λ
+  exact ⟨_,_,P.indep,hP⟩
+
+example (P : PeriodPair) :
+    periodMap P.ω₁ P.ω₂ (1 / 2,0) ∉ P.lattice := by
+  intro h
+  have hm := period_eq_zero_of_small_coordinates (P := P)
+    (z := (1 / 2,0)) (by norm_num [Prod.norm_def]) h
+  have he := injective_periodMap P.indep (hm.trans (map_zero _).symm)
+  norm_num at he
+
+example (P : PeriodPair) {L : Submodule ℤ ℂ} (h : P.lattice ≤ L) (hn : L ≠ P.lattice) :
+    ∃ z ∈ closedBall (0 : ℝ × ℝ) (1 / 2),
+      periodMap P.ω₁ P.ω₂ z ∈ L ∧ periodMap P.ω₁ P.ω₂ z ≠ 0 := by
+  by_contra! h'
+  exact hn (eq_lattice_of_small_periods P (h P.ω₁_mem_lattice) (h P.ω₂_mem_lattice) h')
+
+example {L : ℂ → Submodule ℤ ℂ} {u v : ℂ → ℂ} (P : PeriodPair)
+    (hu : ContinuousAt u 0) (hv : ContinuousAt v 0) (h₁ : u 0 = P.ω₁) (h₂ : v 0 = P.ω₂)
+    (hL : L 0 = P.lattice) (ha : ∀ c, u c ∈ L c) (hb : ∀ c, v c ∈ L c)
+    (hs : ∀ t : ℂ, (t ∈ L 0 → t = 0) →
+      ∀ᶠ z in 𝓝 (t,(0 : ℂ)), z.1 ∈ L z.2 → z.1 = 0) :
+    ∀ᶠ c in 𝓝 (0 : ℂ), L c = Submodule.span ℤ {u c,v c} :=
+  (eventually_periodPair hu hv (by rw [h₁,h₂]; exact P.indep)
+    (by rw [h₁,h₂]; exact hL) (Eventually.of_forall ha) (Eventually.of_forall hb) hs).mono
+      fun _ h ↦ h.2
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [CompactSpace X] [PreconnectedSpace X] [Nontrivial B] (hs : Surjective p)
+  {κ : Type*} (R : LineCocycle ℂ B κ)
+  (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
+  (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+  {i : κ} {F : ℂ → X → X}
+  (hF : IsEntireFibreFlow p (verticalField hp hs R U hU e i) (verticalFlowDomain hp R e i) F)
+  (hc : ∀ c, IsConnected (p ⁻¹' {c})) {b : B} (hb : b ∈ verticalFlowDomain hp R e i)
+
+include hF hc hb
+
+example (t : ℂ) (ht : t ∈ timePeriods p F b) :
+    ∃ g : B → ℂ, g b = t ∧ ContinuousAt g b ∧
+      ∀ᶠ c in 𝓝 b, g c ∈ timePeriods p F c := by
+  obtain ⟨g,hg,hm,_⟩ := vertical_period_graph hp hs R U hU e hF hc hb ht
+  exact ⟨g,hg,hm.self_of_nhds.1.continuousAt,hm.mono fun _ h ↦ h.2⟩
+
+example [T2Space X] :
+    ∃ u v : B → ℂ, ∀ᶠ c in 𝓝 b,
+      ∀ t ∈ timePeriods p F c, ∃ m n : ℤ, m * u c + n * v c = t := by
+  obtain ⟨u,v,h⟩ := vertical_periodPair hp hs R U hU e hF hc hb
+  refine ⟨u,v,h.mono ?_⟩
+  rintro c ⟨_,_,hi,he⟩ t ht
+  rw [he] at ht
+  exact PeriodPair.mem_lattice (L := ⟨u c,v c,hi⟩) |>.mp ht
+
+end LocalPeriodTests
+
+section PeriodSumsTests
+
+open Function Filter
+open scoped Topology
+
+example {L M : Submodule ℤ ℂ} {a : ℂ} (ha : a ≠ 0) (h : ∀ z, a * z ∈ M ↔ z ∈ L) :
+    latticeSum M 6 * a ^ 6 = latticeSum L 6 := by
+  rw [latticeSum_scale ha h]
+  field_simp
+
+example {z w : ℂ} (h : 1 ≤ ‖z - w‖) : squarePeriodIndex 2 z ≠ squarePeriodIndex 2 w := by
+  intro he
+  linarith [norm_lt_of_squarePeriodIndex_eq (by norm_num) he]
+
+example : ∃ C : ℝ, ∀ L : Submodule ℤ ℂ,
+    (∀ t ∈ L, t ≠ 0 → 1 ≤ ‖t‖) → ‖latticeSum L 4‖ ≤ C := by
+  obtain ⟨C,-,h⟩ := exists_latticeSum_bound (δ := 1) (by norm_num) (k := 4) (by decide)
+  exact ⟨C,h⟩
+
+example {u v : ℂ → ℂ} (h : ∀ᶠ z in 𝓝 (0 : ℂ), DifferentiableAt ℂ u z ∧
+    DifferentiableAt ℂ v z ∧ LinearIndependent ℝ ![u z,v z]) :
+    DifferentiableAt ℂ (fun z ↦ latticeSum (Submodule.span ℤ {u z,v z}) 6) 0 :=
+  (analyticAt_latticeSum (k := 6) (L := fun z ↦ Submodule.span ℤ {u z,v z}) (by decide)
+    (h.mono fun _ hz ↦ ⟨hz.1,hz.2.1,hz.2.2,rfl⟩)).differentiableAt
+
+example (P : PeriodPair) (a : ℂ) :
+    periodDiscriminant (a ^ (-4 : ℤ) * latticeSum P.lattice 4)
+        (a ^ (-6 : ℤ) * latticeSum P.lattice 6) =
+      a ^ (-12 : ℤ) * (P.g₂ ^ 3 - 27 * P.g₃ ^ 2) := by
+  rw [periodDiscriminant_scale,periodDiscriminant_eq]
+
+open LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [CompactSpace X] [PreconnectedSpace X] [Nontrivial B] (hs : Surjective p)
+  {κ : Type*} (R : LineCocycle ℂ B κ)
+  (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
+  (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+  [T2Space X] {F : κ → ℂ → X → X}
+  (hF : ∀ i, IsEntireFibreFlow p (verticalField hp hs R U hU e i)
+    (verticalFlowDomain hp R e i) (F i))
+  (hc : ∀ c, IsConnected (p ⁻¹' {c}))
+
+include hF hc
+
+example (s t : (R.power (-4)).sections)
+    (hs₄ : ∀ i, ∀ b ∈ verticalFlowDomain hp R e i,
+      (R.power (-4)).coeff s.val i b = latticeSum (timePeriods p (F i) b) 4)
+    (ht₄ : ∀ i, ∀ b ∈ verticalFlowDomain hp R e i,
+      (R.power (-4)).coeff t.val i b = latticeSum (timePeriods p (F i) b) 4) :
+    s = t :=
+  (existsUnique_periodSumSection hp hs R U hU e hF hc (k := 4) (by decide)).unique hs₄ ht₄
+
+example : ∃ d : (R.power (-12)).sections, ∀ i, ∀ b ∈ verticalFlowDomain hp R e i,
+    ∀ P : PeriodPair, timePeriods p (F i) b = P.lattice →
+      (R.power (-12)).coeff d.val i b = P.g₂ ^ 3 - 27 * P.g₃ ^ 2 := by
+  obtain ⟨s,t,h⟩ := exists_vertical_discriminant hp hs R U hU e hF hc
+  exact ⟨R.periodDiscriminantSection s t,fun i b hb ↦ (h i b hb).2.2⟩
+
+end PeriodSumsTests
+
+section EllipticEulerBoundTests
+
+open Function Filter
+open scoped Topology
+
+example (P : PeriodPair) : ∃ z ∉ P.lattice, P.weierstrassP z = 0 :=
+  exists_weierstrassP_eq P 0
+
+example (P : PeriodPair) (h : P.g₂ = 0) : P.g₃ ≠ 0 := by
+  intro hz
+  exact discriminant_ne_zero_of_periodPair P (by simp [h,hz])
+
+example (L : Submodule ℤ ℂ) [DiscreteTopology L] [IsZLattice ℝ L]
+    (h : latticeSum L 6 = 0) : latticeSum L 4 ≠ 0 := by
+  intro hz
+  exact periodDiscriminant_ne_zero L (by simp [periodDiscriminant,h,hz])
+
+example {P Q : PeriodPair} (h : P.weierstrassP =ᶠ[𝓝[≠] 0] Q.weierstrassP) :
+    Q.ω₂ ∈ P.lattice := by
+  rw [lattice_eq_of_weierstrassP_germ h]
+  exact Q.ω₂_mem_lattice
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p)
+
+include f hm
+
+example : 0 ≤ structureEulerChar E X := f.structureEulerChar_nonneg hm
+
+example (h : 0 < structureEulerChar E X) :
+    ∃ x, ¬ Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) := by
+  by_contra! hd
+  exact h.ne' (f.structureEulerChar_eq_zero_of_submersion hm hd)
+
+example [CompactSpace B] : ∃ A : Function.locallyFinsupp B ℤ,
+    0 ≤ A ∧ CurveDivisor.degree A = 12 * structureEulerChar E X := by
+  obtain ⟨A,hA,-,he⟩ := f.exists_discriminantDivisor hm
+  exact ⟨A,hA,he⟩
+
+example [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
+    (h : structureEulerChar E X = 0) :
+    ∃ D : f.PeriodData, (D.R.power (-12)).IsTrivial := by
+  obtain ⟨D⟩ := f.nonempty_periodData hm
+  exact ⟨D,D.discriminant,D.euler_eq_zero_iff.mp h⟩
+
+example [CompactSpace B] [ConnectedSpace B] [Nontrivial B] :
+    ∃ D : f.PeriodData, ∀ b, D.discriminant.val b = 0 →
+      ∃ x, p x = b ∧ ¬ Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) := by
+  obtain ⟨D⟩ := f.nonempty_periodData hm
+  refine ⟨D,fun b hb ↦ ?_⟩
+  obtain ⟨x,hx,hp⟩ := D.support_discriminantDivisor_subset
+    (show b ∈ Function.support D.discriminantDivisor by rw [D.support_discriminantDivisor]; exact hb)
+  exact ⟨x,hp,hx⟩
+
+end EllipticEulerBoundTests
+
+section SmoothFibreEqualityTests
+
+open Filter Function
+open scoped Topology
+
+example {P Q : PeriodPair} (h₂ : P.g₂ = Q.g₂) (h₃ : P.g₃ = Q.g₃) :
+    P.ω₁ ∈ Q.lattice := by
+  rw [← lattice_eq_of_invariants h₂ h₃]
+  exact P.ω₁_mem_lattice
+
+example {L M : Submodule ℤ ℂ} [DiscreteTopology L] [IsZLattice ℝ L]
+  [DiscreteTopology M] [IsZLattice ℝ M]
+    (h₄ : latticeSum L 4 = latticeSum M 4) (h₆ : latticeSum L 6 = latticeSum M 6) : M = L :=
+  (lattice_eq_of_latticeSum h₄ h₆).symm
+
+example {L M : Submodule ℤ ℂ} [DiscreteTopology L] [IsZLattice ℝ L]
+  [DiscreteTopology M] [IsZLattice ℝ M]
+    {a : ℂ} (ha : a ≠ 0)
+    (h₄ : a ^ 4 * latticeSum M 4 = latticeSum L 4)
+    (h₆ : a ^ 6 * latticeSum M 6 = latticeSum L 6)
+    {t : ℂ} (ht : t ∈ L) : a * t ∈ M :=
+  (mem_scaled_lattice_of_latticeSum ha h₄ h₆ t).mpr ht
+
+example {v : ℂ → ℂ} (hv : ∀ z, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ v z ∧ v z ≠ 0) :
+    ∃ a : ℂ → ℂ, ∀ᶠ z in 𝓝 (0 : ℂ), a z ^ 6 * v z = 1 := by
+  obtain ⟨a,ha⟩ := exists_local_period_scale (b := (0 : ℂ)) (u := fun _ ↦ 0)
+    (v := v) (x := 0) (y := 1) (Or.inr one_ne_zero)
+    (Eventually.of_forall fun z ↦ ⟨contMDiffAt_const,(hv z).1,Or.inr (hv z).2,by simp⟩)
+  exact ⟨a,ha.mono fun _ h ↦ h.2.2.2⟩
+
+example {u : ℂ → ℂ} (hu : ∀ z, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ u z ∧ u z ≠ 0) :
+    ∃ a : ℂ → ℂ, ∀ᶠ z in 𝓝 (0 : ℂ), a z ^ 4 * u z = 1 := by
+  obtain ⟨a,ha⟩ := exists_local_period_scale (b := (0 : ℂ)) (v := fun _ ↦ 0)
+    (u := u) (y := 0) (x := 1) (Or.inl one_ne_zero)
+    (Eventually.of_forall fun z ↦ ⟨(hu z).1,contMDiffAt_const,Or.inl (hu z).2,by simp⟩)
+  exact ⟨a,ha.mono fun _ h ↦ h.2.2.1⟩
+
+open LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+  (hm : IsRelativelyMinimal E p) (hχ : structureEulerChar E X = 0)
+
+include f hm hχ
+
+example (b : B) : IsSmoothHypersurface ℂ E (p ⁻¹' {b}) :=
+  f.isSmoothHypersurface_of_euler_eq_zero hm hχ b
+
+example (b : B) : ∃ a : EmbeddedAtlas ℂ E (p ⁻¹' {b}), a.genus = 1 :=
+  f.exists_genus_one_atlas_of_euler_eq_zero hm hχ b
+
+variable [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
+
+example (b : B) (x : X) (hx : p x = b) :
+    Surjective (sectionDifferential (primitiveFibreSection f.holomorphic f.surjective b) x) :=
+  (f.isDefiningSection_of_euler_eq_zero hm hχ b).transverse x
+    ((primitiveFibreSection_zero_iff _ _ b x).mpr hx)
+
+example (b : B) (hb : fibreMultiplicity f.holomorphic f.surjective b ≠ 1)
+    (x : X) (hx : p x = b) : ¬ Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) := by
+  rw [f.regularPoint_iff_multiplicity_one_of_euler_eq_zero hm hχ x,hx]
+  exact hb
+
+example (h : ∀ b, fibreMultiplicity f.holomorphic f.surjective b = 1) :
+    ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) :=
+  f.submersion_of_euler_eq_zero hm hχ h
+
+end SmoothFibreEqualityTests
+
+section EulerSmoothSupportTests
+
+open Function LineCocycle
+
+variable {E : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M]
+
+example {g : M → ℂ} (A : RootPresentation E g) {r s : A.Cover}
+    (h : A.parameter r = A.parameter s) (hs : A.parameter s ≠ 0)
+    (he : A.projection r = A.projection s) : r = s :=
+  A.injOn_projection_fibre hs h rfl he
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M]
+    {g : M → ℂ} (A : RootPresentation E g) (ha : A.IsReduced) {r : A.Cover}
+    (hr : hypersurfaceRegularLocus E (g ⁻¹' {0}) = g ⁻¹' {0}) (hz : A.parameter r = 0) :
+    Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) A.parameter r) :=
+  A.surjective_parameter_of_regularLocus ha (hr.symm ▸ (A.parameter_eq_zero_iff r).mp hz)
+
+end EulerSmoothSupportTests
+
+section EllipticEulerTests
+
+open Function LineCocycle
+
+open LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+  (hm : IsRelativelyMinimal E p)
+
+include f hm
+
+example (hs : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b})) :
+    structureEulerChar E X = 0 :=
+  (f.euler_eq_zero_iff_smooth_supports hm).mpr hs
+
+example (b : B) (hb : ¬ IsSmoothHypersurface ℂ E (p ⁻¹' {b})) :
+    0 < structureEulerChar E X :=
+  (f.euler_pos_iff_singular_support hm).mpr ⟨b,hb⟩
+
+example (hχ : 0 < structureEulerChar E X) :
+    ∃ b, hypersurfaceRegularLocus E (p ⁻¹' {b}) ≠ p ⁻¹' {b} := by
+  exact not_forall.mp (mt (f.euler_eq_zero_iff_regularLocus hm).mpr hχ.ne')
+
+example (hs : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b})) (b : B) :
+    ∃ a : EmbeddedAtlas ℂ E (p ⁻¹' {b}), a.genus = 1 :=
+  f.exists_genus_one_atlas_of_euler_eq_zero hm ((f.euler_eq_zero_iff_smooth_supports hm).mpr hs) b
+
+variable [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
+
+omit hm in
+example (D : f.PeriodData) (b : B) (hb : D.discriminant.val b = 0) :
+    hypersurfaceRegularLocus E (p ⁻¹' {b}) ≠ p ⁻¹' {b} :=
+  fun h ↦ D.discriminant_ne_zero_of_regularLocus b h hb
+
+example (hs : ∀ b, IsDefiningSection
+    (primitiveFibreSection f.holomorphic f.surjective b) (p ⁻¹' {b})) :
+    structureEulerChar E X = 0 :=
+  (f.euler_eq_zero_iff_primitiveFibre hm).mpr hs
+
+example (hs : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b})) (x : X) :
+    Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) ↔ fibreMultiplicity f.holomorphic f.surjective (p x) = 1 :=
+  f.regularPoint_iff_multiplicity_one_of_euler_eq_zero hm
+    ((f.euler_eq_zero_iff_smooth_supports hm).mpr hs) x
+
+end EllipticEulerTests
+
+section EllipticProductTests
+
+open Function LineCocycle
+
+open LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+  (hm : IsRelativelyMinimal E p)
+
+include f hm
+
+example (h : structureEulerChar E X = 0) (b : B)
+    (hb : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    ∃ (L : Submodule ℤ ℂ) (_ : DiscreteTopology L), IsZLattice ℝ L ∧
+      ∃ Z : Set B, IsOpen Z ∧ b ∈ Z ∧
+        ∃ e : PartialDiffeomorph 𝓘(ℂ,E) (𝓘(ℂ).prod 𝓘(ℂ)) X
+          (B × AddAction.orbitRel.Quotient L ℂ) ∞,
+          e.source = p ⁻¹' Z ∧ e.target = Z ×ˢ univ ∧ ∀ x ∈ e.source, (e x).1 = p x := by
+  obtain ⟨L,hd,hl,hc⟩ := f.exists_regular_productCharts hm h
+  exact ⟨L,hd,hl,hc b hb⟩
+
+example (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    structureEulerChar E X = 0 :=
+  f.euler_eq_zero_of_submersion hm hd
+
+example (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    {C : Type} [TopologicalSpace C] [ChartedSpace ℂ C] (q : B ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ C) :
+    ∃ (L : Submodule ℤ ℂ) (_ : DiscreteTopology L), IsZLattice ℝ L ∧
+      IsHolomorphicFibreBundle E ℂ ℂ (AddAction.orbitRel.Quotient L ℂ) (q ∘ p) :=
+  f.exists_ellipticBundle_comp_of_submersion hm q.isLocalDiffeomorph q.injective q.surjective hd
+
+example {F : Type} [TopologicalSpace F] [ChartedSpace ℂ F]
+    (h : IsHolomorphicFibreBundle E ℂ ℂ F p) :
+    ∃ (L : Submodule ℤ ℂ) (_ : DiscreteTopology L), IsZLattice ℝ L ∧
+      IsHolomorphicFibreBundle E ℂ ℂ (AddAction.orbitRel.Quotient L ℂ) p :=
+  (f.submersion_iff_ellipticBundle hm).mp h.surjective_mfderiv
+
+variable [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
+
+example (h : structureEulerChar E X = 0)
+    (hn : ∀ b, fibreMultiplicity f.holomorphic f.surjective b = 1) :
+    ∃ (L : Submodule ℤ ℂ) (_ : DiscreteTopology L), IsZLattice ℝ L ∧
+      IsHolomorphicFibreBundle E ℂ ℂ (AddAction.orbitRel.Quotient L ℂ) p :=
+  f.exists_ellipticBundle_of_euler_eq_zero hm h hn
+
+example {F : Type} [TopologicalSpace F] [ChartedSpace ℂ F]
+    (h : IsHolomorphicFibreBundle E ℂ ℂ F p) :
+    ∀ b, fibreMultiplicity f.holomorphic f.surjective b = 1 :=
+  ((f.submersion_iff_euler_eq_zero hm).mp h.surjective_mfderiv).2
+
+example (b : B) (hb : fibreMultiplicity f.holomorphic f.surjective b ≠ 1)
+    {L : Submodule ℤ ℂ} [DiscreteTopology L] [IsZLattice ℝ L] :
+    ¬ IsHolomorphicFibreBundle E ℂ ℂ (AddAction.orbitRel.Quotient L ℂ) p :=
+  fun h ↦ hb (((f.ellipticBundle_iff_euler_eq_zero hm).mp
+    ⟨L,inferInstance,inferInstance,h⟩).2 b)
+
+end EllipticProductTests
+
+section CurveLatticeTests
+
+open Function
+
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B]
+
+example (hg : curveGenus B = 1) : IsComplexTorus ℂ B :=
+  isComplexTorus_iff_curveGenus_eq_one.mpr hg
+
+example (hg : curveGenus B = 1) (b : B) :
+    ∃ γ : ℂ → B, γ 0 = b ∧ IsLocalDiffeomorph 𝓘(ℂ) 𝓘(ℂ) ∞ γ ∧ Surjective γ := by
+  obtain ⟨L,hL,hl,e,he⟩ := exists_curve_quotient_of_genus_one hg b
+  exact ⟨e ∘ translationProjection L,he,
+    fun x ↦ (isLocalDiffeomorph_translationProjection L x).comp _ _ (e.isLocalDiffeomorph _),
+    e.surjective.comp Quotient.mk_surjective⟩
+
+example (s : (canonicalLine ℂ B).sections) (hs : ∀ b, s.val b ≠ 0) (b : B) :
+    ∃ γ : ℂ → B, γ 0 = b ∧ modelDifferential ℂ ℂ γ 0 1 = (s.val b)⁻¹ := by
+  obtain ⟨L,hL,hl,e,he,h⟩ := exists_curve_quotient_of_frame s hs b
+  refine ⟨e ∘ translationProjection L,he,?_⟩
+  rw [h.velocity,comp_apply,he]
+
+end CurveLatticeTests
+
+section BiellipticDimensionTests
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [ConnectedSpace X]
+
+example (h : IsBiellipticSurface E X) : algebraicDimension E X ≠ 1 :=
+  h.one_lt_algebraicDimension.ne'
+
+variable [T2Space X]
+
+example (d : Module.finrank ℂ E = 2) (h : HasEllipticBundle E X)
+    (ha : algebraicDimension E X = 1) : canonicalOrder E X = 1 :=
+  h.canonicalOrder_of_algebraicDimension_le_one d ha.le
+
+end BiellipticDimensionTests
+
+section PositiveGenusCasesTests
+
+open Function
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [ConnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+  (hm : IsRelativelyMinimal E p) (hg : 0 < curveGenus B)
+  (ha : algebraicDimension E X ≤ 1)
+
+include f hm hg
+
+example (hk : kodairaDimension E X = 0) (x : X) :
+    Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) :=
+  ((f.kodaira_eq_zero_iff_genus_one_submersion hm hg).mp hk).2 x
+
+example (hk : kodairaDimension E X ≠ 1) : HasEllipticBundle E X :=
+  f.hasEllipticBundle_of_ne_one hm hg hk
+
+include ha
+
+example (hk : kodairaDimension E X ≠ 1) :
+    IsPrimaryKodairaSurface E X ∨ IsComplexTorus E X :=
+  f.primary_or_torus_of_pos_genus hm hg ha hk
+
+example (hk : kodairaDimension E X ≠ 1) :
+    firstBettiNumber X = 3 ∨ firstBettiNumber X = 4 := by
+  rcases (f.classification_of_pos_genus hm hg ha).resolve_left hk with
+    ⟨_,_,_,_,⟨_,h⟩|⟨_,h⟩⟩
+  · exact Or.inl h
+  · exact Or.inr h
+
+end PositiveGenusCasesTests
+
+section EllipticGenusZeroNumberTests
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+
+include f
+
+example (hk : kodairaDimension E X = 1) : IsProperlyEllipticSurface E X :=
+  f.properlyElliptic_iff.mpr hk
+
+variable (hb : curveGenus B = 0)
+
+include hb
+
+example (hχ : structureEulerChar E X = 0) :
+    finrank ℂ (holomorphicCohomology E X 1) = 1 := by
+  rw [(f.finrank_cohomology_of_genus_zero hb).1,hχ]
+  decide
+
+example (hχ : structureEulerChar E X = 1) :
+    Subsingleton (holomorphicCohomology E X 1) ∧
+      Subsingleton (holomorphicCohomology E X 2) :=
+  ⟨(f.subsingleton_first_iff_of_genus_zero hb).mpr hχ.ge,
+    (f.subsingleton_second_iff_of_genus_zero hb).mpr hχ.le⟩
+
+example (hχ : structureEulerChar E X = 2) : plurigenus E X 1 = 1 := by
+  rw [f.plurigenus_one_of_genus_zero hb,hχ]
+  decide
+
+variable (hm : IsRelativelyMinimal E p)
+
+include hm
+
+example (hχ : 2 ≤ structureEulerChar E X) (hk : kodairaDimension E X ≠ 1) :
+    (canonicalLine E X).IsTrivial ∧ finrank ℂ (holomorphicCohomology E X 1) = 0 :=
+  ((isK3Surface_iff E X).mp (f.k3_of_two_le_of_ne_one hm hb hχ hk).1).2
+
+example [Nontrivial B] (h : IsK3Surface E X) :
+    multipleFibreList f.holomorphic f.surjective = [] :=
+  ((f.k3_iff_of_genus_zero hm hb).mp h).2
+
+example (hχ : structureEulerChar E X = 0) (hk : kodairaDimension E X = 0) :
+    canonicalOrder E X ∣ 12 := by
+  rcases f.canonicalOrder_of_euler_zero_of_kodaira_zero hm hb hχ hk with h|h|h|h <;>
+    rw [h] <;> decide
+
+end EllipticGenusZeroNumberTests
+
+section HolomorphicChernLiftingTests
+
+open ANNS.AlgebraicTopology Function
+
+variable {E : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [T2Space M] [ParacompactSpace M]
+
+example (a : SingularCohomology M ℤ 2) (ha : singularToHolomorphic E M (Int.castAddHom ℂ) 2 a = 0) :
+    ∃ L : LineCocycle E M M, L.firstChern = a :=
+  LineCocycle.exists_firstChern_of_singularToHolomorphic_eq_zero E M a ha
+
+example (h : Subsingleton (holomorphicCohomology E M 2)) (a : Singular.IntegralCohomology M 2) :
+    ∃ L : LineCocycle E M M, L.firstChernLift = a :=
+  LineCocycle.surjective_firstChernLift E M h a
+
+example (h₁ : Subsingleton (holomorphicCohomology E M 1))
+    (h₂ : Subsingleton (holomorphicCohomology E M 2))
+    (a : Multiplicative (SingularCohomology M ℤ 2)) :
+    ∃! b : PicardGroup E M, PicardGroup.firstChern E M b = a := by
+  obtain ⟨hi,hs⟩ := PicardGroup.bijective_firstChern E M h₁ h₂
+  obtain ⟨b,hb⟩ := hs a
+  exact ⟨b,hb,fun c hc ↦ hi (hc.trans hb.symm)⟩
+
+end HolomorphicChernLiftingTests
+
+section NumericalChernTests
+
+open ANNS.AlgebraicTopology Singular
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] [CompactSpace X]
+  (d : finrank ℂ E = 2)
+  [ConnectedSpace X] (L : LineCocycle E X X)
+
+example (h₂ : Subsingleton (holomorphicCohomology E X 2)) :
+    (∀ K : LineCocycle E X X, L.intersectionNumber d K = 0) ↔
+      ∃ n : ℕ, 0 < n ∧ n • L.firstChern = 0 := by
+  refine ⟨L.exists_nsmul_firstChern_eq_zero_of_intersection_zero d h₂,?_⟩
+  rintro ⟨n,hn,h⟩ K
+  exact L.intersection_zero_of_nsmul_firstChern_eq_zero d hn h K
+
+example (K : LineCocycle E X X) :
+    L.intersectionNumber d K =
+      surfacePairing X d (surfaceIntegralDuality X d L.firstChern)
+        (surfaceIntegralDuality X d K.firstChern) :=
+  L.intersectionNumber_eq_surfacePairing d K
+
+end NumericalChernTests
+
+section AlgebraicEulerCasesTests
+
+open Module LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [ConnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p) (hb : curveGenus B = 0)
+  (ha : algebraicDimension E X ≤ 1)
+
+include f hb ha
+
+example (h : structureEulerChar E X = 0) (b : B) :
+    ∃ n : ℕ, 0 < n ∧ n • ((CurveDivisor.line (CurveDivisor.point b)).pullback
+      f.holomorphic).firstChern = 0 :=
+  f.exists_fibre_exponent_of_genus_zero hb ha h b
+
+example (h : 0 < structureEulerChar E X) : 2 ≤ structureEulerChar E X := by
+  have := f.euler_ne_one_of_genus_zero hb ha
+  omega
+
+example (hm : IsRelativelyMinimal E p) (hk : kodairaDimension E X ≠ 1)
+    (h : structureEulerChar E X ≠ 0) : IsK3Surface E X :=
+  ((f.genus_zero_euler_cases hb ha hm).resolve_left (fun h' ↦ hk h'.2)).resolve_right h
+
+end AlgebraicEulerCasesTests
+
+section EllipticSphereBettiTests
+
+open Function
+
+open Module LineCocycle CurveDivisor
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [ConnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p) (hb : curveGenus B = 0)
+  (ha : algebraicDimension E X ≤ 1)
+  (hχ : structureEulerChar E X = 0)
+
+include f hb ha hχ
+
+example [Nontrivial B] (b : B) :
+    ∃ n : ℕ, 0 < n ∧ n • (primitiveFibreLine f.holomorphic f.surjective b).firstChern = 0 :=
+  f.exists_primitiveFibre_exponent_of_genus_zero hb ha hχ b
+
+example (hm : IsRelativelyMinimal E p) (S : Set B) (hs : S.Finite) :
+    firstBettiNumber ↥(p ⁻¹' Sᶜ) = firstBettiNumber X + (Nat.card S : ℕ∞) :=
+  f.firstBettiNumber_delete_fibres hb ha hχ hm hs
+
+example (hm : IsRelativelyMinimal E p) : firstBettiNumber X = 1 :=
+  f.firstBettiNumber_of_genus_zero_euler_zero hb ha hχ hm
+
+omit hχ in
+example (hm : IsRelativelyMinimal E p) (hk : ¬ IsK3Surface E X)
+    (hv : ¬ IsClassVII E X) (he : kodairaDimension E X ≠ 1) :
+    firstBettiNumber X = 1 ∧ canonicalOrder E X ≠ 1 := by
+  rcases f.alternatives_of_genus_zero hb ha hm with h|h|h|⟨h,_,_,hc⟩
+  · exact (he h.2).elim
+  · exact (hk h).elim
+  · exact (hv h).elim
+  exact ⟨h,by omega⟩
+
+end EllipticSphereBettiTests
+
+section EllipticSphereInvariantTests
+
+open Function TopologicalSpace
+
+open DirectImage
+open scoped RiemannSphere
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [ConnectedSpace X] [CompactSpace X]
+  {p : X → RiemannSphere} (f : IsEllipticFibration E p)
+  (ha : algebraicDimension E X ≤ 1) (hχ : structureEulerChar E X = 0)
+
+include f ha hχ
+
+example {U : Opens RiemannSphere}
+    (hd : ∀ x, p x ∈ U → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) (a : U) :
+    Module.finrank ℚ (invariantFibreClasses
+      (⟨p,f.holomorphic.continuous⟩ : C(X,RiemannSphere)) a 1) = 2 :=
+  f.finrank_invariantFibreClasses_of_euler_zero ha hχ hd a
+
+example {S : Set RiemannSphere} (hs : S.Finite) (hn : S.Nonempty)
+    (hd : ∀ x, p x ∉ S → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hx : firstBettiNumber ↥(p ⁻¹' Sᶜ) ≠ ⊤) :
+    firstBettiNumber ↥(p ⁻¹' Sᶜ) = ((Nat.card S - 1 + 2 : ℕ) : ℕ∞) :=
+  f.firstBettiNumber_punctured_sphere_tube ha hχ hs hn hd hx
+
+end EllipticSphereInvariantTests
+
+section TorsionSurfaceMapTests
+
+open Function
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
+  [CompactSpace X] [ConnectedSpace X]
+  {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [ConnectedSpace B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  (d : finrank ℂ E = 2) (ho : 0 < canonicalOrder E X)
+
+include hp d
+
+include ho in
+example (hc : ∀ b, IsConnected (p ⁻¹' {b})) : IsEllipticFibration E p :=
+  isEllipticFibration_of_canonicalOrder_pos hp d ho hc
+
+include ho in
+example (hs : Surjective p) : IsEllipticSurface E X :=
+  isEllipticSurface_of_canonicalOrder_pos hp d ho hs
+
+example (hs : Surjective p) :
+    IsSecondaryKodairaSurface E X ↔ firstBettiNumber X = 1 ∧ 0 < canonicalOrder E X :=
+  isSecondaryKodairaSurface_iff_of_curve_map hp d hs
+
+end TorsionSurfaceMapTests
+
+section EllipticOrderRecognitionTests
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+
+include f
+
+example (ho : canonicalOrder E X = 1) (hb : curveGenus B = 0) : IsK3Surface E X :=
+  ((f.cases_of_canonicalOrder_one ho).resolve_right (fun h ↦ by have := h.1; omega)).2
+
+example (hm : IsRelativelyMinimal E p) :
+    IsSecondaryKodairaSurface E X ↔ firstBettiNumber X = 1 ∧ kodairaDimension E X = 0 :=
+  f.secondary_iff hm
+
+end EllipticOrderRecognitionTests
+
+section AlgebraicSurfaceRecognitionTests
+
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
+  [CompactSpace X] [ConnectedSpace X]
+  (hm : IsMinimalSurface E X) (ha : algebraicDimension E X = 1)
+
+include hm ha
+
+example : IsProperlyEllipticSurface E X ∨ IsClassVII E X ∨ IsK3Surface E X ∨
+    IsSecondaryKodairaSurface E X ∨ IsPrimaryKodairaSurface E X ∨ IsComplexTorus E X := by
+  rcases hm.classification_of_algebraicDimension_one ha with h|h|⟨_,h|h|h|h⟩
+  · exact .inl h
+  · exact .inr (.inl h)
+  · exact .inr (.inr (.inl h.1))
+  · exact .inr (.inr (.inr (.inl h.1)))
+  · exact .inr (.inr (.inr (.inr (.inl h.1))))
+  · exact .inr (.inr (.inr (.inr (.inr h.1))))
+
+example (hk : kodairaDimension E X = 0) (hb : firstBettiNumber X = 0) : IsK3Surface E X :=
+  (hm.recognition_of_algebraicDimension_one ha).2.2.1.mpr ⟨hk,hb⟩
+
+example (hk : kodairaDimension E X = 0) (hb : firstBettiNumber X = 1) :
+    canonicalOrder E X = 2 ∨ canonicalOrder E X = 3 ∨
+      canonicalOrder E X = 4 ∨ canonicalOrder E X = 6 :=
+  ((hm.recognition_of_algebraicDimension_one ha).2.2.2.1.mpr ⟨hk,hb⟩).canonicalOrder_cases
+
+example (hk : kodairaDimension E X = 0) (hb : firstBettiNumber X = 3) :
+    IsPrimaryKodairaSurface E X :=
+  (hm.recognition_of_algebraicDimension_one ha).2.2.2.2.1.mpr ⟨hk,hb⟩
+
+example (hk : kodairaDimension E X = 0) (hb : firstBettiNumber X = 4) :
+    IsComplexTorus E X :=
+  (hm.recognition_of_algebraicDimension_one ha).2.2.2.2.2.mpr ⟨hk,hb⟩
+
+end AlgebraicSurfaceRecognitionTests
+
+section MeromorphicPullbackTests
+
+open Filter Function LineCocycle MeromorphicFunction
+open scoped Topology
+
+variable {E F : Type*} {X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold 𝓘(ℂ,F) ∞ Y]
+  {p : X → Y} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
+  [ConnectedSpace X] (hs : Surjective p)
+
+example [ConnectedSpace Y] : Injective (meromorphicFunctions.pullback hp hs) :=
+  meromorphicFunctions.pullback_injective hp hs
+
+example (c : ℂ) : meromorphicFunctions.pullback hp hs
+    (algebraMap ℂ (meromorphicFunctions F Y) c) = algebraMap ℂ (meromorphicFunctions E X) c :=
+  (meromorphicFunctions.pullback hp hs).commutes c
+
+example {f : meromorphicFunctions F Y} {a b : Y → ℂ} {x : X}
+    (h : RepresentsAt F f.val a b (p x)) (hb : ¬ b ∘ p =ᶠ[𝓝 x] 0) :
+    RepresentsAt E (meromorphicFunctions.pullback hp hs f).val (a ∘ p) (b ∘ p) x :=
+  h.pullback hp hs hb
+
+example {ι : Type} {L : LineCocycle F Y ι} (s t : L.sections)
+    (ht : Dense {y | t.val y ≠ 0}) :
+    meromorphicFunctions.pullback hp hs (meromorphicQuotient s t ht) =
+      meromorphicQuotient (L.pullbackSections hp s) (L.pullbackSections hp t)
+        (dense_nonzero_pullbackSections hp t ht hs) :=
+  meromorphicFunctions.pullback_meromorphicQuotient hp hs s t ht
+
+example [ConnectedSpace Y] {q : Y → Y} (hq : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,F) ∞ q)
+    (ht : Surjective q) (f : meromorphicFunctions F Y) :
+    meromorphicFunctions.pullback (hq.comp hp) (ht.comp hs) f =
+      meromorphicFunctions.pullback hp hs (meromorphicFunctions.pullback hq ht f) :=
+  meromorphicFunctions.pullback_comp hp hs hq ht f
+
+include hp hs in
+example [ConnectedSpace Y] (h : algebraicDimension E X ≤ 1) :
+    algebraicDimension F Y ≤ 1 :=
+  (algebraicDimension_le_of_surjective hp hs).trans h
+
+example {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+    [T2Space B] [CompactSpace B] {r : X → B}
+    (hr : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ r) (ht : Surjective r) (h : algebraicDimension E X ≤ 1) :
+    algebraicDimension E X = 1 :=
+  h.antisymm (one_le_algebraicDimension_of_curve_map hr ht)
+
+end MeromorphicPullbackTests
+
+section EllipticDescentTests
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [ConnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+  (ha : algebraicDimension E X ≤ 1)
+  {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℂ,E) ∞ Y] [T2Space Y]
+  {π : X → Y}
+
+include f ha
+
+example (hπ : IsPointBlowdown E π) :
+    ∃! q : Y → B, IsEllipticFibration E q ∧ q ∘ π = p :=
+  f.existsUnique_descend_of_pointBlowdown ha hπ
+
+example {n : ℕ} (hπ : IsBlowdownSequence E n π) :
+    ∃! q : Y → B, IsEllipticFibration E q ∧ q ∘ π = p :=
+  f.existsUnique_descend_of_blowdownSequence ha hπ
+
+example (M : MinimalModel E X) :
+    ∃ q : M.Space → B, ∃ g : IsEllipticFibration E q, IsRelativelyMinimal E q ∧
+      (∀ b, M.projection ⁻¹' (q ⁻¹' {b}) = p ⁻¹' {b}) ∧
+      ∀ u : meromorphicFunctions ℂ B, meromorphicFunctions.pullback f.holomorphic f.surjective u =
+        meromorphicFunctions.pullback M.holomorphic M.surjective
+          (meromorphicFunctions.pullback g.holomorphic g.surjective u) := by
+  obtain ⟨q,⟨g,hm,he⟩,_⟩ := M.existsUnique_elliptic_descend (f.algebraicDimension_eq_one ha) f
+  exact ⟨q,g,hm,fun b ↦ (M.compare_fibre he b).1,M.compare_elliptic_pullback f g he⟩
+
+omit ha in
+example (hm : IsRelativelyMinimal E p) : canonicalSquare X f.dimension = 0 :=
+  f.canonicalSquare_eq_zero hm
+
+end EllipticDescentTests
+
+section AlgebraicModelTests
+
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
+  [CompactSpace X] [ConnectedSpace X]
+  (M : MinimalModel E X) (ha : algebraicDimension E X = 1)
+
+include ha
+
+example : algebraicDimension E M.Space = 1 :=
+  M.algebraicDimension_eq_one ha
+
+example (hm : IsMinimalSurface E X) :
+    canonicalSquare X hm.dimension = 0 ∧ 0 ≤ structureEulerChar E X :=
+  hm.numerical_bounds_of_algebraicDimension_one ha
+
+example : canonicalSquare X M.finrank = -(M.steps : ℤ) :=
+  M.canonicalSquare_of_algebraicDimension_one ha
+
+example (h : kodairaDimension E X = ⊥) : IsClassVII E M.Space :=
+  (M.recognition_of_algebraicDimension_one ha).2.1.mpr h
+
+example (h : kodairaDimension E X = 0) (hb : firstBettiNumber X = 1) :
+    IsSecondaryKodairaSurface E M.Space :=
+  (M.recognition_of_algebraicDimension_one ha).2.2.2.1.mpr ⟨h,hb⟩
+
+example (d : finrank ℂ E = 2) :
+    ∃ N : MinimalModel E X, algebraicDimension E N.Space = 1 ∧
+      (IsProperlyEllipticSurface E N.Space ∨ IsClassVII E N.Space ∨
+        IsK3Surface E N.Space ∨ IsSecondaryKodairaSurface E N.Space ∨
+        IsPrimaryKodairaSurface E N.Space ∨ IsComplexTorus E N.Space) := by
+  obtain ⟨⟨N⟩,_,_,_,_,_,_,_,_,_,_,h⟩ := classification_of_algebraicDimension_one d ha
+  exact ⟨N,(h N).1,(h N).2.2⟩
+
+end AlgebraicModelTests
+
 end ComplexGeometry.Tests

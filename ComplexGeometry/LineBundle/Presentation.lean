@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Iso
+public import ComplexGeometry.LineBundle.Morphism.Iso
 
 /-!
 # Changing presentations and indexing a line bundle by points

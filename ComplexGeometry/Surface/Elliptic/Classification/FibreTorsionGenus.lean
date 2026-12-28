@@ -1,0 +1,59 @@
+module
+
+public import ComplexGeometry.Surface.Fibration.Intersection.FibreNumericalClass
+public import ComplexGeometry.Surface.Fibration.Divisor.ProperFibreGenus
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+public import ComplexGeometry.LineBundle.Picard.Order
+
+/-!
+# Genus of a connected fibre for a surface of finite canonical order
+-/
+
+@[expose] public noncomputable section
+
+open Filter Function Set TopologicalSpace IsManifold
+open scoped ContDiff Manifold Topology
+
+namespace ComplexGeometry
+
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
+
+theorem LineCocycle.IsCompactDivisor.degree_eq_zero_of_torsion
+    {ι κ : Type*} {L : LineCocycle E X ι} {K : LineCocycle E X κ}
+    {s : L.sections} (D : IsCompactDivisor s) (d : finrank ℂ E = 2) (h : K.IsTorsion) :
+    D.degree d K = 0 := by
+  obtain ⟨n,hn,ht⟩ := h
+  have hz := D.degree_eq_zero_of_trivial d ht
+  rw [D.degree_power] at hz
+  exact (mul_eq_zero.mp hz).resolve_left (by exact_mod_cast hn.ne')
+
+
+variable [CompactSpace X] [ConnectedSpace X]
+  {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  (ho : 0 < canonicalOrder E X) (hc : ∀ y, IsConnected (p ⁻¹' {y}))
+
+include ho hc
+
+theorem arithmeticGenus_fibre_eq_one_of_canonicalOrder_pos (d : finrank ℂ E = 2) (b : B) :
+    arithmeticGenus (fibreDivisorSection hp b) = 1 := by
+  have D := isCompactDivisor_of_connected_fibres hp b hp.continuous.isProperMap hc
+  have he := D.fibre_arithmeticGenus hp b d
+  rw [D.degree_eq_zero_of_torsion d ((isTorsion_canonicalLine_iff E X).mpr ho)] at he
+  omega
+
+theorem genus_regularFibre_eq_one_of_canonicalOrder_pos [PreconnectedSpace B]
+    (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : B)
+    (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    (regularFibreAtlas e hp b hd).genus = 1 := by
+  have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
+  have he := arithmeticGenus_fibre_eq_one_of_canonicalOrder_pos hp ho hc d b
+  rw [arithmeticGenus_fibre_of_one_regularFibre hp b hp.continuous.isProperMap e b hd (hc b)] at he
+  omega
+
+end ComplexGeometry

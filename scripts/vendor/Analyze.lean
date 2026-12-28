@@ -2,8 +2,10 @@
 Elaborates one source file against compiled `.olean` files and writes, as JSON, what `shake.py`
 needs to delete unused declarations.
 
-Usage: analyze <module name> <source file> <output.json> <library roots, comma separated>
-               [option=value ...]
+Usage: analyze <module name> <source file> <output.json> <roots> [option=value ...]
+
+Pass comma-separated module names or - to read the list from standard input. A large project
+can exceed the OS limit on the length of a single command-line argument.
 
 For every top-level command the output has the byte range, the syntax kind, the scope depth and
 namespace after the command, the constants it introduces, and the library constants that its source
@@ -62,7 +64,11 @@ def jnames (ns : Array Name) : Json :=
 unsafe def main (args : List String) : IO UInt32 := do
   let modStr :: file :: out :: roots :: optArgs := args | throw <| .userError "bad arguments"
   let mod := modStr.toName
-  let roots := (roots.splitOn ",").map String.toName
+  let rootNames ← if roots == "-" then (← IO.getStdin).readToEnd else pure roots
+  let names := rootNames.trimAscii.toString.splitOn ","
+  if names.any String.isEmpty then
+    throw <| .userError "empty module name in library roots"
+  let roots := names.map String.toName
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let input ← IO.FS.readFile file
