@@ -50,6 +50,21 @@ open ComplexGeometry
 
 Lean is fixed by [lean-toolchain](lean-toolchain). The only direct Lake dependency is Mathlib, pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json). Selected third-party Lean sources are included and built here. See [origins, changes and licenses](vendor/README.md).
 
+## Using the library
+
+The repository `lean-complex-geometry` contains the Lake package `complex_geometry`. To use it in another Lake project, add the following to the `lakefile.toml` of that project.
+
+```toml
+[[require]]
+name = "complex_geometry"
+git = "https://github.com/callitanything/lean-complex-geometry"
+rev = "<commit>"
+```
+
+Replace `<commit>` with the full hash of the revision you are using. Match the Lean and Mathlib versions in [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml). In the consuming project run `lake update complex_geometry`, then `lake exe cache get` for Mathlib and `lake build`. This package has no binary cache, so the first build compiles the modules you import and their dependencies in this repository.
+
+The vendored libraries `ANNS`, `ComplexAnalysis`, `Oka`, `PaperLib`, `SeveralComplexVariables`, `TauCeti` and `ToMathlib` keep their upstream module names. Modules with the same name from an upstream package conflict with them. A project that depends on this package should therefore not also depend on those upstream packages.
+
 ## Verification
 
 [check.py](check.py) builds the library, checks the module inventory, runs [examples](Tests/Examples.lean) and [audits declarations](Tests/Axioms.lean) for transitive axioms. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Add `--verbose` to inspect named reports or `--replay` to run the toolchain's `leanchecker` on every local library module. The examples include a concrete torus, a scalar Hopf surface and a punctured coordinate domain in complex dimension three.
