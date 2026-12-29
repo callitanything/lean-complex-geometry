@@ -1,4 +1,4 @@
-"""Verify or reproduce the ANNS sources for fibrations, universal coverings and Chern classes.
+"""Verify or reproduce the ANNS sources for the complex geometry library.
 
 Read the upstream tarball as data. Only the pinned source files are written.
 The port narrows the umbrella Mathlib import and retains only the necessary comparison results.
@@ -6,6 +6,7 @@ The port narrows the umbrella Mathlib import and retains only the necessary comp
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import re
 import tarfile
@@ -84,6 +85,61 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# Additional imports for coordinate atlases, coefficient sheaves and their cohomology.
+COMPARISON_ROOTS = (
+    "ANNS.ChapterIII.CartanSerreScalars",
+    "ANNS.ChapterIII.DualTransition",
+    "ANNS.ChapterIII.HolomorphicOmega",
+    "ANNS.ChapterIII.OkaManifoldAtlas",
+)
+COMPARISON_RAW = "609324f666dd22ffc235ee497a63bb6d4e266664fba454c221b582b78a3dc915"
+COMPARISON_PORT = "8c782d78361fc0c6a0836898d8710183f5a67fe4d3be29b3fe4dd0f7cd6ec504"
+
+
+def adapt_comparison(name, original, edits):
+    # Each edit gives a one-based upstream line, the number of lines replaced,
+    # and new text. Work backwards to preserve the upstream line numbers.
+    lines = original.decode().splitlines(keepends=True)
+    bound = len(lines)
+    for line, count, replacement in reversed(edits):
+        start = line - 1
+        if not 0 <= start <= start + count <= bound:
+            raise SystemExit(f"Invalid adaptation in {name} on line {line}")
+        lines[start:start + count] = [replacement]
+        bound = start
+    text = re.sub(r"[ \t]+$", "", "".join(lines), flags=re.MULTILINE).rstrip() + "\n"
+    if text.encode() != original:
+        text = "-- Adapted for Lean 4.37.0. See vendor/README.md and scripts/vendor/anns.py.\n" + text
+    return text.encode()
+
+
+def add_comparison(files, selected):
+    """Stop at previously checked modules so the shared adaptations are preserved."""
+    port = Path(__file__).with_name("comparison-port.json")
+    edits = json.loads(port.read_text(encoding="utf-8"))
+    pending = set(COMPARISON_ROOTS)
+    raw, output = {}, {}
+    while pending:
+        name = pending.pop()
+        if name in selected or name in output:
+            continue
+        raw[name] = files[name.replace(".", "/") + ".lean"]
+        source = adapt_comparison(name, raw[name], edits.get(name, []))
+        output[name] = source
+        for dep in IMPORT.findall(source.decode()):
+            if dep.startswith("ANNS."):
+                pending.add(dep)
+            elif not dep.startswith(("Mathlib.", "Oka.")):
+                raise SystemExit(f"Unexpected import in {name}: {dep}")
+    if unused := edits.keys() - output.keys():
+        raise SystemExit(f"Unused adaptations: {sorted(unused)}")
+    for data, digest in ((raw, COMPARISON_RAW), (output, COMPARISON_PORT)):
+        listing = "".join(f"{name} {sha(data[name])}\n" for name in sorted(data))
+        if sha(listing.encode()) != digest:
+            raise SystemExit("Unexpected ANNS comparison dependencies or source bytes")
+    selected.update(output)
+
+
 def modules(archive):
     prefix = f"anns-lean-{REV}/"
     with tarfile.open(archive, "r|gz") as tar:
@@ -93,7 +149,7 @@ def modules(archive):
                 continue
             rel = entry.name[len(prefix):]
             if rel == "LICENSE" or (rel.endswith(".lean") and
-                    (rel.startswith(("ANNS/ChapterI/", "ANNS/ChapterII/"))
+                    (rel.startswith(("ANNS/ChapterI/", "ANNS/ChapterII/", "ANNS/ChapterIII/"))
                      or rel == "ANNS/Foundations.lean")):
                 files[rel] = tar.extractfile(entry).read()
     if sha(files["LICENSE"]) != LICENSE_HASH:
@@ -133,6 +189,7 @@ def modules(archive):
         selected[name] = ("-- Adapted for Lean 4.37.0 by passing the underlying continuous map.\n"
                           + src).encode()
     add_chern(files, selected)
+    add_comparison(files, selected)
     return {ROOT / "LICENSE-ANNS": files["LICENSE"],
             **{ROOT / (k.replace(".", "/") + ".lean"): v for k, v in selected.items()}}
 
