@@ -212,6 +212,25 @@ theorem snd_apply_eq_zero_iff {v : TotalSpace F E} (hv : v.proj ∈ e.baseSet) :
     (e v).2 = 0 ↔ v.snd = 0 :=
   not_iff_not.1 (e.snd_apply_ne_zero_iff R hv)
 
+variable {R} in
+/-- Over its base set, the inverse of a linear trivialization commutes with scalar
+multiplication. -/
+theorem symm_apply_smul {b : B} (hb : b ∈ e.baseSet) (c : R) (w : F) :
+    e.symm b (c • w) = c • e.symm b w := by
+  simpa only [linearEquivAt_symm_apply] using (e.linearEquivAt R b hb).symm.map_smul c w
+
+/-- Over the base set, the fibrewise linear inverse of a linear trivialization is the inverse of
+its fibrewise linear equivalence. -/
+theorem coe_linearEquivAt_symm {b : B} (hb : b ∈ e.baseSet) :
+    ((e.linearEquivAt R b hb).symm : F →ₗ[R] E b) = e.symmₗ R b :=
+  LinearMap.ext fun u ↦ by rw [LinearEquiv.coe_toLinearMap, linearEquivAt_symm_apply,
+      symmₗ_apply e hb]
+
+/-- Over the base set, the fibrewise linear inverse of a linear trivialization is injective. -/
+theorem symmₗ_injective {b : B} (hb : b ∈ e.baseSet) : Function.Injective (e.symmₗ R b) := by
+  rw [← e.coe_linearEquivAt_symm R hb, LinearEquiv.coe_toLinearMap]
+  exact (e.linearEquivAt R b hb).symm.injective
+
 end Linear
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {F : Type*} [NormedAddCommGroup F]
@@ -233,6 +252,53 @@ section FiberBundle
 variable [∀ b, TopologicalSpace (E b)] [FiberBundle F E] (e : Trivialization F (π F E))
   [e.IsLinear 𝕜]
 
+variable {𝕜} in
+/-- **A vector in a frame.** Over the base set of a linear trivialization `e`, a vector `v` of the
+fibre is the combination of the frame vectors `e⁻¹ bⱼ`, for a basis `(bⱼ)` of the model fibre, with
+the coordinates of `e v` in that basis. -/
+theorem sum_repr_smul_symmL {ι : Type*} [Fintype ι] (b : Module.Basis ι 𝕜 F) {x : B}
+    (hx : x ∈ e.baseSet) (v : E x) :
+    ∑ j, b.repr (e.continuousLinearMapAt 𝕜 x v) j • e.symmL 𝕜 x (b j) = v := by
+  calc _ = e.symmL 𝕜 x (∑ j, b.repr (e.continuousLinearMapAt 𝕜 x v) j • b j) := by
+        simp only [map_sum, map_smul]
+    _ = v := by rw [b.sum_repr, e.symmL_continuousLinearMapAt hx]
+
+/-- **Linear maps between fibres are determined in frames.** For linear trivializations `e` of `E`
+and `e'` of `E'` whose base sets contain `b`, two linear maps `E_b → E'_b` are equal when they
+agree on every vector `e⁻¹ v` after reading in `e'`. -/
+theorem linearMap_ext {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] {E' : B → Type*}
+    [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommMonoid (E' b)] [∀ b, Module 𝕜 (E' b)]
+    [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E'] (e' : Trivialization F' (π F' E'))
+    [e'.IsLinear 𝕜] {b : B} (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet) {A A' : E b →ₗ[𝕜] E' b}
+    (h : ∀ v, e'.continuousLinearMapAt 𝕜 b (A (e.symm b v)) =
+      e'.continuousLinearMapAt 𝕜 b (A' (e.symm b v))) :
+    A = A' := by
+  ext w
+  rw [← e.symmL_continuousLinearMapAt (R := 𝕜) hb w, e.symmL_apply hb,
+    ← e'.symmL_continuousLinearMapAt (R := 𝕜) hb' (A _),
+    ← e'.symmL_continuousLinearMapAt (R := 𝕜) hb' (A' _), h]
+
+variable {𝕜} in
+/-- **A linear map in frames.** Over the common base set of linear trivializations `e` of `E` and
+`e'` of `E'`, a linear map `L : E_x → E'_x` is reassembled from its matrix entries
+`b'ⱼ*(e'ₓ (L (e⁻¹ₓ bₖ)))` in bases `(bₖ)` of `F` and `(b'ⱼ)` of `F'`. -/
+theorem sum_sum_coord_smul_symm {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+    {E' : B → Type*} [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommMonoid (E' b)]
+    [∀ b, Module 𝕜 (E' b)] [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E']
+    (e' : Trivialization F' (π F' E')) [e'.IsLinear 𝕜] {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (b : Module.Basis ι 𝕜 F) (b' : Module.Basis κ 𝕜 F') {x : B} (hx : x ∈ e.baseSet)
+    (hx' : x ∈ e'.baseSet) (L : E x →ₗ[𝕜] E' x) (u : E x) :
+    ∑ j, ∑ k, (b'.coord j (e'.continuousLinearMapAt 𝕜 x (L (e.symm x (b k)))) *
+        b.coord k (e.continuousLinearMapAt 𝕜 x u)) • e'.symm x (b' j) = L u := by
+  conv_rhs => rw [← e.sum_repr_smul_symmL b hx u, map_sum]
+  simp only [map_smul]
+  conv_rhs => arg 2; ext k; rw [← e'.sum_repr_smul_symmL b' hx' (L (e.symmL 𝕜 x (b k))),
+    Finset.smul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [smul_smul, e.symmL_apply hx, e'.symmL_apply hx', Module.Basis.coord_apply,
+    Module.Basis.coord_apply, mul_comm]
+
 section Conj
 
 variable {𝕜} [CompleteSpace F] {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
@@ -241,9 +307,53 @@ variable {𝕜} [CompleteSpace F] {F' : Type*} [NormedAddCommGroup F'] [NormedSp
   [FiberBundle F' E'] {e' : Trivialization F' (π F' E')} [e'.IsLinear 𝕜] {b : B}
   {S : E b →ₗ[𝕜] E' b} {A : F →L[𝕜] F'}
 
+omit [CompleteSpace F] [CompleteSpace F'] in
+/-- In frames over `b`, a map `A` reading a fibre map `S` is `S` conjugated by the fibre
+equivalences at `b`. -/
+private theorem coe_eq_comp_comp_of_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet)
+    (hA : ∀ v, A v = e'.continuousLinearMapAt 𝕜 b (S (e.symm b v))) :
+    ⇑A = ⇑(e'.continuousLinearEquivAt 𝕜 b hb') ∘ S ∘
+      ⇑(e.continuousLinearEquivAt 𝕜 b hb).symm := by
+  ext v
+  rw [hA, Function.comp_apply, Function.comp_apply, continuousLinearEquivAt_symm_apply,
+    e'.coe_continuousLinearEquivAt_eq (R := 𝕜) hb']
+
+/-- **A map reading a bijection in frames is invertible.** For linear trivializations `e` of `E`
+and `e'` of `E'` whose base sets contain `b`, with Banach model fibres, a continuous linear map
+`A : F → F'` reading a bijective linear map `S : E_b → E'_b` in these frames,
+`A v = e'_b (S (e_b⁻¹ v))`, is invertible. -/
+theorem isInvertible_of_bijective_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet)
+    (hS : Function.Bijective S) (hA : ∀ v, A v = e'.continuousLinearMapAt 𝕜 b (S (e.symm b v))) :
+    A.IsInvertible := by
+  refine ContinuousLinearMap.isInvertible_iff_bijective.2 ?_
+  rw [e.coe_eq_comp_comp_of_conj hb hb' hA]
+  exact (e'.continuousLinearEquivAt 𝕜 b hb').bijective.comp
+    (hS.comp (e.continuousLinearEquivAt 𝕜 b hb).symm.bijective)
+
+/-- **The inverse of a map reading a bijection in frames.** For linear trivializations `e` of `E`
+and `e'` of `E'` whose base sets contain `b`, with Banach model fibres, let a continuous linear map
+`A : F → F'` read a bijective linear map `S : E_b → E'_b` in these frames,
+`A v = e'_b (S (e_b⁻¹ v))`. Then the inverse of `A` reads a right inverse `S'` of `S`. -/
+theorem inverse_apply_of_bijective_conj (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet)
+    (hS : Function.Bijective S) {S' : E' b →ₗ[𝕜] E b} (hSS' : ∀ y, S (S' y) = y)
+    (hA : ∀ v, A v = e'.continuousLinearMapAt 𝕜 b (S (e.symm b v))) (w : F') :
+    A.inverse w = e.continuousLinearMapAt 𝕜 b (S' (e'.symm b w)) := by
+  have hw : A (e.continuousLinearMapAt 𝕜 b (S' (e'.symm b w))) = w := by
+    rw [hA, ← e.symmL_apply (R := 𝕜) hb, e.symmL_continuousLinearMapAt hb, hSS',
+      ← e'.symmL_apply (R := 𝕜) hb', e'.continuousLinearMapAt_symmL hb']
+  conv_lhs => rw [← hw]
+  exact (e.isInvertible_of_bijective_conj hb hb' hS hA).inverse_apply_self _
+
 end Conj
 
 variable (e' : Trivialization F (π F E)) [e'.IsLinear 𝕜] {b : B}
+
+/-- Over the intersection of the base sets of two linear trivializations `e'` and `e`, the
+fibrewise inverse `e.symmL` after the coordinate change from `e'` to `e` is `e'.symmL`. -/
+theorem symmL_coordChangeL (hb : b ∈ e'.baseSet ∩ e.baseSet) (v : F) :
+    e.symmL 𝕜 b (e'.coordChangeL 𝕜 e b v) = e'.symmL 𝕜 b v := by
+  rw [e'.coordChangeL_apply e hb, e.symmL_apply hb.2, e.symm_apply_apply_mk hb.2,
+    e'.symmL_apply hb.1]
 
 end FiberBundle
 
@@ -347,6 +457,31 @@ theorem restrictScalars_coordChangeL (𝕜' 𝕜 : Type*)
   by_cases hb : b ∈ e.baseSet ∩ e'.baseSet
   · ext v; simp [Trivialization.coordChangeL_apply' e e' hb]
   · ext v; simp [Trivialization.coordChangeL, hb]
+
+/-- A trivialization that is linear over both `𝕜'` and `𝕜` has the same continuous linear map at
+every point over either field. In particular the `𝕜'`-linear map of a trivialization of a
+`VectorBundle 𝕜 F E`, restricted to `𝕜'` by `VectorBundle.restrictScalars`, is `𝕜`-linear. -/
+theorem coe_continuousLinearMapAt_eq_coe_continuousLinearMapAt (𝕜' 𝕜 : Type*)
+    [NontriviallyNormedField 𝕜'] [NontriviallyNormedField 𝕜] {F : Type*} {E : B → Type*}
+    [NormedAddCommGroup F] [NormedSpace 𝕜' F] [NormedSpace 𝕜 F] [∀ x, AddCommMonoid (E x)]
+    [∀ x, Module 𝕜' (E x)] [∀ x, Module 𝕜 (E x)] [TopologicalSpace (TotalSpace F E)]
+    [∀ x, TopologicalSpace (E x)] [FiberBundle F E] (e : Trivialization F (π F E))
+    [e.IsLinear 𝕜'] [e.IsLinear 𝕜] (b : B) :
+    ⇑(e.continuousLinearMapAt 𝕜' b) = e.continuousLinearMapAt 𝕜 b := by
+  ext v
+  simp only [continuousLinearMapAt_apply, coe_linearMapAt]
+
+/-- Over its base set, the continuous `𝕜`-linear inverse of a trivialization commutes with
+scalar multiplication by any ring `𝕜'` over which the trivialization is also linear, for example
+the real scalars of a complex vector bundle that is also a real one. -/
+theorem symmL_apply_smul {𝕜' 𝕜 : Type*} [Semiring 𝕜'] [NontriviallyNormedField 𝕜]
+    {F : Type*} {E : B → Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [Module 𝕜' F]
+    [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜' (E x)] [∀ x, Module 𝕜 (E x)]
+    [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
+    (e : Trivialization F (π F E)) [e.IsLinear 𝕜'] [e.IsLinear 𝕜] {b : B} (hb : b ∈ e.baseSet)
+    (c : 𝕜') (v : F) :
+    e.symmL 𝕜 b (c • v) = c • e.symmL 𝕜 b v := by
+  rw [e.symmL_apply hb, e.symm_apply_smul hb, e.symmL_apply hb]
 
 end Bundle.Trivialization
 

@@ -84,6 +84,24 @@ variable {𝕜₁ 𝕜₂ X Y : Type*} [NontriviallyNormedField 𝕜₁] [Semino
   [Module 𝕜₂ Y] {K : X →ₛₗ[σ₁₂] Y}
 variable {R : ℝ} {u : ℕ → X}
 
+/-- A compact operator sends a bounded sequence to a sequence with a convergent subsequence. -/
+theorem exists_subseq_tendsto [TopologicalSpace Y] [ContinuousConstSMul 𝕜₂ Y]
+    [FirstCountableTopology Y] (hK : IsCompactOperator K) (hu : ∀ n, ‖u n‖ ≤ R) :
+    ∃ (y : Y) (ψ : ℕ → ℕ), StrictMono ψ ∧ Tendsto (fun k => K (u (ψ k))) atTop (𝓝 y) := by
+  obtain ⟨S, hS, hSsub⟩ := hK.image_closedBall_subset_compact R
+  obtain ⟨y, -, ψ, hψ, hψy⟩ :=
+    hS.tendsto_subseq fun n => hSsub ⟨u n, by simpa using hu n, rfl⟩
+  exact ⟨y, ψ, hψ, hψy⟩
+
+/-- A compact operator cannot keep the images of a bounded sequence pairwise separated: some
+two indices `m < n` always have images within any prescribed positive distance. -/
+theorem exists_dist_lt_of_norm_le [PseudoMetricSpace Y] [ContinuousConstSMul 𝕜₂ Y]
+    (hK : IsCompactOperator K) (hu : ∀ n, ‖u n‖ ≤ R) {ε : ℝ} (hε : 0 < ε) :
+    ∃ m n, m < n ∧ dist (K (u m)) (K (u n)) < ε := by
+  obtain ⟨y, ψ, hψ, hψy⟩ := hK.exists_subseq_tendsto hu
+  obtain ⟨N, hN⟩ := Metric.cauchySeq_iff'.1 hψy.cauchySeq ε hε
+  exact ⟨ψ N, ψ (N + 1), hψ N.lt_succ_self, dist_comm (K (u (ψ N))) _ ▸ hN _ N.le_succ⟩
+
 section Quotient
 
 variable {R₁ R₂ M N : Type*} [Ring R₁] [Ring R₂] {σ : R₁ →+* R₂} [AddCommGroup M] [Module R₁ M]
@@ -125,6 +143,15 @@ theorem IsCompactOperator.totallyBounded_image_closedBall (hf : IsCompactOperato
     TotallyBounded (f '' Metric.closedBall 0 r) := by
   obtain ⟨K, hK, hfK⟩ := hf.image_closedBall_subset_compact r
   exact hK.totallyBounded.subset hfK
+
+/-- A linear map into a complete space is a compact operator exactly when it maps a closed ball of
+positive radius to a totally bounded set. -/
+theorem isCompactOperator_iff_totallyBounded_image_closedBall [CompleteSpace M₂]
+    (f : M₁ →ₛₗ[σ₁₂] M₂) {r : ℝ} (hr : 0 < r) :
+    IsCompactOperator f ↔ TotallyBounded (f '' Metric.closedBall 0 r) :=
+  ⟨fun hf ↦ hf.totallyBounded_image_closedBall r, fun hf ↦
+    (isCompactOperator_iff_image_closedBall_subset_compact f hr).mpr
+      ⟨_, hf.closure.isCompact_of_isClosed isClosed_closure, subset_closure⟩⟩
 
 end TotallyBounded
 

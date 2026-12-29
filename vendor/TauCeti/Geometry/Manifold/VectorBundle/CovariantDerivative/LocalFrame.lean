@@ -14,8 +14,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorField.Regularity
-import TauCeti.Geometry.Manifold.VectorBundle.Scalar
-import TauCeti.Topology.OpenPartialHomeomorph.Basic
+import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 
 /-!
 # Covariant derivatives read in a local frame

@@ -167,6 +167,59 @@ section PuncturedDisk
 
 variable (n : ℕ)
 
+/-- The inclusion of pairs `(Dⁿ, Sⁿ⁻¹) ⟶ (Dⁿ, Dⁿ ∖ {0})`. -/
+def diskBoundaryPairToComplDiskCenter :
+    diskBoundaryPair.{w} n ⟶ TopPair.ofSubset ({diskCenter n}ᶜ : Set (TopCat.disk.{w} n)) :=
+  TopPair.ofHom (𝟙 _) (TopCat.ofHom ⟨fun s ↦ ⟨TopCat.diskBoundaryInclusion n s,
+    fun h ↦ diskCenter_notMem_range_diskBoundaryInclusion n ⟨s, h⟩⟩,
+    (TopCat.diskBoundaryInclusion n).hom.continuous.subtype_mk _⟩) rfl
+
+@[simp]
+lemma diskBoundaryPairToComplDiskCenter_fst :
+    TopPair.Hom.fst (diskBoundaryPairToComplDiskCenter.{w} n) = 𝟙 _ :=
+  (rfl)
+
+/-- The punctured closed ball of `EuclideanSpace ℝ (Fin n)` is the punctured disk `Dⁿ ∖ {0}`. -/
+private def complDiskCenterHomeomorph :
+    ↥(Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 \ {0}) ≃ₜ
+      ↥({diskCenter n}ᶜ : Set (TopCat.disk.{w} n)) where
+  toFun z := ⟨(ULift.up ⟨z, z.property.1⟩ :
+      ULift.{w} (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)),
+    fun h ↦ z.property.2 ((congrArg (fun w : TopCat.disk.{w} n ↦
+      ((w : ULift.{w} (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)).down :
+        EuclideanSpace ℝ (Fin n))) h).trans (coe_diskCenter_down n))⟩
+  invFun w := ⟨((w : TopCat.disk.{w} n) :
+      ULift.{w} (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)).down,
+    ((w : TopCat.disk.{w} n) :
+      ULift.{w} (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)).down.property,
+    fun h ↦ w.property (ULift.ext (Subtype.ext ((Set.mem_singleton_iff.1 h).trans
+      (coe_diskCenter_down n).symm)))⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+/-- **The punctured disk retracts onto its boundary**: the inclusion `(Dⁿ, Sⁿ⁻¹) ⟶ (Dⁿ, Dⁿ ∖ {0})`
+induces isomorphisms on relative singular homology. -/
+theorem isIso_singularHomologyMap_diskBoundaryPairToComplDiskCenter (k : ℕ) :
+    IsIso (TopPair.singularHomologyMap (diskBoundaryPairToComplDiskCenter.{w} n) R k) := by
+  -- The subspace map is the inclusion of the boundary sphere into the punctured disk, a homotopy
+  -- equivalence by radial projection.
+  let e := (Homeomorph.ulift.{w} (X := Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :
+      TopCat.diskBoundary.{w} n ≃ₜ _).toHomotopyEquiv.trans
+    ((((convex_closedBall (0 : EuclideanSpace ℝ (Fin n)) 1).starConvex
+      (Metric.mem_closedBall_self zero_le_one)).sphereHomotopyEquiv one_pos
+        Metric.sphere_subset_closedBall).trans (complDiskCenterHomeomorph.{w} n).toHomotopyEquiv)
+  have he : TopCat.ofHom e.toFun = TopPair.Hom.snd (diskBoundaryPairToComplDiskCenter.{w} n) := by
+    ext s
+    apply ULift.ext
+    apply Subtype.ext
+    exact (StarConvex.coe_sphereHomotopyEquiv_apply _ _ _ _).trans
+      (TopCat.coe_diskBoundaryInclusion_apply_down n s).symm
+  exact TopPair.isIso_singularHomologyMap_of_homotopyEquiv
+    (diskBoundaryPairToComplDiskCenter.{w} n) (.refl (TopCat.disk.{w} n)) e
+    (diskBoundaryPairToComplDiskCenter_fst n) he.symm R k
+
 end PuncturedDisk
 
 end TauCeti

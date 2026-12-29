@@ -14,6 +14,7 @@ public import Mathlib.Topology.FiberBundle.Basic
 public import Mathlib.Topology.Sets.OpenCover
 public import TauCeti.Topology.OpenPartialHomeomorph.ChartOpens
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
 /-!
 # Coordinate balls in charted spaces

@@ -59,6 +59,13 @@ public section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F]
 
+/-- Continuous linear maps commute with circle integrals. -/
+theorem ContinuousLinearMap.circleIntegral_comp_comm [CompleteSpace E] [CompleteSpace F]
+    (L : E →L[ℂ] F) {f : ℂ → E} {c : ℂ} {R : ℝ} (hf : CircleIntegrable f c R) :
+    ∮ z in C(c, R), L (f z) = L (∮ z in C(c, R), f z) := by
+  rw [circleIntegral, circleIntegral, ← L.intervalIntegral_comp_comm hf.out]
+  simp only [map_smul]
+
 /-- In an incomplete codomain every circle integral is `0`. -/
 theorem circleIntegral.integral_of_not_completeSpace (hE : ¬CompleteSpace E) (f : ℂ → E) (c : ℂ)
     (R : ℝ) : ∮ z in C(c, R), f z = 0 := by

@@ -123,6 +123,43 @@ variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 �
 
 end CompInv
 
+/-- For a continuous linear map `g` with a continuous linear right inverse `s`, the derivative of
+`h ∘ g` at `x` is the derivative of `h` at `g x` composed with `g`, for every `h` (no
+differentiability assumption). -/
+theorem _root_.ContinuousLinearMap.fderiv_comp_right_of_rightInverse (g : G →L[𝕜] E) (s : E →L[𝕜] G)
+    (hgs : Function.RightInverse s g) (h : E → F) (x : G) :
+    fderiv 𝕜 (h ∘ g) x = (fderiv 𝕜 h (g x)).comp g := by
+  by_cases hd : DifferentiableAt 𝕜 h (g x)
+  · rw [fderiv_comp x hd g.differentiableAt, g.fderiv]
+  · have hnd : ¬ DifferentiableAt 𝕜 (h ∘ g) x := fun hd' ↦ hd (by
+      have hx : (fun u ↦ s u + (x - s (g x))) (g x) = x := by simp
+      have hcomp : h = (h ∘ g) ∘ fun u ↦ s u + (x - s (g x)) := by
+        funext u
+        simp [hgs _]
+      have := (hx ▸ hd').comp (g x)
+        (by fun_prop : DifferentiableAt 𝕜 (fun u ↦ s u + (x - s (g x))) (g x))
+      rwa [← hcomp] at this)
+    rw [fderiv_zero_of_not_differentiableAt hnd, fderiv_zero_of_not_differentiableAt hd]
+    simp
+
+/-- For a continuous linear map `Φ` with a continuous linear left inverse `Ψ`, the derivative of
+`Φ ∘ k` at `y` is `Φ` composed with the derivative of `k` at `y`, for every `k` (no
+differentiability assumption). -/
+theorem _root_.ContinuousLinearMap.fderiv_comp_left_of_leftInverse {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace 𝕜 X]
+    (Φ : E →L[𝕜] F) (Ψ : F →L[𝕜] E) (hΨΦ : Function.LeftInverse Ψ Φ) (k : X → E) (y : X) :
+    fderiv 𝕜 (Φ ∘ k) y = Φ.comp (fderiv 𝕜 k y) := by
+  by_cases hd : DifferentiableAt 𝕜 k y
+  · rw [fderiv_comp y Φ.differentiableAt hd, Φ.fderiv]
+  · have hnd : ¬ DifferentiableAt 𝕜 (Φ ∘ k) y := fun hd' ↦ hd (by
+      have : k = Ψ ∘ (Φ ∘ k) := by
+        funext u
+        simp [hΨΦ _]
+      rw [this]
+      exact Ψ.differentiableAt.comp y hd')
+    rw [fderiv_zero_of_not_differentiableAt hnd, fderiv_zero_of_not_differentiableAt hd]
+    simp
+
 end TauCeti
 
 namespace ContinuousLinearMap

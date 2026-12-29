@@ -11,6 +11,7 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+public import TauCeti.Topology.Homeomorph.Extend
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
 
 /-!

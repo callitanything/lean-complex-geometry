@@ -281,6 +281,36 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- **Displacement near fixed points.** On a convex set on which the derivative of `h` is within
+`κ` of the identity, `h` moves each point `p` by at most `κ ‖p - p₀‖`, for a point `p₀` of the set
+fixed by `h`. -/
+theorem _root_.Convex.norm_sub_le_of_norm_fderiv_sub_id_le {S : Set E} (hS : Convex ℝ S)
+    {h : E → E} {κ : ℝ} (hd : ∀ q ∈ S, DifferentiableAt ℝ h q)
+    (hκ : ∀ q ∈ S, ‖fderiv ℝ h q - ContinuousLinearMap.id ℝ E‖ ≤ κ) {p₀ p : E} (hp₀ : p₀ ∈ S)
+    (hp : p ∈ S) (hfix : h p₀ = p₀) : ‖h p - p‖ ≤ κ * ‖p - p₀‖ := by
+  have hd' : ∀ q ∈ S, HasFDerivAt (fun q ↦ h q - q)
+      (fderiv ℝ h q - ContinuousLinearMap.id ℝ E) q :=
+    fun q hq ↦ (hd q hq).hasFDerivAt.sub (hasFDerivAt_id q)
+  have := hS.norm_image_sub_le_of_norm_fderiv_le (C := κ) (fun q hq ↦ (hd' q hq).differentiableAt)
+    (fun q hq ↦ by rw [(hd' q hq).fderiv]; exact hκ q hq) hp₀ hp
+  simpa [hfix] using this
+
+open Metric in
+/-- The mean value inequality: if `h` fixes `c` and `h - id` has derivative of norm at most `δ` on
+the closed ball of radius `2 r` about `c`, then `h - id` moves points of this ball by at most
+`δ * (2 * r)`. -/
+theorem norm_sub_le_of_norm_fderiv_sub_id_le {c : E} {h : E → E} {r δ : ℝ}
+    (hhc : h c = c)
+    (hhd : ∀ x ∈ closedBall c (2 * r),
+      HasFDerivAt (fun y ↦ h y - y) (fderiv ℝ h x - ContinuousLinearMap.id ℝ E) x)
+    (hδ : ∀ x ∈ closedBall c (2 * r), ‖fderiv ℝ h x - ContinuousLinearMap.id ℝ E‖ ≤ δ)
+    {x : E} (hx : x ∈ closedBall c (2 * r)) : ‖h x - x‖ ≤ δ * (2 * r) := by
+  have hd : ∀ y ∈ closedBall c (2 * r), DifferentiableAt ℝ h y := fun y hy ↦ by
+    simpa using (hhd y hy).differentiableAt.add differentiableAt_id
+  exact ((convex_closedBall c (2 * r)).norm_sub_le_of_norm_fderiv_sub_id_le hd hδ
+    (mem_closedBall_self (dist_nonneg.trans (mem_closedBall.1 hx))) hx hhc).trans
+    (mul_le_mul_of_nonneg_left (mem_closedBall_iff_norm.1 hx) ((norm_nonneg _).trans (hδ x hx)))
+
 section Direction
 
 variable {𝕂 : Type*} [RCLike 𝕂] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕂 F]

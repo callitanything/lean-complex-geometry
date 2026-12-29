@@ -10,18 +10,14 @@ module
 
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 public import TauCeti.Topology.VectorBundle.EulerClass
+public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
 import Mathlib.Analysis.Normed.Module.Ball.Action
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Topology.Homotopy.DeformationRetract
 import TauCeti.Topology.VectorBundle.Smul
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import Mathlib.RepresentationTheory.Rep.Basic
-public import Mathlib.Topology.Algebra.Star.Unitary
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
-public import TauCeti.Topology.FiberBundle.Trivialization
-public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 
 /-!
 # Disc and sphere bundles and the Thom pair

@@ -16,11 +16,11 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 public import TauCeti.Analysis.InnerProductSpace.Trace.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Topology.Algebra.TopologicallyNilpotent
+import TauCeti.Analysis.Matrix.Normed
 import TauCeti.Geometry.Manifold.RegularValue
 
 /-!
@@ -137,6 +137,39 @@ theorem chartLocalFrame_apply_of_mem_chart_source (α : M) {x : M}
       (Module.finBasis ℝ E) (i := i) (by
         simpa only [TangentBundle.trivializationAt_baseSet] using hx)
 
+/-- On the trivialization base set, the basis of the tangent space given by the trivialization at
+`α`, reindexed along `σ`, is the reindexed chart-local frame. -/
+theorem coe_basisAt_reindex_eq_chartLocalFrame {ι : Type*} (σ : Fin (Module.finrank ℝ E) ≃ ι)
+    (α : M) {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
+    ⇑(((trivializationAt E (TangentSpace I) α).basisAt (Module.finBasis ℝ E) hx).reindex σ) =
+      fun i ↦ chartLocalFrame (I := I) α (σ.symm i) x := by
+  funext i
+  rw [Module.Basis.reindex_apply, chartLocalFrame_apply_of_mem_chart_source α
+    (by simpa only [TangentBundle.trivializationAt_baseSet] using hx)]
+
+/-- The chart-local frame is the inverse tangent trivialization at `α` applied to the
+`Module.finBasis` basis of the model space. Both sides vanish off the trivialization base set, so
+no membership hypothesis is needed. -/
+theorem chartLocalFrame_eq_symmL (α x : M) (i : Fin (Module.finrank ℝ E)) :
+    chartLocalFrame (I := I) α i x =
+      (trivializationAt E (TangentSpace I) α).symmL ℝ x (Module.finBasis ℝ E i) := by
+  rw [chartLocalFrame_def, TauCeti.Manifold.symmL_basis_eq_localFrame]
+
+/-- In the chart at `α`, the derivative of the inverse chart sends the reindexed
+`Module.finBasis` basis of the model space to the reindexed chart-local frame. -/
+theorem mfderivWithin_extChartAt_symm_finBasis_reindex_eq_chartLocalFrame {ι : Type*}
+    (σ : Fin (Module.finrank ℝ E) ≃ ι) (α : M) {y : E} (hy : y ∈ (extChartAt I α).target)
+    (i : ι) :
+    mfderivWithin 𝓘(ℝ, E) I (extChartAt I α).symm (range I) y
+        ((Module.finBasis ℝ E).reindex σ i) =
+      chartLocalFrame (I := I) α (σ.symm i) ((extChartAt I α).symm y) := by
+  have hx : (extChartAt I α).symm y ∈ (chartAt H α).source := by
+    simpa only [extChartAt_source] using (extChartAt I α).map_target hy
+  rw [chartLocalFrame_eq_symmL, TangentBundle.symmL_trivializationAt hx,
+    (extChartAt I α).right_inv hy, Module.Basis.reindex_apply]
+  -- The two sides differ only in the base point named in the type of the tangent space.
+  rfl
+
 /-- Each member of `chartLocalFrame` is `C^n` on the tangent-trivialization base set. -/
 theorem contMDiffOn_chartLocalFrame {n : ℕ∞ω} [IsManifold I (n + 1) M]
     (α : M) (i : Fin (Module.finrank ℝ E)) :
@@ -147,6 +180,14 @@ theorem contMDiffOn_chartLocalFrame {n : ℕ∞ω} [IsManifold I (n + 1) M]
     TangentBundle.contMDiffVectorBundle
   exact (trivializationAt E (TangentSpace I) α).contMDiffOn_localFrame_baseSet
     (n := n) (Module.finBasis ℝ E) i
+
+/-- Each member of `chartLocalFrame α` is `C^n` at the base point `α`. -/
+theorem contMDiffAt_chartLocalFrame {n : ℕ∞ω} [IsManifold I (n + 1) M]
+    (α : M) (i : Fin (Module.finrank ℝ E)) :
+    ContMDiffAt I (I.prod 𝓘(ℝ, E)) n
+      (fun x ↦ TotalSpace.mk' E x (chartLocalFrame (I := I) α i x)) α :=
+  (contMDiffOn_chartLocalFrame α i).contMDiffAt
+    ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds (by simp))
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
@@ -162,6 +203,29 @@ def chartGramMatrix (α : M) (x : M) :
 theorem chartGramMatrix_apply (α : M) (x : M) (i j : Fin (Module.finrank ℝ E)) :
     chartGramMatrix (I := I) α x i j =
       inner ℝ (chartLocalFrame (I := I) α i x) (chartLocalFrame (I := I) α j x) := (rfl)
+
+/-- The chart Gram matrix, reindexed along `σ`, is the Gram matrix of the basis of the tangent
+space given by the trivialization at `α` and the reindexed basis `Module.finBasis ℝ E`. -/
+theorem gram_basisAt_finBasis_reindex {ι : Type*} (σ : Fin (Module.finrank ℝ E) ≃ ι) (α : M)
+    {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
+    Matrix.gram ℝ ((trivializationAt E (TangentSpace I) α).basisAt
+      ((Module.finBasis ℝ E).reindex σ) hx) =
+      (chartGramMatrix (I := I) α x).submatrix σ.symm σ.symm := by
+  ext i j
+  simp [Matrix.gram_apply, TauCeti.Manifold.basisAt_apply, chartLocalFrame_eq_symmL]
+
+/-- On the chart domain, the Gram matrix at `α` is the matrix of the inner product in the basis
+of the tangent space given by the trivialization at `α`. -/
+theorem chartGramMatrix_eq_toMatrix (α : M) {x : M}
+    (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
+    chartGramMatrix (I := I) α x = LinearMap.BilinForm.toMatrix
+      ((trivializationAt E (TangentSpace I) α).basisAt (Module.finBasis ℝ E) hx)
+      (innerₗ (TangentSpace I x)) := by
+  ext i j
+  have hx' : x ∈ (chartAt H α).source := by
+    simpa only [TangentBundle.trivializationAt_baseSet] using hx
+  simp only [chartGramMatrix_apply, chartLocalFrame_apply_of_mem_chart_source α hx',
+    LinearMap.BilinForm.toMatrix_apply, innerₗ_apply_apply]
 
 /-- The Gram matrix of the chart-local frame is positive-definite on the tangent-trivialization
 base set. -/
@@ -218,6 +282,12 @@ theorem contMDiffOn_chartGramMatrix_entry
     (contMDiffOn_chartLocalFrame (I := I) (n := n) α i)
     (contMDiffOn_chartLocalFrame (I := I) (n := n) α j)
 
+/-- The determinant of the coordinate metric is `C^n` on the tangent-trivialization base set. -/
+theorem contMDiffOn_chartGramMatrix_det (α : M) :
+    ContMDiffOn I 𝓘(ℝ) n (fun x ↦ (chartGramMatrix (I := I) α x).det)
+      (trivializationAt E (TangentSpace I) α).baseSet :=
+  contMDiffOn_matrix_det_of_entries (contMDiffOn_chartGramMatrix_entry α)
+
 /-- Every adjugate entry of the chart Gram matrix is `C^n` on the tangent-trivialization base
 set. -/
 private lemma contMDiffOn_adjugate_chartGramMatrix_entry
@@ -249,6 +319,11 @@ tangent-trivialization base set this is the inverse of a positive-definite matri
 def chartInvGramMatrix (α : M) (x : M) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   (chartGramMatrix (I := I) α x)⁻¹
+
+/-- The inverse coordinate-metric matrix is the matrix inverse of the chart Gram matrix. This
+unfolds `Riemannian.Tensor.chartInvGramMatrix` outside the module where it is defined. -/
+theorem chartInvGramMatrix_def (α x : M) :
+    chartInvGramMatrix (I := I) α x = (chartGramMatrix (I := I) α x)⁻¹ := (rfl)
 
 /-- On the chart source, the inverse Gram matrix is a right inverse. -/
 @[simp]

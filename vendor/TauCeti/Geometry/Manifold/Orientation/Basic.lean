@@ -85,6 +85,19 @@ def lift {α : Sort*} (f : OrientationLift I M ι → α)
 theorem exists_lift (o : Orientation I M ι) : ∃ l : OrientationLift I M ι, mk l = o :=
   Quotient.inductionOn o fun l ↦ ⟨l, rfl⟩
 
+/-- Every manifold orientation has a lift with any prescribed model orientation, obtained by
+flipping an arbitrary lift if necessary. -/
+theorem exists_lift_modelOrientation_eq (o : Orientation I M ι)
+    (m : _root_.Orientation ℝ E ι) :
+    ∃ l : OrientationLift I M ι, mk l = o ∧ l.modelOrientation = m := by
+  obtain ⟨l, rfl⟩ := o.exists_lift
+  rcases _root_.Orientation.eq_or_eq_neg l.modelOrientation m
+    (Nat.card_eq_fintype_card.trans l.card_eq) with h | h
+  · exact ⟨l, rfl, h⟩
+  · exact ⟨l.flip, (mk_eq_mk_iff _ _).mpr (.inr rfl), by
+      rw [OrientationLift.flip_modelOrientation, h]
+      exact _root_.neg_neg m⟩
+
 /-- Prove a property of orientations by proving it for every source-indexed lift. -/
 @[elab_as_elim]
 theorem inductionOn {p : Orientation I M ι → Prop} (o : Orientation I M ι)
@@ -94,6 +107,26 @@ theorem inductionOn {p : Orientation I M ι → Prop} (o : Orientation I M ι)
 /-- The index type has the dimension of the model space. -/
 theorem card_eq (o : Orientation I M ι) : Fintype.card ι = Module.finrank ℝ E :=
   Quotient.inductionOn o OrientationLift.card_eq
+
+/-- The tangent space has the dimension encoded by the orientation index. -/
+theorem finrank_tangentSpace_eq (o : Orientation I M ι) (x : M) :
+    Module.finrank ℝ (TangentSpace I x) = Fintype.card ι :=
+  (TauCeti.finrank_tangentSpace (I := I) x).trans o.card_eq.symm
+
+/-- The orientation index supplies the tangent-space finrank as a `Fact` instance. -/
+theorem fact_finrank_tangentSpace {m : ℕ} (o : Orientation I M (Fin m)) (x : M) :
+    Fact (Module.finrank ℝ (TangentSpace I x) = m) :=
+  ⟨by simpa using o.finrank_tangentSpace_eq x⟩
+
+/-- Reverse the tangent orientations by reversing the model orientation of a lift. -/
+def neg (o : Orientation I M ι) : Orientation I M ι :=
+  lift (fun l ↦ mk (-l)) (fun l ↦
+    (mk_eq_mk_iff _ _).mpr (.inr l.flip_neg.symm)) o
+
+instance : Neg (Orientation I M ι) := ⟨Orientation.neg⟩
+
+@[simp]
+theorem neg_mk (o : OrientationLift I M ι) : -(mk o) = mk (-o) := (rfl)
 
 /-- Reindex a manifold orientation along an equivalence of index types. -/
 def reindex {ι' : Type*} [Fintype ι'] (e : ι ≃ ι') (o : Orientation I M ι) : Orientation I M ι' :=
@@ -117,6 +150,18 @@ def toVectorBundleOrientation (o : Orientation I M ι) :
 @[simp]
 theorem toVectorBundleOrientation_mk (o : OrientationLift I M ι) :
     (mk o).toVectorBundleOrientation = o.toVectorBundleOrientation := (rfl)
+
+@[simp]
+theorem toVectorBundleOrientation_neg (o : Orientation I M ι) :
+    (-o).toVectorBundleOrientation = -o.toVectorBundleOrientation := by
+  induction o using Quotient.inductionOn with | _ o =>
+    apply TauCeti.VectorBundleOrientation.ext
+    intro x
+    -- Quotient induction produces raw representatives; use the public constructor to
+    -- reduce tangent-bundle negation through its representative equation.
+    change (mk (-o)).toVectorBundleOrientation x = -(mk o).toVectorBundleOrientation x
+    simpa only [toVectorBundleOrientation_mk, OrientationLift.toVectorBundleOrientation_apply]
+      using o.orientationAt_neg x
 
 end Orientation
 
@@ -143,6 +188,12 @@ theorem orientationAt_mk (o : OrientationLift I M ι) (x : M) :
   simp only [orientationAt, Orientation.toVectorBundleOrientation_mk,
     OrientationLift.toVectorBundleOrientation_apply]
 
+@[simp]
+theorem orientationAt_neg (o : Orientation I M ι) (x : M) :
+    orientationAt (-o) x = -orientationAt o x := by
+  simp only [orientationAt, Orientation.toVectorBundleOrientation_neg,
+    TauCeti.VectorBundleOrientation.neg_apply]
+
 /-- Reindexing a manifold orientation reindexes each of its tangent orientations. -/
 @[simp]
 theorem orientationAt_reindex {ι' : Type*} [Fintype ι'] (e : ι ≃ ι') (o : Orientation I M ι)
@@ -161,9 +212,41 @@ theorem ext {o o' : Orientation I M ι}
       simp only [orientationAt_mk] at h
       exact (mk_eq_mk_iff a b).mpr (OrientationLift.eq_or_eq_flip_of_orientationAt h)
 
+/-- Over a preconnected manifold there are at most two orientations. -/
+theorem eq_or_eq_neg [PreconnectedSpace M] (o o' : Orientation I M ι) :
+    o = o' ∨ o = -o' := by
+  rcases o.toVectorBundleOrientation.eq_or_eq_neg o.card_eq o'.toVectorBundleOrientation with h | h
+  · exact .inl (ext fun x ↦ congrArg (fun v ↦ v x) h)
+  · right
+    apply ext
+    intro x
+    rw [orientationAt_neg]
+    exact congrArg (fun v ↦ v x) h
+
+/-- Construct a manifold orientation from a locally constant orientation of its tangent bundle.
+The choice of model orientation affects only its representative lift. -/
+def ofVectorBundleOrientation (model : _root_.Orientation ℝ E ι)
+    (hι : Fintype.card ι = Module.finrank ℝ E)
+    (o : TauCeti.VectorBundleOrientation E (TangentSpace I : M → Type _) ι) :
+    Orientation I M ι := mk (OrientationLift.ofVectorBundleOrientation model hι o)
+
+@[simp]
+theorem orientationAt_ofVectorBundleOrientation (model : _root_.Orientation ℝ E ι)
+    (hι : Fintype.card ι = Module.finrank ℝ E)
+    (o : TauCeti.VectorBundleOrientation E (TangentSpace I : M → Type _) ι) (x : M) :
+    orientationAt (ofVectorBundleOrientation model hι o) x = o x := by
+  simp only [ofVectorBundleOrientation, orientationAt, toVectorBundleOrientation_mk,
+    OrientationLift.toVectorBundleOrientation_apply,
+    OrientationLift.orientationAt_ofVectorBundleOrientation]
+
 /-- The constant orientation of a model with corners. -/
 def model (o : _root_.Orientation ℝ E ι) (hι : Fintype.card ι = Module.finrank ℝ E) :
     Orientation I H ι := mk (OrientationLift.ofHasGroupoid (I := I) (M := H) o hι)
+
+/-- The constant model orientation is represented by its actual constant orientation lift. -/
+theorem model_eq_mk (o : _root_.Orientation ℝ E ι)
+    (hι : Fintype.card ι = Module.finrank ℝ E) :
+    model (I := I) o hι = mk (OrientationLift.ofHasGroupoid (I := I) (M := H) o hι) := (rfl)
 
 @[simp]
 theorem orientationAt_model (o : _root_.Orientation ℝ E ι)
@@ -173,6 +256,14 @@ theorem orientationAt_model (o : _root_.Orientation ℝ E ι)
     OrientationLift.toVectorBundleOrientation_apply, OrientationLift.orientationAt_ofHasGroupoid]
   -- The tangent space of the model uses its model-space scalar structure.
   rfl
+
+/-- The standard orientation of `ℝ`, in which the unit vector `1` is positive. -/
+def real : Orientation 𝓘(ℝ, ℝ) ℝ (Fin 1) :=
+  model (Module.Basis.singleton (Fin 1) ℝ).orientation (by simp)
+
+/-- The standard orientation of `ℝ` is the constant model orientation of the singleton basis. -/
+theorem real_eq_model :
+    real = model (Module.Basis.singleton (Fin 1) ℝ).orientation (by simp) := (rfl)
 
 end Orientation
 end TauCeti.Manifold

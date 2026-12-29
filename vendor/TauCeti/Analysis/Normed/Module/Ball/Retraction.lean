@@ -190,6 +190,30 @@ theorem radialRetraction_of_le_norm (h : r ≤ ‖x‖) :
   · rw [radialRetraction, ← hx, div_zero, min_eq_right zero_le_one]
   · rw [radialRetraction, min_eq_right ((div_le_one hx).2 h)]
 
+/-- Outside the closed ball of radius `r` about `x₀`, the centred radial retraction moves `x`
+towards `x₀` by the factor `r / dist x x₀`. -/
+theorem centeredRadialRetraction_of_le_dist {x₀ : E} (h : r ≤ dist x x₀) :
+    centeredRadialRetraction x₀ r x = x₀ + (r / dist x x₀) • (x - x₀) := by
+  rw [dist_eq_norm] at h ⊢
+  rw [centeredRadialRetraction_def, radialRetraction_of_le_norm h]
+
+/-- On the segment from a point `x` outside the open ball of radius `r` about `x₀` to its centred
+radial retraction, every point stays at distance at least `r` from `x₀`. -/
+theorem le_norm_add_smul_centeredRadialRetraction_sub {x₀ : E} {t : ℝ} (hx : r ≤ ‖x - x₀‖)
+    (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
+    r ≤ ‖x + t • (centeredRadialRetraction x₀ r x - x) - x₀‖ := by
+  rcases le_or_gt r 0 with hr | hr
+  · exact hr.trans (norm_nonneg _)
+  have hw : 0 < ‖x - x₀‖ := hr.trans_le hx
+  have hc : 0 ≤ 1 - t + t * (r / ‖x - x₀‖) :=
+    add_nonneg (sub_nonneg.2 ht₁) (mul_nonneg ht₀ (div_nonneg hr.le hw.le))
+  have hseg : x + t • (x₀ + (r / ‖x - x₀‖) • (x - x₀) - x) - x₀ =
+      (1 - t + t * (r / ‖x - x₀‖)) • (x - x₀) := by
+    module
+  rw [centeredRadialRetraction_of_le_dist (by rwa [dist_eq_norm]), dist_eq_norm, hseg,
+    norm_smul, Real.norm_of_nonneg hc, add_mul, mul_assoc, div_mul_cancel₀ _ hw.ne']
+  nlinarith
+
 /-- The radial retraction has norm `|min ‖x‖ r|`, provided `x` has nonzero norm or the radius is
 nonnegative. In the remaining case, `‖x‖ = 0` with `r < 0`, the vector is sent to zero. -/
 theorem norm_radialRetraction_eq_abs_min (h : ‖x‖ ≠ 0 ∨ 0 ≤ r) :

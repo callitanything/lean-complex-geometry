@@ -367,6 +367,30 @@ theorem thomClass_neg : (-o).thomClass hF = -o.thomClass hF := by
   rw [map_neg, o.singularCohomologyMap_fiberThomPairMap_thomClass hF e hb, neg_apply,
     Trivialization.mapOrientation_neg, Orientation.localCohomologyClass_neg, map_neg]
 
+/-- **Fibrewise negation in odd rank reverses the Thom class.** For an oriented bundle of odd rank
+`n + 1`, pulling the Thom class back along `v ↦ -v` gives the Thom class of the opposite
+orientation. -/
+theorem singularCohomologyMap_negThomPairMap_thomClass (hn : Even n) :
+    TopPair.singularCohomologyMap (negThomPairMap F E) (n + 1) (o.thomClass hF) =
+      (-o).thomClass hF := by
+  refine ((eq_thomClass_iff (-o) hF _).2 fun e _ b hb ↦ ?_)
+  let t := e.continuousLinearEquivAt ℝ b hb
+  rw [← TopPair.singularCohomologyMap_comp_apply, fiberThomPairMap_comp_negThomPairMap F E b t]
+  simp only [TopPair.singularCohomologyMap_comp_apply]
+  -- Restriction: on the fibre over `b`, the Thom class is the generator selected through `t`.
+  rw [o.singularCohomologyMap_fiberThomPairMap_thomClass hF e hb]
+  -- The inverse of `t` cancels against `t`.
+  rw [← TopPair.singularCohomologyMap_comp_apply t.complZeroPairIso.inv, Iso.inv_hom_id,
+    TopPair.singularCohomologyMap_id, ModuleCat.id_apply]
+  have : FiniteDimensional ℝ F := .of_finrank_eq_succ hF
+  have hneg : TopPair.singularCohomologyMap (R := ModuleCat.of ℤ (ULift.{w} ℤ)) (k := ℤ)
+      (M := ModuleCat.of ℤ (ULift.{w} ℤ))
+      (ContinuousLinearEquiv.neg ℝ : F ≃L[ℝ] F).complZeroPairIso.hom (n + 1) = -𝟙 _ :=
+    singularCohomologyMap_neg_complZeroPairIso_hom _ _ _ (hF ▸ hn.add_one)
+  rw [hneg]
+  -- Sign cleanup: the generator selected by the opposite orientation is the negative one.
+  simp [t, Trivialization.mapOrientation_neg, Orientation.localCohomologyClass_neg]
+
 /-- **The Thom class of an oriented bundle is a Thom class**: transported to the degree
 `finrank ℝ F = n + 1`, it restricts to a generator of the integral cohomology of every fibre
 pair. -/

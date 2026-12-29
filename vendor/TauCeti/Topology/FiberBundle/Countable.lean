@@ -3,12 +3,13 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
--- Modified copy of TauCeti/Topology/FiberBundle/Countable.lean from
+-- Copy of TauCeti/Topology/FiberBundle/Countable.lean from
 -- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
--- Unused declarations were removed and imports adjusted; see vendor/README.md.
+-- The file is unchanged apart from this notice; see vendor/README.md.
 module
 
 public import Mathlib.Topology.FiberBundle.Basic
+import TauCeti.Topology.Compactness.Lindelof
 
 /-!
 # Second countability of fibre bundles
@@ -47,5 +48,14 @@ instance secondCountableTopology_totalSpace {B F : Type*} {V : B → Type*}
   intro p
   obtain ⟨b, hb, hpb⟩ := mem_iUnion₂.mp (hbase ▸ mem_univ p.proj)
   exact mem_iUnion.mpr ⟨⟨b, hb⟩, (trivializationAt F V b).mem_source.mpr hpb⟩
+
+variable (F : Type*) {B : Type*} (V : B → Type*) [TopologicalSpace B] [TopologicalSpace F]
+  [∀ b, TopologicalSpace (V b)] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] in
+/-- Over a nonempty second-countable base, the base sets of countably many preferred
+trivializations `trivializationAt F V (p n)` cover the base. -/
+theorem exists_iUnion_baseSet_trivializationAt_eq_univ [SecondCountableTopology B] [Nonempty B] :
+    ∃ p : ℕ → B, ⋃ n, (trivializationAt F V (p n)).baseSet = univ :=
+  exists_seq_iUnion_eq_univ_of_mem_nhds fun b ↦
+    (trivializationAt F V b).open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V b)
 
 end TauCeti.FiberBundle

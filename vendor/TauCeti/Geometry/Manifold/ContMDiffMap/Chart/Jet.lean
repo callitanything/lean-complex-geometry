@@ -8,12 +8,13 @@ Authors: The Tau Ceti contributors
 -- Unused declarations were removed and imports adjusted; see vendor/README.md.
 module
 
+public import TauCeti.Geometry.Manifold.ContMDiffMap.WeakWhitney.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.MetricSpace.Holder
+import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
+import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 
 /-!
 # Derivatives on manifold chart domains
@@ -48,6 +49,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : WithTop ℕ∞} [IsManifold I n M]
+
+omit [IsManifold I n M] in
+/-- A map of a chart of the maximal atlas is smooth on the target of its extended chart, read
+through the inverse chart. -/
+theorem contDiffOn_comp_extend_symm (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯)
+    {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I n M) :
+    ContDiffOn 𝕜 n (f ∘ (e.extend I).symm) (e.extend I).target := by
+  rw [e.extend_target']
+  exact (f.contMDiff.comp_contMDiffOn (contMDiffOn_extend_symm he)).contDiffOn
 
 /-- The derivative of order `m` of a vector-valued map in the source chart at `x`, as a
 continuous map on the extended chart target. Derivatives are taken within that target. -/
@@ -85,6 +95,27 @@ theorem chartIteratedFDeriv_self_target_apply
   rw [chartIteratedFDeriv_apply]
   simp only [writtenInExtChartAt, extChartAt_model_space_eq_id,
     PartialEquiv.refl_coe, Function.id_comp]
+
+omit [IsManifold I n M] in
+/-- For the identity chart of a normed space, the chart derivative is the ordinary iterated
+derivative, evaluated on the subtype representing the whole chart target.
+
+The coercion type is spelled `Set.univ ∩ Set.univ`, the `simp`-normal form of the extended target
+of the identity chart: the chart target rewrites to `Set.univ` by `chartAt_self_eq`, while the
+intersection itself is not simplified inside a type. -/
+@[simp]
+theorem chartIteratedFDeriv_self_apply
+    (f : C^n⟮modelWithCornersSelf 𝕜 E, E; modelWithCornersSelf 𝕜 F, F⟯)
+    (x : E) (m : ℕ) (hm : m ≤ n)
+    (y : (extChartAt (modelWithCornersSelf 𝕜 E) x).target) :
+    DFunLike.coe (F := C(↥(Set.univ ∩ Set.univ : Set E), E [×m]→L[𝕜] F))
+      (chartIteratedFDeriv f x m hm) y =
+        f.iteratedFDerivContinuousMap m hm y := by
+  refine (chartIteratedFDeriv_apply f x m hm y).trans ?_
+  simp only [extChartAt_model_space_eq_id,
+    PartialEquiv.refl_target, iteratedFDerivWithin_univ,
+    ContMDiffMap.iteratedFDerivContinuousMap_apply]
+  rw [writtenInExtChartAt_model_space]
 
 /-- Coordinate differentiation of vector-valued maps, as a linear map into continuous maps
 on the extended chart target. -/

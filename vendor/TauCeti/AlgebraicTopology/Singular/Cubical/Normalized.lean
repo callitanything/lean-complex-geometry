@@ -242,6 +242,22 @@ theorem linearMap_ext {N : Type*} [AddCommGroup N] [Module R N] {n : ℕ}
   refine Submodule.linearMap_qext _ (Finsupp.lhom_ext' fun c ↦ LinearMap.ext_ring ?_)
   simpa [ofCube_def] using h c
 
+/-- **Induction on normalized chains**: a property of normalized chains which holds for `0` and
+for the class of each cube, and is stable under sums and scalar multiples, holds for every
+normalized chain. -/
+@[elab_as_elim]
+theorem induction_on {n : ℕ} {P : NormalizedCubicalChain X R n → Prop}
+    (g : NormalizedCubicalChain X R n) (zero : P 0) (add : ∀ a b, P a → P b → P (a + b))
+    (smul : ∀ (r : R) a, P a → P (r • a)) (ofCube : ∀ c, P (ofCube X R c)) : P g := by
+  induction g using Submodule.Quotient.induction_on with
+  | H g =>
+    induction g using Finsupp.induction_linear with
+    | zero => exact zero
+    | add a b ha hb => simpa using add _ _ ha hb
+    | single c a =>
+      rw [← smul_single_one, Submodule.Quotient.mk_smul]
+      exact smul a _ (ofCube c)
+
 @[simp]
 theorem ofCube_eq_zero {n : ℕ} {c : SingularCube X n} (hc : SingularCube.IsDegenerate c) :
     ofCube X R c = 0 :=

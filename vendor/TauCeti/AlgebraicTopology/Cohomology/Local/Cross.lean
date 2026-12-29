@@ -3,9 +3,9 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
--- Modified copy of TauCeti/AlgebraicTopology/Cohomology/Local/Cross.lean from
+-- Copy of TauCeti/AlgebraicTopology/Cohomology/Local/Cross.lean from
 -- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
--- Unused declarations were removed and imports adjusted; see vendor/README.md.
+-- The file is unchanged apart from this notice; see vendor/README.md.
 module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Relative
@@ -124,6 +124,47 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [TopologicalSpace W₁] [AddCommMonoid W₁] [Module 𝕜 W₁]
   [TopologicalSpace W₂] [AddCommMonoid W₂] [Module 𝕜 W₂]
   [T1Space V₁] [T1Space V₂] [T1Space W₁] [T1Space W₂]
+
+/-- **Naturality of the product of local classes under product equivalences.** For continuous
+linear equivalences `f₁ : V₁ ≃L W₁` and `f₂ : V₂ ≃L W₂`, the product, for `V₁ × V₂`, of the
+pull-backs along `f₁` and `f₂` of classes `g₁ ∈ Hᵖ(W₁, W₁ ∖ {0})` and `g₂ ∈ H^q(W₂, W₂ ∖ {0})` is
+the pull-back along `f₁ × f₂` of their product for `W₁ × W₂`. -/
+theorem complZeroPairCross_singularCohomologyMap_complZeroPairIso_hom (u : T ⟶ R ⊗ S)
+    (μ : M ⊗ N ⟶ L) (f₁ : V₁ ≃L[𝕜] W₁) (f₂ : V₂ ≃L[𝕜] W₂) (p q n : ℕ) (h : p + q = n)
+    (g₁ : (TopPair.ofSubset (X := TopCat.of W₁) ({0}ᶜ : Set W₁)).singularCohomology R k M p)
+    (g₂ : (TopPair.ofSubset (X := TopCat.of W₂) ({0}ᶜ : Set W₂)).singularCohomology S k N q) :
+    complZeroPairCross k V₁ V₂ u μ p q n h
+        (TopPair.singularCohomologyMap f₁.complZeroPairIso.hom p g₁)
+        (TopPair.singularCohomologyMap f₂.complZeroPairIso.hom q g₂) =
+      TopPair.singularCohomologyMap (f₁.prodCongr f₂).complZeroPairIso.hom n
+        (complZeroPairCross k W₁ W₂ u μ p q n h g₁ g₂) := by
+  -- A nonzero vector of `V₁ × V₂` has a component with nonzero image.
+  have hZ (x : V₁ × V₂) (hx : x ≠ 0) : f₁ x.1 ≠ 0 ∨ f₂ x.2 ≠ 0 := by
+    rcases compl_zero_prod_subset V₁ V₂ hx with h | h
+    exacts [Or.inl ((map_ne_zero_iff _ f₁.injective).2 h),
+      Or.inr ((map_ne_zero_iff _ f₂.injective).2 h)]
+  rw [complZeroPairCross_def, complZeroPairCross_def, ContinuousLinearEquiv.complZeroPairIso_hom,
+    ContinuousLinearEquiv.complZeroPairIso_hom, ContinuousLinearEquiv.complZeroPairIso_hom]
+  refine (TopCat.singularRelativeCupPullback_singularCohomologyMap k u μ _ _ _ _
+    isOpen_compl_singleton isOpen_compl_singleton isOpen_compl_singleton isOpen_compl_singleton
+    _ _ _ ?hZ₁ p q n h g₁ g₂).trans ?_
+  case hZ₁ => exact fun x hx ↦ hZ x hx
+  refine Eq.trans ?_ (TopCat.singularCohomologyMap_singularRelativeCupPullback k u μ _ _ _ _ _ _
+    _ ?hZ₂ p q n h g₁ g₂).symm
+  case hZ₂ => exact fun x hx ↦ hZ x hx
+  have h₁ : TopCat.ofHom (ContinuousMap.fst : C(V₁ × V₂, V₁)) ≫
+      TopCat.ofHom (ContinuousMap.ofClass (f₁ : V₁ →L[𝕜] W₁)) =
+      TopCat.ofHom (ContinuousMap.ofClass
+        ((f₁.prodCongr f₂ : (V₁ × V₂) ≃L[𝕜] (W₁ × W₂)) : (V₁ × V₂) →L[𝕜] (W₁ × W₂))) ≫
+        TopCat.ofHom (ContinuousMap.fst : C(W₁ × W₂, W₁)) :=
+    TopCat.ext fun _ ↦ rfl
+  have h₂ : TopCat.ofHom (ContinuousMap.snd : C(V₁ × V₂, V₂)) ≫
+      TopCat.ofHom (ContinuousMap.ofClass (f₂ : V₂ →L[𝕜] W₂)) =
+      TopCat.ofHom (ContinuousMap.ofClass
+        ((f₁.prodCongr f₂ : (V₁ × V₂) ≃L[𝕜] (W₁ × W₂)) : (V₁ × V₂) →L[𝕜] (W₁ × W₂))) ≫
+        TopCat.ofHom (ContinuousMap.snd : C(W₁ × W₂, W₂)) :=
+    TopCat.ext fun _ ↦ rfl
+  simp only [h₁, h₂]
 
 end LinearEquiv
 

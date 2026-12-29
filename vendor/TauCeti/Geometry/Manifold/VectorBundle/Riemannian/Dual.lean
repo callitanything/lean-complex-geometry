@@ -12,8 +12,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
+import TauCeti.Analysis.InnerProductSpace.Dual
 
 /-!
 # Regularity of metric dual covectors

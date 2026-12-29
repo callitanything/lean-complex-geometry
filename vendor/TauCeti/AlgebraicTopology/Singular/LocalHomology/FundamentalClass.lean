@@ -454,6 +454,17 @@ theorem mapFundamentalClass_comp (g : C(X, Y)) (f : C(M, X)) :
   -- The fundamental class lives in `SSet.homology`, which `rw` does not see through.
   rfl
 
+/-- The image of `f_*[M]` in `Hₙ(X, X ∖ X; ℤ)` is the image of the fundamental class along the
+whole of `M` under the map of pairs `f : (M, M ∖ M) → (X, X ∖ X)`. -/
+theorem singularHomologyπ_mapFundamentalClass (f : C(M, X)) :
+    ((TopPair.ofSubset ((univ : Set (TopCat.of X))ᶜ)).singularHomologyπ
+      (C := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) n).hom (o.mapFundamentalClass hn f) =
+      localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) f (subset_univ _) n
+        (o.fundamentalClassOn hn isCompact_univ) := by
+  rw [← o.singularHomologyπ_fundamentalClass hn, mapFundamentalClass_def,
+    singularHomologyFunctor_obj_map_hom_apply]
+  exact singularHomologyπ_univ_singularHomologyMap _ f _
+
 end Map
 
 /-- Multiples of the fundamental class restrict to the same multiples of the local orientation. -/
@@ -541,6 +552,49 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
 
 open AlgebraicTopology MonoidalCategory
 
+/-- **The integral fundamental class** `[M]_ℤ ∈ Hₙ(M; ℤ)`: the fundamental class
+`TauCeti.HomologicalOrientation.fundamentalClass`, read with chain coefficients the unit object
+`ℤ` of `ModuleCat ℤ` instead of `ULift ℤ`, through the coefficient isomorphism
+`TauCeti.uliftIntIso` (as in `TauCeti.uliftIntHomologyIso`). -/
+def intFundamentalClass :
+    ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj (𝟙_ (ModuleCat.{0} ℤ))).obj (TopCat.of M) :=
+  (((singularHomologyFunctor (ModuleCat.{0} ℤ) n).map uliftIntIso.hom).app (TopCat.of M)).hom
+    (o.fundamentalClass hn)
+
+/-- The integral fundamental class is the image of the fundamental class under the coefficient
+isomorphism `TauCeti.uliftIntIso`. -/
+theorem intFundamentalClass_def :
+    o.intFundamentalClass hn =
+      (((singularHomologyFunctor (ModuleCat.{0} ℤ) n).map uliftIntIso.hom).app
+        (TopCat.of M)).hom (o.fundamentalClass hn) :=
+  (rfl)
+
+/-- **The image of the fundamental class, read with integer coefficients**, is the image of the
+integral fundamental class: for a continuous map `f : M → X`, changing the coefficients of
+`f_*[M]` from `ULift ℤ` to `ℤ` gives `f_*[M]_ℤ`, since the change of coefficients is natural. -/
+theorem map_uliftIntIso_mapFundamentalClass {X : Type} [TopologicalSpace X] (f : C(M, X)) :
+    (((singularHomologyFunctor (ModuleCat.{0} ℤ) n).map uliftIntIso.hom).app (TopCat.of X)).hom
+        (o.mapFundamentalClass hn f) =
+      (((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj (ModuleCat.of ℤ ℤ)).map
+        (TopCat.ofHom f)).hom (o.intFundamentalClass hn) := by
+  have hnat := congrArg (fun φ ↦ φ.hom (o.fundamentalClass hn))
+    (((singularHomologyFunctor (ModuleCat.{0} ℤ) n).map uliftIntIso.hom).naturality
+      (TopCat.ofHom f))
+  simp only [ModuleCat.hom_comp] at hnat
+  rw [mapFundamentalClass_def, intFundamentalClass_def]
+  exact hnat
+
+/-- The fundamental class, carried to chain coefficients `ℤ` by `TauCeti.uliftIntHomologyIso`, is
+the integral fundamental class. -/
+@[simp]
+theorem uliftIntHomologyIso_hom_fundamentalClass :
+    (uliftIntHomologyIso (TopCat.of M) n).hom.hom (o.fundamentalClass hn) =
+      o.intFundamentalClass hn := by
+  rw [uliftIntHomologyIso_hom]
+  -- `exact` matches the coefficient module `ModuleCat.of ℤ ℤ` of `uliftIntHomologyIso` with the
+  -- unit `𝟙_ (ModuleCat ℤ)` in the type of `intFundamentalClass`; the two agree definitionally.
+  exact (o.intFundamentalClass_def hn).symm
+
 variable [ConnectedSpace M]
 
 /-- **The integral fundamental class generates the top homology freely.** For a compact connected
@@ -551,6 +605,16 @@ def intFundamentalClassEquiv :
     ℤ ≃ₗ[ℤ] ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
       (TopCat.of M) :=
   (o.fundamentalClassEquiv hn).trans (uliftIntHomologyIso (TopCat.of M) n).toLinearEquiv
+
+/-- The equivalence `intFundamentalClassEquiv` sends `c : ℤ` to the multiple
+`c • o.intFundamentalClass hn`. -/
+@[simp]
+theorem intFundamentalClassEquiv_apply (c : ℤ) :
+    o.intFundamentalClassEquiv hn c = c • o.intFundamentalClass hn :=
+  (congrArg (uliftIntHomologyIso (TopCat.of M) n).hom.hom
+      (o.fundamentalClassEquiv_apply hn c)).trans <|
+    (map_zsmul (uliftIntHomologyIso (TopCat.of M) n).hom.hom c (o.fundamentalClass hn)).trans
+      (congrArg (c • ·) (o.uliftIntHomologyIso_hom_fundamentalClass hn))
 
 end HomologicalOrientation
 

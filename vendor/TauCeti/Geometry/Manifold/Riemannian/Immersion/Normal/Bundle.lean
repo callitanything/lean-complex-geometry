@@ -10,26 +10,13 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import TauCeti.Geometry.Manifold.VectorBundle.Subbundle
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Immersion.Projection
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
-public import Mathlib.Algebra.Lie.SkewAdjoint
-public import Mathlib.Algebra.Module.LinearMap.FiniteRange
-public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.GramMatrix
-public import Mathlib.Analysis.InnerProductSpace.ProdL2
-public import Mathlib.Analysis.InnerProductSpace.SingularValues
-public import Mathlib.Geometry.Manifold.SmoothEmbedding
-public import Mathlib.LinearAlgebra.Eigenspace.Matrix
-public import TauCeti.Analysis.Normed.Operator.Basic
-public import TauCeti.LinearAlgebra.Complex.Realification
-public import TauCeti.LinearAlgebra.Dimension.Submodule
-public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
-public import TauCeti.Topology.VectorBundle.RestrictScalars
-public import TauCeti.Topology.VectorBundle.Subbundle
 
 /-!
 # The orthogonal normal bundle of an immersion

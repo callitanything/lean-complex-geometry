@@ -71,6 +71,40 @@ namespace CategoryTheory.ShortComplex
 
 variable {R : Type u} [Ring R] {X A B Z Y : ModuleCat.{v} R}
 
+/-- A short complex `X ⟶ A ⊞ B ⟶ Z` of modules with maps `biprod.lift f₁ f₂` and
+`biprod.desc g₁ g₂` is exact if and only if the pair map `X → A × B` and the sum map
+`A × B → Z` are exact. -/
+lemma moduleCat_exact_biprod_lift_desc_iff {f₁ : X ⟶ A} {f₂ : X ⟶ B} {g₁ : A ⟶ Z}
+    {g₂ : B ⟶ Z} (w : biprod.lift f₁ f₂ ≫ biprod.desc g₁ g₂ = 0) :
+    (ShortComplex.mk _ _ w).Exact ↔
+      Function.Exact (f₁.hom.prod f₂.hom) (g₁.hom.coprod g₂.hom) := by
+  rw [ShortExact.moduleCat_exact_iff_function_exact]
+  exact (Function.Exact.iff_of_ladder_linearEquiv (e₁ := LinearEquiv.refl R X)
+    (e₂ := (ModuleCat.biprodIsoProd A B).toLinearEquiv) (e₃ := LinearEquiv.refl R Z)
+    congr(ModuleCat.Hom.hom $(ModuleCat.biprod_lift_comp_biprodIsoProd_hom f₁ f₂)).symm
+    congr(ModuleCat.Hom.hom $(ModuleCat.biprodIsoProd_hom_comp_ofHom_coprod g₁ g₂))).symm
+
+/-- A short complex `Y ⟶ X ⟶ A ⊞ B` of modules whose second map is `biprod.lift f₁ f₂` is exact
+if and only if its first map and the pair map `X → A × B` are exact. -/
+lemma moduleCat_exact_biprod_lift_iff {δ : Y ⟶ X} {f₁ : X ⟶ A} {f₂ : X ⟶ B}
+    (w : δ ≫ biprod.lift f₁ f₂ = 0) :
+    (ShortComplex.mk _ _ w).Exact ↔ Function.Exact δ.hom (f₁.hom.prod f₂.hom) := by
+  rw [ShortExact.moduleCat_exact_iff_function_exact]
+  exact (Function.Exact.iff_of_ladder_linearEquiv (e₁ := LinearEquiv.refl R Y)
+    (e₂ := LinearEquiv.refl R X) (e₃ := (ModuleCat.biprodIsoProd A B).toLinearEquiv) rfl
+    congr(ModuleCat.Hom.hom $(ModuleCat.biprod_lift_comp_biprodIsoProd_hom f₁ f₂)).symm).symm
+
+/-- A short complex `A ⊞ B ⟶ Z ⟶ Y` of modules whose first map is `biprod.desc g₁ g₂` is exact
+if and only if the sum map `A × B → Z` and its second map are exact. -/
+lemma moduleCat_exact_biprod_desc_iff {g₁ : A ⟶ Z} {g₂ : B ⟶ Z} {δ : Z ⟶ Y}
+    (w : biprod.desc g₁ g₂ ≫ δ = 0) :
+    (ShortComplex.mk _ _ w).Exact ↔ Function.Exact (g₁.hom.coprod g₂.hom) δ.hom := by
+  rw [ShortExact.moduleCat_exact_iff_function_exact]
+  exact (Function.Exact.iff_of_ladder_linearEquiv
+    (e₁ := (ModuleCat.biprodIsoProd A B).toLinearEquiv) (e₂ := LinearEquiv.refl R Z)
+    (e₃ := LinearEquiv.refl R Y)
+    congr(ModuleCat.Hom.hom $(ModuleCat.biprodIsoProd_hom_comp_ofHom_coprod g₁ g₂)) rfl).symm
+
 end CategoryTheory.ShortComplex
 
 namespace HomologicalComplex
@@ -80,6 +114,50 @@ variable {R : Type u} [Ring R] {ι : Type*} {c : ComplexShape ι}
   {K' L₁' L₂' N' : ι → Type v} [∀ i, AddCommGroup (K' i)] [∀ i, Module R (K' i)]
   [∀ i, AddCommGroup (L₁' i)] [∀ i, Module R (L₁' i)] [∀ i, AddCommGroup (L₂' i)]
   [∀ i, Module R (L₂' i)] [∀ i, AddCommGroup (N' i)] [∀ i, Module R (N' i)]
+
+/-- A short complex `K ⟶ L₁ ⊞ L₂ ⟶ N` of complexes of modules, with maps `biprod.lift a₁ a₂` and
+`biprod.desc b₁ b₂`, is short exact when, in each degree and under identifications of the terms
+with modules `K' i`, `L₁' i`, `L₂' i`, `N' i` carrying the components to linear maps `a₁' i`,
+`a₂' i`, `b₁' i`, `b₂' i`, the pair map `(a₁' i).prod (a₂' i)` is injective, the sum map
+`(b₁' i).coprod (b₂' i)` is surjective, and the two are exact. -/
+theorem moduleCat_shortExact_biprod {a₁ : K ⟶ L₁} {a₂ : K ⟶ L₂} {b₁ : L₁ ⟶ N} {b₂ : L₂ ⟶ N}
+    (w : biprod.lift a₁ a₂ ≫ biprod.desc b₁ b₂ = 0)
+    (eK : ∀ i, K.X i ≅ ModuleCat.of R (K' i)) (eL₁ : ∀ i, L₁.X i ≅ ModuleCat.of R (L₁' i))
+    (eL₂ : ∀ i, L₂.X i ≅ ModuleCat.of R (L₂' i)) (eN : ∀ i, N.X i ≅ ModuleCat.of R (N' i))
+    (a₁' : ∀ i, K' i →ₗ[R] L₁' i) (a₂' : ∀ i, K' i →ₗ[R] L₂' i)
+    (b₁' : ∀ i, L₁' i →ₗ[R] N' i) (b₂' : ∀ i, L₂' i →ₗ[R] N' i)
+    (ha₁ : ∀ i, a₁.f i ≫ (eL₁ i).hom = (eK i).hom ≫ ModuleCat.ofHom (a₁' i))
+    (ha₂ : ∀ i, a₂.f i ≫ (eL₂ i).hom = (eK i).hom ≫ ModuleCat.ofHom (a₂' i))
+    (hb₁ : ∀ i, b₁.f i ≫ (eN i).hom = (eL₁ i).hom ≫ ModuleCat.ofHom (b₁' i))
+    (hb₂ : ∀ i, b₂.f i ≫ (eN i).hom = (eL₂ i).hom ≫ ModuleCat.ofHom (b₂' i))
+    (hexact : ∀ i, Function.Exact ((a₁' i).prod (a₂' i)) ((b₁' i).coprod (b₂' i)))
+    (hinj : ∀ i, Function.Injective ((a₁' i).prod (a₂' i)))
+    (hsurj : ∀ i, Function.Surjective ((b₁' i).coprod (b₂' i))) :
+    (ShortComplex.mk (biprod.lift a₁ a₂) (biprod.desc b₁ b₂) w).ShortExact := by
+  -- In each degree, transport the short exact sequence of modules along the identification of
+  -- `(L₁ ⊞ L₂).X i` with the product module `L₁' i × L₂' i`.
+  refine shortExact_of_degreewise_shortExact _ fun i ↦ ?_
+  let e₂ := biprodXIso L₁ L₂ i ≪≫ biprod.mapIso (eL₁ i) (eL₂ i) ≪≫ ModuleCat.biprodIsoProd _ _
+  refine ShortComplex.shortExact_of_iso (ShortComplex.isoMk (eK i).symm e₂.symm (eN i).symm ?_ ?_)
+    (ModuleCat.shortComplex_shortExact
+      (ModuleCat.shortComplexOfCompEqZero _ _ (hexact i).linearMap_comp_eq_zero) (hexact i)
+      (hinj i) (hsurj i))
+  -- The two squares commute: compare components of the biproducts.
+  · rw [← cancel_mono (biprodXIso L₁ L₂ i).hom]
+    apply biprod.hom_ext
+    · rw [← cancel_mono (eL₁ i).hom]
+      ext x
+      simp [e₂, ha₁, reassoc_of% ModuleCat.biprodIsoProd_inv_comp_fst]
+    · rw [← cancel_mono (eL₂ i).hom]
+      ext x
+      simp [e₂, ha₂, reassoc_of% ModuleCat.biprodIsoProd_inv_comp_snd]
+  · rw [← cancel_mono (eN i).hom]
+    refine (cancel_epi (ModuleCat.biprodIsoProd (.of R (L₁' i)) (.of R (L₂' i))).hom).mp ?_
+    apply biprod.hom_ext'
+    · ext x
+      simp [e₂, hb₁]
+    · ext x
+      simp [e₂, hb₂]
 
 section Basis
 

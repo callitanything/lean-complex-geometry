@@ -9,8 +9,8 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.Orientation.ThomClass
-public import Mathlib.Analysis.Convex.PartitionOfUnity
 public import TauCeti.LinearAlgebra.Orientation.Basis
+public import TauCeti.Topology.VectorBundle.Section
 
 /-!
 # The Euler class of an oriented vector bundle
@@ -84,6 +84,24 @@ theorem eulerClass_def :
     o.eulerClass hF = TauCeti.eulerClass (ModuleCat.of ℤ (ULift.{w} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{w} ℤ)) F E (n + 1) (o.thomClass hF) :=
   (rfl)
+
+/-- **Reversing the orientation negates the Euler class.** -/
+@[simp]
+theorem eulerClass_neg : (-o).eulerClass hF = -o.eulerClass hF := by
+  rw [eulerClass_def, eulerClass_def, thomClass_neg, map_neg]
+
+/-- In odd rank `n + 1`, the opposite orientation has the same Euler class: the antipodal map
+`v ↦ -v` fixes the zero section and carries the Thom class to that of the opposite orientation. -/
+theorem eulerClass_neg_eq_of_even (hn : Even n) : (-o).eulerClass hF = o.eulerClass hF := by
+  rw [eulerClass_def, eulerClass_def, ← singularCohomologyMap_negThomPairMap_thomClass o hF hn,
+    ← ConcreteCategory.comp_apply, singularCohomologyMap_negThomPairMap_comp_eulerClass]
+
+/-- **In odd rank the Euler class is `2`-torsion**: for an oriented bundle of rank `n + 1` with `n`
+even, `2 • e(E, o) = 0`. -/
+theorem two_smul_eulerClass (hn : Even n) : 2 • o.eulerClass hF = 0 := by
+  have h := o.eulerClass_neg_eq_of_even hF hn
+  rw [eulerClass_neg, neg_eq_iff_add_eq_zero] at h
+  rw [two_smul, h]
 
 /-- **The Euler class through a section.** If an oriented real vector bundle has a continuous
 section `s` which is nonzero off a set `Z ⊆ B`, its Euler class is the image in `Hⁿ⁺¹(B; ℤ)` of the

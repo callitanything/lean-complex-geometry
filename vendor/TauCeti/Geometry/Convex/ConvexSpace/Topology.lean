@@ -72,6 +72,24 @@ end Semiring
 
 variable [Ring R] [IsStrictOrderedRing R] [TopologicalSpace R] [IsTopologicalRing R]
 
+/-- An equivalence of vertex types induces a homeomorphism of standard simplices,
+with inverse induced by the inverse equivalence. -/
+noncomputable def _root_.Equiv.stdSimplexHomeomorph (e : M ≃ N) :
+    StdSimplex R M ≃ₜ StdSimplex R N where
+  toFun := map e
+  invFun := map e.symm
+  left_inv x := by
+    rw [← map_comp, Equiv.symm_comp_self, map_id]
+  right_inv x := by
+    rw [← map_comp, Equiv.self_comp_symm, map_id]
+  continuous_toFun := continuous_map R e
+  continuous_invFun := continuous_map R e.symm
+
+/-- The simplex reindexing homeomorphism acts by Mathlib's standard simplex map. -/
+@[simp]
+lemma _root_.Equiv.coe_stdSimplexHomeomorph (e : M ≃ N) :
+    ⇑(e.stdSimplexHomeomorph (R := R)) = map e := (rfl)
+
 /-- An affine map between standard simplices is continuous. -/
 lemma continuous_affineMapMk (v : M → StdSimplex R N) :
     Continuous (affineMapMk (R := R) v) := by

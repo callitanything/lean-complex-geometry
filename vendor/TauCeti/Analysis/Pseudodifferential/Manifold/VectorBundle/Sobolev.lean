@@ -1,0 +1,512 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Sobolev.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartPatching
+public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization
+public import TauCeti.Analysis.Sobolev.BesselPotential.Postcomp
+public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion
+import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import TauCeti.Analysis.Normed.Module.ContinuousInverse
+import TauCeti.Analysis.Normed.Operator.Banach
+import TauCeti.Analysis.Pseudodifferential.Lp.BesselPotentialSpace
+import TauCeti.Analysis.Sobolev.BesselPotential.LocalizedChangeOfVariables
+public import TauCeti.Analysis.Pseudodifferential.CalderonVaillancourt
+public import TauCeti.Analysis.Sobolev.BesselPotential.Extension
+
+/-!
+# Sobolev estimates for pseudodifferential operators between vector bundles
+
+Let `M` be a manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over `M`
+with model fibres `V` (finite-dimensional) and `W`, and let `P : Γ(E) → Γ(F)` be a classical
+pseudodifferential operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`).
+A smooth section `u` of `E` is read in a chart `e'` of the maximal atlas, a trivialization `t` of
+`E` and a cutoff `ψ` in the chart target through its frame coefficients: for a basis `(b_k)` of
+`V` with coordinate functionals `b_k*`, these are the Schwartz functions
+
+`ψ · (b_k*(t u) ∘ e'⁻¹)`
+
+on `ℝⁿ`. Here `b_k*(t u)` is the cut-off frame coefficient `ρ · b_k*(t u)`
+(`Bundle.Trivialization.cutoffFrameCoeff`) for a smooth `ρ` supported in the base set of `t` and
+equal to `1` on `e'⁻¹(supp ψ)`, so the reading does not depend on `ρ`. Following Taylor, a Sobolev
+norm of `u` on a compact manifold is `∑ᵢ ∑ₖ ‖ψᵢ · (b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{H^s}` for finitely many
+charts `e'ᵢ`, trivializations `tᵢ` and cutoffs `ψᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to
+`1`. These are the coordinates of the readings `ψᵢ · (tᵢ u ∘ e'ᵢ⁻¹)` with values in `V`. Such
+data, together with the functions `ρᵢ`, exist on every compact manifold
+(`TauCeti.exists_sum_cutoffPullback_eq_one_and_baseSet_cutoff`).
+
+This file proves that `P` loses `m` orders in these norms: for every real `s` and `1 < p < ∞` there
+is a constant `C` such that
+
+`∑ⱼ ∑ₗ ‖φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹)‖_{H^{s - m,p}} ≤`
+`  C ∑ᵢ ∑ₖ ‖ψᵢ · (b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`
+
+for every smooth section `u` of `E`, where `(eⱼ, t'ⱼ, χⱼ, φⱼ)` is any finite family of charts,
+trivializations of `F`, smooth functions `χⱼ` supported in their base sets and cutoffs, and `ℓₗ`
+any finite family of functionals on `W` (the theorem
+`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`).
+The remaining estimates of this file are stated for `p = 2`.
+This is the a priori estimate through which `P` extends to a bounded operator
+`H^s(M; E) → H^{s - m}(M; F)`, the starting point of the Fredholm theory of elliptic operators
+between bundles on a compact manifold. It is the bundle form of the scalar estimate
+`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_apply_le_sum`.
+
+When `W` is finite-dimensional as well, the same estimate holds for the readings with values in the
+model fibres. In a chart `e`, a trivialization `t` of `E` and a cutoff `ψ` with `e⁻¹(supp ψ)` in
+the base set of `t`, the section `u` is read as the Schwartz function `y ↦ ψ(y) t(u(e⁻¹ y))` with
+values in `V` (`OpenPartialHomeomorph.sectionCutoffPushforwardSchwartz`), and
+
+`∑ⱼ ‖φⱼ · t'ⱼ((P u) ∘ eⱼ⁻¹)‖_{H^{s - m}} ≤ C ∑ᵢ ‖ψᵢ · tᵢ(u ∘ e'ᵢ⁻¹)‖_{H^s}`
+
+(`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_sectionCutoffPushforwardSchwartz_apply_le_sum`).
+Here no auxiliary functions `ρᵢ`, `χⱼ` or functionals enter the statement: the `H^{s,p}` norm of a
+reading is comparable with those of its frame coefficients
+(`TauCeti.norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le` and
+`TauCeti.norm_toBesselPotentialSpaceCLM_sectionCutoffPushforwardSchwartz_le_sum`), and the matrix
+entries of `P` act on these coefficients
+(`TauCeti.cutoffFrameCoeff_map_smul_eq_sum_sectionEntry`).
+
+**Extension to Sobolev spaces.** With `H^s(M; E)` the closure of the chart readings of smooth
+sections in the Hilbert sum `⨁ᵢₖ H^s(ℝⁿ)` (`TauCeti.sectionChartSobolevSpace`), the estimate in
+its Hilbert norm (`TauCeti.exists_norm_sectionChartReading_apply_le`) makes the continuous extension
+`TauCeti.sectionChartSobolevExtension` of `P` to `H^s(M; E) → H^q(M; F)`, `q ≤ s - m`, agree with
+`P` on smooth sections (`TauCeti.sectionChartSobolevExtension_toSectionChartSobolevSpace_of_mem`).
+These extensions compose (`TauCeti.sectionChartSobolevExtension_comp_of_mem`), and by Rellich's
+theorem they are compact when `q < s - m`
+(`TauCeti.isCompactOperator_sectionChartSobolevExtension_of_mem`), in particular for operators of
+negative order. Applied to the identity, an operator of order `0`, the estimate shows that
+`H^s(M; E)` does not depend on the charts, trivializations, cutoffs and basis used to read
+sections, up to an isomorphism that is the identity on smooth sections
+(`TauCeti.sectionChartSobolevSpaceCongr`). It also bounds the reading `θ · (ρ₀ ℓ(t₀ u) ∘ c⁻¹)` of
+one frame coefficient of `u` in any chart `c` by the norm of `u`, so this reading extends to
+`H^s(M; E) → H^s(ℝⁿ)` (`TauCeti.sectionChartSobolevReading`).
+
+## The argument
+
+The estimates are instances of the patching theorems of
+`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartPatching`. For the general estimate
+`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum` the
+source norm is `H^{s,p}` and the target norm `H^{s - m,p}`, `1 < p < ∞`; the `p = 2` estimates use
+`H^s` and `H^{s - m}`. The hypotheses hold because the inclusion of Schwartz functions in `H^{s,p}`
+is injective (`SchwartzMap.toBesselPotentialSpaceCLM_injective`), localized changes of variables
+are bounded on `H^{s,p}`
+(`BesselPotentialSpace.exists_norm_toBesselPotentialSpaceCLM_le_of_eq_smul_comp`), and `Op(a)` is
+bounded `H^{s,p} → H^{s - m,p}` for every uniform symbol `a` of order `m`
+(`TauCeti.Symbol.IsUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le`; for
+`p = 2`, `TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM`).
+
+## Main results
+
+* `exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`: the
+  estimate between two charts.
+* `exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`: one
+  frame coefficient of `P u`, read in one chart, is bounded in `H^{s - m}` by the `H^s` norm
+  of `u` for a partition.
+* `exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`:
+  the Sobolev estimate `‖P u‖_{H^{s - m,p}} ≤ C ‖u‖_{H^{s,p}}` in these norms, for
+  `1 < p < ∞`. Its left side is such a
+  Sobolev norm of `P u` when the `φⱼ ∘ eⱼ` add up to `1`, each `χⱼ` equals `1` on
+  `eⱼ⁻¹(supp φⱼ)` and the `ℓₗ` are the coordinate functionals of a basis of `W` (so `W` is
+  finite-dimensional). For other data it bounds the readings `φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹)`
+  of `P u`, without being a norm of `P u` (for an empty family of `ℓₗ` it is `0`).
+* `norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le` and
+  `norm_toBesselPotentialSpaceCLM_sectionCutoffPushforwardSchwartz_le_sum`: the
+  `H^{s,p}` norm of the reading of a section compared with those of its cut-off frame coefficients.
+* `exists_norm_toBesselPotentialSpaceCLM_sectionCutoffPushforwardSchwartz_apply_smul_le`,
+  `exists_norm_toBesselPotentialSpaceCLM_sectionCutoffPushforwardSchwartz_apply_le_sum` and
+  `exists_sum_norm_toBesselPotentialSpaceCLM_sectionCutoffPushforwardSchwartz_apply_le_sum`: the
+  estimates between two charts, in one chart and on `M`, for the readings with values in `V`
+  and `W`.
+* `sectionChartSobolevExtension_toSectionChartSobolevSpace_of_mem`: `P` extends to a
+  bounded operator `H^s(M; E) → H^q(M; F)` for `q ≤ s - m`.
+* `isCompactOperator_sectionChartSobolevExtension_of_mem`: the extension is compact for
+  `q < s - m`.
+* `sectionChartSobolevExtension_comp_of_mem`: extensions compose.
+* `sectionChartSobolevExtension_add_of_mem`, `sectionChartSobolevExtension_sub_of_mem`,
+  `sectionChartSobolevExtension_smul_of_mem` and `sectionChartSobolevExtension_sum_of_mem`: the
+  extension is linear in the operator.
+* `continuous_sectionChartSobolevExtension_sum_smul` and
+  `continuous_inverse_sectionChartSobolevExtension_sum_smul`: along a continuous
+  finite-dimensional family `∑ₖ fₖ(y) Aₖ` of operators, the extensions and, when they are
+  bijective, their inverses depend continuously on the parameter in operator norm.
+* `exists_norm_chartReading_cutoffFrameCoeff_le` and `exists_norm_sectionChartReading_smul_le`:
+  frame coefficients `H^s(M; E) → H^s(M)` and multiplication by a smooth section
+  `H^q(M) → H^q(M; F)` are bounded.
+* `exists_norm_chartReading_sectionEntry_apply_le`: the matrix entries of an operator bounded
+  `H^r(M; E) → H^s(M; F)` are bounded `H^r(M) → H^s(M)`.
+* `sectionChartSobolevExtension_toSpanSingleton_comp_comp_cutoffFrameCoeff`: the extension
+  of a scalar operator tensored with cut-off frames factors through the scalar extension.
+* `continuous_sectionChartSobolevExtension_toSpanSingleton_comp_comp_cutoffFrameCoeff`:
+  a continuous family of scalar extensions gives a continuous family of bundle extensions.
+* `sectionChartSobolevSpaceCongr`: the Sobolev spaces of two choices of chart and frame
+  data are isomorphic.
+* `sectionChartSobolevReading`: the reading `H^s(M; E) → H^s(ℝⁿ)` of a frame coefficient in a
+  chart, with `sectionChartSobolevReading_toSectionChartSobolevSpace` on smooth sections.
+
+## References
+
+* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+  (Sobolev spaces of sections of vector bundles on compact manifolds).
+* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.31)
+  and §8.
+* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+  §18.1 (pseudodifferential operators between sections of vector bundles).
+-/
+
+public section
+
+noncomputable section
+
+open Bundle Set TauCeti
+open scoped ContDiff Manifold Distributions SchwartzMap BesselPotentialSpace ENNReal
+
+namespace TauCeti
+
+open OpenPartialHomeomorph
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpace n) M]
+  [T2Space M]
+  {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+  {E : M → Type*} [TopologicalSpace (TotalSpace V E)] [∀ x, AddCommGroup (E x)]
+  [∀ x, Module ℝ (E x)] [∀ x, Module ℂ (E x)] [∀ x, TopologicalSpace (E x)] [FiberBundle V E]
+  [VectorBundle ℝ V E] [VectorBundle ℂ V E] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
+  {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
+  {F : M → Type*} [TopologicalSpace (TotalSpace W F)] [∀ x, AddCommGroup (F x)]
+  [∀ x, Module ℝ (F x)] [∀ x, Module ℂ (F x)] [∀ x, TopologicalSpace (F x)] [FiberBundle W F]
+  [VectorBundle ℝ W F] [VectorBundle ℂ W F] [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
+  {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
+  {ι : Type*} [Fintype ι]
+
+/-! ### Readings of sections and of their frame coefficients -/
+
+section Reading
+
+variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
+  (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
+  (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
+  (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (hψ : e.symm '' tsupport ψ ⊆ t.baseSet)
+  {ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯} (hρ : tsupport ρ ⊆ t.baseSet)
+  (hρψ : ∀ y ∈ tsupport ψ, ρ (e.symm y) = 1)
+
+end Reading
+
+/-! ### The Sobolev estimates for frame coefficients -/
+
+variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
+
+/-- **Sobolev estimate for classical pseudodifferential operators between bundles.** Let `P` be a
+classical pseudodifferential operator of order `m` between bundles, and let `ψᵢ` be finitely many
+cutoffs in charts `e'ᵢ` whose readings `Ψᵢ = ψᵢ ∘ e'ᵢ` on `M`, extended by `0`, add up to `1`,
+which forces `M` to be compact, with trivializations `tᵢ` of `E` and smooth functions `ρᵢ`
+supported in their base sets and equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`. Let `(b_k)` be a basis of `V`.
+For `1 < p < ∞`, in the norm `∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`, `P` loses `m`
+orders: for finitely many cutoffs `φⱼ` in charts `eⱼ`, trivializations `t'ⱼ` of `F` with cutoffs
+`χⱼ`, finitely many functionals `ℓₗ` on `W` and every real `s`, there is a constant `C` such that
+every smooth section `u` of `E` satisfies
+
+`∑ⱼ ∑ₗ ‖φⱼ · (χⱼ ℓₗ(t'ⱼ (P u)) ∘ eⱼ⁻¹)‖_{H^{s - m,p}} ≤`
+`  C ∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{H^{s,p}}`.
+-/
+theorem exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum
+    (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {ν : Type*} [Fintype ν]
+    {e : ν → OpenPartialHomeomorph M (CoordinateSpace n)}
+    (he : ∀ j, e j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
+    (φ : ∀ j, 𝓓(⟨(e j).target, (e j).open_target⟩, ℝ)) (t' : ν → Trivialization W (π W F))
+    [∀ j, MemTrivializationAtlas (t' j)] (χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
+    (hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet) {μ : Type*} [Fintype μ] (ℓ : μ → W →L[ℂ] ℂ)
+    {κ : Type*} [Fintype κ] {e' : κ → OpenPartialHomeomorph M (CoordinateSpace n)}
+    (he' : ∀ i, e' i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
+    (ψ : ∀ i, 𝓓(⟨(e' i).target, (e' i).open_target⟩, ℝ))
+    (hψ : ∀ x, ∑ i, (e' i).cutoffPullback (he' i) (ψ i) 1 x = 1)
+    (t : κ → Trivialization V (π V E)) [∀ i, MemTrivializationAtlas (t i)]
+    (ρ : κ → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e' i).symm y) = 1) (b : Module.Basis ι ℂ V)
+    {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (s : ℝ) :
+    ∃ C, ∀ u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
+      ∑ j, ∑ l, ‖SchwartzMap.toBesselPotentialSpaceCLM (s - m) p
+          ((e j).cutoffPushforwardSchwartz (he j) (φ j)
+            ((t' j).cutoffFrameCoeff (χ j) (hχ j) (ℓ l) (P u)))‖ ≤
+        C * ∑ i, ∑ k, ‖SchwartzMap.toBesselPotentialSpaceCLM s p
+          ((e' i).cutoffPushforwardSchwartz (he' i) (ψ i)
+            ((t i).cutoffFrameCoeff (ρ i) (hρ i) (b.coord k).toContinuousLinearMap u))‖ :=
+  exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum hP
+    (SchwartzMap.toBesselPotentialSpaceCLM_injective s p)
+    (fun hκ hκ' _ hθ hθc hθs ↦
+      BesselPotentialSpace.exists_norm_toBesselPotentialSpaceCLM_le_of_eq_smul_comp hκ hκ' hθ
+        hθc hθs hp hp_top s)
+    _ (fun _ ha ↦ let ⟨C, hC⟩ :=
+      ha.isUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le s hp hp_top
+      ⟨C, hC⟩)
+    he φ t' χ hχ ℓ he' ψ hψ t ρ hρ hρψ b
+
+/-! ### The Sobolev estimates for readings with values in the model fibres -/
+
+section FiberReading
+
+variable [FiniteDimensional ℂ W]
+
+end FiberReading
+
+/-! ### Extension to the Sobolev spaces of sections over a compact manifold -/
+
+section Extension
+
+variable [FiniteDimensional ℂ W] {κ ν μ : Type*} [Fintype κ] [Fintype ν] [Fintype μ]
+  {e : κ → OpenPartialHomeomorph M (CoordinateSpace n)}
+  {he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
+  {ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)} {t : κ → Trivialization V (π V E)}
+  [∀ i, MemTrivializationAtlas (t i)] {ρ : κ → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
+  {hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet} {b : Module.Basis ι ℂ V}
+  {e' : ν → OpenPartialHomeomorph M (CoordinateSpace n)}
+  {he' : ∀ j, e' j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
+  {φ : ∀ j, 𝓓(⟨(e' j).target, (e' j).open_target⟩, ℝ)} {t' : ν → Trivialization W (π W F)}
+  [∀ j, MemTrivializationAtlas (t' j)] {χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
+  {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis μ ℂ W} {s q : ℝ}
+
+/-- **The Sobolev estimate in the Hilbert norms of chart readings.** Let `P` be a classical
+pseudodifferential operator of order `m` between bundles, and let `ψᵢ` be cutoffs in charts `eᵢ`
+whose readings on `M` add up to `1`, with trivializations `tᵢ` of `E` and functions `ρᵢ` supported
+in their base sets and equal to `1` on `eᵢ⁻¹(supp ψᵢ)`. For any finitely many cutoffs `φⱼ` in
+charts `e'ⱼ`, trivializations `t'ⱼ` of `F` with cutoffs `χⱼ`, a basis `(b'ₗ)` of `W` and real
+orders `q ≤ s - m`, there is a constant `C` such that every smooth section `u` of `E` satisfies
+
+`‖(φⱼ · (χⱼ b'ₗ*(t'ⱼ (P u)) ∘ e'ⱼ⁻¹))ⱼₗ‖_{⨁ H^q} ≤ C ‖(ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹))ᵢₖ‖_{⨁ H^s}`. -/
+theorem exists_norm_sectionChartReading_apply_le
+    (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (hq : q ≤ s - m) :
+    ∃ C, ∀ u, ‖sectionChartReading he' φ t' χ hχ b' q (P u)‖ ≤
+      C * ‖sectionChartReading he ψ t ρ hρ b s u‖ := by
+  obtain ⟨C, hC⟩ :=
+    exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum hP
+      he' φ t' χ hχ (fun l ↦ (b'.coord l).toContinuousLinearMap) he ψ hψ t ρ hρ hρψ b
+      ENNReal.one_lt_two ENNReal.ofNat_ne_top s
+  refine PiLp.exists_norm_le_mul_norm_of_sum_norm_le
+    (f := fun u ↦ sectionChartReading he' φ t' χ hχ b' q (P u)) (C := C) fun u ↦ ?_
+  simp only [sectionChartReading_apply, Fintype.sum_prod_type]
+  refine (Finset.sum_le_sum fun j _ ↦ Finset.sum_le_sum fun l _ ↦ ?_).trans (hC u)
+  rw [← BesselPotentialSpace.inclusion_toBesselPotentialSpaceCLM hq]
+  exact BesselPotentialSpace.norm_inclusion_apply_le hq _
+
+/-- **Pseudodifferential operators between bundles act on Sobolev spaces.** On a compact manifold,
+with the Sobolev spaces `H^s(M; E)` of chart and frame data whose cutoffs add up to `1`
+(`TauCeti.sectionChartSobolevSpace`), a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of
+order `m` extends to a continuous linear map `H^s(M; E) → H^q(M; F)` for every `q ≤ s - m`,
+`TauCeti.sectionChartSobolevExtension`: the extension agrees with `P` on smooth sections. -/
+theorem sectionChartSobolevExtension_toSectionChartSobolevSpace_of_mem
+    (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (hq : q ≤ s - m)
+    (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
+    sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s q
+        (toSectionChartSobolevSpace he ψ t ρ hρ b s u) =
+      toSectionChartSobolevSpace he' φ t' χ hχ b' q (P u) :=
+  LinearMap.rangeClosureExtension_toRangeClosure
+    (exists_norm_sectionChartReading_apply_le hP hψ hρψ hq) u
+
+/-- **Operators gaining more than their order are compact.** On a compact manifold, the extension
+of a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` to
+`H^s(M; E) → H^q(M; F)` is a compact operator when `q < s - m`: it factors through the compact
+inclusion `H^{s - m}(M; F) ⊆ H^q(M; F)`. In particular operators of negative order are compact
+from `H^s(M; E)` to `H^s(M; F)`. -/
+theorem isCompactOperator_sectionChartSobolevExtension_of_mem
+    (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (hq : q < s - m) :
+    IsCompactOperator (sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s q) := by
+  rw [sectionChartSobolevExtension, ← LinearMap.rangeClosureMap_comp_rangeClosureExtension
+    (piMap_inclusion_sectionChartReading he' φ t' χ hχ b' hq.le)
+    (exists_norm_sectionChartReading_apply_le hP hψ hρψ le_rfl)]
+  exact (isCompactOperator_sectionChartSobolevInclusion he' φ t' χ hχ b' hq).comp_clm _
+
+/-- **Extensions of pseudodifferential operators between bundles compose.** If `P : Γ(E) → Γ(F)`
+and `Q : Γ(F) → Γ(G)` are classical pseudodifferential operators of orders `m` and `m'`, with
+`q ≤ s - m` and `r ≤ q - m'`, then the extension of `Q ∘ P` to `H^s(M; E) → H^r(M; G)` is the
+extension of `P` to `H^s(M; E) → H^q(M; F)` followed by that of `Q` to `H^q(M; F) → H^r(M; G)`. -/
+theorem sectionChartSobolevExtension_comp_of_mem {X : Type*} [NormedAddCommGroup X]
+    [NormedSpace ℂ X] [FiniteDimensional ℂ X] {G : M → Type*} [TopologicalSpace (TotalSpace X G)]
+    [∀ x, AddCommGroup (G x)] [∀ x, Module ℝ (G x)] [∀ x, Module ℂ (G x)]
+    [∀ x, TopologicalSpace (G x)] [FiberBundle X G] [VectorBundle ℝ X G] [VectorBundle ℂ X G]
+    [ContMDiffVectorBundle ∞ X G 𝓘(ℝ, CoordinateSpace n)] {ν'' μ'' : Type*} [Fintype ν'']
+    [Fintype μ''] {e'' : ν'' → OpenPartialHomeomorph M (CoordinateSpace n)}
+    {he'' : ∀ l, e'' l ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
+    {ϑ : ∀ l, 𝓓(⟨(e'' l).target, (e'' l).open_target⟩, ℝ)} {t'' : ν'' → Trivialization X (π X G)}
+    [∀ l, MemTrivializationAtlas (t'' l)] {σ : ν'' → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
+    {hσ : ∀ l, tsupport (σ l) ⊆ (t'' l).baseSet} {b'' : Module.Basis μ'' ℂ X}
+    {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); X, G⟯}
+    {m' r : ℝ} (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
+    (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m')
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
+    (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
+    (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1) (hq : q ≤ s - m)
+    (hr : r ≤ q - m') :
+    sectionChartSobolevExtension he' φ t' χ hχ b' he'' ϑ t'' σ hσ b'' Q q r ∘L
+        sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s q =
+      sectionChartSobolevExtension he ψ t ρ hρ b he'' ϑ t'' σ hσ b'' (Q ∘ₗ P) s r :=
+  LinearMap.rangeClosureExtension_comp (exists_norm_sectionChartReading_apply_le hQ hφ hχφ hr)
+    (exists_norm_sectionChartReading_apply_le hP hψ hρψ hq)
+
+/-- **Extensions of `Q ∘ P - 1`.** If `P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)` are classical
+pseudodifferential operators of orders `m` and `m'`, with `q ≤ s - m` and `s ≤ q - m'`, then the
+extension of `Q ∘ P - 1` to `H^s(M; E) → H^s(M; E)` is the extension of `P` to
+`H^s(M; E) → H^q(M; F)` followed by that of `Q` to `H^q(M; F) → H^s(M; E)`, minus the identity. -/
+theorem sectionChartSobolevExtension_comp_sub_id_of_mem
+    {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
+    {m' : ℝ} (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
+    (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m')
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
+    (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
+    (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1) (hq : q ≤ s - m)
+    (hs : s ≤ q - m') :
+    sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (Q ∘ₗ P - LinearMap.id) s s =
+      sectionChartSobolevExtension he' φ t' χ hχ b' he ψ t ρ hρ b Q q s ∘L
+        sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s q - 1 :=
+  LinearMap.rangeClosureExtension_eq _ fun u ↦ by
+    simp [sectionChartSobolevExtension_toSectionChartSobolevSpace_of_mem (he' := he') (φ := φ)
+        (t' := t') (hχ := hχ) (b' := b') (t := t) (hρ := hρ) (b := b) hP hψ hρψ hq,
+      sectionChartSobolevExtension_toSectionChartSobolevSpace_of_mem (he' := he) (φ := ψ)
+        (t' := t) (hχ := hρ) (b' := b) (t := t') (hρ := hχ) (b := b') hQ hφ hχφ hs]
+
+/-- **Extensions commute with the inclusions.** For a classical pseudodifferential operator
+`P : Γ(E) → Γ(F)` of order `m`, orders `s ≤ s'`, `q ≤ q'` with `q ≤ s - m` and `q' ≤ s' - m`, the
+inclusions `H^{s'}(M; E) ⊆ H^s(M; E)` and `H^{q'}(M; F) ⊆ H^q(M; F)` intertwine the extensions of
+`P` to `H^{s'}(M; E) → H^{q'}(M; F)` and to `H^s(M; E) → H^q(M; F)`. -/
+theorem sectionChartSobolevExtension_comp_sectionChartSobolevInclusion_of_mem {s' q' : ℝ}
+    (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (hs : s ≤ s') (hq : q ≤ q')
+    (hqs : q ≤ s - m) (hqs' : q' ≤ s' - m) :
+    sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s q ∘L
+        sectionChartSobolevInclusion he ψ t ρ hρ b hs =
+      sectionChartSobolevInclusion he' φ t' χ hχ b' hq ∘L
+        sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s' q' := by
+  rw [LinearMap.rangeClosureExtension_comp_rangeClosureMap
+      (piMap_inclusion_sectionChartReading he ψ t ρ hρ b hs)
+      (exists_norm_sectionChartReading_apply_le hP hψ hρψ hqs),
+    LinearMap.rangeClosureMap_comp_rangeClosureExtension
+      (piMap_inclusion_sectionChartReading he' φ t' χ hχ b' hq)
+      (exists_norm_sectionChartReading_apply_le hP hψ hρψ hqs')]
+
+/-- **Extensions of sums.** The extension to `H^s(M; E) → H^q(M; F)` of the sum of classical
+pseudodifferential operators `P, R : Γ(E) → Γ(F)` of orders `m` and `m'`, with `q ≤ s - m` and
+`q ≤ s - m'`, is the sum of their extensions. -/
+theorem sectionChartSobolevExtension_add_of_mem
+    {R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m' : ℝ}
+    (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
+    (hR : R ∈ sectionClassicalPseudodifferentialOperators m')
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (hq : q ≤ s - m)
+    (hq' : q ≤ s - m') :
+    sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' (P + R) s q =
+      sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s q +
+        sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' R s q :=
+  LinearMap.rangeClosureExtension_add (exists_norm_sectionChartReading_apply_le hP hψ hρψ hq)
+    (exists_norm_sectionChartReading_apply_le hR hψ hρψ hq')
+
+section FrameCoefficients
+
+variable {α β : Type*} [Fintype α] [Fintype β]
+  {c : α → OpenPartialHomeomorph M (CoordinateSpace n)}
+  {hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
+  {φ₀ : ∀ i, 𝓓(⟨(c i).target, (c i).open_target⟩, ℝ)}
+  {c' : β → OpenPartialHomeomorph M (CoordinateSpace n)}
+  {hc' : ∀ j, c' j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
+  {φ₁ : ∀ j, 𝓓(⟨(c' j).target, (c' j).open_target⟩, ℝ)}
+
+/-! ### Frame coefficients and frame sections on Sobolev spaces -/
+
+variable (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+  (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
+  (hφ₀ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (φ₀ i) 1 x = 1)
+  (hφ₁ : ∀ x, ∑ j, (c' j).cutoffPullback (hc' j) (φ₁ j) 1 x = 1)
+
+end FrameCoefficients
+
+variable (he ψ t ρ hρ b)
+
+/-- **Independence of the charts, frames and cutoffs.** The Sobolev spaces `H^s(M; E)` of two
+families of chart and frame data for `E`, whose chart cutoffs add up to `1` and whose frame
+cutoffs equal `1` over the chart cutoffs, are isomorphic Banach spaces, through the isomorphism
+that is the identity on smooth sections (`LinearMap.rangeClosureCongr_toRangeClosure`). The
+estimates both ways are the Sobolev estimate for the identity, a pseudodifferential operator of
+order `0`. -/
+abbrev sectionChartSobolevSpaceCongr {ν' μ' : Type*} [Fintype ν'] [Fintype μ']
+    {e' : ν' → OpenPartialHomeomorph M (CoordinateSpace n)}
+    (he' : ∀ j, e' j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
+    (φ : ∀ j, 𝓓(⟨(e' j).target, (e' j).open_target⟩, ℝ)) (t' : ν' → Trivialization V (π V E))
+    [∀ j, MemTrivializationAtlas (t' j)] (χ : ν' → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
+    (hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet) (b' : Module.Basis μ' ℂ V)
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
+    (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
+    (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1) (s : ℝ) :
+    sectionChartSobolevSpace he ψ t ρ hρ b s ≃L[ℂ] sectionChartSobolevSpace he' φ t' χ hχ b' s :=
+  (sectionChartReading he ψ t ρ hρ b s).rangeClosureCongr (sectionChartReading he' φ t' χ hχ b' s)
+    (by
+      simpa using exists_norm_sectionChartReading_apply_le (he' := he') (φ := φ) (b' := b')
+        id_mem_sectionClassicalPseudodifferentialOperators hψ hρψ (sub_zero s).ge)
+    (by
+      simpa using exists_norm_sectionChartReading_apply_le (he' := he) (φ := ψ) (b' := b)
+        id_mem_sectionClassicalPseudodifferentialOperators hφ hχφ (sub_zero s).ge)
+
+variable {he ψ t ρ hρ b} in
+/-- **The extension of an operator does not depend on the chart and frame data.** Let
+`P : Γ(E) → Γ(F)` satisfy an a priori estimate `‖P u‖_{H^q} ≤ C ‖u‖_{H^s}` in the chart readings
+of the data `(eᵢ, ψᵢ, tᵢ, ρᵢ, b)` for `E` and `(e'ⱼ, φⱼ, t'ⱼ, χⱼ, b')` for `F`. Its extension
+between the Sobolev spaces of two other such data is its extension between those of the first
+ones, transported along the isomorphisms `TauCeti.sectionChartSobolevSpaceCongr`. -/
+theorem sectionChartSobolevExtension_eq_sectionChartSobolevSpaceCongr_comp
+    {κ₂ ι₂ ν₂ μ₂ : Type*} [Fintype κ₂] [Fintype ι₂] [Fintype ν₂] [Fintype μ₂]
+    {e₂ : κ₂ → OpenPartialHomeomorph M (CoordinateSpace n)}
+    {he₂ : ∀ i, e₂ i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
+    {ψ₂ : ∀ i, 𝓓(⟨(e₂ i).target, (e₂ i).open_target⟩, ℝ)} {t₂ : κ₂ → Trivialization V (π V E)}
+    [∀ i, MemTrivializationAtlas (t₂ i)] {ρ₂ : κ₂ → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
+    {hρ₂ : ∀ i, tsupport (ρ₂ i) ⊆ (t₂ i).baseSet} {b₂ : Module.Basis ι₂ ℂ V}
+    {e₂' : ν₂ → OpenPartialHomeomorph M (CoordinateSpace n)}
+    {he₂' : ∀ j, e₂' j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M}
+    {φ₂ : ∀ j, 𝓓(⟨(e₂' j).target, (e₂' j).open_target⟩, ℝ)}
+    {t₂' : ν₂ → Trivialization W (π W F)} [∀ j, MemTrivializationAtlas (t₂' j)]
+    {χ₂ : ν₂ → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
+    {hχ₂ : ∀ j, tsupport (χ₂ j) ⊆ (t₂' j).baseSet} {b₂' : Module.Basis μ₂ ℂ W}
+    (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
+    (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
+    (hψ₂ : ∀ x, ∑ i, (e₂ i).cutoffPullback (he₂ i) (ψ₂ i) 1 x = 1)
+    (hρψ₂ : ∀ i, ∀ y ∈ tsupport (ψ₂ i), ρ₂ i ((e₂ i).symm y) = 1)
+    (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
+    (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1)
+    (hφ₂ : ∀ x, ∑ j, (e₂' j).cutoffPullback (he₂' j) (φ₂ j) 1 x = 1)
+    (hχφ₂ : ∀ j, ∀ y ∈ tsupport (φ₂ j), χ₂ j ((e₂' j).symm y) = 1)
+    (hP : ∃ C, ∀ u, ‖sectionChartReading he' φ t' χ hχ b' q (P u)‖ ≤
+      C * ‖sectionChartReading he ψ t ρ hρ b s u‖) :
+    sectionChartSobolevExtension he₂ ψ₂ t₂ ρ₂ hρ₂ b₂ he₂' φ₂ t₂' χ₂ hχ₂ b₂' P s q =
+      (sectionChartSobolevSpaceCongr he' φ t' χ hχ b' he₂' φ₂ t₂' χ₂ hχ₂ b₂' hφ hχφ hφ₂ hχφ₂ q :
+          _ →L[ℂ] _) ∘L
+        sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s q ∘L
+          ((sectionChartSobolevSpaceCongr he ψ t ρ hρ b he₂ ψ₂ t₂ ρ₂ hρ₂ b₂ hψ hρψ hψ₂ hρψ₂
+            s).symm : _ →L[ℂ] _) :=
+  LinearMap.rangeClosureExtension_eq _ fun u ↦ by
+    simp [LinearMap.rangeClosureExtension_toRangeClosure hP]
+
+/-! ### Reading in a chart and a frame -/
+
+section ChartReading
+
+variable {c : OpenPartialHomeomorph M (CoordinateSpace n)}
+  (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
+  (θ : 𝓓(⟨c.target, c.open_target⟩, ℝ)) (t₀ : Trivialization V (π V E))
+  [MemTrivializationAtlas t₀] (ρ₀ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
+  (hρ₀ : tsupport ρ₀ ⊆ t₀.baseSet) (ℓ : V →L[ℂ] ℂ)
+
+end ChartReading
+
+end Extension
+
+end TauCeti

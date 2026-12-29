@@ -3,9 +3,9 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
--- Modified copy of TauCeti/Geometry/Manifold/ModelWithCorners/RestrictScalars/Tangent/CoordChange.lean from
+-- Copy of TauCeti/Geometry/Manifold/ModelWithCorners/RestrictScalars/Tangent/CoordChange.lean from
 -- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
--- Unused declarations were removed and imports adjusted; see vendor/README.md.
+-- The file is unchanged apart from this notice; see vendor/README.md.
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
@@ -72,6 +72,15 @@ theorem tangentCoordChange_restrictScalars {x y z : M}
   simp only [extChartAt_restrictScalars, coe_restrictScalars, I.range_eq_univ,
     hasFDerivWithinAt_univ] at h₁ h₂
   exact h₂.unique ((TauCeti.hasFDerivAtFilter_restrictScalars_iff 𝕜).2 h₁)
+
+/-- On the overlap of the charts at `x` and `y`, the tangent coordinate change for the scalar
+restriction `I.restrictScalars 𝕜` of a boundaryless model `I` over `𝕜'` is `𝕜'`-linear. -/
+theorem tangentCoordChange_smul {x y z : M}
+    (h : z ∈ (chartAt H x).source ∩ (chartAt H y).source) (c : 𝕜') (w : E) :
+    tangentCoordChange (I.restrictScalars 𝕜) x y z (c • w) =
+      c • tangentCoordChange (I.restrictScalars 𝕜) x y z w := by
+  rw [I.tangentCoordChange_restrictScalars 𝕜 h, ContinuousLinearMap.coe_restrictScalars',
+    map_smul]
 
 end ModelWithCorners
 

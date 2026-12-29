@@ -42,6 +42,22 @@ def chartedSpaceComp (e : OpenPartialHomeomorph H H') (he : e.source = univ) (M 
   letI := e.singletonChartedSpace he
   ChartedSpace.comp H' H M
 
+/-- The chart of `e.chartedSpaceComp he M` at `x` is the chart of `M` at `x` followed by `e`. -/
+theorem chartAt_chartedSpaceComp (e : OpenPartialHomeomorph H H') (he : e.source = univ)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] (x : M) :
+    @chartAt H' _ M _ (e.chartedSpaceComp he M) x = chartAt H x ≫ₕ e := by
+  rw [chartedSpaceComp, chartAt_comp, singletonChartedSpace_chartAt_eq]
+
+/-- The atlas of `e.chartedSpaceComp he M` consists of the charts of `M` followed by `e`. -/
+theorem atlas_chartedSpaceComp (e : OpenPartialHomeomorph H H') (he : e.source = univ)
+    (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
+    @atlas H' _ M _ (e.chartedSpaceComp he M) = (· ≫ₕ e) '' atlas H M := by
+  rw [chartedSpaceComp]
+  -- `ChartedSpace.comp` stores its atlas as `image2 trans (atlas H M) (atlas H' H)`, and the
+  -- atlas of the single chart `e` is that chart alone; both are fields, not rewrite targets.
+  change image2 OpenPartialHomeomorph.trans (atlas H M) {e} = _
+  exact image2_singleton_right
+
 end OpenPartialHomeomorph
 
 namespace Homeomorph
@@ -53,5 +69,11 @@ the single chart `Φ`. -/
 def chartedSpaceComp (Φ : H ≃ₜ H') (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
     ChartedSpace H' M :=
   Φ.toOpenPartialHomeomorph.chartedSpaceComp (by simp) M
+
+/-- The charts `Φ.chartedSpaceComp M` are the change of model along the open partial
+homeomorphism `Φ.toOpenPartialHomeomorph`, which is defined on all of `H`. -/
+theorem chartedSpaceComp_def (Φ : H ≃ₜ H') (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
+    Φ.chartedSpaceComp M = Φ.toOpenPartialHomeomorph.chartedSpaceComp (by simp) M := by
+  rw [chartedSpaceComp]
 
 end Homeomorph

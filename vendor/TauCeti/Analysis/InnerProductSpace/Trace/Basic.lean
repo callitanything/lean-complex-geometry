@@ -12,9 +12,10 @@ public import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import TauCeti.Analysis.InnerProductSpace.Nondegenerate
+import TauCeti.LinearAlgebra.BilinearForm.Dual.Basis
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.LinearAlgebra.Trace
 
 /-!
 # Metric trace of a bilinear map

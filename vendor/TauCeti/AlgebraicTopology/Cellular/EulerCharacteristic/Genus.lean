@@ -17,6 +17,8 @@ public import Mathlib.Topology.Algebra.Projectivization
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Product
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 public import TauCeti.Data.Fin.Basic
+public import TauCeti.Data.Fin.Tuple.Basic
+public import TauCeti.Geometry.Sphere.Connected
 public import TauCeti.Topology.Algebra.ConstMulAction
 public import TauCeti.Topology.CWComplex.Classical.Image
 public import TauCeti.Topology.CWComplex.Comparison

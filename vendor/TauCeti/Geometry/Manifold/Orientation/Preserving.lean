@@ -13,8 +13,7 @@ public import TauCeti.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Trace
+import TauCeti.Topology.Algebra.Module.Determinant
 
 /-!
 # Orientation behavior of manifold maps
@@ -119,6 +118,39 @@ theorem isOrientationPreservingAt_iff_of_coe_eq [IsManifold I 1 M] [IsManifold I
   · intro h
     exact ⟨e, he, h⟩
 
+/-- An orientation-preserving map has an invertible manifold derivative. -/
+theorem IsOrientationPreservingAt.isInvertible_mfderiv [IsManifold I 1 M]
+    [IsManifold I' 1 M'] {o : Manifold.Orientation I M ι} {o' : Manifold.Orientation I' M' ι}
+    {f : M → M'} {x : M} (h : IsOrientationPreservingAt o o' f x) :
+    (mfderiv I I' f x).IsInvertible := by
+  obtain ⟨e, he, _⟩ := h
+  exact ⟨e, he⟩
+
+/-- A differentiable map `f` preserves orientations at `x` when `g ∘ f` does and `g` preserves
+orientations at `f x`. -/
+theorem IsOrientationPreservingAt.of_comp [IsManifold I 1 M] [IsManifold I' 1 M']
+    [IsManifold I'' 1 M''] {o : Manifold.Orientation I M ι}
+    {o' : Manifold.Orientation I' M' ι} {o'' : Manifold.Orientation I'' M'' ι}
+    {f : M → M'} {g : M' → M''} {x : M}
+    (hgg : IsOrientationPreservingAt o' o'' g (f x))
+    (hgf : IsOrientationPreservingAt o o'' (g ∘ f) x) (hf : MDifferentiableAt I I' f x) :
+    IsOrientationPreservingAt o o' f x := by
+  obtain ⟨e, he, h⟩ := hgf
+  obtain ⟨e', he', h'⟩ := hgg
+  refine ⟨e.trans e'.symm, ?_, ?_⟩
+  · -- `e' ∘ mfderiv f x = mfderiv (g ∘ f) x = e`, so `mfderiv f x = e'⁻¹ ∘ e`.
+    have hcomp : (e' : TangentSpace I' (f x) →L[ℝ] TangentSpace I'' (g (f x))).comp
+        (mfderiv I I' f x) = (e : TangentSpace I x →L[ℝ] TangentSpace I'' ((g ∘ f) x)) := by
+      rw [he', he, mfderiv_comp x (mdifferentiableAt_of_isInvertible_mfderiv ⟨e', he'⟩) hf]
+    ext v
+    have hv := congrArg (fun L ↦ L v) hcomp
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe] at hv
+    simp [← hv]
+  · rw [ContinuousLinearEquiv.trans_toLinearEquiv, _root_.Orientation.map_trans, h,
+      Function.comp_apply, ← h',
+      ContinuousLinearEquiv.toLinearEquiv_symm, ← _root_.Orientation.map_symm,
+      Equiv.symm_apply_apply]
+
 section RealLine
 
 variable {N N' : Type*} [TopologicalSpace N] [ChartedSpace ℝ N] [IsManifold 𝓘(ℝ) 1 N]
@@ -146,6 +178,88 @@ variable {E E' H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fin
   [IsManifold J 1 N] {k : ℕ}
 
 open Set
+
+/-- If `f` preserves the orientations of two lifts whose model orientations correspond under a
+continuous linear equivalence `C : E ≃ E'` of the model spaces, then the chart signs of the lifts
+compensate the sign of the coordinate Jacobian of `f` between any two preferred charts, read in
+`E` through `C`. -/
+theorem signAt_mul_signAt_mul_det_pos
+    (l : OrientationLift I M (Fin k)) (l' : OrientationLift J N (Fin k)) (C : E ≃L[ℝ] E')
+    (hl : l'.modelOrientation =
+      _root_.Orientation.map (Fin k) C.toLinearEquiv l.modelOrientation)
+    {f : M → N} {x : M}
+    (ho : Manifold.Orientation.IsOrientationPreservingAt (Manifold.Orientation.mk l)
+      (Manifold.Orientation.mk l') f x)
+    {β : M} {α : N} (hx : x ∈ (chartAt H β).source) (hfx : f x ∈ (chartAt H' α).source) :
+    0 < (l.signAt β x : ℝ) * (l'.signAt α (f x) : ℝ) *
+      ((C.symm : E' →L[ℝ] E) ∘L fderivWithin ℝ (extChartAt J α ∘ f ∘ (extChartAt I β).symm)
+        (range I) (extChartAt I β x)).det := by
+  obtain ⟨e, he, hp⟩ := (Manifold.Orientation.isOrientationPreservingAt_iff _ _ _ _).mp ho
+  rw [Manifold.Orientation.orientationAt_mk, Manifold.Orientation.orientationAt_mk] at hp
+  -- The tangent spaces are the model spaces `E` and `E'`; restate `hp` there, where the tangent
+  -- orientations can be rewritten to the signed model orientations they equal.
+  obtain ⟨A, hA⟩ : ∃ A : E ≃ₗ[ℝ] E', A = e.toLinearEquiv := ⟨_, rfl⟩
+  replace hp : _root_.Orientation.map (Fin k) A
+      (l.orientationAt x : _root_.Orientation ℝ E (Fin k)) =
+        (l'.orientationAt (f x) : _root_.Orientation ℝ E' (Fin k)) := by
+    subst hA
+    exact hp
+  rw [orientationAt_eq, orientationAt_eq, chartOrientation_eq_ite, chartOrientation_eq_ite, hl,
+    ← _root_.Orientation.intCast_units_smul_eq_ite,
+    ← _root_.Orientation.intCast_units_smul_eq_ite] at hp
+  have h₁ := (_root_.Orientation.map_units_smul_eq_units_smul_map_iff_det_mul_pos
+    l.modelOrientation A C.toLinearEquiv _ _ l.card_eq).mp hp
+  have h₂ := l.compatible β x x hx (mem_chart_source H x)
+  have h₃ := l'.compatible (f x) α (f x) (mem_chart_source H' (f x)) hfx
+  rw [← tangentCoordChange_def] at h₂ h₃
+  -- The tangent spaces at `x` and `f x` are the model spaces, so the manifold derivative of `f`
+  -- is a map `D : E → E'`, which composes with the tangent coordinate changes.
+  obtain ⟨D, hD₀⟩ : ∃ D : E →L[ℝ] E', D = mfderiv I J f x := ⟨_, rfl⟩
+  -- If `f` is not differentiable at `x`, then `D = 0` is an equivalence, so `E` is trivial and
+  -- every map out of `E` is zero; otherwise `f` is continuous at `x`.
+  have hD : fderivWithin ℝ (extChartAt J α ∘ f ∘ (extChartAt I β).symm) (range I)
+      (extChartAt I β x) = tangentCoordChange J (f x) α (f x) ∘L D ∘L
+        tangentCoordChange I β x x := by
+    by_cases hd : MDifferentiableAt I J f x
+    · subst hD₀
+      exact hd.continuousAt.fderivWithin_extChartAt_comp_extChartAt_symm
+        (by simpa only [extChartAt_source] using hx) (by simpa only [extChartAt_source] using hfx)
+    · have hsub : Subsingleton E := by
+        refine ⟨fun v w ↦ ?_⟩
+        have h0 : (e : TangentSpace I x →L[ℝ] TangentSpace J (f x)) = 0 :=
+          he.trans (mfderiv_zero_of_not_mdifferentiableAt hd)
+        exact sub_eq_zero.1 (e.injective
+          ((DFunLike.congr_fun h0 (v - w)).trans (map_zero e).symm))
+      ext v
+      rw [Subsingleton.elim v 0]
+      simp
+  -- `e` is the derivative `D`, read as a linear equivalence of the model spaces; this is `rfl`
+  -- because `TangentSpace I x` and `TangentSpace J (f x)` are by definition `E` and `E'`.
+  have hDA : (D : E →ₗ[ℝ] E') = A := by
+    subst hD₀ hA
+    rw [← he]
+    rfl
+  have hdet : ((C.symm : E' →L[ℝ] E) ∘L D).det =
+      LinearMap.det (A.trans C.toLinearEquiv.symm).toLinearMap := by
+    rw [ContinuousLinearMap.det, ContinuousLinearMap.toLinearMap_comp, hDA, LinearEquiv.coe_trans,
+      ← ContinuousLinearEquiv.toLinearEquiv_symm,
+      ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
+  rw [hD, C.det_symm_comp_comp_comp, hdet, signAt_of_mem _ hx, signAt_of_mem _ hfx]
+  simp only [Units.coe_map] at h₁
+  -- Multiply the three positive quantities; the signs at `x` and at `f x` appear squared.
+  have ha := Int.isUnit_mul_self (l.sign x ⟨x, mem_chart_source H x⟩).isUnit
+  have hc := Int.isUnit_mul_self (l'.sign (f x) ⟨f x, mem_chart_source H' (f x)⟩).isUnit
+  generalize (l.sign x ⟨x, mem_chart_source H x⟩ : ℤ) = a at h₁ h₂ ha
+  generalize (l'.sign (f x) ⟨f x, mem_chart_source H' (f x)⟩ : ℤ) = c at h₁ h₃ hc
+  have ha' : (a : ℝ) * a = 1 := by exact_mod_cast ha
+  have hc' : (c : ℝ) * c = 1 := by exact_mod_cast hc
+  have hprod := mul_pos (mul_pos h₁ h₂) h₃
+  convert hprod using 1
+  linear_combination
+    (-((l.sign β ⟨x, hx⟩ : ℤ) : ℝ) * (l'.sign α ⟨f x, hfx⟩ : ℤ) *
+      (tangentCoordChange J (f x) α (f x)).det *
+      LinearMap.det (A.trans C.toLinearEquiv.symm).toLinearMap *
+      (tangentCoordChange I β x x).det) * ((c : ℝ) * c * ha' + hc')
 
 end TauCeti.Manifold.OrientationLift
 

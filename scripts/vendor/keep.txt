@@ -21,3 +21,12 @@ decl TauCeti.Analysis.Contour.Cycle.Basic TauCeti.Contour.AbsolutelyContinuousCl
 decl TauCeti.Analysis.Complex.RiemannSurface.Degree TauCeti.RiemannSurface.FiniteHolomorphicMap.instCoeFunForall
 decl TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic TauCeti.holomorphicStructureSheaf.instCoeFunCarrierObjOppositeOpensCarrierOfCommRingCatObjFunctorIsSheafGrothendieckTopologyForallSubtypeMemUnopComplex
 decl TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Basic TauCeti.holomorphicSectionSheaf.instCoeFunCarrierComplexObjOppositeOpensCarrierOfModuleCatObjFunctorIsSheafGrothendieckTopologyForallValMemUnop
+# Retained statements apply pointwise and smooth almost complex structures to vectors.
+decl TauCeti.Geometry.Symplectic.AlmostComplex TauCeti.AlmostComplexStructure.instCoeFunForall
+decl TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic TauCeti.SmoothAlmostComplexStructure.instCoeFunForallForallTangentSpaceReal
+# Section representatives are evaluated on the base before reduction to their underlying functions.
+decl TauCeti.MeasureTheory.Function.LpSection.Basic TauCeti.LpSection.instCoeFunForall
+decl TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution TauCeti.BundleTest.instCoeFunForall
+# The Whitney formula uses the underlying real bundles in the local proof of the product identity.
+decl TauCeti.Topology.VectorBundle.Orientation.Complex.Whitney TauCeti.vectorBundleReal_whitney₁
+decl TauCeti.Topology.VectorBundle.Orientation.Complex.Whitney TauCeti.vectorBundleReal_whitney₂

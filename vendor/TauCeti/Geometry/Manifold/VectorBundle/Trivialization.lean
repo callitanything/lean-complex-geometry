@@ -194,6 +194,30 @@ theorem contMDiffOn_section_symm {U : Set B} (hUe : U ⊆ e.baseSet) {u : B → 
   (e.contMDiffOn_iff (fun _ hx ↦ e.mem_source.mpr (hUe hx))).mpr
     ⟨contMDiffOn_id, hu.congr fun x hx ↦ by rw [e.apply_mk_symm (hUe hx)]⟩
 
+/-- A `C^n` family of model-fibre vectors, read through the linear inverse of an atlas
+trivialization, is a `C^n` section on any subset of its base set. -/
+theorem contMDiffOn_section_symmL {U : Set B} (hUe : U ⊆ e.baseSet)
+    {u : B → F} (hu : ContMDiffOn IB 𝓘(𝕜, F) n u U) :
+    ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (e.symmL 𝕜 x (u x))) U :=
+  (e.contMDiffOn_section_symm hUe hu).congr fun x hx ↦ by
+    rw [e.symmL_apply (hUe hx)]
+
+/-- **A `C^n` family of vectors of the model fibre supported in the base set of a trivialization is
+a global `C^n` section.** If the topological support of `u` lies in the base set of an atlas
+trivialization `e`, the section `x ↦ e.symmL 𝕜 x (u x)`, which vanishes off the base set, is
+`C^n` on all of `B`. -/
+theorem contMDiff_section_symmL {u : B → F} (hu : ContMDiff IB 𝓘(𝕜, F) n u)
+    (hue : tsupport u ⊆ e.baseSet) :
+    ContMDiff IB (IB.prod 𝓘(𝕜, F)) n fun x ↦ TotalSpace.mk' F x (e.symmL 𝕜 x (u x)) := by
+  refine contMDiff_of_locally_contMDiffOn fun x ↦ ?_
+  by_cases hx : x ∈ e.baseSet
+  · refine ⟨e.baseSet, e.open_baseSet, hx, ?_⟩
+    exact e.contMDiffOn_section_symmL subset_rfl hu.contMDiffOn
+  · -- Off the support of `u` the section is the zero section.
+    refine ⟨(tsupport u)ᶜ, (isClosed_tsupport u).isOpen_compl, fun h ↦ hx (hue h), ?_⟩
+    refine (Bundle.contMDiff_zeroSection 𝕜 E).contMDiffOn.congr fun y hy ↦ ?_
+    rw [image_eq_zero_of_notMem_tsupport hy, map_zero, zeroSection]
+
 end Bundle.Trivialization
 
 namespace TauCeti.Manifold
@@ -247,6 +271,21 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁]
   (F₂ : Type*) [TopologicalSpace F₂] (E₂ : M → Type*) [TopologicalSpace (TotalSpace F₂ E₂)]
   [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
+
+/-- **A chart over which two bundles are trivial.** At every point `x` of `M` there is a chart of
+the maximal `C^n` atlas whose source contains `x` and lies in the base sets of the preferred
+trivializations at `x` of two fibre bundles over `M`: restrict the preferred chart at `x` to the
+intersection of these base sets. -/
+theorem exists_mem_maximalAtlas_source_subset_baseSet (x : M) :
+    ∃ e ∈ IsManifold.maximalAtlas I n M, x ∈ e.source ∧
+      e.source ⊆ (trivializationAt F₁ E₁ x).baseSet ∧
+        e.source ⊆ (trivializationAt F₂ E₂ x).baseSet := by
+  have hopen :=
+    (trivializationAt F₁ E₁ x).open_baseSet.inter (trivializationAt F₂ E₂ x).open_baseSet
+  refine ⟨_, restr_mem_maximalAtlas _ (IsManifold.chart_mem_maximalAtlas x) hopen, ?_⟩
+  rw [OpenPartialHomeomorph.restr_source' _ _ hopen]
+  exact ⟨⟨mem_chart_source H x, FiberBundle.mem_baseSet_trivializationAt' x,
+    FiberBundle.mem_baseSet_trivializationAt' x⟩, fun _ hy ↦ hy.2.1, fun _ hy ↦ hy.2.2⟩
 
 end TauCeti
 

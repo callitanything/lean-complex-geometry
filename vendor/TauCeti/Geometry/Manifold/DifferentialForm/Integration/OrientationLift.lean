@@ -53,6 +53,16 @@ theorem chartIntegral_eq_integral (l : OrientationLift I M (Fin k))
   exact φ.integral_signedInChartAt_basis_eq l.modelOrientation _ b α (fun x ↦ l.signAt α x)
 
 omit [IsManifold I 1 M] in
+/-- Reversing the actual manifold orientation reverses the lift's chart integral. -/
+theorem chartIntegral_neg (l : OrientationLift I M (Fin k))
+    (φ : TauCeti.RoughForm I M ℝ k) (α : M) :
+    (-l).chartIntegral φ α = -l.chartIntegral φ α := by
+  let b := Module.finBasisOfFinrankEq ℝ E (by simpa using l.card_eq.symm)
+  rw [chartIntegral_eq_integral (-l) φ b α, chartIntegral_eq_integral l φ b α]
+  simp only [neg_signAt, neg_modelOrientation, _root_.Orientation.signBasis_neg]
+  simp
+
+omit [IsManifold I 1 M] in
 /-- Simultaneous reversal of the model orientation and source signs preserves the actual
 chart integral, so the functional depends only on the manifold orientation. -/
 theorem chartIntegral_flip (l : OrientationLift I M (Fin k))

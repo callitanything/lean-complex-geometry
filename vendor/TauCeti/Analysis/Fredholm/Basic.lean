@@ -105,7 +105,38 @@ section CompEquiv
 
 variable {T : E →L[𝕜] F}
 
+/-- Postcomposing a Fredholm operator with a continuous linear equivalence yields a Fredholm
+operator.
+
+Unlike `ContinuousLinearMap.isFredholm_equiv_comp`, this implication does not require a complete
+scalar field, continuous module operations, or Hausdorff spaces. -/
+lemma IsFredholm.equiv_comp (hT : IsFredholm T) (e : F ≃L[𝕜] G) :
+    IsFredholm ((e : F →L[𝕜] G).comp T) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · -- Expose function composition so the homeomorphism strictness lemma applies.
+    change Topology.IsStrictMap (fun x ↦ e (T x))
+    exact e.toHomeomorph.comp_isStrictMap_iff.mpr hT.isStrictMap
+  · rw [toLinearMap_comp, LinearMap.range_comp]
+    simpa [Submodule.map_coe] using e.isClosed_image.2 hT.isClosed_range
+  · rw [toLinearMap_comp,
+      ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap, LinearEquiv.ker_comp]
+    exact hT.finite_ker
+  · rw [toLinearMap_comp,
+      ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap, LinearMap.range_comp]
+    have := hT.finite_coker
+    exact (Submodule.Quotient.equiv _ _ e.toLinearEquiv rfl).finiteDimensional
+  · rw [toLinearMap_comp,
+      ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap, LinearEquiv.ker_comp]
+    exact hT.closedComplemented_ker
+
 end CompEquiv
+
+/-- The index of a composition of Fredholm operators is the sum of their indices. This is
+Mathlib's `ContinuousLinearMap.IsFredholm.index_comp`, stated for `ContinuousLinearMap.index`
+rather than for the index of the underlying linear maps. -/
+lemma index_comp {S : F →L[𝕜] G} {T : E →L[𝕜] F} (hS : IsFredholm S) (hT : IsFredholm T) :
+    (S ∘L T).index = S.index + T.index := by
+  simpa only [index_def] using hS.index_comp hT
 
 section RestrictScalars
 

@@ -12,10 +12,8 @@ public import TauCeti.Geometry.Manifold.Flow.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.CompactSupport
 import TauCeti.Geometry.Manifold.ExtChartAt
 import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import TauCeti.Topology.PartitionOfUnity.Basic
 
 /-!
 # Complete vector fields

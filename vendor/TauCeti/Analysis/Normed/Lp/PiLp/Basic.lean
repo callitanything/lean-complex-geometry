@@ -97,6 +97,12 @@ namespace PiLp
 
 variable {ι : Type*} [Fintype ι] {p : ℝ≥0∞} {E F : ι → Type*}
 
+/-- Every finite `PiLp` vector is the sum of its coordinate `PiLp.single` vectors; compare
+`Finset.univ_sum_single`. -/
+theorem univ_sum_single [DecidableEq ι] [∀ i, AddCommGroup (E i)] (x : PiLp p E) :
+    ∑ i, single p i (x i) = x :=
+  WithLp.ofLp_injective p <| by simp [WithLp.ofLp_sum, Finset.univ_sum_single]
+
 end PiLp
 
 namespace ContinuousLinearMap
@@ -117,9 +123,48 @@ variable {p E}
 
 end SingleLI
 
+/-- For `p ≥ 1`, the `Lᵖ` norm of a vector is at most the sum of the norms of its coordinates, by
+the triangle inequality for its decomposition into coordinate vectors. -/
+theorem norm_le_sum_norm [Fact (1 ≤ p)] (x : PiLp p E) : ‖x‖ ≤ ∑ i, ‖x i‖ := by
+  classical
+  calc ‖x‖ = ‖∑ i, single p i (x i)‖ := by rw [univ_sum_single]
+    _ ≤ ∑ i, ‖single p i (x i)‖ := norm_sum_le _ _
+    _ = ∑ i, ‖x i‖ := by simp only [norm_single]
+
+/-- The sum of coordinate norms of a vector is at most `√(card ι)` times its `L²` norm. -/
+theorem sum_norm_le_sqrt_card_mul_norm (x : PiLp 2 E) :
+    ∑ i, ‖x i‖ ≤ Real.sqrt (Fintype.card ι) * ‖x‖ := by
+  simpa [PiLp.norm_eq_of_L2] using
+    Real.sum_mul_le_sqrt_mul_sqrt Finset.univ (fun _ : ι ↦ 1) (fun i ↦ ‖x i‖)
+
+/-- **Comparing norms through sums of coordinate norms.** If the coordinate norms of `f x` add up
+to at most `C` times those of `g x`, for every `x`, then for `p ≥ 1` the `Lᵖ` norm of `f x` is at
+most a constant times the `L²` norm of `g x`, uniformly in `x`: compare both norms with the sums
+of coordinate norms (`PiLp.norm_le_sum_norm`, `PiLp.sum_norm_le_sqrt_card_mul_norm`). -/
+theorem exists_norm_le_mul_norm_of_sum_norm_le [Fact (1 ≤ p)] {X κ : Type*} [Fintype κ]
+    {β : κ → Type*} [∀ j, SeminormedAddCommGroup (β j)] {f : X → PiLp p β} {g : X → PiLp 2 E}
+    {C : ℝ} (h : ∀ x, ∑ j, ‖f x j‖ ≤ C * ∑ i, ‖g x i‖) :
+    ∃ C', ∀ x, ‖f x‖ ≤ C' * ‖g x‖ := by
+  refine ⟨|C| * Real.sqrt (Fintype.card ι), fun x ↦ ?_⟩
+  calc ‖f x‖ ≤ ∑ j, ‖f x j‖ := norm_le_sum_norm _
+    _ ≤ |C| * ∑ i, ‖g x i‖ := (h x).trans (mul_le_mul_of_nonneg_right (le_abs_self C)
+        (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _))
+    _ ≤ |C| * (Real.sqrt (Fintype.card ι) * ‖g x‖) :=
+      mul_le_mul_of_nonneg_left (sum_norm_le_sqrt_card_mul_norm _) (abs_nonneg C)
+    _ = |C| * Real.sqrt (Fintype.card ι) * ‖g x‖ := (mul_assoc ..).symm
+
 section Constant
 
 variable [Fact (1 ≤ p)] {E F : Type*} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
+
+/-- A linear combination `∑ i, s i • v i` whose coefficients are the coordinates of a vector `s`
+of `Lᵖ`, `p ≥ 1`, has norm at most `‖s‖ * ∑ i, ‖v i‖`. -/
+theorem norm_sum_smul_le {𝕜 : Type*} [SeminormedAddCommGroup 𝕜] [SMulZeroClass 𝕜 F]
+    [IsBoundedSMul 𝕜 F] (s : PiLp p fun _ : ι ↦ 𝕜) (v : ι → F) :
+    ‖∑ i, s i • v i‖ ≤ ‖s‖ * ∑ i, ‖v i‖ := by
+  rw [Finset.mul_sum]
+  exact (norm_sum_le _ _).trans <| Finset.sum_le_sum fun i _ ↦
+    (norm_smul_le _ _).trans <| mul_le_mul_of_nonneg_right (norm_apply_le s i) (norm_nonneg _)
 
 end Constant
 
@@ -222,6 +267,23 @@ variable {𝕜 ι : Type*} {E F G : ι → Type*} (p : ℝ≥0∞) [Semiring �
 variable [∀ i, AddCommGroup (E i)] [∀ i, TopologicalSpace (E i)] [∀ i, Module 𝕜 (E i)]
 variable [∀ i, AddCommGroup (F i)] [∀ i, TopologicalSpace (F i)] [∀ i, Module 𝕜 (F i)]
 variable [∀ i, AddCommGroup (G i)] [∀ i, TopologicalSpace (G i)] [∀ i, Module 𝕜 (G i)]
+
+/-- The block-diagonal operator `x ↦ (T i (x i))ᵢ` between the `Lᵖ` products of two families of
+topological modules. For `p = 2` and Hilbert spaces this is the orthogonal direct sum of the
+operators `T i` on finite Hilbert sums. -/
+noncomputable def piMap (T : ∀ i, E i →L[𝕜] F i) : PiLp p E →L[𝕜] PiLp p F :=
+  (PiLp.continuousLinearEquiv p 𝕜 E).symm.arrowCongrEquiv (PiLp.continuousLinearEquiv p 𝕜 F).symm
+    (ContinuousLinearMap.piMap T)
+
+@[simp]
+theorem piMap_apply (T : ∀ i, E i →L[𝕜] F i) (x : PiLp p E) (i : ι) :
+    piMap p T x i = T i (x i) :=
+  (rfl)
+
+/-- A block-diagonal operator with injective blocks is injective. -/
+theorem piMap_injective {T : ∀ i, E i →L[𝕜] F i} (hT : ∀ i, Function.Injective (T i)) :
+    Function.Injective (piMap p T) := fun _ _ h ↦
+  WithLp.ofLp_injective p (Function.Injective.piMap hT (congrArg WithLp.ofLp h))
 
 end PiLp
 

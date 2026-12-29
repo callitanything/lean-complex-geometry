@@ -84,6 +84,25 @@ variable {N : Type*}
 /-- The centre of the cube `I^N`, all of whose coordinates are `1 / 2`. -/
 def cubeCenter : I^N := fun _ => ⟨1 / 2, by norm_num, by norm_num⟩
 
+/-- Radial rescaling of a cube point about the centre by a factor `s`, clamped back into the
+cube so that it is total and jointly continuous. It agrees with the honest rescaling whenever
+the rescaled point still lies in the cube; see `TauCeti.cubeScale_apply_coe`. -/
+def cubeScale (s : ℝ) (z : I^N) : I^N :=
+  fun i => Set.projIcc (0 : ℝ) 1 zero_le_one (1 / 2 + ((z i : ℝ) - 1 / 2) * s)
+
+theorem continuous_cubeScale : Continuous fun p : ℝ × (I^N) => cubeScale p.1 p.2 :=
+  continuous_pi fun _ => continuous_projIcc.comp' (by fun_prop)
+
+@[simp]
+theorem cubeScale_one (z : I^N) : cubeScale 1 z = z := by
+  funext i
+  apply Subtype.ext
+  have h0 := (z i).property.1
+  have h1 := (z i).property.2
+  simp only [cubeScale]
+  rw [Set.coe_projIcc, max_eq_right (by simp; linarith), min_eq_right (by linarith)]
+  ring
+
 /-! ### Contracting the open box -/
 
 /-! ### The `sup` radius -/
@@ -98,6 +117,9 @@ theorem cubeRadius_def (z : I^N) : cubeRadius z = 2 * dist z (cubeCenter : I^N) 
   unfold cubeRadius
   rfl
 
+theorem continuous_cubeRadius : Continuous (cubeRadius : (I^N) → ℝ) := by
+  unfold cubeRadius; fun_prop
+
 theorem cubeRadius_nonneg (z : I^N) : 0 ≤ cubeRadius z := by
   rw [cubeRadius_def]; positivity
 
@@ -105,6 +127,12 @@ omit [Fintype N] in
 theorem dist_apply_cubeCenter (z : I^N) (i : N) :
     dist (z i) ((cubeCenter : I^N) i) = |(z i : ℝ) - 1 / 2| := by
   rw [Subtype.dist_eq, Real.dist_eq]; rfl
+
+theorem abs_sub_half_le_cubeRadius (z : I^N) (i : N) :
+    |(z i : ℝ) - 1 / 2| ≤ cubeRadius z / 2 := by
+  rw [cubeRadius_def, ← dist_apply_cubeCenter]
+  have := dist_le_pi_dist z (cubeCenter : I^N) i
+  linarith
 
 theorem cubeRadius_le_one (z : I^N) : cubeRadius z ≤ 1 := by
   have h_one : (1 : ℝ) = 2 * (1 / 2) := by norm_num
@@ -146,6 +174,48 @@ theorem cubeRadius_eq_one_iff (z : I^N) : cubeRadius z = 1 ↔ z ∈ Cube.bounda
     refine le_trans ?_ (dist_le_pi_dist z (cubeCenter : I^N) i)
     rw [dist_apply_cubeCenter]
     rcases hi with hi | hi <;> rw [hi] <;> norm_num
+
+/-- Radial rescaling is honest, that is, the clamping in `TauCeti.cubeScale` is inactive, as
+soon as the rescaled radius still fits inside the cube. -/
+theorem cubeScale_apply_coe {s : ℝ} (hs : 0 ≤ s) {z : I^N} (h : s * cubeRadius z ≤ 1) (i : N) :
+    ((cubeScale s z i : I) : ℝ) = 1 / 2 + ((z i : ℝ) - 1 / 2) * s := by
+  have hb := abs_sub_half_le_cubeRadius z i
+  have habs : |((z i : ℝ) - 1 / 2) * s| ≤ 1 / 2 := by
+    rw [abs_mul, abs_of_nonneg hs]
+    nlinarith [abs_nonneg ((z i : ℝ) - 1 / 2)]
+  rw [abs_le] at habs
+  simp only [cubeScale]
+  rw [Set.coe_projIcc, max_eq_right (by simp; linarith), min_eq_right (by linarith)]
+
+/-- Rescaling radially by `s` multiplies the radius by `s`, provided the rescaled point still
+fits in the cube. -/
+theorem cubeRadius_cubeScale {s : ℝ} (hs : 0 ≤ s) {z : I^N} (h : s * cubeRadius z ≤ 1) :
+    cubeRadius (cubeScale s z) = s * cubeRadius z := by
+  have key : ∀ i : N, |((cubeScale s z i : I) : ℝ) - 1 / 2| = s * |(z i : ℝ) - 1 / 2| := by
+    intro i
+    have h_sub : (1 : ℝ) / 2 + ((z i : ℝ) - 1 / 2) * s - 1 / 2 =
+        ((z i : ℝ) - 1 / 2) * s := by ring
+    rw [cubeScale_apply_coe hs h i, h_sub, abs_mul, abs_of_nonneg hs, mul_comm]
+  have hr := cubeRadius_nonneg z
+  refine le_antisymm ?_ ?_
+  · have h_mul : s * cubeRadius z = 2 * (s * cubeRadius z / 2) := by ring
+    rw [cubeRadius_def, h_mul]
+    gcongr
+    rw [dist_pi_le_iff (by positivity)]
+    intro i
+    rw [dist_apply_cubeCenter, key i]
+    have := abs_sub_half_le_cubeRadius z i
+    nlinarith
+  · rcases eq_or_lt_of_le hs with hs0 | hs0
+    · rw [← hs0, zero_mul]; exact cubeRadius_nonneg _
+    have h_mul : s * (2 * dist z (cubeCenter : I^N)) =
+        2 * (s * dist z (cubeCenter : I^N)) := by ring
+    rw [cubeRadius_def, cubeRadius_def, h_mul]
+    gcongr 2 * ?_
+    rw [← le_div_iff₀' hs0, dist_pi_le_iff (by positivity)]
+    intro i
+    rw [dist_apply_cubeCenter, le_div_iff₀' hs0, ← key i, ← dist_apply_cubeCenter]
+    exact dist_le_pi_dist _ _ i
 
 /-! ### The cube as the closed unit ball of the sup norm -/
 

@@ -17,6 +17,7 @@ public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 public import Mathlib.Topology.Category.TopCat.ULift
 public import TauCeti.Geometry.Convex.ConvexSpace.ContractibleSpaceStdSimplex
+public import TauCeti.Geometry.Convex.ConvexSpace.Defs
 public import TauCeti.Geometry.Convex.ConvexSpace.Topology
 
 import TauCeti.Topology.Homotopy.Contractible
@@ -114,6 +115,15 @@ continuous map with that map. -/
 @[simp]
 lemma simplexMap_app (f : X ⟶ Y) (σ : (TopCat.toSSet.obj X).obj n) :
     simplexMap ((TopCat.toSSet.map f).app n σ) = f.hom.comp (simplexMap σ) := rfl
+
+/-- The singular simplex of a product built from two singular simplices by the lax monoidal
+structure of the singular simplicial set functor has these two simplices as components. -/
+lemma simplexMap_μ_apply (a : (TopCat.toSSet.obj X).obj n) (b : (TopCat.toSSet.obj Y).obj n)
+    (p : SimplexCategory.toTop.{u}.obj n.unop) :
+    simplexMap ((Functor.LaxMonoidal.μ TopCat.toSSet X Y).app n ⟨a, b⟩) p =
+      ((simplexMap a p, simplexMap b p) : X × Y) :=
+  Prod.ext congr(simplexMap $(congr($(Functor.Monoidal.μ_fst TopCat.toSSet X Y).app n ⟨a, b⟩)) p)
+    congr(simplexMap $(congr($(Functor.Monoidal.μ_snd TopCat.toSSet X Y).app n ⟨a, b⟩)) p)
 
 section Action
 

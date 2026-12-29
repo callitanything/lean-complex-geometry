@@ -131,6 +131,43 @@ theorem tendsto_manifoldWeakWhitney_iff {P : Type*} {l : Filter P}
   · rintro h _ ⟨x, y, m, hm, K, hK, V, hV, rfl⟩ hf
     exact h x y m hm K hK V hV hf
 
+/-- Evaluation at a fixed source point is continuous for the manifold weak Whitney topology. -/
+theorem continuous_eval_const_manifoldWeakWhitney (x : M) :
+    Continuous (fun f : C^n⟮I, M; J, N⟯ ↦ f x) := by
+  apply continuous_def.mpr
+  intro U hU
+  apply isOpen_iff_forall_mem_open.mpr
+  intro f hf
+  obtain ⟨W, hW, hmem, hsub⟩ := continuousOn_iff.mp
+    (continuousOn_extChartAt_symm (I := J) (f x)) _ (mem_extChartAt_target (f x))
+      U hU (by simpa only [mem_preimage, extChartAt_to_inv] using hf)
+  let z : (extChartAt I x).target := ⟨extChartAt I x x, mem_extChartAt_target x⟩
+  let V : Set (E [×0]→L[𝕜] F) := (fun A ↦ A 0) ⁻¹' W
+  have hV : IsOpen V := hW.preimage (by fun_prop)
+  refine ⟨chartJetSet x (f x) 0 {z} V, ?_,
+    isOpen_chartJetSet x (f x) 0 (by simp) isCompact_singleton hV, ?_⟩
+  · intro g hg
+    have hz := (mem_chartJetSet.mp hg) z (mem_singleton z)
+    have hcoord : extChartAt J (f x) (g x) ∈ W := by
+      simpa only [V, mem_preimage, iteratedFDerivWithin_zero_apply,
+        Function.comp_apply, z, extChartAt_to_inv] using hz.2
+    have hsource : g x ∈ (extChartAt J (f x)).source := by
+      simpa only [z, extChartAt_to_inv] using hz.1
+    have hu := hsub ⟨hcoord, (extChartAt J (f x)).mapsTo hsource⟩
+    simpa only [mem_preimage, (extChartAt J (f x)).left_inv hsource] using hu
+  · rw [mem_chartJetSet]
+    intro w hw
+    obtain rfl := mem_singleton_iff.mp hw
+    constructor
+    · simpa only [z, extChartAt_to_inv] using mem_extChartAt_source (I := J) (f x)
+    · simpa only [V, mem_preimage, iteratedFDerivWithin_zero_apply,
+        Function.comp_apply, z, extChartAt_to_inv] using hmem
+
+/-- A Hausdorff target gives a Hausdorff weak Whitney map space. -/
+theorem t2Space_manifoldWeakWhitney [T2Space N] : T2Space C^n⟮I, M; J, N⟯ :=
+  T2Space.of_injective_continuous DFunLike.coe_injective
+    (continuous_pi (fun x ↦ continuous_eval_const_manifoldWeakWhitney x))
+
 /-- **Lowering the order of differentiability is continuous**: for `n₂ ≤ n₁`, regarding a `C^n₁`
 map as a `C^n₂` map is continuous for the weak Whitney topologies. -/
 theorem continuous_mk_of_le_manifoldWeakWhitney {n₁ n₂ : WithTop ℕ∞} [IsManifold I n₁ M]
@@ -250,6 +287,22 @@ theorem isInducing_compactChartJet :
       (continuous_induced_dom : Continuous (compactChartJet (I := I) (F := F)))
     exact h.congr fun f ↦ compactChartJet_apply f ⟨x, ⟨m, hm⟩, K⟩
 
+/-- A family of vector-valued maps converges in the weak Whitney topology exactly when each of its
+coordinate derivatives, as a continuous map on the whole chart target, converges with compact
+convergence. -/
+theorem tendsto_manifoldWeakWhitney_iff_chartIteratedFDeriv {ι : Type*} {l : Filter ι}
+    {f : ι → C^n⟮I, M; 𝓘(𝕜, F), F⟯} {h : C^n⟮I, M; 𝓘(𝕜, F), F⟯} :
+    Tendsto f l (𝓝 h) ↔ ∀ (x : M) (m : ℕ) (hm : m ≤ n),
+      Tendsto (fun i ↦ chartIteratedFDeriv (f i) x m hm) l (𝓝 (chartIteratedFDeriv h x m hm)) := by
+  refine ⟨fun hf x m hm ↦ ((continuous_chartIteratedFDeriv x m hm).tendsto h).comp hf,
+    fun hf ↦ isInducing_compactChartJet.tendsto_nhds_iff.mpr (tendsto_pi_nhds.mpr fun i ↦ ?_)⟩
+  obtain ⟨x, ⟨m, hm⟩, K⟩ := i
+  have ht := ((ContinuousMap.continuous_restrict (K : Set _)).tendsto _).comp (hf x m hm)
+  convert ht using 1
+  · funext i
+    exact compactChartJet_apply (f i) ⟨x, ⟨m, hm⟩, K⟩
+  · exact congrArg nhds (compactChartJet_apply h ⟨x, ⟨m, hm⟩, K⟩)
+
 /-- Subtraction of vector-valued maps is continuous in the weak Whitney topology. -/
 theorem continuous_sub_manifoldWeakWhitney :
     Continuous (fun fg : C^n⟮I, M; 𝓘(𝕜, F), F⟯ × C^n⟮I, M; 𝓘(𝕜, F), F⟯ ↦
@@ -268,6 +321,52 @@ end VectorTarget
 
 section NormedSpaces
 
+/-- On maps between normed spaces, the manifold weak Whitney topology agrees with the existing
+topology defined using global iterated derivatives. -/
+@[simp]
+theorem manifoldWeakWhitneyTopology_self :
+    manifoldWeakWhitneyTopology (I := 𝓘(𝕜, E)) (M := E) (J := 𝓘(𝕜, F)) (N := F) (n := n) =
+      ContMDiffMap.weakWhitneyTopology := by
+  apply le_antisymm
+  · apply continuous_id_iff_le.mp
+    let : TopologicalSpace C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ :=
+      manifoldWeakWhitneyTopology
+    apply _root_.ContMDiffMap.continuous_weakWhitney_iff.mpr
+    intro m hm
+    let toTarget : C(E, (extChartAt 𝓘(𝕜, E) (0 : E)).target) :=
+      ⟨fun y ↦ ⟨y, by simp only [extChartAt_model_space_eq_id, PartialEquiv.refl_target,
+        mem_univ]⟩, continuous_id.subtype_mk (fun _ ↦ by
+          simp only [extChartAt_model_space_eq_id, PartialEquiv.refl_target, mem_univ])⟩
+    have hchart : Continuous (fun f : C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ ↦
+        chartIteratedFDeriv f 0 m hm) := continuous_chartIteratedFDeriv 0 m hm
+    have h := (ContinuousMap.continuous_precomp toTarget).comp hchart
+    convert h using 1
+    funext f
+    apply ContinuousMap.ext
+    intro y
+    simp only [Function.comp_apply, ContinuousMap.comp_apply]
+    convert (chartIteratedFDeriv_self_apply f 0 m hm (toTarget y)).symm using 1
+    rfl
+  · apply continuous_id_iff_le.mp
+    let : TopologicalSpace C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ :=
+      ContMDiffMap.weakWhitneyTopology
+    apply continuous_manifoldWeakWhitney_iff.mpr
+    intro x y m hm K hK V hV
+    rw [chartJetSet_self_target x y m hm]
+    have h := (ContinuousMap.continuous_restrict (extChartAt 𝓘(𝕜, E) x).target).comp
+      (ContMDiffMap.continuous_iteratedFDerivContinuousMap (𝕜 := 𝕜)
+        (E := E) (F := F) (n := n) m hm)
+    have hchart : Continuous (fun f : C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ ↦
+        chartIteratedFDeriv f x m hm) := by
+      convert h using 1
+      funext f
+      apply ContinuousMap.ext
+      intro z
+      simp only [ContinuousMap.restrict_apply, Function.comp_apply]
+      exact chartIteratedFDeriv_self_apply f x m hm z
+    exact (ContinuousMap.isOpen_setOfPred_mapsTo hK hV).preimage
+      hchart
+
 end NormedSpaces
 
 end ContMDiffMap
@@ -277,5 +376,9 @@ namespace TauCeti
 -- Select the manifold weak Whitney topology.
 scoped[TauCeti.ManifoldWeakWhitney] attribute [instance 1100]
   ContMDiffMap.manifoldWeakWhitneyTopology
+
+-- Separation travels with the topology the scope selects.
+scoped[TauCeti.ManifoldWeakWhitney] attribute [instance]
+  ContMDiffMap.t2Space_manifoldWeakWhitney
 
 end TauCeti

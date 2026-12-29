@@ -85,20 +85,26 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-# Additional imports for coordinate atlases, coefficient sheaves and their cohomology.
-COMPARISON_ROOTS = (
-    "ANNS.ChapterIII.CartanSerreScalars",
-    "ANNS.ChapterIII.DualTransition",
-    "ANNS.ChapterIII.HolomorphicOmega",
-    "ANNS.ChapterIII.OkaManifoldAtlas",
-)
-COMPARISON_RAW = "609324f666dd22ffc235ee497a63bb6d4e266664fba454c221b582b78a3dc915"
-COMPARISON_PORT = "8c782d78361fc0c6a0836898d8710183f5a67fe4d3be29b3fe4dd0f7cd6ec504"
+# Dependencies of the comparison of sheaf and Dolbeault cohomology and of Serre duality.
+# Each entry pins the roots, the original files and the resulting files. The Oka roots
+# generate all Oka imports from the two selected Chapter III entry points.
+ANALYTIC = {
+    "ANNS": (
+        ("ANNS.ChapterIII.ExcessDolbeault", "ANNS.ChapterIII.SerreSheafDuality"),
+        "cb4075d6a50e2c72d18de8e9e2d0f411531de40e8ebdc9126aa7d4e30b233ba7",
+        "5924c104f083805eb0f56b898ddc1b05b241e9924c55c2f1ed59db33c261a455",
+    ),
+    "Oka": (
+        ("Oka.AnalyticSetsDense", "Oka.CoordinateKernel", "Oka.FiniteModelAtlas"),
+        "e92f864ab796431e43b3ff6cfc759fc0e87d95a5d6fc66b92bf500726d50dc53",
+        "6537e641a9559af2e4f6ac4df89fc2702112e6ba9b84cdd7c359ef53220357a8",
+    ),
+}
 
 
-def adapt_comparison(name, original, edits):
-    # Each edit gives a one-based upstream line, the number of lines replaced,
-    # and new text. Work backwards to preserve the upstream line numbers.
+def adapt_analytic(name, original, edits):
+    # The triples give the first source line (one-based), number of lines removed
+    # and replacement text. Apply from the end to keep original line numbers.
     lines = original.decode().splitlines(keepends=True)
     bound = len(lines)
     for line, count, replacement in reversed(edits):
@@ -113,31 +119,37 @@ def adapt_comparison(name, original, edits):
     return text.encode()
 
 
-def add_comparison(files, selected):
-    """Stop at previously checked modules so the shared adaptations are preserved."""
-    port = Path(__file__).with_name("comparison-port.json")
-    edits = json.loads(port.read_text(encoding="utf-8"))
-    pending = set(COMPARISON_ROOTS)
+def analytic_sources(library, files, existing, manifest=None):
+    """Walk only new imports. Existing modules have their own checks and adaptations."""
+    roots, original_pin, output_pin = ANALYTIC[library]
+    edits = json.loads(Path(__file__).with_name("analytic-port.json").read_text(encoding="utf-8"))
+    pending = set(roots)
     raw, output = {}, {}
     while pending:
         name = pending.pop()
-        if name in selected or name in output:
+        if name in existing or name in output:
             continue
-        raw[name] = files[name.replace(".", "/") + ".lean"]
-        source = adapt_comparison(name, raw[name], edits.get(name, []))
+        path = name.replace(".", "/") + ".lean"
+        raw[name] = files[path]
+        if manifest is not None and sha(raw[name]) != manifest[path]:
+            raise SystemExit(f"Source differs from the Oka manifest: {path}")
+        source = adapt_analytic(name, raw[name], edits.get(name, []))
         output[name] = source
         for dep in IMPORT.findall(source.decode()):
-            if dep.startswith("ANNS."):
+            if dep.startswith(library + "."):
                 pending.add(dep)
-            elif not dep.startswith(("Mathlib.", "Oka.")):
+            elif not (dep.startswith("Mathlib.") or library == "ANNS" and dep.startswith("Oka.")):
                 raise SystemExit(f"Unexpected import in {name}: {dep}")
-    if unused := edits.keys() - output.keys():
-        raise SystemExit(f"Unused adaptations: {sorted(unused)}")
-    for data, digest in ((raw, COMPARISON_RAW), (output, COMPARISON_PORT)):
+    for name in edits:
+        if name.partition(".")[0] not in ANALYTIC:
+            raise SystemExit(f"Unexpected library in adaptation: {name}")
+        if name.startswith(library + ".") and name not in output:
+            raise SystemExit(f"Unused adaptation: {name}")
+    for data, digest in ((raw, original_pin), (output, output_pin)):
         listing = "".join(f"{name} {sha(data[name])}\n" for name in sorted(data))
         if sha(listing.encode()) != digest:
-            raise SystemExit("Unexpected ANNS comparison dependencies or source bytes")
-    selected.update(output)
+            raise SystemExit(f"Unexpected {library} analytic dependencies or source bytes")
+    return output
 
 
 def modules(archive):
@@ -189,7 +201,7 @@ def modules(archive):
         selected[name] = ("-- Adapted for Lean 4.37.0 by passing the underlying continuous map.\n"
                           + src).encode()
     add_chern(files, selected)
-    add_comparison(files, selected)
+    selected.update(analytic_sources("ANNS", files, selected))
     return {ROOT / "LICENSE-ANNS": files["LICENSE"],
             **{ROOT / (k.replace(".", "/") + ".lean"): v for k, v in selected.items()}}
 

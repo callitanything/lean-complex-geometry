@@ -88,6 +88,10 @@ theorem isEmpty_of_iSup_eq_top {ι : Sort*} [IsEmpty ι] {U : ι → Opens X}
 instance instLocallyCompactSpace [LocallyCompactSpace X] (U : Opens X) : LocallyCompactSpace U :=
   U.isOpen.locallyCompactSpace
 
+/-- The open subset `⊤` of a σ-compact space is σ-compact, being a closed subspace. -/
+instance sigmaCompactSpace_top [SigmaCompactSpace X] : SigmaCompactSpace (⊤ : Opens X) :=
+  IsClosed.sigmaCompactSpace (by simp)
+
 end TopologicalSpace.Opens
 
 namespace TopologicalSpace.Opens.IsBasis

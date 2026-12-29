@@ -100,6 +100,20 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] {n : WithTop ℕ∞}
   {e : OpenPartialHomeomorph M H} {w : E → F}
 
+omit [NormedSpace 𝕜 F] [ChartedSpace H M] in
+/-- For a function `w` on the model space whose support is a compact subset of the target of the
+extended chart `e.extend I`, the function equal to `w ∘ e.extend I` on the chart source and to `0`
+elsewhere is supported in the chart preimage of the support of `w`. -/
+theorem tsupport_indicator_comp_extend_subset (hwc : HasCompactSupport w)
+    (hwe : tsupport w ⊆ (e.extend I).target) :
+    tsupport (e.source.indicator (w ∘ e.extend I)) ⊆ (e.extend I).symm '' tsupport w := by
+  refine closure_minimal (fun x hx ↦ ?_)
+    (hwc.isCompact.image_of_continuousOn (e.continuousOn_extend_symm.mono hwe)).isClosed
+  by_cases hxs : x ∈ e.source
+  · rw [mem_support, indicator_of_mem hxs] at hx
+    exact ⟨e.extend I x, subset_tsupport _ hx, e.extend_left_inv hxs⟩
+  · exact absurd (indicator_of_notMem hxs _) hx
+
 omit [T2Space M] in
 /-- **Transplanting a function through an arbitrary chart.** For a chart `e` of the maximal `C^n`
 atlas and a `C^n` function `w` on the model space, the function equal to `w ∘ e.extend I` on the
@@ -113,6 +127,17 @@ theorem contMDiff_indicator_comp_extend_of_tsupport_subset (he : e ∈ IsManifol
   refine ContMDiffAt.congr_of_eventuallyEq (f := w ∘ e.extend I) ?_
     (Filter.eventually_of_mem (e.open_source.mem_nhds (hs hx)) fun z hz ↦ indicator_of_mem hz _)
   exact hw.contMDiff.contMDiffAt.comp _ (e.contMDiffAt_extend he (hs hx))
+
+/-- **Transplanting a compactly supported function through an arbitrary chart.** For a chart `e`
+of the maximal `C^n` atlas, and a `C^n` function `w` on the model space whose support is a compact
+subset of the target of the extended chart `e.extend I`, the function equal to `w ∘ e.extend I` on
+the chart source and to `0` elsewhere is `C^n`. -/
+theorem contMDiff_indicator_comp_extend (he : e ∈ IsManifold.maximalAtlas I n M)
+    (hw : ContDiff 𝕜 n w) (hwc : HasCompactSupport w) (hwe : tsupport w ⊆ (e.extend I).target) :
+    ContMDiff I 𝓘(𝕜, F) n (e.source.indicator (w ∘ e.extend I)) :=
+  contMDiff_indicator_comp_extend_of_tsupport_subset he hw
+    ((tsupport_indicator_comp_extend_subset hwc hwe).trans (image_subset_iff.2 fun y hy ↦ by
+      simpa only [e.extend_source, mem_preimage] using (e.extend I).map_target (hwe hy)))
 
 end OpenPartialHomeomorph
 

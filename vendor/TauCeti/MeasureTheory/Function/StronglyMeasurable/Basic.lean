@@ -9,8 +9,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
-public import Mathlib.Topology.Algebra.IsOpenUnits
-public import Mathlib.Topology.IsLocalHomeomorph
+public import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 
 /-!
 # Strong measurability and finite-support approximation

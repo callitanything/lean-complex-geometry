@@ -300,7 +300,28 @@ theorem reindex_apply (f : ι ≃ ι') (o : VectorBundleOrientation F E ι) (b :
     reindex f o b = Orientation.reindex ℝ (E b) f (o b) :=
   (rfl)
 
+@[simp]
+theorem reindex_refl :
+    (reindex (Equiv.refl ι) : VectorBundleOrientation F E ι ≃ _) = Equiv.refl _ :=
+  Equiv.ext fun o ↦ ext fun b ↦ by
+    rw [reindex_apply, Orientation.reindex_refl, Equiv.refl_apply, Equiv.refl_apply]
+
 end Reindex
+
+/-- The set of points where two orientations agree is open. -/
+theorem isOpen_setOf_eq (o o' : VectorBundleOrientation F E ι) :
+    IsOpen {b | o b = o' b} := by
+  refine isOpen_iff_mem_nhds.2 fun b hb ↦ ?_
+  have hmem := (trivializationAt F E b).open_baseSet.mem_nhds
+    (FiberBundle.mem_baseSet_trivializationAt' b)
+  filter_upwards [o.eventually_mapOrientation_eq' b, o'.eventually_mapOrientation_eq' b, hmem]
+    with x hx hx' hxs
+  exact (Trivialization.mapOrientation ι _ hxs).injective <| by
+    calc
+      _ = _ := hx hxs
+      _ = _ := congrArg ((trivializationAt F E b).mapOrientation ι
+        (FiberBundle.mem_baseSet_trivializationAt' b)) hb
+      _ = _ := (hx' hxs).symm
 
 section Positive
 
@@ -338,6 +359,35 @@ theorem coe_ofEventually (hι : Fintype.card ι = finrank ℝ F) (o : ∀ b, Ori
     (e : B → Trivialization F (π F E)) [∀ b, MemTrivializationAtlas (e b)]
     (he : ∀ b, b ∈ (e b).baseSet) (ho) : ⇑(ofEventually hι o e he ho) = o :=
   (rfl)
+
+/-- Over a preconnected base, two orientations of a bundle of rank `card ι` either agree or are
+opposite. -/
+theorem eq_or_eq_neg [PreconnectedSpace B] (hι : Fintype.card ι = finrank ℝ F)
+    (o o' : VectorBundleOrientation F E ι) : o = o' ∨ o = -o' := by
+  -- Read in a trivialization, the fibre orientations are orientations of `F`, whose rank is
+  -- `card ι`, so they are equal or opposite.
+  have hfib (b : B) : o b = o' b ∨ o b = -o' b := by
+    have hb := FiberBundle.mem_baseSet_trivializationAt' (F := F) (E := E) b
+    have hinj := ((trivializationAt F E b).mapOrientation ι hb).injective
+    rcases Orientation.eq_or_eq_neg_of_card_eq_finrank
+        (((trivializationAt F E b).mapOrientation ι hb) (o b))
+        (((trivializationAt F E b).mapOrientation ι hb) (o' b)) hι with h | h
+    · exact .inl (hinj h)
+    · exact .inr (hinj (by rwa [Trivialization.mapOrientation_neg]))
+  have hcompl : {b | o b = o' b}ᶜ = {b | o b = (-o') b} := by
+    ext b
+    simp only [mem_compl_iff, mem_ofPred_eq, neg_apply]
+    exact ⟨(hfib b).resolve_left, fun h h' ↦ Module.Ray.ne_neg_self (o' b) (h'.symm.trans h)⟩
+  have hclopen : IsClopen {b | o b = o' b} :=
+    ⟨isOpen_compl_iff.1 (hcompl ▸ isOpen_setOf_eq o (-o')),
+      isOpen_setOf_eq o o'⟩
+  rcases isClopen_iff.1 hclopen with h | h
+  · right
+    ext b
+    exact (hfib b).resolve_left fun h' ↦ (h.subset h' : b ∈ (∅ : Set B))
+  · left
+    ext b
+    exact (h.symm.subset (mem_univ b) : o b = o' b)
 
 end Fintype
 

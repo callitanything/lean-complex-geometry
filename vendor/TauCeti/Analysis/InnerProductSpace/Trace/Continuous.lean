@@ -10,10 +10,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import TauCeti.Analysis.InnerProductSpace.Trace.Basic
+import TauCeti.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.LinearMap
 import TauCeti.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!
 # The metric trace of continuous bilinear maps

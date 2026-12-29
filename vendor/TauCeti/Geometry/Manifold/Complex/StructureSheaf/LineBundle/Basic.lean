@@ -11,13 +11,13 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
+public import TauCeti.Geometry.Manifold.VectorBundle.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Opens
 import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
+import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
 import TauCeti.Topology.FiberBundle.Separation
-import TauCeti.Geometry.Manifold.VectorBundle.Scalar
-import TauCeti.Topology.OpenPartialHomeomorph.Basic
 
 /-!
 # The sheaf of holomorphic sections of a holomorphic vector bundle

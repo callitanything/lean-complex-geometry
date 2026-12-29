@@ -207,6 +207,10 @@ theorem sqrt_le_sqrt_two_mul (x : ℝ) : √x ≤ √(2 * x) := by
   · rw [sqrt_eq_zero_of_nonpos h]
     positivity
 
+/-- For every real `t`, `1 ≤ √(1 + t²)`. -/
+theorem one_le_sqrt_one_add_sq (t : ℝ) : 1 ≤ √(1 + t ^ 2) :=
+  one_le_sqrt.mpr (by nlinarith [sq_nonneg t])
+
 section Limits
 
 open Filter

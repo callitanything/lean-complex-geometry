@@ -128,12 +128,75 @@ instance isIso_singularHomologyπ_of_contractibleSpace [ContractibleSpace P.snd]
     (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.snd (k + 1))
     (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.snd k)
 
+/-- If the subspace of a pair is contractible, the quotient map `Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)`
+(`TopPair.isIso_singularHomologyπ_of_contractibleSpace`), as an isomorphism from the singular
+homology of `X`. -/
+def singularHomologyIsoOfContractibleSpace [ContractibleSpace P.snd] (k : ℕ) :
+    ((AlgebraicTopology.singularHomologyFunctor A (k + 1)).obj R).obj P.fst ≅
+      P.singularHomology R (k + 1) :=
+  -- The source of `singularHomologyπ` is the homology of the singular simplicial set of `P.fst`,
+  -- which is `((AlgebraicTopology.singularHomologyFunctor A (k + 1)).obj R).obj P.fst` by
+  -- definition.
+  @asIso _ _ _ _ (P.singularHomologyπ R (k + 1))
+    (P.isIso_singularHomologyπ_of_contractibleSpace R k)
+
+variable {P} in
+/-- **Naturality of `Hₖ₊₁(X) ≅ Hₖ₊₁(X, A)`** for contractible subspaces, in maps of pairs. -/
+@[reassoc]
+lemma singularHomologyIsoOfContractibleSpace_hom_naturality {P' : TopPair.{w}} (f : P ⟶ P')
+    [ContractibleSpace P.snd] [ContractibleSpace P'.snd] (k : ℕ) :
+    ((AlgebraicTopology.singularHomologyFunctor A (k + 1)).obj R).map (Hom.fst f) ≫
+        (P'.singularHomologyIsoOfContractibleSpace R k).hom =
+      (P.singularHomologyIsoOfContractibleSpace R k).hom ≫
+        TopPair.singularHomologyMap f R (k + 1) :=
+  -- `singularHomologyFunctor` unfolds to the homology of the singular simplicial set, which is the
+  -- source of the quotient map `singularHomologyπ`, so this is `singularHomologyπ_naturality` up to
+  -- that unfolding.
+  singularHomologyπ_naturality f R (k + 1)
+
 end TopPair
 
 namespace TauCeti
 
 variable {X : Type w} [TopologicalSpace X]
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
+
+/-- **Relative homology modulo a point**: since a point is contractible, the quotient map
+`Hₙ₊₁(X; R) ⟶ Hₙ₊₁(X, {x}; R)` is an isomorphism
+(`TopPair.isIso_singularHomologyπ_of_contractibleSpace`). -/
+def singularHomologyIsoOfSubsetSingleton (x : X) :
+    ((singularHomologyFunctor C (n + 1)).obj R).obj (TopCat.of X) ≅
+      (TopPair.ofSubset ({x} : Set (TopCat.of X))).singularHomology R (n + 1) :=
+  -- Instance search does not see through the subspace of `TopPair.ofSubset`, so the
+  -- contractibility of the point is supplied explicitly.
+  @TopPair.singularHomologyIsoOfContractibleSpace _ _ _ _
+    (TopPair.ofSubset ({x} : Set (TopCat.of X))) R
+    (inferInstanceAs (ContractibleSpace ({x} : Set X))) n
+
+-- Not `@[simp]`: the source of the quotient map is the homology of the singular simplicial set,
+-- which agrees with `((singularHomologyFunctor C (n + 1)).obj R).obj (TopCat.of X)` only up to
+-- unfolding, so rewriting with this lemma inside composites leaves ill-typed motives.
+lemma singularHomologyIsoOfSubsetSingleton_hom (x : X) :
+    (singularHomologyIsoOfSubsetSingleton R n x).hom =
+      (TopPair.ofSubset ({x} : Set (TopCat.of X))).singularHomologyπ R (n + 1) :=
+  (rfl)
+
+/-- **Naturality of `Hₙ₊₁(X; R) ≅ Hₙ₊₁(X, {x}; R)`** in based maps `f : (X, x) → (Y, y)`. -/
+@[reassoc]
+lemma singularHomologyIsoOfSubsetSingleton_hom_naturality {Y : Type w} [TopologicalSpace Y]
+    (f : C(X, Y)) {x : X} {y : Y} (hf : f x = y) :
+    ((singularHomologyFunctor C (n + 1)).obj R).map (TopCat.ofHom f) ≫
+        (singularHomologyIsoOfSubsetSingleton R n y).hom =
+      (singularHomologyIsoOfSubsetSingleton R n x).hom ≫
+        TopPair.singularHomologyMap (TopPair.ofSubsetMap (TopCat.ofHom f)
+          (Set.mapsTo_singleton.2 (Set.mem_singleton_iff.2 hf))) R (n + 1) := by
+  -- Instance search does not see through the subspaces of `TopPair.ofSubset`, so the
+  -- contractibility of the points is supplied explicitly.
+  have h := @TopPair.singularHomologyIsoOfContractibleSpace_hom_naturality _ _ _ _ _ R _
+    (TopPair.ofSubsetMap (TopCat.ofHom f) (Set.mapsTo_singleton.2 (Set.mem_singleton_iff.2 hf)))
+    (inferInstanceAs (ContractibleSpace ({x} : Set X)))
+    (inferInstanceAs (ContractibleSpace ({y} : Set Y))) n
+  rwa [TopPair.ofSubsetMap_fst] at h
 
 end TauCeti
 

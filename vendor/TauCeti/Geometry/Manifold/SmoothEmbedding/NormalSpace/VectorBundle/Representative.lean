@@ -11,13 +11,11 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Quotient
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
-import Mathlib.Analysis.LocallyConvex.SeparatingDual
-import TauCeti.Topology.FiberBundle.Countable
-import TauCeti.Topology.FiberBundle.LocallyCompact
 
 /-!
 # Smooth tangential corrections along an embedding

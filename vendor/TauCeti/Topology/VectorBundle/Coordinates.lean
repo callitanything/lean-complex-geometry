@@ -114,6 +114,17 @@ theorem det_coordChangeL_localTriv_eq_det_coordChange (Z : VectorBundleCore 𝕜
   rw [← Z.localTriv_coordChangeL ⟨hi, hj⟩, ContinuousLinearMap.det,
     ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
 
+/-- The fibres of a vector bundle core are topological additive groups, as is the model fibre.
+This makes the Hom bundle between two cores available. -/
+instance isTopologicalAddGroupFiber (Z : VectorBundleCore 𝕜 B F κ) (x : B) :
+    IsTopologicalAddGroup (Z.Fiber x) :=
+  inferInstanceAs (IsTopologicalAddGroup F)
+
+/-- Scalar multiplication on the fibres of a vector bundle core is continuous. -/
+instance continuousSMulFiber (Z : VectorBundleCore 𝕜 B F κ) (x : B) :
+    ContinuousSMul 𝕜 (Z.Fiber x) :=
+  inferInstanceAs (ContinuousSMul 𝕜 F)
+
 section inChartCoordinates
 
 variable {G H ι ν : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
@@ -170,6 +181,25 @@ theorem inCoordinates_id {x₀ x : B} (hx : x ∈ (trivializationAt F V x₀).ba
     inCoordinates F V F V x₀ x x₀ x (.id 𝕜 (V x)) = .id 𝕜 F := by
   ext v
   simp [inCoordinates_eq hx hx]
+
+/-- `inCoordinates` commutes with scalar multiplication by any `c : 𝕜''` from a compatible
+`VectorBundle 𝕜'' F' W` structure. Both sides vanish when `y` is outside the base set of the
+target trivialization. -/
+theorem inCoordinates_smul {𝕜'' : Type*} [NontriviallyNormedField 𝕜'']
+    [NormedSpace 𝕜'' F'] [∀ y, Module 𝕜'' (W y)] [VectorBundle 𝕜'' F' W]
+    [SMulCommClass 𝕜' 𝕜'' F'] {x₀ x : B} {y₀ y : B'}
+    [SMulCommClass 𝕜' 𝕜'' (W y)] [ContinuousConstSMul 𝕜'' (W y)]
+    (c : 𝕜'') (ϕ : V x →SL[σ] W y) :
+    inCoordinates F V F' W x₀ x y₀ y (c • ϕ) = c • inCoordinates F V F' W x₀ x y₀ y ϕ := by
+  by_cases hy : y ∈ (trivializationAt F' W y₀).baseSet
+  swap
+  · ext v
+    simp [inCoordinates, Trivialization.continuousLinearMapAt_apply,
+      Trivialization.linearMapAt_def_of_notMem _ hy]
+  ext v
+  simp only [inCoordinates, comp_apply, smul_apply,
+    Trivialization.continuousLinearMapAt_apply_of_mem 𝕜' _ hy,
+    ← Trivialization.continuousLinearMapAt_apply_of_mem 𝕜'' _ hy, map_smul]
 
 section KerRange
 
@@ -230,7 +260,25 @@ variable {𝕜'' : Type*} [NontriviallyNormedField 𝕜''] {τ : 𝕜' →+* �
   [∀ x, TopologicalSpace (U x)] [TopologicalSpace (TotalSpace F'' U)]
   [FiberBundle F'' U] [VectorBundle 𝕜'' F'' U]
 
+/-- The coordinate expression of a composite is the composite of the coordinate expressions,
+provided the trivialization of the middle bundle contains the middle fibre base point. -/
+theorem inCoordinates_comp {x₀ x : B} {y₀ y : B'} {z₀ z : B''}
+    (ψ : W y →SL[τ] U z) (ϕ : V x →SL[σ] W y) (hy : y ∈ (trivializationAt F' W y₀).baseSet) :
+    inCoordinates F V F'' U x₀ x z₀ z (ψ.comp ϕ) =
+      (inCoordinates F' W F'' U y₀ y z₀ z ψ).comp (inCoordinates F V F' W x₀ x y₀ y ϕ) := by
+  ext v
+  simp only [inCoordinates, comp_apply, Trivialization.symmL_continuousLinearMapAt _ hy]
+
 end Comp
+
+/-- The coordinate expression of a finite sum of fibre maps is the sum of their coordinate
+expressions. -/
+theorem inCoordinates_finset_sum {ι : Type*} (s : Finset ι) {x₀ x : B} {y₀ y : B'}
+    [ContinuousAdd (W y)] (ϕ : ι → V x →SL[σ] W y) :
+    inCoordinates F V F' W x₀ x y₀ y (∑ i ∈ s, ϕ i) =
+      ∑ i ∈ s, inCoordinates F V F' W x₀ x y₀ y (ϕ i) := by
+  ext v
+  simp [inCoordinates]
 
 end Semilinear
 

@@ -10,8 +10,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.Orientation
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Analysis.InnerProductSpace.TwoDim
+import TauCeti.Analysis.InnerProductSpace.Orientation
 
 /-!
 # Integrating top forms on a Riemann surface in a chart

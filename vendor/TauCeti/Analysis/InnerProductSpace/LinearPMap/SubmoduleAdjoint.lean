@@ -1,0 +1,149 @@
+/-
+Copyright (c) 2026 Kitware, Inc. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Jon Crall, Claude Opus 5
+-/
+-- Modified copy of TauCeti/Analysis/InnerProductSpace/LinearPMap/SubmoduleAdjoint.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearPMap
+import TauCeti.Analysis.Normed.Operator.Dense
+
+/-!
+# Double adjoints of submodules and densely defined operators
+
+The double adjoint of a submodule of a product of complete spaces is its topological closure,
+and the double adjoint of a complete submodule is the original submodule.
+As a consequence, the adjoint of a closable partial linear map has dense domain.
+
+## Main results
+
+* `Submodule.le_adjoint_adjoint`: double adjoints contain the original submodule.
+* `Submodule.adjoint_adjoint_eq_topologicalClosure`: the double adjoint is the
+  topological closure.
+* `Submodule.adjoint_adjoint`: equality for complete submodules.
+* `LinearPMap.dense_adjoint_domain`: a closable operator has a densely defined
+  adjoint.
+* `LinearPMap.le_adjoint_adjoint`, `LinearPMap.isClosable_of_dense_adjoint_domain`: a densely
+  defined operator with densely defined adjoint is contained in its double adjoint, hence closable.
+* `LinearPMap.tendsto_inner_apply_of_isClosable`: for closable `A`, a family `uᵢ → 0` of
+  `dom A` with `‖A uᵢ‖` eventually bounded has `A uᵢ → 0` weakly.
+* `LinearPMap.adjoint_adjoint_eq_closure`: `T†† = closure T` for a closable densely defined
+  operator.
+* `LinearPMap.adjoint_adjoint`, `LinearPMap.adjoint_adjoint_apply`: `T†† = T` for a closed
+  densely defined operator.
+
+## Provenance
+
+Adapted from the Kitware DKPS formalization, originally authored in `ForTauCeti`
+(copyright (c) 2026 Kitware, Inc.; authors Jon Crall and Claude Opus 5; Apache-2.0).
+
+-/
+
+public section
+
+open Filter Topology
+open scoped InnerProductSpace
+
+namespace Submodule
+
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
+
+/-- Every submodule is contained in its double adjoint, without closedness or
+completeness assumptions. -/
+theorem le_adjoint_adjoint (g : Submodule 𝕜 (E × F)) : g ≤ g.adjoint.adjoint := by
+  intro x hx
+  rw [Submodule.mem_adjoint_iff]
+  intro a b hab
+  rw [Submodule.mem_adjoint_iff] at hab
+  have h := hab x.1 x.2 (by simpa using hx)
+  have h2 := congrArg (starRingEnd 𝕜) h
+  simp only [map_sub, inner_conj_symm, map_zero] at h2
+  exact sub_eq_zero.mpr (sub_eq_zero.mp h2).symm
+
+/-- Transport of the double adjoint to the `L²` product: a point of `g.adjoint.adjoint` lies in
+the double orthogonal complement of the copy of `g` in `WithLp 2 (E × F)`. -/
+private theorem toLp_mem_orthogonal_orthogonal_of_mem_adjoint_adjoint {g : Submodule 𝕜 (E × F)}
+    {x : E × F} (hx : x ∈ g.adjoint.adjoint) :
+    WithLp.toLp 2 x ∈ (g.comap (WithLp.linearEquiv 2 𝕜 (E × F)).toLinearMap)ᗮᗮ := by
+  rw [Submodule.mem_orthogonal]
+  intro y hy
+  rw [Submodule.mem_orthogonal] at hy
+  have hab : ((-(WithLp.ofLp y).2 : F), ((WithLp.ofLp y).1 : E)) ∈ g.adjoint := by
+    rw [Submodule.mem_adjoint_iff]
+    intro c d hcd
+    have := hy (WithLp.toLp 2 (c, d)) (by simpa using hcd)
+    rw [WithLp.prod_inner_apply] at this
+    simp only [inner_neg_right]
+    linear_combination -this
+  have hxy := (Submodule.mem_adjoint_iff _ x).mp hx _ _ hab
+  rw [WithLp.prod_inner_apply]
+  simp only [inner_neg_left] at hxy
+  linear_combination hxy
+
+/-- The double adjoint of a submodule is its topological closure when the ambient
+inner product spaces are complete. -/
+theorem adjoint_adjoint_eq_topologicalClosure [CompleteSpace E] [CompleteSpace F]
+    (g : Submodule 𝕜 (E × F)) : g.adjoint.adjoint = g.topologicalClosure := by
+  refine le_antisymm (fun x hx => ?_) (g.topologicalClosure_minimal g.le_adjoint_adjoint ?_)
+  · have hmem := toLp_mem_orthogonal_orthogonal_of_mem_adjoint_adjoint hx
+    rw [orthogonal_orthogonal_eq_closure, ← SetLike.mem_coe, topologicalClosure_coe, comap_coe,
+      LinearEquiv.coe_toLinearMap, WithLp.coe_linearEquiv] at hmem
+    rw [← SetLike.mem_coe, topologicalClosure_coe]
+    simpa using (WithLp.prod_continuous_ofLp 2 E F).closure_preimage_subset _ hmem
+  · -- A submodule adjoint is closed: it is the preimage of an orthogonal complement.
+    rw [Submodule.adjoint, map_coe, LinearEquiv.coe_toLinearMap, LinearEquiv.image_eq_preimage_symm]
+    exact (isClosed_orthogonal _).preimage (WithLp.prod_continuous_toLp _ _ _)
+
+end Submodule
+
+namespace LinearPMap
+
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
+
+/-- **von Neumann's theorem.** The adjoint of a closable partial linear map between
+complete inner product spaces has dense domain.
+
+No density of `T.domain` is needed: the domain of `T.adjoint` is
+`{y | Continuous ((innerₛₗ 𝕜 y).comp T.toFun)}` whether or not `T` is densely defined
+(only the values of `T.adjoint` are junk off the densely defined case). -/
+theorem dense_adjoint_domain {T : E →ₗ.[𝕜] F} (hTc : T.IsClosable) :
+    Dense (T.adjoint.domain : Set F) := by
+  rw [Submodule.dense_iff_topologicalClosure_eq_top,
+    Submodule.topologicalClosure_eq_top_iff, Submodule.eq_bot_iff]
+  intro y hy
+  rw [Submodule.mem_orthogonal] at hy
+  have hmem : ((0 : E), y) ∈ T.graph.adjoint.adjoint := by
+    rw [Submodule.mem_adjoint_iff]
+    intro a b hab
+    -- `(a, b)` in the graph adjoint means `⟪b, x⟫ = ⟪a, T x⟫` on `T.domain`, so
+    -- `x ↦ ⟪a, T x⟫` is continuous and `a` lies in the domain of `T.adjoint`.
+    have ha : a ∈ T.adjoint.domain := by
+      refine LinearPMap.mem_adjoint_domain_of_exists a ⟨b, fun x => ?_⟩
+      have h := sub_eq_zero.mp ((Submodule.mem_adjoint_iff _ _).mp hab _ _ (T.mem_graph x))
+      rw [← inner_conj_symm, ← h, inner_conj_symm]
+    simpa using hy a ha
+  rw [Submodule.adjoint_adjoint_eq_topologicalClosure,
+    hTc.graph_closure_eq_closure_graph] at hmem
+  exact T.closure.graph_fst_eq_zero_snd hmem rfl
+
+/-- A densely defined partial linear map with densely defined adjoint is contained in its double
+adjoint. -/
+theorem le_adjoint_adjoint {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E))
+    (hd' : Dense (T.adjoint.domain : Set F)) : T ≤ T.adjoint.adjoint :=
+  (adjoint_isFormalAdjoint hd).le_adjoint hd'
+
+/-- A densely defined partial linear map with densely defined adjoint is closable: it is contained
+in its double adjoint, which is closed. This is the converse of `LinearPMap.dense_adjoint_domain`
+for densely defined maps. -/
+theorem isClosable_of_dense_adjoint_domain {T : E →ₗ.[𝕜] F} (hd : Dense (T.domain : Set E))
+    (hd' : Dense (T.adjoint.domain : Set F)) : T.IsClosable :=
+  isClosable_iff_exists_closed_extension.2 ⟨_, adjoint_isClosed hd', le_adjoint_adjoint hd hd'⟩
+
+end LinearPMap

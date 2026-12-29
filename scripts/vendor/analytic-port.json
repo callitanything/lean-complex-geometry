@@ -1,0 +1,169 @@
+{
+  "ANNS.ChapterI.AdaptedFormCover": [
+    [16, 0, "set_option synthInstance.maxSize 512\n"]
+  ],
+  "ANNS.ChapterI.AdaptedFormSmooth": [
+    [9, 0, "set_option synthInstance.maxSize 512\n"]
+  ],
+  "ANNS.ChapterI.BundleFormCoordinates": [
+    [15, 0, "set_option synthInstance.maxHeartbeats 220000\n"]
+  ],
+  "ANNS.ChapterI.CompactJetDistributions": [
+    [66, 1, "    (schwartzWord ((canonicalWord α).map b) (compactSchwartz f)).coeFn_toLp (p := 2) (by norm_num) μ] with x hx hy\n"],
+    [73, 1, "  filter_upwards [partialL2_ae b μ (zeroIndex n) f,(compactSchwartz f).coeFn_toLp (p := 2) (by norm_num) μ] with x hx hy\n"]
+  ],
+  "ANNS.ChapterI.ComplexHomBundle": [
+    [55, 1, "    ((ContinuousLinearMap.compL ℂ F F G).flip).bilinearRestrictScalars ℝ ℝ\n"],
+    [57, 1, "    (ContinuousLinearMap.compL ℂ F G G).bilinearRestrictScalars ℝ ℝ\n"]
+  ],
+  "ANNS.ChapterI.ConnectionPullback": [
+    [38, 2, "theorem differentiableAt_pullback {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E' → E) (η : E → Form E F p) {x : E'}\n"]
+  ],
+  "ANNS.ChapterI.EllipticChartFourier": [
+    [79, 2, "    h.quasiMeasurePreserving.ae_eq_comp (g.coeFn_toLp (p := 2) (by norm_num) volume),\n    (fourierJet (directions n) α (liftTest f)).coeFn_toLp (p := 2) (by norm_num) volume] with x hx hy hz\n"],
+    [87, 1, "  exact (SchwartzMap.coeFn_toLp _ (p := 2) (by norm_num) _).trans\n"]
+  ],
+  "ANNS.ChapterI.EllipticFourierFatou": [
+    [30, 1, "  refine (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt (h.trans ?_) (ENNReal.ofReal_lt_top (r := C)))\n"]
+  ],
+  "ANNS.ChapterI.EllipticFrequencyTests": [
+    [55, 1, "    (h.quasiMeasurePreserving.ae_eq_comp ((physicalDerivative w g).coeFn_toLp (p := 2) (by norm_num) volume))\n"],
+    [65, 0, "    rw [physicalJet,← Lp.compMeasurePreserving_comp_apply]\n    exact Lp.compMeasurePreserving_id_apply _\n"],
+    [66, 1, "  refine ((𝓕 v).coeFn_toLp (p := 2) (by norm_num) volume).trans (Eventually.of_forall fun y ↦ ?_)\n"]
+  ],
+  "ANNS.ChapterI.ExteriorPairing": [
+    [20, 0, "set_option synthInstance.maxHeartbeats 220000\n"]
+  ],
+  "ANNS.ChapterI.ExteriorPairingConnection": [
+    [16, 0, "set_option synthInstance.maxHeartbeats 220000\n"]
+  ],
+  "ANNS.ChapterI.ExteriorProductOne": [
+    [34, 0, "  let := FiniteDimensional.trans ℝ ℂ (ℂ →L[ℂ] ℂ)\n"]
+  ],
+  "ANNS.ChapterI.ExteriorProductUnit": [
+    [38, 1, "    smul_apply,map_nsmul,LinearMap.compAlternatingMap_apply] using!\n"]
+  ],
+  "ANNS.ChapterI.FiniteDualFormBundle": [
+    [9, 0, "set_option synthInstance.maxSize 512\n"]
+  ],
+  "ANNS.ChapterI.ManifoldFormPullback": [
+    [14, 0, "set_option synthInstance.maxSize 512\n"]
+  ],
+  "ANNS.ChapterI.RootContinuity": [
+    [2, 0, "\npublic import Mathlib.Topology.Maps.Proper.CompactlyGenerated\n"]
+  ],
+  "ANNS.ChapterI.ScalarExteriorProduct": [
+    [13, 0, "set_option synthInstance.maxHeartbeats 220000\n"]
+  ],
+  "ANNS.ChapterI.SmoothFunctionCompleteness": [
+    [92, 0, "private theorem jetFirstCountable (Z : Type*) [NormedAddCommGroup Z] :\n    FirstCountableTopology Z := inferInstance\n\n"],
+    [95, 0, "  have : ∀ i : ℕ × ℕ, FirstCountableTopology C(K.sets i.1, E [×i.2]→L[ℝ] ℂ) :=\n    fun i ↦ jetFirstCountable C(K.sets i.1, E [×i.2]→L[ℝ] ℂ)\n"]
+  ],
+  "ANNS.ChapterI.SmoothFunctionLimits": [
+    [2, 0, "\npublic import Mathlib.Analysis.Calculus.UniformLimitsDeriv\n"]
+  ],
+  "ANNS.ChapterI.SmoothFunctionMontel": [
+    [2, 0, "\npublic import Mathlib.Topology.UniformSpace.Ascoli\n"],
+    [84, 0, "  let : ProperSpace (E [×m]→L[ℝ] ℂ) := FiniteDimensional.proper ℂ _\n"]
+  ],
+  "ANNS.ChapterI.SmoothFunctionNonNormable": [
+    [100, 1, "    apply NNReal.coe_eq_zero.mp\n    exact hs i hi\n"]
+  ],
+  "ANNS.ChapterI.SmoothMollifierGraphs": [
+    [38, 1, "  by\n    rw [mollify_eq_point μ hc.continuous hs hf hk]\n    apply Lp.ext\n    exact (MemLp.coeFn_toLp _).trans (((schwartz μ hc hs hf hk).coeFn_toLp (p := 2) (by norm_num) μ).symm)\n"]
+  ],
+  "ANNS.ChapterI.TestFunctionNotFrechet": [
+    [2, 0, "\npublic import Mathlib.Topology.Baire.CompleteMetrizable\n"]
+  ],
+  "ANNS.ChapterI.WirtingerL2Energy": [
+    [35, 1, "  apply SchwartzMap.injective_toLp (p := 2) (by norm_num) (volume : Measure (Space n))\n"]
+  ],
+  "ANNS.ChapterII.GeometricDescentHomChange": [
+    [70, 1, "    ((ContinuousLinearMap.compL ℂ F F G).flip).bilinearRestrictScalars ℝ ℝ\n"],
+    [72, 1, "    (ContinuousLinearMap.compL ℂ F G G).bilinearRestrictScalars ℝ ℝ\n"]
+  ],
+  "ANNS.ChapterII.LocalDRRepresentatives": [
+    [33, 1, "    exact ConcreteCategory.hom_ext _ _ fun x ↦ hf i x)\n"]
+  ],
+  "ANNS.ChapterII.LocalDRSections": [
+    [76, 1, "    exact ConcreteCategory.hom_ext _ _ (fun s ↦ (φ.comm n U.unop s).symm))\n"]
+  ],
+  "ANNS.ChapterII.ResolutionToInjective": [
+    [36, 1, "  refine ⟨CochainComplex.mkHom K I.cocomplex b c hc.symm ?_,hb⟩\n"],
+    [40, 2, "    rw [← Category.assoc,e,Category.assoc,d_comp_d,comp_zero]\n  exact ⟨hs.descToInjective _ hz,hs.comp_descToInjective _ hz⟩\n"]
+  ],
+  "ANNS.ChapterII.RingedRecovery": [
+    [40, 1, "    exact (sharp_value a V.unop s x).trans (sharp_value b V.unop s x).symm\n"]
+  ],
+  "ANNS.ChapterIII.ChernForwardProbe": [
+    [107, 1, "    (fun d ↦ (∂_{axis d} φ).coeFn_toLp (p := 2) (by norm_num) MeasureTheory.volume)\n"]
+  ],
+  "ANNS.ChapterIII.ChernTransposeProbe": [
+    [107, 1, "    (fun d ↦ (∂_{axis d} φ).coeFn_toLp (p := 2) (by norm_num) MeasureTheory.volume)\n"]
+  ],
+  "ANNS.ChapterIII.CoframeGram": [
+    [27, 1, "  simp [gram,blade,Finsupp.single_apply,eq_comm]\n"]
+  ],
+  "ANNS.ChapterIII.DivisorActive": [
+    [5, 1, "/-! # ANNS III.2.98. Only prime divisors with a nonzero coefficient need an integration source -/\n"]
+  ],
+  "ANNS.ChapterIII.DolbeaultHilbert": [
+    [2, 0, "\npublic import Mathlib.Analysis.InnerProductSpace.Completion\n"]
+  ],
+  "ANNS.ChapterIII.FastL2Approximation": [
+    [2, 0, "\npublic import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum\n"]
+  ],
+  "ANNS.ChapterIII.FriedrichsWeakEquation": [
+    [46, 1, "    Lp.ext (((SchwartzMap.compSubConstCLM ℂ t ψ).coeFn_toLp (p := 2) (by norm_num) μ).trans\n"]
+  ],
+  "ANNS.ChapterIII.HardyIndices": [
+    [68, 1, "    simp [coeff_monomial,Ne.symm hb]\n"]
+  ],
+  "ANNS.ChapterIII.NilpotentSections": [
+    [2, 0, "\npublic import Mathlib.RingTheory.Noetherian.Nilpotent\n"]
+  ],
+  "ANNS.ChapterIII.PositiveCauchy": [
+    [2, 0, "\npublic import Mathlib.Analysis.InnerProductSpace.Positive\n"]
+  ],
+  "ANNS.ChapterIII.ProbeIntegral": [
+    [96, 1, "    φ.coeFn_toLp (p := 2) (by norm_num) MeasureTheory.volume] with z hz ht\n"]
+  ],
+  "ANNS.ChapterIII.RealGram": [
+    [2, 0, "\npublic import Mathlib.LinearAlgebra.Matrix.SchurComplement\n"]
+  ],
+  "ANNS.ChapterIII.SerreNondegenerate": [
+    [2, 0, "\npublic import Mathlib.LinearAlgebra.PerfectPairing.Basic\n"]
+  ],
+  "ANNS.ChapterIII.SmoothRestriction": [
+    [2, 0, "\npublic import Mathlib.Topology.ContinuousMap.LocallyConvex\n"]
+  ],
+  "ANNS.ChapterIII.TensorTangent": [
+    [49, 0, "  let := FiniteDimensional.trans ℝ ℂ (H n)\n  letI : FiniteDimensional ℂ (ℂ ⊗[ℝ] H n) := Module.Finite.of_basis ((Module.finBasis ℝ (H n)).baseChange ℂ)\n"]
+  ],
+  "ANNS.ChapterIII.TopCoefficient": [
+    [49, 1, "  simp [density,Module.Basis.coord_apply,Finsupp.single_apply, eq_comm]\n"]
+  ],
+  "ANNS.ChapterIII.TranslationIntegrability": [
+    [45, 1, "    (measurePreserving_add_left μ (-t)).quasiMeasurePreserving.ae (φ.coeFn_toLp (p := 2) (by norm_num) μ)]\n"]
+  ],
+  "Oka.AdicTransport": [
+    [31, 1, "      exact Ideal.mem_map_of_mem e.toRingHom ha\n"],
+    [39, 1, "      rw [← eq] at hb\n      change b ∈ Ideal.map e.toRingHom (I ^ n) at hb\n      rw [Ideal.mem_map_iff_of_surjective (f := e.toRingHom) e.surjective] at hb\n"],
+    [42, 0, "      change t.symm (e a • t v) ∈ powPiece I V n\n"]
+  ],
+  "Oka.LocalEquations": [
+    [45, 1, "  have eq : Ideal.map e.toRingHom P.ideal = Ideal.map e.toRingHom (maximal (openThick D P.U) P.x) :=\n"],
+    [49, 2, "      e a ∈ Ideal.map e.toRingHom J ↔ a ∈ J := by\n    rw [Ideal.mem_map_iff_of_surjective (f := e.toRingHom) e.surjective]\n"]
+  ],
+  "Oka.NullEvaluation": [
+    [55, 1, "    (h : Realized (Ideal.comap (linearEquiv L).symm.toRingHom P)) : Realized P := by\n"],
+    [58, 1, "  rw [← along_linear L hx,← e,Ideal.mem_comap]\n  change a ∈ P ↔ (linearEquiv L).symm (linearEquiv L a) ∈ P\n  rw [RingEquiv.symm_apply_apply]\n"]
+  ],
+  "Oka.NullPrimes": [
+    [35, 1, "  let J := Ideal.comap e.symm.toRingHom I\n"],
+    [56, 1, "    exact step (ih (Fin n → ℂ) (by simp)) _ (Ideal.comap_isPrime I _)\n"]
+  ],
+  "Oka.SaturationFinite": [
+    [5, 1, "/-! Finite global presentations give saturated submodules. Arbitrary submodules have a finite reduction on each compact set. -/\n"]
+  ]
+}

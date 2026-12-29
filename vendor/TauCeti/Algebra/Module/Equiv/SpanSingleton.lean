@@ -73,4 +73,23 @@ end LinearEquiv
 
 namespace LinearMap
 
+/-- **An endomorphism of a module isomorphic to the base ring fixing a nonzero element is the
+identity**, over a domain: in coordinates it is right multiplication by an element `a`, and
+`t * a = t` with `t ≠ 0` forces `a = 1`. -/
+theorem eq_id_of_apply_eq_self {R M : Type*} [Semiring R] [IsDomain R] [AddCommMonoid M]
+    [Module R M] (T : M →ₗ[R] M) (e : M ≃ₗ[R] R) {x : M} (hx : x ≠ 0) (hTx : T x = x) :
+    T = LinearMap.id := by
+  set T' : R →ₗ[R] R := e.toLinearMap ∘ₗ T ∘ₗ e.symm.toLinearMap
+  have hT' (t : R) : T' t = t * T' 1 := by
+    rw [← smul_eq_mul, ← map_smul, smul_eq_mul, mul_one]
+  have hT'e (y : M) : T' (e y) = e (T y) := by simp [T']
+  -- `T' 1 = 1`, by cancelling the nonzero coordinate of `x`.
+  have h1 : T' 1 = 1 := by
+    have h := hT'e x
+    rw [hTx, hT'] at h
+    exact mul_left_cancel₀ ((LinearEquiv.map_ne_zero_iff e).2 hx) (h.trans (mul_one (e x)).symm)
+  ext y
+  apply e.injective
+  rw [← hT'e, hT', h1, mul_one, LinearMap.id_apply]
+
 end LinearMap

@@ -19,6 +19,7 @@ public import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import TauCeti.Data.Fin.Tuple.Basic
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.LinearAlgebra.QuadraticForm.Prod

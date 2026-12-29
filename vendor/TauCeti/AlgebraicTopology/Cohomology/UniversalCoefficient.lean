@@ -307,6 +307,14 @@ def singularKroneckerEquivOfProjectiveHomology (n : ℕ) :
     P.singularCohomology R k M n ≃ₗ[k] (P.singularHomology R n ⟶ M) :=
   LinearEquiv.ofBijective _ (P.singularKronecker_bijective_of_projective_homology R M n)
 
+/-- The equivalence `TopPair.singularKroneckerEquivOfProjectiveHomology` is the relative Kronecker
+map. -/
+@[simp]
+lemma singularKroneckerEquivOfProjectiveHomology_apply (n : ℕ)
+    (α : P.singularCohomology R k M n) :
+    P.singularKroneckerEquivOfProjectiveHomology R M n α = P.singularKronecker k n α :=
+  (rfl)
+
 end ArbitraryCommRing
 
 section HereditarySingleDegree

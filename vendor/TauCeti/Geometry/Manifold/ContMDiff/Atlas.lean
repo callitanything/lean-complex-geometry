@@ -13,6 +13,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 public import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
@@ -192,6 +193,18 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 end OpenPartialHomeomorph
 
 namespace OpenPartialHomeomorph
+
+/-- A chart of the maximal atlas at `x` whose source lies in a given open neighbourhood `U` of `x`:
+the preferred chart at `x`, restricted to `U`. -/
+theorem exists_mem_maximalAtlas_source_subset {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {n : ℕ∞ω} [IsManifold I n M] {x : M} {U : Set M} (hU : IsOpen U) (hx : x ∈ U) :
+    ∃ c : OpenPartialHomeomorph M H,
+      c ∈ IsManifold.maximalAtlas I n M ∧ x ∈ c.source ∧ c.source ⊆ U := by
+  refine ⟨_, restr_mem_maximalAtlas _ (IsManifold.chart_mem_maximalAtlas x) hU, ?_⟩
+  rw [restr_source' _ _ hU]
+  exact ⟨⟨mem_chart_source H x, hx⟩, fun _ hy ↦ hy.2⟩
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {n : ℕ∞ω}

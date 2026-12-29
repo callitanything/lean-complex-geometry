@@ -16,6 +16,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.Sets.Compacts
 import TauCeti.Geometry.Manifold.ChartedSpace
+import TauCeti.Geometry.Manifold.ExtChartAt.PartialHomeomorph
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
 
 /-!
@@ -192,6 +193,17 @@ theorem comp_extChartAt_symm_comp_extChartAt_eventuallyEq {α : Type*} (f : M �
   filter_upwards [extChartAt_source_mem_nhds (I := I) x] with y hy
   exact congrArg f ((extChartAt I x).left_inv hy)
 
+variable (I) in
+/-- Every value of an extended chart lies in the range of the model with corners. -/
+theorem Manifold.extChartAt_mem_range (x y : M) : extChartAt I x y ∈ Set.range I := ⟨_, rfl⟩
+
+/-- A point of the chart source at `x` whose chart image lies in `s` lies in the extended chart
+source, and its chart image lies in `s ∩ range I`. -/
+theorem mem_extChartAt_source_and_mem_of_mem_preimage {x y : M} {s : Set E}
+    (hy : y ∈ (chartAt H x).source ∩ extChartAt I x ⁻¹' s) :
+    y ∈ (extChartAt I x).source ∧ extChartAt I x y ∈ s ∩ Set.range I :=
+  ⟨by simpa only [extChartAt_source] using hy.1, hy.2, Manifold.extChartAt_mem_range I x y⟩
+
 /-- Changing extended coordinates transports the coordinate image of a subset of the overlap
 onto its image in the second chart. No differentiability assumption is needed. -/
 theorem extChartAt_coordChange_image (α β : M) {s : Set M}
@@ -223,6 +235,31 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
+/-- An inherited extended chart restricts the ambient target to the points whose inverse
+coordinates lie in the open subset. -/
+theorem extChartAt_target_eq (U : Opens M) (x : U) :
+    (extChartAt I x).target = (extChartAt I (x : M)).target ∩
+      (extChartAt I (x : M)).symm ⁻¹' (U : Set M) := by
+  ext z
+  simp [extChartAt, chartAt_eq, OpenPartialHomeomorph.subtypeRestr_def,
+    PartialEquiv.trans_target, Function.comp_def, and_assoc]
+
+/-- The target of an inherited extended chart is contained in the ambient chart target. -/
+theorem extChartAt_target_subset (U : Opens M) (x : U) :
+    (extChartAt I x).target ⊆ (extChartAt I (x : M)).target := by
+  intro z hz
+  simp only [extChartAt, OpenPartialHomeomorph.extend_target] at hz ⊢
+  exact ⟨(chartAt H (x : M)).subtypeRestr_target_subset ⟨x⟩ hz.1, hz.2⟩
+
+/-- On the inherited chart target, the inverse extended chart followed by inclusion is the
+ambient inverse extended chart. -/
+theorem coe_extChartAt_symm_apply (U : Opens M) (x : U) {z : E}
+    (hz : z ∈ (extChartAt I x).target) :
+    ((extChartAt I x).symm z : M) = (extChartAt I (x : M)).symm z := by
+  simp only [extChartAt, OpenPartialHomeomorph.extend_target] at hz
+  simpa only [extChartAt, OpenPartialHomeomorph.extend_coe_symm, Function.comp_apply,
+    chartAt_eq] using (chartAt H (x : M)).subtypeRestr_symm_apply ⟨x⟩ hz.1
+
 end TopologicalSpace.Opens
 
 namespace TauCeti
@@ -231,6 +268,25 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+
+/-- The extended chart of an open subset at a point sends that point to the same coordinates as
+the extended chart of a larger open subset at its image under the inclusion. -/
+theorem extChartAt_inclusion_self {U V : TopologicalSpace.Opens M} (h : U ≤ V) (x : U) :
+    extChartAt I (TopologicalSpace.Opens.inclusion h x) (TopologicalSpace.Opens.inclusion h x) =
+      extChartAt I x x := by
+  simp [extChartAt, TopologicalSpace.Opens.chartAt_eq]
+
+/-- Near the chart image of a point of an open subset, the inverse extended chart of a larger
+open subset is the inclusion composed with the inverse extended chart of the smaller one. -/
+theorem extChartAt_inclusion_symm_eventuallyEq {U V : TopologicalSpace.Opens M} (h : U ≤ V)
+    (x : U) :
+    (extChartAt I (TopologicalSpace.Opens.inclusion h x)).symm =ᶠ[nhds (extChartAt I x x)]
+      TopologicalSpace.Opens.inclusion h ∘ (extChartAt I x).symm := by
+  have hc : Filter.Tendsto I.symm (nhds (extChartAt I x x))
+      (nhds (chartAt H (TopologicalSpace.Opens.inclusion h x) (Set.inclusion h x))) := by
+    simpa [extChartAt, TopologicalSpace.Opens.chartAt_eq] using
+      I.continuous_symm.tendsto (extChartAt I x x)
+  exact (TopologicalSpace.Opens.chartAt_inclusion_symm_eventuallyEq h).comp_tendsto hc
 
 namespace Manifold
 
@@ -257,6 +313,22 @@ locally closed. -/
 instance locallyCompactSpace_extChartAt_target [LocallyCompactSpace E] (x : M) :
     LocallyCompactSpace (extChartAt I x).target :=
   (isLocallyClosed_extChartAt_target x).locallyCompactSpace
+
+/-- On a sigma-compact manifold with locally compact model, select a countable set of chart
+centres whose chart sources cover the manifold, together with compact exhaustions of their chart
+targets. The empty manifold uses the empty set of centres. -/
+theorem exists_countable_chartExhaustion [LocallyCompactSpace E] [SigmaCompactSpace M] :
+    ∃ s : Set M, s.Countable ∧ (∀ x : M, ∃ i : s, x ∈ (extChartAt I (i : M)).source) ∧
+      Nonempty (∀ i : s, CompactExhaustion (extChartAt I (i : M)).target) := by
+  have := ProperSpace.of_locallyCompactSpace 𝕜 (E := E)
+  obtain ⟨s, hs, hcover⟩ := countable_cover_nhds_of_sigmaCompact
+    (fun x : M ↦ extChartAt_source_mem_nhds (I := I) x)
+  have hc : ∀ x : M, ∃ i : s, x ∈ (extChartAt I (i : M)).source := by
+    intro x
+    have hx : x ∈ ⋃ y ∈ s, (extChartAt I y).source := by rw [hcover]; trivial
+    obtain ⟨y, hy, hx⟩ := Set.mem_iUnion₂.mp hx
+    exact ⟨⟨y, hy⟩, hx⟩
+  exact ⟨s, hs, hc, ⟨fun i ↦ CompactExhaustion.choice (extChartAt I (i : M)).target⟩⟩
 
 /-- The coordinate image of an open subset of a chart source is measurable, without a
 measurable structure on the manifold. -/
@@ -386,6 +458,49 @@ variable [MeasurableSpace M] [BorelSpace M]
 
 section BorelModel
 
+/-- The Borel measurable space on the model vector space, used in this file. -/
+local instance extChartAtMeasurableSpaceE : MeasurableSpace E := borel E
+
+/-- The model vector space's measurable space is its Borel measurable space. -/
+local instance extChartAtBorelSpaceE : BorelSpace E := ⟨rfl⟩
+
+/-- The extended chart at `x`, restricted to its source, is a measurable embedding for the Borel
+measurable spaces. -/
+theorem measurableEmbedding_extChartAt_restrict (x : M) :
+    MeasurableEmbedding ((extChartAt I x).source.domRestrict (extChartAt I x)) := by
+  have hrange :
+      MeasurableSet (Set.range ((extChartAt I x).source.domRestrict (extChartAt I x))) := by
+    rw [Set.range_domRestrict, PartialEquiv.image_source_eq_target]
+    exact measurableSet_extChartAt_target x
+  have he := (extChartAtPartialHomeomorph I x).isEmbedding_restrict
+  rw [PartialHomeomorph.toFun_eq_coe, extChartAtPartialHomeomorph_coe,
+    extChartAtPartialHomeomorph_source] at he
+  exact he.measurableEmbedding hrange
+
+/-- For Borel measurable spaces on the manifold and on the model space, a subset of an extended
+chart's source is measurable exactly when its image in the model space is measurable. -/
+theorem measurableSet_image_extChartAt_iff [MeasurableSpace E] [BorelSpace E] {s : Set M} (x : M)
+    (hsource : s ⊆ (extChartAt I x).source) :
+    MeasurableSet ((extChartAt I x) '' s) ↔ MeasurableSet s := by
+  obtain rfl : ‹MeasurableSpace E› = extChartAtMeasurableSpaceE := ‹BorelSpace E›.measurable_eq
+  have himage : (extChartAt I x) '' s =
+      (extChartAt I x).source.domRestrict (extChartAt I x) '' (Subtype.val ⁻¹' s) := by
+    rw [Set.image_domRestrict, Set.inter_eq_left.mpr hsource]
+  rw [himage, (measurableEmbedding_extChartAt_restrict (I := I) x).measurableSet_image,
+    ← (MeasurableEmbedding.subtypeVal (isOpen_extChartAt_source (I := I) x).measurableSet)
+      |>.measurableSet_image, Subtype.image_preimage_coe, Set.inter_eq_right.mpr hsource]
+
+/-- For the Borel measurable space on the manifold, the image of a measurable subset of an
+extended chart's source is measurable in the model space, for any measurable space structure on
+it in which open sets are measurable. -/
+theorem _root_.MeasurableSet.image_extChartAt [MeasurableSpace E] [OpensMeasurableSpace E]
+    {s : Set M} (hs : MeasurableSet s) (x : M)
+    (hsource : s ⊆ (extChartAt I x).source) : MeasurableSet ((extChartAt I x) '' s) :=
+  OpensMeasurableSpace.borel_le _ <| by
+    let : MeasurableSpace E := borel E
+    have : BorelSpace E := ⟨rfl⟩
+    exact (measurableSet_image_extChartAt_iff x hsource).mpr hs
+
 end BorelModel
 
 section BallInterRange
@@ -393,7 +508,65 @@ section BallInterRange
 variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
 
+/-- A small ball about the chart point of `x`, intersected with the model range, lies in the chart
+target and over any prescribed neighbourhood of `x`. -/
+theorem exists_ball_inter_range_subset_extChartAt {x : M} {S : Set M} (hS : S ∈ 𝓝 x) :
+    ∃ ε > 0, Metric.ball (extChartAt I x x) ε ∩ Set.range I ⊆
+      (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' S := by
+  rw [← Metric.mem_nhdsWithin_iff]
+  refine Filter.inter_mem (extChartAt_target_mem_nhdsWithin x) ?_
+  rw [← map_extChartAt_symm_nhdsWithin_range (I := I) x] at hS
+  exact hS
+
+/-- A ball of positive radius about the chart point of `x`, intersected with the model range, is
+convex over `ℝ`, has unique derivatives over the field of the model and contains the chart
+point. -/
+theorem convex_uniqueDiffOn_ball_inter_range_extChartAt [NormedSpace ℝ E] (x : M) {ε : ℝ}
+    (hε : 0 < ε) :
+    Convex ℝ (Metric.ball (extChartAt I x x) ε ∩ Set.range I) ∧
+      UniqueDiffOn 𝕜 (Metric.ball (extChartAt I x x) ε ∩ Set.range I) ∧
+      extChartAt I x x ∈ Metric.ball (extChartAt I x x) ε ∩ Set.range I := by
+  refine ⟨(convex_ball _ _).inter I.convex_range, ?_, Metric.mem_ball_self hε,
+    extChartAt_target_subset_range x (mem_extChartAt_target x)⟩
+  rw [Set.inter_comm]
+  exact I.uniqueDiffOn.inter Metric.isOpen_ball
+
 end BallInterRange
+
+/-- A neighbourhood of the chart point within the model range on which flat arguments in a
+chart apply: it lies in the chart target, is convex over `ℝ` with unique derivatives over the
+field of the model, and its interior accumulates at the chart point. It is the intersection of a
+small ball with `range I`, so it need not be open when `M` has boundary or corners. -/
+theorem exists_convex_uniqueDiffOn_mem_nhdsWithin_extChartAt {𝕜 E H M : Type*}
+    [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
+    (x₀ : M) :
+    ∃ s : Set E, s ⊆ (extChartAt I x₀).target ∧ UniqueDiffOn 𝕜 s ∧ Convex ℝ s ∧
+      s ∈ 𝓝[Set.range I] extChartAt I x₀ x₀ ∧ extChartAt I x₀ x₀ ∈ s ∧
+      extChartAt I x₀ x₀ ∈ closure (interior s) := by
+  obtain ⟨ε, hε, hsub⟩ : ∃ ε > 0, Metric.ball (extChartAt I x₀ x₀) ε ∩ Set.range I ⊆
+      (extChartAt I x₀).target :=
+    Metric.mem_nhdsWithin_iff.mp (extChartAt_target_mem_nhdsWithin x₀)
+  obtain ⟨hconv, hu, hx⟩ := convex_uniqueDiffOn_ball_inter_range_extChartAt (I := I) x₀ hε
+  refine ⟨Metric.ball (extChartAt I x₀ x₀) ε ∩ Set.range I, hsub, hu, hconv, ?_, hx, ?_⟩
+  · rw [Set.inter_comm]
+    exact inter_mem_nhdsWithin _ (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hε))
+  · rw [interior_inter, Metric.isOpen_ball.interior_eq]
+    exact Metric.isOpen_ball.inter_closure
+      ⟨Metric.mem_ball_self hε, I.range_subset_closure_interior hx.2⟩
+
+/-- Every point of a chart target has a convex neighbourhood within the target. The target is
+relatively open in the convex range of the model, so a small ball intersected with `range I`
+works; it need not be open when `M` has boundary or corners. -/
+theorem exists_convex_subset_mem_nhdsWithin_extChartAt_target {𝕜 E H M : Type*}
+    [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
+    {x : M} {z : E} (hz : z ∈ (extChartAt I x).target) :
+    ∃ t ⊆ (extChartAt I x).target, Convex ℝ t ∧ t ∈ 𝓝[(extChartAt I x).target] z := by
+  obtain ⟨r, hr, hrs⟩ := Metric.mem_nhdsWithin_iff.mp (extChartAt_target_mem_nhdsWithin_of_mem hz)
+  exact ⟨Metric.ball z r ∩ Set.range I, hrs, (convex_ball z r).inter I.convex_range,
+    mem_nhdsWithin.mpr ⟨Metric.ball z r, Metric.isOpen_ball, Metric.mem_ball_self hr,
+      fun y hy ↦ ⟨hy.1, extChartAt_target_subset_range x hy.2⟩⟩⟩
 
 section ClosedBall
 
@@ -432,6 +605,29 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+/-- An ambient coordinate change into a chart on an open subset tends into the inherited
+chart target whenever the represented point belongs to that subset and chart source. -/
+theorem tendsto_extChartAt_restrict (U : Opens M) (x : M) (y : U) {z : E}
+    (hz : z ∈ (extChartAt I x).target)
+    (hy : (extChartAt I x).symm z ∈ U)
+    (hys : (extChartAt I x).symm z ∈ (extChartAt I (y : M)).source) :
+    Filter.Tendsto (fun w ↦ extChartAt I (y : M) ((extChartAt I x).symm w))
+      (𝓝[(extChartAt I x).target] z)
+      (𝓝[(extChartAt I y).target] extChartAt I (y : M) ((extChartAt I x).symm z)) := by
+  have hφ := continuousOn_extChartAt_symm (I := I) x z hz
+  have hψ := (continuousOn_extChartAt (I := I) (y : M)).continuousAt
+    ((isOpen_extChartAt_source (I := I) (y : M)).mem_nhds hys)
+  refine tendsto_nhdsWithin_iff.mpr ⟨hψ.tendsto.comp hφ, ?_⟩
+  have hU := hφ.eventually (U.isOpen.mem_nhds hy)
+  have hS := hφ.eventually ((isOpen_extChartAt_source (I := I) (y : M)).mem_nhds hys)
+  filter_upwards [hU, hS] with w hwU hwS
+  rw [U.extChartAt_target_eq y]
+  refine ⟨(extChartAt I (y : M)).map_source hwS, ?_⟩
+  rw [Set.mem_preimage, (extChartAt I (y : M)).left_inv hwS]
+  -- The eventual membership proof is expressed using the underlying carrier of the open set.
+  change U.carrier.Mem ((extChartAt I x).symm w)
+  exact hwU
 
 end TopologicalSpace.Opens
 

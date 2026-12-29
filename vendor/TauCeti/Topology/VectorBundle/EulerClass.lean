@@ -243,6 +243,19 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)]
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
+variable (F) in
+include F in
+/-- The nonzero vectors of a fibre of a real vector bundle form an open set. -/
+theorem isOpen_compl_zero_fiber (b : B) : IsOpen ({0}ᶜ : Set (E b)) := by
+  let e := (trivializationAt F E b).continuousLinearEquivAt ℝ b
+    (FiberBundle.mem_baseSet_trivializationAt' b)
+  have : ({0}ᶜ : Set (E b)) = e ⁻¹' {0}ᶜ := by
+    ext x
+    simp only [mem_compl_singleton_iff, mem_preimage]
+    exact (map_ne_zero_iff _ e.injective).symm
+  rw [this]
+  exact isOpen_compl_singleton.preimage e.continuous
+
 end Open
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R : C}
@@ -265,6 +278,13 @@ theorem fiberThomPairMap_fst_apply (b : B) (x : E b) :
     TopPair.Hom.fst (fiberThomPairMap F E b) x = TotalSpace.mk b x := by
   unfold fiberThomPairMap
   exact TopPair.ofSubsetMap_fst_apply _ _ _
+
+/-- The fibre inclusion of a Thom pair is the map of pairs induced by `x ↦ (b, x)`. -/
+theorem fiberThomPairMap_eq_ofSubsetMap (b : B) :
+    fiberThomPairMap F E b = TopPair.ofSubsetMap
+      (TopCat.ofHom ⟨TotalSpace.mk b, FiberBundle.continuous_totalSpaceMk F E b⟩)
+      (fun _ hx ↦ mem_zeroSectionCompl.2 hx) :=
+  (rfl)
 
 /-- The projection `π : E ⟶ B` of a fibre bundle, as a morphism of topological spaces out of the
 ambient space of its Thom pair. -/
@@ -456,6 +476,28 @@ theorem singularCohomologyMap_thomPairProj_singularCohomologyMap_zeroSectionHom_
     singularCohomologyMap_zeroSectionHom_comp_singularCohomologyMap_thomPairProj,
     ConcreteCategory.id_apply]
 
+/-- Fibrewise negation `v ↦ -v` of a real vector bundle, written `v ↦ (-1) • v`, as a self-map of
+its total space. -/
+def negTotalSpace : C(TotalSpace F E, TotalSpace F E) where
+  toFun v := TotalSpace.mk' F v.proj ((-1 : ℝ) • v.snd)
+  continuous_toFun := continuous_const.smul_totalSpace continuous_id
+
+/-- Fibrewise negation `v ↦ -v`, as a self-map of the Thom pair `(E, E₀)`. -/
+def negThomPairMap : thomPair F E ⟶ thomPair F E :=
+  TopPair.ofSubsetMap (TopCat.ofHom (negTotalSpace F E)) fun _ hv ↦
+    mem_zeroSectionCompl.2 (smul_ne_zero (neg_ne_zero.2 one_ne_zero) (mem_zeroSectionCompl.1 hv))
+
+@[simp]
+theorem negThomPairMap_fst_apply (v : TotalSpace F E) :
+    TopPair.Hom.fst (negThomPairMap F E) v = TotalSpace.mk' F v.proj ((-1 : ℝ) • v.snd) :=
+  TopPair.ofSubsetMap_fst_apply (X := TopCat.of (TotalSpace F E)) _ _ v
+
+/-- Fibrewise negation fixes the zero section. -/
+theorem zeroSectionHom_comp_negThomPairMap_fst :
+    zeroSectionHom F E ≫ TopPair.Hom.fst (negThomPairMap F E) = zeroSectionHom F E :=
+  TopCat.ext fun b ↦ (negThomPairMap_fst_apply F E _).trans
+    (congrArg (TotalSpace.mk' F b) (smul_zero (-1 : ℝ)))
+
 variable {F E} in
 /-- The straight-line homotopy `t • s` from the zero section to a continuous section `s`. -/
 def zeroSectionHomotopy {s : ∀ b, E b} (hs : Continuous fun b ↦ TotalSpace.mk' F b (s b)) :
@@ -539,6 +581,15 @@ theorem eulerClass_eq_zero_of_forall_ne_zero {s : ∀ b, E b}
     h _ compl_empty]
   exact comp_zero
 
+/-- **The Euler class is invariant under fibrewise negation**: pulling a relative class back along
+`v ↦ -v` does not change its Euler class, since negation fixes the zero section. -/
+theorem singularCohomologyMap_negThomPairMap_comp_eulerClass (n : ℕ) :
+    TopPair.singularCohomologyMap (negThomPairMap F E) n ≫ eulerClass R k M F E n =
+      eulerClass R k M F E n := by
+  rw [eulerClass_naturality F E (negThomPairMap F E) (𝟙 _)
+    ((zeroSectionHom_comp_negThomPairMap_fst F E).trans (Category.id_comp _).symm),
+    TopCat.singularCohomologyMap_id, Category.comp_id]
+
 variable (R k M)
 
 /-- **Exactness at the cohomology of the base**: `Hᵐ(E, E₀) ⟶ Hᵐ(B) ⟶ Hᵐ(E₀)`, the Euler class map
@@ -586,6 +637,34 @@ section FiberNeg
 variable {B : Type w} [TopologicalSpace B] (F : Type w) [NormedAddCommGroup F] [NormedSpace ℝ F]
   (E : B → Type w) [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)]
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
+
+/-- **Fibrewise negation is conjugate to negation of `F`.** On the fibre over `b`, read through a
+continuous linear equivalence `t : E b ≃L[ℝ] F`, the map `negThomPairMap` is
+`t⁻¹ ∘ (x ↦ -x) ∘ t`. -/
+theorem fiberThomPairMap_comp_negThomPairMap (b : B) (t : E b ≃L[ℝ] F) :
+    fiberThomPairMap F E b ≫ negThomPairMap F E =
+      t.complZeroPairIso.hom ≫ (ContinuousLinearEquiv.neg ℝ : F ≃L[ℝ] F).complZeroPairIso.hom ≫
+        t.complZeroPairIso.inv ≫ fiberThomPairMap F E b := by
+  refine TopPair.hom_ext_of_fst _ (TopCat.ext fun (x : E b) ↦ ?_)
+  have h₁ : TopPair.Hom.fst t.complZeroPairIso.inv
+      (TopPair.Hom.fst (ContinuousLinearEquiv.neg ℝ : F ≃L[ℝ] F).complZeroPairIso.hom
+        (TopPair.Hom.fst t.complZeroPairIso.hom x)) = (-1 : ℝ) • x := by
+    have h : t.symm (-t x) = (-1 : ℝ) • x := by
+      simpa using t.symm_apply_apply ((-1 : ℝ) • x)
+    simp only [ContinuousLinearEquiv.complZeroPairIso_hom_fst_apply,
+      ContinuousLinearEquiv.complZeroPairIso_inv_fst_apply, ContinuousLinearEquiv.neg_apply]
+    exact h
+  -- The ambient map of a composite of maps of pairs is the composite of the ambient maps. After
+  -- `TopPair.Hom.fst_comp`, `ConcreteCategory.comp_apply` and `ContinuousMap.comp_apply` do not
+  -- fire: the intermediate objects are `TopPair.ofSubset` carriers that agree with the types of
+  -- the composed maps only after unfolding. So `change` states the iterated applications.
+  change TopPair.Hom.fst (negThomPairMap F E) (TopPair.Hom.fst (fiberThomPairMap F E b) x) =
+    TopPair.Hom.fst (fiberThomPairMap F E b) (TopPair.Hom.fst t.complZeroPairIso.inv
+      (TopPair.Hom.fst (ContinuousLinearEquiv.neg ℝ : F ≃L[ℝ] F).complZeroPairIso.hom
+        (TopPair.Hom.fst t.complZeroPairIso.hom x)))
+  rw [h₁]
+  exact (congrArg _ (fiberThomPairMap_fst_apply F E b x)).trans
+    ((negThomPairMap_fst_apply F E _).trans (fiberThomPairMap_fst_apply F E b _).symm)
 
 end FiberNeg
 

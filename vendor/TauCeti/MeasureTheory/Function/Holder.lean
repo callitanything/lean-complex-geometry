@@ -11,10 +11,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import TauCeti.MeasureTheory.Function.Lp.One
 import Mathlib.Analysis.InnerProductSpace.Continuous
-public import Mathlib.Algebra.Order.Module.PositiveLinearMap
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import TauCeti.MeasureTheory.Function.Lp.Norm
 
 /-!
 # Hölder estimates for pointwise pairings
@@ -107,6 +106,14 @@ section Evaluation
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W]
   [NormedSpace 𝕜 W] {f : α → V →L[𝕜] W} {g : α → V}
 
+/-- Evaluating an `L^p` function with values in continuous linear maps on an `L^q` function is
+integrable when the exponents are Hölder conjugate. This covers dual pairings, where
+`W = 𝕜`. -/
+theorem integrable_apply (hf : MemLp f p μ) (hg : MemLp g q μ) :
+    Integrable (fun x ↦ f x (g x)) μ :=
+  memLp_one_iff_integrable.1
+    ((ContinuousLinearMap.id 𝕜 (V →L[𝕜] W)).memLp_of_bilin 1 hf hg)
+
 end Evaluation
 
 section Composition
@@ -132,6 +139,14 @@ open scoped InnerProductSpace
 
 variable {α 𝕜 H : Type*} [MeasurableSpace α] [RCLike 𝕜] [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H] {μ : Measure α}
+
+/-- Hölder's inequality makes the pairing `x ↦ ⟪h x, g x⟫` integrable for `h ∈ L^q` and
+`g ∈ L^{q'}`. For `q = q' = 2` this is `MeasureTheory.MemLp.integrable_inner`. -/
+theorem MemLp.integrable_inner_of_holderConjugate {q q' : ℝ≥0∞} [q.HolderConjugate q']
+    {h g : α → H} (hh : MemLp h q μ) (hg : MemLp g q' μ) :
+    Integrable (fun x => ⟪h x, g x⟫_𝕜) μ :=
+  memLp_one_iff_integrable.1 <| hh.of_bilin (fun a b => ⟪a, b⟫_𝕜) 1 hg continuous_inner
+    (ae_of_all _ fun x => by simpa [← NNReal.coe_le_coe] using norm_inner_le_norm (h x) (g x))
 
 end MeasureTheory
 
@@ -215,12 +230,54 @@ namespace TauCeti
 
 open MeasureTheory
 
+/-- **Hölder's inequality** for the Bochner integral of a pointwise evaluation:
+`‖∫ x, f x (g x) ∂μ‖ₑ ≤ eLpNorm f p μ * eLpNorm g q μ` for a field `f` of continuous linear maps
+and Hölder conjugate exponents `p` and `q`, with extended norms, so that either seminorm may be
+infinite. For `W = 𝕜` this bounds the integral pairing of `X⋆`-valued functions with
+`X`-valued functions. -/
+theorem enorm_integral_clm_apply_le {α 𝕜 V W : Type*} [MeasurableSpace α]
+    [NontriviallyNormedField 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W]
+    [NormedSpace 𝕜 W] [NormedSpace ℝ W] {μ : Measure α} {p q : ℝ≥0∞} [p.HolderConjugate q]
+    {f : α → V →L[𝕜] W} {g : α → V} :
+    ‖∫ x, f x (g x) ∂μ‖ₑ ≤ eLpNorm f p μ * eLpNorm g q μ := by
+  calc ‖∫ x, f x (g x) ∂μ‖ₑ ≤ eLpNorm (fun x => f x (g x)) 1 μ :=
+      (eNorm_integral_le_lintegral_eNorm _).trans lintegral_eNorm_le_eLpNorm_one
+    _ ≤ eLpNorm f p μ * eLpNorm g q μ := by
+      simpa using eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_pos
+        (fun (A : V →L[𝕜] W) (v : V) => A v) 1
+        isBoundedBilinearMap_apply.continuous.comp_aestronglyMeasurable₂
+        (.of_forall fun x => by simpa using (f x).le_opENorm (g x)) zero_lt_one
+
 section Pairing
 
 variable {𝕜 S X : Type*} [NontriviallyNormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
   [CompleteSpace 𝕜] [MeasurableSpace S] {μ : Measure S}
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   [q.HolderConjugate p]
+
+variable (𝕜 X μ p q) in
+/-- The integral pairing `g ↦ (f ↦ ∫ g s (f s) dμ)` from `L^q(μ; X⋆)` to the continuous dual of
+`Lᵖ(μ; X)`, for Hölder conjugate exponents `p` and `q`. This abbreviation of Mathlib's bilinear
+pairing `ContinuousLinearMap.lpPairing` of the evaluation map only fixes the order of the
+arguments. -/
+noncomputable abbrev bochnerDualMap : Lp (StrongDual 𝕜 X) q μ →L[𝕜] StrongDual 𝕜 (Lp X p μ) :=
+  (ContinuousLinearMap.id 𝕜 (StrongDual 𝕜 X)).lpPairing μ q p
+
+/-- The integral formula for the pairing of `g ∈ L^q(μ; X⋆)` with `f ∈ Lᵖ(μ; X)`. -/
+@[simp]
+theorem bochnerDualMap_apply (g : Lp (StrongDual 𝕜 X) q μ) (f : Lp X p μ) :
+    bochnerDualMap 𝕜 X μ p q g f = ∫ s, g s (f s) ∂μ := by
+  simp [ContinuousLinearMap.lpPairing_eq_integral]
+
+/-- The integral formula for the pairing of `g ∈ L^q(μ; X⋆)` with `f ∈ Lᵖ(μ; X)`, through any
+almost everywhere equal representatives `g'` of `g` and `f'` of `f`. -/
+theorem bochnerDualMap_apply_of_ae_eq {g : Lp (StrongDual 𝕜 X) q μ} {f : Lp X p μ}
+    {g' : S → StrongDual 𝕜 X} {f' : S → X} (hg : g =ᵐ[μ] g') (hf : f =ᵐ[μ] f') :
+    bochnerDualMap 𝕜 X μ p q g f = ∫ s, g' s (f' s) ∂μ := by
+  rw [bochnerDualMap_apply]
+  refine integral_congr_ae ?_
+  filter_upwards [hg, hf] with s hgs hfs
+  rw [hgs, hfs]
 
 end Pairing
 

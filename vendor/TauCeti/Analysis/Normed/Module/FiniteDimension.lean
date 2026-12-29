@@ -130,6 +130,25 @@ theorem eq_or_eq_neg_of_norm_eq_of_finrank_eq_one
   rcases (abs_eq (by positivity : (0 : ℝ) ≤ 1)).mp hc with hc | hc <;>
     simp [hc]
 
+/-- **Continuous families of vectors spanning subspaces of constant dimension.** Let `Y y` be `r`
+vectors of a subspace `W y` of `E`, depending continuously on `y` in an open set `U₀`, where every
+`W y` with `y ∈ U₀` has dimension `r`. If the vectors `Y x₀` are linearly independent, then on an
+open neighbourhood of `x₀` in `U₀` the vectors `Y y` are linearly independent and span `W y`. -/
+theorem exists_isOpen_linearIndependent_span_range_eq {X : Type*} [TopologicalSpace X] {r : ℕ}
+    {U₀ : Set X} (hU₀ : IsOpen U₀) {Y : X → Fin r → E} (hY : ContinuousOn Y U₀)
+    {W : X → Submodule 𝕜 E} (hYW : ∀ y ∈ U₀, ∀ k, Y y k ∈ W y)
+    (hW : ∀ y ∈ U₀, Module.finrank 𝕜 (W y) = r) {x₀ : X} (hx₀ : x₀ ∈ U₀)
+    (hY₀ : LinearIndependent 𝕜 (Y x₀)) :
+    ∃ U ⊆ U₀, IsOpen U ∧ x₀ ∈ U ∧
+      ∀ y ∈ U, LinearIndependent 𝕜 (Y y) ∧ Submodule.span 𝕜 (Set.range (Y y)) = W y := by
+  refine ⟨U₀ ∩ Y ⁻¹' {f | LinearIndependent 𝕜 f}, Set.inter_subset_left,
+    hY.isOpen_inter_preimage hU₀ isOpen_setOfPred_linearIndependent, ⟨hx₀, hY₀⟩,
+    fun y hy ↦ ⟨hy.2, ?_⟩⟩
+  -- `r` independent vectors of the `r`-dimensional space `W y` span it.
+  refine Submodule.eq_of_le_of_finrank_eq (Submodule.span_le.mpr
+    (Set.range_subset_iff.mpr (hYW y hy.1))) ?_
+  rw [finrank_span_eq_card hy.2, Fintype.card_fin, hW y hy.1]
+
 section Star
 
 open scoped ComplexConjugate
@@ -190,6 +209,33 @@ private theorem exists_norm_det_le_mul_opNorm_pow :
         exact hlt.le
     _ ≤ (δ⁻¹ * ‖c‖ * ‖f‖) ^ Module.finrank 𝕜 E := by gcongr
     _ = (δ⁻¹ * ‖c‖) ^ Module.finrank 𝕜 E * ‖f‖ ^ Module.finrank 𝕜 E := mul_pow _ _ _
+
+/-- **The determinant is bounded by the operator norm**: `‖det f‖ ≤ ‖f‖ ^ n` for a continuous
+linear endomorphism `f` of a normed space of finite dimension `n` over a complete nontrivially
+normed field. In infinite dimension both sides are `1`. -/
+theorem norm_det_le_opNorm_pow (f : E →L[𝕜] E) : ‖f.det‖ ≤ ‖f‖ ^ Module.finrank 𝕜 E := by
+  obtain ⟨C, hC0, hC⟩ := exists_norm_det_le_mul_opNorm_pow (𝕜 := 𝕜) (E := E)
+  set B := ‖f‖ ^ Module.finrank 𝕜 E
+  -- Applied to the powers of `f`, the bound gives `‖det f‖ ^ (k + 1) ≤ C * B ^ (k + 1)`.
+  have hpow (k : ℕ) : ‖f.det‖ ^ (k + 1) ≤ C * B ^ (k + 1) :=
+    calc ‖f.det‖ ^ (k + 1) = ‖(f ^ (k + 1)).det‖ := by
+          rw [det, det, toLinearMap_pow, map_pow, norm_pow]
+      _ ≤ C * ‖f ^ (k + 1)‖ ^ Module.finrank 𝕜 E := hC _
+      _ ≤ C * (‖f‖ ^ (k + 1)) ^ Module.finrank 𝕜 E := by
+          gcongr
+          exact norm_pow_le' f k.succ_pos
+      _ = C * B ^ (k + 1) := by simp only [B]; ring
+  by_contra! hlt
+  rcases (show 0 ≤ B by positivity).eq_or_lt with hB0 | hB0
+  · have h0 := hpow 0
+    simp [← hB0] at h0
+    simp [← hB0, h0] at hlt
+  -- The powers of `‖det f‖ / B > 1` are unbounded, but they are bounded by `C`.
+  have hr : 1 < ‖f.det‖ / B := (one_lt_div hB0).mpr hlt
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt C hr
+  have hk' := hk.trans (pow_lt_pow_right₀ hr k.lt_succ_self)
+  rw [div_pow, lt_div_iff₀ (by positivity)] at hk'
+  exact (hk'.trans_le (hpow k)).false
 
 end ContinuousLinearMap
 

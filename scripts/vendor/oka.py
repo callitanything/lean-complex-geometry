@@ -12,10 +12,10 @@ import sys
 import tarfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from anns import IMPORT, LICENSE_HASH, REV, ROOT, sha  # noqa: E402
+from anns import IMPORT, LICENSE_HASH, REV, ROOT, analytic_sources, sha  # noqa: E402
 
-ROOTS = ("Oka.CartanSerre", "Oka.RemmertSupport", "Oka.OpenCoherenceCover")
-DIGEST = "a5c2b21476ef60b73eeaace5be538d84c2801d5dce9bfe343dcc7eb7f76203cb"
+ROOTS = ("Oka.CartanSerre", "Oka.RemmertSupport")
+DIGEST = "1d2f040826293cfc9b86218414deb6371aad849b8a638aa30d6e07ea96f385db"
 UEDA = "ThirdPartyLicenses/UedaTypeLinearization-Apache-2.0.txt"
 MANIFEST = "docs/OKA_SOURCES.json"
 HASHES = {
@@ -97,6 +97,8 @@ def modules(archive):
         raise SystemExit("Unexpected Oka import graph or source bytes")
     expected = {Path(name.replace(".", "/") + ".lean"): adapt(name, data)
                 for name, data in selected.items()}
+    for name, source in analytic_sources("Oka", files, selected, manifest).items():
+        expected[Path(name.replace(".", "/") + ".lean")] = source
     expected[Path("LICENSE-ANNS")] = files["LICENSE"]
     expected[Path("LICENSE-UEDA")] = files[UEDA]
     return expected

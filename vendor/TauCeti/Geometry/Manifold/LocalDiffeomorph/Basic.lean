@@ -210,6 +210,15 @@ theorem extChartPartialDiffeomorph_source (x : M) :
   rw [extChartPartialDiffeomorph_toPartialEquiv,
     PartialEquiv.IsImage.restr_source]
 
+/-- The center of the restricted extended chart belongs to its source exactly when it is an
+interior point of the manifold. -/
+@[simp]
+theorem mem_extChartPartialDiffeomorph_source (x : M) :
+    x ∈ (extChartPartialDiffeomorph I n x).source ↔ I.IsInteriorPoint x := by
+  rw [extChartPartialDiffeomorph_source, mem_inter_iff, mem_preimage]
+  simp only [mem_extChartAt_source, true_and]
+  exact (ModelWithCorners.isInteriorPoint_iff (I := I)).symm
+
 /-- The target of the restricted extended chart is the interior of the original chart target. -/
 @[simp]
 theorem extChartPartialDiffeomorph_target (x : M) :
@@ -282,6 +291,14 @@ theorem _root_.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_mem_maximalAtlas
     (e : OpenPartialHomeomorph M H) (he : e ∈ IsManifold.maximalAtlas I n M) {x : M}
     (hx : x ∈ e.source) : IsLocalDiffeomorphAt I I n e x :=
   isLocalDiffeomorphAt_of_eqOn (Φ := e.toPartialDiffeomorph he) hx fun _ _ => rfl
+
+/-- The inverse of a chart in the `C^n` maximal atlas is a local diffeomorphism at every point of
+its target. -/
+theorem _root_.OpenPartialHomeomorph.isLocalDiffeomorphAt_symm_of_mem_maximalAtlas
+    (e : OpenPartialHomeomorph M H) (he : e ∈ IsManifold.maximalAtlas I n M) {y : H}
+    (hy : y ∈ e.target) : IsLocalDiffeomorphAt I I n e.symm y :=
+  isLocalDiffeomorphAt_of_eqOn (Φ := (e.toPartialDiffeomorph he).symm) hy
+    fun _ _ => rfl
 
 /-- **Being a local diffeomorphism at a point is an open condition.** A `C^n` local diffeomorphism
 at `x` is a `C^n` local diffeomorphism at every nearby point. -/

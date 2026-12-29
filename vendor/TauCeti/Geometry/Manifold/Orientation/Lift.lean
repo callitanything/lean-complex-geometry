@@ -184,6 +184,17 @@ theorem flip_flip (o : OrientationLift I M ι) : o.flip.flip = o := by
   · exact _root_.neg_neg o.modelOrientation
   · simp [flip]
 
+/-- Reverse the induced orientation while holding the chart signs fixed. -/
+instance : Neg (OrientationLift I M ι) where
+  neg o := { o with modelOrientation := -o.modelOrientation }
+
+@[simp]
+theorem neg_modelOrientation (o : OrientationLift I M ι) :
+    (-o).modelOrientation = -o.modelOrientation := (rfl)
+
+@[simp]
+theorem neg_sign (o : OrientationLift I M ι) (α) (x) : (-o).sign α x = o.sign α x := (rfl)
+
 /-- Reindex the model orientation of a lift along an equivalence of index types, keeping its chart
 signs. -/
 def reindex {ι' : Type*} [Fintype ι'] (e : ι ≃ ι') (o : OrientationLift I M ι) :
@@ -234,6 +245,12 @@ theorem continuousOn_signAt (o : OrientationLift I M ι) (α : M) :
   convert (o.locallyConstant_sign α).continuous using 1
   funext x
   exact o.signAt_of_mem x.property
+
+@[simp]
+theorem neg_signAt (o : OrientationLift I M ι) (α x : M) :
+    (-o).signAt α x = o.signAt α x := by
+  classical
+  by_cases hx : x ∈ (chartAt H α).source <;> simp [hx]
 
 /-- Diagonal reversal negates the total sign on the chart source. -/
 theorem flip_signAt_of_mem (o : OrientationLift I M ι) {α x : M}
@@ -335,6 +352,20 @@ theorem orientationAt_eq (o : OrientationLift I M ι) (x : M) :
   change _root_.Orientation.map ι (LinearEquiv.refl ℝ E) _ = _ at h
   rwa [_root_.Orientation.map_refl] at h
 
+/-- The tangent basis sign is the model basis sign multiplied by the preferred chart sign. -/
+theorem signBasis_orientationAt [DecidableEq ι] (o : OrientationLift I M ι)
+    (b : Module.Basis ι ℝ E) (x : M) :
+    _root_.Orientation.signBasis (o.orientationAt x) b =
+      _root_.Orientation.signBasis o.modelOrientation b * o.signAt x x := by
+  rw [orientationAt_eq]
+  -- The preferred tangent fibre is definitionally E; identify its scalar structure
+  -- explicitly so the model-space signBasis simplifications match.
+  change _root_.Orientation.signBasis
+    (o.chartOrientation x ⟨x, mem_chart_source H x⟩) b = _
+  rw [chartOrientation_eq_ite, signAt_of_mem _ (mem_chart_source H x)]
+  rcases Int.units_eq_one_or (o.sign x ⟨x, mem_chart_source H x⟩) with h | h <;>
+    simp [h]
+
 /-- The tangent orientations of a lift vary locally constantly in bundle trivializations. -/
 def toVectorBundleOrientation (o : OrientationLift I M ι) :
     TauCeti.VectorBundleOrientation E (TangentSpace I : M → Type _) ι where
@@ -355,6 +386,19 @@ def toVectorBundleOrientation (o : OrientationLift I M ι) :
 @[simp]
 theorem toVectorBundleOrientation_apply (o : OrientationLift I M ι) (x : M) :
     o.toVectorBundleOrientation x = o.orientationAt x := (rfl)
+
+/-- Negating the model orientation reverses every induced tangent orientation. -/
+@[simp]
+theorem orientationAt_neg (o : OrientationLift I M ι) (x : M) :
+    (-o).orientationAt x = -o.orientationAt x := by
+  apply ((trivializationAt E (TangentSpace I) x).mapOrientation ι
+    (FiberBundle.mem_baseSet_trivializationAt' x)).injective
+  rw [Bundle.Trivialization.mapOrientation_neg,
+    mapOrientation_orientationAt _ (mem_chart_source H x),
+    mapOrientation_orientationAt _ (mem_chart_source H x)]
+  simp only [chartOrientation, _root_.Orientation.intCast_units_smul_eq_ite,
+    neg_sign, neg_modelOrientation]
+  split_ifs <;> rfl
 
 /-- Reindexing a lift reindexes every induced tangent orientation. -/
 @[simp]
@@ -490,6 +534,12 @@ theorem eq_or_eq_flip_of_orientationAt {o o' : OrientationLift I M ι}
   · exact .inr (ext_of_orientationAt hm (by simpa using h))
 
 end Tangent
+
+@[simp]
+theorem flip_neg (o : OrientationLift I M ι) : (-o).flip = -o.flip := by
+  apply OrientationLift.ext (by simp only [flip_modelOrientation, neg_modelOrientation])
+  funext α x
+  simp only [flip_sign, neg_sign]
 
 /-- The equivalence relation that forgets the simultaneous reversal of the model orientation
 and all chart signs. -/

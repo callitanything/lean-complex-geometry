@@ -19,6 +19,7 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Linear
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.OrientationLift
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.ExtChartAt.Integral
+import TauCeti.Topology.Algebra.Support
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Order.Disjointed
 import Mathlib.Topology.PartitionOfUnity
@@ -150,11 +151,37 @@ private theorem coverIntegral_flip [FiniteDimensional ℝ E] {s : Set M}
   rw [coverIntegral_eq_sum_chartIntegral, coverIntegral_eq_sum_chartIntegral]
   simp_rw [Manifold.OrientationLift.chartIntegral_flip]
 
+private theorem coverIntegral_neg [FiniteDimensional ℝ E] {s : Set M}
+    (l : Manifold.OrientationLift I M (Fin k)) (b : Module.Basis (Fin k) ℝ E)
+    (φ : RoughForm I M ℝ k) (c : ChartCover (I := I) s) :
+    coverIntegral (-l) b φ c = -coverIntegral l b φ c := by
+  rw [coverIntegral_eq_sum_chartIntegral, coverIntegral_eq_sum_chartIntegral]
+  simp_rw [Manifold.OrientationLift.chartIntegral_neg, Finset.sum_neg_distrib]
+
 private theorem coverIntegral_zero [FiniteDimensional ℝ E] {s : Set M}
     (l : Manifold.OrientationLift I M (Fin k)) (b : Module.Basis (Fin k) ℝ E)
     (c : ChartCover (I := I) s) : coverIntegral l b (0 : RoughForm I M ℝ k) c = 0 := by
   unfold coverIntegral
   simp only [RoughForm.signedInChartAt_zero, integral_zero, Finset.sum_const_zero, mul_zero]
+
+private theorem coverIntegral_smul [FiniteDimensional ℝ E] {s : Set M}
+    (l : Manifold.OrientationLift I M (Fin k)) (b : Module.Basis (Fin k) ℝ E)
+    (c : ℝ) (φ : RoughForm I M ℝ k) (p : ChartCover (I := I) s) :
+    coverIntegral l b (c • φ) p = c * coverIntegral l b φ p := by
+  unfold coverIntegral
+  simp_rw [RoughForm.signedInChartAt_smul]
+  simp_rw [integral_const_mul]
+  rw [← Finset.mul_sum]
+  ring
+
+private theorem coverIntegral_choose_eq [FiniteDimensional ℝ E]
+    (l : Manifold.OrientationLift I M (Fin k)) (b : Module.Basis (Fin k) ℝ E)
+    (φ : RoughForm I M ℝ k) {s t : Set M} (hs : IsCompact s) (ht : IsCompact t)
+    (hst : s = t) :
+    coverIntegral l b φ (chooseChartCover (I := I) s hs) =
+      coverIntegral l b φ (chooseChartCover (I := I) t ht) := by
+  subst t
+  rfl
 
 /-- The signed coefficient of an integrable top form in a preferred chart is integrable for the
 Haar measure of any basis, when the chart sign is continuous. -/
@@ -255,6 +282,25 @@ public theorem IntegrableTopForm.isCompact {φ : RoughForm I M ℝ k}
   let : BorelSpace E := ⟨rfl⟩
   exact ((integrableTopForm_iff φ).mp hi).1
 
+/-- Multiplication by a nonzero scalar preserves top-form integrability. -/
+public theorem integrableTopForm_smul_iff (c : ℝ) (φ : RoughForm I M ℝ k) (hc : c ≠ 0) :
+    IntegrableTopForm (c • φ) ↔ IntegrableTopForm φ := by
+  let : MeasurableSpace E := borel E
+  let : BorelSpace E := ⟨rfl⟩
+  rw [integrableTopForm_iff, integrableTopForm_iff, RoughForm.tsupport_smul c φ hc]
+  apply and_congr Iff.rfl
+  apply and_congr Iff.rfl
+  apply forall_congr'
+  intro b
+  apply forall_congr'
+  intro α
+  have heq : (c • φ).signedInChartAt b α (fun _ ↦ 1) =
+      fun y ↦ c * φ.signedInChartAt b α (fun _ ↦ 1) y := by
+    funext y
+    exact RoughForm.signedInChartAt_fun_smul (fun _ ↦ c) φ b α (fun _ ↦ 1) y
+  rw [heq]
+  exact integrable_const_mul_iff (isUnit_iff_ne_zero.mpr hc) _
+
 /-- The sum of two integrable top forms is integrable. -/
 public theorem IntegrableTopForm.add {φ ψ : RoughForm I M ℝ k}
     (hφ : IntegrableTopForm φ) (hψ : IntegrableTopForm ψ) : IntegrableTopForm (φ + ψ) := by
@@ -349,6 +395,24 @@ private theorem integralTopForm_eq_coverIntegral [MeasurableSpace E] [BorelSpace
   rw [integralTopForm_mk l φ hi b]
   exact coverIntegral_eq l φ hi b _ c Subset.rfl hc
 
+/-- Any finite open chart cover computes the canonical integral through its disjoint Borel
+pieces. The formula is independent of the cover and model basis and permits overlapping charts. -/
+public theorem integralTopForm_eq_sum_disjointed_chart_integrals [IsManifold I 1 M]
+    [MeasurableSpace E] [BorelSpace E] (l : Manifold.OrientationLift I M (Fin k))
+    (φ : RoughForm I M ℝ k) (hi : IntegrableTopForm φ) (b : Module.Basis (Fin k) ℝ E)
+    {m : ℕ} (α : Fin m → M) (u : Fin m → Set M) (hu : ∀ i, IsOpen (u i))
+    (hs : ∀ i, u i ⊆ (extChartAt I (α i)).source)
+    (hc : _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) φ ⊆ ⋃ i, u i) :
+    integralTopForm (Manifold.Orientation.mk l) φ =
+      (Orientation.signBasis l.modelOrientation b : ℝ) * ∑ i,
+        ∫ y in (extChartAt I (α i)) '' disjointed u i,
+          φ.signedInChartAt b (α i) (fun x ↦ l.signAt (α i) x) y ∂b.addHaar := by
+  let c : ChartCover (I := I) (_root_.tsupport (α := E [⋀^Fin _]→L[ℝ] ℝ) φ) := ⟨m, α, u, hu, hs, hc⟩
+  rw [integralTopForm_eq_coverIntegral l φ hi b c Subset.rfl]
+  unfold coverIntegral
+  simp only [ChartCover.piece_def]
+  rfl
+
 /-- The top-form integral is additive on integrable rough forms. -/
 public theorem integralTopForm_add_of_integrable [IsManifold I 1 M]
     (o : Manifold.Orientation I M (Fin k)) {φ ψ : RoughForm I M ℝ k}
@@ -367,6 +431,21 @@ public theorem integralTopForm_add_of_integrable [IsManifold I 1 M]
     integralTopForm_eq_coverIntegral l _ hφ b c subset_union_left,
     integralTopForm_eq_coverIntegral l _ hψ b c subset_union_right,
     coverIntegral_add l b φ ψ hφ hψ c]
+
+/-- Reversing the manifold orientation reverses the total integral, including its value on
+nonintegrable rough forms. -/
+public theorem integralTopForm_neg (o : Manifold.Orientation I M (Fin k))
+    (φ : RoughForm I M ℝ k) : integralTopForm (-o) φ = -integralTopForm o φ := by
+  classical
+  let : MeasurableSpace E := borel E
+  let : BorelSpace E := ⟨rfl⟩
+  obtain ⟨l, rfl⟩ := o.exists_lift
+  by_cases hi : IntegrableTopForm φ
+  · let b := Module.finBasisOfFinrankEq ℝ E (by simpa using l.card_eq.symm)
+    rw [Manifold.Orientation.neg_mk, integralTopForm_mk (-l) φ hi b,
+      integralTopForm_mk l φ hi b, coverIntegral_neg]
+  · rw [integralTopForm_eq_zero_of_not_integrable _ _ hi,
+      integralTopForm_eq_zero_of_not_integrable _ _ hi, neg_zero]
 
 /-- The zero top form has zero integral. -/
 @[simp]
@@ -395,6 +474,28 @@ public theorem integralTopForm_sum [IsManifold I 1 M] {ι : Type*}
       integralTopForm_add_of_integrable o (hφ i (Finset.mem_insert_self i s))
         (IntegrableTopForm.sum b φ s (fun j hj ↦ hφ j (Finset.mem_insert_of_mem hj))),
       ih (fun j hj ↦ hφ j (Finset.mem_insert_of_mem hj))]
+
+/-- Constant scalar multiplication commutes with the total top-form integral, even for
+nonintegrable rough forms. -/
+public theorem integralTopForm_smul (o : Manifold.Orientation I M (Fin k))
+    (c : ℝ) (φ : RoughForm I M ℝ k) : integralTopForm o (c • φ) = c * integralTopForm o φ := by
+  classical
+  by_cases hc : c = 0
+  · subst c
+    simp
+  let : MeasurableSpace E := borel E
+  let : BorelSpace E := ⟨rfl⟩
+  obtain ⟨l, rfl⟩ := o.exists_lift
+  by_cases hi : IntegrableTopForm φ
+  · have hi' := (integrableTopForm_smul_iff c φ hc).mpr hi
+    let b := Module.finBasisOfFinrankEq ℝ E (by simpa using l.card_eq.symm)
+    rw [integralTopForm_mk l _ hi' b, integralTopForm_mk l _ hi b]
+    rw [coverIntegral_smul]
+    apply congrArg (fun r : ℝ ↦ c * r)
+    exact coverIntegral_choose_eq l b φ hi'.isCompact hi.isCompact (RoughForm.tsupport_smul c φ hc)
+  · have hi' : ¬IntegrableTopForm (c • φ) := fun h ↦ hi ((integrableTopForm_smul_iff c φ hc).mp h)
+    rw [integralTopForm_eq_zero_of_not_integrable _ _ hi',
+      integralTopForm_eq_zero_of_not_integrable _ _ hi, mul_zero]
 
 /-- A preferred chart computes the whole integral when the form vanishes outside that
 chart up to a chartwise null set. The premise uses the actual nonzero values, rather than

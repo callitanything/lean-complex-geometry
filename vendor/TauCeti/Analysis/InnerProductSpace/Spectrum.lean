@@ -16,7 +16,7 @@ public import Mathlib.Algebra.Module.LinearMap.FiniteRange
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Order.Monotone.Monovary
-import TauCeti.LinearAlgebra.Complex.Realification
+import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.LinearAlgebra.Dimension.Submodule
 
 /-!

@@ -17,14 +17,12 @@ public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import TauCeti.AlgebraicTopology.Singular.DirectedUnion
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import TauCeti.Analysis.Calculus.DifferentialForm.Coordinates
-public import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
-public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
+public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import TauCeti.Geometry.Manifold.Orientation.Preserving
-public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
-public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 public import TauCeti.Geometry.Manifold.VectorField.Regularity
+public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
 /-!
 # Stokes' theorem away from the boundary

@@ -2,6 +2,31 @@
 
 This guide selects results from the [library](README.md). All manifolds here are finite-dimensional, complex and Hausdorff. A curve is smooth unless it is described as a divisor. The linked Lean declarations are in the `ComplexGeometry` namespace.
 
+## Ten classes of compact complex surfaces
+
+Every compact connected complex surface $X$ admits a [minimal model](#minimal-models-of-compact-complex-surfaces). The Enriques–Kodaira classification assigns exactly one of the following ten classes to all minimal models of $X$. See [`enriques_kodaira_classification`](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) for the combined theorem, corresponding to Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, VI.1.1 and Table 10.
+
+The [numerical tests](ComplexGeometry/Surface/Classification/Table/Numbers.lean) use $X$ itself. Write $\kappa$ for its Kodaira dimension, $b_1$ for its first Betti number and $d$ for the least **positive** integer $m$ with $H^0(X,K_X^{\otimes m})\ne 0$. Set $d=0$ if there is no such integer. Only the Enriques and K3 rows need $d$.
+
+| Class of the minimal model | $\kappa$ | Further conditions on $X$ |
+|---|---|---|
+| Rational | $-\infty$ | $b_1=0$ |
+| Class VII | $-\infty$ | $b_1=1$ |
+| Ruled over a curve of positive genus | $-\infty$ | $b_1>1$ |
+| Enriques | $0$ | $b_1=0$, $d=2$ |
+| Bi-elliptic | $0$ | $b_1=2$ |
+| Kodaira | $0$ | $b_1=3$ (primary) or $b_1=1$ (secondary) |
+| K3 | $0$ | $b_1=0$, $d=1$ |
+| Complex torus | $0$ | $b_1=4$ |
+| Properly elliptic | $1$ | None |
+| General type | $2$ | None |
+
+For any minimal model $M$, [`MinimalModel.hasClass_iff_matches`](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) equates [membership](ComplexGeometry/Surface/Classification/Table/Membership.lean) with the conditions in the table. The [two Kodaira types](ComplexGeometry/Surface/Classification/Table/KodairaSurfaces.lean) share a row. The table gives the invariants needed to recognize the class. It omits the other numerical columns of Table 10.
+
+[Rationality](ComplexGeometry/Surface/Classification/Table/Negative.lean) is witnessed by a common smooth modification of the model and the projective plane. A holomorphic $\mathbb P^1$-bundle over a genus-zero curve falls in the rational row. See the [construction of the common modification](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) in the algebraic dimension two case. The ruled row requires positive base genus. The [transition maps](ComplexGeometry/Curve/Sphere/Automorphism/Transition.lean) locally have holomorphic fractional linear representatives. The class VII row leaves the finer classification open.
+
+The proof treats algebraic dimensions [zero](ComplexGeometry/Surface/AlgebraicDimension/Zero/Classification.lean), [one](#compact-complex-surfaces-of-algebraic-dimension-one) and [two](ComplexGeometry/Surface/AlgebraicDimension/Two/KodairaDimension.lean) separately. In algebraic dimension zero the minimal model is of class VII, a K3 surface or a complex torus.
+
 ## Compact complex surfaces of algebraic dimension one
 
 Let $X$ be a compact connected complex surface. Its [algebraic dimension](ComplexGeometry/Manifold/Meromorphic/AlgebraicDimension.lean) is the transcendence degree of its field of meromorphic functions over $\mathbb C$. Assume $a(X)=1$.
@@ -81,11 +106,11 @@ Every compact complex surface admits a finite sequence of point blowdowns to a m
 
 See [`exists_minimalModel`](ComplexGeometry/Surface/MinimalModel/Reduction.lean).
 
-### Uniqueness for connected surfaces of nonnegative Kodaira dimension
+### Uniqueness outside the rational and positive-genus ruled classes
 
-Let $X$ be compact and connected with $\kappa(X)\ge 0$. Given two such reductions $p:X\to Y$ and $q:X\to Z$, there is a unique biholomorphism $u:Y\to Z$ with $u\circ p=q$.
+Let $p:X\to Y$ and $q:X\to Z$ be two reductions of a compact connected complex surface. If the common class is neither rational nor ruled over a curve of positive genus, the reductions have the same length and there is a unique biholomorphism $u:Y\to Z$ with $u\circ p=q$. This includes class VII. The theorem makes no uniqueness assertion in the two exceptional classes.
 
-See [`MinimalModel.existsUnique_equiv`](ComplexGeometry/Surface/MinimalModel/Uniqueness.lean).
+See [`MinimalModel.comparison_of_hasClass`](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) or, for nonnegative Kodaira dimension, [`MinimalModel.existsUnique_equiv`](ComplexGeometry/Surface/MinimalModel/Uniqueness.lean).
 
 ## Effective divisors on compact complex surfaces
 
@@ -161,7 +186,19 @@ For a complex manifold $X$ of dimension $n$, choose complex linear coordinates o
 
 For any $\mathcal O_X$-module $\mathcal F$, [`derivedEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Derived.lean) gives a complex-linear isomorphism from ANNS cohomology after restriction of scalars to $H^q(X,\mathcal F)$ for every $q\geq 0$. See [`lineComparison`](ComplexGeometry/Sheaf/Comparison/ANNS/LineCohomology.lean) for line bundles and [`cohomologyViaFrames`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) for modules with local frames of fixed finite rank.
 
-For a holomorphic line bundle $L$, [`canonicalIso`](ComplexGeometry/Sheaf/Comparison/ANNS/Canonical/CanonicalLine.lean) identifies the sheaf of top forms with the canonical line, and [`SheafMatch.twistIso`](ComplexGeometry/Sheaf/Comparison/ANNS/InternalHom/Twist.lean) identifies the coefficients $L^\vee\otimes\Omega_X^n$ with $\mathcal{H}om(L,K_X)$. [`dualComparison`](ComplexGeometry/Sheaf/Comparison/ANNS/InternalHom/Cohomology.lean) compares their cohomology in the same degree. Serre duality in complementary degrees on general compact complex manifolds remains open in this library.
+For a holomorphic line bundle $L$, [`canonicalIso`](ComplexGeometry/Sheaf/Comparison/ANNS/Canonical/CanonicalLine.lean) identifies the sheaf of top forms with the canonical line, and [`SheafMatch.twistIso`](ComplexGeometry/Sheaf/Comparison/ANNS/InternalHom/Twist.lean) identifies the coefficients $L^\vee\otimes\Omega_X^n$ with $\mathcal{H}om(L,K_X)$. [`dualComparison`](ComplexGeometry/Sheaf/Comparison/ANNS/InternalHom/Cohomology.lean) compares their cohomology in the same degree.
+
+### Serre duality for line bundles on compact complex manifolds
+
+Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$ and $L$ a holomorphic line bundle. For $q+\ell=n$ there is a complex linear isomorphism
+
+$$
+H^q(X,L) \simeq H^\ell(X,\mathcal{H}om(L,K_X))^\vee.
+$$
+
+In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$. For $q>n$, $H^q(X,L)=0$.
+
+[`LineCocycle.serreCohomologyEquiv` and `topCohomologyEquiv`](ComplexGeometry/LineBundle/Cohomology/SerreDuality.lean) use a choice of linear coordinates on the model space. The same file gives the dimension formulas and vanishing without that choice in their statements. The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. Agreement with the residue pairing on curves is a separate question.
 
 ## Holomorphic elliptic bundles over elliptic curves
 

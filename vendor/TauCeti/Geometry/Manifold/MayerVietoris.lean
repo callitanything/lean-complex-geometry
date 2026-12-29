@@ -3,9 +3,9 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
--- Modified copy of TauCeti/Geometry/Manifold/MayerVietoris.lean from
+-- Copy of TauCeti/Geometry/Manifold/MayerVietoris.lean from
 -- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
--- Unused declarations were removed and imports adjusted; see vendor/README.md.
+-- The file is unchanged apart from this notice; see vendor/README.md.
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
@@ -165,6 +165,36 @@ theorem mayerVietoris_induction_subset_chartAt_source [LocallyCompactSpace E]
     exact (inter_inter_distrib_left _ _ _).symm
   · rintro U ⟨C, hC, hCc, hCt, hU⟩ - hne
     exact hbase C U hC hCc hCt hU hne
+
+/-- **Mayer–Vietoris induction over convex chart domains.** On a second-countable locally compact
+Hausdorff charted space `M`, a property of open subsets holds on every open subset if it holds on
+the empty set and on the nonempty convex chart domains
+`(chartAt H x).source ∩ (extChartAt I x)⁻¹' C`, for points `x` and convex open `C ⊆ E` with
+`C ∩ range I ⊆ (extChartAt I x).target`, is preserved by binary unions when it holds on the
+intersection, and is preserved by countable disjoint unions. -/
+theorem mayerVietoris_induction_extChartAt [T2Space M] [LocallyCompactSpace M]
+    [SecondCountableTopology M] (I : ModelWithCorners 𝕜 E H) (P : Opens M → Prop)
+    (hbot : P ⊥)
+    (hbase : ∀ (x : M) (C : Set E) (U : Opens M), IsOpen C → Convex ℝ C →
+      C ∩ range I ⊆ (extChartAt I x).target →
+      (U : Set M) = (chartAt H x).source ∩ extChartAt I x ⁻¹' C → (U : Set M).Nonempty → P U)
+    (hsup : ∀ U V, P U → P V → P (U ⊓ V) → P (U ⊔ V))
+    (hdisjoint : ∀ s : ℕ → Opens M, (∀ i j, i ≠ j → Disjoint (s i) (s j)) →
+      (∀ n, P (s n)) → P (⨆ n, s n)) :
+    ∀ U, P U := by
+  refine mayerVietoris_induction P {U | ∃ x : M, (U : Set M) ⊆ (chartAt H x).source} ?_ ?_ hbot
+    ?_ hsup hdisjoint
+  · refine Opens.isBasis_iff_nbhd.2 fun {U} y hy ↦ ?_
+    exact ⟨U ⊓ ⟨_, (chartAt H y).open_source⟩, ⟨y, inter_subset_right⟩,
+      ⟨hy, mem_chart_source H y⟩, inf_le_left⟩
+  · rintro U ⟨x, hx⟩ V - -
+    exact ⟨x, inter_subset_left.trans hx⟩
+  · rintro U ⟨x, hx⟩ -
+    -- A nonempty locally compact manifold is modelled on a locally compact space.
+    have : Nonempty M := ⟨x⟩
+    have := LocallyCompactSpace.of_locallyCompact_manifold M I
+    exact mayerVietoris_induction_subset_chartAt_source I x P hbot (hbase x)
+      (fun U V _ _ ↦ hsup U V) (fun s _ ↦ hdisjoint s) U hx
 
 /-- **Mayer–Vietoris induction over convex chart domains, without countability.** On a charted
 space `M` over a locally compact model space `E`, a property of open subsets holds on every open

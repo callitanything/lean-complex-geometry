@@ -15,21 +15,18 @@ import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
-public import Mathlib.Algebra.Lie.SkewAdjoint
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.InnerProductSpace.SingularValues
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
+public import TauCeti.Analysis.InnerProductSpace.Adjoint
+public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.Trace.Basic
-public import TauCeti.Analysis.Normed.Operator.Basic
-public import TauCeti.LinearAlgebra.Complex.Realification
 public import TauCeti.LinearAlgebra.Dimension.Submodule
-public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 /-!
 # The Laplacian against test functions

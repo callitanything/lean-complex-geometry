@@ -13,9 +13,8 @@ public import TauCeti.LinearAlgebra.Determinant.Prod
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.LinearAlgebra.Ray
-import Mathlib.GroupTheory.Perm.Basic
-import TauCeti.GroupTheory.Perm.Fin
 
 /-!
 # Products of linear orientations

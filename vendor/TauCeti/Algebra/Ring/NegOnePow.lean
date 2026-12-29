@@ -84,6 +84,14 @@ section NegOnePowSMul
 
 variable {A : Type uA} [AddGroup A]
 
+/-- The sign `(-1) ^ n`, acting through any monoid with a distributive negation, acts as an
+involution. -/
+@[simp]
+theorem neg_one_pow_smul_neg_one_pow_smul {R : Type uR} [Monoid R] [HasDistribNeg R]
+    {B : Type uA} [MulAction R B] (n : ℕ) (b : B) :
+    (-1 : R) ^ n • (-1 : R) ^ n • b = b := by
+  rw [smul_smul, ← pow_add, Even.neg_one_pow ⟨n, rfl⟩, one_smul]
+
 end NegOnePowSMul
 
 section Parity

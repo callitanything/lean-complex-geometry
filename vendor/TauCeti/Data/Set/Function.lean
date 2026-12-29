@@ -73,4 +73,18 @@ namespace Function
 
 namespace Injective
 
+/-- An injective map fixing every point outside `K` maps `K` into itself. -/
+theorem mapsTo_of_eq_self {α : Type*} {f : α → α} (hf : Injective f) {K : Set α}
+    (h : ∀ p ∉ K, f p = p) : MapsTo f K K := by
+  have hs : SurjOn f Kᶜ Kᶜ := fun p hp ↦ ⟨p, hp, h p hp⟩
+  simpa using hs.mapsTo_compl hf
+
+/-- An injective map fixing every point outside `K` preserves membership in every set `s`
+containing `K`. -/
+theorem apply_mem_iff_of_eq_self {α : Type*} {f : α → α} (hf : Injective f) {K s : Set α}
+    (h : ∀ p ∉ K, f p = p) (hKs : K ⊆ s) (x : α) : f x ∈ s ↔ x ∈ s := by
+  by_cases hx : x ∈ K
+  · exact iff_of_true (hKs (hf.mapsTo_of_eq_self h hx)) (hKs hx)
+  · rw [h x hx]
+
 end Function.Injective

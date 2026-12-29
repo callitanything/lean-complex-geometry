@@ -143,6 +143,37 @@ theorem biprodIsoProd_hom_apply (x : ↑(M ⊞ N)) :
   obtain ⟨y, rfl⟩ := (ConcreteCategory.bijective_of_isIso (biprodIsoProd M N).inv).2 x
   ext <;> simp [← ConcreteCategory.comp_apply]
 
+/-- The first biproduct inclusion followed by the identification of the biproduct with the product
+module is the first inclusion `LinearMap.inl` into the product. -/
+@[reassoc (attr := simp)]
+theorem inl_comp_biprodIsoProd_hom :
+    biprod.inl ≫ (biprodIsoProd M N).hom = ofHom (LinearMap.inl R M N) := by
+  rw [← Iso.eq_comp_inv]
+  apply biprod.hom_ext <;> ext x <;> simp
+
+/-- The second biproduct inclusion followed by the identification of the biproduct with the
+product module is the second inclusion `LinearMap.inr` into the product. -/
+@[reassoc (attr := simp)]
+theorem inr_comp_biprodIsoProd_hom :
+    biprod.inr ≫ (biprodIsoProd M N).hom = ofHom (LinearMap.inr R M N) := by
+  rw [← Iso.eq_comp_inv]
+  apply biprod.hom_ext <;> ext x <;> simp
+
+variable {M N} in
+/-- The map `biprod.lift f g` into a biproduct, followed by the identification of the biproduct
+with the product module, is the pair map `f.hom.prod g.hom`. -/
+theorem biprod_lift_comp_biprodIsoProd_hom {X : ModuleCat.{v} R} (f : X ⟶ M) (g : X ⟶ N) :
+    biprod.lift f g ≫ (biprodIsoProd M N).hom = ofHom (f.hom.prod g.hom) := by
+  rw [← Iso.eq_comp_inv]
+  apply biprod.hom_ext <;> ext x <;> simp
+
+variable {M N} in
+/-- The identification of the biproduct with the product module, followed by the sum map
+`f.hom.coprod g.hom`, is the map `biprod.desc f g` out of the biproduct. -/
+theorem biprodIsoProd_hom_comp_ofHom_coprod {Z : ModuleCat.{v} R} (f : M ⟶ Z) (g : N ⟶ Z) :
+    (biprodIsoProd M N).hom ≫ ofHom (f.hom.coprod g.hom) = biprod.desc f g := by
+  apply biprod.hom_ext' <;> ext x <;> simp
+
 variable {M N}
 
 @[simp]

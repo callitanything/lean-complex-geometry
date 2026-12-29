@@ -10,7 +10,7 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Seminorm
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 
 /-!
 # The compact chart seminorm topology

@@ -1,0 +1,51 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Analysis/Distribution/OfFun.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import TauCeti.Analysis.Distribution.Restriction
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import TauCeti.MeasureTheory.Function.LocallyIntegrable
+
+/-!
+# Regular distributions and scaling of the measure
+
+Mathlib's regular distribution `Distribution.ofFun Ω f μ n` of a function `f` integrates test
+functions against `f` for the measure `μ`. Multiplying the measure by a finite constant `c`
+multiplies the distribution by `c` (`Distribution.ofFun_smul_measure`), whether or not `f` is
+locally integrable. Two additive Haar measures differ by such a constant, so the regular
+distributions of the same function for two Haar measures differ by their scalar factor
+(`Distribution.ofFun_addHaar_eq_smul`). For a locally integrable
+function, a continuous linear map of values commutes with forming its regular distribution
+(`Distribution.mapCLM_ofFun`), and restricting its regular distribution to a smaller open set gives
+the regular distribution there (`Distribution.restrictCLM_ofFun`).
+-/
+
+public section
+
+open MeasureTheory TopologicalSpace
+open scoped Distributions ENNReal NNReal
+
+namespace Distribution
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [OpensMeasurableSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Opens E} {n : ℕ∞}
+
+/-- **Restriction of a regular distribution.** For a function `f` locally integrable on `Ω` and an
+open set `Ω' ≤ Ω`, the restriction to `Ω'` of the regular distribution of `f` on `Ω` is the regular
+distribution of `f` on `Ω'`. -/
+theorem restrictCLM_ofFun {Ω' : Opens E} {f : E → F} {μ : Measure E} (hΩ' : Ω' ≤ Ω)
+    (hf : LocallyIntegrableOn f Ω μ) :
+    (restrictCLM (ofFun Ω f μ n) : 𝓓'^{n}(Ω', F)) = ofFun Ω' f μ n := by
+  ext φ
+  rw [restrictCLM_apply, ofFun_apply hf, ofFun_apply (hf.mono_set hΩ'),
+    TestFunction.coe_monoCLM_of_le le_rfl hΩ']
+
+end Distribution

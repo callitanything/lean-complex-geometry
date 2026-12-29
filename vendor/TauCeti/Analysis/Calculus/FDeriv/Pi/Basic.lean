@@ -14,6 +14,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Pi
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import TauCeti.Topology.PiCurry
 
 /-!
 # Differentiability of the coordinate slices of a function on a product

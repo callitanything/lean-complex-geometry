@@ -11,6 +11,7 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import TauCeti.Analysis.Calculus.ContDiff.Pi
+public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
 /-!
 # Restricting scalars in boundaryless models

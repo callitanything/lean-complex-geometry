@@ -262,6 +262,22 @@ theorem isLocalOrientation_iff_eq_or_eq_neg_inv_one {M : Type w} [TopologicalSpa
     · exact isLocalOrientation_inv_one e
     · exact (isLocalOrientation_inv_one e).neg
 
+/-- A local homology fibre isomorphic to `ℤ` has exactly two local orientations. -/
+theorem nat_card_localOrientation {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
+    (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
+      ModuleCat.of ℤ (ULift.{w} ℤ)) :
+    Nat.card (LocalOrientation M x d) = 2 := by
+  let z : LocalOrientation M x d := ⟨e.inv 1, isLocalOrientation_inv_one e⟩
+  refine Nat.card_eq_two_iff.mpr ⟨z, -z, ?_, ?_⟩
+  · intro h
+    have h' := congrArg (fun a : LocalOrientation M x d ↦ (e.hom a.val).down) h
+    simp [z] at h'
+  · apply Set.eq_univ_of_forall
+    intro a
+    rcases (isLocalOrientation_iff_eq_or_eq_neg_inv_one e a.val).mp a.property with h | h
+    · exact Set.mem_insert_iff.mpr (Or.inl (Subtype.ext h))
+    · exact Set.mem_insert_of_mem _ (Set.mem_singleton_iff.mpr (Subtype.ext h))
+
 /-- In a local homology fibre isomorphic to `ℤ`, two local orientations agree up to sign. -/
 theorem IsLocalOrientation.eq_or_eq_neg {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
@@ -394,6 +410,16 @@ theorem nonempty (hd : finrank ℝ E = d) (x : M) : Nonempty (LocalOrientation M
   cases d with
   | zero => exact exists_localOrientation_of_zero_dim_chart x hd
   | succ d => exact exists_localOrientation_of_chart x hd
+
+/-- In the dimension of the manifold, every point has exactly two local orientations. -/
+theorem nat_card_eq_two (hd : finrank ℝ E = d) (x : M) : Nat.card (LocalOrientation M x d) = 2 := by
+  subst hd
+  exact nat_card_localOrientation
+    (singularHomologyComplSingletonFinrankIso _ (chartAt E x) (mem_chart_source E x))
+
+/-- In the dimension of the manifold, the local orientations at a point form a finite set. -/
+theorem finite (hd : finrank ℝ E = d) (x : M) : Finite (LocalOrientation M x d) :=
+  Nat.finite_of_card_ne_zero (by simp [nat_card_eq_two hd x])
 
 /-- In the dimension of the manifold, two local orientations at a point agree up to reversal. -/
 theorem eq_or_eq_neg_of_finrank_eq (hd : finrank ℝ E = d) {x : M}

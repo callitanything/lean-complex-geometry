@@ -288,6 +288,14 @@ coordinates to the model fibre. -/
 def trivOperator (y₀ y : B) : (ι → 𝕜) →L[𝕜] F :=
   ∑ i, (ContinuousLinearMap.proj i).smulRight (trivializationAt F E y₀ ⟨y, X i y⟩).2
 
+omit [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)] [VectorBundle 𝕜 F E] in
+/-- The operator `trivOperator 𝕜 F X y₀ y` is the finite sum over the frame of the frame vectors
+read in the trivialization of `E` at `y₀`, each scaled by its coordinate. -/
+theorem trivOperator_eq_sum (y₀ y : B) :
+    trivOperator 𝕜 F X y₀ y =
+      ∑ i, (ContinuousLinearMap.proj i).smulRight (trivializationAt F E y₀ ⟨y, X i y⟩).2 := by
+  rw [trivOperator]
+
 /-- Over the base set of the trivialization at `y₀`, the operator `trivOperator 𝕜 F X y₀ y` sends
 coordinates to the corresponding combination of the frame, read in that trivialization. -/
 theorem trivOperator_apply {y₀ y : B} (hy : y ∈ (trivializationAt F E y₀).baseSet)
@@ -449,6 +457,28 @@ private theorem trivialization_apply_eq (p : TotalSpace (ι → 𝕜) fun x ↦ 
     letI := subbundleTopology F (F' := ι → 𝕜) V
     hX.trivialization hU p = (p.proj, hX.coords p.proj p.snd) :=
   (rfl)
+
+private theorem trivialization_symm_apply_eq (q : B × (ι → 𝕜)) :
+    letI := subbundleTopology F (F' := ι → 𝕜) V
+    (hX.trivialization hU).toOpenPartialHomeomorph.symm q =
+      TotalSpace.mk' (ι → 𝕜) (E := fun x ↦ V x) q.1 (hX.vec q.1 q.2) :=
+  (rfl)
+
+/-- Over `U`, the frame trivialization sends a vector to its coordinates in the frame. -/
+@[simp]
+theorem trivialization_apply {p : TotalSpace (ι → 𝕜) fun x ↦ V x} (hp : p.proj ∈ U) :
+    letI := subbundleTopology F (F' := ι → 𝕜) V
+    hX.trivialization hU p = (p.proj, (hX.basis hp).equivFun p.snd) := by
+  rw [trivialization_apply_eq, coords_of_mem hX hp]
+
+/-- Over `U`, the inverse of the frame trivialization sends coordinates to the corresponding
+combination of the frame. -/
+@[simp]
+theorem trivialization_symm_apply {q : B × (ι → 𝕜)} (hq : q.1 ∈ U) :
+    letI := subbundleTopology F (F' := ι → 𝕜) V
+    (hX.trivialization hU).toOpenPartialHomeomorph.symm q =
+      TotalSpace.mk' (ι → 𝕜) (E := fun x ↦ V x) q.1 ((hX.basis hq).equivFun.symm q.2) := by
+  rw [trivialization_symm_apply_eq, vec_of_mem hX hq]
 
 /-- The frame trivialization is fibrewise linear. -/
 instance isLinear_trivialization :

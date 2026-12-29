@@ -39,6 +39,15 @@ theorem signedInChartAt_zero (b : Module.Basis (Fin k) ℝ E) (α : M)
   classical
   simp [signedInChartAt_apply]
 
+/-- Constant scalar multiplication commutes with the actual signed chart coefficient. -/
+theorem signedInChartAt_smul (c : ℝ) (φ : RoughForm I M ℝ k)
+    (b : Module.Basis (Fin k) ℝ E) (α : M)
+    (σ : {x : M // x ∈ (extChartAt I α).source} → ℤˣ) (y : E) :
+    (c • φ).signedInChartAt b α σ y = c * φ.signedInChartAt b α σ y := by
+  have heq : c • φ = (fun x ↦ c • φ x) := funext fun _ ↦ rfl
+  rw [heq]
+  exact signedInChartAt_fun_smul (fun _ ↦ c) φ b α σ y
+
 variable [MeasurableSpace E]
 
 end TauCeti.RoughForm

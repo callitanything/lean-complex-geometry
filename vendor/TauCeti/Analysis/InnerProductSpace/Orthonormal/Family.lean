@@ -9,18 +9,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.Algebra.Lie.SkewAdjoint
-public import Mathlib.Algebra.Module.LinearMap.FiniteRange
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.InnerProductSpace.Completion
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
-public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.InnerProductSpace.SingularValues
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
-public import TauCeti.Analysis.Normed.Operator.Basic
-public import TauCeti.LinearAlgebra.Complex.Realification
+public import TauCeti.Analysis.InnerProductSpace.Adjoint
+public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 public import TauCeti.LinearAlgebra.Dimension.Submodule
-public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import Mathlib.LinearAlgebra.Matrix.Module
 
 /-!

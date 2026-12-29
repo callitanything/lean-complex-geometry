@@ -10,6 +10,7 @@ module
 
 public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+public import TauCeti.Analysis.Calculus.Bilinear
 public import TauCeti.Analysis.Calculus.SecondDerivative
 public import TauCeti.Topology.Algebra.Module.BilinearForm
 -- Private: the negation rules for `ContDiffAt` and for the Fréchet derivative are used only
@@ -25,7 +26,6 @@ import TauCeti.Analysis.Calculus.FDeriv.Comp
 -- Private: invertibility of a nonzero multiple is used only inside the proof of
 -- `TauCeti.isNondegenerateCriticalPoint_const_smul_iff`.
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
-public import TauCeti.Analysis.Normed.Operator.Bilinear
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!

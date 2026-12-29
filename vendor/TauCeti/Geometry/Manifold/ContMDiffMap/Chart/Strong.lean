@@ -11,10 +11,11 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Seminorm
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import Mathlib.Topology.MetricSpace.Thickening
+import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CoordinateChange
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
 import TauCeti.Geometry.Manifold.ExtChartAt
 import Mathlib.Analysis.Convex.PartitionOfUnity
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # The strong Whitney topology for vector-valued maps

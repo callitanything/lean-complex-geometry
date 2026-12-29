@@ -23,6 +23,7 @@ public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.Algebra.Module.Star
 -- Private: `Subspace.dual_finrank_eq` is used only inside proofs.
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import TauCeti.Topology.Algebra.Module.Multilinear.ModuleTopology
 
 /-!
 # Finite-dimensional topological vector spaces
@@ -185,6 +186,18 @@ theorem dual_finrank_eq : Module.finrank 𝕜 (E →L[𝕜] 𝕜) = Module.finra
     (LinearMap.toContinuousLinearMap : (E →ₗ[𝕜] 𝕜) ≃ₗ[𝕜] E →L[𝕜] 𝕜)]
   exact Subspace.dual_finrank_eq
 
+/-- The matrix in a basis `b` of a continuous endomorphism of a finite-dimensional space, as a
+continuous linear map. -/
+noncomputable def toMatrixCLM {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Module.Basis ι 𝕜 E) : (E →L[𝕜] E) →L[𝕜] Matrix ι ι 𝕜 :=
+  LinearMap.toContinuousLinearMap
+    ((LinearMap.toMatrix b b).toLinearMap.comp (ContinuousLinearMap.coeLM 𝕜))
+
+/-- The determinant of the matrix of `f` in any basis is the determinant of `f`. -/
+theorem det_toMatrixCLM {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι 𝕜 E)
+    (f : E →L[𝕜] E) : (toMatrixCLM b f).det = LinearMap.det (f : E →ₗ[𝕜] E) :=
+  LinearMap.det_toMatrix b _
+
 end ContinuousLinearMap
 
 namespace ContinuousLinearMap
@@ -254,6 +267,14 @@ variable {𝕜 ι : Type*} {M : ι → Type*} {N : Type*} [NontriviallyNormedFie
   [∀ i, FiniteDimensional 𝕜 (M i)] [AddCommMonoid N] [Module 𝕜 N] [TopologicalSpace N]
   [ContinuousAdd N] [ContinuousSMul 𝕜 N]
 
+/-- A multilinear map on finitely many finite-dimensional Hausdorff topological vector spaces
+over a complete nontrivially normed field is continuous when its codomain is an additive
+commutative monoid with continuous addition and scalar multiplication. No bound is required. -/
+theorem continuous_of_finiteDimensional (f : MultilinearMap (RingHom.id 𝕜) M N) :
+    Continuous f :=
+  have := fun i ↦ isModuleTopologyOfFiniteDimensional (𝕜 := 𝕜) (E := M i)
+  IsModuleTopology.continuous_multilinearMap f
+
 end MultilinearMap
 
 namespace AlternatingMap
@@ -262,6 +283,23 @@ variable {𝕜 ι M N : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace �
   [AddCommGroup M] [Module 𝕜 M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [ContinuousSMul 𝕜 M] [T2Space M] [FiniteDimensional 𝕜 M] [AddCommGroup N] [Module 𝕜 N]
   [TopologicalSpace N] [ContinuousAdd N] [ContinuousSMul 𝕜 N]
+
+/-- On a finite-dimensional Hausdorff topological vector space over a complete nontrivially
+normed field, every alternating map is continuous, so alternating maps and continuous alternating
+maps form linearly equivalent spaces. -/
+def toContinuousAlternatingMap : (M [⋀^ι]→ₗ[𝕜] N) ≃ₗ[𝕜] M [⋀^ι]→L[𝕜] N where
+  toFun f := { f with cont := f.toMultilinearMap.continuous_of_finiteDimensional }
+  invFun f := f.toAlternatingMap
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- An alternating map and its continuous version have the same values. -/
+@[simp]
+theorem coe_toContinuousAlternatingMap (f : M [⋀^ι]→ₗ[𝕜] N) :
+    ⇑(toContinuousAlternatingMap f) = f :=
+  (rfl)
 
 end AlternatingMap
 
@@ -273,6 +311,11 @@ variable {R ι N : Type*} {M : ι → Type*} [CommRing R] [IsNoetherianRing R] [
   [TopologicalSpace N] [ContinuousAdd N] [ContinuousConstSMul R N] [Module.Finite R N]
   [Module.Free R N]
 
+/-- The space of continuous multilinear maps between finite free modules over a Noetherian ring
+is a finite module. -/
+instance instModuleFinite : Module.Finite R (ContinuousMultilinearMap R M N) :=
+  .of_injective toMultilinearMapLinear toMultilinearMap_injective
+
 end ContinuousMultilinearMap
 
 namespace ContinuousAlternatingMap
@@ -281,6 +324,13 @@ variable {R ι M N : Type*} [CommRing R] [IsNoetherianRing R] [Finite ι] [AddCo
   [Module R M] [TopologicalSpace M] [Module.Finite R M] [Module.Free R M] [AddCommGroup N]
   [Module R N] [TopologicalSpace N] [ContinuousAdd N] [ContinuousConstSMul R N]
   [Module.Finite R N] [Module.Free R N]
+
+/-- The space of continuous alternating maps between finite free modules over a Noetherian ring
+is a finite module. -/
+instance instModuleFinite : Module.Finite R (M [⋀^ι]→L[R] N) :=
+  .of_injective (ContinuousMultilinearMap.toMultilinearMapLinear.comp
+      (toContinuousMultilinearMapLinear (R := R)))
+    (ContinuousMultilinearMap.toMultilinearMap_injective.comp toContinuousMultilinearMap_injective)
 
 end ContinuousAlternatingMap
 
@@ -328,6 +378,15 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [A
   [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
   {S D : Submodule 𝕜 E}
 
+/-- A closed subspace of finite codimension and a dense subspace together span the whole space. -/
+theorem sup_eq_top_of_dense (hS : IsClosed (S : Set E)) [FiniteDimensional 𝕜 (E ⧸ S)]
+    (hD : Dense (D : Set E)) : S ⊔ D = ⊤ := by
+  -- The image of `D` in the finite-dimensional Hausdorff quotient `E ⧸ S` is dense and closed.
+  have hmap : D.map S.mkQ = ⊤ := by
+    rw [← coe_eq_univ, ← (D.map S.mkQ).isClosed_of_finiteDimensional.closure_eq, map_coe]
+    exact (S.mkQ_surjective.denseRange.dense_image S.continuous_mkQ hD).closure_eq
+  rw [← comap_map_mkQ, hmap, comap_top]
+
 end Submodule
 
 namespace LinearMap
@@ -347,6 +406,22 @@ variable {𝕜 X F G : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [ContinuousSMul 𝕜 F] [T2Space F] [FiniteDimensional 𝕜 F]
   [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [Module 𝕜 G]
   [ContinuousSMul 𝕜 G]
+
+/-- **A linear map vanishing on the kernel of a continuous finite-rank map is continuous.** If
+`J` is continuous into a finite-dimensional Hausdorff topological vector space and `Λ` vanishes on
+the kernel of `J`, then `Λ` factors through the finite-dimensional range of `J`, hence is
+continuous. -/
+theorem continuous_of_ker_le_ker {J : X →ₗ[𝕜] F} {Λ : X →ₗ[𝕜] G} (hJ : Continuous J)
+    (h : ker J ≤ ker Λ) : Continuous Λ := by
+  let L : range J →ₗ[𝕜] G := (ker J).liftQ Λ h ∘ₗ J.quotKerEquivRange.symm.toLinearMap
+  have hΛ : ⇑Λ = L ∘ J.rangeRestrict := by
+    ext x
+    have hx : J.quotKerEquivRange.symm (J.rangeRestrict x) = Submodule.Quotient.mk x := by
+      rw [LinearEquiv.symm_apply_eq]
+      exact Subtype.ext (J.quotKerEquivRange_apply_mk x).symm
+    simp [L, hx]
+  rw [hΛ]
+  exact L.continuous_of_finiteDimensional.comp (hJ.subtype_mk _)
 
 end LinearMap
 

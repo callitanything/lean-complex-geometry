@@ -93,6 +93,26 @@ theorem isConnected_ball_sdiff_singleton (h : 1 < Module.rank ℝ E) (x : P) {r 
     (hr : 0 < r) : IsConnected (ball x r \ {x}) :=
   (isPathConnected_ball_sdiff_singleton h x hr).isConnected
 
+/-- If `P` is an affine space over a real seminormed space of dimension greater than one, every
+point `x` in the source of a partial homeomorphism `φ : X → P` has arbitrarily small neighbourhoods
+`V` with `V \ {x}` connected. -/
+theorem exists_mem_nhds_subset_isConnected_sdiff_singleton_of_mem_source
+    {X : Type*} [TopologicalSpace X]
+    (h : 1 < Module.rank ℝ E) (φ : OpenPartialHomeomorph X P) {x : X} (hx : x ∈ φ.source)
+    {U : Set X} (hU : U ∈ 𝓝 x) : ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x}) := by
+  -- The inverse chart carries the balls about `φ x` inside `φ.target` to a basis of `𝓝 x`.
+  have hbasis := (nhds_basis_ball.restrict_subset
+    (φ.open_target.mem_nhds (φ.map_source hx))).map φ.symm
+  rw [φ.symm_map_nhds_eq hx] at hbasis
+  obtain ⟨r, ⟨hr, hbt⟩, hrU⟩ := hbasis.mem_iff.1 hU
+  have hsdiff : φ.symm '' ball (φ x) r \ {x} = φ.symm '' (ball (φ x) r \ {φ x}) := by
+    rw [(φ.symm.injOn.mono hbt).image_sdiff_subset (singleton_subset_iff.2 (mem_ball_self hr)),
+      image_singleton, φ.left_inv hx]
+  refine ⟨_, hbasis.mem_of_mem ⟨hr, hbt⟩, hrU, ?_⟩
+  rw [hsdiff]
+  exact (isConnected_ball_sdiff_singleton h (φ x) hr).image _
+    (φ.continuousOn_symm.mono (sdiff_subset.trans hbt))
+
 end TauCeti
 
 namespace TauCeti

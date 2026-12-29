@@ -136,6 +136,16 @@ theorem face_comp {n : ℕ} (i : Fin (n + 1)) (t : I) (f : C(X, Y)) (c : Singula
   ext x
   simp
 
+/-- The reflection of the cube `Iⁿ` in its `i`-th coordinate, as a singular `n`-cube of `Iⁿ`. -/
+def reflectMap {n : ℕ} (i : Fin n) : SingularCube (Fin n → I) n where
+  toFun z := Function.update z i (σ (z i))
+  continuous_toFun :=
+    continuous_id.update _ (unitInterval.continuous_symm.comp (continuous_apply i))
+
+theorem reflectMap_apply {n : ℕ} (i : Fin n) (z : Fin n → I) :
+    reflectMap i z = Function.update z i (σ (z i)) :=
+  (rfl)
+
 /-- Faces commute with reindexing. -/
 theorem face_cast {n m : ℕ} (h : n = m) (i : Fin (n + 1)) (t : I)
     (c : SingularCube X (n + 1)) :
@@ -170,6 +180,12 @@ theorem IsDegenerateAt.apply_update {n : ℕ} {c : SingularCube X n} {i : Fin n}
 theorem IsDegenerateAt.isDegenerate {n : ℕ} {c : SingularCube X n} {i : Fin n}
     (h : IsDegenerateAt c i) : IsDegenerate c :=
   ⟨i, h⟩
+
+/-- A constant cube of positive dimension is degenerate. -/
+@[simp]
+theorem isDegenerate_const {n : ℕ} (x : X) :
+    IsDegenerate (ContinuousMap.const (Fin (n + 1) → I) x) :=
+  ⟨0, fun _ _ ↦ rfl⟩
 
 /-- A `0`-cube, a point, is never degenerate. -/
 theorem not_isDegenerate_zero (c : SingularCube X 0) : ¬ IsDegenerate c :=

@@ -8,17 +8,11 @@ Authors: The Tau Ceti contributors
 -- Unused declarations were removed and imports adjusted; see vendor/README.md.
 module
 
+public import TauCeti.Algebra.Module.LinearMap.Index
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
-public import Mathlib.Algebra.Module.LinearMap.Index
-public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.LinearAlgebra.TensorProduct.Pi
-public import Mathlib.RingTheory.Finiteness.Prod
-public import Mathlib.RingTheory.Flat.Equalizer
-public import Mathlib.RingTheory.Idempotents
-public import Mathlib.RingTheory.QuotSMulTop
 
 /-!
 # Index of continuous linear maps
@@ -92,6 +86,35 @@ lemma index_eq_finrank_sub (T : E →L[𝕜] F) :
       finrank 𝕜 (F ⧸ LinearMap.range (T : E →ₗ[𝕜] F)) := by
   rw [index_def]
   exact LinearMap.index_eq_finrank_sub
+
+/-- A surjective continuous linear map has index the dimension of its kernel. -/
+lemma index_of_surjective [Nontrivial 𝕜] (T : E →L[𝕜] F) (hT : Function.Surjective T) :
+    T.index = (finrank 𝕜 T.ker : ℤ) := by
+  rw [index_eq_finrank_sub, LinearMap.range_eq_top.mpr hT]
+  simp [Module.finrank_zero_of_subsingleton]
+
+/-- For a surjective continuous linear map, having index `n` and having a kernel of dimension `n`
+are the same statement. -/
+lemma finrank_ker_eq_iff_index_eq [Nontrivial 𝕜] {n : ℕ} (T : E →L[𝕜] F)
+    (hT : Function.Surjective T) :
+    finrank 𝕜 T.ker = n ↔ T.index = n := by
+  rw [T.index_of_surjective hT, Nat.cast_inj]
+
+/-- Postcomposing with a continuous linear equivalence leaves the index unchanged. -/
+@[simp] lemma index_equiv_comp (T : E →L[𝕜] F) (e : F ≃L[𝕜] G) :
+    index ((e : F →L[𝕜] G).comp T) = index T := by
+  rw [index_def, index_def,
+    toLinearMap_comp,
+    ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
+  rw [LinearMap.index_equiv_comp]
+
+/-- Precomposing with a continuous linear equivalence leaves the index unchanged. -/
+@[simp] lemma index_comp_equiv (T : E →L[𝕜] F) (e : G ≃L[𝕜] E) :
+    index (T.comp (e : G →L[𝕜] E)) = index T := by
+  rw [index_def, index_def,
+    toLinearMap_comp,
+    ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
+  rw [LinearMap.index_comp_equiv]
 
 end Ring
 

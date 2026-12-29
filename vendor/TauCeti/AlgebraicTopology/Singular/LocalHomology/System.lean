@@ -235,6 +235,16 @@ theorem singularHomologyπ_compl_univ_bijective (k : ℕ) :
       (C := ModuleCat.{w} Λ) N k) :=
   (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
 
+/-- With coefficients `N ≃ₗ[Λ] Λ`, the local homology `Hₙ(M, M ∖ {x}; N)` of a manifold of
+dimension `n` at a point `x` is a copy of `Λ`, through the computation of local homology in the
+chart at `x` (`TauCeti.singularHomologyComplSingletonFinrankIso`). -/
+def localHomologySingletonLinearEquiv [T1Space M] {E : Type w} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] {n : ℕ}
+    (hn : Module.finrank ℝ E = n) (eN : N ≃ₗ[Λ] Λ) (x : M) :
+    (localHomology N ({x} : Set M) n : ModuleCat.{w} Λ) ≃ₗ[Λ] Λ :=
+  ((hn ▸ singularHomologyComplSingletonFinrankIso N (chartAt E x) (mem_chart_source E x) :
+    localHomology N ({x} : Set M) n ≅ N).toLinearEquiv).trans eN
+
 end SingularHomology
 
 section Map

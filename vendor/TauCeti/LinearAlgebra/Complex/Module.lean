@@ -99,6 +99,10 @@ end LinearMap
 
 namespace Complex
 
+/-- Multiplying twice by `I` is negation. -/
+theorem I_smul_I_smul {X : Type*} [AddCommGroup X] [Module ℂ X] (x : X) : I • I • x = -x := by
+  rw [smul_smul, I_mul_I, neg_one_smul]
+
 /-- Decompose a complex scalar action into its real and imaginary parts. -/
 @[simp]
 lemma re_smul_add_im_smul {V : Type*} [AddCommGroup V] [Module ℝ V] [Module ℂ V]

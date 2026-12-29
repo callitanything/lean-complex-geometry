@@ -115,3 +115,11 @@ variable (F : ι → OpenPartialHomeomorph H M) (iAt : M → ι)
 end OpenParametrizations
 
 end TauCeti
+
+/-- A Lindelöf charted space over a second-countable model space is second countable. -/
+theorem ChartedSpace.secondCountable_of_lindelof (H X : Type*) [TopologicalSpace H]
+    [SecondCountableTopology H] [TopologicalSpace X] [ChartedSpace H X] [LindelofSpace X] :
+    SecondCountableTopology X := by
+  obtain ⟨s, hsc, hsU⟩ := LindelofSpace.elim_nhds_subcover (fun x : X ↦ (chartAt H x).source)
+    fun x ↦ chart_source_mem_nhds H x
+  exact ChartedSpace.secondCountable_of_countable_cover H hsU hsc

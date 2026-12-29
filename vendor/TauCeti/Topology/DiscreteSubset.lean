@@ -13,6 +13,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Separation.Hausdorff
 
+import TauCeti.Topology.Connected.Basic
 
 /-!
 # Punctured neighbourhoods of discrete subsets

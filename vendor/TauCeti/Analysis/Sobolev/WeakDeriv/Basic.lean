@@ -18,10 +18,13 @@ import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Distribution.Distribution
 -- This import is private: `locallyIntegrableOn_finsetSum` is used only inside the proof of
 -- `HasWeakFDerivOn.locallyIntegrableOn_deriv`.
+import TauCeti.MeasureTheory.Function.LocallyIntegrable
 -- This import is private: the inverse Riesz map `toDualSymmL` is used only inside the proof of
 -- `HasWeakFDerivOn.locallyIntegrableOn_gradient`.
+import TauCeti.Analysis.InnerProductSpace.Dual
 -- This import is public: directional derivatives of test functions vanish off their support
 -- (`TauCeti.lineDeriv_of_notMem_tsupport`), which the files building on this one also use.
+public import TauCeti.Analysis.Calculus.LineDeriv.Basic
 -- This import is public: `Gradient` supplies the `∇` of the weak derivative of a test function
 -- below, together with the Riesz correspondence `innerSL` in which that statement is phrased.
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -31,11 +34,9 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 -- This import is private: the standard orthonormal basis is used only inside the proof of
 -- `HasWeakLineDerivOn.integral_inner_lineDeriv_eq_neg`.
 import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
 -- This import is private: the exponent comparison `exists_eLpNorm_le_mul_eLpNorm_of_le` is used
 -- only inside the proof of `exists_forall_hasWeakFDerivOn_eLpNorm_le_of_le`.
+import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 
 /-!
 # Weak derivatives on an open set
@@ -256,6 +257,134 @@ section Defs
 
 variable [MeasurableSpace E] {μ : Measure E} {u u' : E → F}
 
+/-- `HasWeakLineDerivOn μ Ω u u' v` says that `u'` is a **weak derivative** of `u` in the
+direction `v` on the open set `Ω`, relative to the measure `μ`: the codomain `F` is complete, both
+functions are locally integrable on `Ω`, and the integration-by-parts identity
+
+`∫ (∂_v φ) • u ∂μ = - ∫ φ • u' ∂μ`
+
+holds for every test function `φ : 𝓓(Ω, ℝ)`, that is, for every smooth `φ : E → ℝ` whose support
+is compact and contained in `Ω`.
+
+Local integrability and completeness of `F` are part of the definition because without them the
+identity is a statement about junk-valued integrals — `MeasureTheory.integral` is `0` on a
+non-integrable function, and `0` outright on an incomplete codomain — and would be satisfied by
+pairs that are not weakly differentiable at all; see the module docstring. They are recovered by
+`TauCeti.HasWeakLineDerivOn.locallyIntegrableOn`, `.locallyIntegrableOn_deriv` and
+`.completeSpace`, the last of which is how a proof gets the `CompleteSpace F` instance.
+
+For the intended `μ`, an additive Haar measure on a finite-dimensional `E` with its Borel
+σ-algebra, this says exactly that `u'` represents the distributional derivative `∂_v u` on `Ω`,
+and `[μ.IsAddHaarMeasure]` on such an `E` is the hypothesis of every result identifying the two
+(`TauCeti.hasWeakLineDerivOn_of_hasLineDerivAt` and `TauCeti.hasWeakLineDerivOn_const` among
+them). For a `μ` that is not translation invariant the
+identity is instead the adjoint of `∂_v` relative to `μ` — with a weight `w` it describes
+`∂_v (w • u)`, so a constant need not have weak derivative `0`; see the module docstring. -/
+def HasWeakLineDerivOn (μ : Measure E) (Ω : Opens E) (u u' : E → F) (v : E) : Prop :=
+  CompleteSpace F ∧ LocallyIntegrableOn u Ω μ ∧ LocallyIntegrableOn u' Ω μ ∧
+    ∀ φ : 𝓓(Ω, ℝ), ∫ x, lineDeriv ℝ (φ : E → ℝ) x v • u x ∂μ = -∫ x, (φ : E → ℝ) x • u' x ∂μ
+
+/-- The constructor-and-eliminator form of `HasWeakLineDerivOn`, using bundled test functions.
+The definition is sealed by the module system, so downstream modules use this theorem rather than
+unfolding it. -/
+theorem hasWeakLineDerivOn_iff_testFunction :
+    HasWeakLineDerivOn μ Ω u u' v ↔
+      CompleteSpace F ∧ LocallyIntegrableOn u Ω μ ∧ LocallyIntegrableOn u' Ω μ ∧
+        ∀ φ : 𝓓(Ω, ℝ),
+          ∫ x, lineDeriv ℝ (φ : E → ℝ) x v • u x ∂μ =
+            -∫ x, (φ : E → ℝ) x • u' x ∂μ :=
+  Iff.rfl
+
+/-- The codomain of a weak derivative is complete; use as `have := h.completeSpace`. -/
+theorem HasWeakLineDerivOn.completeSpace (h : HasWeakLineDerivOn μ Ω u u' v) :
+    CompleteSpace F := h.1
+
+/-- A function that has a weak derivative on `Ω` is locally integrable on `Ω`. -/
+theorem HasWeakLineDerivOn.locallyIntegrableOn (h : HasWeakLineDerivOn μ Ω u u' v) :
+    LocallyIntegrableOn u Ω μ := h.2.1
+
+/-- A weak derivative on `Ω` is locally integrable on `Ω`. -/
+theorem HasWeakLineDerivOn.locallyIntegrableOn_deriv (h : HasWeakLineDerivOn μ Ω u u' v) :
+    LocallyIntegrableOn u' Ω μ := h.2.2.1
+
+/-- The integration-by-parts identity defining a weak derivative. -/
+theorem HasWeakLineDerivOn.integral_lineDeriv_smul_eq_neg_integral_smul
+    (h : HasWeakLineDerivOn μ Ω u u' v) (φ : 𝓓(Ω, ℝ)) :
+    ∫ x, lineDeriv ℝ (φ : E → ℝ) x v • u x ∂μ = -∫ x, (φ : E → ℝ) x • u' x ∂μ := h.2.2.2 φ
+
+/-- `HasWeakFDerivOn μ Ω u U` says that `U : E → E →L[ℝ] F` is a **weak (Fréchet) derivative** of
+`u` on the open set `Ω`: for every direction `v`, the function `x ↦ U x v` is a weak derivative of
+`u` in the direction `v`. In particular `F` is complete and `u` and each `x ↦ U x v` are locally
+integrable on `Ω`.
+
+Requiring `u` and `U` to be `Lᵖ` on `Ω` is what cuts out the first-order Sobolev space
+`W^{1,p}(Ω)`. -/
+def HasWeakFDerivOn (μ : Measure E) (Ω : Opens E) (u : E → F) (U : E → E →L[ℝ] F) : Prop :=
+  ∀ v : E, HasWeakLineDerivOn μ Ω u (fun x => U x v) v
+
+/-- A weak Fréchet derivative is equivalently a weak directional derivative in every direction.
+This is the constructor-and-eliminator form of `HasWeakFDerivOn`; its sealed definition cannot be
+unfolded from a downstream module. -/
+theorem hasWeakFDerivOn_iff {U : E → E →L[ℝ] F} :
+    HasWeakFDerivOn μ Ω u U ↔
+      ∀ v : E, HasWeakLineDerivOn μ Ω u (fun x => U x v) v :=
+  Iff.rfl
+
+/-- The codomain of a weak Fréchet derivative is complete; use as `have := h.completeSpace`. -/
+theorem HasWeakFDerivOn.completeSpace {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U) :
+    CompleteSpace F := (h 0).completeSpace
+
+/-- A function that has a weak Fréchet derivative on `Ω` is locally integrable on `Ω`. -/
+theorem HasWeakFDerivOn.locallyIntegrableOn {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U) :
+    LocallyIntegrableOn u Ω μ := (h 0).locallyIntegrableOn
+
+/-- The defining identity of a weak derivative, stated for unbundled test functions: for a complete
+`F` and locally integrable `u` and `u'`, weak differentiability is exactly the
+integration-by-parts identity against every smooth compactly supported function with support
+inside `Ω`. -/
+theorem hasWeakLineDerivOn_iff [CompleteSpace F] (hu : LocallyIntegrableOn u Ω μ)
+    (hu' : LocallyIntegrableOn u' Ω μ) :
+    HasWeakLineDerivOn μ Ω u u' v ↔
+      ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →
+        ∫ x, lineDeriv ℝ φ x v • u x ∂μ = -∫ x, φ x • u' x ∂μ :=
+  ⟨fun h φ hφ hφc hφs => h.integral_lineDeriv_smul_eq_neg_integral_smul ⟨φ, hφ, hφc, hφs⟩,
+    fun h =>
+      ⟨‹CompleteSpace F›, hu, hu', fun φ => h φ φ.contDiff φ.hasCompactSupport φ.tsupport_subset⟩⟩
+
+/-- A weak derivative on `Ω` is a weak derivative on every smaller open set: weak
+differentiability is a local notion. -/
+theorem HasWeakLineDerivOn.mono {Ω' : Opens E} (h : HasWeakLineDerivOn μ Ω u u' v) (hΩ : Ω' ≤ Ω) :
+    HasWeakLineDerivOn μ Ω' u u' v :=
+  ⟨h.completeSpace, h.locallyIntegrableOn.mono_set hΩ, h.locallyIntegrableOn_deriv.mono_set hΩ,
+    fun φ => h.integral_lineDeriv_smul_eq_neg_integral_smul
+      ⟨φ, φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset.trans hΩ⟩⟩
+
+/-- A weak Fréchet derivative on `Ω` is one on every smaller open set. -/
+theorem HasWeakFDerivOn.mono {U : E → E →L[ℝ] F} {Ω' : Opens E} (h : HasWeakFDerivOn μ Ω u U)
+    (hΩ : Ω' ≤ Ω) : HasWeakFDerivOn μ Ω' u U := fun v => (h v).mono hΩ
+
+/-- Every direction of a weak Fréchet derivative is a weak directional derivative. -/
+theorem HasWeakFDerivOn.hasWeakLineDerivOn {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U)
+    (v : E) : HasWeakLineDerivOn μ Ω u (fun x => U x v) v := h v
+
+/-- The zero function has weak derivative `0` in every direction, for every `μ`: no translation
+invariance is needed, since both sides of the defining identity vanish. Completeness of `F` is
+assumed because it is part of `TauCeti.HasWeakLineDerivOn`. This is the zero of the vector space
+structure that `TauCeti.HasWeakLineDerivOn.add`, `.neg` and `.const_smul` supply. -/
+@[simp]
+theorem hasWeakLineDerivOn_zero [CompleteSpace F] :
+    HasWeakLineDerivOn μ Ω (0 : E → F) (0 : E → F) v :=
+  ⟨‹CompleteSpace F›, locallyIntegrableOn_zero, locallyIntegrableOn_zero, fun _ => by simp⟩
+
+/-- Weak differentiation commutes with multiplication by a scalar. -/
+theorem HasWeakLineDerivOn.const_smul {𝕜 : Type*} [NormedDivisionRing 𝕜] [Module 𝕜 F]
+    [NormSMulClass 𝕜 F] [SMulCommClass ℝ 𝕜 F] (h : HasWeakLineDerivOn μ Ω u u' v) (c : 𝕜) :
+    HasWeakLineDerivOn μ Ω (c • u) (c • u') v := by
+  refine ⟨h.completeSpace, fun x hx => (h.locallyIntegrableOn x hx).smul c,
+    fun x hx => (h.locallyIntegrableOn_deriv x hx).smul c, fun φ => ?_⟩
+  simp only [Pi.smul_apply, smul_comm _ c, integral_smul,
+    h.integral_lineDeriv_smul_eq_neg_integral_smul φ, smul_neg]
+
 end Defs
 
 /-! ### Integrability of the defining integrands -/
@@ -272,6 +401,77 @@ theorem integrable_lineDeriv_smul_of_locallyIntegrableOn {w : E → F}
   simpa only [TestFunction.lineDerivCLM_apply_of_le le_top] using
     (TestFunction.lineDerivCLM ℝ v φ : 𝓓(Ω, ℝ)).integrable_smul hw
 
+omit [OpensMeasurableSpace E] in
+/-- A test function on `Ω` vanishes off `Ω`, so integrating `φ • w` over `Ω` is the same as
+integrating it over the whole space. -/
+theorem setIntegral_smul_eq_integral_smul {w : E → F} (φ : 𝓓(Ω, ℝ)) :
+    ∫ x in (Ω : Set E), (φ : E → ℝ) x • w x ∂μ = ∫ x, (φ : E → ℝ) x • w x ∂μ := by
+  refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => ?_
+  rw [image_eq_zero_of_notMem_tsupport fun hmem => hx (φ.tsupport_subset hmem)]
+  simp
+
+omit [OpensMeasurableSpace E] in
+/-- The direction-`v` derivative of a test function on `Ω` vanishes off `Ω` too, so the same
+truncation holds for `(∂_v φ) • w`. -/
+theorem setIntegral_lineDeriv_smul_eq_integral_lineDeriv_smul {w : E → F} (φ : 𝓓(Ω, ℝ)) (v : E) :
+    ∫ x in (Ω : Set E), lineDeriv ℝ (φ : E → ℝ) x v • w x ∂μ =
+      ∫ x, lineDeriv ℝ (φ : E → ℝ) x v • w x ∂μ := by
+  refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => ?_
+  rw [lineDeriv_of_notMem_tsupport (fun hmem => hx (φ.tsupport_subset hmem)) v]
+  simp
+
+omit [OpensMeasurableSpace E] in
+/-- Replacing `u` by a function agreeing with it almost everywhere on `Ω` preserves the weak
+derivative: only the restriction of `u` to `Ω` is seen. -/
+theorem HasWeakLineDerivOn.congr_ae {w : E → F} (h : HasWeakLineDerivOn μ Ω u u' v)
+    (hw : u =ᵐ[μ.restrict Ω] w) : HasWeakLineDerivOn μ Ω w u' v := by
+  refine ⟨h.completeSpace, h.locallyIntegrableOn.congr hw, h.locallyIntegrableOn_deriv,
+    fun φ => ?_⟩
+  rw [← h.integral_lineDeriv_smul_eq_neg_integral_smul φ]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_imp_of_ae_restrict hw] with x hx
+  by_cases hxΩ : x ∈ (Ω : Set E)
+  · rw [hx hxΩ]
+  · rw [lineDeriv_of_notMem_tsupport (fun h' => hxΩ (φ.tsupport_subset h')) v]
+    simp
+
+omit [OpensMeasurableSpace E] in
+/-- Replacing `u'` by a function agreeing with it almost everywhere on `Ω` preserves the weak
+derivative. -/
+theorem HasWeakLineDerivOn.congr_ae_deriv {w : E → F} (h : HasWeakLineDerivOn μ Ω u u' v)
+    (hw : u' =ᵐ[μ.restrict Ω] w) : HasWeakLineDerivOn μ Ω u w v := by
+  refine ⟨h.completeSpace, h.locallyIntegrableOn, h.locallyIntegrableOn_deriv.congr hw,
+    fun φ => ?_⟩
+  rw [h.integral_lineDeriv_smul_eq_neg_integral_smul φ]
+  congr 1
+  refine integral_congr_ae ?_
+  filter_upwards [ae_imp_of_ae_restrict hw] with x hx
+  by_cases hxΩ : x ∈ (Ω : Set E)
+  · rw [hx hxΩ]
+  · rw [image_eq_zero_of_notMem_tsupport (fun h' => hxΩ (φ.tsupport_subset h'))]
+    simp
+
+omit [OpensMeasurableSpace E] in
+/-- Replacing `u` by a function agreeing with it almost everywhere on `Ω` preserves the weak
+Fréchet derivative. -/
+theorem HasWeakFDerivOn.congr_ae {U : E → E →L[ℝ] F} {w : E → F} (h : HasWeakFDerivOn μ Ω u U)
+    (hw : u =ᵐ[μ.restrict Ω] w) : HasWeakFDerivOn μ Ω w U := fun v => (h v).congr_ae hw
+
+omit [OpensMeasurableSpace E] in
+/-- Replacing `U` by a map agreeing with it almost everywhere on `Ω` preserves the weak Fréchet
+derivative. -/
+theorem HasWeakFDerivOn.congr_ae_deriv {U W : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U)
+    (hW : U =ᵐ[μ.restrict Ω] W) : HasWeakFDerivOn μ Ω u W := fun v =>
+  (h v).congr_ae_deriv (hW.mono fun _ hx => congrArg (· v) hx)
+
+/-- Extending a function and its weak Fréchet derivative field by zero preserves the weak
+derivative on the original domain `Ω`. -/
+theorem HasWeakFDerivOn.indicator {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U) :
+    HasWeakFDerivOn μ Ω ((Ω : Set E).indicator u) ((Ω : Set E).indicator U) :=
+  have hΩ : NullMeasurableSet (Ω : Set E) μ := Ω.isOpen.measurableSet.nullMeasurableSet
+  (h.congr_ae (indicator_ae_eq_restrict hΩ).symm).congr_ae_deriv
+    (indicator_ae_eq_restrict hΩ).symm
+
 end Integrability
 
 /-! ### Linearity -/
@@ -279,6 +479,129 @@ end Integrability
 section Linearity
 
 variable [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E}
+
+/-- Weak differentiation is additive. -/
+theorem HasWeakLineDerivOn.add {u₁ u₁' u₂ u₂' : E → F} (h₁ : HasWeakLineDerivOn μ Ω u₁ u₁' v)
+    (h₂ : HasWeakLineDerivOn μ Ω u₂ u₂' v) :
+    HasWeakLineDerivOn μ Ω (u₁ + u₂) (u₁' + u₂') v := by
+  refine ⟨h₁.completeSpace, h₁.locallyIntegrableOn.add h₂.locallyIntegrableOn,
+    h₁.locallyIntegrableOn_deriv.add h₂.locallyIntegrableOn_deriv, fun φ => ?_⟩
+  have hleft : ∫ x, lineDeriv ℝ (φ : E → ℝ) x v • (u₁ + u₂) x ∂μ =
+      (∫ x, lineDeriv ℝ (φ : E → ℝ) x v • u₁ x ∂μ) +
+        ∫ x, lineDeriv ℝ (φ : E → ℝ) x v • u₂ x ∂μ := by
+    simp only [Pi.add_apply, smul_add]
+    exact integral_add
+      (integrable_lineDeriv_smul_of_locallyIntegrableOn h₁.locallyIntegrableOn φ v)
+      (integrable_lineDeriv_smul_of_locallyIntegrableOn h₂.locallyIntegrableOn φ v)
+  have hright : ∫ x, (φ : E → ℝ) x • (u₁' + u₂') x ∂μ =
+      (∫ x, (φ : E → ℝ) x • u₁' x ∂μ) + ∫ x, (φ : E → ℝ) x • u₂' x ∂μ := by
+    simp only [Pi.add_apply, smul_add]
+    exact integral_add (φ.integrable_smul h₁.locallyIntegrableOn_deriv)
+      (φ.integrable_smul h₂.locallyIntegrableOn_deriv)
+  rw [hleft, hright, h₁.integral_lineDeriv_smul_eq_neg_integral_smul φ,
+    h₂.integral_lineDeriv_smul_eq_neg_integral_smul φ, neg_add]
+
+/-- Weak differentiation commutes with a finite sum of functions. -/
+theorem HasWeakLineDerivOn.sum {ι : Type*} [CompleteSpace F] {w w' : ι → E → F} (s : Finset ι)
+    (h : ∀ i ∈ s, HasWeakLineDerivOn μ Ω (w i) (w' i) v) :
+    HasWeakLineDerivOn μ Ω (fun x => ∑ i ∈ s, w i x) (fun x => ∑ i ∈ s, w' i x) v := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simp only [Finset.sum_empty]
+      exact hasWeakLineDerivOn_zero
+  | insert a s ha ih =>
+      have key := (h a (Finset.mem_insert_self a s)).add
+        (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+      have e : ∀ z : ι → E → F,
+          (fun x => ∑ i ∈ insert a s, z i x) = z a + fun x => ∑ i ∈ s, z i x :=
+        fun z => funext fun x => by simp [Finset.sum_insert ha]
+      rw [e w, e w']
+      exact key
+
+/-- Weak differentiation commutes with a continuous linear map on the codomain. -/
+theorem HasWeakLineDerivOn.clm_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    [CompleteSpace G] (h : HasWeakLineDerivOn μ Ω u u' v) (L : F →L[ℝ] G) :
+    HasWeakLineDerivOn μ Ω (fun x => L (u x)) (fun x => L (u' x)) v := by
+  have := h.completeSpace
+  refine ⟨‹CompleteSpace G›, L.locallyIntegrableOn_comp h.locallyIntegrableOn,
+    L.locallyIntegrableOn_comp h.locallyIntegrableOn_deriv, fun φ => ?_⟩
+  calc ∫ x, lineDeriv ℝ (φ : E → ℝ) x v • L (u x) ∂μ
+      = L (∫ x, lineDeriv ℝ (φ : E → ℝ) x v • u x ∂μ) := by
+        rw [← ContinuousLinearMap.integral_comp_comm L
+          (integrable_lineDeriv_smul_of_locallyIntegrableOn h.locallyIntegrableOn φ v)]
+        simp
+    _ = L (-∫ x, (φ : E → ℝ) x • u' x ∂μ) := by
+        rw [h.integral_lineDeriv_smul_eq_neg_integral_smul φ]
+    _ = -∫ x, (φ : E → ℝ) x • L (u' x) ∂μ := by
+        rw [map_neg]
+        congr 1
+        rw [← ContinuousLinearMap.integral_comp_comm L
+          (φ.integrable_smul h.locallyIntegrableOn_deriv)]
+        simp
+
+/-- Weak Fréchet differentiation commutes with a finite sum of functions. -/
+theorem HasWeakFDerivOn.sum {ι : Type*} [CompleteSpace F] {w : ι → E → F}
+    {W : ι → E → E →L[ℝ] F} (s : Finset ι) (h : ∀ i ∈ s, HasWeakFDerivOn μ Ω (w i) (W i)) :
+    HasWeakFDerivOn μ Ω (fun x => ∑ i ∈ s, w i x) (fun x => ∑ i ∈ s, W i x) := fun v => by
+  simpa using HasWeakLineDerivOn.sum s fun i hi => h i hi v
+
+/-- Weak Fréchet differentiation commutes with a continuous linear map on the codomain. -/
+theorem HasWeakFDerivOn.clm_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    [CompleteSpace G] {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U) (L : F →L[ℝ] G) :
+    HasWeakFDerivOn μ Ω (fun x => L (u x)) (fun x => L.comp (U x)) := fun v =>
+  (h v).clm_comp L
+
+omit [OpensMeasurableSpace E] in
+/-- In the direction `0` every locally integrable function has weak derivative `0`. -/
+theorem hasWeakLineDerivOn_zero_direction [CompleteSpace F] {u : E → F}
+    (hu : LocallyIntegrableOn u Ω μ) : HasWeakLineDerivOn μ Ω u (0 : E → F) 0 :=
+  ⟨‹CompleteSpace F›, hu, locallyIntegrableOn_zero, fun φ => by simp [lineDeriv_zero]⟩
+
+/-- The weak derivative is additive in the direction of differentiation. Together with
+`TauCeti.HasWeakLineDerivOn.smul_direction` this is what makes packaging the directional weak
+derivatives into a single continuous linear map, as `TauCeti.HasWeakFDerivOn` does, the right
+move. -/
+theorem HasWeakLineDerivOn.add_direction {u u₁' u₂' : E → F} {v₁ v₂ : E}
+    (h₁ : HasWeakLineDerivOn μ Ω u u₁' v₁) (h₂ : HasWeakLineDerivOn μ Ω u u₂' v₂) :
+    HasWeakLineDerivOn μ Ω u (u₁' + u₂') (v₁ + v₂) := by
+  refine ⟨h₁.completeSpace, h₁.locallyIntegrableOn,
+    h₁.locallyIntegrableOn_deriv.add h₂.locallyIntegrableOn_deriv, fun φ => ?_⟩
+  have hsplit : ∀ x, lineDeriv ℝ (φ : E → ℝ) x (v₁ + v₂) =
+      lineDeriv ℝ (φ : E → ℝ) x v₁ + lineDeriv ℝ (φ : E → ℝ) x v₂ := fun x => by
+    simp only [(φ.contDiff.differentiable (by simp) x).lineDeriv_eq_fderiv, map_add]
+  have hleft : ∫ x, lineDeriv ℝ (φ : E → ℝ) x (v₁ + v₂) • u x ∂μ =
+      (∫ x, lineDeriv ℝ (φ : E → ℝ) x v₁ • u x ∂μ) +
+        ∫ x, lineDeriv ℝ (φ : E → ℝ) x v₂ • u x ∂μ := by
+    simp only [hsplit, add_smul]
+    exact integral_add
+      (integrable_lineDeriv_smul_of_locallyIntegrableOn h₁.locallyIntegrableOn φ v₁)
+      (integrable_lineDeriv_smul_of_locallyIntegrableOn h₁.locallyIntegrableOn φ v₂)
+  have hright : ∫ x, (φ : E → ℝ) x • (u₁' + u₂') x ∂μ =
+      (∫ x, (φ : E → ℝ) x • u₁' x ∂μ) + ∫ x, (φ : E → ℝ) x • u₂' x ∂μ := by
+    simp only [Pi.add_apply, smul_add]
+    exact integral_add (φ.integrable_smul h₁.locallyIntegrableOn_deriv)
+      (φ.integrable_smul h₂.locallyIntegrableOn_deriv)
+  rw [hleft, hright, h₁.integral_lineDeriv_smul_eq_neg_integral_smul φ,
+    h₂.integral_lineDeriv_smul_eq_neg_integral_smul φ, neg_add]
+
+/-- The weak derivative is additive over a finite sum of directions. -/
+theorem HasWeakLineDerivOn.sum_direction {ι : Type*} [CompleteSpace F] {u : E → F}
+    {u' : ι → E → F} {w : ι → E} (s : Finset ι) (hu : LocallyIntegrableOn u Ω μ)
+    (h : ∀ i ∈ s, HasWeakLineDerivOn μ Ω u (u' i) (w i)) :
+    HasWeakLineDerivOn μ Ω u (fun x => ∑ i ∈ s, u' i x) (∑ i ∈ s, w i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simp only [Finset.sum_empty]
+      exact hasWeakLineDerivOn_zero_direction hu
+  | insert a s ha ih =>
+      have key := (h a (Finset.mem_insert_self a s)).add_direction
+        (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+      have e : (fun x => ∑ i ∈ insert a s, u' i x) = u' a + fun x => ∑ i ∈ s, u' i x :=
+        funext fun x => by simp [Finset.sum_insert ha]
+      rw [e, Finset.sum_insert ha]
+      exact key
 
 end Linearity
 
@@ -299,6 +622,14 @@ section SmulDirection
 
 variable [MeasurableSpace E] {μ : Measure E} {u u' : E → F}
 
+/-- The weak derivative is homogeneous in the direction of differentiation. -/
+theorem HasWeakLineDerivOn.smul_direction (h : HasWeakLineDerivOn μ Ω u u' v) (c : ℝ) :
+    HasWeakLineDerivOn μ Ω u (c • u') (c • v) := by
+  refine ⟨h.completeSpace, h.locallyIntegrableOn, h.locallyIntegrableOn_deriv.smul c,
+    fun φ => ?_⟩
+  simp only [lineDeriv_smul, smul_eq_mul, mul_smul, integral_smul,
+    h.integral_lineDeriv_smul_eq_neg_integral_smul φ, Pi.smul_apply, smul_comm _ c, smul_neg]
+
 end SmulDirection
 
 /-! ### Assembling the directions of a basis -/
@@ -306,6 +637,33 @@ end SmulDirection
 section Basis
 
 variable [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E} {u : E → F}
+
+/-- **A weak Fréchet derivative is detected on a basis of directions.** If a candidate
+`U : E → E →L[ℝ] F` is a weak derivative of `u` in each direction of a basis of `E`, it is a
+weak derivative of `u` in every direction, since every vector is a finite linear combination
+of basis vectors. Local integrability of `u` is a separate hypothesis because it is not implied
+by the basis directions when `E` is trivial. -/
+theorem _root_.Module.Basis.hasWeakFDerivOn_of_forall {ι : Type*} [CompleteSpace F]
+    (b : Module.Basis ι ℝ E) {U : E → E →L[ℝ] F} (hu : LocallyIntegrableOn u Ω μ)
+    (h : ∀ i, HasWeakLineDerivOn μ Ω u (fun x => U x (b i)) (b i)) :
+    HasWeakFDerivOn μ Ω u U := by
+  classical
+  intro y
+  have hy : ∑ i ∈ (b.repr y).support, b.repr y i • b i = y := by
+    have hrepr := b.linearCombination_repr y
+    rwa [Finsupp.linearCombination_apply, Finsupp.sum] at hrepr
+  have key : HasWeakLineDerivOn μ Ω u
+      (fun x => ∑ i ∈ (b.repr y).support, b.repr y i • U x (b i))
+      (∑ i ∈ (b.repr y).support, b.repr y i • b i) :=
+    HasWeakLineDerivOn.sum_direction _ hu fun i _ => by
+      simpa [Pi.smul_def] using (h i).smul_direction (b.repr y i)
+  have hval : ∀ x, (∑ i ∈ (b.repr y).support, b.repr y i • U x (b i)) = U x y := by
+    intro x
+    have hUy : U x y = U x (∑ i ∈ (b.repr y).support, b.repr y i • b i) := by rw [hy]
+    rw [hUy, map_sum]
+    simp
+  rw [hy] at key
+  exact key.congr_ae_deriv (Filter.Eventually.of_forall hval)
 
 end Basis
 
@@ -320,6 +678,53 @@ section Classical
 
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] [CompleteSpace F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {u u' : E → F}
+
+/-- **A classical derivative is a weak derivative.** If `u` has line derivative `u' x` in the
+direction `v` at every point of the open set `Ω`, and both `u` and `u'` are locally integrable
+on `Ω`, then `u'` is a weak derivative of `u` in the direction `v` on `Ω`. Completeness of `F` is
+assumed because it is part of `TauCeti.HasWeakLineDerivOn`.
+
+The proof is Mathlib's integration by parts applied to `u` against a test function; the boundary
+term is absent because the test function has compact support inside `Ω`. -/
+theorem hasWeakLineDerivOn_of_hasLineDerivAt (hu : LocallyIntegrableOn u Ω μ)
+    (hu' : LocallyIntegrableOn u' Ω μ) (h : ∀ x ∈ (Ω : Set E), HasLineDerivAt ℝ u (u' x) x v) :
+    HasWeakLineDerivOn μ Ω u u' v := by
+  refine ⟨‹CompleteSpace F›, hu, hu', fun φ => ?_⟩
+  have hφd := φ.contDiff.differentiable (by simp)
+  have key := integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable
+    (μ := μ) (f := u) (f' := u') (g := (φ : E → ℝ))
+    (g' := fun x => lineDeriv ℝ (φ : E → ℝ) x v) (v := v)
+    (B := (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] F →L[ℝ] F).flip)
+    (by simpa using φ.integrable_smul hu')
+    (by simpa using integrable_lineDeriv_smul_of_locallyIntegrableOn hu φ v)
+    (by simpa using φ.integrable_smul hu)
+    (fun x hx => h x (φ.tsupport_subset hx))
+    (fun x _ => (hφd x).lineDifferentiableAt.hasLineDerivAt)
+  simpa using key
+
+/-- **A classical Fréchet derivative is a weak one.** If `u` is differentiable at every point of
+the open set `Ω`, and `fderiv ℝ u` is locally integrable on `Ω`, then `fderiv ℝ u` is a weak
+derivative of `u` on `Ω`. Local integrability of `u` is automatic, since `u` is continuous. -/
+theorem hasWeakFDerivOn_of_differentiableOn
+    (hu' : LocallyIntegrableOn (fderiv ℝ u) Ω μ)
+    (h : ∀ x ∈ (Ω : Set E), DifferentiableAt ℝ u x) :
+    HasWeakFDerivOn μ Ω u (fderiv ℝ u) := fun v =>
+  hasWeakLineDerivOn_of_hasLineDerivAt
+    (ContinuousOn.locallyIntegrableOn (fun x hx => (h x hx).continuousAt.continuousWithinAt)
+      Ω.isOpen.measurableSet)
+    (by
+      simpa [Function.comp_def] using
+        (ContinuousLinearMap.apply ℝ F v).locallyIntegrableOn_comp hu')
+    fun x hx => (h x hx).hasFDerivAt.hasLineDerivAt v
+
+/-- **A `C¹` function is weakly differentiable**, with weak derivative its classical one. Only
+differentiability inside the open set `Ω` is used. -/
+theorem _root_.ContDiffOn.hasWeakFDerivOn_fderiv (hu : ContDiffOn ℝ 1 u Ω) :
+    HasWeakFDerivOn μ Ω u (fderiv ℝ u) :=
+  hasWeakFDerivOn_of_differentiableOn
+    ((hu.continuousOn_fderiv_of_isOpen Ω.isOpen le_rfl).locallyIntegrableOn
+      Ω.isOpen.measurableSet)
+    fun _ hx => (hu.differentiableOn one_ne_zero).differentiableAt (Ω.isOpen.mem_nhds hx)
 
 end Classical
 
@@ -336,6 +741,14 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 open scoped Gradient InnerProductSpace
 
+/-- **A `C¹` function is weakly differentiable**, with weak derivative the continuous linear
+functional represented by its classical gradient. Only differentiability inside the open set `Ω`
+is used. -/
+theorem hasWeakFDerivOn_gradient_of_contDiffOn {u : E → ℝ} (hu : ContDiffOn ℝ 1 u Ω) :
+    HasWeakFDerivOn μ Ω u fun x => innerSL ℝ (∇ u x) := by
+  rw [show (fun x => innerSL ℝ (∇ u x)) = fderiv ℝ u from funext fun _ => toDual_gradient]
+  exact hu.hasWeakFDerivOn_fderiv
+
 end TestFunction
 
 /-! ### Uniqueness -/
@@ -343,6 +756,56 @@ end TestFunction
 section Uniqueness
 
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure E} {u : E → F}
+
+/-- **A weak derivative is unique almost everywhere.** Two weak derivatives of `u` in the same
+direction on `Ω` agree almost everywhere on `Ω`.
+
+Local integrability of the derivatives and completeness of `F` are not hypotheses, because
+`TauCeti.HasWeakLineDerivOn` carries them. -/
+theorem HasWeakLineDerivOn.ae_eq {u₁' u₂' : E → F} (h₁ : HasWeakLineDerivOn μ Ω u u₁' v)
+    (h₂ : HasWeakLineDerivOn μ Ω u u₂' v) : u₁' =ᵐ[μ.restrict Ω] u₂' := by
+  have := h₁.completeSpace
+  apply Distribution.ofFun_injective (n := ⊤)
+    h₁.locallyIntegrableOn_deriv h₂.locallyIntegrableOn_deriv
+  ext φ
+  rw [Distribution.ofFun_apply h₁.locallyIntegrableOn_deriv,
+    Distribution.ofFun_apply h₂.locallyIntegrableOn_deriv]
+  exact neg_injective
+    ((h₁.integral_lineDeriv_smul_eq_neg_integral_smul φ).symm.trans
+      (h₂.integral_lineDeriv_smul_eq_neg_integral_smul φ))
+
+/-- **A weak derivative vanishes where the function does.** If `u` has weak derivative `u'` in the
+direction `v` on `Ω` and `u` vanishes almost everywhere on `Ω ∩ t` for an open set `t`, then so does
+`u'`. The set `t` need not lie in `Ω`. With `t = Kᶜ` for a closed set `K`, this supplies the
+vanishing of the derivative required by the relative extension by zero
+`TauCeti.HasWeakLineDerivOn.indicator_of_isClosed`. -/
+theorem HasWeakLineDerivOn.ae_eq_zero_of_isOpen {u' : E → F}
+    (h : HasWeakLineDerivOn μ Ω u u' v) {t : Set E} (ht : IsOpen t)
+    (hu : ∀ᵐ x ∂μ.restrict Ω, x ∈ t → u x = 0) :
+    ∀ᵐ x ∂μ.restrict Ω, x ∈ t → u' x = 0 := by
+  have := h.completeSpace
+  let W : Opens E := Ω ⊓ ⟨t, ht⟩
+  have hWm : MeasurableSet (W : Set E) := W.isOpen.measurableSet
+  have huW : u =ᵐ[μ.restrict W] 0 := by
+    filter_upwards [ae_restrict_of_ae_restrict_of_subset inf_le_left hu, ae_restrict_mem hWm]
+      with x hx hxW using hx hxW.2
+  have hW := (ae_restrict_iff' hWm).1
+    (((h.mono inf_le_left).congr_ae huW).ae_eq hasWeakLineDerivOn_zero)
+  filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet, ae_restrict_of_ae hW]
+    with x hxΩ hx hxt using hx ⟨hxΩ, hxt⟩
+
+/-- **A weak Fréchet derivative is unique almost everywhere.** Two weak derivatives of `u` on `Ω`
+agree almost everywhere on `Ω`.
+
+The directional statement `TauCeti.HasWeakLineDerivOn.ae_eq` is applied along the finitely many
+vectors of a basis of `E`, and the resulting almost-everywhere statements are intersected. -/
+theorem HasWeakFDerivOn.ae_eq {U₁ U₂ : E → E →L[ℝ] F} (h₁ : HasWeakFDerivOn μ Ω u U₁)
+    (h₂ : HasWeakFDerivOn μ Ω u U₂) : U₁ =ᵐ[μ.restrict Ω] U₂ := by
+  set b := Module.finBasis ℝ E
+  have hcoord : ∀ i, (fun x => U₁ x (b i)) =ᵐ[μ.restrict Ω] fun x => U₂ x (b i) :=
+    fun i => (h₁ (b i)).ae_eq (h₂ (b i))
+  filter_upwards [Filter.eventually_all.2 hcoord] with x hx
+  exact ContinuousLinearMap.coe_injective (b.ext fun i => hx i)
 
 end Uniqueness
 
@@ -352,6 +815,17 @@ section Comparison
 
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure E}
   [μ.IsAddHaarMeasure] {u u' : E → F}
+
+/-- **The weak Fréchet derivative of a differentiable function is `fderiv`.** If `u` is
+differentiable at every point of `Ω` and `fderiv ℝ u` is locally integrable on `Ω`, then any weak
+Fréchet derivative of `u` agrees with `fderiv ℝ u` almost everywhere on `Ω`. Local integrability
+of `u` itself and completeness of `F` are not hypotheses here: they are already part of `h`. -/
+theorem HasWeakFDerivOn.ae_eq_fderiv {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U)
+    (hd : LocallyIntegrableOn (fderiv ℝ u) Ω μ)
+    (hdiff : ∀ x ∈ (Ω : Set E), DifferentiableAt ℝ u x) :
+    U =ᵐ[μ.restrict Ω] fderiv ℝ u :=
+  have := h.completeSpace
+  h.ae_eq (hasWeakFDerivOn_of_differentiableOn hd hdiff)
 
 end Comparison
 

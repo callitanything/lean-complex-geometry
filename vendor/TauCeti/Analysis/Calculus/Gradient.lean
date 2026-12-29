@@ -125,6 +125,11 @@ open scoped ComplexConjugate Gradient Topology
 variable {𝕜 F : Type*} [RCLike 𝕜] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [CompleteSpace F] {f g : F → 𝕜} {x : F}
 
+/-- The gradient has the same norm as the Fréchet derivative it represents: `toDual` is an
+isometry. -/
+theorem norm_gradient_eq_norm_fderiv (f : F → 𝕜) (x : F) : ‖∇ f x‖ = ‖fderiv 𝕜 f x‖ :=
+  (toDual 𝕜 F).symm.norm_map _
+
 /-- The gradient of `y ↦ ‖y - x₀‖ ^ 2` at `x` is `2 • (x - x₀)`. -/
 theorem hasGradientAt_norm_sq_sub {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (x₀ x : E) :

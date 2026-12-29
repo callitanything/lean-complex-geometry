@@ -11,6 +11,7 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+public import TauCeti.Topology.Algebra.Module.Equiv.SMul
 import Mathlib.Tactic.Abel
 
 /-!
@@ -93,6 +94,12 @@ section IsUnit
 
 variable {R M : Type*} [Semiring R] [TopologicalSpace M] [AddCommMonoid M] [Module R M]
 
+/-- An endomorphism is invertible, that is, a continuous linear equivalence, exactly when it is a
+unit of the ring of continuous endomorphisms. -/
+theorem isInvertible_iff_isUnit {f : M →L[R] M} : f.IsInvertible ↔ IsUnit f :=
+  ⟨fun ⟨e, he⟩ ↦ he ▸ ((ContinuousLinearEquiv.unitsEquiv R M).symm e).isUnit,
+    fun ⟨u, hu⟩ ↦ ⟨ContinuousLinearEquiv.unitsEquiv R M u, hu ▸ rfl⟩⟩
+
 end IsUnit
 
 section TransitionUnit
@@ -174,11 +181,69 @@ variable {𝕜 E F ι : Type*} [NormedField 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [T2Space E]
   [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [ContinuousSMul 𝕜 F]
 
+/-- If the inverses of a family converge to a nonzero map, then the family is eventually
+invertible. Convergence uses the topology of bounded convergence; neither completeness nor
+convergence of the original family is required. -/
+theorem eventually_isInvertible_of_tendsto_inverse {A : ι → E →L[𝕜] F} {B : F →L[𝕜] E}
+    {l : Filter ι} (h : Tendsto (fun i => (A i).inverse) l (𝓝 B)) (hB : B ≠ 0) :
+    ∀ᶠ i in l, (A i).IsInvertible := by
+  filter_upwards [h.eventually_ne hB] with i hi
+  by_contra hA
+  exact hi (inverse_of_not_isInvertible hA)
+
+/-- If the inverses of a family converge to the inverse of an invertible map, then the family
+is eventually invertible. Convergence uses the topology of bounded convergence; neither
+completeness nor convergence of the original family is required. -/
+theorem IsInvertible.eventually_of_tendsto_inverse {A : ι → E →L[𝕜] F} {B : E →L[𝕜] F}
+    (hB : B.IsInvertible) {l : Filter ι}
+    (h : Tendsto (fun i => (A i).inverse) l (𝓝 B.inverse)) :
+    ∀ᶠ i in l, (A i).IsInvertible := by
+  by_cases hzero : B.inverse = 0
+  · -- Then the zero map `F → E` is invertible, so both spaces are trivial.
+    obtain ⟨hF, hE⟩ := isInvertible_zero_iff.mp (hzero ▸ hB.inverse)
+    exact Eventually.of_forall fun i ↦
+      Subsingleton.elim 0 (A i) ▸ isInvertible_zero_iff.mpr ⟨hE, hF⟩
+  · exact eventually_isInvertible_of_tendsto_inverse h hzero
+
 section Smul
 
 variable {𝕜 M M₂ : Type*} [Semifield 𝕜]
   [TopologicalSpace M] [AddCommMonoid M] [Module 𝕜 M] [ContinuousConstSMul 𝕜 M]
   [TopologicalSpace M₂] [AddCommMonoid M₂] [Module 𝕜 M₂] [ContinuousConstSMul 𝕜 M₂]
+
+omit [ContinuousConstSMul 𝕜 M] in
+/-- Multiplying a continuous linear map by a nonzero scalar does not change its
+invertibility. -/
+@[simp]
+theorem isInvertible_smul_iff {c : 𝕜} (hc : c ≠ 0) {f : M →L[𝕜] M₂} :
+    (c • f).IsInvertible ↔ f.IsInvertible := by
+  rw [smul_eq_smulLeft_comp hc, isInvertible_equiv_comp]
+
+/-- The inverse of `c • f` is `c⁻¹ • f.inverse`. This holds for every scalar: both sides vanish
+when `c = 0` or when `f` is not invertible. -/
+theorem inverse_smul (c : 𝕜) (f : M →L[𝕜] M₂) : (c • f).inverse = c⁻¹ • f.inverse := by
+  rcases eq_or_ne c 0 with rfl | hc
+  · -- `zero_smul` is unavailable here: `M →L[𝕜] M₂` is a `𝕜`-module only under
+    -- `ContinuousAdd M₂`, which these lemmas do not assume.
+    have h0 : (0 : 𝕜) • f = 0 := by ext; simp
+    ext y
+    simp [h0]
+  rw [smul_eq_smulLeft_comp hc, inverse_equiv_comp]
+  ext y
+  rw [comp_apply, ContinuousLinearEquiv.coe_coe,
+    (ContinuousLinearEquiv.symm_apply_eq _ (y := c⁻¹ • y)).2 (by simp [smul_smul, hc]),
+    map_smul, smul_apply]
+
+/-- The inverse of `c • f` is `c⁻¹ • f.inverse` also for a scalar `c` from a subfield `S` of the
+scalars of `f`, such as a real multiple of a complex-linear map. -/
+theorem inverse_smul_of_isScalarTower {S : Type*} [Semifield S] [Algebra S 𝕜]
+    [Module S M] [IsScalarTower S 𝕜 M] [ContinuousConstSMul S M]
+    [Module S M₂] [IsScalarTower S 𝕜 M₂] [ContinuousConstSMul S M₂]
+    (c : S) (f : M →L[𝕜] M₂) : (c • f).inverse = c⁻¹ • f.inverse := by
+  have h (d : S) (g : M₂ →L[𝕜] M) : d • g = algebraMap S 𝕜 d • g := by
+    ext; simp [algebraMap_smul]
+  rw [show c • f = algebraMap S 𝕜 c • f by ext; simp [algebraMap_smul], inverse_smul, h,
+    map_inv₀]
 
 end Smul
 

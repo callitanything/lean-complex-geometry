@@ -149,6 +149,13 @@ lemma singularKronecker_eqToHom {k : Type*} [Ring k] (L₁ L₂ : Linear k C) (h
   subst h
   simp
 
+/-- **The universal coefficient theorem in degree zero**: for every coefficient object `M`, the
+Kronecker map `H⁰(X; R, M) →ₗ[k] (H₀(X; R) ⟶ M)` is bijective, as no differential leaves the
+degree-zero singular chains. -/
+theorem singularKronecker_bijective_zero (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C] :
+    Function.Bijective (X.singularKronecker (R := R) (M := M) k 0) :=
+  TauCeti.ChainComplex.kronecker_bijective_of_isIso 0
+
 end TopCat
 
 namespace TopPair

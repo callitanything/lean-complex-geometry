@@ -153,8 +153,26 @@ end TauCeti
 
 namespace ContMDiffSection
 
+/-- Low-priority `SMul 𝕜'` instance on `C^n` sections of a `𝕜'`-linear vector bundle over a
+`𝕜`-charted base; when `𝕜' = 𝕜`, `ContMDiffSection.instSMul` takes precedence and is definitionally
+equal to this action. -/
+noncomputable instance (priority := low) instSMulOfNormedAlgebra : SMul 𝕜' Cₛ^n⟮I; F, V⟯ :=
+  ⟨fun c s => ⟨c • ⇑s, (contMDiff_const (c := c)).smul_totalSpace s.contMDiff⟩⟩
+
+@[simp] theorem coe_smul_of_normedAlgebra (c : 𝕜') (s : Cₛ^n⟮I; F, V⟯) :
+    ⇑(c • s : Cₛ^n⟮I; F, V⟯) = c • ⇑s := (rfl)
+
 variable {W : B → Type*} [∀ x, TopologicalSpace (W x)] [TopologicalSpace (TotalSpace F W)]
   [FiberBundle F W] [∀ x, AddCommGroup (W x)] [∀ x, Module 𝕜 (W x)] [∀ x, Module 𝕜' (W x)]
   [VectorBundle 𝕜 F W] [VectorBundle 𝕜' F W]
+
+/-- Low-priority `Module 𝕜'` instance on `C^n` sections of a vector bundle carrying compatible `𝕜`-
+and `𝕜'`-vector-bundle structures (in particular `𝕜 = ℝ`, `𝕜' = ℂ`). -/
+noncomputable instance (priority := low) instModuleOfNormedAlgebra : Module 𝕜' Cₛ^n⟮I; F, W⟯ :=
+  coe_injective.module 𝕜' (coeAddHom I F n W) coe_smul_of_normedAlgebra
+
+instance instIsScalarTower [∀ x, IsScalarTower 𝕜 𝕜' (W x)] :
+    IsScalarTower 𝕜 𝕜' Cₛ^n⟮I; F, W⟯ where
+  smul_assoc r c s := ext fun x => smul_assoc r c (s x)
 
 end ContMDiffSection

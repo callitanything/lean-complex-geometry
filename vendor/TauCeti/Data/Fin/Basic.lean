@@ -315,6 +315,70 @@ theorem insertNth_append_natAdd {n m : ℕ} {β : Sort*} (i : Fin (m + 1)) (a : 
 
 /-! ### Inserting an entry into a tuple indexed by a sum of two blocks -/
 
+/-- Inserting `x` at a slot `i` of the first block of `Fin ((k + 1) + (l + 1))` and restricting to
+that block is inserting `x` at `i` into the restriction of `y` to its first `k` entries. -/
+theorem insertNth_castAdd_comp_castAdd {α : Type*} {k l : ℕ} (i : Fin (k + 1)) (x : α)
+    (y : Fin (k + 1 + l) → α) :
+    (fun a : Fin (k + 1) => insertNth (α := fun _ => α)
+      (castAdd (l + 1) i : Fin (k + 1 + l + 1)) x y (castAdd (l + 1) a)) =
+      insertNth (α := fun _ => α) i x
+        (fun b : Fin k => y (Fin.cast (show k + (l + 1) = k + 1 + l by omega)
+          (castAdd (l + 1) b))) := by
+  rw [eq_insertNth_iff]
+  refine ⟨insertNth_apply_same _ _ _, funext fun b => ?_⟩
+  have : (castAdd (l + 1) (i.succAbove b) : Fin (k + 1 + l + 1)) =
+      (castAdd (l + 1) i : Fin (k + 1 + l + 1)).succAbove
+        (Fin.cast (show k + (l + 1) = k + 1 + l by omega) (castAdd (l + 1) b)) := by
+    ext
+    simp only [val_castAdd, val_succAbove, val_cast]
+  simp only [removeNth, this, insertNth_apply_succAbove]
+
+/-- Inserting `x` at a slot of the first block of `Fin ((k + 1) + (l + 1))` leaves the entries of
+the second block as the corresponding entries of `y`, shifted down by one. -/
+@[simp]
+theorem insertNth_castAdd_apply_natAdd {α : Type*} {k l : ℕ} (i : Fin (k + 1)) (x : α)
+    (y : Fin (k + 1 + l) → α) (b : Fin (l + 1)) :
+    insertNth (α := fun _ => α) (castAdd (l + 1) i : Fin (k + 1 + l + 1)) x y
+      (natAdd (k + 1) b) =
+      y (Fin.cast (show k + (l + 1) = k + 1 + l by omega) (natAdd k b)) := by
+  have : (natAdd (k + 1) b : Fin (k + 1 + l + 1)) =
+      (castAdd (l + 1) i : Fin (k + 1 + l + 1)).succAbove
+        (Fin.cast (show k + (l + 1) = k + 1 + l by omega) (natAdd k b)) := by
+    ext
+    simp only [val_natAdd, val_castAdd, val_succAbove, val_cast]
+    split_ifs <;> omega
+  rw [this, insertNth_apply_succAbove]
+
+/-- Inserting `x` at a slot of the second block of `Fin (k + (l + 1))` leaves the entries of the
+first block as the corresponding entries of `y`. -/
+@[simp]
+theorem insertNth_natAdd_apply_castAdd {α : Type*} {k l : ℕ} (i : Fin (l + 1)) (x : α)
+    (y : Fin (k + l) → α) (a : Fin k) :
+    insertNth (α := fun _ => α) (natAdd k i : Fin (k + l + 1)) x y
+      (castAdd (l + 1) a) = y (castAdd l a) := by
+  have : (castAdd (l + 1) a : Fin (k + l + 1)) =
+      (natAdd k i : Fin (k + l + 1)).succAbove (castAdd l a) := by
+    ext
+    simp only [val_natAdd, val_castAdd, val_succAbove]
+    split_ifs <;> omega
+  rw [this, insertNth_apply_succAbove]
+
+/-- Inserting `x` at a slot `i` of the second block of `Fin (k + (l + 1))` and restricting to that
+block is inserting `x` at `i` into the restriction of `y` to its last `l` entries. -/
+theorem insertNth_natAdd_comp_natAdd {α : Type*} {k l : ℕ} (i : Fin (l + 1)) (x : α)
+    (y : Fin (k + l) → α) :
+    (fun b : Fin (l + 1) => insertNth (α := fun _ => α)
+      (natAdd k i : Fin (k + l + 1)) x y (natAdd k b)) =
+      insertNth (α := fun _ => α) i x (fun c : Fin l => y (natAdd k c)) := by
+  rw [eq_insertNth_iff]
+  refine ⟨insertNth_apply_same _ _ _, funext fun c => ?_⟩
+  have : (natAdd k (i.succAbove c) : Fin (k + l + 1)) =
+      (natAdd k i : Fin (k + l + 1)).succAbove (natAdd k c) := by
+    ext
+    simp only [val_natAdd, val_succAbove]
+    split_ifs <;> omega
+  simp only [removeNth, this, insertNth_apply_succAbove]
+
 end Fin
 
 namespace TauCeti
@@ -344,6 +408,38 @@ namespace TauCeti
 end TauCeti
 
 namespace Equiv.Perm
+
+/-- A permutation of `Fin 2` is either the identity or the transposition. -/
+theorem eq_one_or_swap_fin_two (e : Equiv.Perm (Fin 2)) :
+    e = 1 ∨ e = Equiv.swap 0 1 := by
+  by_cases h0 : e 0 = 0
+  · left
+    apply Equiv.ext
+    intro i
+    fin_cases i
+    · exact h0
+    · apply Fin.eq_one_of_ne_zero
+      intro h1
+      exact Fin.zero_ne_one (e.injective (h1.trans h0.symm)).symm
+  · right
+    have h0' : e 0 = 1 := Fin.eq_one_of_ne_zero _ h0
+    apply Equiv.ext
+    intro i
+    fin_cases i
+    · simpa using h0'
+    · have h1 : e 1 = 0 := by
+        by_contra h
+        have h1' : e 1 = 1 := Fin.eq_one_of_ne_zero _ h
+        exact Fin.zero_ne_one (e.injective (h1'.trans h0'.symm)).symm
+      simpa using h1
+
+/-- The permutations of `Fin 2`, as a finite set, are the identity and the transposition. -/
+theorem univ_fin_two :
+    (Finset.univ : Finset (Equiv.Perm (Fin 2))) =
+    {1, Equiv.swap 0 1} := by
+  classical
+  ext e
+  simpa using e.eq_one_or_swap_fin_two
 
 end Equiv.Perm
 

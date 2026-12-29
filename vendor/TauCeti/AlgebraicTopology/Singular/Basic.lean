@@ -95,6 +95,17 @@ lemma singularHomologyFunctor_map_app [CategoryWithHomology C] {R R' : C} (g : R
         (((SSet.chainComplexFunctor C).map g).app (TopCat.toSSet.obj X)) n :=
   (rfl)
 
+/-- The map of the singular homology functor applied to a class `μ` typed in `SSet.homology` of
+the singular simplicial set, rewritten as the simplicial homology map. The left side applies a
+map out of the homology functor's object to `μ`, which agrees with `SSet.homology` only after
+unfolding; the right side is well typed as stated, so later rewrites can match it syntactically. -/
+theorem singularHomologyFunctor_obj_map_hom_apply {Λ : Type*} [Ring Λ] (L : ModuleCat.{w} Λ)
+    {X Y : TopCat.{w}} (f : X ⟶ Y) {k : ℕ}
+    (μ : ((TopCat.toSSet.obj X).homology L k : ModuleCat.{w} Λ)) :
+    (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} Λ) k).obj L).map f).hom μ =
+      (SSet.homologyMap (TopCat.toSSet.map f) L k).hom μ :=
+  (rfl)
+
 /-- **The singular homology of the empty space vanishes** in every degree, for arbitrary
 coefficients: there are no singular simplices, so the singular chain complex is zero. -/
 theorem isZero_singularHomology_of_isEmpty [CategoryWithHomology C] (X : TopCat.{w}) [IsEmpty X]

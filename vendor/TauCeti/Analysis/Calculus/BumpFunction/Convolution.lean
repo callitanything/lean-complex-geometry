@@ -15,6 +15,8 @@ import Mathlib.Analysis.Convex.Integral
 import TauCeti.Analysis.Calculus.BumpFunction.Normed
 import TauCeti.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.Analysis.Convolution.Holder
+import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import TauCeti.MeasureTheory.Integral.Bochner.Convergence
 import TauCeti.MeasureTheory.Measure.Haar.Unimodular
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 import Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms
@@ -95,6 +97,12 @@ noncomputable def shrinking (hR : 0 < R) (n : ℕ) : ContDiffBump c where
   rIn_pos := by positivity
   rIn_lt_rOut := div_lt_div_of_pos_left hR (by positivity) (by linarith)
 
+/-- The inner radius of `ContDiffBump.shrinking`. -/
+@[simp]
+theorem rIn_shrinking (hR : 0 < R) (n : ℕ) :
+    (shrinking hR n : ContDiffBump c).rIn = R / (2 * (n + 1)) :=
+  (rfl)
+
 /-- The outer radius of `ContDiffBump.shrinking`. -/
 @[simp]
 theorem rOut_shrinking (hR : 0 < R) (n : ℕ) :
@@ -106,6 +114,12 @@ theorem rOut_shrinking_le (hR : 0 < R) (n : ℕ) :
     (shrinking hR n : ContDiffBump c).rOut ≤ R := by
   rw [rOut_shrinking]
   exact div_le_self hR.le (by simp)
+
+/-- The outer radius of `ContDiffBump.shrinking` is twice its inner radius. -/
+theorem rOut_shrinking_eq_two_mul_rIn (hR : 0 < R) (n : ℕ) :
+    (shrinking hR n : ContDiffBump c).rOut = 2 * (shrinking hR n : ContDiffBump c).rIn := by
+  simp only [rOut_shrinking, rIn_shrinking]
+  field_simp
 
 /-- The radii of `ContDiffBump.shrinking` tend to zero. -/
 theorem tendsto_rOut_shrinking (hR : 0 < R) :
@@ -195,6 +209,15 @@ theorem contDiff_normed_convolution [μ.IsAddLeftInvariant] (ρ : ContDiffBump (
 
 variable [μ.IsAddHaarMeasure]
 
+/-- Convolution with a nonnegative normalized bump preserves an almost-everywhere bound on the
+norm. -/
+theorem norm_normed_convolution_le (ρ : ContDiffBump (0 : G)) {M : ℝ} (hM : ∀ᵐ x ∂μ, ‖g x‖ ≤ M)
+    (x : G) : ‖(ρ.normed μ ⋆[lsmul ℝ ℝ, μ] g) x‖ ≤ M := by
+  simpa only [convolution_def, lsmul_apply, Real.norm_of_nonneg (ρ.nonneg_normed _),
+    ρ.integral_normed, one_mul] using
+    TauCeti.norm_integral_kernel_smul_sub_le (μ := μ) ρ.integrable_normed
+      ((μ.measurePreserving_sub_left x).quasiMeasurePreserving.ae hM)
+
 variable [CompleteSpace F]
 
 /-- Normalized bumps of shrinking radius approximate a function uniformly on a set `s` when the
@@ -232,6 +255,34 @@ theorem tendstoUniformly_normed_convolution {ι : Type*} {l : Filter ι}
     TendstoUniformly (fun i => (ρ i).normed μ ⋆[lsmul ℝ ℝ, μ] g) g l :=
   tendstoUniformlyOn_univ.1 <| tendstoUniformlyOn_normed_convolution hρ one_pos
     hg.uniformContinuousOn
+
+/-- As normalized bumps shrink to `0`, integrals against the mollifications of a uniformly
+continuous function `g` converge to the integral against `g`: `∫ (ρᵢ ⋆ g) w → ∫ g w` whenever `w`
+is integrable. -/
+theorem tendsto_integral_normed_convolution_smul {H : Type*} [NormedAddCommGroup H]
+    [NormedSpace ℝ H] [SMul F H] [IsBoundedSMul F H] (hg : UniformContinuous g) {ι : Type*}
+    {l : Filter ι} {ρ : ι → ContDiffBump (0 : G)}
+    (hρ : Tendsto (fun i => (ρ i).rOut) l (𝓝 0)) {w : G → H} (hw : Integrable w μ) :
+    Tendsto (fun i => ∫ x, ((ρ i).normed μ ⋆[lsmul ℝ ℝ, μ] g) x • w x ∂μ) l
+      (𝓝 (∫ x, g x • w x ∂μ)) := by
+  by_cases hgw : Integrable (fun x => g x • w x) μ
+  · exact (tendstoUniformly_normed_convolution (μ := μ) hρ hg).tendsto_integral_smul_of_integrable
+      (Eventually.of_forall fun i =>
+        ((ρ i).contDiff_normed_convolution hg.continuous.locallyIntegrable
+          (n := ⊤)).continuous.aestronglyMeasurable.smul hw.1)
+      hw hgw
+  · rw [integral_undef hgw]
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [Metric.tendstoUniformly_iff.1
+      (tendstoUniformly_normed_convolution (μ := μ) hρ hg) 1 one_pos] with i hi
+    symm
+    refine integral_undef fun hgi => hgw ?_
+    refine integrable_of_norm_sub_le (hg.continuous.aestronglyMeasurable.smul hw.1) hgi
+      hw.norm (.of_forall fun x => ?_)
+    rw [← dist_eq_norm, dist_comm]
+    have h := dist_pair_smul (g x) (((ρ i).normed μ ⋆[lsmul ℝ ℝ, μ] g) x) (w x)
+    rw [dist_zero_right] at h
+    exact h.trans (mul_le_of_le_one_left (norm_nonneg _) (hi x).le)
 
 end FiniteDim
 

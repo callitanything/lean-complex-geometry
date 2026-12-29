@@ -69,6 +69,20 @@ theorem ContMDiffWithinAt.add_sectionAlong
       (FiberBundle.mem_baseSet_trivializationAt' (b x₀))
   exact ⟨hs.1, (hs.2.add ht.2).congr_of_eventuallyEq h h₀⟩
 
+/-- The fibrewise sum of two `C^n` sections along the same map is `C^n` at a point. -/
+theorem ContMDiffAt.add_sectionAlong
+    (hs : ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)) x₀)
+    (ht : ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (t x)) x₀) :
+    ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x + t x)) x₀ :=
+  contMDiffWithinAt_univ.mp (hs.contMDiffWithinAt.add_sectionAlong ht.contMDiffWithinAt)
+
+/-- The fibrewise sum of two `C^n` sections along the same map is `C^n`. -/
+theorem ContMDiff.add_sectionAlong
+    (hs : ContMDiff IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)))
+    (ht : ContMDiff IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (t x))) :
+    ContMDiff IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x + t x)) :=
+  fun x ↦ (hs x).add_sectionAlong (ht x)
+
 /-- A finite sum of `C^n` sections along a `C^n` map is `C^n` within a set at a point. -/
 theorem ContMDiffWithinAt.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → ∀ x, V (b x))
     (hb : ContMDiffWithinAt IX IB n b u x₀)
@@ -95,6 +109,15 @@ theorem ContMDiffAt.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → �
       (fun x ↦ TotalSpace.mk' F (b x) (∑ i ∈ A, s i x)) x₀ :=
   contMDiffWithinAt_univ.mp <| .sum_sectionAlong A s hb.contMDiffWithinAt fun i hi ↦
     (hs i hi).contMDiffWithinAt
+
+/-- A finite sum of `C^n` sections along a `C^n` map is `C^n`. -/
+theorem ContMDiff.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → ∀ x, V (b x))
+    (hb : ContMDiff IX IB n b)
+    (hs : ∀ i ∈ A, ContMDiff IX (IB.prod 𝓘(𝕜, F)) n
+      (fun x ↦ TotalSpace.mk' F (b x) (s i x))) :
+    ContMDiff IX (IB.prod 𝓘(𝕜, F)) n
+      (fun x ↦ TotalSpace.mk' F (b x) (∑ i ∈ A, s i x)) :=
+  fun x ↦ ContMDiffAt.sum_sectionAlong A s (hb x) (fun i hi ↦ hs i hi x)
 
 end AddCommMonoid
 

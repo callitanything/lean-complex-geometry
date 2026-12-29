@@ -17,12 +17,11 @@ public import TauCeti.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.Pullback
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.Topology.VectorBundle.FiniteDimensional
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
-public import Mathlib.Data.Sym.Card
-public import Mathlib.Order.Sym2
 public import Mathlib.Topology.ContinuousMap.Algebra
+public import TauCeti.Analysis.Calculus.ContDiff.Matrix
+public import TauCeti.LinearAlgebra.Pi
+public import TauCeti.Topology.PiCurry
 public import TauCeti.Topology.VectorBundle.TensorProduct.Operations
 
 /-!

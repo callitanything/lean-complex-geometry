@@ -13,8 +13,7 @@ public import TauCeti.Analysis.Normed.Operator.Compact.Basic
 public import TauCeti.Analysis.Normed.Operator.Surjective
 public import TauCeti.Analysis.Normed.Operator.NonlinearRightInverse
 public import TauCeti.Analysis.Normed.Module.Quotient
-public import Mathlib.Analysis.LocallyConvex.HahnBanach
-public import TauCeti.Analysis.Fredholm.Basic
+public import TauCeti.Analysis.Fredholm.ClosedRange
 
 /-!
 # Compact perturbations of surjections

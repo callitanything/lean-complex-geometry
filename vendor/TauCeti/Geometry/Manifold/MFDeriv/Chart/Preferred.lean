@@ -104,6 +104,18 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### Preferred charts without atlas smoothness assumptions -/
 
+/-- At an interior point `x`, a map into a normed space which is `C^n` at `x` has a `C^n`
+coordinate expression in the preferred extended chart at `x`. This is the interior-point
+counterpart of `ContMDiffAt.contDiffAt_comp_extChartAt_symm`, which assumes a boundaryless
+manifold. -/
+theorem ContMDiffAt.contDiffAt_comp_extChartAt_symm_of_isInteriorPoint
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : M → F} {x : M} {n : WithTop ℕ∞}
+    (hf : ContMDiffAt I 𝓘(𝕜, F) n f x) (hx : I.IsInteriorPoint x) :
+    ContDiffAt 𝕜 n (f ∘ (extChartAt I x).symm) (extChartAt I x x) :=
+  -- At an interior point the range of `I` is a neighbourhood of the chart image of `x`.
+  contMDiffAt_iff_contDiffAt.mp
+    ((contMDiffAt_iff_source.mp hf).contMDiffAt (mem_interior_iff_mem_nhds.mp hx))
+
 namespace TauCeti.Manifold
 
 omit [ChartedSpace H M] in
@@ -171,6 +183,14 @@ end MaximalAtlasExtend
 section Boundaryless
 
 variable [I.Boundaryless]
+
+/-- On a boundaryless source, a map between manifolds which is `C^n` at `x` has a `C^n` coordinate
+expression in the extended charts at `x` and at `g x`. -/
+theorem ContMDiffAt.contDiffAt_writtenInExtChartAt {n : WithTop ℕ∞} {g : M → M'} {x : M}
+    (hg : ContMDiffAt I I' n g x) :
+    ContDiffAt 𝕜 n (writtenInExtChartAt I I' x g) (extChartAt I x x) := by
+  simpa only [writtenInExtChartAt, I.range_eq_univ, contDiffWithinAt_univ] using
+    (contMDiffAt_iff.1 hg).2
 
 section NormedTarget
 

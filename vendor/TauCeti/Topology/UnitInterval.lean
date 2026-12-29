@@ -70,6 +70,32 @@ theorem coe_addNSMul {α : Type*} [AddCommGroup α] [LinearOrder α]
   rw [addNSMul, coe_projIcc, max_eq_right]
   exact le_min h (le_add_of_nonneg_right (nsmul_nonneg hδ n))
 
+/-- Each point of the clipped subdivision varies continuously with its step size. -/
+@[fun_prop]
+theorem continuous_addNSMul {α : Type*} [AddCommGroup α] [LinearOrder α]
+    [TopologicalSpace α] [OrderTopology α] [ContinuousAdd α]
+    {a b : α} (h : a ≤ b) (n : ℕ) :
+    Continuous fun δ : α ↦ addNSMul h δ n := by
+  unfold addNSMul
+  fun_prop
+
+/-- Step sizes tending to a positive limit along a filter reach the right endpoint after a single
+number of steps, eventually along that filter. In particular, positive step sizes continuous at a
+parameter do so on a neighbourhood of that parameter. -/
+theorem exists_eventually_addNSMul_eq_right {α X : Type*} [AddCommGroup α] [LinearOrder α]
+    [IsOrderedAddMonoid α] [Archimedean α] [TopologicalSpace α] [OrderTopology α]
+    {a b : α} (h : a ≤ b) {δ : X → α} {l : Filter X} {c : α}
+    (hδ : Tendsto δ l (𝓝 c)) (hc : 0 < c) :
+    ∃ N : ℕ, ∀ᶠ y in l, ∀ n ≥ N, addNSMul h (δ y) n = b := by
+  obtain ⟨d, e, hcde, hde, hpos⟩ := exists_Icc_mem_subset_of_mem_nhds (Ioi_mem_nhds hc)
+  have hd0 : 0 < d := hpos (left_mem_Icc.2 (hcde.1.trans hcde.2))
+  obtain ⟨N, hN⟩ := Archimedean.arch (b - a) hd0
+  refine ⟨N, ?_⟩
+  filter_upwards [hδ hde] with y hy n hn
+  rw [coe_addNSMul h (hd0.le.trans hy.1), min_eq_left]
+  exact sub_le_iff_le_add'.mp
+    (hN.trans ((nsmul_le_nsmul_left hd0.le hn).trans (nsmul_le_nsmul_right hy.1 n)))
+
 end Set.Icc
 
 /-! ### Equal subdivisions of the unit interval -/

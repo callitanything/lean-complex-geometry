@@ -159,6 +159,23 @@ section ConvolutionKernel
 variable {G : Type*} [AddGroup G] [MeasurableSpace G] [MeasurableAdd G] {μ : Measure G}
   {k : G → ℝ}
 
+/-- **The row integrals of a convolution kernel.** For a measure invariant under translation and
+negation, every row integral `∫⁻ ζ, k (ξ - ζ)` of the kernel `k (ξ - ζ)` of an integrable `k ≥ 0`
+equals `∫ k`. -/
+theorem lintegral_ofReal_sub_left_eq_ofReal_integral [μ.IsAddLeftInvariant] [MeasurableNeg G]
+    [μ.IsNegInvariant] (hk : Integrable k μ) (hk0 : 0 ≤ᵐ[μ] k) (ξ : G) :
+    ∫⁻ ζ, ENNReal.ofReal (k (ξ - ζ)) ∂μ = ENNReal.ofReal (∫ η, k η ∂μ) := by
+  rw [lintegral_sub_left_eq_self (fun η ↦ ENNReal.ofReal (k η)) ξ,
+    ofReal_integral_eq_lintegral_ofReal hk hk0]
+
+/-- **The column integrals of a convolution kernel.** For a right-invariant measure, every column
+integral `∫⁻ ξ, k (ξ - ζ)` of the kernel `k (ξ - ζ)` of an integrable `k ≥ 0` equals `∫ k`. -/
+theorem lintegral_ofReal_sub_right_eq_ofReal_integral [μ.IsAddRightInvariant]
+    (hk : Integrable k μ) (hk0 : 0 ≤ᵐ[μ] k) (ζ : G) :
+    ∫⁻ ξ, ENNReal.ofReal (k (ξ - ζ)) ∂μ = ENNReal.ofReal (∫ η, k η ∂μ) := by
+  rw [lintegral_sub_right_eq_self (fun η ↦ ENNReal.ofReal (k η)) ζ,
+    ofReal_integral_eq_lintegral_ofReal hk hk0]
+
 end ConvolutionKernel
 
 section SMulSet

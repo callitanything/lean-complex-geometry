@@ -15,9 +15,9 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 public import Mathlib.LinearAlgebra.SymplecticGroup
+public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.Normed.Algebra.SquareRoot
-public import TauCeti.LinearAlgebra.Complex.Realification
 public import TauCeti.LinearAlgebra.Dimension.Submodule
 
 /-!
