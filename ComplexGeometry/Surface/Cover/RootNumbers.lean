@@ -1,0 +1,61 @@
+module
+
+public import ComplexGeometry.Surface.Cover.CharacteristicNumbers
+public import ComplexGeometry.Surface.Cover.RootEuler
+
+/-!
+# Noether's equality for full cyclic covers
+-/
+
+@[expose] public noncomputable section
+
+open Function Filter Set TopologicalSpace IsManifold
+open scoped ContDiff Manifold Topology
+
+namespace ComplexGeometry.LineCocycle.Root
+
+open Module TauCeti
+
+open scoped TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X]
+  {ι : Type*} {L : LineCocycle E X ι} {n : ℕ}
+  {s : (L.power n).sections} {hn : 0 < n} {hs : ∀ x, s.val x ≠ 0}
+  (d : finrank ℂ E = 2)
+  [ConnectedSpace X]
+
+theorem noether_eq_iff_of_mem (hd : L.picardClass ∈ PicardGroup.riemannRochSubgroup d) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (L.Root s hn hs)
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
+        12 * structureEulerChar E (L.Root s hn hs) ↔
+      canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
+  noether_eq_iff_of_localDiffeomorph d d isLocalDiffeomorph_base hn card_fibre
+    (structureEulerChar_eq_mul_of_mem d hd)
+
+/-- This applies to any exponent trivializing the line, including a
+multiple of its order. -/
+theorem noether_eq_iff_of_algebraicDimension_two (ha : algebraicDimension E X = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (L.Root s hn hs)
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
+        12 * structureEulerChar E (L.Root s hn hs) ↔
+      canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
+  noether_eq_iff_of_mem d (by
+    rw [riemannRochSubgroup_eq_top_of_algebraicDimension_two d ha]
+    trivial)
+
+/-- The integral Chern class gives a separate criterion valid in
+every algebraic dimension. -/
+theorem noether_eq_iff_of_firstChern_eq_zero (hL : L.firstChern = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (L.Root s hn hs)
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
+        12 * structureEulerChar E (L.Root s hn hs) ↔
+      canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
+  noether_eq_iff_of_localDiffeomorph d d isLocalDiffeomorph_base hn card_fibre
+    (structureEulerChar_eq_mul hL)
+
+end ComplexGeometry.LineCocycle.Root

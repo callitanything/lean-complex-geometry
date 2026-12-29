@@ -19470,4 +19470,2036 @@ example (N : MinimalModel E X) (hk : kodairaDimension E X = 2) : M.steps = N.ste
 
 end EnriquesKodaira
 
+section
+open Module
+open scoped ENat RiemannSphere
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+  (M : MinimalModel E X) {c : SurfaceClass}
+
+example {g : ℕ} (h : IsRuledSurface E X g) : algebraicDimension E X = 2 :=
+  h.algebraicDimension_eq_two
+
+example {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+    [T2Space B] [CompactSpace B] [ConnectedSpace B] {p : M.Space → B}
+    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) :
+    firstBettiNumber X = ((2 * curveGenus B : ℕ) : ℕ∞) :=
+  M.firstBettiNumber_eq_of_sphere h
+
+example (h : M.HasClass c)
+    (h₀ : algebraicDimension E M.Space = 0 →
+      IsClassVII E M.Space ∨ IsK3Surface E M.Space ∨ IsComplexTorus E M.Space)
+    (hb : algebraicDimension E M.Space = 2 →
+      firstBettiNumber M.Space = ((2 * Module.finrank ℂ (holomorphicCohomology E M.Space 1) : ℕ) : ℕ∞)) :
+    c.PermitsAlgebraicDimension (algebraicDimension E X) ∧
+      c.PermitsFirstBettiNumber (firstBettiNumber X) ∧
+      c.PermitsCanonicalOrder (firstBettiNumber X) (canonicalOrder E M.Space) :=
+  M.table_columns_of_cases h h₀ hb
+
+example (h : M.HasClass .kodaira)
+    (h₀ : algebraicDimension E M.Space = 0 →
+      IsClassVII E M.Space ∨ IsK3Surface E M.Space ∨ IsComplexTorus E M.Space)
+    (hb : algebraicDimension E M.Space = 2 →
+      firstBettiNumber M.Space = ((2 * Module.finrank ℂ (holomorphicCohomology E M.Space 1) : ℕ) : ℕ∞)) :
+    algebraicDimension E X = 1 :=
+  (M.table_columns_of_cases h h₀ hb).1
+
+example (h : M.HasClass .generalType)
+    (hb : algebraicDimension E M.Space = 2 →
+      firstBettiNumber M.Space = ((2 * Module.finrank ℂ (holomorphicCohomology E M.Space 1) : ℕ) : ℕ∞)) :
+    ∃ q : ℕ, firstBettiNumber X = ((2 * q : ℕ) : ℕ∞) :=
+  M.permitsFirstBettiNumber_of_periods h hb
+
+example (h : M.HasClass .kodaira) :
+    (firstBettiNumber X = 3 ∧ canonicalOrder E M.Space = 1) ∨
+      (firstBettiNumber X = 1 ∧ (canonicalOrder E M.Space = 2 ∨
+        canonicalOrder E M.Space = 3 ∨ canonicalOrder E M.Space = 4 ∨
+        canonicalOrder E M.Space = 6)) :=
+  M.permitsCanonicalOrder h
+
+example (h : M.HasClass c) (hk : kodairaDimension E X = 0) (m : ℕ) :
+    plurigenus E X m = if canonicalOrder E M.Space ∣ m then 1 else 0 :=
+  (M.plurigenera_of_hasClass h hk).2.2 m
+
+example (h : M.HasClass .enriques) (hn : M.steps ≠ 0) :
+    canonicalOrder E X = 0 ∧ firstPluricanonicalDegree E X = 2 := by
+  exact ⟨by rw [M.canonicalOrder_source_of_hasClass h]; simp [hn],
+    (M.matches_of_hasClass h).2.2⟩
+
+end
+
+section
+open scoped ENat
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+  (M : MinimalModel E X) {c : SurfaceClass}
+example (h : M.HasClass c) :
+    c.PermitsAlgebraicDimension (algebraicDimension E X) ∧
+      c.PermitsFirstBettiNumber (firstBettiNumber X) ∧
+      c.PermitsCanonicalOrder (firstBettiNumber X) (canonicalOrder E M.Space) :=
+  M.table_columns h
+
+example (h : M.HasClass .generalType) :
+    ∃ q : ℕ, firstBettiNumber X = ((2 * q : ℕ) : ℕ∞) :=
+  (M.table_columns h).2.1
+
+example (h : M.HasClass .kodaira) : algebraicDimension E X = 1 :=
+  (M.table_columns h).1
+end
+
+section
+open TauCeti Module
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+  (M : MinimalModel E X)
+
+example (h : IsClassVII E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 ↔ bettiNumber X 2 = 0 :=
+  h.eulerChar_eq_zero_iff
+
+example (hb : firstBettiNumber X = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    (M.steps : ℤ) + 2 ≤ eulerChar X :=
+  M.steps_add_two_le_eulerChar_of_firstBettiNumber_zero hb
+
+example :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
+    canonicalSquare X M.finrank + eulerChar X =
+      canonicalSquare M.Space M.finrank + eulerChar M.Space :=
+  M.canonicalSquare_add_eulerChar
+
+example (ho : Odd (firstBettiNumber X).toNat) {ι : Type*} (L : LineCocycle E X ι)
+    (hp : 0 < L.intersectionNumber M.finrank L →
+      ((2 * finrank ℂ (holomorphicCohomology E X 1) : ℕ) : ℕ∞) ≤ firstBettiNumber X) :
+    L.intersectionNumber M.finrank L ≤ 0 :=
+  L.self_nonpos_of_odd_of_periods ho hp
+
+example (h : M.HasClass .properlyElliptic) :
+    canonicalSquare X M.finrank = -(M.steps : ℤ) :=
+  (M.canonicalSquare_zero_of_middle_class h (by simp) (by simp) (by simp) (by simp)).2
+
+example (h : M.HasClass .generalType) : 0 < canonicalSquare M.Space M.finrank :=
+  (M.canonicalSquare_pos_of_generalType h).1
+
+example (h : HasTorusCover E X) (d : finrank ℂ E = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 :=
+  h.eulerChar_eq_zero d
+
+example (h : IsSecondaryKodairaSurface E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 :=
+  h.eulerChar_eq_zero
+
+example (h : M.HasClass .bielliptic) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = M.steps :=
+  M.eulerChar_eq_steps_of_bundle_classes (Or.inr (Or.inl h))
+
+end
+
+section
+open TauCeti Module
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+  (M : MinimalModel E X) {c : SurfaceClass}
+
+example {g : ℕ} (h : IsRuledSurface E X g) :
+    (canonicalLine E X).rationalFirstChern ≠ 0 :=
+  h.canonical_rationalFirstChern_ne_zero
+
+example (d : finrank ℂ E = 2) (h : IsSecondaryKodairaSurface E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X ≤ 0 :=
+  vanishing_of_zero_euler_cases d (.inr (.inr (.inl (.inr h))))
+
+example (d : finrank ℂ E = 2) (hrows : ∀ M : MinimalModel E X, ∃ c, M.HasClass c) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X ≤ 0 ↔
+    IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X ∨
+      (IsClassVII E X ∧ bettiNumber X 2 = 0) :=
+  zero_euler_iff_of_classes d hrows
+
+example (d : finrank ℂ E = 2) (hrows : ∀ M : MinimalModel E X, ∃ c, M.HasClass c) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 ∧ kodairaDimension E X = 0 ↔
+      IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X :=
+  zero_euler_kodaira_zero_iff_of_classes d hrows
+
+example (d : finrank ℂ E = 2) (hrows : ∀ M : MinimalModel E X, ∃ c, M.HasClass c) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X = ⊥ ↔
+      IsClassVII E X ∧ bettiNumber X 2 = 0 :=
+  zero_euler_kodaira_bot_iff_of_classes d hrows
+
+example (hc : M.HasClass c) (hk : kodairaDimension E X = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 ↔ IsMinimalSurface E X ∧ firstBettiNumber X ≠ 0 :=
+  M.eulerChar_zero_iff_of_kodaira_zero_of_hasClass hc hk
+
+example (hc : M.HasClass c) (he : letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+      eulerChar X = 0)
+    (hk : kodairaDimension E X = 0) : 0 < canonicalOrder E X :=
+  M.canonicalOrder_pos_of_euler_zero_of_hasClass hc he hk
+
+end
+
+section
+open TauCeti Module LineCocycle CurveDivisor
+open scoped TauCeti.ComplexManifold ENat RiemannSphere
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+  {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
+  (M : MinimalModel E X)
+
+example (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+    (d : finrank ℂ E = 2) (b : B) {ι : Type*} {L : LineCocycle E X ι}
+    (hz : ((line (point b)).pullback h.1).intersectionNumber d L = 0) :
+    ∃ D : LineCocycle ℂ B B, Nonempty ((D.pullback h.1).Iso L) :=
+  h.exists_pullback_of_sphere_degree_zero d b hz
+
+example (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+    (d : finrank ℂ E = 2) (b : B) {ι : Type*} (L : LineCocycle E X ι)
+    (hd : ((line (point b)).pullback h.1).intersectionNumber d L = -1) (q : ℕ) :
+    Subsingleton (L.cohomology q) :=
+  h.subsingleton_cohomology_of_sphere_degree_neg_one d b L hd q
+
+example (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2)
+    {ι : Type*} (D : LineCocycle ℂ B ι) (q : ℕ) :
+    D.cohomology q ≃ₗ[ℂ] (D.pullback h.1).cohomology q :=
+  h.spherePullbackCohomology d D q
+
+example (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+    (d : finrank ℂ E = 2) (b : B) :
+    ∃ A : LineCocycle E X X, ((line (point b)).pullback h.1).intersectionNumber d A = 1 :=
+  h.exists_line_of_sphere_degree_one d b
+
+example (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
+    bettiNumber X 2 = 2 :=
+  h.secondBettiNumber_eq_two_of_sphere d
+
+example (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare X d = 8 * (1 - (curveGenus B : ℤ)) ∧
+      eulerChar X = 4 * (1 - (curveGenus B : ℤ)) :=
+  ⟨h.canonicalSquare_of_sphere d,h.eulerChar_of_sphere d⟩
+
+example (h : IsRuledSurface E X 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare X h.1.dimension = 8 ∧ eulerChar X = 4 := by
+  simpa using h.characteristic_numbers.2
+
+example {g : ℕ} (h : IsRuledSurface E M.Space g) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    structureEulerChar E X = 1 - (g : ℤ) ∧
+      (bettiNumber X 2).toNat = 2 + M.steps ∧
+      canonicalSquare X M.finrank = 8 * (1 - (g : ℤ)) - (M.steps : ℤ) ∧
+      eulerChar X = 4 * (1 - (g : ℤ)) + M.steps :=
+  M.numbers_of_ruled_model h
+
+example (h : M.HasClass .ruled) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare X M.finrank + eulerChar X = 12 * structureEulerChar E X :=
+  M.canonicalSquare_add_eulerChar_of_ruled_class h
+
+end
+
+section
+open TauCeti Module LineCocycle
+open scoped TauCeti.ComplexManifold ENat
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+  (hm : IsRelativelyMinimal E p)
+
+example [Nonempty X] {ι : Type} (L : LineCocycle E X ι) (V : ι → X → E)
+    (d : finrank ℂ E = 2) (ht : L.IsTorsion)
+    (hV : ∀ i x, x ∈ L.domain i → IsHolomorphicVectorFieldAt (V i) x)
+    (hg : ∀ i j x, x ∈ L.domain i → x ∈ L.domain j →
+      V j x = (L.factor i j x)⁻¹ • V i x)
+    (hn : ∀ i x, x ∈ L.domain i → V i x ≠ 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 :=
+  L.eulerChar_eq_zero_of_twisted_field V d ht hV hg hn
+
+example [CompactSpace B] [ConnectedSpace B] [Nontrivial B] (D : f.PeriodData) :
+    structureEulerChar E X = 0 ↔ (D.R.power 12).IsTrivial :=
+  D.euler_eq_zero_iff_twelfth_power
+
+example (hχ : structureEulerChar E X = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 :=
+  f.eulerChar_eq_zero_of_structureEulerChar_eq_zero hm hχ
+
+example (hs : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b})) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    structureEulerChar E X = 0 ∧ canonicalSquare X f.dimension = 0 ∧ eulerChar X = 0 :=
+  f.numbers_of_smooth_supports hm hs
+
+end
+
+section
+open TauCeti
+open scoped TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+  (M : MinimalModel E X)
+
+example (h : IsEllipticSurface E X) (hm : IsMinimalSurface E X)
+    (hχ : structureEulerChar E X = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 :=
+  h.eulerChar_eq_zero_of_structureEulerChar_eq_zero hm hχ
+
+example (h : M.HasClass .properlyElliptic) (hχ : structureEulerChar E X = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare X M.finrank = -(M.steps : ℤ) ∧ eulerChar X = (M.steps : ℤ) :=
+  M.numbers_of_properlyElliptic_class h hχ
+
+end
+
+section
+open TauCeti Module LineCocycle ProjectivePlane
+open scoped TauCeti.ComplexManifold RiemannSphere ProjectivePlane ENat
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  (e : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)
+  [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  (d : finrank ℂ E = 2) (u : E ≃L[ℂ] ℂ × ℂ)
+
+example : (hyperplane.pullback e.contMDiff).intersectionNumber d
+    (hyperplane.pullback e.contMDiff) = 1 :=
+  hyperplane_square e d
+
+example : commonZeros (coordinate e 1) (coordinate e 2) = {pencilCentre e} :=
+  commonZeros_coordinate e
+
+example (c : ℂ) : IsEmbeddedRationalCurve E (pencilLine e 1 c) :=
+  embedded_pencilLine e 1 c
+
+example : IsEmbeddedRationalCurve E (pencilLine e 0 0) :=
+  embedded_pencilLine e 0 0
+
+example : ∃ p : PointBlowup u (pencilCentre e) → RiemannSphere,
+    IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p ∧
+      Function.Bijective (p ∘ PointBlowup.exceptional u (pencilCentre e)) :=
+  exists_pointBlowup_ruling e u
+
+example : letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,ℂ × ℂ)) ProjectivePlane
+          canonicalSquare ProjectivePlane surface.dimension = 9 ∧ eulerChar ProjectivePlane = 3 :=
+  ProjectivePlane.characteristic_numbers.2.2.2
+
+example : letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+          bettiNumber X 2 = 1 ∧ structureEulerChar E X = 1 ∧
+            canonicalSquare X d = 9 ∧ eulerChar X = 3 :=
+  (characteristic_numbers_of_plane e d).2
+
+example (h : IsRationalSurface E X) : algebraicDimension E X = 2 :=
+  h.algebraicDimension_eq_two
+
+example (M : MinimalModel E X) (h : Nonempty (M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane) ∨ IsRuledSurface E M.Space 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    structureEulerChar E X = 1 ∧
+      (((bettiNumber X 2).toNat = 1 + M.steps ∧
+        canonicalSquare X M.finrank = 9 - (M.steps : ℤ) ∧ eulerChar X = 3 + (M.steps : ℤ)) ∨
+       ((bettiNumber X 2).toNat = 2 + M.steps ∧
+        canonicalSquare X M.finrank = 8 - (M.steps : ℤ) ∧ eulerChar X = 4 + (M.steps : ℤ))) :=
+  M.numbers_of_plane_or_rational_model h
+
+example (M : MinimalModel E X) (h : Nonempty (M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane) ∨ IsRuledSurface E M.Space 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare X M.finrank + eulerChar X = 12 * structureEulerChar E X :=
+  M.canonicalSquare_add_eulerChar_of_plane_or_rational_model h
+
+end
+
+section
+open scoped ProjectivePlane TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X] (M : MinimalModel E X)
+
+example (h : IsRationalSurface E X) :
+    Nonempty (M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane) ∨ IsRuledSurface E M.Space 0 :=
+  M.plane_or_ruling_of_rational_surface h
+
+example (h : M.HasClass .rational) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare X M.finrank + eulerChar X = 12 * structureEulerChar E X :=
+  M.canonicalSquare_add_eulerChar_of_rational_class h
+
+example (h : M.HasClass .rational) (hm : M.steps = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare X M.finrank = 9 ∨ canonicalSquare X M.finrank = 8 := by
+  rcases (M.numbers_of_rational_class h).2 with hp | hr
+  · left
+    simpa only [hm, Nat.cast_zero, sub_zero] using hp.2.1
+  · right
+    simpa only [hm, Nat.cast_zero, sub_zero] using hr.2.1
+
+end
+
+
+section
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+
+example {ι : Type} (L : LineCocycle E X ι) (d : finrank ℂ E = 2)
+    (h : Odd (firstBettiNumber X).toNat) :
+    L.intersectionNumber d L ≤ 0 :=
+  L.self_nonpos_of_odd h
+
+example (h : IsClassVII E X) : canonicalSquare X h.1.dimension ≤ 0 :=
+  h.canonicalSquare_nonpos
+
+example (M : MinimalModel E X) (h : M.HasClass .classVII) :
+    canonicalSquare X M.finrank ≤ -(M.steps : ℤ) :=
+  M.canonicalSquare_le_neg_steps_of_classVII h
+
+example (d : finrank ℂ E = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X ≤ 0 ↔
+    IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X ∨
+      (IsClassVII E X ∧ bettiNumber X 2 = 0) :=
+  zero_euler_iff d
+
+example (d : finrank ℂ E = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 ∧ kodairaDimension E X = 0 ↔
+    IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X :=
+  zero_euler_kodaira_zero_iff d
+
+example (d : finrank ℂ E = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X = ⊥ ↔
+    IsClassVII E X ∧ bettiNumber X 2 = 0 :=
+  zero_euler_kodaira_bot_iff d
+
+example (d : finrank ℂ E = 2) (hk : kodairaDimension E X = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 ↔ IsMinimalSurface E X ∧ firstBettiNumber X ≠ 0 :=
+  eulerChar_zero_iff_of_kodaira_zero d hk
+end
+
+
+section
+open Module LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p) [Nontrivial B]
+  (S : Set B) [Fintype S] {ι : Type*} (R : LineCocycle ℂ B ι)
+  (hm : IsRelativelyMinimal E p)
+
+example {J : Type} [Fintype J] {κ : J → Type} (L : ∀ j, LineCocycle E X (κ j))
+    (m : J → ℕ) :
+    (weightedTensor L m).intersectionNumber f.dimension (R.pullback f.holomorphic) =
+      ∑ j, (m j : ℤ) * (L j).intersectionNumber f.dimension (R.pullback f.holomorphic) :=
+  intersectionNumber_weightedTensor_left f.dimension L m _
+
+example (b : B) : (fibreExcessLine f.holomorphic f.surjective b).intersectionNumber
+    f.dimension (fibreExcessLine f.holomorphic f.surjective b) ≤ 0 :=
+  fibreExcess_square_nonpos f.holomorphic f.surjective b f.dimension
+
+example : (f.saturatedVerticalLine S R).intersectionNumber f.dimension
+      ((f.saturatedVerticalLine S R).homLine ((canonicalLine E X).power (-1 : ℤ))) =
+    -(verticalExcessLine f.holomorphic f.surjective S).intersectionNumber f.dimension
+      (verticalExcessLine f.holomorphic f.surjective S) :=
+  f.vertical_pairing S R hm
+
+example : 0 ≤ (f.saturatedVerticalLine S R).intersectionNumber f.dimension
+      ((f.saturatedVerticalLine S R).homLine ((canonicalLine E X).power (-1 : ℤ))) :=
+  f.vertical_pairing_nonneg S R hm
+
+example : (f.saturatedVerticalLine S R).intersectionNumber f.dimension
+      ((f.saturatedVerticalLine S R).homLine ((canonicalLine E X).power (-1 : ℤ))) = 0 ↔
+      ∀ x, (verticalExcessSection f.holomorphic f.surjective S).val x ≠ 0 :=
+  f.vertical_pairing_eq_zero_iff S R hm
+
+end
+
+section
+open Module LineCocycle IsManifold
+
+variable {E X J : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [DecidableEq J] (s : Finset J) (c : J → X → ℂ) (n : J → ℕ) (x : X)
+
+example (y : X) (hy : y ∈ (chartAt E x).source)
+    (hc : ∀ i ∈ s, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ (c i) y) :
+    chartDifferential E ℂ (fun z ↦ ∏ i ∈ s, c i z ^ (n i + 1)) x y =
+    (∏ i ∈ s, c i y ^ n i) • reducedProductDifferential s c n x y :=
+  chartDifferential_reducedProduct n hy hc
+
+example (e : E ≃ₗ[ℂ] ℂ × ℂ) (a h : X → ℂ) (k : ℕ) (i : J)
+    (hi : i ∈ s) (hz : c i x = 0) (ho : ∀ j ∈ s, j ≠ i → c j x ≠ 0)
+    (hd : Function.Surjective (modelDifferential E ℂ (c i) x)) (ha : a x ≠ 0) (hh : h x ≠ 0) :
+    reducedSurfaceVector s c n e a h k x x ≠ 0 :=
+  reducedSurfaceVector_ne_zero n e hi hz ho hd ha hh k
+
+end
+
+section
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {ι : Type*} {L : LineCocycle E X ι} {s : L.sections}
+  (D : IsCompactDivisor s) [Fintype ↥(divisorComponents s)]
+
+example (x : X) (hx : x ∈ hypersurfaceRegularLocus E {y | s.val y = 0}) :
+    ∃ i, D.componentEquation x i x = 0 ∧ (∀ j, j ≠ i → D.componentEquation x j x ≠ 0) ∧
+      Function.Surjective (modelDifferential E ℂ (D.componentEquation x i) x) :=
+  D.exists_simple_componentEquation hx
+
+end
+
+section
+open Filter LineCocycle
+open scoped Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [CompactSpace X] [PreconnectedSpace X] [Nontrivial B] (hs : Function.Surjective p)
+  {κ : Type*} (R : LineCocycle ℂ B κ)
+  (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
+  (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+  (S : Set B) [Fintype S]
+  (hr : ∀ b, b ∉ S → ∀ y, p y = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p y))
+
+example {x : X} {i : κ} (hi : p x ∈ R.domain i) :
+    let A := verticalExcessLine hp hs S
+    ∃ W : X → E, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ W x ∧
+      ((p x ∈ S → x ∈ hypersurfaceRegularLocus E (p ⁻¹' {p x})) → W x ≠ 0) ∧
+      ∀ᶠ y in 𝓝 x, U.val y ≠ 0 →
+        A.coeff (verticalExcessSection hp hs S).val (A.indexAt x) y • W y =
+          chartVelocity (verticalField hp hs R U hU e i) x y :=
+  exists_verticalExcess_extension hp hs R U hU e S hr hi
+
+end
+
+section
+open Module LineCocycle IsManifold Filter Function
+open scoped Topology
+
+variable {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  (L : LineCocycle E X ι) {D : Set X}
+  [FiniteDimensional ℂ E]
+
+example (hD : Dense D) (Z : X → E)
+    (h : ∀ x, ∃ W : X → E, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ W x ∧ W x ≠ 0 ∧
+      ∀ᶠ y in 𝓝 x, y ∈ D →
+        W y = L.factor (L.indexAt x) (L.indexAt y) y • chartVelocity Z x y) :
+    ∃ V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y, (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      (∀ x, V x ≠ 0) ∧ (∀ x ∈ D, V x = Z x) :=
+  L.exists_tangent_map_of_chart_extensions hD Z (fun _ w ↦ w ≠ 0) h
+
+end
+
+section
+open Module LineCocycle IsManifold Filter Function
+open scoped Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p)
+  (hm : IsRelativelyMinimal E p)
+
+example [Nontrivial B] (S : Set B) [Fintype S] :
+    {x | p x ∈ S ∧ x ∉ hypersurfaceRegularLocus E (p ⁻¹' {p x})}.Finite :=
+  finite_singular_fibre_supports f.holomorphic f.surjective S f.dimension
+
+example : ∃ (ι : Type) (L : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
+      (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      {x | V x = 0}.Finite ∧
+      0 ≤ L.intersectionNumber f.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) ∧
+      (structureEulerChar E X = 0 ↔
+        L.intersectionNumber f.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) = 0 ∧
+        ∀ x, V x ≠ 0) :=
+  f.exists_vertical_euler_test hm
+
+example (hχ : 0 < structureEulerChar E X) :
+    ∃ (ι : Type) (L : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
+      (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      {x | V x = 0}.Finite ∧
+      (0 < L.intersectionNumber f.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) ∨
+        ∃ x, V x = 0) := by
+  obtain ⟨ι,L,V,hV,hf,hp,he⟩ := f.exists_vertical_euler_test hm
+  refine ⟨ι,L,V,hV,hf,or_iff_not_imp_left.mpr fun h ↦ ?_⟩
+  by_contra hn
+  exact hχ.ne' (he.mpr ⟨le_antisymm (not_lt.mp h) hp,fun x hx ↦ hn ⟨x,hx⟩⟩)
+
+end
+
+section
+open Module TauCeti CanonicalRoot
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+  {n : ℕ} {s : canonicalPower E X n} {hn : 0 < n} {hs : ∀ x, s.val x ≠ 0}
+  (a : CanonicalRoot s hn hs)
+
+example (M : MinimalModel E X) {c : SurfaceClass} (hc : M.HasClass c) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
+    IsK3Surface E M.Space ↔ canonicalOrder E M.Space = 1 ∧ eulerChar M.Space ≠ 0 :=
+  M.k3_iff_of_hasClass hc
+
+example (M : MinimalModel E X) {c : SurfaceClass} (hc : M.HasClass c) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
+    IsEnriquesSurface E M.Space ↔ canonicalOrder E M.Space = 2 ∧ eulerChar M.Space ≠ 0 :=
+  M.enriques_iff_of_hasClass hc
+
+example (h : IsEnriquesSurface E X) :
+    ∃ (s : canonicalPower E X (2 : ℕ)) (hs : ∀ x, s.val x ≠ 0),
+      Nonempty (CanonicalRoot s (by decide : 0 < 2) hs) :=
+  h.exists_double_root
+
+example (h : IsEnriquesSurface E X)
+    {s₁₂ : canonicalPower E X (12 : ℕ)} {h₁₂ : ∀ x, s₁₂.val x ≠ 0}
+    (b : CanonicalRoot s₁₂ (by decide : 0 < 12) h₁₂) (x : X) :
+    Nat.card {y : component b // componentBase b y = x} = 2 :=
+  b.card_fibre_enriques h x
+
+example (h : IsEnriquesSurface E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (component a)
+    eulerChar (component a) = 24 ↔ bettiNumber X 2 = 10 :=
+  (a.eulerChar_component_eq_twentyFour_iff h).trans h.eulerChar_eq_twelve_iff
+
+example (h : IsEnriquesSurface E X)
+    (hrows : ∀ M : MinimalModel E (component a), ∃ c, M.HasClass c) :
+    IsK3Surface E (component a) ∧
+      bettiNumber (component a) 2 = 2 * bettiNumber X 2 + 2 := by
+  have hk := a.k3_component_of_classes h hrows
+  exact ⟨hk,a.secondBetti_component_of_k3 h hk⟩
+
+example (h : IsK3Surface E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 24 ↔ bettiNumber X 2 = 22 :=
+  h.eulerChar_eq_twentyFour_iff
+
+end
+
+section
+open TauCeti Module Function Singular LineCocycle
+
+open scoped TauCeti.ComplexManifold
+
+variable {E F X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold 𝓘(ℂ,F) ∞ Y]
+  [T2Space X] [T2Space Y] [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
+  (hE : finrank ℂ E = 2) (hF : finrank ℂ F = 2)
+  [CompactSpace X] [CompactSpace Y]
+  {ι κ : Type*} {p : X → Y}
+  (L : LineCocycle F Y ι) (P : LineCocycle F Y κ)
+
+example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) :
+    (L.pullback φ.contMDiff).intersectionNumber hE (P.pullback φ.contMDiff) =
+      L.intersectionNumber hF P :=
+  intersectionNumber_pullback_diffeomorph hE hF φ L P
+
+example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) :
+    canonicalSquare X hE = canonicalSquare Y hF :=
+  canonicalSquare_diffeomorph hE hF φ
+
+example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) :
+    ((canonicalLine F Y).pullback φ.contMDiff).Iso (canonicalLine E X) :=
+  jacobianIsoOfEquiv (LinearEquiv.ofFinrankEq _ _ (hF.trans hE.symm)) φ.isLocalDiffeomorph
+
+example (e : F ≃ₗ[ℂ] E) (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p) (m : ℤ) :
+    (((canonicalLine F Y).power m).pullback hp.contMDiff).Iso ((canonicalLine E X).power m) :=
+  (jacobianIsoOfEquiv e hp).power m
+
+variable [ConnectedSpace Y]
+
+example (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p) {y : Y} (hy : (p ⁻¹' {y}).Finite)
+    (hd : ∀ x, p x = y → Bijective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) p x)) :
+    (L.pullback hp).intersectionNumber hE (P.pullback hp) =
+      (p ⁻¹' {y}).ncard * L.intersectionNumber hF P :=
+  intersectionNumber_pullback_of_regular_fibre hE hF hp hy hd L P
+
+example (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
+    (hc : ∀ y, Nat.card {x : X // p x = y} = 2) :
+    (L.pullback hp.contMDiff).intersectionNumber hE (P.pullback hp.contMDiff) =
+      2 * L.intersectionNumber hF P := by
+  simpa using intersectionNumber_pullback_of_localDiffeomorph hE hF hp (by decide : 0 < 2) hc L P
+
+example (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
+    {n : ℕ} (hn : 0 < n) (hc : ∀ y, Nat.card {x : X // p x = y} = n) :
+    canonicalSquare X hE = n * canonicalSquare Y hF :=
+  canonicalSquare_of_localDiffeomorph hE hF hp hn hc
+
+end
+
+section TwistedEuler
+
+open scoped TauCeti.ComplexManifold ENat
+
+variable {E X B ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] (L : LineCocycle E X ι) (d : finrank ℂ E = 2)
+  (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y) (hv : SurfaceIndex.HolomorphicField L V)
+
+include hv in
+example (hf : {y | V y = 0}.Finite) {x : X} (hx : V x = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    L.intersectionNumber d (L.homLine ((canonicalLine E X).power (-1 : ℤ))) < eulerChar X := by
+  obtain ⟨hle,heq⟩ := L.twisted_euler_bound d V hv hf
+  exact lt_of_le_of_ne hle (fun h ↦ heq.mp h x hx)
+
+include hv in
+example (hn : ∀ x, V x ≠ 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = -L.intersectionNumber d (canonicalLine E X) - L.intersectionNumber d L := by
+  have hf : {y | V y = 0}.Finite := Set.finite_empty.subset fun y hy ↦ False.elim (hn y hy)
+  have he := ((L.twisted_euler_bound d V hv hf).2.mpr hn).symm
+  rwa [LineCocycle.intersectionNumber_homLine_right, LineCocycle.intersectionNumber_power_right,
+    neg_one_mul] at he
+
+variable [ConnectedSpace X] [TopologicalSpace B] [ChartedSpace ℂ B] [T2Space B]
+  [IsManifold 𝓘(ℂ) ∞ B] {p : X → B}
+
+example (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    0 ≤ eulerChar X :=
+  (f.eulerChar_nonneg_and_eq_zero_iff hm).1
+
+example (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p)
+    (b : B) (h : ¬ IsSmoothHypersurface ℂ E (p ⁻¹' {b})) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    0 < eulerChar X :=
+  (f.eulerChar_pos_iff_singular_support hm).2 ⟨b,h⟩
+
+example (M : MinimalModel E X) (h : M.HasClass .properlyElliptic)
+    (he : structureEulerChar E X = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = (M.steps : ℤ) :=
+  (M.eulerChar_of_properlyElliptic_class h).2.mpr he
+
+example (M : MinimalModel E X) (hk : IsK3Surface E M.Space) :
+    canonicalOrder E M.Space = 1 :=
+  (M.k3_iff.mp hk).1
+
+example (M : MinimalModel E X) (he : IsEnriquesSurface E M.Space) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
+    eulerChar M.Space ≠ 0 :=
+  (M.enriques_iff.mp he).2
+
+example (h : IsEnriquesSurface E X)
+    {n : ℕ} {s : canonicalPower E X n} {hn : 0 < n} {hs : ∀ x, s.val x ≠ 0}
+    (a : CanonicalRoot s hn hs) (hk : bettiNumber (CanonicalRoot.component a) 2 = 22) :
+    bettiNumber X 2 = 10 := by
+  rw [a.secondBetti_component_enriques h] at hk
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  rw [← ENat.natCast_toNat (bettiNumber_ne_top_of_finiteCW X 2)] at hk ⊢
+  have hk' : 2 * (bettiNumber X 2).toNat + 2 = 22 := by exact_mod_cast hk
+  exact_mod_cast (show (bettiNumber X 2).toNat = 10 by omega)
+
+example (h : IsEnriquesSurface E X) :
+    ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : ChartedSpace E Y)
+      (_ : IsManifold 𝓘(ℂ,E) ∞ Y) (π : Y → X),
+      IsK3Surface E Y ∧ IsCoveringMap π ∧ ∀ x, Nat.card {y : Y // π y = x} = 2 := by
+  obtain ⟨Y,t,c,m,π,hk,hc,_,_,hd⟩ := h.exists_k3_double_cover
+  exact ⟨Y,t,c,m,π,hk,hc,hd⟩
+
+end TwistedEuler
+
+section
+open TauCeti Module LineCocycle
+
+open scoped TauCeti.ComplexManifold
+
+variable {E F X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold 𝓘(ℂ,F) ∞ Y]
+  [T2Space X] [T2Space Y] [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
+  (hE : finrank ℂ E = 2) (hF : finrank ℂ F = 2)
+  [CompactSpace X] [CompactSpace Y]
+  {p : X → Y}
+
+example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) (e : F ≃ₗ[ℂ] E)
+    (s : canonicalPower F Y (-1)) (x : X) :
+    (canonicalPowerEquivOfDiffeomorph φ e (-1) s).val x =
+      LinearMap.det (e.toLinearMap.comp (modelDifferential E F φ x)) ^ (-1 : ℤ) * s.val (φ x) :=
+  canonicalPowerEquivOfDiffeomorph_apply φ e _ s x
+
+example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) {ι : Type*} (L : LineCocycle F Y ι) :
+    orderOf (L.pullback φ.contMDiff).picardClass = orderOf L.picardClass ∧
+      (L.pullback φ.contMDiff).holomorphicEulerChar = L.holomorphicEulerChar :=
+  ⟨L.orderOf_pullback_diffeomorph φ, L.holomorphicEulerChar_pullback_diffeomorph φ⟩
+
+example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,F)) Y
+    canonicalSquare X hE + eulerChar X = 12 * structureEulerChar E X ↔
+      canonicalSquare Y hF + eulerChar Y = 12 * structureEulerChar F Y :=
+  noether_eq_iff_of_diffeomorph hE hF φ
+
+example (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p) (hc : ∀ y, Nat.card {x : X // p x = y} = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,F)) Y
+    eulerChar X = 2 * eulerChar Y := by
+  simpa using eulerChar_of_localDiffeomorph hp (by decide : 0 < 2) hc
+
+variable [ConnectedSpace X] [ConnectedSpace Y]
+
+example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) :
+    canonicalOrder E X = canonicalOrder F Y ∧
+      (∀ m, plurigenus E X m = plurigenus F Y m) ∧ kodairaDimension E X = kodairaDimension F Y :=
+  ⟨canonicalOrder_diffeomorph φ, plurigenus_diffeomorph φ, kodairaDimension_diffeomorph φ⟩
+
+example (h : ∀ n, plurigenus E X (2 * n) ≤ plurigenus F Y (12 * n)) :
+    kodairaDimension E X ≤ kodairaDimension F Y :=
+  kodairaDimension_le_of_plurigenus_le_multiples (by decide : 0 < 2) (by decide : 0 < 12) h
+
+example (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p) :
+    kodairaDimension E X = kodairaDimension F Y :=
+  kodairaDimension_of_localDiffeomorph_models hp
+
+example (M : MinimalModel E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
+    canonicalSquare X M.finrank + eulerChar X = 12 * structureEulerChar E X ↔
+      canonicalSquare M.Space M.finrank + eulerChar M.Space = 12 * structureEulerChar E M.Space :=
+  M.noether_eq_iff
+
+end
+
+section
+open TauCeti Module LineCocycle
+open scoped TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X]
+  {ι : Type*} {L : LineCocycle E X ι} {n : ℕ}
+  {s : (L.power n).sections} {hn : 0 < n} {hs : ∀ x, s.val x ≠ 0}
+  (d : finrank ℂ E = 2)
+  [ConnectedSpace X]
+
+example (ha : algebraicDimension E X = 2) :
+    structureEulerChar E (L.Root s hn hs) = n * structureEulerChar E X :=
+  Root.structureEulerChar_eq_mul_of_algebraicDimension_two d ha
+
+example (ha : algebraicDimension E X = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (L.Root s hn hs)
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
+        12 * structureEulerChar E (L.Root s hn hs) ↔
+      canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
+  Root.noether_eq_iff_of_algebraicDimension_two d ha
+
+example (hL : L.firstChern = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (L.Root s hn hs)
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
+        12 * structureEulerChar E (L.Root s hn hs) ↔
+      canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
+  Root.noether_eq_iff_of_firstChern_eq_zero d hL
+
+end
+
+section
+open LineCocycle Module CurveDivisor Function
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {ι : Type*} {L : LineCocycle E X ι} {s : L.sections}
+  (D : IsCompactDivisor s) [Fintype ↥(divisorComponents s)]
+
+example (i : ↥(divisorComponents s)) (hi : D.weight i = 3) :
+    D.ramificationWeight i = 2 := by
+  have := D.ramificationWeight_succ i
+  omega
+
+example (h : D.multiplicity = 1) (i : ↥(divisorComponents s)) :
+    D.ramificationWeight i = D.primitiveExcess i := by
+  rw [D.ramificationWeight_eq (by omega),h]
+  simp
+
+end
+
+section
+open LineCocycle Module CurveDivisor Function
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [Nontrivial B] (hs : Surjective p) (S : Set B) [Fintype S]
+  [T2Space X] [CompactSpace B] [ConnectedSpace B] (d : finrank ℂ E = 2)
+  (hK : (canonicalLine E X).IsNefOnCurves d)
+
+example (b : B) : (fibreRamificationLine hp hs b).intersectionNumber d (fibreRamificationLine hp hs b) ≤ 0 :=
+  fibreRamification_square_nonpos hp hs b d
+
+example (x : X) (hx : p x ∉ S) : (verticalRamificationSection hp hs S).val x ≠ 0 :=
+  verticalRamificationSection_ne_zero hp hs S hx
+
+example (b : B) (hc : IsConnected (p ⁻¹' {b}))
+    (hk : (canonicalLine E X).intersectionNumber d ((line (point b)).pullback hp) ≠ 0)
+    (x : X) (hx : (fibreRamificationSection hp hs b).val x = 0) :
+    0 < (canonicalLine E X).intersectionNumber d (fibreRamificationLine hp hs b) -
+      (fibreRamificationLine hp hs b).intersectionNumber d (fibreRamificationLine hp hs b) := by
+  exact (fibreRamification_nonneg hp hs d hK b).lt_of_ne
+    fun h ↦ (fibreRamification_eq_zero_iff hp hs d hK b hc hk).mp h.symm x hx
+
+example (b : B) :
+    let T := relativeTangentLine hp hs S
+    (2 * (curveGenus B : ℤ) - 2) *
+      (canonicalLine E X).intersectionNumber d ((line (point b)).pullback hp) ≤
+      T.intersectionNumber d (T.homLine ((canonicalLine E X).power (-1 : ℤ))) :=
+  relativeTangent_pairing_ge hp hs S d hK b
+
+example (b : B) (hb : curveGenus B = 2)
+    (hf : arithmeticGenus (fibreDivisorSection hp b) = 3) :
+    let T := relativeTangentLine hp hs S
+    8 ≤ T.intersectionNumber d (T.homLine ((canonicalLine E X).power (-1 : ℤ))) := by
+  have h := relativeTangent_pairing_ge_genera hp hs S d hK b
+  rw [hb, hf] at h
+  exact h
+
+example (b : B) (hb : curveGenus B = 1) (hc : ∀ b, IsConnected (p ⁻¹' {b}))
+    (hk : ∀ b, (canonicalLine E X).intersectionNumber d ((line (point b)).pullback hp) ≠ 0) :
+    let T := relativeTangentLine hp hs S
+    T.intersectionNumber d (T.homLine ((canonicalLine E X).power (-1 : ℤ))) = 0 ↔
+      ∀ x, (verticalRamificationSection hp hs S).val x ≠ 0 := by
+  have h := relativeTangent_pairing_eq_iff hp hs S d hK b hc hk
+  rw [hb] at h
+  norm_num at h
+  exact h
+
+end
+
+section
+open Module Function IsManifold LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [Nontrivial B] (hs : Surjective p) (S : Set B) [Fintype S]
+  [T2Space X] (hS : S = p '' {x | ¬ Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)}) (d : finrank ℂ E = 2)
+  (e : E ≃ₗ[ℂ] ℂ × ℂ)
+
+include hs in
+example (x : X) :
+    let R := fibreRamificationLine hp hs (p x)
+    ∃ W : X → E, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ W x ∧
+      R.coeff (fibreRamificationSection hp hs (p x)).val (R.indexAt x) x • W x =
+        surfaceVector e (modelDifferential E ℂ p x) := by
+  obtain ⟨W,hW,_,he⟩ := exists_fibreRamification_cancellation hp hs e x
+  exact ⟨W,hW,he.self_of_nhds.trans (relativeDifferential_self hp e x)⟩
+
+include hS e in
+example :
+    let L := relativeTangentLine hp hs S
+    ∃ V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y, (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      ∀ x, (verticalRamificationSection hp hs S).val x • (V x : E) =
+        surfaceVector e (modelDifferential E ℂ p x) := by
+  obtain ⟨V,hV,_,he⟩ := exists_relativeTangent_map hp hs S e hS
+  exact ⟨V,hV,he⟩
+
+include hS d in
+example (h : ∀ x, (verticalRamificationSection hp hs S).val x ≠ 0) :
+    {x | ¬ Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)}.Finite := by
+  obtain ⟨V,_,hf,he,_⟩ := exists_relativeTangent_finite_zeros hp hs S hS d
+  exact hf.subset fun x hx ↦ Classical.byContradiction fun hv ↦ hx ((he x).mpr ⟨h x,hv⟩)
+
+include hS d in
+example (x : X) (hx : (verticalRamificationSection hp hs S).val x = 0) :
+    ¬ Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) := by
+  obtain ⟨_,_,_,he,_⟩ := exists_relativeTangent_finite_zeros hp hs S hS d
+  exact fun h ↦ ((he x).mp h).1 hx
+
+end
+
+section
+open Module Function IsManifold LineCocycle CurveDivisor
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [ConnectedSpace X]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [Nontrivial B] (hs : Surjective p)
+  [T2Space X] [CompactSpace B] [ConnectedSpace B]
+  (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X)
+  (b : B) (d : finrank ℂ E = 2) (hK : (canonicalLine E X).IsNefOnCurves d)
+
+include hs hK in
+example :
+    ∃ (ι : Type) (L : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
+      (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      {x | V x = 0}.Finite ∧
+      (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fibreDivisorSection hp b) - 2) ≤
+        L.intersectionNumber d (L.homLine ((canonicalLine E X).power (-1 : ℤ))) := by
+  obtain ⟨ι,L,V,hV,hf,hle,_⟩ := exists_relativeTangent_euler_test hp hs d hK b
+  exact ⟨ι,L,V,hV,hf,hle⟩
+
+include hp hs h
+
+example (hg : 2 ≤ curveGenus B) :
+    ∃ (ι : Type) (L : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
+      (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      {x | V x = 0}.Finite ∧
+      4 ≤ L.intersectionNumber hm.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) := by
+  obtain ⟨ι,L,V,hV,hf,hle,_⟩ := hm.exists_generalType_fibration_test hp hs h (by omega)
+  exact ⟨ι,L,V,hV,hf,by omega⟩
+
+example (hg : curveGenus B = 1) (hc : ∀ b, IsConnected (p ⁻¹' {b})) :
+    ∃ (ι : Type) (L : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
+      (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      {x | V x = 0}.Finite ∧
+      0 ≤ L.intersectionNumber hm.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) ∧
+      ((L.intersectionNumber hm.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) = 0 ∧ ∀ x, V x ≠ 0) ↔
+        ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) := by
+  obtain ⟨ι,L,V,hV,hf,hle,he⟩ := hm.exists_generalType_fibration_test hp hs h (by omega)
+  exact ⟨ι,L,V,hV,hf,by omega,he hc hg⟩
+
+end
+
+section
+open Module Function IsManifold LineCocycle holomorphicOneForms
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {ι : Type} {D : LineCocycle E X ι} {s : D.sections}
+  {α β : holomorphicOneForms E X}
+  (b : Basis (Fin 2) ℂ E) (d : finrank ℂ E = 2)
+
+example (h : DividesForm s α) (hx : Dense {x | s.val x ≠ 0}) :
+    DividesSection (K := (canonicalLine E X).power 1) s (wedge b α β) :=
+  h.divides_wedge hx b β
+
+example (h : DividesForm s α) {x : X} (hx : s.val x = 0) : α.val x = 0 :=
+  h.zero x hx
+
+example (e : E ≃ₗ[ℂ] ℂ × ℂ) (h : DividesForm s α) (hx : Dense {x | s.val x ≠ 0}) :
+    ∃ V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y, ∀ x : X, s.val x • (V x : E) = surfaceVector e (α.val x).toLinearMap := by
+  obtain ⟨V,_,hv⟩ := h.exists_tangent_map e hx
+  exact ⟨V,hv⟩
+
+example {V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y}
+    (hV : (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ D.factor (D.indexAt x) (D.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x)) :
+    IsAnalyticSubset E {x | V x = 0} :=
+  D.isAnalyticSubset_tangent_map hV
+
+variable [T2Space X]
+
+example (T : IsCompactDivisor s) {Z : Set X} (hZ : IsAnalyticSubset E Z)
+    (hs : Z ⊆ {x | s.val x = 0}) (hn : ∀ C : ↥(divisorComponents s), ¬ C.val ⊆ Z) :
+    Z.Finite :=
+  T.finite_analytic_subset d hZ hs hn
+
+example (e : E ≃ₗ[ℂ] ℂ × ℂ) (T : IsCompactDivisor (L := (canonicalLine E X).power 1) (wedge b α β)) :
+    ∃ (ι : Type) (D : LineCocycle E X ι) (s : D.sections), Dense {x | s.val x ≠ 0} ∧
+      DividesForm s α ∧
+      let L := ((canonicalLine E X).power (-1 : ℤ)).tensor D
+      ∃ V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y, (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+        {x | V x = 0}.Finite ∧ ∀ x : X, s.val x • (V x : E) = surfaceVector e (α.val x).toLinearMap :=
+  exists_saturated_map e d T
+
+variable [CompactSpace X] [ConnectedSpace X]
+
+example (h : wedge b α β ≠ 0) :
+    ∃ (ι : Type) (D : LineCocycle E X ι) (s : D.sections), s ≠ 0 ∧
+      (∀ x, s.val x = 0 → α.val x = 0) ∧
+      DividesSection (K := (canonicalLine E X).power 1) s (wedge b α β) ∧
+      let L := ((canonicalLine E X).power (-1 : ℤ)).tensor D
+      ∃ V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y, (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+        {x | V x = 0}.Finite ∧
+        L.intersectionNumber d (L.homLine ((canonicalLine E X).power (-1 : ℤ))) =
+          (canonicalLine E X).intersectionNumber d D - D.intersectionNumber d D ∧
+        ∀ x, α.val x = 0 ↔ s.val x = 0 ∨ V x = 0 :=
+  exists_divisor_tangent_map d b h
+
+example (h : wedge b α β ≠ 0) :
+    ∃ (ι : Type) (D : LineCocycle E X ι) (s : D.sections), s ≠ 0 ∧
+      ∃ Z : Set X, Z.Finite ∧ {x | α.val x = 0} = {x | s.val x = 0} ∪ Z := by
+  obtain ⟨ι,D,s,hs,_,_,V,_,hf,_,hz⟩ := exists_divisor_tangent_map d b h
+  exact ⟨ι,D,s,hs,_,hf,Set.ext hz⟩
+
+end
+
+section
+open Module Function IsManifold holomorphicOneForms
+open scoped ENat
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {α β : holomorphicOneForms E X} (e : Basis (Fin 2) ℂ E)
+
+example (h : wedge e α β ≠ 0) (hK : ¬ ((canonicalLine E X).power 1).IsTrivial) :
+    ∃ (a b : ℂ) (γ : holomorphicOneForms E X),
+      (∃ x, (a • α + b • β).val x = 0) ∧ wedge e (a • α + b • β) γ ≠ 0 :=
+  exists_zero_combination e h hK
+
+variable [T2Space X] [CompactSpace X] [ConnectedSpace X]
+
+example (h : IsSurfaceOfGeneralType E X) :
+    ¬ ((canonicalLine E X).power 12).IsTrivial :=
+  h.not_isTrivial_canonical_power (m := 12) (by decide)
+
+example (h : IsSurfaceOfGeneralType E X) {q : ℕ} (hq : finrank ℂ (holomorphicCohomology E X 1) = q) (i : Fin q)
+    (hb : ((2 * q : ℕ) : ℕ∞) ≤ firstBettiNumber X) :
+    (∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace ℂ C)
+      (_ : IsManifold 𝓘(ℂ) ∞ C) (_ : T2Space C) (_ : CompactSpace C)
+      (_ : ConnectedSpace C) (_ : Nontrivial C) (p : X → C), ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p ∧
+      Surjective p ∧ IsOpenMap p ∧ (∀ c, IsConnected (p ⁻¹' {c})) ∧ curveGenus C = q) ∨
+    ∃ (P : Basis (Fin (2 * q)) ℝ (Fin q → ℂ))
+        (D : LatticePrimitives E X (Submodule.span ℤ (range P))), LinearIndependent ℂ D.forms ∧
+        ∃ (j : Fin q) (a b : ℂ) (γ : holomorphicOneForms E X),
+          (∃ x, (a • D.forms i + b • D.forms j).val x = 0) ∧
+          holomorphicOneForms.wedge e (a • D.forms i + b • D.forms j) γ ≠ 0 :=
+  h.period_alternative e hq i hb
+
+end
+
+section
+open Module Function IsManifold
+
+variable {E X J : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {L : Submodule ℤ (J → ℂ)}
+  (D : LatticePrimitives E X L)
+  [Fintype J] [DiscreteTopology L]
+  [FiniteDimensional ℂ E] [T2Space X] [ConnectedSpace X] [CompactSpace X]
+  [IsZLattice ℝ L]
+
+example (e : Basis (Fin 2) ℂ E) (hi : LinearIndependent ℂ D.forms)
+    (i : J) (hz : ∀ j, holomorphicOneForms.wedge e (D.forms i) (D.forms j) = 0) :
+    ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace ℂ C)
+      (_ : IsManifold 𝓘(ℂ) ∞ C) (_ : T2Space C) (_ : CompactSpace C)
+      (_ : ConnectedSpace C) (_ : Nontrivial C) (q : X → C), ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ q ∧
+      Surjective q ∧ IsOpenMap q ∧ (∀ c, IsConnected (q ⁻¹' {c})) ∧
+      Fintype.card J ≤ curveGenus C ∧ ∃ A : LatticePrimitives ℂ C L,
+        A.periodMap ∘ q = D.periodMap ∧ LinearIndependent ℂ A.forms :=
+  D.exists_period_curve_of_wedge_zero e hi i hz
+
+example (e : Basis (Fin 2) ℂ E) (hi : LinearIndependent ℂ D.forms)
+    (i : J) (hz : ∀ j, holomorphicOneForms.wedge e (D.forms i) (D.forms j) = 0)
+    (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X) :
+    ∃ (ι : Type) (T : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
+      (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ T.factor (T.indexAt x) (T.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      {x | V x = 0}.Finite ∧
+      4 * (Fintype.card J : ℤ) - 4 ≤ T.intersectionNumber hm.dimension (T.homLine ((canonicalLine E X).power (-1 : ℤ))) :=
+  D.exists_tangent_test_of_wedge_zero e hi i hz hm h
+
+example (e : Basis (Fin 2) ℂ E) (hi : LinearIndependent ℂ D.forms)
+    (i : J) (hz : ∀ j, holomorphicOneForms.wedge e (D.forms i) (D.forms j) = 0)
+    (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X) (hJ : 2 ≤ Fintype.card J) :
+    ∃ (ι : Type) (T : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
+      (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ T.factor (T.indexAt x) (T.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      {x | V x = 0}.Finite ∧ 0 < T.intersectionNumber hm.dimension
+        (T.homLine ((canonicalLine E X).power (-1 : ℤ))) := by
+  obtain ⟨ι,T,V,hV,hf,ht⟩ := D.exists_tangent_test_of_wedge_zero e hi i hz hm h
+  exact ⟨ι,T,V,hV,hf,by omega⟩
+
+end
+
+section
+open Module TauCeti Function IsManifold
+
+variable {B C : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B]
+  [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ) ∞ C]
+  [T2Space C] [CompactSpace C] [ConnectedSpace C]
+  {r : C → B} (hr : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ r) (hs : Surjective r) (hb : curveGenus B = 1)
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X]
+  {q : X → C} (hq : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ q) (hqs : Surjective q)
+
+include hr hs hb hq hqs in
+example :
+    (∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) (r ∘ q) x)) ↔
+      curveGenus C = 1 ∧ ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) q x) :=
+  surjective_mfderiv_comp_iff_genus_one hr hs hb hq hqs
+
+end
+
+section
+open Module TauCeti Function IsManifold
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [ConnectedSpace X]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [Nontrivial B] (hs : Surjective p)
+  [T2Space X] [CompactSpace B] [ConnectedSpace B]
+  (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X)
+
+include hp hs hm h in
+example (hg : 0 < curveGenus B) :
+    ∃ (ι : Type) (L : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
+      (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
+      (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
+        modelDifferential E E (chartAt E x) y (V y)) x) ∧
+      {x | V x = 0}.Finite ∧
+      4 * (curveGenus B : ℤ) - 4 ≤ L.intersectionNumber hm.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) ∧
+      ((L.intersectionNumber hm.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) = 0 ∧
+        ∀ x, V x ≠ 0) ↔ curveGenus B = 1 ∧
+        ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :=
+  hm.exists_generalType_stein_test hp hs h hg
+
+include hp hs h in
+example : 2 ≤ bettiNumber X 2 :=
+  h.two_le_secondBetti_of_surjective hp hs
+
+include hm h in
+example (hq : finrank ℂ (holomorphicCohomology E X 1) = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    3 ≤ eulerChar X :=
+  hm.three_le_eulerChar_of_irregularity_zero h hq
+
+include h in
+example (hq : finrank ℂ (holomorphicCohomology E X 1) = 1)
+    (hb : 2 ≤ firstBettiNumber X) :
+    ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace ℂ C)
+      (_ : IsManifold 𝓘(ℂ) ∞ C) (_ : T2Space C) (_ : CompactSpace C)
+      (_ : ConnectedSpace C) (_ : Nontrivial C) (p : X → C)
+      (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p), Surjective p ∧ IsOpenMap p ∧
+      (∀ c, IsConnected (p ⁻¹' {c})) ∧ curveGenus C = 1 ∧
+      (∀ c, 2 ≤ LineCocycle.arithmeticGenus (fibreDivisorSection hp c)) ∧
+      ∀ (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : C)
+        (hr : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)),
+        2 ≤ (regularFibreAtlas e hp c hr).genus :=
+  h.exists_high_genus_fibration hq hb
+
+include hm h in
+example (hq : finrank ℂ (holomorphicCohomology E X 1) ≤ 1) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    0 ≤ eulerChar X :=
+  hm.eulerChar_nonneg_of_small_irregularity h hq
+
+include hm h in
+example (hq : finrank ℂ (holomorphicCohomology E X 1) ≤ 1) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X ≤ 0 → eulerChar X = 0 ∧ firstBettiNumber X = 2 ∧ bettiNumber X 2 = 2 := by
+  intro he
+  rcases hm.small_irregularity_euler_alternative h hq with hx|⟨hx,_,ha,hb,_⟩
+  · exact (he.not_gt hx).elim
+  · exact ⟨hx,ha,hb⟩
+
+end
+
+section
+open Module TauCeti Function TopologicalSpace
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+variable {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℂ,E) ∞ Y]
+  [T2Space Y] [CompactSpace Y] [ConnectedSpace Y]
+  {r : Y → X}
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
+  {p : Y → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hc : ∀ b, IsPreconnected (p ⁻¹' {b})) (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+  (hg : 0 < curveGenus B) (hr : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ r)
+  (h : IsSurfaceOfGeneralType E X)
+
+include h in
+example (hq : finrank ℂ (holomorphicCohomology E X 1) ≤ 1) (M : MinimalModel E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    (M.steps : ℤ) ≤ eulerChar X :=
+  M.steps_le_eulerChar_of_generalType h hq
+
+include h in
+example (hq : finrank ℂ (holomorphicCohomology E X 1) ≤ 1) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X ≤ 0 → IsMinimalSurface E X := by
+  intro he
+  exact ((h.small_irregularity_euler_alternative hq).resolve_left he.not_gt).2.1
+
+include h hr in
+example : IsSurfaceOfGeneralType E Y :=
+  h.of_surjective hr.contMDiff (surjective_of_compact_localDiffeomorph hr)
+
+include hp hs hc in
+example (s : integralFirstSections (⟨p,hp.continuous⟩ : C(Y,B)) ⊤) (hn : s ≠ 0) :
+    curveGenus B < finrank ℂ (holomorphicCohomology E Y 1) :=
+  curveGenus_lt_irregularity_of_integral_section hp hs hc s hn
+
+include hp hs hc hd hg in
+example (a : ↥(⊤ : Opens B))
+    (α : RationalCohomology ↥(p ⁻¹' {a.val}) 1)
+    (hf : α ∈ invariantFibreClasses (⟨p,hp.continuous⟩ : C(Y,B)) a 1) (hn : α ≠ 0) :
+    2 ≤ finrank ℂ (holomorphicCohomology E Y 1) := by
+  have := curveGenus_lt_irregularity_of_invariant hp hs hc hd a α hf hn
+  omega
+
+include hp hs hc hd hg hr h in
+example (a : ↥(⊤ : Opens B))
+    (α : RationalCohomology ↥(p ⁻¹' {a.val}) 1)
+    (hf : α ∈ invariantFibreClasses (⟨p,hp.continuous⟩ : C(Y,B)) a 1) (hn : α ≠ 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X ≤ 0 → ∃ (M : MinimalModel E Y), IsSurfaceOfGeneralType E M.Space ∧
+      2 ≤ finrank ℂ (holomorphicCohomology E M.Space 1) ∧
+      (letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space; eulerChar M.Space ≤ 0) :=
+  h.model_of_cover_invariant hp hs hc hd hg hr a α hf hn
+
+end
+
+section
+open Module TauCeti
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+
+variable {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [ConnectedSpace Y] {p : Y → X}
+
+example (h : IsSurfaceOfGeneralType E X) (hp : IsCoveringMap p) (hb : 2 < firstBettiNumber Y) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    letI := t2Space_of_coveringMap hp
+    letI := liftAtlas E hp.isLocalHomeomorph
+    letI := isManifold_liftAtlas (F := E) (𝕜 := ℂ) hp.isLocalHomeomorph
+    eulerChar X ≤ 0 → ∃ (M : MinimalModel E Y), IsSurfaceOfGeneralType E M.Space ∧
+      2 ≤ finrank ℂ (holomorphicCohomology E M.Space 1) ∧
+      (letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space; eulerChar M.Space ≤ 0) :=
+  h.model_of_cover_betti_ne_two hp hb.ne'
+
+end
+
+section
+
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+  (M : MinimalModel E X) {c : SurfaceClass}
+
+-- The order is taken on the minimal model, even when the source has exceptional curves.
+example (h : M.HasClass c) (hk : kodairaDimension E X = 0) :
+    canonicalOrder E M.Space = firstPluricanonicalDegree E X := by
+  rw [M.canonicalOrder_eq_of_hasClass h, if_pos hk]
+
+example (h : M.HasClass c) (hk : kodairaDimension E X ≠ 0) :
+    canonicalOrder E M.Space = 0 := by
+  rw [M.canonicalOrder_eq_of_hasClass h, if_neg hk]
+
+-- A multiple fibre is allowed. Both numbers refer to the original surface.
+example (h : IsEllipticSurface E M.Space) (hχ : structureEulerChar E X = 0) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    canonicalSquare X M.finrank = -(M.steps : ℤ) ∧ eulerChar X = (M.steps : ℤ) :=
+  M.numbers_of_elliptic_model h hχ
+
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
+  [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Function.Surjective p)
+  (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X)
+
+include hp hs hm h in
+example (hb : 2 ≤ curveGenus B) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    0 < eulerChar X :=
+  hm.eulerChar_pos_of_high_base_genus hp hs h hb
+
+include hp hs hm h in
+example (hb : 0 < curveGenus B) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 0 → curveGenus B = 1 :=
+  fun hz ↦ ((hm.eulerChar_eq_zero_iff_positive_genus_map hp hs h hb).mp hz).1
+
+end
+
+section
+open Filter CategoryTheory ComplexGeometry.Singular ANNS.AlgebraicTopology ANNS.Integral.SimplicialCochains
+open ANNS.ChapterII.OrderedCech.TopologicalComparison.SingularEdge
+open scoped Simplicial Topology ComplexConjugate
+
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B]
+
+example : curveGenus B = finrank ℂ (holomorphicCohomology ℂ B 1) :=
+  curveGenus_eq_finrank_holomorphicCohomology B
+
+example : realPeriodImage ℂ B 1 = ⊤ :=
+  realPeriodImage_eq_top_curve B
+
+example {g f : B → ℂ} (hg : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ g)
+    (hf : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ f) (x : B)
+    (hm : ∀ y, ‖g y‖ ^ 2 / 2 - (f y).im ≤ ‖g x‖ ^ 2 / 2 - (f x).im) :
+    ∀ᶠ y in 𝓝 x, g y = g x ∧ f y = f x :=
+  eventually_eq_of_square_im_max hg hf x hm
+
+example (f : B → ℂ) (l : B → ℝ) (i j k : B) :
+    (l i - l j - (f j * conj (f j - f i)).im) +
+    (l j - l k - (f k * conj (f k - f j)).im) -
+    (l i - l k - (f k * conj (f k - f i)).im) =
+      ((f k - f j) * conj (f j - f i)).im :=
+  Singular.area_difference_add f l i j k
+
+example (a : SC (G := ℂ) (singularSet B) 1) (w : Cochain (singularSet B) ℝ 1)
+    (hw : ∀ s, differential (singularSet B) ℝ 1 w s =
+      (a.val ((singularSet B).δ 0 s) * conj (a.val ((singularSet B).δ 2 s))).im)
+    (hh : singularToHolomorphic ℂ B (AddMonoidHom.id ℂ) 1
+      (ordinaryClass (TopCat.of B) ℂ 1 a) = 0) :
+    ordinaryClass (TopCat.of B) ℂ 1 a = 0 :=
+  ordinaryClass_zero_of_area a w hw hh
+
+end
+
+section
+open Singular RationalCohomology
+open scoped ComplexConjugate
+
+variable {I X Y : Type} [Fintype I] [TopologicalSpace X] [TopologicalSpace Y]
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B]
+
+example (Q : I → I → ℚ) (z : I → ℂ) :
+    periodArea Q (fun i ↦ conj (z i)) = -periodArea Q z :=
+  periodArea_conj Q z
+
+example (x y : I → ℚ) (z : I → ℂ) :
+    periodArea (fun i j ↦ x i * y j) z =
+      ((∑ j, (y j : ℂ) * z j) * conj (∑ i, (x i : ℂ) * z i)).im :=
+  periodArea_product x y z
+
+example (f : C(X,Y)) (x y : RationalCohomology Y 1) :
+    periodCup X (pullback f 1 x) (pullback f 1 y) = pullback f 2 (periodCup Y x y) :=
+  periodCup_pullback f x y
+
+example (f : C(X,Y)) (n : ℕ) (x : RationalCohomology Y n) :
+    rationalCochainCoordinates X n (pullback f n x) = pullback f n (rationalCochainCoordinates Y n x) :=
+  rationalCochainCoordinates_pullback f x
+
+example : finrank ℚ (RationalCohomology B 2) = 1 :=
+  finrank_top_rationalCohomology_curve B
+
+example (e : B ≃ₜ X) (Q : RationalCohomology X 2 ≃ₗ[ℚ] ℚ)
+    {x : I → RationalCohomology X 1} (hx : LinearIndependent ℚ x)
+    {z : I → ℂ} (hz : z ≠ 0)
+    (h : ∑ i, z i • rationalToHolomorphic ℂ B 1 (pullback e.toContinuousMap 1 (x i)) = 0) :
+    periodArea (fun i j ↦ Q (periodCup X (x i) (x j))) z ≠ 0 :=
+  periodArea_ne_zero_of_homeomorph e Q hx hz h
+
+end
+
+section
+open PeriodKernel RationalCohomology
+
+variable {I J : Type} [Fintype I] [Fintype J] {Q : I → I → ℚ}
+
+example (Q : I → I → ℚ) (r : ℝ) (v : I → ℂ) :
+    periodArea Q ((r : ℂ) • v) = r ^ 2 * periodArea Q v :=
+  periodArea_real_smul Q r v
+
+example (A : (I → ℂ) →L[ℂ] (J → ℂ)) (v : I → ℂ) :
+    conjugate A v = 0 ↔ A (fun i ↦ star (v i)) = 0 :=
+  conjugate_kernel A v
+
+example (P : (I → ℂ) →L[ℂ] (J → ℂ))
+    (hp : ∀ v, P v = 0 → 0 ≤ periodArea Q v → v = 0) :
+    ∃ c : ℝ, 0 < c ∧ ∀ v, 0 ≤ periodArea Q v → ‖v‖ ≤ c * ‖P v‖ :=
+  exists_bound P hp
+
+example {S : ℂ → Set (I → ℂ)} (hS : HasEquations S)
+    (hn : ∀ t, ∀ v ∈ S t, v ≠ 0 → periodArea Q v ≠ 0) (t s : ℂ) : S t = S s :=
+  hS.eq hn t s
+
+variable {X : Type} [TopologicalSpace X]
+  {Y : ℂ → Type} [∀ t, TopologicalSpace (Y t)] [∀ t, ChartedSpace ℂ (Y t)]
+  [∀ t, IsManifold 𝓘(ℂ) ∞ (Y t)] [∀ t, T2Space (Y t)]
+  [∀ t, CompactSpace (Y t)] [∀ t, ConnectedSpace (Y t)]
+
+example
+    {S : ℂ → Set (I → ℂ)} (hS : PeriodKernel.HasEquations S)
+    (e : ∀ t : ℂ, Y t ≃ₜ X) {x : I → RationalCohomology X 1} (hx : LinearIndependent ℚ x)
+    (h : ∀ t, ∀ z ∈ S t, ∑ i, z i • rationalToHolomorphic ℂ (Y t) 1
+      (pullback (e t).toContinuousMap 1 (x i)) = 0) (t s : ℂ) : S t = S s :=
+  hS.eq_of_marked_curves e hx h t s
+
+end
+
+section
+open Function Filter TopologicalSpace RationalCohomology
+open scoped Topology
+
+section
+variable {X B F Z : Type} [TopologicalSpace X] [TopologicalSpace B]
+  [TopologicalSpace F] [TopologicalSpace Z] [LocallyPathConnectedSpace Z]
+  {p : C(X,B)} {u : Z → B} (hu : Continuous u)
+  (e : ∀ z, F ≃ₜ ↥(p ⁻¹' {u z})) (he : Continuous fun a : Z × F ↦ (e a.1 a.2).val)
+  {U : Opens B} {t : Z} (ht : u t ∈ U)
+
+include hu he ht in
+example {Y : Type} [TopologicalSpace Y] [ContractibleSpace ↥U]
+    (w : FibreProductChart p (U : Set B) Y) (x : RationalCohomology F 1) :
+    ∃ α : RationalCohomology ↥(p ⁻¹' (U : Set B)) 1, ∀ᶠ s in 𝓝 t, ∀ hs : u s ∈ U,
+      pullback (inclusionInTube p (U := U) ⟨u s,hs⟩) 1 α =
+        pullback (e s).symm.toContinuousMap 1 x :=
+  exists_marked_tube_class hu e he ht w x
+end
+
+example {I J B : Type} [Fintype I] [Fintype J] [TopologicalSpace B] [ChartedSpace ℂ B]
+    {U : Opens B} {u : ℂ → B} {t : ℂ} (hu : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ u) (ht : u t ∈ U)
+    (f : I → J → HolomorphicFunction ℂ U) :
+    ∃ A : ℂ → (I → ℂ) →L[ℂ] (J → ℂ), DifferentiableAt ℂ A t ∧
+      ∀ s (hs : u s ∈ U) (v : I → ℂ), A s v = 0 ↔
+        ∀ j, (∑ i, v i * f i j ⟨u s,hs⟩) = 0 :=
+  exists_period_equation_matrix hu ht f
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [PreconnectedSpace X] [T2Space X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
+  (a : E ≃ₗ[ℂ] ℂ × ℂ)
+  (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+  (hc : ∀ b, IsConnected (p ⁻¹' {b}))
+  [SecondCountableTopology X] [SecondCountableTopology B] [Nontrivial B]
+  {F I : Type} [TopologicalSpace F] [Fintype I]
+  {u : ℂ → B} (hu : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ u)
+  (e : ∀ z, F ≃ₜ ↥(p ⁻¹' {u z}))
+  (he : Continuous fun v : ℂ × F ↦ (e v.1 v.2).val)
+  (x : Basis I ℚ (RationalCohomology F 1))
+
+include hu he hc
+
+example : PeriodKernel.HasEquations (fun t ↦ fibrePeriodRelations hp hpr a (u t) (fun y _ ↦ hd y) (e t) x) :=
+  hasEquations_fibrePeriodRelations hp hpr a hd hc hu e he x
+
+example (t s : ℂ) (v : I → ℂ) :
+    v ∈ fibrePeriodRelations hp hpr a (u t) (fun y _ ↦ hd y) (e t) x ↔
+    v ∈ fibrePeriodRelations hp hpr a (u s) (fun y _ ↦ hd y) (e s) x := by
+  rw [fibrePeriodRelations_eq hp hpr a hd hc hu e he x t s]
+
+example (w : ℂ) :
+    fibrePeriodRelations hp hpr a (u w) (fun y _ ↦ hd y) (e w) x =
+    fibrePeriodRelations hp hpr a (u 0) (fun y _ ↦ hd y) (e 0) x :=
+  fibrePeriodRelations_eq hp hpr a hd hc hu e he x w 0
+end
+
+section
+open PeriodKernel RationalCohomology
+
+example (X : Type) [TopologicalSpace X] (n : ℕ)
+    [Module.Finite ℤ (IntegralHomology X n)] :
+    ∃ (I : Type) (_ : Fintype I) (b : Basis I ℚ (RationalCohomology X n)),
+      ∀ f : C(X,X), ∀ i j, ∃ a : ℤ, b.repr (pullback f n (b j)) i = (a : ℚ) :=
+  exists_basis_integral_pullback X n
+
+example (X : Type) [TopologicalSpace X] (n : ℕ)
+    [Module.Finite ℤ (IntegralHomology X n)] (q : RationalCohomology X n ≃ₗ[ℚ] ℚ)
+    (e : X ≃ₜ X) :
+    ∃ a : ℚ, (a = 1 ∨ a = -1) ∧ ∀ v, q (pullback e.toContinuousMap n v) = a * q v :=
+  exists_sign_of_rank_one q e
+
+example (c : ℝ) :
+    {q : ℚ | (∃ a : ℤ, q = (a : ℚ)) ∧ ‖(q : ℂ)‖ ≤ c}.Finite :=
+  finite_integral_entries c
+
+section
+variable {I V : Type} [Fintype I] [AddCommGroup V] [Module ℚ V]
+  (x : Basis I ℚ V)
+
+example (f : V →ₗ[ℚ] V) {W : Type} [AddCommGroup W] [Module ℚ W] [Module ℂ W]
+    (P : V →ₗ[ℚ] W) (z : I → ℂ) :
+    (∑ i, transform (columns x f) z i • P (x i)) = ∑ i, z i • P (f (x i)) :=
+  transform_relation x f P z
+end
+
+section
+variable {I J : Type} [Fintype I] [Fintype J] {Q : I → I → ℚ}
+  {A : (I → ℂ) →L[ℂ] (J → ℂ)}
+  (hn : ∀ v, A v = 0 → v ≠ 0 → periodArea Q v ≠ 0)
+  (hd : 2 * Fintype.card J ≤ Fintype.card I)
+
+include hn hd
+
+example (z : I → ℂ) : ∃ v w, A v = 0 ∧ A w = 0 ∧ z = v + (fun i ↦ star (w i)) :=
+  exists_kernel_conjugate_sum hn hd z
+
+example : {M : I → I → ℚ | (∀ i j, ∃ a : ℤ, M i j = (a : ℚ)) ∧
+    (∀ z, A z = 0 → A (transform M z) = 0) ∧
+    (∀ z, |periodArea Q (transform M z)| = |periodArea Q z|)}.Finite :=
+  finite_integral_stabilizer hn hd
+end
+
+variable {X I : Type} [TopologicalSpace X] [Fintype I]
+  [Module.Finite ℤ (IntegralHomology X 2)]
+  (q : RationalCohomology X 2 ≃ₗ[ℚ] ℚ)
+  (x : Basis I ℚ (RationalCohomology X 1))
+
+example (e : X ≃ₜ X) (z : I → ℂ) :
+    |periodArea (fun i j ↦ q (periodCup X (x i) (x j)))
+      (transform (columns x (pullback e.toContinuousMap 1)) z)| =
+    |periodArea (fun i j ↦ q (periodCup X (x i) (x j))) z| :=
+  abs_periodArea_pullback q x e z
+
+example {S : ℂ → Set (I → ℂ)} (hS : HasEquations S)
+    (hn : ∀ v ∈ S 0, v ≠ 0 → periodArea (fun i j ↦ q (periodCup X (x i) (x j))) v ≠ 0)
+    {W : Type} (e : W → (X ≃ₜ X))
+    (hint : ∀ w i j, ∃ a : ℤ, x.repr (pullback (e w).toContinuousMap 1 (x j)) i = (a : ℚ))
+    (hp : ∀ w z, z ∈ S 0 → transform (columns x (pullback (e w).toContinuousMap 1)) z ∈ S 0) :
+    (Set.range fun w ↦ pullback (e w).toContinuousMap 1).Finite :=
+  finite_period_pullbacks q x hS 0 hn e hint hp
+end
+
+section
+open Function RationalCohomology
+
+section
+variable {X B F : Type} [TopologicalSpace X] [TopologicalSpace F]
+  {p : X → B} {a b c : B}
+  (e : F ≃ₜ ↥(p ⁻¹' {a})) (d : F ≃ₜ ↥(p ⁻¹' {b})) (h : a = b)
+
+example (x : F) : (d (changeMarking e d h x)).val = (e x).val :=
+  changeMarking_apply e d h x
+
+example (g : F ≃ₜ ↥(p ⁻¹' {c})) (h' : b = c) :
+    (changeMarking e d h).trans (changeMarking d g h') =
+      changeMarking e g (h.trans h') :=
+  changeMarking_trans e d h g h'
+end
+
+section
+variable {X B F : Type} [TopologicalSpace X] [TopologicalSpace F]
+  {p : X → B} {u : ℂ → B} (e : ∀ z, F ≃ₜ ↥(p ⁻¹' {u z}))
+  [T2Space X] [CompactSpace F]
+  (he : Continuous fun z : ℂ × F ↦ (e z.1 z.2).val)
+
+include he
+
+example (n : ℕ) (v w : translationPeriods u) :
+    homeomorphPullback (markingReturn e (v+w)) n =
+      homeomorphPullback (markingReturn e v) n * homeomorphPullback (markingReturn e w) n :=
+  homeomorphPullback_markingReturn_add e he n v w
+
+example (n : ℕ)
+    (hf : (Set.range fun w ↦ pullback (markingReturn e w).toContinuousMap n).Finite) :
+    ∃ m : ℕ, 0 < m ∧ ∀ w : translationPeriods u,
+      pullback (markingReturn e (m • w)).toContinuousMap n = LinearMap.id :=
+  exists_nsmul_markingReturn e he n hf
+
+example (hf : (Set.range fun w ↦ pullback (markingReturn e w).toContinuousMap 1).Finite) :
+    ∃ m : ℕ, 0 < m ∧ ∀ w : ℂ, Periodic u w →
+      ∀ g : C(F, ↥(p ⁻¹' {u 0})), (∀ x, (g x).val = (e (m * w) x).val) →
+        pullback g 1 = pullback (e 0).toContinuousMap 1 :=
+  exists_multiple_pullback_return e he 1 hf
+end
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [PreconnectedSpace X] [T2Space X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
+  (d : finrank ℂ E = 2)
+  (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+  (hc : ∀ b, IsConnected (p ⁻¹' {b}))
+  [SecondCountableTopology X] [SecondCountableTopology B] [Nontrivial B]
+  {F : Type} [TopologicalSpace F]
+  {u : ℂ → B} (hu : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ u)
+  (e : ∀ z, F ≃ₜ ↥(p ⁻¹' {u z}))
+  (he : Continuous fun v : ℂ × F ↦ (e v.1 v.2).val)
+
+include hp hpr hd hc hu he
+
+example (a : E ≃ₗ[ℂ] ℂ × ℂ) :
+    (Set.range fun w ↦ pullback (markingReturn e w).toContinuousMap 1).Finite :=
+  finite_range_markingReturn hp hpr a hd hc hu e he
+
+include d in
+example : ∃ m : ℕ, 0 < m ∧ ∀ w : ℂ, Periodic u w →
+      ∀ g : C(F, ↥(p ⁻¹' {u 0})), (∀ x, (g x).val = (e (m * w) x).val) →
+        pullback g 1 = pullback (e 0).toContinuousMap 1 :=
+  exists_multiple_regular_fibre_returns hp hpr d hd hc hu e he
+
+include d in
+example (w : ℂ) (hw : Periodic u w) :
+    ∃ m : ℕ, 0 < m ∧ ∀ g : C(F, ↥(p ⁻¹' {u 0})),
+      (∀ x, (g x).val = (e (m * w) x).val) →
+      pullback g 1 = pullback (e 0).toContinuousMap 1 := by
+  obtain ⟨m,hm,h⟩ := exists_multiple_regular_fibre_returns hp hpr d hd hc hu e he
+  exact ⟨m,hm,h w hw⟩
+end
+
+
+section
+open SurfaceIndex LineCocycle
+open scoped ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [ConnectedSpace X] [CompactSpace X]
+
+example {ι : Type} (d : finrank ℂ E = 2) {K : LineCocycle E X ι}
+    (ha : algebraicDimension E X = 2) (h : K.IsNefOnCurves d)
+    (hp : 0 < K.intersectionNumber d K)
+    {s : K.sections} (D : IsCompactDivisor s) (hz : ∃ x, s.val x = 0) :
+    (D.powSection 2).IsNumericallyConnected d :=
+  connected_power_of_positive ha h hp D hz (by decide)
+
+example {α β : holomorphicOneForms E X} (h : HasLocalPrimitives α)
+    (k : HasLocalPrimitives β) (c : ℂ) : HasLocalPrimitives (α + c • β) :=
+  h.add (k.smul c)
+
+example {Z : Set X} (a : EmbeddedAtlas ℂ E Z)
+    (hk : IsCompact Z) (hc : IsConnected Z) (hg : a.genus = 1) :
+    Nontrivial (RationalCohomology Z 1) :=
+  a.nontrivial_rationalCohomology_of_genus_pos hk hc (by omega)
+
+example (h : IsSurfaceOfGeneralType E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    0 < eulerChar X :=
+  h.eulerChar_pos
+
+example (M : MinimalModel E X) (h : IsSurfaceOfGeneralType E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    (M.steps : ℤ) < eulerChar X :=
+  M.steps_lt_eulerChar_of_generalType h
+
+example (h : IsSurfaceOfGeneralType E X) (hm : IsMinimalSurface E X)
+    (hq : 2 ≤ finrank ℂ (holomorphicCohomology E X 1)) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    0 < eulerChar X :=
+  positive_of_irregularity hm h hq
+
+variable {B F : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [CompactSpace B] [T2Space B] [Nontrivial B] [TopologicalSpace F]
+  {p : X → B} {u : ℂ → B}
+
+example (T : FibreMotion p u F) (w : ℂ) (hw : u w = u 0) :
+    RationalCohomology ↥(p ⁻¹' {u 0}) 1 →ₗ[ℚ] RationalCohomology F 1 :=
+  RationalCohomology.pullback (T.atReturn w hw) 1
+
+example (T : FibreMotion p u F) (d : finrank ℂ E = 2)
+    (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+    (hd : ∀ x, Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hc : ∀ b, IsConnected (p ⁻¹' {b})) (hu : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ u)
+    (hret : ∀ w : ℂ, u w = u 0 → ∀ z, u (z + w) = u z) :
+    T.HasFinitePeriods :=
+  T.hasFinitePeriods_of_submersion d hp hd hc hu hret
+
+end
+
+section
+open TopologicalSpace
+
+example {X B F : Type} [TopologicalSpace X] [TopologicalSpace B] [TopologicalSpace F]
+    [T2Space X] {p : C(X,B)} {u : ℂ → B} (T : FibreMotion p u F)
+    (hu : IsCoveringMap u) [CompactSpace ↥(p ⁻¹' {u 0})]
+    (hr : ∀ z (h : u z = u 0), RationalCohomology.pullback (T.atReturn z h) 1 =
+      RationalCohomology.pullback (T.atReturn 0 rfl) 1)
+    (α : RationalCohomology ↥(p ⁻¹' {u 0}) 1) :
+    α ∈ invariantFibreClasses p (⟨u 0,trivial⟩ : ↥(⊤ : Opens B)) 1 :=
+  T.mem_invariant_of_returns hu hr α
+
+end
+
+section
+open PointBlowup
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] (e : E ≃L[ℂ] ℂ × ℂ) (a : X)
+  [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X] [FiniteDimensional ℂ E] [CompactSpace X]
+  {ι κ : Type*} (L : LineCocycle E X ι) (P : LineCocycle E X κ)
+
+example :
+    (signedTransform e a L (-1)).intersectionNumber (finrank_eq_two e)
+      (transformLine e a P 1) = L.intersectionNumber (finrank_eq_two e) P + 1 := by
+  rw [← signedTransform_natCast, intersectionNumber_signedTransform]
+  simp
+
+example :
+    (signedTransform e a L (-1)).holomorphicEulerChar = L.holomorphicEulerChar := by
+  have h := holomorphicEulerChar_signedTransform e a L (-1)
+  norm_num at h
+  omega
+
+example :
+    (transformLine e a L 1).holomorphicEulerChar = L.holomorphicEulerChar - 1 := by
+  have h := holomorphicEulerChar_signedTransform e a L ((1 : ℕ) : ℤ)
+  rw [signedTransform_natCast] at h
+  norm_num at h
+  omega
+
+example :
+    ∃ A B : LineCocycle E (PointBlowup e a) (PointBlowup e a),
+      A.intersectionNumber (finrank_eq_two e) B = 0 ∧
+      ((A.tensor B).holomorphicEulerChar + structureEulerChar E (PointBlowup e a) =
+          A.holomorphicEulerChar + B.holomorphicEulerChar ↔
+        (L.tensor P).holomorphicEulerChar - L.holomorphicEulerChar - P.holomorphicEulerChar +
+          structureEulerChar E X = L.intersectionNumber (finrank_eq_two e) P) := by
+  obtain ⟨A,B,hAB,h⟩ := exists_orthogonal_euler_pair e a L P
+  exact ⟨A,B,hAB,by omega⟩
+
+example (hk : (canonicalLine E X).holomorphicEulerChar = structureEulerChar E X)
+    (hl : (L.homLine (canonicalLine E X)).holomorphicEulerChar = L.holomorphicEulerChar)
+    (h : ∀ A B : LineCocycle E (PointBlowup e a) (PointBlowup e a),
+      A.intersectionNumber (finrank_eq_two e) B = 0 →
+      (A.tensor B).holomorphicEulerChar + structureEulerChar E (PointBlowup e a) =
+        A.holomorphicEulerChar + B.holomorphicEulerChar) :
+    L.riemannRochDifference (finrank_eq_two e) = 0 :=
+  sub_eq_zero.mpr (surfaceRiemannRoch_of_orthogonal_pairs e a L hk hl h)
+
+example (hk : (canonicalLine E X).holomorphicEulerChar = structureEulerChar E X)
+    (h : ∀ A B : LineCocycle E (PointBlowup e a) (PointBlowup e a),
+      A.intersectionNumber (finrank_eq_two e) B = 0 →
+      (A.tensor B).holomorphicEulerChar + structureEulerChar E (PointBlowup e a) =
+        A.holomorphicEulerChar + B.holomorphicEulerChar) :
+    ((canonicalLine E X).power (-1 : ℤ)).holomorphicEulerChar =
+      structureEulerChar E X + canonicalSquare X (finrank_eq_two e) := by
+  obtain ⟨A,B,hAB,he⟩ := exists_orthogonal_anticanonical_pair e a hk
+  have := h A B hAB
+  omega
+
+end
+
+section
+open CategoryTheory SheafScalars
+
+variable {X : Type} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+  (h : LocallyContractibleSpace X) [FiniteCWType X]
+
+include h
+
+example (q : ℕ) : finrank ℂ ((SheafScalars.constant X).H q) = (bettiNumber X q).toNat :=
+  finrank_constant h q
+
+example : (SheafScalars.constant X).FiniteCohomology := finiteCohomology_constant h
+
+example : (SheafScalars.constant X).eulerChar = TauCeti.eulerChar X := eulerChar_constant h
+
+end
+
+section
+open CategoryTheory SheafScalars
+variable {X E : Type} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E X]
+  (A : SheafOfModules.{0} (holomorphicStructureSheaf E X))
+
+example (q : ℕ) :
+    (ofModule A).H q ≃ₗ[ℂ] moduleCohomology A q := moduleEquiv A q
+
+example : (ofModule A).eulerChar = moduleEulerChar A := eulerChar_ofModule A
+
+end
+
+section
+open CategoryTheory SheafScalars
+variable {I : Type} [Category.{0} I] {J : GrothendieckTopology I}
+  [HasSheafify J AddCommGrpCat.{0}]
+  [CategoryTheory.HasExt.{0} (Sheaf J AddCommGrpCat.{0})]
+  {S : ShortComplex (Sheaf J AddCommGrpCat.{0})}
+  {a : SheafScalars S.X₁} {b : SheafScalars S.X₂} {c : SheafScalars S.X₃}
+  (h : S.ShortExact) (hf : Compatible a b S.f) (hg : Compatible b c S.g)
+
+include h hf hg
+
+example (q : ℕ) : Function.Exact (hg.map q) (connecting h hf hg q) :=
+  exact_connecting h hf hg q
+
+example (ha : a.FiniteCohomology) (hb : b.FiniteCohomology) : c.FiniteCohomology :=
+  finiteCohomology_quotient h hf hg ha hb
+
+example (ha : a.FiniteCohomology) (hc : c.FiniteCohomology) :
+    b.eulerChar = a.eulerChar + c.eulerChar :=
+  eulerChar_add h hf hg ha (finiteCohomology_extension h hf hg ha hc) hc
+
+end
+
+section
+open HolomorphicDeRham Filter
+open scoped Topology
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {x a : X} {α β : X → E →L[ℂ] ℂ} (e : Basis (Fin 2) ℂ E)
+
+example {g : E → ℂ} {z : E} (h : ContDiffAt ℂ ∞ g z) :
+    exterior e (fderiv ℂ g) z = 0 := exterior_fderiv e h
+
+example (h : RegularAt α x) (ha : x ∈ (chartAt E a).source) :
+    exterior e (inChart α a) (chartAt E a x) = transition E x a x * differential e α x :=
+  exterior_inChart e h ha
+
+example (h : RegularAt α x) (z : ℂ) :
+    differential e (z • α) x = z • differential e α x := differential_smul e z h
+
+example (h : ∀ᶠ y in 𝓝 x, RegularAt α y) :
+    ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ (fun y ↦ transition E y x y * differential e α y) x :=
+  differential_regular e h (mem_chart_source E x)
+
+example (f : X → ℂ) (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f y) :
+    differential e (mvfderiv 𝓘(ℂ,E) f) x = 0 := differential_gradient e hf
+
+example (h : ∀ᶠ y in 𝓝 x, RegularAt α y ∧ differential e α y = 0) :
+    ∃ f : X → ℂ, ∀ᶠ y in 𝓝 x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f y ∧
+      mvfderiv 𝓘(ℂ,E) f y = α y := exists_local_primitive e h
+
+example [FiniteDimensional ℂ E] (s : X → ℂ)
+    (h : ∀ᶠ y in 𝓝 x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ (fun z ↦ transition E z x z * s z) y) :
+    ∃ α : X → E →L[ℂ] ℂ, ∀ᶠ y in 𝓝 x, RegularAt α y ∧ differential e α y = s y :=
+  exists_local_top_primitive e h
+
+end
+
+section
+open CategoryTheory HolomorphicDeRham Filter TopologicalSpace
+open scoped Topology TauCeti.ComplexManifold
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {U : Opens X} {x : X}
+
+example (f : HolomorphicFunction E U) : gradient f = 0 ↔ IsLocallyConstant f :=
+  gradient_eq_zero_iff f
+
+example : (firstComplex E X).Exact ∧ Mono (inclusion E X) := first_exact E X
+
+variable [FiniteDimensional ℂ E] (e : Basis (Fin 2) ℂ E)
+
+example (s : sections E U) (hs : exteriorSection e s = 0) (hx : x ∈ U) :
+    ∃ (V : Opens X) (i : V ≤ U), x ∈ V ∧
+      ∃ f : HolomorphicFunction E V, gradient f = HolomorphicDeRham.restrict i s :=
+  exists_gradient e s hs hx
+
+example (s : (canonicalLine E X).sectionsOn U) (hx : x ∈ U) :
+    ∃ (V : Opens X) (i : V ≤ U), x ∈ V ∧
+      ∃ r : sections E V, exteriorSection e r = (canonicalLine E X).restrictSections i s :=
+  exists_exteriorSection e s hx
+
+example : (middleComplex X e).Exact := middle_exact X e
+
+example : Epi (d₁ X e) := epi_d₁ X e
+
+example : SheafScalars.Compatible (SheafScalars.ofModule (cotangent E X))
+    (SheafScalars.ofModule (canonicalLine E X).moduleSheaf) (d₁ X e) :=
+  compatible_d₁ X e
+
+variable [T2Space X] [CompactSpace X]
+
+example (d : finrank ℂ E = 2) (q : ℕ) :
+    FiniteDimensional ℂ (moduleCohomology (cotangent E X) q) :=
+  finite_cotangent X d q
+
+example (d : finrank ℂ E = 2) :
+    ∀ᶠ q in atTop, Subsingleton (moduleCohomology (cotangent E X) q) :=
+  eventually_subsingleton_cotangent X d
+
+example (d : finrank ℂ E = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    TauCeti.eulerChar X = structureEulerChar E X - moduleEulerChar (cotangent E X) +
+      (canonicalLine E X).holomorphicEulerChar :=
+  HolomorphicDeRham.eulerChar_eq X d
+
+end
+
+section
+open CategoryTheory HolomorphicDeRham TopologicalSpace
+open scoped TauCeti.ComplexManifold
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+
+example : moduleCohomology (cotangent E X) 0 ≃ₗ[ℂ] holomorphicOneForms E X :=
+  HolomorphicDeRham.cohomologyZero E X
+
+variable [FiniteDimensional ℂ E] {I : Type} [Fintype I] (e : Basis I ℂ E)
+  {a : X} {U : Opens X}
+
+example (h : U ≤ chartOpen E a) :
+    (I → HolomorphicFunction E U) ≃ₗ[HolomorphicFunction E U] sections E U :=
+  expansionEquiv e h
+
+example [DecidableEq I] (h : U ≤ chartOpen E a) (i j : I) :
+    coefficient e h i (HolomorphicDeRham.restrict h (HolomorphicDeRham.frame e a j)) =
+      if j = i then 1 else 0 :=
+  coefficient_frame e h i j
+
+example : (cotangent E X).IsLocallyFree := HolomorphicDeRham.isLocallyFree E X
+
+example (x : X) : finrank ℂ (moduleFibre (cotangent E X) x) = finrank ℂ E :=
+  HolomorphicDeRham.finrank_moduleFibre E x
+
+example (b : Basis (Fin 2) ℂ E) (x : E) :
+    exterior b (fun z ↦ b.coord 0 z • (b.coord 1).toContinuousLinearMap) x = 1 := by
+  let A := (b.coord 0).toContinuousLinearMap.smulRight (b.coord 1).toContinuousLinearMap
+  change exterior b A x = 1
+  rw [exterior, A.hasFDerivAt.fderiv]
+  simp [A,Basis.coord_apply]
+
+variable [T2Space X]
+
+example : IsCoherent (cotangent E X) := HolomorphicDeRham.isCoherent E X
+
+variable [CompactSpace X]
+
+example : FiniteDimensional ℂ (holomorphicOneForms E X) :=
+  finiteDimensional_holomorphicOneForms E X
+
+example (d : finrank ℂ E = 2) (h : (canonicalLine E X).IsTrivial) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    TauCeti.eulerChar X = 2 * structureEulerChar E X - moduleEulerChar (cotangent E X) :=
+  HolomorphicDeRham.eulerChar_eq_of_isTrivial d h
+
+end
+
 end ComplexGeometry.Tests

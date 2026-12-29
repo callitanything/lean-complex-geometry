@@ -27,6 +27,22 @@ For any minimal model $M$, [`MinimalModel.hasClass_iff_matches`](ComplexGeometry
 
 The proof treats algebraic dimensions [zero](ComplexGeometry/Surface/AlgebraicDimension/Zero/Classification.lean), [one](#compact-complex-surfaces-of-algebraic-dimension-one) and [two](ComplexGeometry/Surface/AlgebraicDimension/Two/KodairaDimension.lean) separately. In algebraic dimension zero the minimal model is of class VII, a K3 surface or a complex torus.
 
+## Euler numbers of compact complex surfaces
+
+Let $e(X)$ denote the topological Euler characteristic and $\chi(\mathcal F)$ the holomorphic Euler characteristic of a coherent sheaf. For a compact connected complex surface $X$, a [minimal model](ComplexGeometry/Surface/Classification/Table/EulerCharacteristic.lean) $X\to Y$ obtained by $r$ point contractions satisfies $e(X)=e(Y)+r$.
+
+- In [general type](ComplexGeometry/Surface/Fibration/Period/GeneralType.lean), $e(X)>r$, including when $X$ is nonminimal.
+- For a [relatively minimal elliptic fibration](ComplexGeometry/Surface/Classification/Table/EllipticEuler.lean) on $X$, $e(X)\ge 0$. It vanishes exactly when $\chi(\mathcal O_X)=0$, equivalently when every fibre has smooth support. Multiple fibres are allowed.
+- For $\kappa(X)\le 0$, [simultaneous vanishing](ComplexGeometry/Surface/Classification/Table/ZeroEuler.lean) of $e(X)$ and the rational first Chern class of $K_X$ characterizes complex tori, bi-elliptic surfaces, Kodaira surfaces and class VII surfaces with $b_2=0$.
+
+On any compact complex surface the [holomorphic de Rham sequence](ComplexGeometry/Sheaf/HolomorphicDeRham/Euler.lean) gives
+
+$$
+e(X)=\chi(\mathcal O_X)-\chi(\Omega_X^1)+\chi(K_X).
+$$
+
+The [cotangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/Coherence.lean) is coherent in every dimension. The [K3 and Enriques comparisons](ComplexGeometry/Surface/Classification/Table/EnriquesNumbers.lean) relate the expected Euler numbers to the second Betti numbers. The values $24$ and $12$ remain to be proved in the library.
+
 ## Compact complex surfaces of algebraic dimension one
 
 Let $X$ be a compact connected complex surface. Its [algebraic dimension](ComplexGeometry/Manifold/Meromorphic/AlgebraicDimension.lean) is the transcendence degree of its field of meromorphic functions over $\mathbb C$. Assume $a(X)=1$.
