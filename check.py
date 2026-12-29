@@ -6,12 +6,14 @@ Mathlib's binary cache. Lake may initialise packages on the first invocation.
 
 import argparse
 import collections
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import tomllib
 
 ROOT = Path(__file__).resolve().parent
@@ -24,6 +26,22 @@ IMPORT = re.compile(r"^(?:public +)?(?:meta +)?import +(?:all +)?([\w.]+)", re.M
 PROHIBITED = re.compile(
     r"\b(?:sorry|admit|native_decide|sorryAx|mkSorry)\b"
     r"|^\s*(?:(?:public|private|protected|noncomputable)\s+)*axiom\b", re.M)
+
+
+@contextmanager
+def stage(name, timings):
+    if not timings:
+        yield
+        return
+    # A timeout can kill the driver before it can report the elapsed time.
+    print(f"check-stage {name} started", flush=True)
+    start = time.monotonic()
+    status = "failed"
+    try:
+        yield
+        status = "passed"
+    finally:
+        print(f"check-stage {name} {status} {time.monotonic() - start:.2f}s", flush=True)
 
 
 def run(*cmd, quiet=False, threads=None):
@@ -64,7 +82,7 @@ def inventory():
     if sorted(item["name"] for item in config["lean_lib"]) != sorted(LIBRARIES):
         raise SystemExit("Lake libraries differ from the audit inventory")
 
-    files = {}
+    modules = set()
     mathlib = set()
     for folder, libraries in [(ROOT, PROJECTS), (ROOT / "vendor", VENDORED + ADAPTED + IMPORTED)]:
         paths = list(folder.glob("*.lean"))
@@ -74,8 +92,10 @@ def inventory():
             mod = ".".join(path.relative_to(folder).with_suffix("").parts)
             if mod.split(".")[0] not in libraries:
                 raise SystemExit(f"Unregistered Lean module {mod}")
+            if mod in modules:
+                raise SystemExit(f"Duplicate Lean module {mod}")
+            modules.add(mod)
             source = path.read_text()
-            files[mod] = source
             if match := PROHIBITED.search(source):
                 raise SystemExit(f"{path.relative_to(ROOT)} contains {match[0]}")
             for name in IMPORT.findall(source):
@@ -85,13 +105,13 @@ def inventory():
                     mathlib.add(name)
     expected = {p for p in (ROOT / "vendor").rglob("*.lean")}
     registered = {ROOT / "vendor" / (m.replace(".", "/") + ".lean")
-                  for m in files if m.split(".")[0] in ADAPTED + VENDORED + IMPORTED}
+                  for m in modules if m.split(".")[0] in ADAPTED + VENDORED + IMPORTED}
     if expected != registered:
         raise SystemExit("Unregistered Lean sources in vendor/")
     for test in (ROOT / "Tests").rglob("*.lean"):
         if match := PROHIBITED.search(test.read_text()):
             raise SystemExit(f"{test.relative_to(ROOT)} contains {match[0]}")
-    return set(files), sorted(mathlib)
+    return modules, sorted(mathlib)
 
 
 def check_axioms(modules, verbose):
@@ -120,19 +140,26 @@ def main():
     parser.add_argument("--cache", action="store_true", help="fetch only the Mathlib cache needed here")
     parser.add_argument("--replay", action="store_true", help="replay each local module with leanchecker")
     parser.add_argument("--verbose", action="store_true", help="show each module and axiom report")
+    parser.add_argument("--timings", action="store_true", help="report elapsed time for each check stage")
     args = parser.parse_args()
-    modules, mathlib = inventory()
+    with stage("Inventory", args.timings):
+        modules, mathlib = inventory()
     if args.cache:
-        run("lake", "exe", "cache", "get", *mathlib)
-    run("lake", "build")
-    check_axioms(modules, args.verbose)
-    run("lake", "env", "lean", "Tests/Examples.lean")
+        with stage("Mathlib", args.timings):
+            run("lake", "exe", "cache", "get", *mathlib)
+    with stage("Build", args.timings):
+        run("lake", "build")
+    with stage("Axioms", args.timings):
+        check_axioms(modules, args.verbose)
+    with stage("Examples", args.timings):
+        run("lake", "env", "lean", "Tests/Examples.lean")
     if args.replay:
-        replay = run("lake", "env", "leanchecker", "--verbose", *LIBRARIES,
-                     quiet=not args.verbose, threads=2)
-        if sorted(re.findall(r"^replaying (\S+)$", replay, re.M)) != sorted(modules):
-            raise SystemExit("Unexpected leanchecker module list. Clean stale oleans and retry.")
-        print(f"Replayed {len(modules)} modules from their imports.")
+        with stage("Replay", args.timings):
+            replay = run("lake", "env", "leanchecker", "--verbose", *LIBRARIES,
+                         quiet=not args.verbose, threads=2)
+            if sorted(re.findall(r"^replaying (\S+)$", replay, re.M)) != sorted(modules):
+                raise SystemExit("Unexpected leanchecker module list. Clean stale oleans and retry.")
+            print(f"Replayed {len(modules)} modules from their imports.")
 
 
 if __name__ == "__main__":

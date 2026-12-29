@@ -41,7 +41,7 @@ Use elan, Git and Python 3.11 or later. Run the following commands from this dir
 python3 -I check.py --cache
 ```
 
-The command fetches the required Mathlib cache, builds the library, checks examples and audits axioms. For subsequent checks run `python3 -I check.py`. Use `lake build` for an incremental build. Import `ComplexGeometry` or an individual module. For example, after the first build the following commands work in a Lean file in the package.
+The command fetches the required Mathlib cache, builds the library, audits axioms and checks examples. For subsequent checks run `python3 -I check.py`. Add `--timings` to see which stage is running and how long each takes. Use `lake build` for an incremental build. Import `ComplexGeometry` or an individual module. For example, after the first build the following commands work in a Lean file in the package.
 
 ```lean
 import ComplexGeometry
