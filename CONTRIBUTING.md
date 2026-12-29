@@ -4,7 +4,12 @@ You can contribute a proof, a missing hypothesis, a reference to an existing for
 
 ## Choose a first contribution
 
-Read the [main theorems](MainTheorems.md) and check [existing issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. A parent issue tracks a major theorem. Each sub-issue describes a lemma that fits in one pull request. Comment on the issue with the part you would like to prove. Development can be ahead of the public snapshot.
+Read the [main theorems](MainTheorems.md) and check [existing issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. A parent issue tracks a major theorem. Each sub-issue describes a lemma that fits in one pull request. Comment on the issue with the part you would like to prove. Development can be ahead of the public snapshot. See [the surface classification checklist](https://github.com/callitanything/lean-complex-geometry/issues/8) for work already in progress.
+
+Two sub-issues illustrate the scope of a single contribution.
+
+- For a linear algebra problem, [prove exactness of the Dolbeault symbol](https://github.com/callitanything/lean-complex-geometry/issues/15) on a single cotangent space. The issue points to a contraction identity to try.
+- For a problem on the Riemann sphere, [compare the residue trace with integration](https://github.com/callitanything/lean-complex-geometry/issues/14). The issue specifies the cocycle convention and the sign to check.
 
 For a new theorem, give the mathematical statement, hypotheses, a precise reference and a proposed Lean statement or module. Mention any definitions that other proofs would need to share. A single useful lemma makes a good first pull request. Small documentation corrections can go straight to a pull request.
 
@@ -34,6 +39,8 @@ lake build +ComplexGeometry.Curve.LinearSeries.Interpolation
 
 ## Submit a pull request
 
-Explain what the change proves, how it fits the larger goal and what remains. Link the issue if there is one. Run `python3 -I check.py` for a Lean change and report the result. If resource limits prevent a full run, list the checks you ran and what is still unverified. For documentation changes, check links and compare statements with the linked Lean declarations.
+Explain what the change proves, how it fits the larger goal and what remains. Link the issue if there is one. Run `python3 -I check.py` for a Lean change and report the result. If resource limits prevent a full run, list the checks you ran and what is still unverified.
+
+For documentation changes, check links and compare statements with the linked Lean declarations. The [Check workflow](.github/workflows/check.yml) skips pull requests and pushes to `main` that change only Markdown files or the root `CITATION.cff`. Changes to Lean code or build settings trigger the full check.
 
 Original code and documentation in this project use the [Apache License 2.0](LICENSE). Preserve third-party notices and only submit material you have the right to contribute.
