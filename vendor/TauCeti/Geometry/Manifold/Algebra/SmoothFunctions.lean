@@ -89,6 +89,27 @@ theorem coe_smul' {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     ⇑(f • g) = ⇑f • ⇑g :=
   rfl
 
+/-- The image of a scalar `c` in the algebra of `C^n` functions is the constant function with
+value `algebraMap 𝕜 A c`. -/
+@[simp]
+theorem algebraMap_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] {n : ℕ∞ω}
+    {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A] [ContMDiffRing 𝓘(𝕜, A) n A] (c : 𝕜) (x : N) :
+    algebraMap 𝕜 C^n⟮I, N; 𝓘(𝕜, A), A⟯ c x = algebraMap 𝕜 A c :=
+  (rfl)
+
+/-- The iterated derivatives of order at most `n` of a difference of `C^n` maps between normed
+spaces are the differences of their iterated derivatives. -/
+theorem iteratedFDeriv_sub_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω}
+    (u v : C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯) {i : ℕ} (hi : i ≤ n) (z : E) :
+    iteratedFDeriv 𝕜 i ⇑(u - v) z = iteratedFDeriv 𝕜 i u z - iteratedFDeriv 𝕜 i v z := by
+  rw [coe_sub, _root_.iteratedFDeriv_sub_apply (u.contMDiff.contDiff.contDiffAt.of_le hi)
+    (v.contMDiff.contDiff.contDiffAt.of_le hi)]
+
 section AlgHom
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -103,7 +124,37 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P] {n : ℕ∞ω}
   (A : Type*) [NormedRing A] [NormedAlgebra 𝕜 A] [ContMDiffRing 𝓘(𝕜, A) n A]
 
+variable {A} in
+/-- Evaluation at a point `x : M`, as an algebra homomorphism from the `C^n` functions on `M`
+to their values. This is the algebra version of `ContMDiffMap.evalRingHom`. -/
+def evalAlgHom (x : M) : C^n⟮I, M; 𝓘(𝕜, A), A⟯ →ₐ[𝕜] A where
+  toFun f := f x
+  map_one' := rfl
+  map_mul' _ _ := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
+  commutes' _ := rfl
+
+@[simp]
+theorem evalAlgHom_apply (x : M) (f : C^n⟮I, M; 𝓘(𝕜, A), A⟯) : evalAlgHom x f = f x :=
+  (rfl)
+
 end AlgHom
+
+/-- The points of `M` separate the scalar `C^n` functions: a function lying in
+`ker (ev x) • C^n(M, 𝕜)` for every point `x` is zero. -/
+theorem eq_zero_of_forall_mem_ker_evalAlgHom_smul_top {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} (f : C^n⟮I, M; 𝕜⟯)
+    (hf : ∀ x, f ∈ RingHom.ker
+      ((evalAlgHom x : C^n⟮I, M; 𝕜⟯ →ₐ[𝕜] 𝕜) : C^n⟮I, M; 𝕜⟯ →+* 𝕜) •
+      (⊤ : Submodule C^n⟮I, M; 𝕜⟯ C^n⟮I, M; 𝕜⟯)) :
+    f = 0 := by
+  ext x
+  have := hf x
+  rw [Ideal.smul_eq_mul, Ideal.mul_top] at this
+  simpa using this
 
 end ContMDiffMap
 
@@ -124,6 +175,26 @@ end Diffeomorph
 
 namespace TauCeti
 
+/-- **Hadamard's identity in the algebra of smooth functions.** A pointwise factorization of
+`g - g x` through the functions `c i`, with coefficients `a i`, is an identity between the bundled
+smooth maps themselves, the constants appearing as the images of `algebraMap`.
+
+This is the pointwise-to-bundled transport: the hypothesis speaks of values, the conclusion of
+elements of `C^n⟮I, M; 𝕜⟯`, and the two are related by evaluation being a ring homomorphism. -/
+theorem sub_algebraMap_eq_sum_mul_sub_algebraMap {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
+    {ι : Type*} [Fintype ι] (x : M) (g : C^n⟮I, M; 𝕜⟯) (a c : ι → C^n⟮I, M; 𝕜⟯)
+    (h : ∀ y, g y - g x = ∑ i, a i y * (c i y - c i x)) :
+    g - algebraMap 𝕜 C^n⟮I, M; 𝕜⟯ (g x) =
+      ∑ i, a i * (c i - algebraMap 𝕜 C^n⟮I, M; 𝕜⟯ (c i x)) := by
+  ext y
+  calc
+    (g - algebraMap 𝕜 C^n⟮I, M; 𝕜⟯ (g x)) y = g y - g x := rfl
+    _ = ∑ i, a i y * (c i y - c i x) := h y
+    _ = _ := by simp [Algebra.algebraMap_eq_smul_one]
+
 end TauCeti
 
 namespace Module.Basis
@@ -131,5 +202,14 @@ namespace Module.Basis
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] {ι : Type*}
   (b : Module.Basis ι 𝕜 E)
+
+/-- The `i`-th coordinate function of a basis `b` of a finite-dimensional space, as a smooth
+function. -/
+noncomputable def smoothCoord (i : ι) : C^∞⟮𝓘(𝕜, E), E; 𝕜⟯ :=
+  ⟨b.coord i, (LinearMap.toContinuousLinearMap (b.coord i)).contDiff.contMDiff⟩
+
+@[simp]
+theorem smoothCoord_apply (i : ι) (x : E) : b.smoothCoord i x = b.coord i x :=
+  (rfl)
 
 end Module.Basis

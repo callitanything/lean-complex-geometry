@@ -9,9 +9,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Topology.Perfect
-import TauCeti.Geometry.Manifold.VectorBundle.Scalar
-import TauCeti.Topology.OpenPartialHomeomorph.Basic
+import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 
 /-!
 # Covariant derivatives of sections and evaluation of connection operations

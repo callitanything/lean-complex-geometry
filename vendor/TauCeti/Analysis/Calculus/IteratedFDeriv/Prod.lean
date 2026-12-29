@@ -10,9 +10,8 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
-public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 /-!
 # Iterated derivatives in one variable of a product
@@ -113,6 +112,46 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 namespace ContDiffAt
 
 variable {p : P} {x : E}
+
+/-- If `f` is `C^n` at `(p, x)`, then for `m ≤ n` the iterated derivative in the second variable
+is the total iterated derivative restricted to directions with zero first component. -/
+theorem iteratedFDeriv_prod_right (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (hm : m ≤ n) :
+    iteratedFDeriv 𝕜 m (fun y ↦ f (p, y)) x =
+      (iteratedFDeriv 𝕜 m f (p, x)).compContinuousLinearMap
+        (fun _ ↦ ContinuousLinearMap.inr 𝕜 P E) := by
+  -- `f` is `C^m` on an open box `s ×ˢ t` around `(p, x)`, where both iterated derivatives are
+  -- derivatives within the box.
+  obtain ⟨u, hu, hfu⟩ := (hf.of_le hm).contDiffOn le_rfl (by simp)
+  obtain ⟨s, t, hs, hp, ht, hx, hst⟩ := mem_nhds_prod_iff'.1 hu
+  rw [← iteratedFDerivWithin_of_isOpen m ht hx,
+    ← iteratedFDerivWithin_of_isOpen m (hs.prod ht) (Set.mk_mem_prod hp hx)]
+  exact (hfu.mono hst).iteratedFDerivWithin_prod_right (hs.prod ht).uniqueDiffOn m le_rfl hp hx
+
+/-- If `f` is `C^n` at `(p, x)`, then for `m ≤ n` the iterated derivative in the first variable
+is the total iterated derivative restricted to directions with zero second component. -/
+theorem iteratedFDeriv_prod_left (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (hm : m ≤ n) :
+    iteratedFDeriv 𝕜 m (fun q ↦ f (q, x)) p =
+      (iteratedFDeriv 𝕜 m f (p, x)).compContinuousLinearMap
+        (fun _ ↦ ContinuousLinearMap.inl 𝕜 P E) := by
+  -- After swapping the factors with `e` (so `e (x, p) = (p, x)` by definition), the slice in the
+  -- first variable is a slice in the second variable.
+  let e := ContinuousLinearEquiv.prodComm 𝕜 E P
+  let e' : E × P →L[𝕜] P × E := e
+  have h := (hf.comp (x, p) e'.contDiff.contDiffAt).iteratedFDeriv_prod_right m hm
+  rw [e'.iteratedFDeriv_comp_right_of_rightInverse e.symm e.apply_symm_apply] at h
+  ext v
+  simpa only [e, e', ContinuousMultilinearMap.compContinuousLinearMap_apply,
+    ContinuousLinearMap.inl_apply, ContinuousLinearEquiv.coe_coe, Function.comp_apply,
+    ContinuousLinearEquiv.prodComm_apply, Prod.swap_prod_mk, ContinuousLinearMap.inr_apply] using
+    DFunLike.congr_fun h v
+
+/-- An iterated derivative in the second variable is bounded by the total iterated derivative:
+`‖Dᵐ (y ↦ f (p, y)) x‖ ≤ ‖Dᵐ f (p, x)‖` when `f` is `C^n` at `(p, x)` and `m ≤ n`. -/
+theorem norm_iteratedFDeriv_prod_right_le (hf : ContDiffAt 𝕜 n f (p, x)) (m : ℕ) (hm : m ≤ n) :
+    ‖iteratedFDeriv 𝕜 m (fun y ↦ f (p, y)) x‖ ≤ ‖iteratedFDeriv 𝕜 m f (p, x)‖ := by
+  rw [hf.iteratedFDeriv_prod_right m hm]
+  exact (iteratedFDeriv 𝕜 m f (p, x)).norm_compContinuous_linearIsometry_le
+    fun _ ↦ LinearIsometry.inr 𝕜 P E
 
 end ContDiffAt
 

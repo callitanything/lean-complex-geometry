@@ -256,4 +256,15 @@ universe u
 variable {k : Type u} [CommRing k] {α : Type*} [AddRightCancelSemigroup α] [One α]
   {X : ChainComplex (ModuleCat.{u} k) α} {Y : ModuleCat.{u} k}
 
+/-- **The Kronecker map on classes, elementwise**: for a complex of `k`-modules, evaluating the
+class of a cocycle `φ` on the class of a cycle `x` is `φ` evaluated on the underlying chain of
+`x`. -/
+@[simp]
+lemma kronecker_homologyπ_homologyπ (i : α) (φ : (X.linearYonedaObj k Y).cycles i)
+    (x : X.cycles i) :
+    kronecker k X Y i ((X.linearYonedaObj k Y).homologyπ i φ) (X.homologyπ i x) =
+      ConcreteCategory.hom (X := X.X i) (Y := Y) ((X.linearYonedaObj k Y).iCycles i φ)
+        (X.iCycles i x) :=
+  ConcreteCategory.congr_hom (kronecker_homologyπ i φ) x
+
 end TauCeti.ChainComplex

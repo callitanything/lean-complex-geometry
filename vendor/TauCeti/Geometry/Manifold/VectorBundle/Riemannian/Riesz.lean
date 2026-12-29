@@ -11,6 +11,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
+import TauCeti.Analysis.InnerProductSpace.Dual
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
 /-!

@@ -8,12 +8,11 @@ Authors: The Tau Ceti contributors
 -- Unused declarations were removed and imports adjusted; see vendor/README.md.
 module
 
+public import TauCeti.AlgebraicTopology.Cohomology.Local.Linear
 public import TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Basic
 public import TauCeti.Topology.Category.TopPair.ContinuousLinearEquiv
 public import TauCeti.Topology.VectorBundle.EulerClass
 public import TauCeti.Topology.VectorBundle.Trivialization
-public import TauCeti.AlgebraicTopology.Cohomology.Local.Basic
-public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Linear
 
 /-!
 # Thom classes of trivial and trivializable bundles

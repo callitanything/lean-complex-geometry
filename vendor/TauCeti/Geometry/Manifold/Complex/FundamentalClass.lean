@@ -15,6 +15,7 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smoot
 public import TauCeti.Geometry.Manifold.Complex.Orientation
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 public import Mathlib.Analysis.Complex.UnitDisc.Basic
 public import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Analysis.SpecialFunctions.Sigmoid

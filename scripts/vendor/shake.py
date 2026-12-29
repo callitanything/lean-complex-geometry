@@ -16,6 +16,7 @@ complete procedure.
 """
 
 import argparse
+from collections import defaultdict
 import concurrent.futures as futures
 import graphlib
 import hashlib
@@ -38,8 +39,14 @@ SOURCES = CHECK / "sources"
 MATHLIB = LEAN / ".lake/packages/mathlib"
 # SHA-256 of the pinned sources that the roots reach, see Upstream.closure. It changes when a
 # root imports a library module that no root reached before.
-DIGEST = "3643161a41443d2ea265f842e1561ee813a4d318fca0b7a356622c0c22088110"
+DIGEST = "802416881d2096b0e93d6fb9ce080d7afc3da4682eb03625bc35bec93de2a561"
 DIAGNOSTICS = ["diagnostics=true", "diagnostics.threshold=0", "pp.fullNames=true"]
+# The pinned series lemma exceeds 24 million heartbeats with diagnostics.
+# Elaborate it normally. Refuse to emit it without a complete simp trace.
+UNTRACED = {
+    "TauCeti.Analysis.Sobolev.BesselPotential.Embedding": (
+        15, "TemperedDistribution.exists_toBesselPotentialSpace_eq_tsum_and_ae_tendsto"),
+}
 IMPORT = re.compile(r"^(public +)?(meta +)?import +(all +)?(\S+)[^\n]*\n", re.M)
 # Commands that only set up the context of later commands.
 CONTEXT = {"variable", "open", "universe", "section", "namespace", "end", "include", "omit",
@@ -190,9 +197,14 @@ class Analyzer:
         if not out.exists():
             tmp = out.with_suffix(".tmp")
             options = OPTIONS.get(module.split(".")[0], ["autoImplicit=false"])
+            if module in UNTRACED:
+                options = [*options, f"omitDiagnosticsAt={UNTRACED[module][0]}"]
             # Tracing all simp uses can exhaust budgets that suffice in the regular build.
             # Retry the analysis alone, preserving the upstream options for verification.
-            for extra in ([], ["synthInstance.maxHeartbeats=200000", "maxHeartbeats=2000000"]):
+            budgets = ([], ["synthInstance.maxHeartbeats=200000", "maxHeartbeats=2000000"],
+                       ["synthInstance.maxHeartbeats=400000", "maxHeartbeats=6000000"])
+            for extra in budgets:
+                tmp.unlink(missing_ok=True)
                 run = subprocess.run(
                     [self.exe, module, path, tmp, "-", *options, *DIAGNOSTICS, *extra],
                     cwd=path.parent, input=self.roots, text=True, capture_output=True,
@@ -200,7 +212,7 @@ class Analyzer:
                 if not run.returncode:
                     break
                 errors = json.loads(tmp.read_text(encoding="utf-8"))["errors"] if tmp.exists() else []
-                if extra or not any("maximum number of heartbeats" in msg for msg in errors):
+                if extra == budgets[-1] or not any("maximum number of heartbeats" in msg for msg in errors):
                     raise SystemExit(f"Analysis of {module} failed\n{run.stdout}{run.stderr}{errors[:3]}")
             tmp.rename(out)
         return Module(module, json.loads(out.read_text()), path.read_bytes())
@@ -210,6 +222,14 @@ class Module:
     def __init__(self, name, data, text):
         self.name, self.text = name, text
         self.commands, self.consts, self.external = data["commands"], data["consts"], data["external"]
+        self.untraced = data.get("untraced", [])
+        if name in UNTRACED:
+            i, theorem = UNTRACED[name]
+            if (self.untraced != [i] or i >= len(self.commands)
+                    or self.commands[i]["own"] != [theorem]):
+                raise SystemExit(f"Unexpected declaration for omitted diagnostics in {name}")
+        elif self.untraced:
+            raise SystemExit(f"Unexpected omission of diagnostics in {name}")
         self.owner = {n: i for i, c in enumerate(self.commands) for n in c["own"]}
 
     @staticmethod
@@ -269,12 +289,20 @@ class Closure:
                 self.load(pending)
                 self.stack += [("const", m, n) for m in sorted(pending) for n in sorted(pending[m])]
 
+    def command_indices(self):
+        """Group one snapshot of the live commands by module in a single pass."""
+        grouped = defaultdict(set)
+        for module, index in self.commands:
+            grouped[module].add(index)
+        return grouped
+
     def context(self):
         """Keep the commands that only affect other commands. True if this added something."""
         added = False
-        for name in sorted({m for m, _ in self.commands}):
+        by_module = self.command_indices()
+        for name in sorted(by_module):
             module = self.modules[name]
-            live = module_live(module, {i for m, i in self.commands if m == name})
+            live = module_live(module, by_module[name])
             for i in sorted(live):
                 if (name, i) in self.commands:
                     continue
@@ -381,6 +409,8 @@ def prune(module, kept):
     out, pos = [], 0
     for i, command in enumerate(commands):
         if i in kept or command["start"] == command["stop"]:
+            if i in module.untraced:
+                raise SystemExit(f"Cannot retain {command['own']} without diagnostics in {module.name}")
             continue
         start, stop = command["start"], command["stop"]
         # Line comments directly above a declaration belong to it.
@@ -425,6 +455,10 @@ def notice(name, text, original):
             ("whose values admit morphisms", "whose values have morphisms"),
         "TauCeti.LinearAlgebra.Dimension.Submodule":
             ("for `j ≤ l` admit a `k`-dimensional", "for `j ≤ l` have a `k`-dimensional"),
+        "TauCeti.Topology.MetricSpace.Thickening":
+            ("metric space admit pairwise", "metric space have pairwise"),
+        "TauCeti.Topology.Algebra.InfiniteSum.Real":
+            ("space admit positive weights", "space have positive weights"),
         "TauCeti.Topology.MetricSpace.Lebesgue":
             ("its points admit a common", "its points have a common"),
         "TauCeti.Geometry.Manifold.Morse.Exhaustion":
@@ -595,7 +629,8 @@ def main():
     for module, name in sorted(closure.unresolved):
         print(f"warning: no command found for {name} in {module}", file=sys.stderr)
 
-    kept = {m for m, _ in closure.commands if is_lib(m)}
+    by_module = closure.command_indices()
+    kept = {m for m in by_module if is_lib(m)}
     # Modules that the roots import must exist even if nothing in them is used.
     shells = {d for r in ROOTS for d, *_ in graph.of(r) if is_lib(d)} | keep["module"]
     shells -= kept
@@ -606,7 +641,7 @@ def main():
     outputs = {}
     for name in sorted(kept):
         module = closure.modules[name]
-        indices = {i for m, i in closure.commands if m == name}
+        indices = by_module[name]
         text, added = rewrite_imports(prune(module, indices).decode(), name, kept, graph)
         outputs[name] = notice(name, text, module.text.decode())
         row = stats[name.split(".")[0]]

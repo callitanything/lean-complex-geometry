@@ -18,6 +18,7 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cross
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 import TauCeti.CategoryTheory.GradedObject.Monoidal
 public import Mathlib.Topology.Instances.Real.Lemmas
+public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 import Mathlib.LinearAlgebra.Trace
 import TauCeti.Geometry.Manifold.ModelTransport.Finrank
 

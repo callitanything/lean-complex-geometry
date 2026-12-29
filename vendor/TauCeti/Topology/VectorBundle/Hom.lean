@@ -123,7 +123,65 @@ variable {𝕜 M B B' B'' F F' F'' : Type*} [NontriviallyNormedField 𝕜] [Topo
   [FiberBundle F'' U] [VectorBundle 𝕜 F'' U]
   {b₁ : M → B} {b₂ : M → B'} {b₃ : M → B''} {s : Set M} {m₀ : M}
 
+/-- If two families of fibre maps are continuous within `s` at `m₀` in coordinates, so is their
+composite, provided the intermediate base map is continuous within `s` at `m₀`. -/
+theorem ContinuousWithinAt.inCoordinates_clm_comp {ψ : ∀ m, W (b₂ m) →L[𝕜] U (b₃ m)}
+    {ϕ : ∀ m, V (b₁ m) →L[𝕜] W (b₂ m)}
+    (hψ : ContinuousWithinAt
+      (fun m ↦ inCoordinates F' W F'' U (b₂ m₀) (b₂ m) (b₃ m₀) (b₃ m) (ψ m)) s m₀)
+    (hϕ : ContinuousWithinAt
+      (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) s m₀)
+    (hb₂ : ContinuousWithinAt b₂ s m₀) :
+    ContinuousWithinAt (fun m ↦
+      inCoordinates F V F'' U (b₁ m₀) (b₁ m) (b₃ m₀) (b₃ m) ((ψ m).comp (ϕ m))) s m₀ := by
+  have h₂ := mem_baseSet_trivializationAt F' W (b₂ m₀)
+  refine (hψ.clm_comp hϕ).congr_of_eventuallyEq ?_ (inCoordinates_comp _ _ h₂)
+  filter_upwards [hb₂.preimage_mem_nhdsWithin
+    ((trivializationAt F' W (b₂ m₀)).open_baseSet.mem_nhds h₂)] with m hm
+  exact inCoordinates_comp _ _ hm
+
+/-- If two families of fibre maps are continuous at `m₀` in coordinates, so is their composite,
+provided the intermediate base map is continuous at `m₀`. -/
+theorem ContinuousAt.inCoordinates_clm_comp {ψ : ∀ m, W (b₂ m) →L[𝕜] U (b₃ m)}
+    {ϕ : ∀ m, V (b₁ m) →L[𝕜] W (b₂ m)}
+    (hψ : ContinuousAt
+      (fun m ↦ inCoordinates F' W F'' U (b₂ m₀) (b₂ m) (b₃ m₀) (b₃ m) (ψ m)) m₀)
+    (hϕ : ContinuousAt (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) m₀)
+    (hb₂ : ContinuousAt b₂ m₀) :
+    ContinuousAt (fun m ↦
+      inCoordinates F V F'' U (b₁ m₀) (b₁ m) (b₃ m₀) (b₃ m) ((ψ m).comp (ϕ m))) m₀ := by
+  rw [← continuousWithinAt_univ] at hψ hϕ hb₂ ⊢
+  exact hψ.inCoordinates_clm_comp hϕ hb₂
+
 variable [CompleteSpace F] {ϕ : ∀ m, V (b₁ m) →L[𝕜] W (b₂ m)}
+
+/-- Along a family of fibre maps continuous within `s` at `m₀` in coordinates and invertible at
+`m₀`, the fibre maps at nearby points of `s` are invertible, provided both base maps are
+continuous within `s` at `m₀`. -/
+theorem ContinuousWithinAt.eventually_isInvertible_of_inCoordinates
+    (hϕ : ContinuousWithinAt
+      (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) s m₀)
+    (hb₁ : ContinuousWithinAt b₁ s m₀) (hb₂ : ContinuousWithinAt b₂ s m₀)
+    (hm₀ : (ϕ m₀).IsInvertible) :
+    ∀ᶠ m in 𝓝[s] m₀, (ϕ m).IsInvertible := by
+  have h₁ := mem_baseSet_trivializationAt F V (b₁ m₀)
+  have h₂ := mem_baseSet_trivializationAt F' W (b₂ m₀)
+  -- Invertibility is an open condition on the coordinate expression centred at `m₀`.
+  have hinv := ((isInvertible_inCoordinates_iff h₁ h₂).2 hm₀).eventually_nhds
+  filter_upwards [hϕ.eventually hinv,
+    hb₁.preimage_mem_nhdsWithin ((trivializationAt F V (b₁ m₀)).open_baseSet.mem_nhds h₁),
+    hb₂.preimage_mem_nhdsWithin ((trivializationAt F' W (b₂ m₀)).open_baseSet.mem_nhds h₂)]
+    with m hm hm₁ hm₂
+  exact (isInvertible_inCoordinates_iff hm₁ hm₂).1 hm
+
+/-- Along a family of fibre maps continuous at `m₀` in coordinates and invertible at `m₀`, the
+fibre maps at nearby points are invertible, provided both base maps are continuous at `m₀`. -/
+theorem ContinuousAt.eventually_isInvertible_of_inCoordinates
+    (hϕ : ContinuousAt (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) m₀)
+    (hb₁ : ContinuousAt b₁ m₀) (hb₂ : ContinuousAt b₂ m₀) (hm₀ : (ϕ m₀).IsInvertible) :
+    ∀ᶠ m in 𝓝 m₀, (ϕ m).IsInvertible := by
+  rw [← continuousWithinAt_univ] at hϕ hb₁ hb₂
+  simpa only [nhdsWithin_univ] using hϕ.eventually_isInvertible_of_inCoordinates hb₁ hb₂ hm₀
 
 /-- Inversion preserves continuity within `s` at `m₀` in coordinates of a family of fibre maps
 invertible at `m₀`. No continuity of the base maps is needed. Only the model source must be
@@ -143,6 +201,16 @@ theorem ContinuousWithinAt.inCoordinates_clm_inverse
     (f := fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) hϕ)
     |>.congr_of_eventuallyEq (.of_forall fun m ↦ inCoordinates_inverse (ϕ m))
       (inCoordinates_inverse (ϕ m₀))
+
+/-- Inversion preserves continuity at `m₀` in coordinates of a family of fibre maps invertible at
+`m₀`. No continuity of the base maps is needed. Only the model source must be complete. -/
+theorem ContinuousAt.inCoordinates_clm_inverse
+    (hϕ : ContinuousAt (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) m₀)
+    (hm₀ : (ϕ m₀).IsInvertible) :
+    ContinuousAt
+      (fun m ↦ inCoordinates F' W F V (b₂ m₀) (b₂ m) (b₁ m₀) (b₁ m) (ϕ m).inverse) m₀ := by
+  rw [← continuousWithinAt_univ] at hϕ ⊢
+  exact hϕ.inCoordinates_clm_inverse hm₀
 
 end OfInCoordinates
 

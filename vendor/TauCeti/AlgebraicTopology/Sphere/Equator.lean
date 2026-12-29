@@ -11,13 +11,11 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Topology.Homotopy.Equiv
+public import TauCeti.AlgebraicTopology.Sphere.CubeQuotient
 public import TauCeti.AlgebraicTopology.Sphere.Zero
 public import TauCeti.Analysis.Normed.Module.Ball
 public import TauCeti.Analysis.Normed.Module.Normalize
-public import Mathlib.Topology.Homotopy.Product
-public import TauCeti.AlgebraicTopology.Disk
-public import TauCeti.Topology.Homotopy.Homotopic.Rel
-public import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+public import TauCeti.LinearAlgebra.Dimension.FinrankOne
 
 /-!
 # The equator of a unit sphere

@@ -18,15 +18,14 @@ import Mathlib.Topology.Sets.Opens
 import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.Cutoff
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import TauCeti.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Basic.Real.Sign
 
 /-!
 # Smooth cutoffs for compact subsets
@@ -174,6 +173,85 @@ theorem _root_.IsCompact.exists_contDiff_cutoff [NormedSpace ℝ E] [FiniteDimen
     exact hf_range x
   exact ⟨ψ, hψ_smooth, hψ_range, hψ_eq_one_nhds, hψ_compact, hψ_tsupp⟩
 
+/-- A compact set contained in an open set admits a smooth cutoff that is eventually equal to one
+near every point of the compact set: the form of `IsCompact.exists_contDiff_cutoff` that is used
+pointwise.
+
+The cutoff takes values in `[0, 1]`, has compact support, and its topological support is contained
+in the prescribed open set. -/
+theorem _root_.IsCompact.exists_contDiff_cutoff_eventuallyEq_one [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {K U : Set E} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
+    ∃ ψ : E → ℝ,
+      ContDiff ℝ ∞ ψ ∧ range ψ ⊆ Icc 0 1 ∧
+        (∀ x ∈ K, ∀ᶠ y in 𝓝 x, ψ y = 1) ∧ HasCompactSupport ψ ∧ tsupport ψ ⊆ U := by
+  obtain ⟨ψ, hψ, hr, h1, hc, hs⟩ := hK.exists_contDiff_cutoff hU hKU
+  exact ⟨ψ, hψ, hr, fun x hx => mem_interior_iff_mem_nhds.1 (h1 hx), hc, hs⟩
+
+/-- **A cutoff seen through a continuous map.** For a compactly supported `φ` on `X` and a
+continuous `κ : X → E`, there is a smooth compactly supported `θ` on `E` with `θ ∘ κ = 1` near
+every point of the support of `φ`: a function on `E` that is composed with `κ` and multiplied by
+`φ` may be cut off by `θ`. -/
+theorem _root_.HasCompactSupport.exists_contDiff_eventually_comp_eq_one [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {X α : Type*} [TopologicalSpace X] [Zero α] {φ : X → α}
+    (hφ : HasCompactSupport φ) {κ : X → E} (hκ : Continuous κ) :
+    ∃ θ : E → ℝ, ContDiff ℝ ∞ θ ∧ HasCompactSupport θ ∧
+      ∀ x ∈ tsupport φ, ∀ᶠ x' in 𝓝 x, θ (κ x') = 1 := by
+  obtain ⟨θ, hθ, -, hθ1, hθc, -⟩ :=
+    (hφ.isCompact.image hκ).exists_contDiff_cutoff_eventuallyEq_one isOpen_univ (subset_univ _)
+  exact ⟨θ, hθ, hθc, fun x hx ↦ (hκ.tendsto x).eventually (hθ1 _ (mem_image_of_mem κ hx))⟩
+
+/-- **A finite smooth partition of unity on a compact set.** A compact subset `K` of a
+finite-dimensional real normed space covered by open sets `U i` carries smooth, compactly
+supported, nonnegative functions `χ i`, subordinate to the cover (`tsupport (χ i) ⊆ U i`), and a
+finite set `s` of indices such that `∑ i ∈ s, χ i` is at most one everywhere and equal to one on
+`K`. -/
+theorem _root_.IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {ι : Type*} {K : Set E} {U : ι → Set E} (hK : IsCompact K)
+    (hU : ∀ i, IsOpen (U i)) (hKU : K ⊆ ⋃ i, U i) :
+    ∃ (s : Finset ι) (χ : ι → E → ℝ),
+      (∀ i, ContDiff ℝ ∞ (χ i) ∧ HasCompactSupport (χ i) ∧ tsupport (χ i) ⊆ U i) ∧
+      (∀ i x, 0 ≤ χ i x) ∧ (∀ x, ∑ i ∈ s, χ i x ≤ 1) ∧ ∀ x ∈ K, ∑ i ∈ s, χ i x = 1 := by
+  classical
+  -- Shrink the cover into a ball around `K`, so that the functions have compact support.
+  obtain ⟨r, hr⟩ := hK.isBounded.subset_ball (0 : E)
+  obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate (modelWithCornersSelf ℝ E)
+    hK.isClosed (fun i => U i ∩ Metric.ball 0 r) (fun i => (hU i).inter Metric.isOpen_ball)
+    fun x hx => mem_iUnion.2 ((mem_iUnion.1 (hKU hx)).imp fun _ hi => ⟨hi, hr hx⟩)
+  have hfin := ρ.locallyFinite.finite_nonempty_inter_compact hK
+  refine ⟨hfin.toFinset, fun i => ρ i, fun i => ⟨(ρ i).contMDiff.contDiff, ?_,
+    (hρ i).trans inter_subset_left⟩, ρ.nonneg, fun x => ?_, fun x hx => ?_⟩
+  · exact (isCompact_closedBall 0 r).of_isClosed_subset (isClosed_tsupport _)
+      ((hρ i).trans (inter_subset_right.trans Metric.ball_subset_closedBall))
+  · calc ∑ i ∈ hfin.toFinset, ρ i x ≤ ∑ i ∈ hfin.toFinset ∪ ρ.finsupport x, ρ i x :=
+          Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left
+            fun i _ _ => ρ.nonneg i x
+      _ = ∑ᶠ i, ρ i x := (finsum_eq_sum_of_support_subset _ <| by
+          rw [← ρ.coe_finsupport]
+          exact Finset.coe_subset.2 Finset.subset_union_right).symm
+      _ ≤ 1 := ρ.sum_le_one x
+  · refine ρ.toPartitionOfUnity.sum_finsupport' hx fun i hi => ?_
+    rw [PartitionOfUnity.mem_finsupport] at hi
+    exact hfin.mem_toFinset.2 ⟨x, hi, hx⟩
+
+/-- A bilinear product is globally `C^k` when both factors are locally `C^k` on an open set
+containing the topological support of the second factor. The first factor is unrestricted
+outside that open set. -/
+theorem _root_.ContinuousLinearMap.contDiff_of_tsupport_subset_right {𝕜 A B G : Type*}
+    [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
+    [NormedAddCommGroup A] [NormedSpace 𝕜 A] [NormedAddCommGroup B] [NormedSpace 𝕜 B]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] {k : WithTop ℕ∞}
+    (L : A →L[𝕜] B →L[𝕜] G) {f : E → A} {g : E → B} {s : Set E}
+    (hf : ContDiffOn 𝕜 k f s) (hg : ContDiffOn 𝕜 k g s) (hs : IsOpen s)
+    (hgs : tsupport g ⊆ s) : ContDiff 𝕜 k (fun x => L (f x) (g x)) := by
+  refine contDiff_iff_contDiffAt.2 fun x => ?_
+  by_cases hx : x ∈ s
+  · exact L.isBoundedBilinearMap.contDiff.contDiffAt.comp x
+      ((hf.contDiffAt (hs.mem_nhds hx)).prodMk (hg.contDiffAt (hs.mem_nhds hx)))
+  · have h0 : (fun x => L (f x) (g x)) =ᶠ[𝓝 x] 0 := by
+      filter_upwards [notMem_tsupport_iff_eventuallyEq.1 fun h => hx (hgs h)] with y hy
+      simp [hy]
+    exact contDiffAt_const.congr_of_eventuallyEq h0
+
 /-- A product `ψ • g` is `C^k` on the whole space when `ψ` and `g` are `C^k` on an open set `s`
 containing the topological support of `ψ`: this is how a cutoff `ψ` globalizes a function given
 on `s`. -/
@@ -185,11 +263,69 @@ theorem _root_.ContDiffOn.contDiff_smul_of_tsupport_subset {𝕜 F : Type*}
   contDiffOn_univ.1 <| TauCeti.contDiffOn_smul_of_tsupport_subset hψ
     (hg.mono Set.inter_subset_right) hs hψs
 
+/-- A function `C^k` on `U ×ˢ univ`, for an open set `U`, agrees with a function `C^k` on the
+whole product at every point `(y, η)` with `y` near a compact set `K ⊆ U`, for all `η`. The
+function on the whole product keeps every period of `f` in `η`. -/
+theorem _root_.ContDiffOn.exists_contDiff_eventually_eq_prod_univ [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {G F : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ∞} {f : E × G → F} {K U : Set E}
+    (hf : ContDiffOn ℝ k f (U ×ˢ univ)) (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
+    ∃ g : E × G → F, ContDiff ℝ k g ∧ (∀ x ∈ K, ∀ᶠ y in 𝓝 x, ∀ η, g (y, η) = f (y, η)) ∧
+      ∀ T : G, (∀ y, Function.Periodic (fun η => f (y, η)) T) →
+        ∀ y, Function.Periodic (fun η => g (y, η)) T := by
+  obtain ⟨ψ, hψ, -, hψone, -, hψU⟩ := hK.exists_contDiff_cutoff_eventuallyEq_one hU hKU
+  have hψU' : tsupport (fun p : E × G => ψ p.1) ⊆ U ×ˢ univ :=
+    (tsupport_comp_subset_preimage ψ continuous_fst).trans fun _ hx => ⟨hψU hx, mem_univ _⟩
+  refine ⟨fun p => ψ p.1 • f p, hf.contDiff_smul_of_tsupport_subset (hU.prod isOpen_univ)
+    ((hψ.of_le (by simp)).comp contDiff_fst).contDiffOn hψU', fun x hx => ?_,
+    fun T hT y η => congrArg (ψ y • ·) (hT y η)⟩
+  filter_upwards [hψone x hx] with y hy η
+  rw [hy, one_smul]
+
 section ScaledCutoff
 
 open Metric
 
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- **Cutoff functions.** There is `C ≥ 0`, depending only on `E`, such that for every `c` and
+`r > 0` there is a smooth function `ρ : E → ℝ` with values in `[0, 1]`, equal to `1` on the closed
+ball of radius `r` about `c` and to `0` off the closed ball of radius `2 r`, whose derivative has
+norm at most `C * r⁻¹`, is continuous, and vanishes off the closed ball of radius `2 r`. -/
+theorem exists_cutoff_fderiv_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (c : E) (r : ℝ), 0 < r → ∃ (ρ : E → ℝ) (ρ' : E → E →L[ℝ] ℝ),
+      (∀ n : ℕ∞, ContDiff ℝ n ρ) ∧ (∀ x, 0 ≤ ρ x ∧ ρ x ≤ 1) ∧ (∀ x ∈ closedBall c r, ρ x = 1) ∧
+      (∀ x, 2 * r < dist x c → ρ x = 0) ∧ (∀ x, HasFDerivAt ρ (ρ' x) x) ∧
+      (∀ x, ‖ρ' x‖ ≤ C * r⁻¹) ∧ Continuous ρ' ∧ ∀ x, 2 * r < dist x c → ρ' x = 0 := by
+  let β : ContDiffBump (0 : E) := ⟨1, 2, one_pos, one_lt_two⟩
+  have hβ : Continuous (fderiv ℝ β) := (β.contDiff (n := 1)).continuous_fderiv one_ne_zero
+  obtain ⟨C, hC⟩ := hβ.bounded_above_of_compact_support (β.hasCompactSupport.fderiv (𝕜 := ℝ))
+  have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0)
+  refine ⟨C, hC0, fun c r hr ↦ ?_⟩
+  have hnorm (x : E) : ‖r⁻¹ • (x - c)‖ = r⁻¹ * dist x c := by
+    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hr.le), dist_eq_norm]
+  refine ⟨fun x ↦ β (r⁻¹ • (x - c)), fun x ↦
+    (fderiv ℝ β (r⁻¹ • (x - c))).comp (r⁻¹ • ContinuousLinearMap.id ℝ E), fun n ↦
+    β.contDiff.comp (contDiff_const.smul (contDiff_id.sub contDiff_const)),
+    fun x ↦ ⟨β.nonneg, β.le_one⟩, fun x hx ↦ ?_, fun x hx ↦ ?_, fun x ↦ ?_, fun x ↦ ?_,
+    (hβ.comp (continuous_const.smul (continuous_id.sub continuous_const))).clm_comp
+      continuous_const, fun x hx ↦ ?_⟩
+  · refine β.one_of_mem_closedBall ?_
+    rw [mem_closedBall, dist_zero_right, hnorm]
+    exact (inv_mul_le_one₀ hr).2 (mem_closedBall.1 hx)
+  · refine β.zero_of_le_dist ?_
+    rw [dist_zero_right, hnorm]
+    exact (le_inv_mul_iff₀ hr).2 (by simp only [β]; linarith)
+  · exact ((β.contDiff (n := 1)).differentiable one_ne_zero _).hasFDerivAt.comp x
+      (((hasFDerivAt_id x).sub_const c).const_smul r⁻¹)
+  · refine (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul (hC _) ?_ (norm_nonneg _) hC0)
+    refine (norm_smul_le r⁻¹ (ContinuousLinearMap.id ℝ E)).trans ?_
+    rw [Real.norm_of_nonneg (inv_nonneg.2 hr.le)]
+    exact mul_le_of_le_one_right (inv_nonneg.2 hr.le) ContinuousLinearMap.norm_id_le
+  · dsimp only
+    rw [fderiv_of_notMem_tsupport, ContinuousLinearMap.zero_comp]
+    rw [β.tsupport_eq, mem_closedBall, dist_zero_right, hnorm, not_le, lt_inv_mul_iff₀' hr]
+    exact hx
 
 end ScaledCutoff
 

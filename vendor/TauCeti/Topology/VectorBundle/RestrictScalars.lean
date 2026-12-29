@@ -75,6 +75,13 @@ theorem scalarTowerFiberRestrictScalars (x : B) : IsScalarTower 𝕜 𝕜' (Z.Fi
 
 attribute [local instance] scalarTowerFiberRestrictScalars
 
+/-- The vector bundle obtained from a core by restricting scalars has its original fibres and
+atlas. -/
+theorem vectorBundleRestrictScalars : VectorBundle 𝕜 F Z.Fiber :=
+  VectorBundle.restrictScalars 𝕜 𝕜' F Z.Fiber
+
+attribute [local instance low] vectorBundleRestrictScalars
+
 end VectorBundleCore
 
 end

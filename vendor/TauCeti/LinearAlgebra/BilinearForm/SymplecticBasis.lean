@@ -16,6 +16,7 @@ public import Mathlib.LinearAlgebra.SymplecticGroup
 import TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Dimension.Basis
+import TauCeti.LinearAlgebra.Matrix.BilinearForm
 
 /-!
 # Symplectic bases of nondegenerate alternating forms

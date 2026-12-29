@@ -210,6 +210,14 @@ lemma singularPrismX_zero : singularPrismX R X 0 = 0 := by
   ext σ
   simp
 
+/-- The prism operator is natural in the space. -/
+@[reassoc]
+lemma singularPrismX_naturality {Y : TopCat.{w}} (f : X ⟶ Y) (n : ℕ) :
+    (SSet.chainComplexMap (TopCat.toSSet.map f) R).f n ≫ singularPrismX R Y n =
+      singularPrismX R X n ≫ (SSet.chainComplexMap (TopCat.toSSet.map f) R).f (n + 1) := by
+  ext σ
+  simp [SSet.ι_chainComplexMap_f_assoc, singularChain_comp_map]
+
 /-- The chain homotopy formula for the singular prism operator in positive degrees:
 `∂ P + P ∂ = 1 - S`. -/
 lemma singularPrismX_boundary_add_boundary_singularPrismX (n : ℕ) :

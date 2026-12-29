@@ -18,6 +18,11 @@ and of the file itself are listed.
 import Lean
 open Lean Elab
 
+/-- Search the prefixes of the module, as in Name.isPrefixOf, once for the whole root set. -/
+private def hasRoot (roots : NameSet) : Name → Bool
+  | .anonymous => roots.contains .anonymous
+  | n@(.num p _) | n@(.str p _) => roots.contains n || hasRoot roots p
+
 /-- Names of constants and declarations that an info tree mentions. -/
 partial def treeRefs (t : InfoTree) (acc : NameSet) : NameSet :=
   match t with
@@ -61,6 +66,9 @@ def diagNames (msg : String) : Array String := Id.run do
 def jnames (ns : Array Name) : Json :=
   .arr ((ns.map (·.toString (escape := false))).qsort (· < ·) |>.map Json.str)
 
+private def setScopeOptions (cs : Command.State) (opts : Options) : Command.State :=
+  { cs with scopes := { cs.scopes.head! with opts } :: cs.scopes.tail }
+
 unsafe def main (args : List String) : IO UInt32 := do
   let modStr :: file :: out :: roots :: optArgs := args | throw <| .userError "bad arguments"
   let mod := modStr.toName
@@ -68,7 +76,7 @@ unsafe def main (args : List String) : IO UInt32 := do
   let names := rootNames.trimAscii.toString.splitOn ","
   if names.any String.isEmpty then
     throw <| .userError "empty module name in library roots"
-  let roots := names.map String.toName
+  let roots : NameSet := names.foldl (fun acc n => acc.insert n.toName) {}
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let input ← IO.FS.readFile file
@@ -76,8 +84,12 @@ unsafe def main (args : List String) : IO UInt32 := do
   let (headerStx, pstate, msgs) ← Parser.parseHeader ictx
   let header : HeaderSyntax := ⟨headerStx⟩
   let mut opts : Options := ({} : Options).insert `Elab.async (.ofBool false)
+  let mut omitDiagnosticsAt : Option Nat := none
   for a in optArgs do
     let [k, v] := a.splitOn "=" | throw <| .userError s!"bad option {a}"
+    if k == "omitDiagnosticsAt" then
+      omitDiagnosticsAt := some v.toNat!
+      continue
     opts := opts.insert k.toName <| match v with
       | "true" => .ofBool true
       | "false" => .ofBool false
@@ -85,7 +97,7 @@ unsafe def main (args : List String) : IO UInt32 := do
   let (env, msgs) ← processHeaderCore header.startPos header.imports header.isModule opts msgs ictx
     (leakEnv := true) (mainModule := mod)
   let modNames := env.header.moduleNames
-  let isLibMod (m : Name) : Bool := roots.any (·.isPrefixOf m)
+  let isLibMod := hasRoot roots
   let ownPrefix (e : Environment) (n : Name) : Bool :=
     (e.getModuleIdxFor? n).isNone && ((e.setExporting false).find? n).isSome
   let relevant (e : Environment) (n : Name) : Bool :=
@@ -101,12 +113,24 @@ unsafe def main (args : List String) : IO UInt32 := do
   let mut external : NameMap Name := {}
   let mut done := false
   let mut errors : Array String := #[]
+  let mut untraced : Array Nat := #[]
   while !done do
     let before := st.commandState.scopes.length
+    -- Elaborate the entire source. The pruner must reject any output that
+    -- would retain a declaration with an incomplete simplifier trace.
+    let saved := st.commandState.scopes.head!.opts
+    let omitTrace := omitDiagnosticsAt == some cmds.size
+    if omitTrace then
+      st := { st with commandState := setScopeOptions st.commandState (saved.setBool `diagnostics false) }
     let (d, st') ← ((Frontend.processCommand).run { inputCtx := ictx }).run st
     done := d
-    let cs := st'.commandState
+    let mut cs := st'.commandState
     let stx := st'.commands.back!
+    if omitTrace then
+      unless stx.getKind == `Lean.Parser.Command.declaration && cs.scopes.length == before do
+        throw <| .userError "expected a single declaration for omitDiagnosticsAt"
+      untraced := untraced.push cmds.size
+      cs := setScopeOptions cs saved
     let e := cs.env.setExporting false
     -- constants introduced by the command
     let mut own : Array Name := #[]
@@ -162,5 +186,6 @@ unsafe def main (args : List String) : IO UInt32 := do
   let ext := external.toList.map fun (n, m) => (n.toString (escape := false), Json.str m.toString)
   IO.FS.writeFile out <| (json%
     { module : $modStr, isModule : $(header.isModule), imports : $imports, commands : $cmds,
-      errors : $errors, consts : $(Json.mkObj consts.toList), external : $(Json.mkObj ext) }).compress
+      untraced : $untraced, errors : $errors, consts : $(Json.mkObj consts.toList),
+      external : $(Json.mkObj ext) }).compress
   return if errors.isEmpty then 0 else 1

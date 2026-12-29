@@ -22,9 +22,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
-import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 
 /-!
 # Differentiating along a curve in a manifold
@@ -202,6 +202,16 @@ junk value `0`. -/
 def curveVelocityWithin (γ : 𝕜 → M) (s : Set 𝕜) (t : 𝕜) : TangentSpace I (γ t) :=
   mfderivWithin 𝓘(𝕜, 𝕜) I γ s t (1 : 𝕜)
 
+variable (I) in
+/-- The velocity of the curve `γ` at the parameter `t`, with unrestricted derivative.  This is the
+`s = Set.univ` case of `TauCeti.Manifold.curveVelocityWithin`. -/
+def curveVelocity (γ : 𝕜 → M) (t : 𝕜) : TangentSpace I (γ t) :=
+  curveVelocityWithin I γ Set.univ t
+
+@[simp]
+theorem curveVelocityWithin_univ : curveVelocityWithin I γ Set.univ = curveVelocity I γ :=
+  (rfl)
+
 /-- The velocity within `s` is the derivative within `s` evaluated at the unit tangent vector.
 This restates the definition, whose body is not exposed across the module boundary. -/
 theorem curveVelocityWithin_apply :
@@ -222,6 +232,11 @@ theorem curveVelocityWithin_eq_zero_of_not_uniqueDiffWithinAt
     · exact mfderivWithin_zero_of_not_mdifferentiableWithinAt hγ
   rw [curveVelocityWithin_apply, h]
   exact zero_apply _
+
+/-- The unrestricted velocity is the unrestricted derivative evaluated at the unit tangent
+vector. -/
+theorem curveVelocity_apply : curveVelocity I γ t = mfderiv 𝓘(𝕜, 𝕜) I γ t (1 : 𝕜) := by
+  rw [← curveVelocityWithin_univ, curveVelocityWithin_apply, mfderivWithin_univ]
 
 /-- The velocity of the image of a curve under a differentiable map is the differential of the
 map applied to the velocity of the curve. The derivative within the parameter set is uniquely
@@ -251,6 +266,11 @@ theorem hasMFDerivWithinAt_curveVelocityWithin (hγ : MDifferentiableWithinAt �
     HasMFDerivWithinAt 𝓘(𝕜, 𝕜) I γ s t
       ((1 : 𝕜 →L[𝕜] 𝕜).smulRight (curveVelocityWithin I γ s t)) :=
   hγ.hasMFDerivWithinAt.congr_mfderiv (mfderivWithin_eq_smulRight_curveVelocityWithin γ s t)
+
+/-- The unrestricted case of `TauCeti.Manifold.hasMFDerivWithinAt_curveVelocityWithin`. -/
+theorem hasMFDerivAt_curveVelocity (hγ : MDifferentiableAt 𝓘(𝕜, 𝕜) I γ t) :
+    HasMFDerivAt 𝓘(𝕜, 𝕜) I γ t ((1 : 𝕜 →L[𝕜] 𝕜).smulRight (curveVelocity I γ t)) :=
+  hasMFDerivWithinAt_univ.mp (hasMFDerivWithinAt_curveVelocityWithin hγ.mdifferentiableWithinAt)
 
 /-- A velocity witnessed by a `HasMFDerivWithinAt` statement is *the* velocity, as soon as the
 derivative within the parameter set is unique. -/

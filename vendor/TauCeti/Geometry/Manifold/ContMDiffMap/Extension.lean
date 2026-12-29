@@ -88,6 +88,20 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {n : ℕ∞}
 
+/-- **A smooth germ is the germ of a global smooth map.** A vector-valued function that is `C^n`
+on a neighbourhood of a point agrees near that point with a globally `C^n` map, namely its
+product with a smooth bump function supported in that neighbourhood. -/
+theorem ContMDiffOn.exists_contMDiffMap_eventuallyEq {U : Set M} {g : M → F} {x : M}
+    (hg : ContMDiffOn I 𝓘(ℝ, F) n g U) (hU : U ∈ 𝓝 x) :
+    ∃ G : C^n⟮I, M; 𝓘(ℝ, F), F⟯, (G : M → F) =ᶠ[𝓝 x] g := by
+  have hU' : interior U ∈ 𝓝 x := interior_mem_nhds.mpr hU
+  obtain ⟨β, hβ, -⟩ := (SmoothBumpFunction.nhds_basis_support (I := I) hU').mem_iff.mp hU'
+  refine ⟨⟨fun y ↦ β y • g y, contMDiff_of_tsupport fun y hy ↦ ?_⟩, ?_⟩
+  · exact β.contMDiffAt.of_le (mod_cast le_top) |>.smul <| hg.contMDiffAt <|
+      mem_interior_iff_mem_nhds.mp <| hβ <| tsupport_smul_subset_left _ _ hy
+  · filter_upwards [β.eventuallyEq_one] with y hy
+    simp [hy]
+
 /-- **Smooth cutoffs.** A closed set inside an open set of a Hausdorff sigma-compact manifold has
 a smooth cutoff with values in `[0, 1]`, topological support in the open set, and equal to one
 exactly on the closed set. -/

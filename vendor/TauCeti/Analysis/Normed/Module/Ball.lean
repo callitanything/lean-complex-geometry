@@ -180,6 +180,22 @@ section Normalization
 
 variable {E : Type*} [Norm E] [SMul ℝ E] [NormSMulClass ℝ E]
 
+/-- Scaling a vector by the inverse of a nonnegative real divides its norm by that real. -/
+theorem norm_inv_smul_of_nonneg {z : E} {R : ℝ} (hR : 0 ≤ R) : ‖R⁻¹ • z‖ = ‖z‖ / R := by
+  rw [norm_smul, norm_inv, Real.norm_of_nonneg hR, inv_mul_eq_div]
+
+/-- Rescaling by the inverse of a positive real `R` turns an upper bound `‖z‖ ≤ R * r` into
+`‖R⁻¹ • z‖ ≤ r`. -/
+theorem norm_inv_smul_le_iff {z : E} {R r : ℝ} (hR : 0 < R) :
+    ‖R⁻¹ • z‖ ≤ r ↔ ‖z‖ ≤ R * r := by
+  rw [norm_inv_smul_of_nonneg hR.le, div_le_iff₀ hR, mul_comm]
+
+/-- Rescaling by the inverse of a positive real `R` turns a lower bound `R * r ≤ ‖z‖` into
+`r ≤ ‖R⁻¹ • z‖`. -/
+theorem le_norm_inv_smul_iff {z : E} {R r : ℝ} (hR : 0 < R) :
+    r ≤ ‖R⁻¹ • z‖ ↔ R * r ≤ ‖z‖ := by
+  rw [norm_inv_smul_of_nonneg hR.le, le_div_iff₀ hR, mul_comm]
+
 end Normalization
 
 section Rescaling
@@ -187,6 +203,20 @@ section Rescaling
 open Metric
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- For `0 < ε`, the rescaled point `ε⁻¹ • (z - y)` lies in `closedBall 0 R` exactly when `z` lies
+in `closedBall y (ε * R)`. -/
+theorem inv_smul_sub_mem_closedBall_zero_iff {ε : ℝ} (hε : 0 < ε) {R : ℝ} {y z : E} :
+    ε⁻¹ • (z - y) ∈ closedBall (0 : E) R ↔ z ∈ closedBall y (ε * R) := by
+  simp [norm_smul, abs_of_pos hε, dist_eq_norm, inv_mul_le_iff₀ hε]
+
+/-- Rescaling a function supported in `closedBall 0 r` to `z ↦ χ (ε⁻¹ • (z - y))` gives a
+function supported in `closedBall y (ε * r)`. -/
+theorem tsupport_comp_inv_smul_sub_subset_closedBall {α : Type*} [Zero α] {χ : E → α} {r : ℝ}
+    (hχs : tsupport χ ⊆ closedBall 0 r) {ε : ℝ} (hε : 0 < ε) (y : E) :
+    tsupport (fun z ↦ χ (ε⁻¹ • (z - y))) ⊆ closedBall y (ε * r) := fun z hz ↦
+  (inv_smul_sub_mem_closedBall_zero_iff hε).1
+    (hχs (tsupport_comp_subset_preimage χ (f := fun z ↦ ε⁻¹ • (z - y)) (by fun_prop) hz))
 
 end Rescaling
 
@@ -230,6 +260,18 @@ end DisjointBall
 section JapaneseBracket
 
 variable {E : Type*} [SeminormedAddCommGroup E]
+
+/-- A set on which the Japanese bracket is bounded, `1 + ‖ξ‖ ^ 2 ≤ b R ^ 2` with `R ≥ 0`, lies in
+the closed ball of radius `√b R` about zero. -/
+theorem subset_closedBall_of_one_add_norm_sq_le {s : Set E} {b R : ℝ} (hR : 0 ≤ R)
+    (hs : ∀ ξ ∈ s, 1 + ‖ξ‖ ^ 2 ≤ b * R ^ 2) : s ⊆ Metric.closedBall 0 (√b * R) := fun ξ hξ ↦ by
+  have h := hs ξ hξ
+  have hb : 0 ≤ b := by
+    by_contra hb
+    nlinarith [sq_nonneg R, sq_nonneg ‖ξ‖, not_le.1 hb]
+  rw [mem_closedBall_zero_iff, ← Real.sqrt_sq (norm_nonneg ξ), ← Real.sqrt_sq hR,
+    ← Real.sqrt_mul hb]
+  exact Real.sqrt_le_sqrt (by linarith)
 
 end JapaneseBracket
 

@@ -267,6 +267,56 @@ theorem _root_.ContinuousLinearEquiv.mem_setOfPred_symm_pos_isVonNBounded_of_inn
 
 end Convex
 
+/-- The diagonal of a continuous bilinear form at `v` is `‖v‖²` times its value at the unit
+vector `‖v‖⁻¹ • v` (both sides vanish at `v = 0`). -/
+theorem _root_.ContinuousLinearMap.apply_self_eq_norm_sq_mul_apply_inv_norm_smul {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (b : E →L[ℝ] E →L[ℝ] ℝ) (v : E) :
+    b v v = ‖v‖ ^ 2 * b (‖v‖⁻¹ • v) (‖v‖⁻¹ • v) := by
+  rcases eq_or_ne v 0 with rfl | hv
+  · simp
+  simp only [map_smul, _root_.smul_apply, smul_eq_mul]
+  field_simp [norm_ne_zero_iff.2 hv]
+
+/-- On a real normed space, a continuous bilinear form `b` with `c ≤ b u u` on the unit sphere
+satisfies `c ‖v‖² ≤ b v v` for every `v`. -/
+theorem mul_norm_sq_le_of_forall_mem_sphere {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {b : E →L[ℝ] E →L[ℝ] ℝ} {c : ℝ}
+    (h : ∀ u ∈ Metric.sphere (0 : E) 1, c ≤ b u u) (v : E) : c * ‖v‖ ^ 2 ≤ b v v := by
+  rcases eq_or_ne v 0 with rfl | hv
+  · simp
+  rw [ContinuousLinearMap.apply_self_eq_norm_sq_mul_apply_inv_norm_smul, mul_comm]
+  exact mul_le_mul_of_nonneg_left (h _ (by simp [norm_smul, hv])) (by positivity)
+
+/-- **Uniform coercivity over a compact family.** On a finite-dimensional real normed space, let
+`b x` be a family of continuous bilinear forms, continuous on a compact set `K`, such that
+`b x v v` is positive for every `x ∈ K` and every nonzero `v`. Then one positive constant `c`
+gives `c ‖v‖² ≤ b x v v` for every `x ∈ K` and every `v`. Symmetry of the forms is not needed. -/
+theorem _root_.IsCompact.exists_pos_forall_mul_norm_sq_le
+    {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {K : Set X} (hK : IsCompact K) {b : X → E →L[ℝ] E →L[ℝ] ℝ}
+    (hb : ContinuousOn b K) (hpos : ∀ x ∈ K, ∀ v, v ≠ 0 → 0 < b x v v) :
+    ∃ c > 0, ∀ x ∈ K, ∀ v, c * ‖v‖ ^ 2 ≤ b x v v := by
+  -- The minimum over the compact set `K × S`, with `S` the unit sphere, is the constant.
+  have hcont : ContinuousOn (fun p : X × E ↦ b p.1 p.2 p.2) (K ×ˢ Metric.sphere (0 : E) 1) :=
+    ((hb.comp continuousOn_fst fun _ (hp : _ ∈ K ×ˢ _) ↦ hp.1).clm_apply
+      continuousOn_snd).clm_apply continuousOn_snd
+  obtain ⟨c, hc, hle⟩ := (hK.prod (isCompact_sphere 0 1)).exists_forall_le' hcont
+    fun p hp ↦ hpos p.1 hp.1 p.2 (ne_zero_of_mem_sphere one_ne_zero ⟨p.2, hp.2⟩)
+  exact ⟨c, hc, fun x hx ↦ mul_norm_sq_le_of_forall_mem_sphere fun u hu ↦ hle (x, u) ⟨hx, hu⟩⟩
+
+/-- On a finite-dimensional real normed space, a continuous bilinear form positive on
+nonzero diagonal vectors has a bounded unit sublevel set. Symmetry is not needed. -/
+theorem _root_.ContinuousLinearMap.isVonNBounded_setOf_lt_one_of_pos
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (b : E →L[ℝ] E →L[ℝ] ℝ) (hb : ∀ v, v ≠ 0 → 0 < b v v) :
+    Bornology.IsVonNBounded ℝ {v : E | b v v < 1} := by
+  obtain ⟨c, hc, hbound⟩ := (isCompact_singleton (x := ())).exists_pos_forall_mul_norm_sq_le
+    (b := fun _ ↦ b) continuousOn_const fun _ _ ↦ hb
+  rw [NormedSpace.isVonNBounded_iff']
+  refine ⟨Real.sqrt c⁻¹, fun v hv ↦ Real.le_sqrt_of_sq_le ?_⟩
+  rw [inv_eq_one_div, le_div_iff₀ hc]
+  linarith [hbound () rfl v, show b v v < 1 from hv]
+
 end TauCeti
 
 end

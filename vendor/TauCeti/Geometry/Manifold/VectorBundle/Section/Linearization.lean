@@ -11,16 +11,11 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import TauCeti.Analysis.Fredholm.Basic
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
-public import Mathlib.Topology.Perfect
-public import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
-public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
-public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
-public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
-public import TauCeti.Topology.OpenPartialHomeomorph.Basic
 
 /-!
 # Linearization of a section at a zero
@@ -86,6 +81,20 @@ theorem sectionLinearization_def :
       ((trivializationAt F E (b x)).symmL 𝕜 (b x)).comp
         (mvfderiv IM (fun y ↦ (trivializationAt F E (b x) ⟨b y, s y⟩).2) x) :=
   (rfl)
+
+/-- For finite-dimensional source and model fiber, the intrinsic section linearization has
+index equal to the source dimension minus the fiber dimension, even away from zeros and
+without differentiability assumptions. -/
+theorem index_sectionLinearization_of_finiteDimensional
+    [FiniteDimensional 𝕜 EM] [FiniteDimensional 𝕜 F] :
+    LinearMap.index (sectionLinearization (F := F) IM b s x).toLinearMap =
+      (Module.finrank 𝕜 EM : ℤ) - Module.finrank 𝕜 F := by
+  let := VectorBundle.finiteDimensional 𝕜 F E (b x)
+  -- The tangent fiber is the model space, independently of differentiability of the atlas.
+  let : FiniteDimensional 𝕜 (TangentSpace IM x) := inferInstanceAs (FiniteDimensional 𝕜 EM)
+  have hdim : Module.finrank 𝕜 (TangentSpace IM x) = Module.finrank 𝕜 EM := rfl
+  rw [LinearMap.index_eq_of_finiteDimensional, hdim,
+    VectorBundle.finrank_eq 𝕜 F E (b x)]
 
 /-- At a zero of a section along a continuous map, its coordinate derivatives in two
 bundle trivializations differ by postcomposition with the fiber coordinate change. -/
@@ -161,6 +170,17 @@ theorem hasFDerivAt_comp_chartAt_symm_sectionLinearization {N : Type*} [Topologi
     at h
   exact h
 
+/-- A zero is regular for the intrinsic linearization exactly when its coordinate derivative
+is surjective. -/
+theorem surjective_sectionLinearization_iff
+    (hb : ContinuousAt b x) (he : b x ∈ e.baseSet)
+    (hs : MDifferentiableAt IM 𝓘(𝕜, F) (fun y ↦ (e ⟨b y, s y⟩).2) x) (hzero : s x = 0) :
+    Function.Surjective (sectionLinearization (F := F) IM b s x) ↔
+      Function.Surjective (mvfderiv IM (fun y ↦ (e ⟨b y, s y⟩).2) x) := by
+  rw [sectionLinearization_eq_symmL_comp hb he hs hzero,
+    ← e.symm_continuousLinearEquivAt_eq' he]
+  exact Function.Surjective.of_comp_iff' (e.continuousLinearEquivAt 𝕜 (b x) he).symm.bijective _
+
 /-- When the model space of the source and the fiber have the same finite dimension, a surjective
 linearization is a continuous linear equivalence. -/
 theorem exists_continuousLinearEquiv_eq_sectionLinearization_of_surjective [CompleteSpace 𝕜]
@@ -187,6 +207,65 @@ theorem exists_continuousLinearEquiv_eq_sectionLinearization_of_surjective [Comp
   exact ⟨(LinearEquiv.ofBijective B.toLinearMap hB).toContinuousLinearEquiv.trans
       (t.continuousLinearEquivAt 𝕜 (b x) ht).symm, ContinuousLinearMap.ext fun v ↦
     (t.continuousLinearEquivAt 𝕜 (b x) ht).symm_apply_apply (A v)⟩
+
+/-- At a zero, the intrinsic linearization has the same kernel as the derivative of any
+differentiable fiber-coordinate expression. -/
+theorem ker_sectionLinearization
+    (hb : ContinuousAt b x) (he : b x ∈ e.baseSet)
+    (hs : MDifferentiableAt IM 𝓘(𝕜, F) (fun y ↦ (e ⟨b y, s y⟩).2) x) (hzero : s x = 0) :
+    (sectionLinearization (F := F) IM b s x).ker =
+      (mvfderiv IM (fun y ↦ (e ⟨b y, s y⟩).2) x).ker := by
+  rw [sectionLinearization_eq_symmL_comp hb he hs hzero,
+    ← e.symm_continuousLinearEquivAt_eq' he]
+  ext v
+  simp
+
+/-- At a zero, the kernel inclusion composed with the inverse of a kernel-model equivalence
+has range equal to the kernel of the intrinsic section linearization. -/
+theorem range_subtypeL_comp_eq_ker_sectionLinearization {T : TangentSpace IM x →L[𝕜] F}
+    {G : Type*} [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G]
+    (hb : ContinuousAt b x) (he : b x ∈ e.baseSet)
+    (hf : HasMFDerivAt IM 𝓘(𝕜, F) (fun y ↦ (e ⟨b y, s y⟩).2) x T) (hz : s x = 0)
+    (K : T.ker ≃L[𝕜] G) :
+    (T.ker.subtypeL.comp (K.symm : G →L[𝕜] T.ker)).range =
+      (sectionLinearization (F := F) IM b s x).ker := by
+  have hT : mvfderiv IM (fun y ↦ (e ⟨b y, s y⟩).2) x = T := by
+    rw [hf.mdifferentiableAt.mvfderiv]
+    exact hf.2.fderivWithin IM.uniqueDiffWithinAt_image
+  rw [ker_sectionLinearization hb he hf.mdifferentiableAt hz, hT]
+  simp only [ContinuousLinearMap.toLinearMap_comp, Submodule.toLinearMap_subtypeL,
+    ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
+  rw [LinearMap.range_comp_of_range_eq_top T.ker.subtype K.symm.toLinearEquiv.range]
+  exact Submodule.range_subtype _
+
+/-- At a zero, the intrinsic linearization and any differentiable fiber-coordinate
+expression have the same Fredholm index. -/
+theorem index_sectionLinearization
+    (hb : ContinuousAt b x) (he : b x ∈ e.baseSet)
+    (hs : MDifferentiableAt IM 𝓘(𝕜, F) (fun y ↦ (e ⟨b y, s y⟩).2) x) (hzero : s x = 0) :
+    LinearMap.index (sectionLinearization (F := F) IM b s x).toLinearMap =
+      LinearMap.index (mvfderiv IM (fun y ↦ (e ⟨b y, s y⟩).2) x).toLinearMap := by
+  rw [sectionLinearization_eq_symmL_comp hb he hs hzero,
+    ← e.symm_continuousLinearEquivAt_eq' he, ContinuousLinearMap.toLinearMap_comp,
+    ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
+  rw [LinearMap.index_equiv_comp]
+
+/-- A section's intrinsic linearization at a zero is Fredholm exactly when its derivative
+in any differentiable fiber-coordinate expression is Fredholm. -/
+theorem isFredholm_sectionLinearization_iff
+    (hb : ContinuousAt b x) (he : b x ∈ e.baseSet)
+    (hs : MDifferentiableAt IM 𝓘(𝕜, F) (fun y ↦ (e ⟨b y, s y⟩).2) x) (hzero : s x = 0) :
+    ContinuousLinearMap.IsFredholm (sectionLinearization (F := F) IM b s x) ↔
+      ContinuousLinearMap.IsFredholm (mvfderiv IM (fun y ↦ (e ⟨b y, s y⟩).2) x) := by
+  rw [sectionLinearization_eq_symmL_comp hb he hs hzero,
+    ← e.symm_continuousLinearEquivAt_eq' he]
+  let A := e.continuousLinearEquivAt 𝕜 (b x) he
+  constructor
+  · intro h
+    simpa only [A, ← ContinuousLinearMap.comp_assoc, ContinuousLinearEquiv.coe_comp_coe_symm,
+      ContinuousLinearMap.id_comp] using h.equiv_comp A
+  · intro h
+    exact h.equiv_comp A.symm
 
 variable {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace 𝕜 EN]
   [TopologicalSpace HN] {IN : ModelWithCorners 𝕜 EN HN}

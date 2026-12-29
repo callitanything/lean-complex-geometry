@@ -3,9 +3,9 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
--- Modified copy of TauCeti/Geometry/Manifold/BumpFunction.lean from
+-- Copy of TauCeti/Geometry/Manifold/BumpFunction.lean from
 -- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
--- Unused declarations were removed and imports adjusted; see vendor/README.md.
+-- The file is unchanged apart from this notice; see vendor/README.md.
 module
 
 public import Mathlib.Geometry.Manifold.BumpFunction
@@ -40,6 +40,16 @@ namespace SmoothBumpFunction
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] {c : M}
+
+/-- A smooth bump function on a `C^n` manifold, `n ≤ ∞`, is `C^n`; Mathlib's
+`SmoothBumpFunction.contMDiff` assumes a smooth manifold. -/
+theorem contMDiff_of_isManifold {n : ℕ∞ω} [ENat.LEInfty n] [IsManifold I n M]
+    (ρ : SmoothBumpFunction I c) : CMDiff n ρ := by
+  refine contMDiff_of_tsupport fun y hy ↦ ?_
+  have hy' := ρ.tsupport_subset_chartAt_source hy
+  exact (((ρ.contDiffAt (n := ⊤)).of_le ENat.LEInfty.out).contMDiffAt.comp _
+    (contMDiffAt_extChartAt' hy')).congr_of_eventuallyEq
+      (ρ.eqOn_source.eventuallyEq_of_mem <| (chartAt H c).open_source.mem_nhds hy')
 
 section Model
 
@@ -95,5 +105,13 @@ namespace ContMDiffMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M]
+
+/-- On a finite-dimensional Hausdorff `C^n` manifold, `n ≤ ∞`, every neighbourhood `s` of `x`
+contains the topological support of a real `C^n` function equal to `1` near `x`. -/
+theorem exists_tsupport_subset_eventually_eq_one {n : ℕ∞ω} [ENat.LEInfty n] [IsManifold I n M]
+    {x : M} {s : Set M} (hs : s ∈ 𝓝 x) :
+    ∃ ρ : C^n⟮I, M; ℝ⟯, tsupport ρ ⊆ s ∧ ∀ᶠ y in 𝓝 x, ρ y = 1 := by
+  obtain ⟨f, -, hf⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) x).mem_iff.1 hs
+  exact ⟨⟨f, f.contMDiff_of_isManifold⟩, hf, f.eventuallyEq_one⟩
 
 end ContMDiffMap

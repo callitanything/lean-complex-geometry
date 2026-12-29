@@ -3,9 +3,9 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
--- Modified copy of TauCeti/AlgebraicTopology/Singular/Subdivision/Basic.lean from
+-- Copy of TauCeti/AlgebraicTopology/Singular/Subdivision/Basic.lean from
 -- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
--- Unused declarations were removed and imports adjusted; see vendor/README.md.
+-- The file is unchanged apart from this notice; see vendor/README.md.
 module
 
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
@@ -216,5 +216,20 @@ def singularSubdivisionChainMap :
 @[simp]
 lemma singularSubdivisionChainMap_f (n : ℕ) :
     (singularSubdivisionChainMap R X).f n = singularSubdivisionX R X n := (rfl)
+
+/-- **Barycentric subdivision of singular chains.** The barycentric subdivision operator on the
+singular chain complexes with coefficients in `R`, as a natural transformation of functors
+`TopCat ⥤ ChainComplex C ℕ`. -/
+def singularSubdivision :
+    (singularChainComplexFunctor C).obj R ⟶ (singularChainComplexFunctor C).obj R where
+  app X := singularSubdivisionChainMap R X
+  naturality X Y f := by
+    ext n : 1
+    refine SSet.chainComplex_hom_ext (X := TopCat.toSSet.obj X) fun σ ↦ ?_
+    simp [singularChainComplexFunctor, Preadditive.sum_comp, Units.smul_def]
+
+@[simp]
+lemma singularSubdivision_app (X : TopCat.{w}) :
+    (singularSubdivision R).app X = singularSubdivisionChainMap R X := (rfl)
 
 end TauCeti

@@ -12,8 +12,7 @@ public import TauCeti.Geometry.Manifold.ExtChartAt
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Basic.Real.Sign
+import TauCeti.MeasureTheory.Integral.Bochner.Set
 
 /-!
 # Set integrals over coordinate images of chart pieces
@@ -100,6 +99,34 @@ theorem piece_def (i : Fin c.n) : c.piece i = disjointed c.domain i := (rfl)
 
 theorem piece_subset (i : Fin c.n) : c.piece i ⊆ (extChartAt I (c.center i)).source :=
   (disjointed_subset c.domain i).trans (c.domain_subset i)
+
+/-- Prepend the full preferred chart at `x₀` to a chart cover of `s`. -/
+@[expose, reducible]
+noncomputable def cons (x₀ : M) (c : ChartCover I s) : ChartCover I s where
+  n := c.n + 1
+  center := Fin.cons x₀ c.center
+  domain := Fin.cons (extChartAt I x₀).source c.domain
+  isOpen_domain := Fin.cases (isOpen_extChartAt_source x₀) c.isOpen_domain
+  domain_subset := Fin.cases Subset.rfl c.domain_subset
+  covers := c.covers.trans (iUnion_subset fun i ↦
+    subset_iUnion (Fin.cons (extChartAt I x₀).source c.domain) i.succ)
+
+@[simp]
+theorem cons_center_zero (x₀ : M) (c : ChartCover I s) : (c.cons x₀).center 0 = x₀ := rfl
+
+@[simp]
+theorem cons_domain_zero (x₀ : M) (c : ChartCover I s) :
+    (c.cons x₀).domain 0 = (extChartAt I x₀).source := rfl
+
+@[simp]
+theorem piece_cons_zero (x₀ : M) (c : ChartCover I s) :
+    (c.cons x₀).piece 0 = (extChartAt I x₀).source := by
+  rw [piece, ← bot_eq_zero, disjointed_bot, bot_eq_zero, cons_domain_zero]
+
+/-- The coordinate image of the zeroth piece of `c.cons x₀` is the full chart target at `x₀`. -/
+theorem image_extChartAt_piece_cons_zero (x₀ : M) (c : ChartCover I s) :
+    (extChartAt I ((c.cons x₀).center 0)) '' (c.cons x₀).piece 0 = (extChartAt I x₀).target := by
+  rw [cons_center_zero, piece_cons_zero, (extChartAt I x₀).image_source_eq_target]
 
 variable [MeasurableSpace E] [OpensMeasurableSpace E]
 
@@ -302,5 +329,18 @@ theorem setIntegral_image_extChartAt_changeChart [MeasurableSpace E] [BorelSpace
     exact setIntegral_congr_fun hs fun y hy ↦ (hcoef y hy).symm
   · rw [← himage, integrableOn_image_iff_integrableOn_abs_det_fderiv_smul μ hs hderiv hinj]
     exact (integrableOn_congr_fun (fun y hy ↦ hcoef y hy) hs).symm
+
+/-- A nonnegative function continuous on a chart target has positive integral on that target
+for any measure positive on nonempty open sets, if it is integrable there and positive at one
+target point. This also applies at boundary points, since the interior of the target is dense
+in the target. -/
+theorem setIntegral_pos_of_nonneg_of_pos_at_extChartAt_target
+    [MeasurableSpace E] {μ : Measure E} [μ.IsOpenPosMeasure] (α : M) {g : E → ℝ}
+    (hnn : ∀ y, 0 ≤ g y) (hint : IntegrableOn g (extChartAt I α).target μ)
+    (hcont : ContinuousOn g (extChartAt I α).target) {y₀ : E}
+    (hy₀ : y₀ ∈ (extChartAt I α).target) (hg₀ : 0 < g y₀) :
+    0 < ∫ y in (extChartAt I α).target, g y ∂μ :=
+  hcont.setIntegral_pos_of_mem_closure_interior hint (Filter.Eventually.of_forall hnn) hy₀
+    (extChartAt_target_subset_closure_interior hy₀) hg₀
 
 end TauCeti

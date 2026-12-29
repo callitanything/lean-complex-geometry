@@ -25,6 +25,7 @@ import Mathlib.Topology.DiscreteSubset
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Topology.Compactness.Compact
+import TauCeti.Topology.Connected.Basic
 
 /-!
 # Connected components
@@ -248,6 +249,79 @@ theorem _root_.Set.closure_connectedComponentIn_inter_self (s : Set X) (x : X) :
     rw [connectedComponentIn_eq_image hx]
     exact ⟨⟨y, hy.2⟩, isClosed_connectedComponent.closure_subset hcc, rfl⟩
   · simp [connectedComponentIn_eq_empty hx]
+
+/-- Let `s` be a closed set and, for each `x ∈ s`, let `V x` be a neighbourhood of `x` whose
+punctured version `V x \ {x}` avoids `s`. Removing `s` from an open set `w` and adjoining the
+points `x ∈ s` with `V x \ {x} ⊆ w` gives an open set. -/
+private theorem isOpen_sdiff_union_setOf {s : Set X} (hs : IsClosed s) {V : X → Set X}
+    (hVn : ∀ x ∈ s, V x ∈ 𝓝 x) (hVs : ∀ x ∈ s, V x \ {x} ⊆ sᶜ) {w : Set X} (hw : IsOpen w) :
+    IsOpen (w \ s ∪ {x | x ∈ s ∧ V x \ {x} ⊆ w}) := by
+  refine isOpen_iff_mem_nhds.2 fun y hy ↦ ?_
+  rcases hy with hy | ⟨hys, hyw⟩
+  · exact Filter.mem_of_superset ((hw.inter hs.isOpen_compl).mem_nhds hy) subset_union_left
+  · refine Filter.mem_of_superset (hVn y hys) fun z hz ↦ ?_
+    rcases eq_or_ne z y with rfl | hzy
+    · exact Or.inr ⟨hys, hyw⟩
+    · exact Or.inl ⟨hyw ⟨hz, hzy⟩, hVs y hys ⟨hz, hzy⟩⟩
+
+/-- **Removing a closed discrete set keeps a space preconnected**, provided each removed point
+has arbitrarily small neighbourhoods whose punctured versions are connected.
+
+The hypothesis on the punctured neighbourhoods is what fails in `ℝ`, where removing `0`
+disconnects the line. -/
+theorem isPreconnected_compl_of_isDiscrete [PreconnectedSpace X] {s : Set X} (hs : IsClosed s)
+    (hd : IsDiscrete s) (h : ∀ x ∈ s, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x})) :
+    IsPreconnected sᶜ := by
+  have hV : ∀ x ∈ s, ∃ V ∈ 𝓝 x, V \ {x} ⊆ sᶜ ∧ IsConnected (V \ {x}) := by
+    intro x hx
+    obtain ⟨u, hu, hus⟩ := isDiscrete_iff_forall_mem_exists_isOpen.1 hd x hx
+    have hxu : x ∈ u := (hus.symm ▸ mem_singleton x : x ∈ u ∩ s).1
+    obtain ⟨V, hV, hVu, hc⟩ := h x hx u (hu.mem_nhds hxu)
+    refine ⟨V, hV, fun y hy hys ↦ hy.2 ?_, hc⟩
+    simpa [← hus] using And.intro (hVu hy.1) hys
+  choose! V hVn hVs hVc using hV
+  -- The punctured neighbourhood of a removed point lies on one side of a separation of `sᶜ`;
+  -- putting the point on that side separates the whole space, so one side is empty.
+  rw [isPreconnected_iff_subset_of_disjoint]
+  intro u v hu hv hcov hdisj
+  have hside (x : X) (hx : x ∈ s) : V x \ {x} ⊆ u ∨ V x \ {x} ⊆ v :=
+    isPreconnected_iff_subset_of_disjoint.1 (hVc x hx).isPreconnected u v hu hv
+      ((hVs x hx).trans hcov) (subset_empty_iff.1 <| hdisj ▸ inter_subset_inter_left _ (hVs x hx))
+  have hnot (x : X) (hx : x ∈ s) (hxu : V x \ {x} ⊆ u) (hxv : V x \ {x} ⊆ v) : False := by
+    obtain ⟨z, hz⟩ := (hVc x hx).nonempty
+    exact (eq_empty_iff_forall_notMem.1 hdisj) z ⟨hVs x hx hz, hxu hz, hxv hz⟩
+  -- Extending each side by the removed points whose punctured neighbourhood it contains
+  -- separates the whole space.
+  rcases isPreconnected_iff_subset_of_disjoint.1 isPreconnected_univ _ _
+    (isOpen_sdiff_union_setOf hs hVn hVs hu)
+    (isOpen_sdiff_union_setOf hs hVn hVs hv)
+    (fun y _ ↦ by
+      by_cases hys : y ∈ s
+      · exact (hside y hys).imp (fun h ↦ Or.inr ⟨hys, h⟩) fun h ↦ Or.inr ⟨hys, h⟩
+      · exact (hcov hys).imp (fun h ↦ Or.inl ⟨h, hys⟩) fun h ↦ Or.inl ⟨h, hys⟩)
+    (by
+      refine eq_empty_iff_forall_notMem.2 fun y ⟨_, hyu, hyv⟩ ↦ ?_
+      rcases hyu with hyu | hyu <;> rcases hyv with hyv | hyv
+      · exact (eq_empty_iff_forall_notMem.1 hdisj) y ⟨hyu.2, hyu.1, hyv.1⟩
+      · exact (hyu.2 hyv.1).elim
+      · exact (hyv.2 hyu.1).elim
+      · exact hnot y hyu.1 hyu.2 hyv.2) with h | h
+  · exact Or.inl fun y hy ↦ ((h (mem_univ y)).resolve_right fun h' ↦ hy h'.1).1
+  · exact Or.inr fun y hy ↦ ((h (mem_univ y)).resolve_right fun h' ↦ hy h'.1).1
+
+/-- **Removing a relatively closed discrete set keeps a set preconnected**, provided each removed
+point of `U` has arbitrarily small neighbourhoods in `U` whose punctured versions are connected. -/
+theorem _root_.IsPreconnected.sdiff_of_isDiscrete {U s : Set X} (hUc : IsPreconnected U)
+    (hs : IsClosed (Subtype.val ⁻¹' s : Set U)) (hd : IsDiscrete (Subtype.val ⁻¹' s : Set U))
+    (h : ∀ x : U, x.val ∈ s → ∀ W ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ W ∧ IsConnected (V \ {x})) :
+    IsPreconnected (U \ s) := by
+  let : PreconnectedSpace U := isPreconnected_iff_preconnectedSpace.mp hUc
+  have hc : IsPreconnected (Subtype.val ⁻¹' s : Set U)ᶜ :=
+    isPreconnected_compl_of_isDiscrete hs hd h
+  have himage : Subtype.val '' (Subtype.val ⁻¹' s : Set U)ᶜ = U \ s := by
+    rw [image_compl_preimage, Subtype.range_val]
+  rw [← himage]
+  exact hc.image _ continuous_subtypeVal.continuousOn
 
 section DisjointOpenCover
 

@@ -212,6 +212,12 @@ theorem _root_.HasFDerivAt.comp_fst_add_comp_snd (hφ : HasFDerivAt φ φ' a)
     (hψ.comp (a, b) (hasFDerivAt_snd (𝕜 := 𝕜) (p := (a, b))))
   rwa [ContinuousLinearMap.comp_fst_add_comp_snd] at h
 
+/-- The derivative of the first-variable slice `fun x ↦ f (x, b)` is the derivative of `f`
+restricted to the first factor. -/
+theorem fderiv_slice_left {f : E × F → G} (hf : DifferentiableAt 𝕜 f (a, b)) :
+    fderiv 𝕜 (fun x ↦ f (x, b)) a = (fderiv 𝕜 f (a, b)).comp (ContinuousLinearMap.inl 𝕜 E F) :=
+  (hf.hasFDerivAt.comp a (hasFDerivAt_prodMk_left a b)).fderiv
+
 section CoordinateLines
 
 variable {u : 𝕜 × F → G}

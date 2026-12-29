@@ -15,6 +15,7 @@ public import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.LinearEquiv
 public import TauCeti.Geometry.Manifold.Orientation.Atlas
 public import TauCeti.Geometry.Manifold.Orientation.Preserving
+public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.LinearAlgebra.Complex.Orientation
 import Mathlib.LinearAlgebra.Complex.Determinant
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
@@ -23,12 +24,7 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.LinearAlgebra.Orientation.Basic
 import TauCeti.Topology.Algebra.Module.Equiv.Prod
-public import Mathlib.Algebra.Module.LinearMap.FiniteRange
-public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.LinearAlgebra.Eigenspace.Basic
-public import Mathlib.LinearAlgebra.SymplecticGroup
-public import Mathlib.RingTheory.TensorProduct.Finite
+public import TauCeti.Analysis.InnerProductSpace.Euclidean.Complex
 public import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 public import TauCeti.Geometry.Manifold.RegularValue
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic

@@ -16,10 +16,10 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Topology.VectorBundle.Coordinates
 import TauCeti.Topology.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
+import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
 /-!
 # Testing smooth bundle homomorphisms on sections
@@ -117,6 +117,28 @@ variable {E H M F₁ F₂ F₃ : Type*}
   [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
   [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
   [NormedAddCommGroup F₃] [NormedSpace ℝ F₃] {n : WithTop ℕ∞}
+
+/-- A constant bilinear pairing is a smooth section of the hom bundle between trivial
+coefficient bundles. -/
+theorem contMDiff_const_bundlePairing (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) :
+    ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂ →L[ℝ] F₃)) n
+      (fun y ↦ TotalSpace.mk' (F₁ →L[ℝ] F₂ →L[ℝ] F₃)
+        (E := fun z ↦ Trivial M F₁ z →L[ℝ] Trivial M F₂ z →L[ℝ] Trivial M F₃ z) y μ) := by
+  intro x
+  rw [contMDiffAt_hom_bundle]
+  refine ⟨contMDiffAt_id, ?_⟩
+  have heq : (fun y ↦ ContinuousLinearMap.inCoordinates F₁ (Trivial M F₁)
+      (F₂ →L[ℝ] F₃) (fun z ↦ Trivial M F₂ z →L[ℝ] Trivial M F₃ z) x y x y μ) =
+      fun _ ↦ μ := by
+    funext y
+    ext v w
+    rw [inCoordinates_apply_eq₂ (by simp [Trivial.eq_trivialization M F₁])
+      (by simp [Trivial.eq_trivialization M F₂])
+      (by simp [Trivial.eq_trivialization M F₃])]
+    simp [Trivial.eq_trivialization M F₁, Trivial.eq_trivialization M F₂,
+      Trivial.eq_trivialization M F₃]
+  rw [heq]
+  exact contMDiffAt_const
 
 end TauCeti
 

@@ -277,6 +277,21 @@ lemma moduleCatHomologyClass_eq_zero_iff {p : ι} (hp : c.prev n = p) (z : Z) :
   rw [moduleCatHomologyClass_apply, ← map_zero (K.homologyπ n).hom,
     K.moduleCat_homologyπ_eq_iff hp, iCycles_moduleCatCyclesMk, map_zero, sub_zero]
 
+variable {K} in
+/-- A chain map `φ` sends the class of `z` to the class of `g z` when it carries `j z` to
+`j' (g z)`. -/
+lemma homologyMap_moduleCatHomologyClass {L : HomologicalComplex (ModuleCat R) c} (φ : K ⟶ L)
+    {Z' : Type*} [AddCommGroup Z'] [Module R Z'] (j' : Z' →ₗ[R] L.X n)
+    (hj' : ∀ z, L.d n m (j' z) = 0) (g : Z →ₗ[R] Z') (h : ∀ z, φ.f n (j z) = j' (g z)) (z : Z) :
+    homologyMap φ n (K.moduleCatHomologyClass hm j hj z) =
+      L.moduleCatHomologyClass hm j' hj' (g z) := by
+  rw [moduleCatHomologyClass_apply, moduleCatHomologyClass_apply, ← ModuleCat.comp_apply,
+    homologyπ_naturality, ModuleCat.comp_apply]
+  congr 1
+  apply L.moduleCat_iCycles_injective n
+  rw [moduleCat_iCycles_cyclesMap_apply, iCycles_moduleCatCyclesMk,
+    iCycles_moduleCatCyclesMk, h]
+
 end HomologyClass
 
 section KerHomologyClass
@@ -341,6 +356,19 @@ lemma moduleCat_homologyπ_eq_of_iCycles_sub_eq_d {z w : K.cycles n} {m : ι} (b
     rw [map_sub, h, moduleCat_iCycles_toCycles_apply]
   rw [← sub_eq_zero, ← map_sub, hb, ← ModuleCat.comp_apply, toCycles_comp_homologyπ]
   simp only [ModuleCat.hom_zero, LinearMap.zero_apply]
+
+variable {K} in
+/-- A chain map of complexes of modules sends the class of a cycle to the class of its image. -/
+lemma homologyMap_homologyπ_moduleCatCyclesMk {L : HomologicalComplex (ModuleCat R) c}
+    (φ : K ⟶ L) {n : ι} (x : K.X n) (m : ι) (hm : c.next n = m) (hx : K.d n m x = 0) :
+    (homologyMap φ n).hom ((K.homologyπ n).hom (K.moduleCatCyclesMk x m hm hx)) =
+      (L.homologyπ n).hom (L.moduleCatCyclesMk ((φ.f n).hom x) m hm
+        (by rw [Hom.comm_apply, hx, map_zero])) := by
+  rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, homologyπ_naturality, ModuleCat.hom_comp,
+    LinearMap.comp_apply]
+  congr 1
+  apply L.moduleCat_iCycles_injective
+  rw [moduleCat_iCycles_cyclesMap_apply, iCycles_moduleCatCyclesMk, iCycles_moduleCatCyclesMk]
 
 /-- Components of a biproduct cochain lift have the prescribed coboundaries and difference. -/
 lemma moduleCat_exists_components_of_biprod_lift {R : Type*} [Ring R]

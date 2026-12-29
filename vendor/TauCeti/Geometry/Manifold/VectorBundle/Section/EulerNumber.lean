@@ -10,13 +10,10 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Linear.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth
+public import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Degree
 import TauCeti.LinearAlgebra.Orientation.Basic
-public import Mathlib.Analysis.LocallyConvex.HahnBanach
-public import Mathlib.Geometry.Manifold.Immersion
-public import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
-public import TauCeti.Analysis.Normed.Operator.Splitting.Basic
 
 /-!
 # The Euler number as a signed count of transverse zeros

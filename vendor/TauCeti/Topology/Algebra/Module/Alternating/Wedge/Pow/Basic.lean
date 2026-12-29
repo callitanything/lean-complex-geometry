@@ -1,0 +1,114 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Topology/Algebra/Module/Alternating/Wedge/Pow/Basic.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.Normed.Operator.Mul
+public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Assoc
+import TauCeti.Data.Fin.Tuple.Basic
+
+/-!
+# Wedge powers of real alternating forms
+
+For a real continuous alternating form `φ` of degree `k`, the wedge power
+`ContinuousAlternatingMap.wedgePow φ m` is the form `φ ∧ ⋯ ∧ φ` of degree `k * m`, with `m`
+factors, for the real wedge `ContinuousAlternatingMap.pairedWedge` along multiplication. The empty
+power is the constant `0`-form `1`.
+
+For a two-form `ω`, inserting a vector into a wedge power obeys the power rule
+
+`ι_v (ω ^ (m + 1)) = (m + 1) • (ι_v ω ∧ ω ^ m)`
+
+(`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons`), which follows from the antiderivation
+rule of the interior product together with associativity and graded commutativity of the wedge. It
+computes the top power of `ω` on a standard family: if vectors `qᵢ, pᵢ` satisfy
+`ω(qᵢ, qⱼ) = 0` and `ω(qᵢ, pⱼ) = δᵢⱼ`, then `ω ^ m` takes the value `m!` on
+`(q₀, p₀, q₁, p₁, …)` (`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`). Applied to a
+Darboux basis this is the classical normalization of the symplectic volume form `ωⁿ / n!`. More
+generally, if `ω(qᵢ, pⱼ) = cᵢ δᵢⱼ`, the value is `m! ∏ᵢ cᵢ`
+(`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`).
+
+## Main definitions
+
+* `ContinuousAlternatingMap.wedgePow φ m`: the `m`-th wedge power of a real alternating form.
+
+## Main results
+
+* `ContinuousAlternatingMap.wedgePow_one_apply`: the first power of a form is the form itself.
+* `ContinuousAlternatingMap.wedgePow_compContinuousLinearMap`: wedge powers commute with
+  pullback along continuous linear maps.
+* `ContinuousAlternatingMap.wedgePow_smul`: `(c φ) ^ m = c ^ m φ ^ m`.
+* `ContinuousAlternatingMap.wedgePow_succ_apply_vecCons`: the power rule for inserting a vector
+  into a wedge power of a two-form.
+* `ContinuousAlternatingMap.wedgePow_succ_apply_vecCons_vecCons`: splitting off a pair `(x, y)`
+  with `ω(x, ·)` vanishing on the remaining vectors.
+* `ContinuousAlternatingMap.pairedWedge_curryLeftTopological_wedgePow_succ_apply`: inserting a
+  vector `q` into `φ ^ (k + 1)` and wedging with `ψ` gives `(k + 1) φ(q, p) (φ ^ k ∧ ψ)(R)` on
+  `(p, R)` when `φ(q, ·)` kills `R`.
+* `ContinuousAlternatingMap.curryLeftTopological_wedgePow_succ_eq_zero`: a vector in the kernel
+  of a two-form lies in the kernel of each of its positive powers.
+* `ContinuousAlternatingMap.pairedWedge_wedgePow_apply_vecCons_of_forall`: for a vector `v` in
+  the kernel of a two-form `ω` and a covector `a`, `ι_v (a ∧ ωᵐ) = a(v) ωᵐ`.
+* `ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`: the `m`-th power of a
+  two-form takes the value `m! ∏ᵢ cᵢ` on a family of `m` pairs with `ω(qᵢ, pⱼ) = cᵢ δᵢⱼ`.
+* `ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`: the `m`-th power of a two-form takes
+  the value `m!` on a family of `m` standard pairs.
+
+## References
+
+* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer, 2013, Chapter 14 (the wedge product and Lemma 14.13 on interior products).
+* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+  Press, 2017, Chapter 3 (the volume form `ωⁿ / n!`).
+-/
+
+public section
+
+noncomputable section
+
+open TauCeti
+
+namespace ContinuousAlternatingMap
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
+
+/-! ### Wedge powers -/
+
+/-- The `m`-th wedge power `φ ∧ ⋯ ∧ φ` of a real alternating form `φ` of degree `k`, a form of
+degree `k * m`. The empty power is the constant `0`-form `1`, and `φ ^ (m + 1) = φ ^ m ∧ φ`. -/
+def wedgePow {k : ℕ} (φ : E [⋀^Fin k]→L[ℝ] ℝ) : (m : ℕ) → E [⋀^Fin (k * m)]→L[ℝ] ℝ
+  | 0 => constOfIsEmpty ℝ E (Fin 0) 1
+  | m + 1 => pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂
+      (wedgePow φ m) φ
+
+variable {k : ℕ}
+
+/-- The empty wedge power is the constant `0`-form `1`. -/
+@[simp]
+theorem wedgePow_zero_apply (φ : E [⋀^Fin k]→L[ℝ] ℝ) (v : Fin 0 → E) :
+    DFunLike.coe (F := E [⋀^Fin 0]→L[ℝ] ℝ) (wedgePow φ 0) v = 1 := (rfl)
+
+/-- The successor wedge power is the previous power wedged with the form. -/
+theorem wedgePow_succ (φ : E [⋀^Fin k]→L[ℝ] ℝ) (m : ℕ) :
+    wedgePow φ (m + 1) = pairedWedge (ContinuousLinearMap.mul ℝ ℝ)
+      (ContinuousLinearMap.mul ℝ ℝ).continuous₂ (wedgePow φ m) φ := (rfl)
+
+/-- The first wedge power of a form `φ` of degree `k` evaluates as `φ` itself, once the input
+family is reindexed along `k * 1 = k`. -/
+@[simp]
+theorem wedgePow_one_apply (φ : E [⋀^Fin k]→L[ℝ] ℝ) (v : Fin (k * 1) → E) :
+    wedgePow φ 1 v = φ (v ∘ Fin.cast (Nat.mul_one k).symm) := by
+  rw [wedgePow_succ, pairedWedge_apply_zero_left, wedgePow_zero_apply,
+    ContinuousLinearMap.mul_apply', one_mul]
+
+/-! ### The power rule for two-forms -/
+
+/-! ### The value on standard pairs -/
+
+end ContinuousAlternatingMap

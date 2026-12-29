@@ -15,7 +15,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Analysis.Normed.Module.Span
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Analysis.Normed.Operator.LinearIsometry
-import TauCeti.LinearAlgebra.Complex.Realification
+import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 
 /-!
 # Linear isometries, orthogonal complements, and product decompositions

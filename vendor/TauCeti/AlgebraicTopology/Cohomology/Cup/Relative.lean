@@ -14,7 +14,7 @@ public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Pair
 public import TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.RelativeCup
 public import Mathlib.Algebra.DirectSum.Algebra
 public import Mathlib.Algebra.Polynomial.Div
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 public import TauCeti.AlgebraicTopology.Cohomology.GradedCommutativity
 
 /-!

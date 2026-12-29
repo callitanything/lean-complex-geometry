@@ -68,6 +68,25 @@ theorem bundleMpullbackWithin_apply (f : M → M') (s : Set M)
     bundleMpullbackWithin I I' f s ω x v =
       ω (f x) (fun i ↦ mfderivWithin I I' f s x (v i)) := (rfl)
 
+/-- Pullback of a rough form, with values in the pulled-back value bundle. -/
+def bundleMpullback (I : ModelWithCorners ℝ E H) (I' : ModelWithCorners ℝ E' H')
+    (f : M → M') (ω : RoughBundleForm I' M' V k) :
+    RoughBundleForm I M (fun x ↦ V (f x)) k :=
+  fun x ↦ (ω (f x)).compContinuousLinearMap (mfderiv I I' f x)
+
+/-- Evaluation of pullback on tangent vectors. -/
+@[simp]
+theorem bundleMpullback_apply (f : M → M') (ω : RoughBundleForm I' M' V k)
+    (x : M) (v : Fin k → TangentSpace I x) :
+    bundleMpullback I I' f ω x v = ω (f x) (fun i ↦ mfderiv I I' f x (v i)) := (rfl)
+
+/-- The within-set construction on the whole manifold is ordinary pullback. -/
+@[simp]
+theorem bundleMpullbackWithin_univ (f : M → M') (ω : RoughBundleForm I' M' V k) :
+    bundleMpullbackWithin I I' f univ ω = bundleMpullback I I' f ω := by
+  ext x v
+  simp
+
 /-- Within-set pullback preserves the zero form. -/
 @[simp]
 theorem bundleMpullbackWithin_zero (f : M → M') (s : Set M) :
@@ -84,6 +103,14 @@ theorem bundleMpullbackWithin_add [∀ y, ContinuousAdd (V y)] (f : M → M') (s
   ext x v
   simp
 
+/-- Pullback distributes over addition. -/
+@[simp]
+theorem bundleMpullback_add [∀ y, ContinuousAdd (V y)] (f : M → M')
+    (ω η : RoughBundleForm I' M' V k) :
+    bundleMpullback I I' f (ω + η) = bundleMpullback I I' f ω + bundleMpullback I I' f η := by
+  simpa only [bundleMpullbackWithin_univ] using
+    (bundleMpullbackWithin_add (I := I) (I' := I') f univ ω η)
+
 /-- Within-set pullback commutes with scalar multiplication of the values, by any scalars
 acting continuously on the fibres and commuting with the real action. -/
 @[simp]
@@ -94,12 +121,28 @@ theorem bundleMpullbackWithin_smul {S : Type*} [Monoid S] [∀ y, DistribMulActi
   ext x v
   simp
 
+/-- Pullback commutes with scalar multiplication of the values, by any scalars acting
+continuously on the fibres and commuting with the real action. -/
+@[simp]
+theorem bundleMpullback_smul {S : Type*} [Monoid S] [∀ y, DistribMulAction S (V y)]
+    [∀ y, ContinuousConstSMul S (V y)] [∀ y, SMulCommClass ℝ S (V y)]
+    (f : M → M') (c : S) (ω : RoughBundleForm I' M' V k) :
+    bundleMpullback I I' f (c • ω) = c • bundleMpullback I I' f ω := by
+  simpa only [bundleMpullbackWithin_univ] using
+    (bundleMpullbackWithin_smul (I := I) (I' := I') f univ c ω)
+
 end Definitions
 
 section Identity
 
 variable {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [∀ x, TopologicalSpace (V x)]
+
+/-- Pullback by the identity fixes a rough form. -/
+@[simp]
+theorem bundleMpullback_id (ω : RoughBundleForm I M V k) : bundleMpullback I I id ω = ω := by
+  ext x v
+  simp [mfderiv_id]
 
 end Identity
 
@@ -108,6 +151,33 @@ section Composition
 variable {V : M'' → Type*} [∀ z, AddCommGroup (V z)] [∀ z, Module ℝ (V z)]
   [∀ z, TopologicalSpace (V z)]
 
+/-- The chain rule for bundle-valued pullbacks within sets. -/
+theorem bundleMpullbackWithin_comp_at {f : M → M'} {g : M' → M''}
+    {s : Set M} {t : Set M'} {x : M} (hf : MDifferentiableWithinAt I I' f s x)
+    (hg : MDifferentiableWithinAt I' I'' g t (f x)) (hst : MapsTo f s t)
+    (hs : UniqueMDiffWithinAt I s x) (ω : RoughBundleForm I'' M'' V k) :
+    bundleMpullbackWithin I I'' (g ∘ f) s ω x =
+      bundleMpullbackWithin I I' f s (bundleMpullbackWithin I' I'' g t ω) x := by
+  ext v
+  simp [mfderivWithin_comp x hg hf hst hs]
+
+/-- The chain rule for bundle-valued pullback at one point. -/
+theorem bundleMpullback_comp_at {f : M → M'} {g : M' → M''} {x : M}
+    (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
+    (ω : RoughBundleForm I'' M'' V k) :
+    bundleMpullback I I'' (g ∘ f) ω x =
+      bundleMpullback I I' f (bundleMpullback I' I'' g ω) x := by
+  ext v
+  simp [mfderiv_comp x hg hf]
+
+/-- Pullback reverses composition of differentiable maps. -/
+theorem bundleMpullback_comp {f : M → M'} {g : M' → M''}
+    (hf : MDifferentiable I I' f) (hg : MDifferentiable I' I'' g)
+    (ω : RoughBundleForm I'' M'' V k) :
+    bundleMpullback I I'' (g ∘ f) ω =
+      bundleMpullback I I' f (bundleMpullback I' I'' g ω) :=
+  funext fun x ↦ bundleMpullback_comp_at (hf x) (hg (f x)) ω
+
 end Composition
 
 section FixedCoefficients
@@ -115,11 +185,188 @@ section FixedCoefficients
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [ContinuousAdd F]
   [ContinuousConstSMul ℝ F]
 
+/-- Pullback of a fixed-coefficient form using the derivative within `s`, as a linear map. -/
+def mpullbackWithin (I : ModelWithCorners ℝ E H) (I' : ModelWithCorners ℝ E' H')
+    (f : M → M') (s : Set M) : RoughForm I' M' F k →ₗ[ℝ] RoughForm I M F k where
+  toFun ω := bundleMpullbackWithin I I' f s ω
+  map_add' := bundleMpullbackWithin_add f s
+  map_smul' := bundleMpullbackWithin_smul f s
+
+/-- Evaluation of fixed-coefficient within-set pullback on tangent vectors. -/
+@[simp]
+theorem mpullbackWithin_apply (f : M → M') (s : Set M) (ω : RoughForm I' M' F k)
+    (x : M) (v : Fin k → TangentSpace I x) :
+    mpullbackWithin I I' f s ω x v =
+      ω (f x) (fun i ↦ mfderivWithin I I' f s x (v i)) :=
+  bundleMpullbackWithin_apply f s ω x v
+
+/-- Pullback of a fixed-coefficient rough form along the manifold derivative, as a linear map. -/
+def mpullback (I : ModelWithCorners ℝ E H) (I' : ModelWithCorners ℝ E' H')
+    (f : M → M') : RoughForm I' M' F k →ₗ[ℝ] RoughForm I M F k where
+  toFun ω := bundleMpullback I I' f ω
+  map_add' := bundleMpullback_add f
+  map_smul' := bundleMpullback_smul f
+
+/-- Evaluation of fixed-coefficient pullback on tangent vectors. -/
+@[simp]
+theorem mpullback_apply (f : M → M') (ω : RoughForm I' M' F k)
+    (x : M) (v : Fin k → TangentSpace I x) :
+    mpullback I I' f ω x v = ω (f x) (fun i ↦ mfderiv I I' f x (v i)) :=
+  bundleMpullback_apply f ω x v
+
+/-- Evaluation of the pullback of a two-form on a pair of tangent vectors. -/
+theorem mpullback_apply_pair (f : M → M') (ω : RoughForm I' M' F 2) (x : M)
+    (a b : TangentSpace I x) :
+    mpullback I I' f ω x ![a, b] = ω (f x) ![mfderiv I I' f x a, mfderiv I I' f x b] := by
+  rw [mpullback_apply]
+  congr 1
+  funext i
+  fin_cases i <;> rfl
+
+/-- Pullback within the whole manifold is ordinary pullback. -/
+@[simp]
+theorem mpullbackWithin_univ (f : M → M') (ω : RoughForm I' M' F k) :
+    mpullbackWithin I I' f univ ω = mpullback I I' f ω :=
+  bundleMpullbackWithin_univ f ω
+
+/-- Maps that agree near `x` within `s`, and at `x`, pull a form back within `s` to the same value
+at `x`. -/
+theorem _root_.Filter.EventuallyEq.mpullbackWithin_eq {f g : M → M'} {s : Set M} {x : M}
+    (h : f =ᶠ[𝓝[s] x] g) (hx : f x = g x) (ω : RoughForm I' M' F k) :
+    mpullbackWithin I I' f s ω x = mpullbackWithin I I' g s ω x := by
+  refine ContinuousAlternatingMap.ext fun v ↦ ?_
+  rw [mpullbackWithin_apply, mpullbackWithin_apply, h.mfderivWithin_eq hx]
+  -- `tangentSpaceCast` is the identity of the model space, so only the base point differs.
+  change ω (f x) (fun i ↦ mfderivWithin I I' g s x (v i)) =
+    ω (g x) (fun i ↦ mfderivWithin I I' g s x (v i))
+  rw [hx]
+
+/-- Maps that agree on `s` pull a form back within `s` to the same value at each point of `s`. -/
+theorem mpullbackWithin_congr {f g : M → M'} {s : Set M} {x : M} (h : EqOn f g s) (hx : x ∈ s)
+    (ω : RoughForm I' M' F k) : mpullbackWithin I I' f s ω x = mpullbackWithin I I' g s ω x :=
+  (Filter.eventuallyEq_of_mem self_mem_nhdsWithin h).mpullbackWithin_eq (h hx) ω
+
+/-- Maps that agree near `x` pull a form back to the same value at `x`. -/
+theorem _root_.Filter.EventuallyEq.mpullback_eq {f g : M → M'} {x : M} (h : f =ᶠ[𝓝 x] g)
+    (ω : RoughForm I' M' F k) : mpullback I I' f ω x = mpullback I I' g ω x := by
+  rw [← mpullbackWithin_univ, ← mpullbackWithin_univ]
+  exact (h.filter_mono nhdsWithin_le_nhds).mpullbackWithin_eq h.eq_of_nhds ω
+
+/-- A pullback vanishes at every point where the form vanishes at the image point. -/
+theorem mpullback_apply_eq_zero {f : M → M'} {ω : RoughForm I' M' F k} {x : M}
+    (h : ω (f x) = 0) : mpullback I I' f ω x = 0 := by
+  ext v
+  simp [mpullback_apply, h]
+
+/-- The pullback of a form of positive degree along a constant map vanishes: the derivative of a
+constant map is zero, and a form of positive degree vanishes on zero vectors. -/
+@[simp]
+theorem mpullback_const (hk : k ≠ 0) (y : M') (ω : RoughForm I' M' F k) :
+    mpullback I I' (fun _ : M ↦ y) ω = 0 := by
+  ext x v
+  rw [mpullback_apply, mfderiv_const]
+  exact (ω y).map_coord_zero ⟨0, Nat.pos_of_ne_zero hk⟩ (zero_apply _)
+
+/-- Within-set pullback respects scalar multiplication of the coefficients, by any scalars
+acting continuously on the coefficient space and commuting with the real action. -/
+@[simp]
+theorem mpullbackWithin_smul {S : Type*} [Monoid S] [DistribMulAction S F]
+    [ContinuousConstSMul S F] [SMulCommClass ℝ S F] (f : M → M') (s : Set M)
+    (c : S) (ω : RoughForm I' M' F k) :
+    mpullbackWithin I I' f s (c • ω) = c • mpullbackWithin I I' f s ω :=
+  bundleMpullbackWithin_smul f s c ω
+
+/-- Pullback respects scalar multiplication of the coefficients, by any scalars acting
+continuously on the coefficient space and commuting with the real action. -/
+@[simp]
+theorem mpullback_smul {S : Type*} [Monoid S] [DistribMulAction S F]
+    [ContinuousConstSMul S F] [SMulCommClass ℝ S F] (f : M → M') (c : S)
+    (ω : RoughForm I' M' F k) : mpullback I I' f (c • ω) = c • mpullback I I' f ω :=
+  bundleMpullback_smul f c ω
+
+/-- Pullback by the identity fixes forms. -/
+@[simp]
+theorem mpullback_id (ω : RoughForm I M F k) : mpullback I I id ω = ω :=
+  bundleMpullback_id ω
+
+/-- The within-set chain rule for fixed-coefficient forms. -/
+theorem mpullbackWithin_comp_at {f : M → M'} {g : M' → M''}
+    {s : Set M} {t : Set M'} {x : M} (hf : MDifferentiableWithinAt I I' f s x)
+    (hg : MDifferentiableWithinAt I' I'' g t (f x)) (hst : MapsTo f s t)
+    (hs : UniqueMDiffWithinAt I s x) (ω : RoughForm I'' M'' F k) :
+    mpullbackWithin I I'' (g ∘ f) s ω x =
+      mpullbackWithin I I' f s (mpullbackWithin I' I'' g t ω) x :=
+  bundleMpullbackWithin_comp_at hf hg hst hs ω
+
+/-- The chain rule for fixed-coefficient forms at a point. -/
+theorem mpullback_comp_at {f : M → M'} {g : M' → M''} {x : M}
+    (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
+    (ω : RoughForm I'' M'' F k) :
+    mpullback I I'' (g ∘ f) ω x = mpullback I I' f (mpullback I' I'' g ω) x :=
+  bundleMpullback_comp_at hf hg ω
+
+/-- Pullback reverses composition of differentiable maps. -/
+theorem mpullback_comp {f : M → M'} {g : M' → M''}
+    (hf : MDifferentiable I I' f) (hg : MDifferentiable I' I'' g)
+    (ω : RoughForm I'' M'' F k) :
+    mpullback I I'' (g ∘ f) ω = mpullback I I' f (mpullback I' I'' g ω) :=
+  bundleMpullback_comp hf hg ω
+
+/-- Pullback of a degree-zero form is composition of its underlying function. -/
+@[simp]
+theorem mpullback_ofFunction (f : M → M') (a : M' → F) :
+    mpullback I I' f (RoughForm.ofFunction I' a) = RoughForm.ofFunction I (a ∘ f) := by
+  ext x v
+  simp
+
+/-- Within-set pullback of a degree-zero form is function composition. -/
+@[simp]
+theorem mpullbackWithin_ofFunction (f : M → M') (s : Set M) (a : M' → F) :
+    mpullbackWithin I I' f s (RoughForm.ofFunction I' a) = RoughForm.ofFunction I (a ∘ f) := by
+  ext x v
+  simp
+
+/-- On model spaces, within-set pullback is the flat pullback by the Fréchet derivative. -/
+theorem mpullbackWithin_eq_flat (f : E → E') (s : Set E)
+    (ω : RoughForm 𝓘(ℝ, E') E' F k) :
+    mpullbackWithin 𝓘(ℝ, E) 𝓘(ℝ, E') f s ω =
+      fun x ↦ (ω (f x)).compContinuousLinearMap (fderivWithin ℝ f s x) := by
+  ext x v
+  simp only [mpullbackWithin_apply, mfderivWithin_eq_fderivWithin]
+  -- Mathlib identifies model-space tangent spaces definitionally with the model spaces.
+  rfl
+
+/-- The within-set chain rule for precomposition by a map of normed spaces: the within-set
+pullback along `u ∘ L`, for a map `L` carrying `s` into `t` with derivative `A` within `s` at `y`,
+is the within-set pullback along `u` at `L y` precomposed with `A`. -/
+theorem mpullbackWithin_comp_apply_of_hasFDerivWithinAt {u : E' → M} {L : E'' → E'}
+    {A : E'' →L[ℝ] E'} {s : Set E''} {t : Set E'} {y : E''}
+    (hL : HasFDerivWithinAt L A s y) (hu : MDifferentiableWithinAt 𝓘(ℝ, E') I u t (L y))
+    (hst : MapsTo L s t) (hs : UniqueDiffWithinAt ℝ s y) (ω : RoughForm I M F k) :
+    mpullbackWithin 𝓘(ℝ, E'') I (u ∘ L) s ω y =
+      (mpullbackWithin 𝓘(ℝ, E') I u t ω (L y)).compContinuousLinearMap A := by
+  rw [mpullbackWithin_comp_at hL.differentiableWithinAt.mdifferentiableWithinAt hu hst
+    (uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.2 hs), mpullbackWithin_eq_flat]
+  exact congrArg _ (hL.fderivWithin hs)
+
 end FixedCoefficients
 
 section NormedCoefficients
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- The pullback of a form at `x` is the form at `f x` composed with the differential of `f`,
+read as an operator on alternating maps of the model spaces. The two sides agree up to unfolding
+the tangent spaces to the model spaces; this is the form in which pullbacks are differentiated. -/
+theorem mpullback_apply_eq_compContinuousLinearMapCLM (f : M → M') (η : RoughForm I' M' F k)
+    (x : M) :
+    mpullback I I' f η x =
+      ContinuousAlternatingMap.compContinuousLinearMapCLM (ι := Fin k) (F := F)
+        (mfderiv I I' f x : E →L[ℝ] E') (η (f x)) := by
+  ext v
+  rw [mpullback_apply]
+  -- The right side is `η (f x)` evaluated on the vectors `mfderiv I I' f x (v i)`, up to unfolding.
+  rfl
 
 end NormedCoefficients
 end TauCeti

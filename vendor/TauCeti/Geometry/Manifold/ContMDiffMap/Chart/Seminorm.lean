@@ -11,7 +11,7 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Topology
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 
 /-!
 # Compact chart seminorms
@@ -87,6 +87,15 @@ theorem chartDerivativeSeminorm_lt_iff (x : M)
   rw [chartDerivativeSeminorm_apply, ContinuousMap.norm_lt_iff _ hr]
   exact Subtype.forall
 
+/-- Enlarging the compact coordinate set can only increase its derivative seminorm. -/
+theorem chartDerivativeSeminorm_mono (x : M)
+    {K L : TopologicalSpace.Compacts (extChartAt I x).target} (hKL : K ≤ L)
+    (m : ℕ) (hm : m ≤ n) :
+    chartDerivativeSeminorm (F := F) x K m hm ≤ chartDerivativeSeminorm x L m hm := by
+  intro f
+  rw [chartDerivativeSeminorm_apply, chartDerivativeSeminorm_apply]
+  exact ContinuousMap.norm_restrict_mono_set _ hKL
+
 /-- A compact coordinate derivative seminorm is continuous in the weak Whitney topology. -/
 theorem continuous_chartDerivativeSeminorm (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (m : ℕ) (hm : m ≤ n) :
@@ -121,6 +130,13 @@ theorem chartCkSeminorm_le_iff (x : M)
   · intro h
     exact Seminorm.finset_sup_apply_le hr fun m _ ↦
       (chartDerivativeSeminorm_le_iff x K m _ f hr).mpr (h m (by omega))
+
+/-- Enlarging the compact coordinate set can only increase the compact chart `C^k` seminorm. -/
+theorem chartCkSeminorm_mono (x : M)
+    {K L : TopologicalSpace.Compacts (extChartAt I x).target} (hKL : K ≤ L)
+    (k : ℕ) (hk : k ≤ n) :
+    chartCkSeminorm (F := F) x K k hk ≤ chartCkSeminorm x L k hk :=
+  Finset.sup_mono_fun fun m _ ↦ chartDerivativeSeminorm_mono x hKL m _
 
 /-- The compact chart `C^k` seminorm bounds every derivative seminorm of order at most `k`. -/
 theorem chartDerivativeSeminorm_le_chartCkSeminorm (x : M)

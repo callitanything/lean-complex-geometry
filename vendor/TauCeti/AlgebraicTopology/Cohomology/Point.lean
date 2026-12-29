@@ -140,4 +140,19 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
   (R : C) (k : Type*) [Ring k] [Linear k C] (M : C)
 
+/-- **The positive-degree singular cohomology of a contractible space vanishes**, for arbitrary
+coefficients. -/
+theorem isZero_singularCohomology_of_contractibleSpace (X : TopCat.{w}) [ContractibleSpace X]
+    {n : ℕ} (hn : n ≠ 0) : IsZero (X.singularCohomology R k M n) := by
+  rw [IsZero.iff_id_eq_zero, ← TopCat.singularCohomologyMap_id]
+  exact TopCat.singularCohomologyMap_eq_zero_of_nullhomotopic (f := 𝟙 X) (id_nullhomotopic X) hn
+
+/-- **The singular cohomology of the empty space vanishes** in every degree, for arbitrary
+coefficients: there are no singular simplices, so the singular cochain complex is zero. -/
+theorem isZero_singularCohomology_of_isEmpty (X : TopCat.{w}) [IsEmpty X] (n : ℕ) :
+    IsZero (X.singularCohomology R k M n) :=
+  (HomologicalComplex.homologyFunctor _ _ n).map_isZero
+    ((ChainComplex.linearYonedaFunctor k M).map_isZero
+      ((TopCat.toSSet.obj X).isZero_chainComplex R).op)
+
 end TauCeti

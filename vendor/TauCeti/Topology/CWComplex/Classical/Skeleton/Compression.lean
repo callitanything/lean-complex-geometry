@@ -212,4 +212,16 @@ theorem exists_homotopicRel_skeletonLT_finrank {K : Set E} (hK : IsCompact K) {n
     rw [mem_ofPred_eq, ← hfg₁.fst_eq_snd (hsub hx)]
     exact hx
 
+/-- **Points of `C` are joined to the `n`-skeleton.** If `A` is the `n`-skeleton
+`skeletonLT C (n + 1)` of a relative CW complex `C`, then every point of `C` is joined by a path in
+`C` to a point of `A`. -/
+theorem exists_joined_skeletonLT {n : ℕ} {A : Set X}
+    (hA : (skeletonLT C (n + 1) : Set X) = A) (hAC : A ⊆ C)
+    (x : C) : ∃ a : A, Joined (inclusion hAC a) x := by
+  -- Compress the constant map at `x` from a point into the skeleton.
+  obtain ⟨g, ⟨H⟩, hg⟩ := exists_homotopicRel_skeletonLT_finrank (C := C) (K := univ)
+    (isCompact_univ (X := Fin 0 → ℝ)) (by simp) (ContinuousMap.const _ x)
+  let z : (univ : Set (Fin 0 → ℝ)) := ⟨0, mem_univ _⟩
+  exact ⟨⟨_, hA ▸ hg z⟩, ⟨(H.evalAt z).symm.cast (by simp) (by simp)⟩⟩
+
 end TauCeti

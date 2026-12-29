@@ -58,6 +58,11 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : ℕ∞ω} {f : E → F} {s : Set E} {x : E}
 
+/-- If `f` is `C^n` at `x` with `1 ≤ n`, then `f` is differentiable on a neighborhood of `x`. -/
+theorem ContDiffAt.eventually_differentiableAt (hf : ContDiffAt 𝕜 n f x) (hn : 1 ≤ n) :
+    ∀ᶠ y in 𝓝 x, DifferentiableAt 𝕜 f y :=
+  ((hf.of_le hn).eventually (by simp)).mono fun _ hy ↦ hy.differentiableAt_one
+
 /-- If `f` is `C¹` on the part `s ∩ O` of a set of unique differentiability `s` in an open set `O`,
 its derivative within `s` is continuous on `s ∩ O`. -/
 theorem ContDiffOn.continuousOn_fderivWithin_of_inter {O : Set E} (hf : ContDiffOn 𝕜 n f (s ∩ O))

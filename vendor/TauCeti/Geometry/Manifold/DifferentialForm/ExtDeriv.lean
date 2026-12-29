@@ -11,11 +11,11 @@ module
 public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Analysis.Calculus.DifferentialForm.Const
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Basic
+public import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
-public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 
 /-!
 # The exterior derivative of differential forms on manifolds
@@ -240,10 +240,127 @@ theorem mextDeriv_smul {R : Type*} [DivisionSemiring R] [Module R F]
     mextDeriv (c • φ) = c • mextDeriv φ :=
   funext fun _ ↦ mextDerivWithin_smul c (uniqueMDiffWithinAt_univ I)
 
+@[simp]
+theorem mextDeriv_neg (φ : RoughForm I M F k) : mextDeriv (-φ) = -mextDeriv φ := by
+  rw [← neg_one_smul ℝ φ, mextDeriv_smul, neg_one_smul]
+
 /-! ### The model space -/
+
+/-- Over the model space `𝓘(ℝ, E)`, the coordinate expression of a form is the form itself. -/
+@[simp]
+theorem RoughForm.inChartAt_modelSpace (φ : RoughForm 𝓘(ℝ, E) E F k) (x : E) :
+    φ.inChartAt x = φ := by
+  funext z
+  ext v
+  rw [RoughForm.inChartAt_apply, extChartAt_model_space_eq_id]
+  simp only [PartialEquiv.refl_symm, PartialEquiv.refl_coe, modelWithCornersSelf_coe, range_id,
+    mfderivWithin_univ]
+  rw [mfderiv_id]
+  rfl
+
+/-- Over the model space `𝓘(ℝ, E)`, the manifold exterior derivative within a set is the flat
+exterior derivative `extDerivWithin`. -/
+theorem mextDerivWithin_eq_extDerivWithin (φ : RoughForm 𝓘(ℝ, E) E F k) (s : Set E) (x : E) :
+    mextDerivWithin φ s x = extDerivWithin (E := E) (F := F) φ s x := by
+  simp only [mextDerivWithin_def, RoughForm.inChartAt_modelSpace, extChartAt_model_space_eq_id,
+    PartialEquiv.refl_symm, PartialEquiv.refl_coe, preimage_id, modelWithCornersSelf_coe,
+    range_id, inter_univ, id_eq]
+  rfl
+
+/-- Over the model space `𝓘(ℝ, E)`, the manifold exterior derivative is the flat exterior
+derivative `extDeriv`. -/
+theorem mextDeriv_eq_extDeriv (φ : RoughForm 𝓘(ℝ, E) E F k) (x : E) :
+    mextDeriv φ x = extDeriv (E := E) (F := F) φ x := by
+  rw [← mextDerivWithin_univ, mextDerivWithin_eq_extDerivWithin]
+  exact congrFun (extDerivWithin_univ (𝕜 := ℝ) (E := E) (F := F) φ) x
 
 /-! ### Functions -/
 
+/-- The coordinate expression of the `0`-form of a function is the `0`-form of the function
+written in the chart. -/
+@[simp]
+theorem RoughForm.inChartAt_ofFunction (f : M → F) (x₀ : M) :
+    (RoughForm.ofFunction I f).inChartAt x₀ = fun z ↦
+      ContinuousAlternatingMap.constOfIsEmpty ℝ E (Fin 0) (f ((extChartAt I x₀).symm z)) := by
+  funext z
+  ext v
+  rw [inChartAt_apply, ofFunction_apply, ContinuousAlternatingMap.constOfIsEmpty_apply]
+
+/-- The exterior derivative of the `0`-form of a function is its manifold derivative, read as a
+`1`-form. -/
+theorem mextDerivWithin_ofFunction (f : M → F) (hs : UniqueMDiffWithinAt I s x) :
+    mextDerivWithin (RoughForm.ofFunction I f) s x =
+      ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) F (0 : Fin 1)
+        (mvfderivWithin I f s x) := by
+  rw [mextDerivWithin_def, RoughForm.inChartAt_ofFunction]
+  refine (extDerivWithin_constOfIsEmpty (f ∘ (extChartAt I x).symm) hs).trans ?_
+  congr 1
+  ext v
+  by_cases hf : MDifferentiableWithinAt I 𝓘(ℝ, F) f s x
+  · -- the identifications of tangent spaces with model spaces inside `mfderivWithin` are the
+    -- identity maps
+    simp [mvfderivWithin, mfderivWithin, hf, writtenInExtChartAt]
+    rfl
+  · have hd : ¬DifferentiableWithinAt ℝ (f ∘ (extChartAt I x).symm)
+        ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := fun hd ↦
+      hf (mdifferentiableWithinAt_iff.2 ⟨continuousWithinAt_iff_source.2 hd.continuousWithinAt,
+        by simpa [extChartAt_model_space_eq_id] using hd⟩)
+    rw [fderivWithin_zero_of_not_differentiableWithinAt hd]
+    simp only [mvfderivWithin, mfderivWithin_zero_of_not_mdifferentiableWithinAt hf,
+      ContinuousLinearMap.comp_zero]
+    rfl
+
+/-- The exterior derivative of the `0`-form of a function is its manifold derivative, read as a
+`1`-form. -/
+theorem mextDeriv_ofFunction (f : M → F) (x : M) :
+    mextDeriv (RoughForm.ofFunction I f) x =
+      ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) F (0 : Fin 1)
+        (mvfderiv I f x) := by
+  rw [← mextDerivWithin_univ, mextDerivWithin_ofFunction f (uniqueMDiffWithinAt_univ I),
+    mvfderivWithin_univ]
+
+/-- The exterior derivative of the `0`-form of a function, evaluated on a tangent vector, is the
+manifold derivative of the function applied to that vector. -/
+theorem mextDeriv_ofFunction_apply (f : M → F) (x : M) (v : TangentSpace I x) :
+    mextDeriv (RoughForm.ofFunction I f) x ![v] = mfderiv I 𝓘(ℝ, F) f x v := by
+  rw [mextDeriv_ofFunction, ContinuousAlternatingMap.ofSubsingleton_apply_apply,
+    mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, Matrix.cons_val_zero]
+  exact NormedSpace.fromTangentSpace_apply _ _
+
+/-- The exterior derivative of the `0`-form of a function vanishes at a point exactly when the
+manifold derivative of the function does. -/
+@[simp]
+theorem mextDeriv_ofFunction_apply_eq_zero_iff {f : M → F} {x : M} :
+    mextDeriv (RoughForm.ofFunction I f) x = 0 ↔ mfderiv I 𝓘(ℝ, F) f x = 0 := by
+  rw [mextDeriv_ofFunction]
+  constructor
+  · intro h
+    ext v
+    simpa [mvfderiv] using DFunLike.congr_fun h fun _ ↦ v
+  · intro h
+    ext v
+    simp [mvfderiv, h]
+
+/-- The `0`-form of a differentiable function is closed exactly when the function is locally
+constant. The manifold may have boundary or corners. -/
+theorem mextDeriv_ofFunction_eq_zero_iff [IsManifold I 1 M] {f : M → F}
+    (hf : MDifferentiable I 𝓘(ℝ, F) f) :
+    mextDeriv (RoughForm.ofFunction I f) = 0 ↔ IsLocallyConstant f := by
+  refine ⟨fun h ↦ hf.isLocallyConstant_of_mfderiv_eq_zero fun x ↦
+      mextDeriv_ofFunction_apply_eq_zero_iff.mp (congrFun h x),
+    fun h ↦ funext fun x ↦ mextDeriv_ofFunction_apply_eq_zero_iff.mpr ?_⟩
+  have hfx : f =ᶠ[𝓝 x] fun _ ↦ f x := (IsLocallyConstant.iff_eventually_eq f).mp h x
+  exact hfx.mfderiv_eq.trans (mfderiv_const ..)
+
 /-! ### Forms of top degree -/
+
+/-- On a manifold of finite dimension at most `k`, the exterior derivative of every rough `k`-form
+vanishes, since there are no nonzero `(k + 1)`-forms. In particular, top-degree forms are closed. -/
+theorem mextDeriv_eq_zero_of_finrank_le [FiniteDimensional ℝ E]
+    (h : Module.finrank ℝ E ≤ k) (φ : RoughForm I M F k) : mextDeriv φ = 0 := by
+  funext x
+  -- `TangentSpace I x` is the model space `E` by definition
+  have hx : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
+  exact (mextDeriv φ x).eq_zero_of_finrank_lt (by simpa [hx] using Nat.lt_succ_of_le h)
 
 end TauCeti

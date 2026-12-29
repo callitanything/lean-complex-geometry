@@ -497,6 +497,21 @@ theorem continuousLinearMapAt_symmL_coordChange {x x₀ y : M}
   exact tangentCoordChange_comp (I := I) (w := x) (x := y) (y := x₀) (z := y) (v := u)
     ⟨⟨hy1, hy2⟩, hy3⟩
 
+/-- The matrix of a tangent coordinate change in a finite basis of the model space is the
+change-of-basis matrix between the corresponding chart-local frames. -/
+theorem tangentCoordChange_toMatrix {ι : Type*} [Fintype ι] [DecidableEq ι] (α β : M)
+    (b : Basis ι 𝕜 E) {x : M}
+    (hα : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
+    (hβ : x ∈ (trivializationAt E (TangentSpace I) β).baseSet) :
+    LinearMap.toMatrix b b (tangentCoordChange I α β x).toLinearMap =
+      ((trivializationAt E (TangentSpace I) β).basisAt b hβ).toMatrix
+        ((trivializationAt E (TangentSpace I) α).basisAt b hα) := by
+  rw [← coordChangeL_toMatrix b hα hβ]
+  congr 1
+  ext v
+  exact (VectorBundleCore.trivializationAt_coordChange_eq
+    (Z := tangentBundleCore I M) ⟨hα, hβ⟩ v).symm
+
 end TangentReading
 
 end TangentChart
@@ -506,6 +521,72 @@ section BasePoint
 variable [IsManifold I 1 M]
 
 end BasePoint
+
+/-- The canonical identification between the tangent space of an open submanifold and the ambient
+tangent space. Both are Mathlib's type synonym for the common model vector space.
+
+This is deliberately a named equivalence rather than `ContinuousLinearEquiv.refl 𝕜 E`: because
+`TangentSpace` is not reducible, a statement phrased with `refl` is type-correct only after
+unfolding it, so `rw` and `simp` fail on such statements. Mathlib introduces
+`NormedSpace.fromTangentSpace` for the analogous identification for the same reason. -/
+def tangentSpaceOpenEquiv {U : Opens M} (x : U) :
+    TangentSpace I x ≃L[𝕜] TangentSpace I (x : M) where
+  toFun v := v
+  invFun v := v
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  continuous_toFun := continuous_id
+  continuous_invFun := continuous_id
+
+/-- The canonical equivalence between the tangent spaces of an open submanifold and its ambient
+manifold is the identity on vectors. -/
+@[simp]
+theorem tangentSpaceOpenEquiv_apply {U : Opens M} (x : U) (v : TangentSpace I x) :
+    tangentSpaceOpenEquiv (I := I) x v = v := by
+  exact (rfl)
+
+/-- The differential of the inclusion of an open submanifold is the canonical tangent-space
+identification. -/
+@[simp]
+theorem mfderiv_subtype_val {U : Opens M} (x : U) :
+    mfderiv I I (Subtype.val : U → M) x =
+      (tangentSpaceOpenEquiv (I := I) x).toContinuousLinearMap := by
+  ext v
+  rw [ContinuousLinearEquiv.coe_coe, tangentSpaceOpenEquiv_apply, mfderiv]
+  simp only [contMDiff_subtypeVal.mdifferentiableAt one_ne_zero, ↓reduceIte]
+  have h : writtenInExtChartAt I I x (Subtype.val : U → M) =ᶠ[
+      nhdsWithin (extChartAt I x x) (Set.range I)] id := by
+    have hmem : I.symm ⁻¹' (chartAt H x).target ∩ Set.range I ∈
+        nhdsWithin (extChartAt I x x) (Set.range I) := by
+      rw [← I.image_eq (chartAt H x).target]
+      exact (chartAt H x).extend_image_target_mem_nhds (mem_chart_source H x)
+    filter_upwards [hmem] with y hy
+    rcases hy with ⟨hyT, ⟨z, rfl⟩⟩
+    have hzT : z ∈ (chartAt H x).target := by
+      simpa only [Set.mem_preimage, I.left_inv] using hyT
+    simp only [writtenInExtChartAt, Function.comp_apply, extChartAt,
+      OpenPartialHomeomorph.extend_coe, OpenPartialHomeomorph.extend_coe_symm, I.left_inv, id_eq]
+    -- The chart of `U` at `x` is by definition the subtype restriction of the ambient chart, so
+    -- its inverse followed by the inclusion is the ambient inverse chart on the restricted target.
+    have hsymm : ((chartAt H x).symm z : M) = (chartAt H (x : M)).symm z := by
+      rw [Opens.chartAt_eq]
+      exact (chartAt H (x : M)).subtypeRestr_symm_apply ⟨x⟩ hzT
+    rw [hsymm]
+    simp only [(chartAt H (x : M)).right_inv
+        ((chartAt H (x : M)).subtypeRestr_target_subset ⟨x⟩ hzT)]
+  have hxRange : extChartAt I x x ∈ Set.range I :=
+    ⟨chartAt H x x, rfl⟩
+  rw [h.fderivWithin_eq_of_mem hxRange,
+    fderivWithin_id
+      (I.uniqueDiffOn.uniqueDiffWithinAt hxRange)]
+  rfl
+
+/-- The differential of the inclusion of an open submanifold fixes every tangent vector, the
+tangent spaces of the open submanifold and of the ambient manifold being the same. -/
+theorem mfderiv_subtype_val_apply {U : Opens M} (x : U) (v : TangentSpace I x) :
+    mfderiv I I (Subtype.val : U → M) x v = v := by
+  rw [mfderiv_subtype_val]
+  exact tangentSpaceOpenEquiv_apply x v
 
 section RestrictOpen
 
@@ -520,7 +601,59 @@ theorem mdifferentiableAt_comp_subtype_val_iff {U : Opens N} {f : N → M} {x : 
     MDifferentiableAt J I (f ∘ (Subtype.val : U → N)) x ↔ MDifferentiableAt J I f (x : N) :=
   (differentiableWithinAt_localInvariantProp.liftPropAt_iff_comp_subtypeVal f x).symm
 
+/-- A map into an open subset is differentiable at a point exactly when its composition with the
+inclusion is. -/
+@[simp]
+theorem mdifferentiableAt_subtype_val_comp_iff {U : Opens M} {f : N → U} {x : N} :
+    MDifferentiableAt J I ((Subtype.val : U → M) ∘ f) x ↔ MDifferentiableAt J I f x :=
+  ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff f Set.univ x
+
+/-- Restricting a map to an open source does not change its differential. -/
+theorem mfderiv_comp_subtype_val_apply {U : Opens N} {f : N → M} {x : U}
+    (v : TangentSpace J x) :
+    mfderiv J I (f ∘ (Subtype.val : U → N)) x v = mfderiv J I f (x : N) v := by
+  by_cases hf : MDifferentiableAt J I f (x : N)
+  · rw [mfderiv_comp x hf (contMDiff_subtypeVal.mdifferentiableAt one_ne_zero),
+      ContinuousLinearMap.comp_apply, mfderiv_subtype_val, ContinuousLinearEquiv.coe_coe,
+      tangentSpaceOpenEquiv_apply]
+  · rw [mfderiv_zero_of_not_mdifferentiableAt hf,
+      mfderiv_zero_of_not_mdifferentiableAt (mdifferentiableAt_comp_subtype_val_iff.not.mpr hf)]
+    rfl
+
+/-- Following a map into an open target by the inclusion does not change its differential. -/
+theorem mfderiv_subtype_val_comp_apply {U : Opens M} {f : N → U} {x : N}
+    (v : TangentSpace J x) :
+    mfderiv J I ((Subtype.val : U → M) ∘ f) x v = mfderiv J I f x v := by
+  by_cases hf : MDifferentiableAt J I f x
+  · rw [mfderiv_comp x (contMDiff_subtypeVal.mdifferentiableAt one_ne_zero) hf,
+      ContinuousLinearMap.comp_apply]
+    exact mfderiv_subtype_val_apply _ _
+  · rw [mfderiv_zero_of_not_mdifferentiableAt hf,
+      mfderiv_zero_of_not_mdifferentiableAt (mdifferentiableAt_subtype_val_comp_iff.not.mpr hf)]
+    rfl
+
 end RestrictOpen
+
+/-- If a map `f` between open submanifolds is the restriction of a map `A` of the ambient
+manifolds, then the differential of `f` at `x` is the differential of `A` at `x`, on the common
+model space of the tangent spaces (both are `0` when `f` is not differentiable at `x`). -/
+theorem mfderiv_apply_of_subtype_val_comp_eq
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+    {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
+    {U : Opens M} {V : Opens M'} {f : U → V} {A : M → M'} {x : U}
+    (hcomp : Subtype.val ∘ f = A ∘ Subtype.val) (v : TangentSpace I x) :
+    mfderiv I I' f x v = mfderiv I I' A x v := by
+  rw [← mfderiv_subtype_val_comp_apply, hcomp, mfderiv_comp_subtype_val_apply]
+
+/-- The differential of the inclusion of nested open submanifolds is the identity of the common
+model vector space. -/
+@[simp]
+theorem mfderiv_inclusion_apply {U V : Opens M} (h : U ≤ V) (x : U)
+    (v : TangentSpace I x) : mfderiv I I (Opens.inclusion h) x v = v := by
+  have h' := mfderiv_apply_of_subtype_val_comp_eq (I' := I) (f := Opens.inclusion h) (A := id) rfl v
+  rw [mfderiv_id] at h'
+  exact h'
 
 section RestrictOpenBilin
 

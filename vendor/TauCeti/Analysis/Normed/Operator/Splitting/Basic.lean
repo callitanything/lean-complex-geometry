@@ -126,6 +126,16 @@ theorem kerSection_apply_of_mem_ker (h : (A.prod q).IsInvertible) {x : M} (hx : 
     simp [← he, ContinuousLinearEquiv.symm_apply_apply]
   rwa [hx'] at this
 
+/-- **The section is characterised by its defining property.** Any continuous linear map sent to
+`(0, v)` by the pair is `ContinuousLinearMap.kerSection`, so consumers never need to unfold the
+definition. -/
+theorem eq_kerSection (h : (A.prod q).IsInvertible) {g : G →L[R] M}
+    (hg : ∀ v, A.prod q (g v) = (0, v)) : g = A.kerSection q := by
+  obtain ⟨e, he⟩ := h
+  have hinj : Function.Injective ⇑(A.prod q) := by rw [← he]; exact e.injective
+  exact ContinuousLinearMap.ext fun v ↦
+    hinj ((hg v).trans (prod_apply_kerSection ⟨e, he⟩ v).symm)
+
 /-- The section is injective, being a right inverse of `q`. -/
 theorem kerSection_injective (h : (A.prod q).IsInvertible) :
     Function.Injective (A.kerSection q) := by
@@ -148,6 +158,12 @@ noncomputable def kerEquivOfProd (A : M →L[R] F) (q : M →L[R] G)
     ((A.kerSection q).codRestrict A.ker kerSection_mem_ker) (q ∘L A.ker.subtypeL)
     (ContinuousLinearMap.ext fun x ↦ Subtype.ext (kerSection_apply_of_mem_ker h x.property))
     (ContinuousLinearMap.ext (apply_kerSection_right h))
+
+/-- The isomorphism `G ≃L[R] ↥A.ker` is the section, read in the ambient space. -/
+@[simp]
+theorem coe_kerEquivOfProd_apply (h : (A.prod q).IsInvertible) (v : G) :
+    ((kerEquivOfProd A q h v : ↥A.ker) : M) = A.kerSection q v :=
+  (rfl)
 
 section Projections
 

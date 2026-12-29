@@ -150,6 +150,16 @@ def singularCohomologyComplSingletonKroneckerEquiv (n : ℕ) :
   haveI := projective_singularHomology_complSingleton R φ hx
   TopPair.singularKroneckerEquivOfProjectiveHomology _ R N n
 
+/-- The equivalence `TauCeti.singularCohomologyComplSingletonKroneckerEquiv` is the relative
+Kronecker map. -/
+@[simp]
+lemma singularCohomologyComplSingletonKroneckerEquiv_apply (n : ℕ)
+    (α : (TopPair.ofSubset ({x}ᶜ : Set (TopCat.of M))).singularCohomology R k N n) :
+    singularCohomologyComplSingletonKroneckerEquiv R N φ hx n α =
+      (TopPair.ofSubset ({x}ᶜ : Set (TopCat.of M))).singularKronecker k n α :=
+  haveI := projective_singularHomology_complSingleton R φ hx
+  TopPair.singularKroneckerEquivOfProjectiveHomology_apply _ R N n α
+
 include hx in
 /-- **Local cohomology vanishes outside the dimension**: at a point with a chart to a real normed
 space of finite dimension `d`, the local cohomology `Hⁿ(M, M ∖ {x}; R, N)` vanishes for `n ≠ d`,

@@ -76,6 +76,12 @@ class IsAffineStable (S : (TopCat.toSSet.obj X).Subcomplex) : Prop where
     (X.toSSetObjEquiv _).symm ((X.toSSetObjEquiv _ σ).comp (StdSimplex.continuousAffineMapMk v)) ∈
       S.obj (op ⦋k⦌)
 
+/-- The intersection of two affinely stable subcomplexes is affinely stable. -/
+instance (S T : (TopCat.toSSet.obj X).Subcomplex) [S.IsAffineStable] [T.IsAffineStable] :
+    (S ⊓ T).IsAffineStable where
+  comp_affineMapMk_mem hσ v :=
+    ⟨IsAffineStable.comp_affineMapMk_mem hσ.1 v, IsAffineStable.comp_affineMapMk_mem hσ.2 v⟩
+
 end SSet.Subcomplex
 
 namespace TauCeti
@@ -142,6 +148,49 @@ lemma subcomplexSubdivisionX_ι (n : ℕ) :
   ext σ
   simp [singularChain_subdivision_simplex, SSet.ι_chainComplexMap_f_assoc]
 
+@[simp]
+lemma subcomplexSubdivisionX_zero : subcomplexSubdivisionX R S 0 = 𝟙 _ := by
+  apply (cancel_mono ((SSet.chainComplexMap S.ι R).f 0)).1
+  simp
+
+/-- Barycentric subdivision as a chain endomorphism of the chains of an affinely stable
+subcomplex. -/
+def subcomplexSubdivisionChainMap : (S : SSet).chainComplex R ⟶ (S : SSet).chainComplex R where
+  f n := subcomplexSubdivisionX R S n
+  comm' i j _ := by
+    apply (cancel_mono ((SSet.chainComplexMap S.ι R).f j)).1
+    simp only [Category.assoc, ← HomologicalComplex.Hom.comm,
+      ← HomologicalComplex.Hom.comm_assoc, subcomplexSubdivisionX_ι_assoc,
+      subcomplexSubdivisionX_ι]
+    simpa only [singularSubdivisionChainMap_f, Category.assoc] using
+      congrArg ((SSet.chainComplexMap S.ι R).f i ≫ ·) ((singularSubdivisionChainMap R X).comm i j)
+
+@[simp]
+lemma subcomplexSubdivisionChainMap_f (n : ℕ) :
+    (subcomplexSubdivisionChainMap R S).f n = subcomplexSubdivisionX R S n := (rfl)
+
+/-- The restricted subdivision commutes with the inclusion into singular chains. -/
+@[reassoc (attr := simp)]
+lemma subcomplexSubdivisionChainMap_ι :
+    subcomplexSubdivisionChainMap R S ≫ SSet.chainComplexMap S.ι R =
+      SSet.chainComplexMap S.ι R ≫ singularSubdivisionChainMap R X := by
+  ext n : 1
+  simp
+
+/-- Iterated restricted subdivision commutes with the inclusion into singular chains. -/
+@[reassoc]
+lemma subcomplexSubdivisionChainMap_pow_f_ι (m n : ℕ) :
+    (End.of (subcomplexSubdivisionChainMap R S) ^ m).asHom.f n ≫
+        (SSet.chainComplexMap S.ι R).f n =
+      (SSet.chainComplexMap S.ι R).f n ≫
+        (End.of (singularSubdivisionChainMap R X) ^ m).asHom.f n := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [HomologicalComplex.pow_f_succ, HomologicalComplex.pow_f_succ, Category.assoc,
+      subcomplexSubdivisionChainMap_f, subcomplexSubdivisionX_ι, reassoc_of% ih,
+      singularSubdivisionChainMap_f]
+
 /-- The prism operator of barycentric subdivision restricted to the chains of an affinely stable
 subcomplex. -/
 def subcomplexPrismX (n : ℕ) :
@@ -163,8 +212,66 @@ lemma subcomplexPrismX_ι (n : ℕ) :
   ext σ
   simp [SSet.ι_chainComplexMap_f_assoc]
 
+@[simp]
+lemma subcomplexPrismX_zero : subcomplexPrismX R S 0 = 0 := by
+  ext σ
+  simp
+
+/-- The prism homotopy formula holds on the chains of an affinely stable subcomplex. -/
+lemma subcomplexPrismX_boundary_add_boundary_subcomplexPrismX (n : ℕ) :
+    ((S : SSet).chainComplex R).d (n + 1) n ≫ subcomplexPrismX R S n +
+        subcomplexPrismX R S (n + 1) ≫ ((S : SSet).chainComplex R).d (n + 2) (n + 1) =
+      𝟙 _ - subcomplexSubdivisionX R S (n + 1) := by
+  apply (cancel_mono ((SSet.chainComplexMap S.ι R).f (n + 1))).1
+  simp only [Preadditive.add_comp, Preadditive.sub_comp, Category.assoc,
+    ← HomologicalComplex.Hom.comm, ← HomologicalComplex.Hom.comm_assoc,
+    subcomplexPrismX_ι_assoc, subcomplexPrismX_ι, subcomplexSubdivisionX_ι, Category.id_comp]
+  simpa only [Preadditive.comp_add, Preadditive.comp_sub, Category.comp_id, Category.assoc] using
+    congrArg ((SSet.chainComplexMap S.ι R).f (n + 1) ≫ ·)
+      (singularPrismX_boundary_add_boundary_singularPrismX R X n)
+
+/-- Subdivision of the chains of an affinely stable subcomplex is chain homotopic to the
+identity, through the prism operator. -/
+def subcomplexSubdivisionHomotopy : Homotopy (𝟙 _) (subcomplexSubdivisionChainMap R S) :=
+  Homotopy.equivSubZero.symm <| Homotopy.mkChainComplex _ (subcomplexPrismX R S) (by simp)
+    fun n ↦ by simp [subcomplexPrismX_boundary_add_boundary_subcomplexPrismX]
+
+@[simp]
+lemma subcomplexSubdivisionHomotopy_hom (n : ℕ) :
+    (subcomplexSubdivisionHomotopy R S).hom n (n + 1) = subcomplexPrismX R S n :=
+  Homotopy.mkChainComplex_hom_succ _ _ _ _ n
+
 variable {Y : TopCat.{w}} (T : (TopCat.toSSet.obj Y).Subcomplex) [T.IsAffineStable]
   (f : X ⟶ Y) (g : (S : SSet) ⟶ (T : SSet)) (hg : g ≫ T.ι = S.ι ≫ TopCat.toSSet.map f)
 include hg
+
+/-- The restricted subdivision commutes with a map of affinely stable subcomplexes lying over a
+continuous map of spaces. -/
+@[reassoc]
+lemma subcomplexSubdivisionChainMap_naturality :
+    SSet.chainComplexMap g R ≫ subcomplexSubdivisionChainMap R T =
+      subcomplexSubdivisionChainMap R S ≫ SSet.chainComplexMap g R := by
+  have hι : SSet.chainComplexMap g R ≫ SSet.chainComplexMap T.ι R =
+      SSet.chainComplexMap S.ι R ≫ SSet.chainComplexMap (TopCat.toSSet.map f) R := by
+    simp only [← Functor.map_comp, hg]
+  apply (cancel_mono (SSet.chainComplexMap T.ι R)).1
+  simp only [Category.assoc, subcomplexSubdivisionChainMap_ι, hι, reassoc_of% hι,
+    subcomplexSubdivisionChainMap_ι_assoc]
+  -- Express the singular-chain functor through its defining simplicial-chain functor.
+  simpa [singularChainComplexFunctor] using
+    congrArg (SSet.chainComplexMap S.ι R ≫ ·) ((singularSubdivision R).naturality f)
+
+/-- The restricted prism operator commutes with a map of affinely stable subcomplexes lying over a
+continuous map of spaces. -/
+@[reassoc]
+lemma subcomplexPrismX_naturality (n : ℕ) :
+    (SSet.chainComplexMap g R).f n ≫ subcomplexPrismX R T n =
+      subcomplexPrismX R S n ≫ (SSet.chainComplexMap g R).f (n + 1) := by
+  have hι (k : ℕ) : (SSet.chainComplexMap g R).f k ≫ (SSet.chainComplexMap T.ι R).f k =
+      (SSet.chainComplexMap S.ι R).f k ≫ (SSet.chainComplexMap (TopCat.toSSet.map f) R).f k := by
+    simp only [← HomologicalComplex.comp_f, ← Functor.map_comp, hg]
+  apply (cancel_mono ((SSet.chainComplexMap T.ι R).f (n + 1))).1
+  simp only [Category.assoc, subcomplexPrismX_ι, hι, reassoc_of% hι n, subcomplexPrismX_ι_assoc]
+  exact congrArg ((SSet.chainComplexMap S.ι R).f n ≫ ·) (singularPrismX_naturality R X f n)
 
 end TauCeti

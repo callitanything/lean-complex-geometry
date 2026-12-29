@@ -82,6 +82,18 @@ theorem isClosed_image_of_closure_subset_target {s : Set X} (hs : IsClosed s)
 theorem mem_refl_source (x : X) : x ∈ (OpenPartialHomeomorph.refl X).source :=
   Set.mem_univ x
 
+/-- **Charts with the same inverse on a set.** If the inverses of `e₁` and `e₂` agree on a subset
+`s` of the target of `e₂`, a point of the source of `e₁` mapped into `s` by `e₁` lies in the source
+of `e₂`, and `e₂` maps it to the same point. -/
+theorem mem_source_and_apply_eq_of_eqOn_symm {e₁ e₂ : OpenPartialHomeomorph X Y} {s : Set Y}
+    (hs : s ⊆ e₂.target) (h : Set.EqOn e₁.symm e₂.symm s) {x : X} (hx : x ∈ e₁.source)
+    (hxs : e₁ x ∈ s) :
+    x ∈ e₂.source ∧ e₂ x = e₁ x := by
+  have hx' : e₂.symm (e₁ x) = x := by rw [← h hxs, e₁.left_inv hx]
+  refine ⟨hx' ▸ e₂.map_target (hs hxs), ?_⟩
+  conv_lhs => rw [← hx']
+  exact e₂.right_inv (hs hxs)
+
 /-- The restriction of an open partial homeomorphism to its source, as a continuous map. -/
 def sourceRestrict : C(e.source, Y) :=
   ⟨e.source.domRestrict e, e.continuousOn.domRestrict⟩

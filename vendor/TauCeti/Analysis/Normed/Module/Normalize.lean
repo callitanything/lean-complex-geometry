@@ -79,7 +79,32 @@ theorem coe_normalizeToSphere_apply {Y : Type*} [TopologicalSpace Y] (f : Y → 
 
 section Direction
 
+open Classical in
+/-- The direction of a vector on the unit sphere: `‖x‖⁻¹ • x` for a nonzero vector `x`, and the
+assigned point `e` of the sphere at the origin. -/
+def sphereDirection (e : sphere (0 : E) 1) (x : E) : sphere (0 : E) 1 :=
+  ⟨if x = 0 then e else normalize x, by
+    split_ifs with hx
+    exacts [e.property, mem_sphere_zero_iff_norm.2 (norm_normalize hx)]⟩
+
 variable (e : sphere (0 : E) 1) {x : E}
+
+/-- The direction of the origin is the assigned point. -/
+@[simp]
+theorem sphereDirection_zero : sphereDirection e 0 = e := by
+  simp [sphereDirection]
+
+/-- The direction of a nonzero vector is its normalization. -/
+theorem coe_sphereDirection_of_ne_zero (hx : x ≠ 0) :
+    (sphereDirection e x : E) = normalize x := by
+  simp [sphereDirection, hx]
+
+/-- A vector is its norm times its direction. -/
+@[simp]
+theorem norm_smul_sphereDirection (x : E) : ‖x‖ • (sphereDirection e x : E) = x := by
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
+  · rw [coe_sphereDirection_of_ne_zero e hx, norm_smul_normalize]
 
 end Direction
 

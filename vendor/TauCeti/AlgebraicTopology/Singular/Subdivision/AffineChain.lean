@@ -3,9 +3,9 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
--- Modified copy of TauCeti/AlgebraicTopology/Singular/Subdivision/AffineChain.lean from
+-- Copy of TauCeti/AlgebraicTopology/Singular/Subdivision/AffineChain.lean from
 -- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
--- Unused declarations were removed and imports adjusted; see vendor/README.md.
+-- The file is unchanged apart from this notice; see vendor/README.md.
 module
 
 public import Mathlib.CategoryTheory.Endomorphism
@@ -306,6 +306,16 @@ lemma singularChain_subdivision_simplex {n : ℕ} (σ : TopCat.toSSet.obj X _⦋
     singularChain R (X.toSSetObjEquiv _ σ) n (subdivision _ n (simplex n)) =
       (TopCat.toSSet.obj X).ιChainComplex σ ≫ singularSubdivisionX R X n := by
   rw [singularChain_subdivision, singularChain_simplex]
+
+/-- Pushing affine chains forward along a singular simplex commutes with continuous maps. -/
+lemma singularChain_comp_map {m : ℕ} (σ : C(StdSimplex ℝ (Fin (m + 1)), X)) (f : X ⟶ Y) {k : ℕ}
+    (c : (Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) →₀ ℤ) :
+    singularChain R σ k c ≫ (SSet.chainComplexMap (TopCat.toSSet.map f) R).f k =
+      singularChain R ((ConcreteCategory.hom f).comp σ) k c := by
+  induction c using Finsupp.induction_linear with
+  | zero => simp
+  | add c d hc hd => simp only [map_add, Preadditive.add_comp, hc, hd]
+  | single v a => simp [SSet.ι_chainComplexMap_f]
 
 end Singular
 

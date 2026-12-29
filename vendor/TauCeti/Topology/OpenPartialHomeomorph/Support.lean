@@ -97,4 +97,25 @@ theorem hasCompactSupport_indicator_comp {g : H → β} (hg : HasCompactSupport 
   by_contra h
   exact notMem_tsupport_indicator_comp (hs hx) (notMem_tsupport_iff_eventuallyEq.1 h) hx
 
+/-- On a Hausdorff `M`, `g` read in `e` and extended by `0` has closed support in the image under
+`e.symm` of the closed support of `g`, when `g` has compact support inside the target of `e`. -/
+theorem tsupport_indicator_comp_subset_image [T2Space M] {g : H → β} (hg : HasCompactSupport g)
+    (hgt : tsupport g ⊆ e.target) :
+    tsupport (e.source.indicator (g ∘ e)) ⊆ e.symm '' tsupport g := by
+  refine closure_minimal (fun x hx ↦ ?_)
+    (e.isCompact_symm_image_tsupport_of_hasCompactSupport hg hgt).isClosed
+  have hxs : x ∈ e.source := by_contra fun h ↦ hx (indicator_of_notMem h _)
+  rw [mem_support, indicator_of_mem hxs] at hx
+  exact ⟨e x, subset_tsupport g hx, e.left_inv hxs⟩
+
+/-- On a Hausdorff `M`, `g` read in `e` and extended by `0` is continuous when `g` is continuous
+with compact support inside the target of `e`. -/
+theorem continuous_indicator_comp [T2Space M] [TopologicalSpace β] {g : H → β} (hg : Continuous g)
+    (hgc : HasCompactSupport g) (hgt : tsupport g ⊆ e.target) :
+    Continuous (e.source.indicator (g ∘ e)) := by
+  refine ContinuousOn.continuous_of_tsupport_subset ?_ e.open_source
+    ((tsupport_indicator_comp_subset_image hgc hgt).trans
+      (image_subset_iff.2 fun _ hz ↦ e.map_target (hgt hz)))
+  exact (hg.comp_continuousOn e.continuousOn).congr fun x hx ↦ indicator_of_mem hx _
+
 end OpenPartialHomeomorph

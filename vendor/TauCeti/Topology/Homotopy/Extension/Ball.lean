@@ -291,6 +291,35 @@ open Metric Set unitInterval
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {Y : Type*} [TopologicalSpace Y]
 
+/-- **A map out of the unit sphere is null-homotopic exactly when it extends over the closed unit
+ball.** -/
+theorem nullhomotopic_iff_exists_extension_closedBall (g : C(sphere (0 : E) 1, Y)) :
+    g.Nullhomotopic ↔ ∃ G : C(closedBall (0 : E) 1, Y),
+      ∀ y : sphere (0 : E) 1, G ⟨y, sphere_subset_closedBall y.property⟩ = g y := by
+  constructor
+  · -- Extend a homotopy from a constant map to `g` over the closed ball, starting at the constant
+    -- map, and take its final stage.
+    rintro ⟨c, hc⟩
+    let H := hc.some.symm
+    obtain ⟨K, -, hK⟩ :=
+      TauCeti.hasHomotopyExtensionProperty_sphere_closedBall.exists_extension_of_isClosed
+        (isClosed_sphere.preimage continuous_subtypeVal) (ContinuousMap.const _ c)
+        (H.toContinuousMap.comp ⟨fun p : I × (Subtype.val ⁻¹' sphere (0 : E) 1 :
+          Set (closedBall (0 : E) 1)) ↦ (p.1, (⟨p.2.val.val, p.2.property⟩ : sphere (0 : E) 1)),
+              by fun_prop⟩)
+        fun a ↦ H.apply_zero _
+    exact ⟨⟨fun x ↦ K (1, x), by fun_prop⟩, fun y ↦
+      (hK 1 ⟨⟨y, sphere_subset_closedBall y.property⟩, y.property⟩).trans (H.apply_one y)⟩
+  · -- The closed ball is contractible, so every map out of it is null-homotopic.
+    rintro ⟨G, hG⟩
+    let ι : C(sphere (0 : E) 1, closedBall (0 : E) 1) :=
+      ContinuousMap.inclusion sphere_subset_closedBall
+    have hg : g = (G.comp (ContinuousMap.id _)).comp ι := by
+      ext y
+      exact (hG y).symm
+    rw [hg]
+    exact ((id_nullhomotopic _).comp_right G).comp_left ι
+
 namespace HomotopicWith
 
 end HomotopicWith

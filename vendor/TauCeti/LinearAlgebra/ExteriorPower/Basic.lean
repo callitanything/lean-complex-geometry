@@ -286,6 +286,34 @@ namespace ExteriorAlgebra
 
 variable [CommRing R] [AddCommGroup M] [Module R M] {N : Type*} [AddCommGroup N] [Module R N]
 
+/-- Left multiplication by a vector raises the exterior degree by one: it carries the `n`-th
+exterior power into the `(n + 1)`-th. -/
+theorem ι_mul_mem_exteriorPower (m : M) {n : ℕ} {x : _root_.ExteriorAlgebra R M}
+    (hx : x ∈ ⋀[R]^n M) :
+    _root_.ExteriorAlgebra.ι R m * x ∈ ⋀[R]^(n + 1) M := by
+  rw [_root_.ExteriorAlgebra.exteriorPower, pow_succ']
+  exact Submodule.mul_mem_mul (LinearMap.mem_range_self _ m) hx
+
+/-- Exterior multiplication `v ↦ m ∧ v` by a vector `m`, from the `n`-th exterior power to the
+`(n + 1)`-th. Mathlib's `exteriorPower.wedge R M 1 n` is the same product with values in degree
+`1 + n`, which is not definitionally `n + 1`; this form composes with maps out of `⋀ⁿ⁺¹ M`. -/
+def wedgeLeft (m : M) (n : ℕ) : ⋀[R]^n M →ₗ[R] ⋀[R]^(n + 1) M :=
+  (LinearMap.mulLeft R (_root_.ExteriorAlgebra.ι R m)).restrict fun _ hx ↦
+    ι_mul_mem_exteriorPower m hx
+
+/-- `wedgeLeft m n` is left multiplication by `ι R m` in the exterior algebra. -/
+@[simp]
+theorem coe_wedgeLeft_apply (m : M) (n : ℕ) (x : ⋀[R]^n M) :
+    (wedgeLeft m n x : _root_.ExteriorAlgebra R M) = _root_.ExteriorAlgebra.ι R m * x :=
+  (rfl)
+
+/-- `wedgeLeft m n` prepends `m` to a wedge product of vectors: `m ∧ (v₀ ∧ ⋯ ∧ vₙ₋₁)`. -/
+@[simp]
+theorem wedgeLeft_ιMulti (m : M) (n : ℕ) (v : Fin n → M) :
+    wedgeLeft m n (exteriorPower.ιMulti R n v) = exteriorPower.ιMulti R (n + 1) (Fin.cons m v) := by
+  ext
+  simp [_root_.ExteriorAlgebra.ιMulti_succ_apply, Matrix.vecTail]
+
 section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

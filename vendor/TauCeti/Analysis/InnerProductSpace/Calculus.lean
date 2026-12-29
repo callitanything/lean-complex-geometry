@@ -23,9 +23,8 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.InnerProductSpace.Positive
 
 /-!
@@ -125,6 +124,15 @@ theorem TauCeti.fderiv_fderiv_norm_sq (y : E) :
     fderiv ℝ (fderiv ℝ fun z : E ↦ ‖z‖ ^ 2) y = 2 • innerSL ℝ := by
   rw [fderiv_norm_sq]
   exact (2 • innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ).fderiv
+
+/-- The second derivative of the squared norm is twice the inner product, evaluated:
+`D²(‖·‖²)(y)(u, v) = 2 ⟪u, v⟫`. -/
+theorem TauCeti.fderiv_fderiv_norm_sq_apply (y u v : E) :
+    fderiv ℝ (fderiv ℝ (fun z : E ↦ ‖z‖ ^ 2)) y u v = 2 * inner ℝ u v := by
+  rw [TauCeti.fderiv_fderiv_norm_sq]
+  simp only [two_smul, add_apply]
+  rw [innerSL_apply_apply]
+  ring
 
 section UnitBall
 

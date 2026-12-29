@@ -169,6 +169,13 @@ lemma _root_.HomotopyEquiv.linearYonedaFunctorMap_hom
     (h.linearYonedaFunctorMap k Y).hom =
       (linearYonedaFunctor k Y).map h.hom.op := (rfl)
 
+/-- The inverse map of the induced homotopy equivalence is precomposition with `h.inv`. -/
+@[simp]
+lemma _root_.HomotopyEquiv.linearYonedaFunctorMap_inv
+    {X X' : ChainComplex C α} (h : _root_.HomotopyEquiv X X') :
+    (h.linearYonedaFunctorMap k Y).inv =
+      (linearYonedaFunctor k Y).map h.inv.op := (rfl)
+
 /-- `Hom(-, Y)` takes a chain map that is an epimorphism in every degree to a monomorphism. -/
 lemma mono_linearYonedaFunctor_map_op_of_epi_f {X X' : ChainComplex C α} (φ : X ⟶ X')
     (h : ∀ i, Epi (φ.f i)) : Mono ((linearYonedaFunctor k Y).map φ.op) := by

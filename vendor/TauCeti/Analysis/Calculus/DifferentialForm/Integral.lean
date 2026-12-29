@@ -12,13 +12,11 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.Coordinates
 public import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
+import TauCeti.Analysis.Calculus.DifferentialForm.Wedge
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem.CompactSupport
-public import Mathlib.LinearAlgebra.Alternating.DomCoprod
-public import TauCeti.Data.Fin.Basic
-public import TauCeti.Topology.Algebra.Module.Alternating.Basic
-public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 /-!
 # Compactly supported exact top forms on a vector space

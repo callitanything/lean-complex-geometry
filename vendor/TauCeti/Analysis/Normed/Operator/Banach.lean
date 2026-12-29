@@ -97,6 +97,12 @@ theorem coe_coprodSubtypeLEquivOfIsCompl (f : E →L[𝕜] F) {G : Submodule �
     (f.coprodSubtypeLEquivOfIsCompl h hker : E × G →L[𝕜] F) = f.coprod G.subtypeL :=
   ContinuousLinearEquiv.coe_ofBijective _ _ _
 
+/-- By the open mapping theorem, a continuous linear map between Banach spaces is invertible, that
+is, a continuous linear equivalence, exactly when it is bijective. -/
+theorem isInvertible_iff_bijective {f : E →L[𝕜] F} : f.IsInvertible ↔ Bijective f :=
+  ⟨IsInvertible.bijective, fun h ↦ ⟨.ofBijective f (LinearMap.ker_eq_bot.2 h.1)
+    (LinearMap.range_eq_top.2 h.2), ContinuousLinearEquiv.coe_ofBijective _ _ _⟩⟩
+
 end ContinuousLinearMap
 
 namespace LinearMap
@@ -104,6 +110,20 @@ namespace LinearMap
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E G X : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G] [TopologicalSpace X] [T2Space X]
+
+/-- **Continuity through an injective continuous map.** Let `e : E →ₗ[𝕜] G` be a linear map
+between Banach spaces, and let `f : E → X` and `g : G → X` be continuous maps into a Hausdorff
+space with `g` injective and `g ∘ e = f`. Then `e` is continuous: its graph is the closed set of
+pairs `(x, y)` with `g y = f x`, so the closed graph theorem applies. -/
+theorem continuous_of_injective_comp_eq (e : E →ₗ[𝕜] G) {f : E → X} {g : G → X}
+    (hf : Continuous f) (hg : Continuous g) (hg_inj : Injective g) (h : ∀ x, g (e x) = f x) :
+    Continuous e := by
+  refine e.continuous_of_isClosed_graph ?_
+  have : (e.graph : Set (E × G)) = {q | g q.2 = f q.1} := by
+    ext q
+    simp only [SetLike.mem_coe, mem_graph_iff, mem_ofPred_eq, ← h q.1, hg_inj.eq_iff]
+  rw [this]
+  exact isClosed_eq (hg.comp continuous_snd) (hf.comp continuous_fst)
 
 end LinearMap
 

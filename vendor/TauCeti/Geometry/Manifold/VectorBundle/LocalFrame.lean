@@ -131,6 +131,20 @@ variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedSpace 𝕜' F]
 
 end OtherField
 
+/-- The matrix of a coordinate change between two vector-bundle trivializations is the
+change-of-basis matrix between the corresponding local frames. -/
+theorem coordChangeL_toMatrix [Fintype ι] [DecidableEq ι]
+    {e' : Trivialization F (TotalSpace.proj : TotalSpace F V → M)} [MemTrivializationAtlas e']
+    (hx : x ∈ e.baseSet) (hx' : x ∈ e'.baseSet) :
+    LinearMap.toMatrix b b (e.coordChangeL 𝕜 e' x).toLinearMap =
+      (e'.basisAt b hx').toMatrix (e.basisAt b hx) := by
+  rw [LinearMap.toMatrix_eq_basisToMatrix, Bundle.Trivialization.basisAt,
+    Module.Basis.toMatrix_map]
+  congr 1
+  funext i
+  simp only [Function.comp_apply, LinearEquiv.symm_symm]
+  exact congr_fun (Bundle.Trivialization.coe_coordChangeL e e' ⟨hx, hx'⟩) (b i)
+
 /-! ### Testing a hom-bundle section on a local frame -/
 
 section Hom
@@ -191,5 +205,55 @@ end Hom
 end TauCeti.Manifold
 
 namespace Bundle.Trivialization
+
+/-- Near a point `x` of the base set of a trivialization `e` of a `C^n` real vector bundle over a
+finite-dimensional Hausdorff `C^n` manifold, the local frame `e.localFrame b` agrees uniformly on a
+neighbourhood of `x` with a family of globally `C^n` sections, for `n ≤ ∞`. -/
+theorem exists_contMDiff_eventuallyEq_localFrame
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
+    {n : ℕ∞ω} [IsManifold I n M]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+    [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
+    [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle n F V I]
+    {ι : Type*} (e : Trivialization F (π F V)) [MemTrivializationAtlas e] (b : Basis ι ℝ F)
+    {x : M} (hn : n ≤ ∞) (hx : x ∈ e.baseSet) :
+    ∃ s : ι → Π y : M, V y, (∀ i, CMDiff n (T% (s i))) ∧
+      ∀ᶠ y in 𝓝 x, ∀ i, s i y = e.localFrame b i y := by
+  -- Cut the frame off by a bump function equal to one near `x`, supported in `e.baseSet`.
+  let : ENat.LEInfty n := ⟨hn⟩
+  obtain ⟨ρ, hρ, hρ1⟩ :=
+    ContMDiffMap.exists_tsupport_subset_eventually_eq_one (I := I) (n := n)
+      (e.open_baseSet.mem_nhds hx)
+  refine ⟨fun i ↦ (ρ : M → ℝ) • e.localFrame b i,
+    fun i ↦ ρ.contMDiff.contMDiffOn.smul_section_of_tsupport e.open_baseSet hρ
+      (e.contMDiffOn_localFrame_baseSet _ b i), ?_⟩
+  filter_upwards [hρ1] with y hy i
+  simp [hy]
+
+/-- The coefficients of a `C^n` section in the local frame of a trivialization `e`, multiplied by a
+`C^n` function `ρ` supported in `e.baseSet`, are globally `C^n`. Only regularity on `e.baseSet`
+is needed. -/
+theorem contMDiff_mul_localFrameCoeff
+    {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+    {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+    [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)]
+    [FiberBundle F V] [VectorBundle 𝕜 F V] {n : ℕ∞ω} [ContMDiffVectorBundle 1 F V I]
+    [ContMDiffVectorBundle n F V I]
+    {ι : Type*} (e : Trivialization F (π F V)) [MemTrivializationAtlas e] (b : Basis ι 𝕜 F)
+    {ρ : M → 𝕜} (hρ_diff : CMDiff[e.baseSet] n ρ) (hρ : tsupport ρ ⊆ e.baseSet)
+    {s : Π y : M, V y} (hs : CMDiff[e.baseSet] n (T% s)) (i : ι) :
+    CMDiff n (fun y ↦ ρ y * e.localFrameCoeff I b i y (s y)) := by
+  refine contMDiff_of_tsupport fun y hy ↦ ?_
+  have hy : y ∈ e.baseSet := hρ (tsupport_mul_subset_left hy)
+  have hnhds : e.baseSet ∈ nhds y := e.open_baseSet.mem_nhds hy
+  exact (hρ_diff.contMDiffAt hnhds).mul
+    (contMDiffAt_localFrameCoeff b hy (hs.contMDiffAt hnhds) i)
 
 end Bundle.Trivialization

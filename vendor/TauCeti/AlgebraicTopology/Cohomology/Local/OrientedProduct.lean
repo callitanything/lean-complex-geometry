@@ -3,9 +3,9 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
--- Modified copy of TauCeti/AlgebraicTopology/Cohomology/Local/OrientedProduct.lean from
+-- Copy of TauCeti/AlgebraicTopology/Cohomology/Local/OrientedProduct.lean from
 -- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
--- Unused declarations were removed and imports adjusted; see vendor/README.md.
+-- The file is unchanged apart from this notice; see vendor/README.md.
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
@@ -229,5 +229,38 @@ end TauCeti
 namespace Orientation
 
 open TauCeti
+
+/-- **The product of oriented local cohomology generators.** For orientations `ω₁` and `ω₂` of
+real normed spaces `E` and `F` of dimensions `m + 1` and `n + 1`, the product
+`pr₁^* g₁ ⌣ pr₂^* g₂` (`TauCeti.complZeroPairCross`, along the multiplication of `ULift ℤ`) of the
+integral local cohomology generators `g₁` and `g₂` they select is `(-1) ^ ((m + 1) (n + 1))` times
+the generator selected by the product orientation `ω₁.prod ω₂`, which lists a basis of `E` before
+one of `F`. -/
+theorem complZeroPairCross_localCohomologyClass {E F : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] {m n : ℕ} (ω₁ : Orientation ℝ E (Fin (m + 1)))
+    (ω₂ : Orientation ℝ F (Fin (n + 1))) (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n + 1) :
+    complZeroPairCross ℤ E F (ModuleCat.uliftTensorSelfIso ℤ).inv
+        (ModuleCat.uliftTensorSelfIso ℤ).hom (m + 1) (n + 1) (m + 1 + n + 1) rfl
+        (ω₁.localCohomologyClass hE) (ω₂.localCohomologyClass hF) =
+      (-1 : ℤ) ^ ((m + 1) * (n + 1)) •
+        (ω₁.prod ω₂ hE hF).localCohomologyClass (n := m + 1 + n)
+          (finrank_prod_eq_succ hE hF rfl) := by
+  refine (ω₁.prod ω₂ hE hF).localCohomology_ext (n := m + 1 + n) (finrank_prod_eq_succ hE hF rfl) ?_
+  have hlo : ((ω₁.prod ω₂ hE hF).localOrientation (n := m + 1 + n)
+      (finrank_prod_eq_succ hE hF rfl)).val =
+      (-1 : ℤ) ^ ((m + 1) * (n + 1)) • localHomologyRestriction (ModuleCat.of ℤ (ULift.{0} ℤ))
+        (singleton_prod_singleton.ge : ({0} : Set (E × F)) ⊆ {0} ×ˢ {0}) (m + 1 + (n + 1))
+        (localHomologyCross {0} {0} (m + 1) (n + 1)
+          ((ω₁.localOrientation hE).val ⊗ₜ (ω₂.localOrientation hF).val)) := by
+    rw [localHomologyRestriction_localHomologyCross_eq_neg_one_pow_smul_prod hE hF,
+      LocalOrientation.prod_localOrientation, finCongr_refl, Orientation.reindex_refl,
+      Equiv.refl_apply, smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul]
+  rw [map_zsmul, ModuleCat.hom_zsmul, LinearMap.smul_apply,
+    kronecker_localCohomologyClass, hlo, map_zsmul]
+  refine congrArg _
+    ((singularKronecker_complZeroPairCross_localHomologyCross _ hE hF _ _ _ _).trans ?_)
+  rw [kronecker_localCohomologyClass, kronecker_localCohomologyClass]
+  exact (ModuleCat.uliftTensorSelfIso_hom_tmul ℤ 1 1).trans (ULift.ext (mul_one _))
 
 end Orientation

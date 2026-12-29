@@ -1,0 +1,60 @@
+module
+
+public import ComplexGeometry.Fibration.Stein.RankOne.ProperSlice
+public import ComplexGeometry.Fibration.Stein.RankOne.ComponentEquality
+public import ComplexGeometry.Fibration.Stein.RankOne.NestedCoordinate
+
+/-!
+# The complex curve of connected components from scalar slices
+-/
+
+@[expose] public noncomputable section
+
+open Function Filter Set TopologicalSpace IsManifold
+open scoped ContDiff Manifold Topology
+
+namespace ComplexGeometry.FibreComponentSpace
+
+open Module Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E]
+  [IsManifold 𝓘(ℂ,E) ∞ X] [CompactSpace X] [T2Space X] [TopologicalSpace B] [T3Space B]
+  {p : X → B} (hp : Continuous p)
+  (hs : ∀ x : X, ∃ D : ScalarSlice E p, x ∈ D.domain)
+
+include hp hs
+
+theorem exists_chart_of_scalar_slices (z : FibreComponentSpace p) :
+    ∃ a : OpenPartialHomeomorph (FibreComponentSpace p) ℂ, z ∈ a.source ∧
+      IsCurveQuotientChart E (project p) a := by
+  obtain ⟨x,rfl⟩ := surjective_project p z
+  obtain ⟨D,hx⟩ := hs x
+  obtain ⟨W,i,V,q,hxW,hW,he,hq,ho,hpr⟩ :=
+    D.exists_proper_slice hp.isProperMap ⟨x,hx⟩
+  obtain ⟨Z,hxZ,hZ,F,hF,hoF,_,heF⟩ :=
+    exists_component_coordinate hq hpr ho (⟨x,hxW⟩ : W)
+  exact exists_quotient_chart_of_slice hW (D.project_eq_iff_slice i hW he)
+    hxZ hZ hF hoF heF
+
+/-- The same quotient carries a Hausdorff topology and a complex curve
+atlas. Its projection is open and holomorphic, even over critical values. -/
+theorem exists_atlas_of_scalar_slices [SecondCountableTopology X]
+    {D : Type} [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
+    (e : E ≃ₗ[ℂ] D × ℂ) :
+    T2Space (FibreComponentSpace p) ∧ IsOpenMap (project p) ∧
+      ∃ _ : ChartedSpace ℂ (FibreComponentSpace p),
+        IsManifold 𝓘(ℂ) ∞ (FibreComponentSpace p) ∧
+        ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (project p) := by
+  have h := exists_chart_of_scalar_slices hp hs
+  refine ⟨t2Space hp.isProperMap ?_,isOpenMap_of_curve_quotient_charts h,
+    exists_atlas_of_curve_quotient_charts h e (surjective_project p) (continuous_project p)⟩
+  intro b
+  by_cases hb : b ∈ range p
+  · obtain ⟨x,rfl⟩ := hb
+    obtain ⟨A,hx⟩ := hs x
+    exact A.locallyConnectedSpace ⟨x,hx⟩
+  · have : IsEmpty ↥(p ⁻¹' {b}) := ⟨fun x ↦ hb ⟨x.val,x.property⟩⟩
+    infer_instance
+
+end ComplexGeometry.FibreComponentSpace

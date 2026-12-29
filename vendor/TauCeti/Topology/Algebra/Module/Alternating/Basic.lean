@@ -83,6 +83,13 @@ variable {A S M M' N ι : Type*} [Semiring A] [Semiring S]
   [AddCommMonoid N] [Module A N] [TopologicalSpace N] [ContinuousAdd N]
   [Module S N] [ContinuousConstSMul S N] [SMulCommClass A S N]
 
+/-- A continuous alternating map of two vectors changes sign when they are exchanged. -/
+theorem apply_vecCons_swap {R M N : Type*} [Semiring R]
+    [AddCommMonoid M] [Module R M] [TopologicalSpace M]
+    [AddCommGroup N] [Module R N] [TopologicalSpace N]
+    (f : M [⋀^Fin 2]→L[R] N) (v w : M) : f ![w, v] = -f ![v, w] := by
+  simpa using f.map_swap ![v, w] (i := 0) (j := 1) Fin.zero_ne_one
+
 section Coordinates
 
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [TopologicalSpace M]

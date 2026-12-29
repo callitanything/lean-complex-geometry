@@ -15,6 +15,7 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.Morse.Index
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
@@ -23,12 +24,7 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Topology.Algebra.Module.BilinearForm
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
-import Mathlib.Topology.MetricSpace.Holder
 
 /-!
 # The critical Hessian on a manifold
@@ -149,6 +145,19 @@ def criticalHessian (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) :
 theorem criticalHessian_def :
     criticalHessian I f x = fderiv ℝ (fderiv ℝ (f ∘ (extChartAt I x).symm)) (extChartAt I x x) :=
   (rfl)
+
+/-- On a manifold modelled on a real normed space, the second derivative in the preferred chart is
+the critical Hessian. -/
+theorem fderiv_fderiv_comp_chartAt_symm {N : Type*} [TopologicalSpace N] [ChartedSpace E N]
+    {u : N → ℝ} {y : N} (v w : E) :
+    fderiv ℝ (fderiv ℝ (u ∘ (chartAt E y).symm)) (chartAt E y y) v w =
+      criticalHessian 𝓘(ℝ, E) u y v w := by
+  have h : fderiv ℝ (fderiv ℝ (u ∘ (chartAt E y).symm)) (chartAt E y y) =
+      criticalHessian 𝓘(ℝ, E) u y := by
+    rw [criticalHessian_def, TauCeti.extChartAt_model_symm_eq_chartAt_symm,
+      TauCeti.extChartAt_model_apply_eq_chartAt_apply]
+  -- `criticalHessian` is a form on `TangentSpace 𝓘(ℝ, E) y`, which is `E` by definition.
+  exact congr($h v w)
 
 /-- The diagonal of the critical Hessian is the Hessian quadratic form of the preferred coordinate
 expression. -/

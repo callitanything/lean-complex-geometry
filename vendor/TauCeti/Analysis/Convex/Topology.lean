@@ -77,6 +77,14 @@ end Affine.Simplex
 
 namespace TauCeti
 
+/-- A closed segment is compact: it is the continuous image of `Icc 0 1`. -/
+theorem isCompact_segment (𝕜 : Type*) {E : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddRightMono 𝕜]
+    [TopologicalSpace 𝕜] [CompactIccSpace 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
+    [ContinuousAdd E] [ContinuousSMul 𝕜 E] (x y : E) :
+    IsCompact (segment 𝕜 x y) := by
+  rw [segment_eq_image']
+  exact isCompact_Icc.image (by fun_prop)
+
 end TauCeti
 
 section Segments

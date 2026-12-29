@@ -117,6 +117,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {n m : ℕ∞ω}
 
+/-- A constant model vector gives a smooth section of the tangent bundle of a model space. -/
+theorem contMDiff_tangentBundleModelSpaceHomeomorph_symm_prodMk_const
+    (I : ModelWithCorners 𝕜 E H) (v : E) (n : ℕ∞ω) :
+    ContMDiff I I.tangent n
+      (fun x : H ↦ (tangentBundleModelSpaceHomeomorph I).symm (x, v)) := by
+  have hpair : ContMDiff I I.tangent n (fun x : H ↦ (x, v)) :=
+    contMDiff_id.prodMk contMDiff_const
+  rw [chartedSpaceSelf_prod] at hpair
+  exact contMDiff_tangentBundleModelSpaceHomeomorph_symm.comp hpair
+
 section TangentBundleInputs
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
@@ -144,6 +154,29 @@ theorem contMDiff_tangentBundle_mk_constBase {v : N → E}
   exact tangentCoordChange_self (mem_extChartAt_source x)
 
 end TangentBundleInputs
+
+/-- If `f` is `C^n` at a point, its differential evaluated on tangent vectors is `C^m` at
+every vector over that point, provided `m + 1 ≤ n`. -/
+theorem ContMDiffAt.contMDiffAt_mvfderiv_apply {f : M → F} {p : TangentBundle I M}
+    (hf : ContMDiffAt I 𝓘(𝕜, F) n f p.proj) (hmn : m + 1 ≤ n) :
+    ContMDiffAt I.tangent 𝓘(𝕜, F) m
+      (fun q : TangentBundle I M ↦ mvfderiv I f q.proj q.snd) p := by
+  have h := (contMDiff_snd_tangentBundle_modelSpace F 𝓘(𝕜, F) (n := m)).contMDiffAt.comp p
+    (hf.contMDiffAt_tangentMap hmn)
+  -- `NormedSpace.fromTangentSpace` is definitionally the identity on `F`, identifying
+  -- `TangentSpace 𝓘(𝕜, F) (f q.1)` with `F` in the equality below.
+  exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun q ↦
+    ((mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply f q.proj q.snd).trans
+      (NormedSpace.fromTangentSpace_apply _ _)).trans tangentMap_snd.symm)
+
+/-- The map that applies the differential of a `C^n` function to tangent vectors is `C^m` on the
+tangent bundle when `m + 1 ≤ n`. -/
+theorem ContMDiff.contMDiff_mvfderiv_apply {f : M → F}
+    (hf : ContMDiff I 𝓘(𝕜, F) n f)
+    (hmn : m + 1 ≤ n) :
+    ContMDiff I.tangent 𝓘(𝕜, F) m
+      (fun p : TangentBundle I M => mvfderiv I f p.proj p.snd) :=
+  fun p ↦ (hf p.proj).contMDiffAt_mvfderiv_apply hmn
 
 /-- The derivative of a `C^n` function along a `C^m` vector field is `C^m` on an open set, when
 `m + 1 ≤ n`. This is the set-local form of `ContMDiff.contMDiff_mvfderiv_apply`: only the germ of
@@ -188,6 +221,25 @@ theorem ContMDiffOn.contMDiffOn_mvfderiv_snd_apply {f : N × M → F} {W : Set (
   exact congrArg (· (A q)) (TauCeti.mvfderiv_curry_right q.1 q.2 hfq)
 
 end Partial
+
+/-- **The lifted directional derivative of a `C^(m+1)` map is `C^m`.** If `f` is `C^n` on an open
+set `U` of a normed space and `m + 1 ≤ n`, then for every fixed direction `ξ` the map
+`z ↦ (f z, df_z ξ)` into the tangent bundle is `C^m` on `U`.  This is the regularity input for
+composing `df_z ξ` with `C^m` maps on the tangent bundle, such as a Riemannian metric. -/
+theorem ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_apply {f : F → M} {U : Set F}
+    (hf : ContMDiffOn 𝓘(𝕜, F) I n f U) (hmn : m + 1 ≤ n) (hU : IsOpen U) (ξ : F) :
+    ContMDiffOn 𝓘(𝕜, F) I.tangent m
+      (fun z ↦ TotalSpace.mk' E (f z) (mfderiv 𝓘(𝕜, F) I f z ξ)) U := by
+  -- restrict the bundled derivative `ContMDiffOn.contMDiffOn_tangentMapWithin` to the constant
+  -- section `z ↦ (z, ξ)` of `TF = F × F`; the within-set derivative is the unrestricted one
+  -- because `U` is open
+  have hconst : ContMDiff 𝓘(𝕜, F) 𝓘(𝕜, F).tangent m
+      (fun z : F ↦ (TotalSpace.mk' F z ξ : TangentBundle 𝓘(𝕜, F) F)) :=
+    (contMDiff_vectorSpace_iff_contDiff (V := fun _ : F ↦ ξ)).2 contDiff_const
+  have hcomp := (hf.contMDiffOn_tangentMapWithin hmn hU.uniqueMDiffOn).comp hconst.contMDiffOn
+    (fun z hz ↦ hz)
+  refine hcomp.congr fun z hz ↦ ?_
+  simp only [Function.comp_apply, tangentMapWithin, mfderivWithin_of_isOpen hU hz]
 
 namespace TauCeti
 

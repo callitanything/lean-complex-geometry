@@ -116,6 +116,12 @@ theorem Orientation.reindex_finCongr_reindex_finCongr {m n k : ℕ} (h : m = n) 
   subst h h'
   simp [finCongr_refl, Orientation.reindex_refl]
 
+/-- Transporting an orientation along a linear equivalence commutes with scaling by a unit. -/
+@[simp]
+theorem Orientation.map_units_smul (e : M ≃ₗ[R] N) (u : Rˣ) (x : Orientation R M ι) :
+    Orientation.map ι e (u • x) = u • Orientation.map ι e x :=
+  Module.Ray.map_units_smul _ u x
+
 end CommSemiring
 
 section CommRing
@@ -201,6 +207,17 @@ theorem Orientation.map_units_smul_eq_iff_det_mul_pos
     0 < (u : R) / ((v : R) * LinearMap.det A.toLinearMap) ↔
       0 < (u : R) * ((v : R) * LinearMap.det A.toLinearMap))
   simpa only [div_eq_mul_inv, mul_inv_rev, mul_comm, mul_left_comm, mul_assoc] using h
+
+/-- The signed Jacobian criterion for transporting orientations between two spaces: a linear
+equivalence `A : M ≃ N` carries `u • o` to `v • C o`, where `C : M ≃ N` is a reference
+equivalence, exactly when `u v det (C⁻¹ ∘ A)` is positive. -/
+theorem Orientation.map_units_smul_eq_units_smul_map_iff_det_mul_pos
+    {N : Type*} [AddCommGroup N] [Module R N] (o : Orientation R M ι) (A C : M ≃ₗ[R] N)
+    (u v : Rˣ) (hι : Fintype.card ι = finrank R M) :
+    Orientation.map ι A (u • o) = v • Orientation.map ι C o ↔
+      0 < (u : R) * (v : R) * LinearMap.det (A.trans C.symm).toLinearMap := by
+  rw [← map_units_smul_eq_iff_det_mul_pos o _ u v hι, ← map_units_smul, map_trans, ← map_symm,
+    Equiv.symm_apply_eq]
 
 open Classical in
 /-- The sign distinguishing two orientations reconstructs the second from the first when

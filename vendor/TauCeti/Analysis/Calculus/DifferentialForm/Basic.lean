@@ -98,6 +98,21 @@ theorem extDeriv_apply_pair_of_differentiableAt {ω : E → E [⋀^Fin 1]→L[�
       fderiv 𝕜 (fun y ↦ ω y (fun _ ↦ v)) x w := by
   simp [extDeriv_apply_pair, fderiv_continuousAlternatingMap_apply_const_apply hω]
 
+/-- **The exterior derivative of a covector field.** The one-form `β = ofSubsingletonLIE 0 ∘ L` of
+a covector field `L : E → E →L[𝕜] F` differentiable at `x` has exterior derivative
+`dβ(v, w) = dL(v)(w) - dL(w)(v)` at `x`. -/
+theorem extDeriv_ofSubsingletonLIE_apply_pair {L : E → E →L[𝕜] F}
+    (hL : DifferentiableAt 𝕜 L x) (v w : E) :
+    extDeriv (fun y ↦ ContinuousAlternatingMap.ofSubsingletonLIE (0 : Fin 1) (L y)) x ![v, w] =
+      fderiv 𝕜 L x v w - fderiv 𝕜 L x w v := by
+  have hβ : DifferentiableAt 𝕜
+      (fun y ↦ ContinuousAlternatingMap.ofSubsingletonLIE (0 : Fin 1) (L y)) x :=
+    (ContinuousAlternatingMap.ofSubsingletonLIE (𝕜 := 𝕜) (E := E) (F := F)
+      (0 : Fin 1)).differentiableAt.comp x hL
+  rw [extDeriv_apply_pair_of_differentiableAt hβ]
+  simp [(hL.hasFDerivAt.clm_apply (hasFDerivAt_const w x)).fderiv,
+    (hL.hasFDerivAt.clm_apply (hasFDerivAt_const v x)).fderiv]
+
 /-- The exterior derivative within a set does not change when the set is modified away from a
 point `y`, as long as it is unchanged near the base point (punctured at `y`). -/
 theorem extDerivWithin_congr_set' (y : E) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
@@ -109,6 +124,26 @@ point. -/
 theorem extDerivWithin_congr_set (h : s =ᶠ[𝓝 x] t) :
     extDerivWithin ω s x = extDerivWithin ω t x :=
   extDerivWithin_congr_set' x <| h.filter_mono inf_le_left
+
+/-- The exterior derivative within a neighbourhood of the base point is the exterior
+derivative. -/
+theorem extDerivWithin_of_mem_nhds (h : s ∈ 𝓝 x) : extDerivWithin ω s x = extDeriv ω x := by
+  rw [extDerivWithin, extDeriv, fderivWithin_of_mem_nhds h]
+
+/-- The exterior derivative within an open set containing the base point is the exterior
+derivative. -/
+theorem extDerivWithin_of_isOpen (hs : IsOpen s) (hx : x ∈ s) :
+    extDerivWithin ω s x = extDeriv ω x :=
+  extDerivWithin_of_mem_nhds (hs.mem_nhds hx)
+
+/-- Iterating the exterior derivative within a set still depends only on the germ of that set. -/
+theorem extDerivWithin_extDerivWithin_congr_set (h : s =ᶠ[𝓝 x] t) :
+    extDerivWithin (extDerivWithin ω s) s x = extDerivWithin (extDerivWithin ω t) t x := by
+  rw [extDerivWithin_congr_set h]
+  apply Filter.EventuallyEq.extDerivWithin_eq
+  · filter_upwards [(Filter.Eventually.eventually_nhds h).filter_mono nhdsWithin_le_nhds] with y hy
+    exact extDerivWithin_congr_set hy
+  · exact extDerivWithin_congr_set h
 
 /-- The exterior derivative within a set commutes with multiplication of the coefficients by a
 scalar from a division semiring acting on the coefficient space, such as `ℂ` acting on a complex

@@ -10,15 +10,12 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.DiskSphere
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Linear.Basic
+public import TauCeti.Analysis.InnerProductSpace.Euclidean.Complex
 public import Mathlib.Topology.Homotopy.Affine
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Generator
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive
 public import TauCeti.LinearAlgebra.Orientation.Prod
 import TauCeti.Algebra.Ring.NegOnePow
-public import Mathlib.Algebra.Module.LinearMap.FiniteRange
-public import Mathlib.LinearAlgebra.Eigenspace.Basic
-public import Mathlib.LinearAlgebra.SymplecticGroup
-public import TauCeti.LinearAlgebra.Complex.Orientation
 
 /-!
 # The oriented generators of cubes and their cross products

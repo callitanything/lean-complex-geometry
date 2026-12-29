@@ -125,6 +125,13 @@ variable
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
+/-- A continuous Riemannian bundle is a `C^0` Riemannian bundle. This is deliberately a theorem,
+not an instance, because Mathlib avoids the corresponding inference path. -/
+theorem toIsContMDiffZero [IsContinuousRiemannianBundle F V] :
+    IsContMDiffRiemannianBundle IB 0 F V := by
+  obtain ⟨g, hg, hinner⟩ := IsContinuousRiemannianBundle.exists_continuous (F := F) (E := V)
+  exact ⟨g, contMDiff_zero_iff.mpr hg, hinner⟩
+
 end Bundle.IsContinuousRiemannianBundle
 
 namespace IsContMDiffRiemannianBundle
@@ -182,6 +189,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [RiemannianBundle (fun y : N ↦ TangentSpace I' y)]
 
+/-- At a point where the differential of `Φ` is invertible and preserves the Riemannian inner
+products, it is a linear isometric equivalence of tangent spaces. -/
+theorem exists_linearIsometryEquiv_eq_mfderiv_of_isInvertible {Φ : M → N} {x : M}
+    (hinv : (mfderiv I I' Φ x).IsInvertible)
+    (hinner : ∀ v w : TangentSpace I x, ⟪mfderiv I I' Φ x v, mfderiv I I' Φ x w⟫_ℝ = ⟪v, w⟫_ℝ) :
+    ∃ e : TangentSpace I x ≃ₗᵢ[ℝ] TangentSpace I' (Φ x), ∀ v, e v = mfderiv I I' Φ x v := by
+  obtain ⟨A, hA⟩ := hinv
+  have hAv : ∀ v, A v = mfderiv I I' Φ x v := fun v ↦ by rw [← hA, ContinuousLinearEquiv.coe_coe]
+  refine ⟨LinearEquiv.isometryOfInner A.toLinearEquiv fun v w ↦ ?_, hAv⟩
+  simpa only [ContinuousLinearEquiv.coe_toLinearEquiv, hAv] using hinner v w
+
 end TauCeti
 
 section NormMFDeriv
@@ -192,6 +210,20 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- Let `f` be a `C^n` map from an open subset `U` of a real normed space to a manifold whose
+tangent spaces carry a `C^m` Riemannian metric, with `m + 1 ≤ n`. For fixed vectors `ξ` and `η`,
+the Riemannian inner product `⟪df_z ξ, df_z η⟫` is a `C^m` function of `z ∈ U`. -/
+theorem ContMDiffOn.contDiffOn_inner_mfderiv {f : F → M} {U : Set F} {m n : ℕ∞ω}
+    [IsContMDiffRiemannianBundle I m E (fun x : M ↦ TangentSpace I x)]
+    (hf : ContMDiffOn 𝓘(ℝ, F) I n f U) (hmn : m + 1 ≤ n) (hU : IsOpen U) (ξ η : F) :
+    ContDiffOn ℝ m
+      (fun z ↦ inner ℝ (mfderiv 𝓘(ℝ, F) I f z ξ) (mfderiv 𝓘(ℝ, F) I f z η)) U := by
+  -- the two lifted directional derivatives `z ↦ (f z, df_z ξ)` are `C^m` into `TM`, and the
+  -- Riemannian inner product of two `C^m` sections over the same base map is `C^m`
+  rw [← contMDiffOn_iff_contDiffOn]
+  exact ContMDiffOn.inner_bundle (hf.contMDiffOn_totalSpaceMk_mfderiv_apply hmn hU ξ)
+    (hf.contMDiffOn_totalSpaceMk_mfderiv_apply hmn hU η)
 
 end NormMFDeriv
 

@@ -11,6 +11,7 @@ module
 public import Mathlib.Algebra.Order.Antidiag.Prod
 public import Mathlib.Topology.MetricSpace.Isometry
 public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
+public import TauCeti.Topology.PiCurry
 import TauCeti.Topology.MetricSpace.Isometry.Basic
 
 /-!

@@ -159,6 +159,14 @@ variable {𝕜 E F F' G : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup F'] [NormedSpace 𝕜 F']
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
+/-- Differentiating `y ↦ c y v` for a fixed vector `v` in the direction `w` gives the derivative
+of `c` in the direction `w`, applied to `v`. -/
+theorem fderiv_clm_apply_const_apply {c : E → F →L[𝕜] G} {x : E} (hc : DifferentiableAt 𝕜 c x)
+    (v : F) (w : E) :
+    fderiv 𝕜 (fun y ↦ c y v) x w = fderiv 𝕜 c x w v := by
+  simpa [Function.comp_def] using
+    congrArg (· w) ((ContinuousLinearMap.apply 𝕜 G v).fderiv_comp_left hc)
+
 end TVSDomain
 
 section SeminormedDomain

@@ -12,7 +12,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.LinearAlgebra.Projection
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 
 /-!
 # `C^n` bilinear fields
@@ -110,6 +110,51 @@ variable {F₃ : Type*} [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
   [∀ x, IsNormableSpace 𝕜 (V₃ x)]
   {A : ∀ x, V₁ (b x) →L[𝕜] V₂ (b x) →L[𝕜] V₃ (b x)}
 
+/-- Interchanging the two inputs of a family of bilinear bundle maps over a base map `b` preserves
+`C^n` regularity within a set at a point. -/
+theorem ContMDiffWithinAt.clm_bundle_flip
+    (hA : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂ →L[𝕜] F₃)) n
+      (fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂ →L[𝕜] F₃)
+        (E := fun z ↦ V₁ z →L[𝕜] V₂ z →L[𝕜] V₃ z) (b y) (A y)) s x) :
+    ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₂ →L[𝕜] F₁ →L[𝕜] F₃)) n
+      (fun y ↦ TotalSpace.mk' (F₂ →L[𝕜] F₁ →L[𝕜] F₃)
+        (E := fun z ↦ V₂ z →L[𝕜] V₁ z →L[𝕜] V₃ z) (b y) (A y).flip) s x := by
+  rw [contMDiffWithinAt_hom_bundle] at hA ⊢
+  refine ⟨hA.1, ?_⟩
+  have hnear : ∀ᶠ y in 𝓝[insert x s] x, b y ∈
+      (trivializationAt F₁ V₁ (b x)).baseSet ∩
+      (trivializationAt F₂ V₂ (b x)).baseSet ∩
+      (trivializationAt F₃ V₃ (b x)).baseSet :=
+    hA.1.insert.continuousWithinAt.preimage_mem_nhdsWithin
+      (((trivializationAt F₁ V₁ (b x)).open_baseSet.inter
+        (trivializationAt F₂ V₂ (b x)).open_baseSet).inter
+        (trivializationAt F₃ V₃ (b x)).open_baseSet |>.mem_nhds
+          ⟨⟨mem_baseSet_trivializationAt' (b x), mem_baseSet_trivializationAt' (b x)⟩,
+            mem_baseSet_trivializationAt' (b x)⟩)
+  let _ : NormedAddCommGroup (F₁ →L[𝕜] F₂ →L[𝕜] F₃) := inferInstance
+  let _ : NormedSpace 𝕜 (F₁ →L[𝕜] F₂ →L[𝕜] F₃) := inferInstance
+  let _ : NormedAddCommGroup (F₂ →L[𝕜] F₁ →L[𝕜] F₃) := inferInstance
+  let _ : NormedSpace 𝕜 (F₂ →L[𝕜] F₁ →L[𝕜] F₃) := inferInstance
+  have hf : ContDiff 𝕜 n (ContinuousLinearMap.flip :
+      (F₁ →L[𝕜] F₂ →L[𝕜] F₃) → F₂ →L[𝕜] F₁ →L[𝕜] F₃) := by
+    -- The normed and topological versions of flip agree on both arguments.
+    convert (ContinuousLinearMap.flipₗᵢ 𝕜 F₁ F₂ F₃).toContinuousLinearEquiv.contDiff
+      (𝕜 := 𝕜) (n := n) using 1
+    ext A u v
+    rfl
+  have hflip := hf.contMDiff.contMDiffAt.comp_contMDiffWithinAt x hA.2
+  have heq : (fun y ↦ ContinuousLinearMap.inCoordinates F₂ V₂ (F₁ →L[𝕜] F₃)
+      (fun z ↦ V₁ z →L[𝕜] V₃ z) (b x) (b y) (b x) (b y) (A y).flip) =ᶠ[𝓝[insert x s] x]
+      (fun y ↦ (ContinuousLinearMap.inCoordinates F₁ V₁ (F₂ →L[𝕜] F₃)
+        (fun z ↦ V₂ z →L[𝕜] V₃ z) (b x) (b y) (b x) (b y) (A y)).flip) := by
+    filter_upwards [hnear] with y hy
+    ext u v
+    simp only [ContinuousLinearMap.flip_apply]
+    rw [inCoordinates_apply_eq₂ hy.1.2 hy.1.1 hy.2,
+      inCoordinates_apply_eq₂ hy.1.1 hy.1.2 hy.2, ContinuousLinearMap.flip_apply]
+  exact hflip.congr_of_eventuallyEq (heq.filter_mono (nhdsWithin_mono _ (Set.subset_insert x s)))
+    (heq.self_of_nhdsWithin (Set.mem_insert x s))
+
 end Flip
 
 end BaseMap
@@ -125,6 +170,48 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 namespace TauCeti.Manifold
 
+variable (IB F V G n) in
+/-- `C^n` bilinear fields with values in a normed space on a vector bundle. -/
+abbrev BilinearSection :=
+  Cₛ^n⟮IB; F →L[𝕜] F →L[𝕜] G, fun x : B ↦ V x →L[𝕜] V x →L[𝕜] G⟯
+
+/-- Transposition as a linear involution on `C^n` bilinear fields. -/
+def transposeBilinearSection :
+    BilinearSection IB F V G n →ₗ[𝕜]
+      BilinearSection IB F V G n :=
+  -- Transfer normability without changing the topology or choosing fibre norms.
+  letI : ∀ x, IsNormableSpace 𝕜 (V x) := fun x ↦
+    (VectorBundle.continuousLinearEquivAt 𝕜 F V x).isNormableSpace
+  { toFun b := ⟨fun x ↦ (b x).flip, contMDiffOn_univ.1 fun x _ ↦
+      (b.contMDiff x).contMDiffWithinAt.clm_bundle_flip⟩
+    map_add' b c := by ext x v w; simp
+    map_smul' a b := by ext x v w; simp }
+
+@[simp]
+theorem transposeBilinearSection_apply
+    (b : BilinearSection IB F V G n)
+    (x : B) (v w : V x) : transposeBilinearSection b x v w = b x w v := by
+  -- The term-mode definition evaluates to the fibrewise flip.
+  rfl
+
+/-- The linear subspace of symmetric `C^n` bilinear fields. -/
+def symmetricBilinearSections :
+    Submodule 𝕜 (BilinearSection IB F V G n) :=
+  LinearMap.ker (transposeBilinearSection - LinearMap.id)
+
+@[simp]
+theorem mem_symmetricBilinearSections
+    (b : BilinearSection IB F V G n) :
+    b ∈ symmetricBilinearSections ↔ ∀ x v w, b x v w = b x w v := by
+  simp only [symmetricBilinearSections, LinearMap.mem_ker, LinearMap.sub_apply,
+    LinearMap.id_apply, sub_eq_zero]
+  constructor
+  · intro h x v w
+    simpa using congrArg (fun c ↦ c x w v) h
+  · intro h
+    ext x v w
+    simpa using h x w v
+
 variable [NeZero (2 : 𝕜)]
 
 end TauCeti.Manifold
@@ -138,6 +225,54 @@ variable [∀ x, IsNormableSpace 𝕜 (V x)]
   [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul 𝕜 (W x)]
   [FiberBundle F' W] [VectorBundle 𝕜 F' W] [∀ x, IsNormableSpace 𝕜 (W x)]
 
+/-- Precomposing both arguments of a bilinear field on `W` that is `C^n` at `x` with a field of
+continuous linear maps `V x → W x` that is `C^n` at `x` gives a bilinear field on `V` that is
+`C^n` at `x`. -/
+theorem ContMDiffAt.bilinearComp_bundle {x : B}
+    {β : ∀ x, W x →L[𝕜] W x →L[𝕜] G}
+    (hβ : ContMDiffAt IB (IB.prod 𝓘(𝕜, F' →L[𝕜] F' →L[𝕜] G)) n (fun x ↦
+      TotalSpace.mk' (F' →L[𝕜] F' →L[𝕜] G) (E := fun y ↦ W y →L[𝕜] W y →L[𝕜] G) x (β x)) x)
+    {A : ∀ x, V x →L[𝕜] W x}
+    (hA : ContMDiffAt IB (IB.prod 𝓘(𝕜, F →L[𝕜] F')) n (fun x ↦
+      TotalSpace.mk' (F →L[𝕜] F') (E := fun y ↦ V y →L[𝕜] W y) x (A x)) x) :
+    ContMDiffAt IB (IB.prod 𝓘(𝕜, F →L[𝕜] F →L[𝕜] G)) n (fun x ↦
+      TotalSpace.mk' (F →L[𝕜] F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] V y →L[𝕜] G) x
+        ((β x).bilinearComp (A x) (A x))) x := by
+  rw [contMDiffAt_hom_bundle]
+  refine ⟨contMDiffAt_id, ?_⟩
+  let a (y : B) := ContinuousLinearMap.inCoordinates F V F' W x y x y (A y)
+  let q (y : B) := ContinuousLinearMap.inCoordinates F' W (F' →L[𝕜] G)
+    (fun z ↦ W z →L[𝕜] G) x y x y (β y)
+  have ha : ContMDiffAt IB 𝓘(𝕜, F →L[𝕜] F') n a x :=
+    ((contMDiffAt_hom_bundle _).mp hA).2
+  have hq : ContMDiffAt IB 𝓘(𝕜, F' →L[𝕜] F' →L[𝕜] G) n q x :=
+    ((contMDiffAt_hom_bundle _).mp hβ).2
+  have hc := (ha.clm_precomp (F₃ := G)).clm_comp (hq.clm_comp ha)
+  apply hc.congr_of_eventuallyEq
+  filter_upwards [(trivializationAt F V x).open_baseSet.mem_nhds
+      (mem_baseSet_trivializationAt F V x),
+    (trivializationAt F' W x).open_baseSet.mem_nhds
+      (mem_baseSet_trivializationAt F' W x)] with y hyV hyW
+  dsimp only [a, q]
+  ext v w
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.precomp_apply]
+  rw [inCoordinates_apply_eq₂ hyV hyV (by simp), inCoordinates_apply_eq₂ hyW hyW (by simp)]
+  simp [ContinuousLinearMap.inCoordinates, hyV, hyW]
+
+/-- Precomposing both arguments of a `C^n` bilinear field on `W` with a `C^n` field of
+continuous linear maps `V x → W x` gives a `C^n` bilinear field on `V`. -/
+theorem ContMDiff.bilinearComp_bundle
+    {β : ∀ x, W x →L[𝕜] W x →L[𝕜] G}
+    (hβ : ContMDiff IB (IB.prod 𝓘(𝕜, F' →L[𝕜] F' →L[𝕜] G)) n (fun x ↦
+      TotalSpace.mk' (F' →L[𝕜] F' →L[𝕜] G) (E := fun y ↦ W y →L[𝕜] W y →L[𝕜] G) x (β x)))
+    {A : ∀ x, V x →L[𝕜] W x}
+    (hA : ContMDiff IB (IB.prod 𝓘(𝕜, F →L[𝕜] F')) n (fun x ↦
+      TotalSpace.mk' (F →L[𝕜] F') (E := fun y ↦ V y →L[𝕜] W y) x (A x))) :
+    ContMDiff IB (IB.prod 𝓘(𝕜, F →L[𝕜] F →L[𝕜] G)) n (fun x ↦
+      TotalSpace.mk' (F →L[𝕜] F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] V y →L[𝕜] G) x
+        ((β x).bilinearComp (A x) (A x))) :=
+  fun x ↦ (hβ x).bilinearComp_bundle (hA x)
+
 end BilinearComp
 
 /-! ### Regularity of a bilinear field from its pairings -/
@@ -147,6 +282,37 @@ section FiniteDimensional
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
 
 namespace TauCeti.Manifold
+
+/-- A field `β` of bilinear maps on a bundle with finite-dimensional model fibre is `C^n` at `x`
+when it pairs any two sections that are `C^n` at `x` to a function that is `C^n` at `x`; this is
+a converse of `ContMDiffWithinAt.clm_bundle_apply₂_trivial`. It suffices to pair the sections
+given near `x` by fixed model vectors in the trivialization at `x`, whose pairings are the
+coordinates of `β`. This is how a fibrewise inner product built from the fibre metrics is shown to
+be a `C^n` bilinear section. -/
+theorem contMDiffAt_bilinearField_of_apply₂
+    {β : ∀ x, V x →L[𝕜] V x →L[𝕜] G} {x : B}
+    (hβ : ∀ U W : ∀ y, V y,
+      ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n (fun y ↦ TotalSpace.mk' F y (U y)) x →
+      ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n (fun y ↦ TotalSpace.mk' F y (W y)) x →
+      ContMDiffAt IB 𝓘(𝕜, G) n (fun y ↦ β y (U y) (W y)) x) :
+    ContMDiffAt IB (IB.prod 𝓘(𝕜, F →L[𝕜] F →L[𝕜] G)) n
+      (fun y ↦ TotalSpace.mk' (F →L[𝕜] F →L[𝕜] G) (E := fun z ↦ V z →L[𝕜] V z →L[𝕜] G) y
+        (β y)) x := by
+  let e := trivializationAt F V x
+  have hx : x ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt F V x
+  -- The inverse trivialization applied to a fixed model vector is a `C^n` section near `x`.
+  have hsec (c : F) : ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n
+      (fun y ↦ TotalSpace.mk' F y (e.symm y c)) x := by
+    rw [contMDiffAt_section_iff]
+    refine (contMDiffAt_const (c := c)).congr_of_eventuallyEq ?_
+    filter_upwards [e.open_baseSet.mem_nhds hx] with y hy
+    exact congr(Prod.snd $(e.apply_mk_symm hy c))
+  rw [contMDiffAt_hom_bundle]
+  refine ⟨contMDiffAt_id, contMDiffAt_clm_apply.2 fun u ↦ contMDiffAt_clm_apply.2 fun w ↦ ?_⟩
+  refine (hβ _ _ (hsec u) (hsec w)).congr_of_eventuallyEq ?_
+  filter_upwards [e.open_baseSet.mem_nhds hx] with y hy
+  rw [inCoordinates_apply_eq₂ (F₃ := G) (E₃ := fun _ : B ↦ G) hy hy (by simp)]
+  simp [e]
 
 end TauCeti.Manifold
 

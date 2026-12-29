@@ -110,6 +110,16 @@ for the cotangent bundle of a `C^2` manifold), each step of that climb fails and
 has, the search succeeds only after that detour. The three instances below are declared after all
 of them and go from `U` to `M` at the same order. -/
 
+/-- An open subset of a `C^1` manifold is a `C^1` manifold. -/
+instance TopologicalSpace.Opens.isManifold_one [IsManifold I 1 M] (U : TopologicalSpace.Opens M) :
+    IsManifold I 1 U :=
+  inferInstance
+
+/-- An open subset of a `C^2` manifold is a `C^2` manifold. -/
+instance TopologicalSpace.Opens.isManifold_two [IsManifold I 2 M] (U : TopologicalSpace.Opens M) :
+    IsManifold I 2 U :=
+  inferInstance
+
 end Regularity
 
 section BundleRegularity
@@ -149,5 +159,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 @[simp]
 theorem finrank_tangentSpace (x : M) : Module.finrank 𝕜 (TangentSpace I x) = Module.finrank 𝕜 E :=
   (tangentSpaceCastModel I x).toLinearEquiv.finrank_eq
+
+/-- The dimension `m` of the model space, as a `Fact`, is the dimension of every tangent space. -/
+theorem fact_finrank_tangentSpace {m : ℕ} [Fact (Module.finrank 𝕜 E = m)] (x : M) :
+    Fact (Module.finrank 𝕜 (TangentSpace I x) = m) :=
+  ⟨(finrank_tangentSpace x).trans Fact.out⟩
 
 end TauCeti

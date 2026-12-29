@@ -98,7 +98,21 @@ variable [∀ x, InnerProductSpace ℝ (E x)] [FiberBundle F E] [VectorBundle �
 
 variable {X : Type*} [TopologicalSpace X] {b : X → B} {v : ∀ x, E (b x)}
 
+/-- Given a continuous map into the fibers of a continuous Riemannian bundle, its fiber norm is
+a continuous function. -/
+theorem Continuous.norm_bundle (hv : Continuous fun x ↦ (v x : TotalSpace F E)) :
+    Continuous fun x ↦ ‖v x‖ := by
+  simp only [norm_eq_sqrt_real_inner]
+  exact (hv.inner_bundle hv).sqrt
+
 namespace TauCeti
+
+variable (F E) in
+/-- In a continuous Riemannian bundle, the fiber norm is a continuous function on the total
+space. -/
+theorem continuous_norm_bundle : Continuous fun z : TotalSpace F E ↦ ‖z.snd‖ :=
+  Continuous.norm_bundle (b := TotalSpace.proj) (v := fun z ↦ z.snd)
+    (continuous_id.congr fun z ↦ (TotalSpace.eta z).symm)
 
 end TauCeti
 

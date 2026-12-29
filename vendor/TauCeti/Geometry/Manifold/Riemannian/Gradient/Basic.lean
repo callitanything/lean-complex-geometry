@@ -13,10 +13,10 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
-import Mathlib.Geometry.Manifold.BumpFunction
 
 /-!
 # The gradient of a function on a Riemannian manifold
@@ -103,6 +103,11 @@ vector dual to the differential `df_x`, so that `⟪grad f x, v⟫ = df_x v`. -/
 noncomputable def mgradient (f : M → ℝ) (x : M) : TangentSpace I x :=
   rieszDual x (mvfderiv I f x)
 
+/-- The gradient is the fibrewise Riesz dual of the manifold derivative. -/
+theorem mgradient_def (f : M → ℝ) (x : M) :
+    mgradient I f x = rieszDual x (mvfderiv I f x) := by
+  rw [mgradient]
+
 variable {f : M → ℝ} {x : M}
 
 /-- The characteristic property of the gradient: `⟪grad f x, v⟫ = df_x v`. -/
@@ -110,6 +115,12 @@ variable {f : M → ℝ} {x : M}
 theorem inner_mgradient (v : TangentSpace I x) :
     inner ℝ (mgradient I f x) v = mvfderiv I f x v :=
   inner_rieszDual _ v
+
+/-- The characteristic property of the gradient: `⟪v, grad f x⟫ = df_x v`. -/
+@[simp]
+theorem inner_mgradient_right (v : TangentSpace I x) :
+    inner ℝ v (mgradient I f x) = mvfderiv I f x v := by
+  rw [real_inner_comm, inner_mgradient]
 
 /-- The gradient vanishes exactly where the differential does. -/
 @[simp]
@@ -123,6 +134,12 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolog
   {u : TangentSpace J y}
 
 end Comp
+
+/-- The gradient has the same length as the differential it represents: the Riesz equivalence is
+an isometry. -/
+theorem norm_mgradient_eq_norm_mvfderiv (f : M → ℝ) (x : M) :
+    ‖mgradient I f x‖ = ‖mvfderiv I f x‖ :=
+  (rieszDual x).norm_map _
 
 variable {s : Set M}
 

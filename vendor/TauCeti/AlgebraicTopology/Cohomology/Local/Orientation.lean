@@ -262,6 +262,30 @@ theorem localCohomologyClass_neg (ω : Orientation ℝ F (Fin (n + 1)))
   simp only [map_neg, ModuleCat.hom_neg, LinearMap.neg_apply, LocalOrientation.coe_neg, neg_neg]
   exact ω.kronecker_localCohomologyClass hF
 
+/-- A class of `Hⁿ⁺¹(F, F ∖ {0}; ℤ)` is determined by its pairing with the local orientation
+selected by `ω`. -/
+theorem localCohomology_ext (ω : Orientation ℝ F (Fin (n + 1))) (hF : finrank ℝ F = n + 1)
+    {α β : (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularCohomology
+      (ModuleCat.of ℤ (ULift.{w} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{w} ℤ)) (n + 1)}
+    (h : ((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularKronecker ℤ (n + 1) α).hom
+        (ω.localOrientation hF).val =
+      ((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularKronecker ℤ (n + 1) β).hom
+        (ω.localOrientation hF).val) :
+    α = β := by
+  have := FiniteDimensional.of_finrank_eq_succ hF
+  -- In the degree `finrank ℝ F`, this is `TauCeti.LocalOrientation.cohomology_ext` in the identity
+  -- chart.
+  have key {d : ℕ} (hd : finrank ℝ F = d) (o : LocalOrientation F 0 d)
+      {α β : (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularCohomology
+        (ModuleCat.of ℤ (ULift.{w} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{w} ℤ)) d}
+      (h : ((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularKronecker ℤ d α).hom o.val =
+        ((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularKronecker ℤ d β).hom o.val) :
+      α = β := by
+    subst hd
+    exact LocalOrientation.cohomology_ext o (OpenPartialHomeomorph.refl F)
+      (OpenPartialHomeomorph.mem_refl_source 0) _ h
+  exact key hF (ω.localOrientation hF) h
+
 /-- **Naturality of the selected generators.** A continuous linear equivalence `f : F ≃L[ℝ] G`
 pulls the local cohomology generator selected by the transported orientation `ω.map f` back to the
 generator selected by `ω`. In particular an orientation-preserving automorphism of `F` fixes the

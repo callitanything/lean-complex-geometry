@@ -18,10 +18,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Analysis.InnerProductSpace.TwoDim
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import TauCeti.Analysis.InnerProductSpace.Orientation
 
 /-!
 # The metric pairing of a section at a zero

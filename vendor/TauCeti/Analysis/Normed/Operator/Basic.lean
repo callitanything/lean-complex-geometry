@@ -173,9 +173,50 @@ namespace AddMonoidHomClass
 variable {G X Y : Type*} [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y] [FunLike G X Y]
   [AddMonoidHomClass G X Y]
 
+/-- If the additive maps `T i` are eventually bounded by `‖T i x‖ ≤ C * ‖x‖`, `T i z` tends to
+`w`, and `g i` tends to `z`, then the moving evaluations `T i (g i)` tend to `w`. -/
+theorem tendsto_apply_of_eventually_bound {ι : Type*} {l : Filter ι} {T : ι → G} {C : ℝ}
+    {g : ι → X} {z : X} {w : Y} (hT : ∀ᶠ i in l, ∀ x, ‖T i x‖ ≤ C * ‖x‖)
+    (hz : Tendsto (fun i => T i z) l (𝓝 w)) (hg : Tendsto g l (𝓝 z)) :
+    Tendsto (fun i => T i (g i)) l (𝓝 w) := by
+  have hmove : Tendsto (fun i => T i (g i - z)) l (𝓝 0) := by
+    refine squeeze_zero_norm' (a := fun i => C * ‖g i - z‖) ?_ ?_
+    · filter_upwards [hT] with i hi
+      exact hi _
+    · simpa using (tendsto_iff_norm_sub_tendsto_zero.mp hg).const_mul C
+  simpa only [map_sub, sub_add_cancel, zero_add] using hmove.add hz
+
+/-- A family of additive maps `T a` that is strongly continuous on `s` and bounded there by
+`‖T a x‖ ≤ C * ‖x‖` sends a function continuous on `s` to a function continuous on `s`:
+`a ↦ T a (f a)`. -/
+theorem continuousOn_apply_of_bound {α : Type*} [TopologicalSpace α] {T : α → G} {f : α → X}
+    {s : Set α} {C : ℝ} (hT : ∀ x, ContinuousOn (fun a => T a x) s)
+    (hC : ∀ a ∈ s, ∀ x, ‖T a x‖ ≤ C * ‖x‖) (hf : ContinuousOn f s) :
+    ContinuousOn (fun a => T a (f a)) s :=
+  fun a ha => tendsto_apply_of_eventually_bound (eventually_mem_nhdsWithin.mono hC)
+    (hT (f a) a ha) (hf a ha)
+
+/-- A strongly continuous family of additive maps `T a` with a uniform bound
+`‖T a x‖ ≤ C * ‖x‖` sends a continuous function `f` to the continuous function
+`a ↦ T a (f a)`. -/
+theorem continuous_apply_of_bound {α : Type*} [TopologicalSpace α] {T : α → G} {f : α → X}
+    {C : ℝ} (hT : ∀ x, Continuous fun a => T a x) (hC : ∀ a x, ‖T a x‖ ≤ C * ‖x‖)
+    (hf : Continuous f) : Continuous fun a => T a (f a) :=
+  continuousOn_univ.1 <| continuousOn_apply_of_bound (fun x => (hT x).continuousOn)
+    (fun a _ => hC a) hf.continuousOn
+
 end AddMonoidHomClass
 
 namespace ContinuousLinearMap
+
+/-- The extended operator norm is continuous for the operator topology. This instance also
+fixes the standard extended norm when forming integrability statements for iterated operators. -/
+noncomputable instance instContinuousENorm {𝕜 𝕜₂ E F : Type*}
+    [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+    [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [SeminormedAddCommGroup F] [NormedSpace 𝕜₂ F]
+    {σ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ] : ContinuousENorm (E →SL[σ] F) :=
+  (@SeminormedAddGroup.toESeminormedAddMonoid (E →SL[σ] F) inferInstance).toContinuousENorm
 
 section Semilinear
 
@@ -197,6 +238,17 @@ variable {𝕜 X Y : Type*} [NontriviallyNormedField 𝕜]
 variable [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 variable [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
+/-- The a priori estimate attached to a left inverse modulo an error term: since
+`x = S (T x) - (S ∘ T - 1) x`, the norm of `x` is controlled by `‖T x‖` and the error
+`(S ∘ T - 1) x`. When `S ∘ T - 1` is compact this is the compact-error estimate behind the
+semi-Fredholm property. -/
+theorem norm_le_opNorm_mul_norm_add_norm_comp_sub_one (T : X →L[𝕜] Y) (S : Y →L[𝕜] X) (x : X) :
+    ‖x‖ ≤ ‖S‖ * ‖T x‖ + ‖(S.comp T - 1 : X →L[𝕜] X) x‖ := by
+  have hx : x = S (T x) - (S.comp T - 1 : X →L[𝕜] X) x := by simp
+  calc ‖x‖ = ‖S (T x) - (S.comp T - 1 : X →L[𝕜] X) x‖ := congrArg _ hx
+    _ ≤ ‖S (T x)‖ + ‖(S.comp T - 1 : X →L[𝕜] X) x‖ := norm_sub_le _ _
+    _ ≤ ‖S‖ * ‖T x‖ + ‖(S.comp T - 1 : X →L[𝕜] X) x‖ := by gcongr; exact S.le_opNorm _
+
 /-- The operator norm of a triple composition is at most the product of the operator norms. -/
 theorem opNorm_comp_comp_le {Z U : Type*} [SeminormedAddCommGroup Z] [NormedSpace 𝕜 Z]
     [SeminormedAddCommGroup U] [NormedSpace 𝕜 U] (f : Z →L[𝕜] U) (g : Y →L[𝕜] Z)
@@ -215,9 +267,29 @@ theorem IsInvertible.norm_inverse_sub_inverse_le {f g : X →L[𝕜] Y} (hf : f.
   rw [hf.inverse_sub_inverse hg]
   exact opNorm_comp_comp_le _ _ _
 
+/-- A combination `∑ i ∈ s, c i • L i` of operators with coefficients `‖c i‖ ≤ M i` has operator
+norm at most `∑ i ∈ s, M i * ‖L i‖`. -/
+theorem norm_sum_smul_le {ι : Type*} (s : Finset ι) (L : ι → X →L[𝕜] Y) {c : ι → 𝕜}
+    {M : ι → ℝ} (hc : ∀ i, ‖c i‖ ≤ M i) : ‖∑ i ∈ s, c i • L i‖ ≤ ∑ i ∈ s, M i * ‖L i‖ :=
+  -- bounding the operators pointwise, rather than through `norm_sum_le` in the space of operators,
+  -- also covers operators between quotient spaces such as the sum spaces of compatible couples,
+  -- where unifying the instances of the generic lemma times out
+  opNorm_le_bound _ (Finset.sum_nonneg fun i _ ↦ mul_nonneg ((norm_nonneg _).trans (hc i))
+    (norm_nonneg _)) fun x ↦ by
+    simp only [FunLike.coe_sum, FunLike.coe_smul, Finset.sum_apply, Pi.smul_apply, Finset.sum_mul]
+    refine norm_sum_le_of_le _ fun i _ ↦ ?_
+    rw [norm_smul, mul_assoc]
+    exact mul_le_mul (hc i) ((L i).le_opNorm x) (by positivity) ((norm_nonneg _).trans (hc i))
+
 section Inverse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+
+/-- An operator bounded below, `‖x‖ ≤ M ‖f x‖`, is injective. -/
+theorem injective_of_forall_norm_le {F : Type*} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
+    {f : E →L[𝕜] F} {M : ℝ} (h : ∀ x, ‖x‖ ≤ M * ‖f x‖) : Function.Injective f := by
+  refine (injective_iff_map_eq_zero f).mpr fun x hx ↦ norm_le_zero_iff.mp ?_
+  simpa [hx] using h x
 
 /-- An operator bounded below, `‖x‖ ≤ M ‖f x‖`, stays nonzero at `x ≠ 0` under a perturbation `w`
 with `‖w‖ ≤ ε ‖x‖`, provided `M ε < 1`. -/
@@ -229,6 +301,40 @@ theorem apply_add_ne_zero_of_forall_norm_le {F : Type*} [SeminormedAddCommGroup 
   have hpos : 0 < ‖x‖ := norm_pos_iff.2 hx
   have hM : 0 < M := pos_of_mul_pos_left (hpos.trans_le (h x)) (norm_nonneg _)
   nlinarith [h x, mul_le_mul_of_nonneg_left hfx hM.le]
+
+/-- A surjective continuous linear map that is bounded below, `‖x‖ ≤ C * ‖L x‖`, is invertible.
+Neither space needs to be complete. -/
+theorem isInvertible_of_surjective_of_forall_norm_le {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace 𝕜 F] {L : E →L[𝕜] F} {C : ℝ}
+    (hL : Function.Surjective L) (hC : ∀ x, ‖x‖ ≤ C * ‖L x‖) : L.IsInvertible := by
+  let e := LinearEquiv.ofBijective (L : E →ₗ[𝕜] F) ⟨injective_of_forall_norm_le hC, hL⟩
+  have he : ∀ x, e x = L x := fun x ↦ LinearEquiv.ofBijective_apply _ x
+  -- `toContinuousLinearEquivOfBounds` has no coercion lemma; it applies as `e` by definition.
+  refine ⟨e.toContinuousLinearEquivOfBounds ‖L‖ C L.le_opNorm fun y ↦ ?_, ext he⟩
+  calc ‖e.symm y‖ ≤ C * ‖e (e.symm y)‖ := hC (e.symm y)
+    _ = C * ‖y‖ := by rw [e.apply_symm_apply]
+
+/-- The inverse of a surjective continuous linear map with `‖x‖ ≤ C * ‖L x‖` satisfies
+`‖L⁻¹ y‖ ≤ C * ‖y‖`. -/
+theorem norm_inverse_apply_le_of_forall_norm_le {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace 𝕜 F] {L : E →L[𝕜] F} {C : ℝ}
+    (hL : Function.Surjective L) (hC : ∀ x, ‖x‖ ≤ C * ‖L x‖) (y : F) :
+    ‖L.inverse y‖ ≤ C * ‖y‖ := by
+  simpa [(isInvertible_of_surjective_of_forall_norm_le hL hC).self_apply_inverse]
+    using hC (L.inverse y)
+
+/-- An invertible operator is bounded below by the reciprocal of the norm of its inverse,
+`‖x‖ ≤ ‖A⁻¹‖ ‖A x‖`. -/
+theorem IsInvertible.norm_le_norm_inverse_mul_norm {F : Type*} [SeminormedAddCommGroup F]
+    [NormedSpace 𝕜 F] {A : E →L[𝕜] F} (hA : A.IsInvertible) (x : E) :
+    ‖x‖ ≤ ‖A.inverse‖ * ‖A x‖ := by
+  simpa [hA.inverse_apply_self] using A.inverse.le_opNorm (A x)
+
+/-- The inverse of an invertible operator undoes the operator. -/
+@[simp]
+theorem ringInverse_apply_apply {A : E →L[𝕜] E} (hA : IsUnit A) (x : E) :
+    Ring.inverse A (A x) = x := by
+  rw [← mul_apply_eq_comp, Ring.inverse_mul_cancel A hA, one_apply_eq_self]
 
 end Inverse
 
@@ -284,6 +390,20 @@ variable {𝕜 𝕜₂ E F G : Type*} [NontriviallyNormedField 𝕜] [Nontrivial
   [SeminormedAddCommGroup F] [NormedSpace 𝕜₂ F] [SeminormedAddGroup G] [SMulZeroClass F G]
   [IsBoundedSMul F G]
 
+/-- On a function supported in `Metric.closedBall 0 t`, scalar multiplication by the values of a
+continuous semilinear map `L` costs at most the factor `t * ‖L‖`. -/
+theorem norm_apply_smul_le_of_support_subset_closedBall (L : E →SL[σ] F) {g : E → G} {t : ℝ}
+    (hg : Function.support g ⊆ Metric.closedBall 0 t) (x : E) :
+    ‖L x • g x‖ ≤ t * ‖L‖ * ‖g x‖ := by
+  by_cases hx : x ∈ Function.support g
+  · refine (norm_smul_le _ _).trans ?_
+    gcongr
+    refine (L.le_opNorm x).trans ?_
+    rw [mul_comm]
+    gcongr
+    simpa using hg hx
+  · simp [Function.notMem_support.mp hx]
+
 end Support
 
 end ContinuousLinearMap
@@ -302,6 +422,29 @@ open Filter Topology
 
 variable {𝕜 α E : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace α] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] [CompleteSpace E] {Φ : α → E →L[𝕜] E} {σ : α → E} {a : α}
+
+/-- A family of linear maps continuous on a compact set `S` and invertible there changes norms only
+up to a constant factor, uniformly on `S`: `‖Φ x v‖ ≤ c ‖v‖` and `‖v‖ ≤ c ‖Φ x v‖`. -/
+theorem exists_norm_clm_apply_le_and_norm_le_of_isUnit {S : Set α} (hS : IsCompact S)
+    (hΦ : ContinuousOn Φ S) (hΦS : ∀ x ∈ S, IsUnit (Φ x)) :
+    ∃ c, 1 ≤ c ∧ ∀ x ∈ S, ∀ v, ‖Φ x v‖ ≤ c * ‖v‖ ∧ ‖v‖ ≤ c * ‖Φ x v‖ := by
+  obtain ⟨A, hA⟩ := hS.exists_bound_of_continuousOn hΦ
+  have hinv : ContinuousOn (fun x ↦ Ring.inverse (Φ x)) S := fun x hx ↦
+    (NormedRing.inverse_continuousAt (hΦS x hx).unit).comp_continuousWithinAt_of_eq (hΦ x hx)
+      (hΦS x hx).unit_spec.symm
+  obtain ⟨B, hB⟩ := hS.exists_bound_of_continuousOn hinv
+  refine ⟨max 1 (max A B), le_max_left _ _, fun x hx v ↦ ⟨?_, ?_⟩⟩
+  · calc ‖Φ x v‖ ≤ ‖Φ x‖ * ‖v‖ := (Φ x).le_opNorm v
+      _ ≤ max 1 (max A B) * ‖v‖ := by
+        gcongr
+        exact (hA x hx).trans ((le_max_left _ _).trans (le_max_right _ _))
+  · have hΦx := ContinuousLinearMap.isInvertible_iff_isUnit.mpr (hΦS x hx)
+    calc ‖v‖ ≤ ‖Ring.inverse (Φ x)‖ * ‖Φ x v‖ := by
+          simpa only [ContinuousLinearMap.ringInverse_eq_inverse] using
+            hΦx.norm_le_norm_inverse_mul_norm v
+      _ ≤ max 1 (max A B) * ‖Φ x v‖ := by
+        gcongr
+        exact (hB x hx).trans ((le_max_right _ _).trans (le_max_right _ _))
 
 end
 

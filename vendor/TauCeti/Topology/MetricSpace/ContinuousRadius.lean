@@ -106,4 +106,41 @@ namespace IsOpen
 variable {X K : Type*} [TopologicalSpace X] [PseudoMetricSpace K] [CompactSpace K]
   {W : Set (X × K × K)}
 
+/-- Near a parameter whose whole diagonal lies in an open set, one positive radius works
+uniformly for all pairs of sufficiently close points of the compact pseudometric space. -/
+theorem exists_pos_forall_dist_le (hW : IsOpen W) (x : X)
+    (hdiag : ∀ s : K, (x, s, s) ∈ W) :
+    ∃ ε > 0, ∀ᶠ y in 𝓝 x, ∀ s t : K, dist s t ≤ ε → (y, s, t) ∈ W := by
+  obtain ⟨U, V, hU, hV, hxU, hdiagV, hUV⟩ :=
+    generalized_tube_lemma isCompact_singleton isCompact_diagonal hW (by
+      rintro ⟨y, s, t⟩ ⟨rfl, hst⟩
+      have : s = t := hst
+      subst t
+      exact hdiag s)
+  have hVuniform : V ∈ 𝓤 K := by
+    rw [← nhdsSet_diagonal_eq_uniformity]
+    exact hV.mem_nhdsSet.mpr hdiagV
+  obtain ⟨ε, hε, hεV⟩ := uniformity_basis_dist_le.mem_iff.mp hVuniform
+  exact ⟨ε, hε, Filter.mem_of_superset (hU.mem_nhds (hxU (mem_singleton x)))
+    fun y hy s t hst ↦ hUV ⟨hy, hεV hst⟩⟩
+
+/-- An open family of diagonal neighbourhoods on a compact pseudometric space admits a continuous
+positive radius, bounded by one. No compactness assumption on the parameter space is needed. -/
+theorem exists_continuous_pos_forall_dist_le [NormalSpace X] [ParacompactSpace X]
+    (hW : IsOpen W) (hdiag : ∀ (x : X) (s : K), (x, s, s) ∈ W) :
+    ∃ δ : C(X, ℝ), (∀ x, δ x ∈ Ioo 0 1) ∧
+      ∀ (x : X) (s t : K), dist s t ≤ δ x → (x, s, t) ∈ W := by
+  let R (x : X) : Set ℝ := {r | r ∈ Ioo 0 1 ∧ ∀ s t : K, dist s t ≤ r → (x, s, t) ∈ W}
+  have hconv (x : X) : Convex ℝ (R x) := OrdConnected.convex
+    ⟨fun _ ha _ hb _ hc ↦ ⟨⟨ha.1.1.trans_le hc.1, hc.2.trans_lt hb.1.2⟩,
+      fun s t hst ↦ hb.2 s t (hst.trans hc.2)⟩⟩
+  have hlocal (x : X) : ∃ c : ℝ, ∀ᶠ y in 𝓝 x, c ∈ R y := by
+    obtain ⟨ε, hε, hnear⟩ := hW.exists_pos_forall_dist_le x (hdiag x)
+    have := min_le_left ε 1
+    have := min_le_right ε 1
+    exact ⟨min ε 1 / 2, hnear.mono fun y hy ↦ ⟨⟨by positivity, by linarith⟩,
+      fun s t hst ↦ hy s t (by linarith [lt_min hε one_pos])⟩⟩
+  obtain ⟨δ, hδ⟩ := exists_continuous_forall_mem_convex_of_local_const hconv hlocal
+  exact ⟨δ, fun x ↦ (hδ x).1, fun x ↦ (hδ x).2⟩
+
 end IsOpen

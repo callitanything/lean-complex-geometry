@@ -11,9 +11,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import TauCeti.Topology.PartitionOfUnity.Basic
+import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 
 /-!
 # Injective local diffeomorphisms on open sets

@@ -66,6 +66,13 @@ section Semiring
 variable {R M : Type*} [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R]
   [AddCommMonoid M] [Module R M] {x y z : M}
 
+/-- Transporting a ray along a linear equivalence commutes with scaling it by a unit. -/
+@[simp]
+theorem Module.Ray.map_units_smul {N : Type*} [AddCommMonoid N] [Module R N] (f : M ≃ₗ[R] N)
+    (u : Rˣ) (v : Module.Ray R M) : Module.Ray.map f (u • v) = u • Module.Ray.map f v := by
+  induction v using Module.Ray.ind with | h v hv =>
+    simp only [smul_rayOfNeZero, Module.Ray.map_apply, Units.smul_def, map_smul]
+
 end Semiring
 
 section Semilinear

@@ -8,17 +8,11 @@ Authors: The Tau Ceti contributors
 -- Unused declarations were removed and imports adjusted; see vendor/README.md.
 module
 
+public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision
 public import TauCeti.AlgebraicTopology.Singular.IntervalGenerator
 import TauCeti.Algebra.Homology.Kronecker
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
-public import Mathlib.Analysis.Quaternion
-public import Mathlib.CategoryTheory.Category.Pointed
-public import TauCeti.Algebra.Homology.ShortComplex.ModuleCat
-public import TauCeti.AlgebraicTopology.Singular.Coefficients.ULift
-public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic
-public import TauCeti.Topology.CWComplex.Classical.Skeleton.Compression
-public import TauCeti.Topology.CWComplex.Classical.Sphere.Basic
 import TauCeti.Algebra.Homology.Boundaries
 import TauCeti.LinearAlgebra.FreeModule.PID
 

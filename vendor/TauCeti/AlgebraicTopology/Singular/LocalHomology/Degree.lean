@@ -155,6 +155,12 @@ theorem localHomologyMap_fundamentalClassOn_preimage_singleton (f : C(M, N)) {y 
   rw [localDegree, dite_eq_left h]
   exact ((isLocalOrientation_iff _ _ _).1 (o' y).property _).choose_spec.symm
 
+/-- The local degree vanishes at a point whose fibre is not compact. -/
+@[simp]
+theorem localDegree_of_not_isCompact (f : C(M, N)) {y : N} (h : ¬IsCompact (f ⁻¹' {y})) :
+    o.localDegree o' hE f y = 0 := by
+  rw [localDegree, dite_eq_right h]
+
 /-- **The defining property of the local degree**: at a point `y` with compact fibre, the local
 degree is the integer `c` with `f_*[M]_{f⁻¹(y)} = c • o' y`. -/
 theorem localDegree_eq_iff (hF : finrank ℝ F = n) (f : C(M, N)) {y : N}
@@ -232,6 +238,20 @@ theorem localDegree_eq_degree (hF : finrank ℝ F = n) [PreconnectedSpace N] {f 
   rw [degree_eq_localDegree_some o o' hE f ⟨y⟩]
   exact (o.isLocallyConstant_localDegree o' hE hF hf).apply_eq_of_preconnectedSpace _ _
 
+/-- **The degree computes the image of every fundamental class**: for a proper map `f` onto a
+preconnected manifold and every compact `K ⊆ N`, `f_*[M]_{f⁻¹(K)} = deg f • [N]_K`. In particular
+the degree may be read off from any nonempty compact `K`
+(`TauCeti.HomologicalOrientation.degree_eq_iff`). -/
+theorem localHomologyMap_fundamentalClassOn_preimage (hF : finrank ℝ F = n) [PreconnectedSpace N]
+    {f : C(M, N)} (hf : IsProperMap f) {K : Set N} (hK : IsCompact K) :
+    localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) f (subset_refl _) n
+      (o.fundamentalClassOn hE (hf.isCompact_preimage hK)) =
+      o.degree o' hE f • o'.fundamentalClassOn hF hK := by
+  refine localHomology_ext_of_isCompact _ hF hK fun y hy ↦ ?_
+  rw [localHomologyRestriction_localHomologyMap_fundamentalClassOn o o' hE f _ hy, map_zsmul,
+    o'.localHomologyRestriction_fundamentalClassOn hF hK hy,
+    o.localDegree_eq_degree o' hE hF hf]
+
 /-- The identity has local degree `1` at every point. -/
 @[simp]
 theorem localDegree_id (y : M) : o.localDegree o hE (ContinuousMap.id M) y = 1 := by
@@ -243,6 +263,17 @@ theorem localDegree_id (y : M) : o.localDegree o hE (ContinuousMap.id M) y = 1 :
 @[simp]
 theorem degree_id [Nonempty M] : o.degree o hE (ContinuousMap.id M) = 1 := by
   rw [degree_eq_localDegree_some o o hE _ ‹_›, localDegree_id]
+
+/-- **Local degrees multiply under composition**: for a proper map `f : M → N` with `N`
+preconnected and a map `g : N → P` whose fibre over `z` is compact, the local degree of `g ∘ f` at
+`z` is `deg f` times the local degree of `g` at `z`. -/
+theorem localDegree_comp (hF : finrank ℝ F = n) (hG : finrank ℝ G = n) [PreconnectedSpace N]
+    {g : C(N, P)} {f : C(M, N)} {z : P} (hz : IsCompact (g ⁻¹' {z})) (hf : IsProperMap f) :
+    o.localDegree o'' hE (g.comp f) z = o.degree o' hE f * o'.localDegree o'' hF g z := by
+  rw [localDegree_eq_iff o o'' hE hG _ (hf.isCompact_preimage hz), mul_zsmul,
+    ← localHomologyMap_fundamentalClassOn_preimage_singleton o' o'' hF g hz, ← map_zsmul,
+    ← o.localHomologyMap_fundamentalClassOn_preimage o' hE hF hf hz,
+    ← ModuleCat.comp_apply, localHomologyMap_comp]
 
 /-- **Invariance of the local degree under homotopies with compact fibre**: if `H` is a homotopy
 from `f₀` to `f₁` whose fibre `H⁻¹(y) ⊆ [0, 1] × M` over `y` is compact, then `f₀` and `f₁` have
@@ -275,6 +306,38 @@ theorem localDegree_eq_of_homotopy_of_isCompact (hF : finrank ℝ F = n) {f₀ f
   rw [hmap, hdeg f₁ h₁] at h
   exact o'.zsmul_left_injective hF y h.symm
 
+/-- Two maps of finite-dimensional real normed spaces joined by a homotopy whose solutions of
+`H (t, z) = y` stay in a bounded set have the same local degree at `y`. -/
+theorem localDegree_eq_of_homotopy_of_norm_le (o : HomologicalOrientation E E n)
+    (o' : HomologicalOrientation F F n) (hE : finrank ℝ E = n) (hF : finrank ℝ F = n)
+    {f₀ f₁ : C(E, F)} (H : f₀.Homotopy f₁) {y : F}
+    (R : ℝ) (hR : ∀ p : unitInterval × E, H p = y → ‖p.2‖ ≤ R) :
+    o.localDegree o' hE f₀ y = o.localDegree o' hE f₁ y :=
+  o.localDegree_eq_of_homotopy_of_isCompact o' hE hF H <|
+    (isCompact_univ.prod (isCompact_closedBall (0 : E) R)).of_isClosed_subset
+      (isClosed_singleton.preimage H.continuous) fun p hp ↦
+        ⟨mem_univ _, mem_closedBall_zero_iff.2 (hR p hp)⟩
+
+/-- Two maps of finite-dimensional real normed spaces which outside the closed ball of radius `R`
+are nonzero and positive multiples of each other have the same local degree at `0`: the
+straight-line homotopy between them has no zero there. -/
+theorem localDegree_eq_of_eq_smul (o : HomologicalOrientation E E n)
+    (o' : HomologicalOrientation F F n) (hE : finrank ℝ E = n) (hF : finrank ℝ F = n)
+    {f₀ f₁ : C(E, F)} (R : ℝ)
+    (h : ∀ z, R < ‖z‖ → f₀ z ≠ 0 ∧ ∃ c : ℝ, 0 < c ∧ f₁ z = c • f₀ z) :
+    o.localDegree o' hE f₀ 0 = o.localDegree o' hE f₁ 0 := by
+  let H := ContinuousMap.Homotopy.affine f₀ f₁
+  refine o.localDegree_eq_of_homotopy_of_norm_le o' hE hF H R fun ⟨s, z⟩ hsz ↦ not_lt.1 fun hz ↦ ?_
+  obtain ⟨h₀, c, hc, h₁⟩ := h z hz
+  have hpos : 0 < 1 - (s : ℝ) + s * c := by
+    rcases s.property.1.eq_or_lt with hs | hs
+    · simp [← hs]
+    · nlinarith [s.property.2, mul_pos hs hc]
+  have hsum : (1 - (s : ℝ) + s * c) • f₀ z = 0 := by
+    rw [← hsz, ContinuousMap.Homotopy.affine_apply, AffineMap.lineMap_apply_module, h₁, smul_smul,
+      ← add_smul]
+  exact h₀ ((smul_eq_zero.1 hsum).resolve_left hpos.ne')
+
 /-- **Invariance of the local degree under proper homotopies**: if `H` is a homotopy from `f₀`
 to `f₁` which is proper as a map `[0, 1] × M → N`, then `f₀` and `f₁` have the same local degree at
 every point. -/
@@ -295,6 +358,33 @@ theorem degree_eq_of_homotopy (hF : finrank ℝ F = n) {f₀ f₁ : C(M, N)} (H 
 section CompactSpace
 
 variable (hF : finrank ℝ F = n) [CompactSpace M] [CompactSpace N] [PreconnectedSpace N]
+
+/-- **The degree computes the image of the fundamental class**: for a map `f : M → N` between
+compact oriented `n`-manifolds with `N` preconnected, `f_*[M] = deg f • [N]` in `Hₙ(N; ℤ)`. -/
+theorem mapFundamentalClass_eq_degree_smul (f : C(M, N)) :
+    o.mapFundamentalClass hE f = o.degree o' hE f • o'.fundamentalClass hF := by
+  refine (singularHomologyπ_compl_univ_bijective N (ModuleCat.of ℤ (ULift.{0} ℤ)) n).1 ?_
+  have h := o.localHomologyMap_fundamentalClassOn_preimage o' hE hF f.continuous.isProperMap
+    isCompact_univ
+  rw [← o.localHomologyRestriction_fundamentalClassOn_of_subset hE isCompact_univ _
+    (subset_univ _), ← ModuleCat.comp_apply, localHomologyRestriction_comp_localHomologyMap] at h
+  -- Both sides are read in `Hₙ(N, N ∖ N; ℤ)`, where `[N]` maps to `[N]` along `N`.
+  exact (o.singularHomologyπ_mapFundamentalClass hE f).trans (h.trans
+    ((congrArg (o.degree o' hE f • ·)
+      (o'.singularHomologyπ_fundamentalClass hF isCompact_univ)).symm.trans
+      (map_zsmul _ _ _).symm))
+
+/-- **A self-map acts on top homology by its degree**: for a self-map `f` of a compact connected
+oriented `n`-manifold, `f_*` is multiplication by the degree of `f` on `Hₙ(M; ℤ)`. -/
+theorem singularHomologyMap_eq_degree_smul [ConnectedSpace M] (f : C(M, M))
+    (γ : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj
+      (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M)) :
+    (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj
+      (ModuleCat.of ℤ (ULift.{0} ℤ))).map (TopCat.ofHom f)).hom γ = o.degree o hE f • γ := by
+  obtain ⟨d, rfl⟩ := o.exists_eq_zsmul_fundamentalClass hE γ
+  have h := o.mapFundamentalClass_eq_degree_smul o hE hE f
+  rw [mapFundamentalClass_def] at h
+  exact (map_zsmul _ d _).trans ((congrArg (d • ·) h).trans (zsmul_comm _ _ _))
 
 end CompactSpace
 

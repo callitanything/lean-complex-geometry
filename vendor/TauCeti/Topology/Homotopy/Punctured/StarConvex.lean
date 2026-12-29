@@ -208,6 +208,12 @@ def _root_.StarConvex.sphereHomotopyEquiv (hV : StarConvex ℝ p V) (hr : 0 < r)
     simp
   right_inv := ⟨hV.radialHomotopy hr hS⟩
 
+/-- The homotopy equivalence `StarConvex.sphereHomotopyEquiv` is the inclusion of the sphere. -/
+@[simp]
+theorem _root_.StarConvex.coe_sphereHomotopyEquiv_apply (hV : StarConvex ℝ p V) (hr : 0 < r)
+    (hS : sphere p r ⊆ V) (x : sphere p r) : (hV.sphereHomotopyEquiv hr hS x : E) = x :=
+  (rfl)
+
 /-- The homotopy inverse of `StarConvex.sphereHomotopyEquiv` is the radial projection onto the
 sphere. -/
 @[simp]

@@ -215,6 +215,19 @@ def diskCenter (n : ℕ) : TopCat.disk.{u} n :=
   (ULift.up ⟨0, Metric.mem_closedBall_self zero_le_one⟩ :
     ULift.{u} (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1))
 
+@[simp]
+lemma coe_diskCenter_down (n : ℕ) :
+    (((diskCenter.{u} n : TopCat.disk.{u} n) :
+      ULift.{u} (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)).down :
+        EuclideanSpace ℝ (Fin n)) = 0 :=
+  (rfl)
+
+/-- The centre of the disk does not lie on its boundary sphere. -/
+lemma diskCenter_notMem_range_diskBoundaryInclusion (n : ℕ) :
+    diskCenter.{u} n ∉ Set.range (TopCat.diskBoundaryInclusion.{u} n) := by
+  rw [mem_range_diskBoundaryInclusion_iff, coe_diskCenter_down]
+  simp
+
 /-- A point of the disk is sent to the unit sphere of the sup norm by
 `TauCeti.diskHomeomorphClosedBall` exactly when it lies on the boundary sphere. -/
 lemma norm_diskHomeomorphClosedBall_eq_one_iff {n : ℕ} (z : TopCat.disk.{u} n) :
@@ -253,6 +266,17 @@ instance compactSpace_diskBoundary (n : ℕ) : CompactSpace (TopCat.diskBoundary
 /-- The `n`-sphere is Hausdorff, being the boundary of the `(n + 1)`-disk. -/
 instance t2Space_sphere (n : ℕ) : T2Space (TopCat.sphere.{u} n) :=
   inferInstanceAs (T2Space (TopCat.diskBoundary.{u} (n + 1)))
+
+/-- **A punctured boundary sphere is contractible**: removing a single point from
+`TopCat.diskBoundary n` leaves a contractible subspace, in every universe and every dimension. -/
+theorem contractibleSpace_diskBoundary_compl_singleton {n : ℕ}
+    (s : TopCat.diskBoundary.{u} n) :
+    ContractibleSpace ({s}ᶜ : Set (TopCat.diskBoundary.{u} n)) :=
+  let e : (TopCat.diskBoundary.{u} n : Type u) ≃ₜ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 := Homeomorph.ulift
+  (e.subtype (q := (· ∈ ({e s}ᶜ : Set _))) fun _ ↦
+    e.injective.ne_iff.symm).contractibleSpace_iff.mpr
+    (contractibleSpace_sphere_compl_singleton (e s))
 
 /-- The boundary of the `0`-disk is empty. -/
 instance isEmpty_diskBoundary_zero : IsEmpty (TopCat.diskBoundary.{u} 0) :=
@@ -365,6 +389,16 @@ theorem diskHomeomorphCube_mem_boundary_iff (z : TopCat.disk.{u} n) :
       z ∈ Set.range (TopCat.diskBoundaryInclusion.{u} n) := by
   rw [← norm_diskHomeomorphClosedBall_eq_one_iff, ← norm_cubeHomeomorphClosedBall_eq_one_iff,
     diskHomeomorphCube, Homeomorph.trans_apply, Homeomorph.apply_symm_apply]
+
+variable {n} in
+/-- The point of the closed ball corresponding to a point of the cube has norm one exactly when the
+point lies on the boundary of the cube. -/
+theorem norm_down_diskHomeomorphCube_symm_eq_one_iff (y : I^(Fin n)) :
+    ‖(((diskHomeomorphCube.{u} n).symm y :
+        ULift.{u} (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)).down :
+          EuclideanSpace ℝ (Fin n))‖ = 1 ↔ y ∈ Cube.boundary (Fin n) := by
+  rw [← mem_range_diskBoundaryInclusion_iff, ← diskHomeomorphCube_mem_boundary_iff,
+    Homeomorph.apply_symm_apply]
 
 /-- The homeomorphism `TauCeti.diskHomeomorphCube` as an isomorphism in `TopCat` from the disk
 onto the lifted cube. -/

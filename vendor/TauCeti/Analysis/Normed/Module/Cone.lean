@@ -1,0 +1,426 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Modified copy of TauCeti/Analysis/Normed/Module/Cone.lean from
+-- https://github.com/TauCetiProject/TauCeti at commit 8da081f38942c3b2b4930ac863f772106d6ef9d8.
+-- Unused declarations were removed and imports adjusted; see vendor/README.md.
+module
+
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Topology.Order.Compact
+import TauCeti.Analysis.Normed.Module.Normalize
+import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import Mathlib.Geometry.Convex.Cone.Pointed
+
+/-!
+# Rapid decay in conic neighbourhoods
+
+Let `Γ` be an open subset of a real normed space which is closed under multiplication by positive
+reals, such as an open cone of frequencies in microlocal analysis. Every `ξ ∈ Γ` lies in a smaller
+open cone `Γ'` which stays inside `Γ` after perturbations proportional to the size of the
+frequency: for some `c > 0`, the closed ball of radius `c ‖η‖` about every `η ∈ Γ'` lies in `Γ`.
+Take `Γ'` to be the cone over a small ball about `ξ`. Such a `Γ'` can also be chosen inside a
+closed cone `F` whose nonzero elements lie in `Γ`: the cones over a small open and the
+concentric closed ball of directions.
+
+This is the geometric input to the localization of rapid decay in cones. If `F` grows at most
+polynomially and decays rapidly on `Γ`, and the coefficients `a i` decay rapidly in `‖v i‖`, then
+the superposition `∑ i, a i • F (η - v i)` decays rapidly on `Γ'`: the shifts with
+`‖v i‖ ≤ c ‖η‖` evaluate `F` at points of `Γ` of size comparable to `‖η‖`, and the remaining
+shifts have `‖v i‖` comparable to `‖η‖`, where the decay of the coefficients wins. Applied to the
+Fourier coefficients of a smooth function, this shows that rapid decay of a localized Fourier
+transform in a cone survives multiplication of the cutoff by a smooth function.
+
+Rapid decay in a cone also survives multiplication by a function of polynomial growth in other
+variables: if `g` decays rapidly on a cone around `a ζ₀ ≠ 0`, then `g (a ζ) h (b ζ)` decays rapidly
+on the cone of those `ζ` with `a ζ` in that cone and `‖b ζ‖ < c ‖a ζ‖`. This is how the localized
+Fourier transform of a tensor product inherits the decay of one of its factors.
+
+In a proper space, if every unit vector of a closed cone lies in an open cone, finitely many of
+these cones cover the nonzero vectors of the closed cone, by compactness of the unit sphere. This
+is how conditions imposed direction by direction combine into one condition on a whole closed
+cone of frequencies. By the same compactness, a continuous linear map `L` with no zeros on the
+nonzero vectors of a closed cone `V` is bounded below there, `‖η‖ ≤ c ‖L η‖`, and maps `V` to a
+closed cone. This is how a closed cone of frequencies is transported along the transpose of a
+linear map.
+
+Applying a linear automorphism `B`, the image of a smaller cone also separates: there are an open
+cone `Γ'` around `B η₀` and `c > 0` such that `B ζ` is at distance at least `c (‖ξ‖ + ‖ζ‖)` from
+every `ξ ∈ Γ'` whenever `ζ ∉ Γ` or `‖ζ‖ < c ‖ξ‖`. This is how a cone in which a localized Fourier
+transform decays is transported along the transposed derivative of a change of variables.
+
+Similarly, for a continuous linear map `p` on a proper space and an open cone `Γ` containing the
+nonzero vectors that `p` maps to the ray through `ξ₀ ≠ 0`, the image `p ζ` of every `ζ ∉ Γ` stays at
+distance at least `c (‖ξ‖ + ‖ζ‖)` from every `ξ` in an open cone `Γ'` around `ξ₀`. Then if `F`
+decays rapidly on `Γ` and `g` decays rapidly everywhere, `g (ξ - p ζ) F ζ` decays rapidly in
+`ξ ∈ Γ'` and `ζ` jointly. This is how a cone in which a localized Fourier transform decays is
+transported along the transpose of an injective linear map, such as the inclusion `x ↦ (x, 0)`.
+
+For a cone `Γ ⊆ E × E` of directions over an open set `Ω`, closed in `Ω × (E \ {0})`, a closed
+cone of directions avoiding the directions of `Γ` at a point `x₀ ∈ Ω` still avoids them over a
+neighbourhood of `x₀`, again by compactness of the unit sphere. This is how a cone in which a
+localized Fourier transform decays is chosen uniformly near a point.
+
+Conversely, decay forbids constancy: a function with `(1 + ‖η‖) ‖g η‖` bounded on an open cone
+around `ξ ≠ 0` vanishes wherever it is constant along a line `t ↦ t • ξ + w`, since the line
+eventually lies in the cone. This is how lower bounds on wave front sets are proved.
+
+## Main results
+
+* `IsOpen.exists_cone_exists_smul_mem`: the open cone over an open set containing `ξ`.
+* `IsOpen.exists_cone_closedBall_subset`: an open cone `Γ` containing `ξ` contains a smaller open
+  cone `Γ'` containing `ξ` such that `closedBall η (c * ‖η‖) ⊆ Γ` for every `η ∈ Γ'`.
+* `IsOpen.exists_isOpen_cone_subset_isClosed_cone`: an open cone `Γ` containing `ξ` contains the
+  nonzero elements of a closed cone `F` which contains an open cone `Γ'` containing `ξ`.
+* `IsOpen.eq_zero_of_forall_smul_add_eq`: a function with `(1 + ‖η‖) ‖g η‖` bounded on an open
+  cone around `ξ ≠ 0` vanishes wherever it is constant along a line `t ↦ t • ξ + w`.
+* `IsOpen.exists_pos_setOf_norm_fst_lt_subset`: an open cone of `E × D` containing the nonzero
+  vectors of `{0} × D` contains a cone `‖ζ.1‖ < c ‖ζ.2‖` around them.
+* `IsOpen.exists_cone_mul_add_le_norm_sub`: for a linear automorphism `B`, an open cone `Γ'`
+  around `B η₀` with `c (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖` for `ξ ∈ Γ'` and `ζ ∉ Γ` or `‖ζ‖ < c ‖ξ‖`.
+* `IsOpen.exists_pos_forall_mul_norm_le_norm_apply_sub_smul`,
+  `IsOpen.exists_cone_mul_add_le_norm_apply_sub`: for an open cone `Γ` containing the nonzero
+  vectors that `p` maps to the ray through `ξ₀`, `p ζ` stays at distance at least `ε ‖ζ‖` from the
+  ray for `ζ ∉ Γ`, and at distance at least `c (‖ξ‖ + ‖ζ‖)` from an open cone `Γ'` around `ξ₀`.
+* `TauCeti.exists_one_add_norm_pow_mul_one_add_norm_pow_mul_norm_mul_le`: the joint rapid decay
+  of `g (ξ - p ζ) F ζ` in `ξ ∈ Γ'` and `ζ`.
+* `TauCeti.mem_of_mem_closure_of_forall_closedBall_subset`: the nonzero points of the closure of
+  such a `Γ'` still lie in `Γ`.
+* `TauCeti.exists_one_add_norm_pow_mul_norm_le_of_hasSum`: decay of order `N` on `Γ'` of a
+  superposition of translates of a function decaying at order `N` on `Γ`, with rapidly decreasing
+  coefficients, bounded by a weighted `ℓ¹` norm of the coefficients.
+* `TauCeti.one_add_norm_pow_mul_norm_le_of_hasSum`: the same decay at a single `η`, for
+  coefficients that may depend on `η`, from bounds on the coefficients at large shifts.
+* `TauCeti.one_add_norm_pow_mul_norm_apply_sub_le_of_norm_le`,
+  `TauCeti.one_add_norm_pow_mul_norm_apply_sub_le_of_lt_norm`: the bounds on a single translate
+  `F (η - v)` with a small or a large shift `v`.
+* `TauCeti.exists_one_add_norm_pow_mul_norm_apply_sub_le`: the pointwise bound behind
+  `TauCeti.exists_one_add_norm_pow_mul_norm_le_of_hasSum` and its integral form: for `η ∈ Γ'`
+  and every shift `θ`, `(1 + ‖η‖) ^ N (1 + ‖η - θ‖) ^ M ‖F (η - θ)‖` is at most a constant times a
+  power of `1 + ‖θ‖`.
+* `TauCeti.exists_cone_decay_mul`: if `g` decays rapidly on an open cone around `a ζ₀ ≠ 0` and `h`
+  grows at most polynomially, then `ζ ↦ g (a ζ) * h (b ζ)` decays rapidly on an open cone around
+  `ζ₀`, provided `‖ζ‖ ≤ ‖a ζ‖ + ‖b ζ‖`.
+* `TauCeti.exists_finset_diff_singleton_subset_biUnion`: if every unit vector of a closed cone `V`
+  lies in an open cone, finitely many of these cones cover the nonzero vectors of `V`;
+  `TauCeti.exists_finset_compl_singleton_subset_biUnion` is the case `V = E`.
+* `ContinuousLinearMap.exists_norm_le_mul_norm_apply_of_isClosed_cone_of_apply_eq_zero_imp`,
+  `ContinuousLinearMap.isClosed_image_of_isClosed_cone_of_apply_eq_zero_imp`: a continuous linear
+  map without zeros on the nonzero vectors of a closed cone is bounded below on it and maps it to
+  a closed set.
+* `TauCeti.exists_forall_le_of_diff_singleton_subset_biUnion`: bounds on finitely many sets
+  covering the nonzero elements of `V` combine into one bound on `V`.
+* `TauCeti.exists_finset_subset_biUnion_interior_and_isOpen_cone`: finitely many of given
+  neighbourhoods of the points of a compact set cover it, and the corresponding open cones
+  intersect in an open cone.
+* `IsOpen.isClosed_insert_zero_setOf_mem`, `IsOpen.exists_mem_nhds_disjoint_prod`,
+  `IsOpen.exists_mem_nhds_cone_disjoint_prod_infDist_lt`: for a cone `Γ ⊆ E × E` closed in
+  `Ω × (E \ {0})`, the directions of `Γ` at `x₀ ∈ Ω` with `0` form a closed set, a closed cone of
+  directions avoiding `Γ` at `x₀` avoids it over a neighbourhood of `x₀`, and the directions far
+  from those of `Γ` at `x₀` form such a cone.
+* `IsClosed.zero_mem_of_smul_mem`: a nonempty closed set closed under multiplication by positive
+  reals contains `0`.
+* `TauCeti.forall_smul_mem_neg`, `TauCeti.forall_smul_mem_compl`, `TauCeti.forall_smul_mem_add`,
+  `TauCeti.forall_smul_mem_insert_zero`: the negative and the complement of a set closed under
+  multiplication by positive reals, the sum of two such sets, and such a set with `0` adjoined, are
+  closed under multiplication by positive reals; so is `{0}`
+  (`TauCeti.forall_smul_mem_singleton_zero`).
+* `TauCeti.exists_nhds_cone_le_norm_of_continuous_of_homogeneous`: a continuous function
+  `f (y, η)`, positively homogeneous of degree `N` in `η` and nonzero at `(x, ξ)`, is bounded
+  below by `c₀ ‖η‖ ^ N` for `y` near `x` and `η` in an open cone around `ξ`.
+
+## References
+
+* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+  Springer, 1990, proof of Lemma 8.1.1.
+-/
+
+public section
+
+open Metric Set
+
+namespace IsOpen
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The cone over an open set: if `V` is open and contains `ξ`, there is an open set `Γ`
+containing `ξ` and closed under multiplication by positive reals, every element of which is
+rescaled by some `t > 0` into `V`. -/
+theorem exists_cone_exists_smul_mem {V : Set E} (hV : IsOpen V) {ξ : E} (hξ : ξ ∈ V) :
+    ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
+      ∀ η ∈ Γ, ∃ t : ℝ, 0 < t ∧ t • η ∈ V := by
+  set Γ : Set E := ⋃ t ∈ Ioi (0 : ℝ), (t • ·) ⁻¹' V
+  have hmem {η : E} : η ∈ Γ ↔ ∃ t : ℝ, 0 < t ∧ t • η ∈ V := by simp [Γ]
+  refine ⟨Γ, isOpen_biUnion fun t _ ↦ hV.preimage (continuous_const_smul t),
+    hmem.2 ⟨1, one_pos, by simpa using hξ⟩, fun s hs η hη ↦ ?_, fun η ↦ hmem.1⟩
+  obtain ⟨t, ht, htη⟩ := hmem.1 hη
+  exact hmem.2 ⟨t / s, div_pos ht hs, by rwa [smul_smul, div_mul_cancel₀ _ hs.ne']⟩
+
+/-- An open set `Γ` closed under multiplication by positive reals contains, around each of its
+points `ξ`, a smaller open set `Γ'` closed under multiplication by positive reals such that, for
+some `c > 0`, the closed ball of radius `c ‖η‖` about every `η ∈ Γ'` lies in `Γ`. -/
+theorem exists_cone_closedBall_subset {Γ : Set E} (hΓ : IsOpen Γ)
+    (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) {ξ : E} (hξ : ξ ∈ Γ) :
+    ∃ Γ' : Set E, IsOpen Γ' ∧ ξ ∈ Γ' ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Γ', t • η ∈ Γ') ∧
+      ∃ c > 0, ∀ η ∈ Γ', closedBall η (c * ‖η‖) ⊆ Γ := by
+  obtain ⟨r, hr, hball⟩ := isOpen_iff.1 hΓ ξ hξ
+  -- `Γ'` is the cone over the ball of radius `r / 2` about `ξ`.
+  obtain ⟨Γ', hΓ'o, hξ', hcone', hmem⟩ :=
+    exists_cone_exists_smul_mem (isOpen_ball (x := ξ)) (mem_ball_self (half_pos hr))
+  refine ⟨Γ', hΓ'o, hξ', hcone', r / (2 * ‖ξ‖ + r), by positivity, fun η hη ζ hζ ↦ ?_⟩
+  obtain ⟨t, ht, htη⟩ := hmem η hη
+  rw [mem_ball] at htη
+  -- Rescaled by `t`, the point `ζ` is within `r` of `ξ`, since `t ‖η‖ < ‖ξ‖ + r / 2`.
+  have hnorm : t * ‖η‖ < ‖ξ‖ + r / 2 := by
+    have h := norm_le_norm_add_norm_sub' (t • η) ξ
+    rw [norm_smul, Real.norm_of_nonneg ht.le, ← dist_eq_norm] at h
+    linarith
+  have hζη : t * dist ζ η ≤ r / (2 * ‖ξ‖ + r) * (t * ‖η‖) := by
+    rw [mem_closedBall] at hζ
+    nlinarith
+  have hr' : r / (2 * ‖ξ‖ + r) * (‖ξ‖ + r / 2) = r / 2 := by
+    field_simp
+  have htζ : t • ζ ∈ Γ := by
+    refine hball (mem_ball.2 ?_)
+    calc dist (t • ζ) ξ ≤ dist (t • ζ) (t • η) + dist (t • η) ξ := dist_triangle _ _ _
+      _ = t * dist ζ η + dist (t • η) ξ := by
+        rw [dist_smul₀, Real.norm_of_nonneg ht.le]
+      _ < r / 2 + r / 2 := by
+        refine add_lt_add_of_le_of_lt ?_ htη
+        calc t * dist ζ η ≤ r / (2 * ‖ξ‖ + r) * (t * ‖η‖) := hζη
+          _ ≤ r / (2 * ‖ξ‖ + r) * (‖ξ‖ + r / 2) := by gcongr
+          _ = r / 2 := hr'
+      _ = r := add_halves r
+  simpa [smul_smul, inv_mul_cancel₀ ht.ne'] using hcone t⁻¹ (inv_pos.2 ht) _ htζ
+
+end IsOpen
+
+namespace IsClosed
+
+end IsClosed
+
+namespace TauCeti
+
+variable {E : Type*} [NormedAddCommGroup E]
+
+/-- **A translate by a small shift.** If `‖v‖ ≤ c ‖η‖` with `c ≤ 1 / 2` and the closed ball of
+radius `c ‖η‖` about `η` lies in a set `Γ` on which `(1 + ‖ζ‖) ^ n ‖F ζ‖ ≤ C₁`, then
+`(1 + ‖η‖) ^ n ‖F (η - v)‖ ≤ 2 ^ n C₁`, since `‖η - v‖ ≥ ‖η‖ / 2`. -/
+theorem one_add_norm_pow_mul_norm_apply_sub_le_of_norm_le {G : Type*} [NormedAddCommGroup G]
+    {F : E → G} {Γ : Set E} {n : ℕ} {C₁ : ℝ} (hdecay : ∀ ζ ∈ Γ, (1 + ‖ζ‖) ^ n * ‖F ζ‖ ≤ C₁) {c : ℝ}
+    (hc1 : c ≤ 1 / 2) {η v : E} (hη : closedBall η (c * ‖η‖) ⊆ Γ) (hv : ‖v‖ ≤ c * ‖η‖) :
+    (1 + ‖η‖) ^ n * ‖F (η - v)‖ ≤ 2 ^ n * C₁ := by
+  have hmem : η - v ∈ Γ := hη (by
+    rw [mem_closedBall, dist_eq_norm, sub_sub_cancel_left, norm_neg]; exact hv)
+  have hle : 1 + ‖η‖ ≤ 2 * (1 + ‖η - v‖) := by
+    have := norm_sub_norm_le η v
+    nlinarith [norm_nonneg η]
+  calc (1 + ‖η‖) ^ n * ‖F (η - v)‖ ≤ (2 * (1 + ‖η - v‖)) ^ n * ‖F (η - v)‖ := by gcongr
+    _ = 2 ^ n * ((1 + ‖η - v‖) ^ n * ‖F (η - v)‖) := by rw [mul_pow]; ring
+    _ ≤ 2 ^ n * C₁ := by gcongr; exact hdecay _ hmem
+
+/-- **A translate by a large shift.** If `F` grows at most like `(1 + ‖ζ‖) ^ k` and
+`c ‖η‖ < ‖v‖` with `0 < c ≤ 1`, then `(1 + ‖η‖) ^ N ‖F (η - v)‖` is bounded by
+`C₀ c⁻¹ ^ (N + k) (1 + ‖v‖) ^ (N + 2 k)`, since `1 + ‖η‖ ≤ c⁻¹ (1 + ‖v‖)`. -/
+theorem one_add_norm_pow_mul_norm_apply_sub_le_of_lt_norm {G : Type*} [NormedAddCommGroup G]
+    {F : E → G} {C₀ : ℝ} {k : ℕ} (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k) (N : ℕ) {c : ℝ} (hc : 0 < c)
+    (hc1 : c ≤ 1) {η v : E} (hv : c * ‖η‖ < ‖v‖) :
+    (1 + ‖η‖) ^ N * ‖F (η - v)‖ ≤ C₀ * c⁻¹ ^ (N + k) * (1 + ‖v‖) ^ (N + 2 * k) := by
+  have hC₀ : 0 ≤ C₀ := (norm_nonneg (F 0)).trans (by simpa using hF 0)
+  have hle : 1 + ‖η‖ ≤ c⁻¹ * (1 + ‖v‖) := by
+    rw [le_inv_mul_iff₀ hc]
+    nlinarith [norm_nonneg η]
+  have hFle : ‖F (η - v)‖ ≤ C₀ * ((1 + ‖η‖) ^ k * (1 + ‖v‖) ^ k) := by
+    refine (hF _).trans ?_
+    rw [← mul_pow]
+    gcongr
+    nlinarith [norm_sub_le η v, norm_nonneg η, norm_nonneg v]
+  calc (1 + ‖η‖) ^ N * ‖F (η - v)‖
+      ≤ (1 + ‖η‖) ^ N * (C₀ * ((1 + ‖η‖) ^ k * (1 + ‖v‖) ^ k)) := by gcongr
+    _ = C₀ * ((1 + ‖η‖) ^ (N + k) * (1 + ‖v‖) ^ k) := by ring
+    _ ≤ C₀ * ((c⁻¹ * (1 + ‖v‖)) ^ (N + k) * (1 + ‖v‖) ^ k) := by gcongr
+    _ = C₀ * c⁻¹ ^ (N + k) * (1 + ‖v‖) ^ (N + 2 * k) := by rw [mul_pow]; ring
+
+/-- **Rapid decay of a discrete convolution on a smaller cone.** A superposition
+`∑ i, a i • F (η - v i)` of translates of a function `F` of polynomial growth, with coefficients
+`a i` rapidly decreasing in `‖v i‖`, decays on every set `Γ'` whose conic neighbourhoods
+`closedBall η (c ‖η‖)`, `c > 0`, lie in a set `Γ`, at every order `N` at which `F` decays on `Γ`:
+if `F` grows at most like `(1 + ‖ζ‖) ^ k` and `(1 + ‖η‖) ^ N ‖F η‖` is bounded on `Γ`, then
+`(1 + ‖η‖) ^ N ‖∑ i, a i • F (η - v i)‖` is bounded on `Γ'` by
+`D ∑ i, (1 + ‖v i‖) ^ (N + 2 k) ‖a i‖`, with a constant `D ≥ 0` independent of the coefficients. -/
+theorem exists_one_add_norm_pow_mul_norm_le_of_hasSum {ι 𝕜 G : Type*} [NormedField 𝕜]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] (v : ι → E) {F : E → G} {C₀ : ℝ} {k : ℕ}
+    (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k) {Γ Γ' : Set E} {c : ℝ} (hc : 0 < c)
+    (hΓ' : ∀ η ∈ Γ', closedBall η (c * ‖η‖) ⊆ Γ)
+    {N : ℕ} (hdecay : ∃ C, ∀ η ∈ Γ, (1 + ‖η‖) ^ N * ‖F η‖ ≤ C) :
+    ∃ D, 0 ≤ D ∧ ∀ a : ι → 𝕜, Summable (fun i ↦ (1 + ‖v i‖) ^ (N + 2 * k) * ‖a i‖) →
+      ∀ η ∈ Γ', ∀ s, HasSum (fun i ↦ a i • F (η - v i)) s →
+        (1 + ‖η‖) ^ N * ‖s‖ ≤ D * ∑' i, (1 + ‖v i‖) ^ (N + 2 * k) * ‖a i‖ := by
+  have hC₀ : 0 ≤ C₀ := (norm_nonneg (F 0)).trans (by simpa using hF 0)
+  set c' := min c (1 / 2)
+  have hc' : 0 < c' := lt_min hc (by norm_num)
+  have hc'1 : c' ≤ 1 / 2 := min_le_right _ _
+  obtain ⟨C₁, hC₁⟩ := hdecay
+  set D := max (2 ^ N * C₁) (C₀ * c'⁻¹ ^ (N + k))
+  have hD : 0 ≤ D := le_max_of_le_right (by positivity)
+  refine ⟨D, hD, fun a ha η hη s hs ↦ ?_⟩
+  -- Each translate is bounded by `D (1 + ‖v i‖) ^ (N + 2 k) (1 + ‖η‖) ^ (-N)`.
+  have hterm (i : ι) : (1 + ‖η‖) ^ N * ‖F (η - v i)‖ ≤ D * (1 + ‖v i‖) ^ (N + 2 * k) := by
+    have h1 : 1 ≤ (1 + ‖v i‖) ^ (N + 2 * k) := one_le_pow₀ (by linarith [norm_nonneg (v i)])
+    by_cases hv : ‖v i‖ ≤ c' * ‖η‖
+    · -- Small shifts stay in `Γ`, where `F` decays rapidly.
+      calc (1 + ‖η‖) ^ N * ‖F (η - v i)‖ ≤ 2 ^ N * C₁ :=
+            one_add_norm_pow_mul_norm_apply_sub_le_of_norm_le hC₁ hc'1
+              ((closedBall_subset_closedBall (by gcongr; exact min_le_left _ _)).trans
+                (hΓ' η hη)) hv
+        _ ≤ D := le_max_left _ _
+        _ ≤ D * (1 + ‖v i‖) ^ (N + 2 * k) := le_mul_of_one_le_right hD h1
+    · -- Large shifts have `‖v i‖` comparable to `‖η‖`; use the polynomial growth of `F`.
+      push Not at hv
+      refine (one_add_norm_pow_mul_norm_apply_sub_le_of_lt_norm hF N hc' (by linarith) hv).trans ?_
+      gcongr
+      exact le_max_right _ _
+  have hp : 0 < (1 + ‖η‖) ^ N := by positivity
+  have hbound := hs.norm_le_of_bounded ((ha.hasSum.mul_left D).div_const _) fun i ↦ by
+    rw [norm_smul, le_div_iff₀ hp]
+    nlinarith [hterm i, norm_nonneg (a i)]
+  rw [le_div_iff₀ hp] at hbound
+  linarith
+
+/-- **Decay of a discrete convolution with frequency-dependent coefficients.** Let `F` grow at
+most like `(1 + ‖ζ‖) ^ k` and satisfy `(1 + ‖ζ‖) ^ (N + q) ‖F ζ‖ ≤ C₁` on a set `Γ` containing the
+closed ball of radius `c ‖η‖` about `η`, with `0 < c ≤ 1 / 2`. If the coefficients `a i`, which may
+depend on `η`, are bounded by `A₀`, and those with `‖v i‖ > c ‖η‖` satisfy
+`‖v i‖ ^ (N + 2 k + q) ‖a i‖ ≤ A₁`, then the sum `s = ∑ i, a i • F (η - v i)` has
+`(1 + ‖η‖) ^ N ‖s‖` bounded by a constant depending only on these data, times
+`∑ i, (1 + ‖v i‖) ^ (-q)`. -/
+theorem one_add_norm_pow_mul_norm_le_of_hasSum {ι 𝕜 G : Type*} [NormedField 𝕜]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] (v : ι → E) {q : ℕ}
+    (hv : Summable fun i ↦ ((1 + ‖v i‖) ^ q)⁻¹) {F : E → G} {C₀ : ℝ} {k : ℕ}
+    (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k) {Γ : Set E} {N : ℕ} {C₁ : ℝ}
+    (hdecay : ∀ ζ ∈ Γ, (1 + ‖ζ‖) ^ (N + q) * ‖F ζ‖ ≤ C₁) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1 / 2)
+    {η : E} (hη : closedBall η (c * ‖η‖) ⊆ Γ) {a : ι → 𝕜} {A₀ A₁ : ℝ} (hA₀ : 0 ≤ A₀)
+    (hA₁ : 0 ≤ A₁) (ha₀ : ∀ i, ‖a i‖ ≤ A₀)
+    (ha₁ : ∀ i, c * ‖η‖ < ‖v i‖ → ‖v i‖ ^ (N + 2 * k + q) * ‖a i‖ ≤ A₁) {s : G}
+    (hs : HasSum (fun i ↦ a i • F (η - v i)) s) :
+    (1 + ‖η‖) ^ N * ‖s‖ ≤ (A₀ * 2 ^ (N + q) * C₁ +
+      C₀ * c⁻¹ ^ (N + k) * (2 ^ (N + 2 * k + q) * (A₀ + A₁))) * ∑' i, ((1 + ‖v i‖) ^ q)⁻¹ := by
+  have hC₀ : 0 ≤ C₀ := (norm_nonneg (F 0)).trans (by simpa using hF 0)
+  have hC₁ : 0 ≤ C₁ := (by positivity : 0 ≤ (1 + ‖η‖) ^ (N + q) * ‖F η‖).trans
+    (hdecay η (hη (mem_closedBall_self (by positivity))))
+  have hp : 0 < (1 + ‖η‖) ^ N := by positivity
+  -- Each term is bounded by the constant times `(1 + ‖v i‖) ^ (-q) / (1 + ‖η‖) ^ N`.
+  have hterm (i : ι) : ‖a i • F (η - v i)‖ ≤ (A₀ * 2 ^ (N + q) * C₁ +
+      C₀ * c⁻¹ ^ (N + k) * (2 ^ (N + 2 * k + q) * (A₀ + A₁))) * ((1 + ‖v i‖) ^ q)⁻¹ /
+        (1 + ‖η‖) ^ N := by
+    rw [le_div_iff₀ hp, norm_smul, ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
+    by_cases hvi : ‖v i‖ ≤ c * ‖η‖
+    · -- Small shifts: `1 + ‖v i‖ ≤ 1 + ‖η‖`, and `F` decays at order `N + q` near `η`.
+      have hvη : 1 + ‖v i‖ ≤ 1 + ‖η‖ := by nlinarith [norm_nonneg η]
+      calc ‖a i‖ * ‖F (η - v i)‖ * (1 + ‖η‖) ^ N * (1 + ‖v i‖) ^ q
+          ≤ A₀ * ‖F (η - v i)‖ * (1 + ‖η‖) ^ N * (1 + ‖η‖) ^ q := by gcongr; exact ha₀ i
+        _ = A₀ * ((1 + ‖η‖) ^ (N + q) * ‖F (η - v i)‖) := by rw [pow_add]; ring
+        _ ≤ A₀ * (2 ^ (N + q) * C₁) := by
+            gcongr A₀ * ?_
+            exact one_add_norm_pow_mul_norm_apply_sub_le_of_norm_le hdecay hc1 hη hvi
+        _ ≤ _ := le_add_of_le_of_nonneg (by rw [mul_assoc]) (by positivity)
+    · -- Large shifts: the coefficient decays at order `N + 2 k + q` in `‖v i‖`.
+      push Not at hvi
+      have hav : (1 + ‖v i‖) ^ (N + 2 * k + q) * ‖a i‖ ≤ 2 ^ (N + 2 * k + q) * (A₀ + A₁) :=
+        calc (1 + ‖v i‖) ^ (N + 2 * k + q) * ‖a i‖
+            ≤ 2 ^ (N + 2 * k + q - 1) * (1 ^ (N + 2 * k + q) + ‖v i‖ ^ (N + 2 * k + q)) *
+                ‖a i‖ := by
+              gcongr; exact add_pow_le zero_le_one (norm_nonneg _) _
+          _ = 2 ^ (N + 2 * k + q - 1) * (‖a i‖ + ‖v i‖ ^ (N + 2 * k + q) * ‖a i‖) := by ring
+          _ ≤ 2 ^ (N + 2 * k + q) * (A₀ + A₁) := mul_le_mul
+              (pow_le_pow_right₀ one_le_two (by omega)) (add_le_add (ha₀ i) (ha₁ i hvi))
+              (by positivity) (by positivity)
+      calc ‖a i‖ * ‖F (η - v i)‖ * (1 + ‖η‖) ^ N * (1 + ‖v i‖) ^ q
+          = ‖a i‖ * ((1 + ‖η‖) ^ N * ‖F (η - v i)‖) * (1 + ‖v i‖) ^ q := by ring
+        _ ≤ ‖a i‖ * (C₀ * c⁻¹ ^ (N + k) * (1 + ‖v i‖) ^ (N + 2 * k)) * (1 + ‖v i‖) ^ q := by
+            gcongr ‖a i‖ * ?_ * _
+            exact one_add_norm_pow_mul_norm_apply_sub_le_of_lt_norm hF N hc (by linarith) hvi
+        _ = C₀ * c⁻¹ ^ (N + k) * ((1 + ‖v i‖) ^ (N + 2 * k + q) * ‖a i‖) := by
+            rw [pow_add _ (N + 2 * k) q]; ring
+        _ ≤ C₀ * c⁻¹ ^ (N + k) * (2 ^ (N + 2 * k + q) * (A₀ + A₁)) := by gcongr
+        _ ≤ _ := le_add_of_nonneg_left (by positivity)
+  have hbound := hs.norm_le_of_bounded ((hv.hasSum.mul_left _).div_const _) hterm
+  rw [le_div_iff₀ hp] at hbound
+  linarith
+
+/-- **Finitely many open cones cover a closed cone.** Let `V` be a closed subset of a proper real
+normed space closed under multiplication by positive reals. If every unit vector `ξ` of `V` lies
+in an open set `Γ ξ` closed under multiplication by positive reals, then finitely many of these
+cones cover every nonzero vector of `V`: the unit vectors of `V` form a compact set. -/
+theorem exists_finset_diff_singleton_subset_biUnion [NormedSpace ℝ E] [ProperSpace E] {V : Set E}
+    (hV : IsClosed V) (hVcone : ∀ t : ℝ, 0 < t → ∀ η ∈ V, t • η ∈ V)
+    {Γ : sphere (0 : E) 1 → Set E} (hΓ : ∀ ξ, IsOpen (Γ ξ))
+    (hξΓ : ∀ ξ : sphere (0 : E) 1, (ξ : E) ∈ V → (ξ : E) ∈ Γ ξ)
+    (hcone : ∀ ξ, ∀ t : ℝ, 0 < t → ∀ η ∈ Γ ξ, t • η ∈ Γ ξ) :
+    ∃ t : Finset (sphere (0 : E) 1), V \ {0} ⊆ ⋃ ξ ∈ t, Γ ξ := by
+  obtain ⟨t, ht⟩ := ((isCompact_sphere (0 : E) 1).inter_left hV).elim_finite_subcover Γ hΓ
+    fun ζ hζ ↦ mem_iUnion.2 ⟨⟨ζ, hζ.2⟩, hξΓ _ hζ.1⟩
+  refine ⟨t, fun η hη ↦ ?_⟩
+  -- The direction of `η` lies in one of the finitely many cones, hence so does `η`.
+  have hη' : 0 < ‖η‖ := norm_pos_iff.2 hη.2
+  obtain ⟨ξ, hξt, hηξ⟩ := mem_iUnion₂.1 (ht (show ‖η‖⁻¹ • η ∈ V ∩ sphere (0 : E) 1 from
+    ⟨hVcone _ (inv_pos.2 hη') η hη.1, by simp [norm_smul, inv_mul_cancel₀ hη'.ne']⟩))
+  exact mem_iUnion₂.2 ⟨ξ, hξt, by
+    simpa [smul_smul, mul_inv_cancel₀ hη'.ne'] using hcone ξ ‖η‖ hη' _ hηξ⟩
+
+/-- **Finitely many open cones cover the nonzero vectors.** If every unit vector `ξ` of a proper
+real normed space lies in an open set `Γ ξ` closed under multiplication by positive reals, then
+finitely many of these cones cover every nonzero vector: the unit sphere is compact. -/
+theorem exists_finset_compl_singleton_subset_biUnion [NormedSpace ℝ E] [ProperSpace E]
+    {Γ : sphere (0 : E) 1 → Set E} (hΓ : ∀ ξ, IsOpen (Γ ξ)) (hξΓ : ∀ ξ, (ξ : E) ∈ Γ ξ)
+    (hcone : ∀ ξ, ∀ t : ℝ, 0 < t → ∀ η ∈ Γ ξ, t • η ∈ Γ ξ) :
+    ∃ t : Finset (sphere (0 : E) 1), {0}ᶜ ⊆ ⋃ ξ ∈ t, Γ ξ := by
+  simpa [compl_eq_univ_sdiff] using exists_finset_diff_singleton_subset_biUnion isClosed_univ
+    (fun _ _ _ _ ↦ mem_univ _) hΓ (fun ξ _ ↦ hξΓ ξ) hcone
+
+/-- **A uniform bound from a finite cover.** If finitely many sets `Γ ξ` cover the nonzero
+elements of `V` and `f` is bounded by `C ξ` on each `Γ ξ`, then `f` is bounded on all of `V` by a
+nonnegative constant. Combined with `TauCeti.exists_finset_diff_singleton_subset_biUnion`, this
+turns estimates on open cones around each direction into one estimate on a closed cone. -/
+theorem exists_forall_le_of_diff_singleton_subset_biUnion {X ι : Type*} [Zero X] {V : Set X}
+    {t : Finset ι} {Γ : ι → Set X} (ht : V \ {0} ⊆ ⋃ ξ ∈ t, Γ ξ) {f : X → ℝ} {C : ι → ℝ}
+    (hC : ∀ ξ ∈ t, ∀ η ∈ Γ ξ, f η ≤ C ξ) : ∃ C, 0 ≤ C ∧ ∀ η ∈ V, f η ≤ C := by
+  have hsum : 0 ≤ ∑ ξ ∈ t, |C ξ| := Finset.sum_nonneg fun _ _ ↦ abs_nonneg _
+  refine ⟨|f 0| + ∑ ξ ∈ t, |C ξ|, add_nonneg (abs_nonneg _) hsum, fun η hη ↦ ?_⟩
+  rcases eq_or_ne η 0 with rfl | hη0
+  · exact (le_abs_self _).trans (le_add_of_nonneg_right hsum)
+  obtain ⟨ξ, hξt, hηΓ⟩ := mem_iUnion₂.1 (ht ⟨hη, hη0⟩)
+  calc f η ≤ C ξ := hC ξ hξt η hηΓ
+    _ ≤ |C ξ| := le_abs_self _
+    _ ≤ ∑ ξ ∈ t, |C ξ| := Finset.single_le_sum (f := fun ξ ↦ |C ξ|) (fun _ _ ↦ abs_nonneg _) hξt
+    _ ≤ |f 0| + ∑ ξ ∈ t, |C ξ| := le_add_of_nonneg_left (abs_nonneg _)
+
+section NormedSpace
+
+variable [NormedSpace ℝ E]
+
+end NormedSpace
+
+end TauCeti
+
+namespace IsOpen
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+end IsOpen
+
+namespace ContinuousLinearMap
+
+open Filter
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] {F : Type*}
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {V : Set E}
+
+end ContinuousLinearMap

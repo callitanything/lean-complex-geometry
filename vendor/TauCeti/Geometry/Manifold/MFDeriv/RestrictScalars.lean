@@ -153,6 +153,15 @@ theorem TauCeti.hasMFDerivAt_restrictScalars_iff
   simpa only [hasMFDerivWithinAt_univ] using
     TauCeti.hasMFDerivWithinAt_restrictScalars_iff 𝕜 (s := univ)
 
+/-- If `f'` is a derivative of `f` within a set at a point for boundaryless models over `𝕜'`, then
+its scalar restriction `f'.restrictScalarsTangent 𝕜` is a derivative of `f` within that set at that
+point for their scalar restrictions to `𝕜`. -/
+theorem HasMFDerivWithinAt.restrictScalars {f' : TangentSpace I x →L[𝕜'] TangentSpace I' (f x)}
+    (h : HasMFDerivWithinAt I I' f s x f') :
+    HasMFDerivWithinAt (I.restrictScalars 𝕜) (I'.restrictScalars 𝕜) f s x
+      (f'.restrictScalarsTangent 𝕜) :=
+  (TauCeti.hasMFDerivWithinAt_restrictScalars_iff 𝕜).2 h
+
 /-- If `f'` is a derivative of `f` at a point for boundaryless models over `𝕜'`, then its scalar
 restriction `f'.restrictScalarsTangent 𝕜` is a derivative of `f` at that point for their scalar
 restrictions to `𝕜`. -/
@@ -160,6 +169,17 @@ theorem HasMFDerivAt.restrictScalars {f' : TangentSpace I x →L[𝕜'] TangentS
     (h : HasMFDerivAt I I' f x f') :
     HasMFDerivAt (I.restrictScalars 𝕜) (I'.restrictScalars 𝕜) f x (f'.restrictScalarsTangent 𝕜) :=
   (TauCeti.hasMFDerivAt_restrictScalars_iff 𝕜).2 h
+
+/-- At a point where `f` is differentiable within a set for boundaryless models over `𝕜'`, and
+where the set has unique derivatives for their scalar restrictions to `𝕜`, the derivative of `f`
+within the set for the scalar restrictions is the scalar restriction of its derivative for the
+models over `𝕜'`. -/
+theorem MDifferentiableWithinAt.restrictScalars_mfderivWithin
+    (h : MDifferentiableWithinAt I I' f s x)
+    (hs : UniqueMDiffWithinAt (I.restrictScalars 𝕜) s x) :
+    (mfderivWithin I I' f s x).restrictScalarsTangent 𝕜 =
+      mfderivWithin (I.restrictScalars 𝕜) (I'.restrictScalars 𝕜) f s x :=
+  ((h.hasMFDerivWithinAt.restrictScalars 𝕜).mfderivWithin hs).symm
 
 /-- At a point where `f` is differentiable for boundaryless models over `𝕜'`, the derivative of `f`
 for their scalar restrictions to `𝕜` is the scalar restriction of its derivative for the models
@@ -179,6 +199,33 @@ variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜' E H) [I.Bo
 
 variable (𝕜)
 
+/-- On the target of the chart at `x`, the derivative over `𝕜` of the inverse of the chart for the
+scalar restriction `I.restrictScalars 𝕜` of a boundaryless model `I` over `𝕜'`, read in the model
+spaces through `tangentSpaceCastModel`, is `𝕜'`-linear: it is the derivative over `𝕜'` of the
+inverse of the chart for `I`, with scalars restricted to `𝕜`. -/
+theorem mfderivWithin_extChartAt_symm_smul {x : M} {z : E}
+    (hz : z ∈ (extChartAt (I.restrictScalars 𝕜) x).target) (c : 𝕜') (w : E) :
+    tangentSpaceCastModel (I.restrictScalars 𝕜) _
+        (mfderivWithin 𝓘(𝕜, E) (I.restrictScalars 𝕜) (extChartAt (I.restrictScalars 𝕜) x).symm
+          (range (I.restrictScalars 𝕜)) z ((tangentSpaceCastModel 𝓘(𝕜, E) z).symm (c • w))) =
+      c • tangentSpaceCastModel (I.restrictScalars 𝕜) _
+        (mfderivWithin 𝓘(𝕜, E) (I.restrictScalars 𝕜) (extChartAt (I.restrictScalars 𝕜) x).symm
+          (range (I.restrictScalars 𝕜)) z ((tangentSpaceCastModel 𝓘(𝕜, E) z).symm w)) := by
+  rw [extChartAt_restrictScalars] at hz ⊢
+  have hs : UniqueMDiffWithinAt (𝓘(𝕜', E).restrictScalars 𝕜) (range I) z := by
+    rw [I.range_eq_univ]
+    exact uniqueMDiffWithinAt_univ _
+  rw [coe_restrictScalars, ← modelWithCornersSelf_restrictScalars (𝕜 := 𝕜) (𝕜' := 𝕜'),
+    ← (mdifferentiableWithinAt_extChartAt_symm hz).restrictScalars_mfderivWithin 𝕜 hs]
+  -- Read in the model spaces, the scalar restriction of the derivative over `𝕜'` is
+  -- `ContinuousLinearMap.restrictScalars` of a `𝕜'`-linear map.
+  have key (v : E) := DFunLike.congr_fun
+    (ContinuousLinearMap.tangentSpaceCastModel_comp_restrictScalarsTangent_comp 𝕜
+      (mfderivWithin 𝓘(𝕜', E) I (extChartAt I x).symm (range I) z)) v
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+    ContinuousLinearMap.coe_restrictScalars'] at key
+  simp only [key, map_smul]
+
 end ModelWithCorners
 
 namespace TauCeti
@@ -188,6 +235,30 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {x : M}
 variable (𝕜)
 
 variable [LinearMap.CompatibleSMul E E 𝕜 𝕜'] [IsManifold 𝓘(𝕜', E) 1 M]
+
+/-- On the target of the chart at `x`, the derivative over `𝕜` of the inverse of the chart is
+`𝕜'`-linear: it is the derivative over `𝕜'` with scalars restricted to `𝕜`. For instance, on a
+complex manifold, regarded as a real manifold, the real derivative of the inverse of a chart
+commutes with multiplication by `i`. This is `ModelWithCorners.mfderivWithin_extChartAt_symm_smul`
+for the self models, whose tangent spaces are `E`. -/
+theorem mfderivWithin_extChartAt_symm_smul {z : E}
+    (hz : z ∈ (extChartAt 𝓘(𝕜, E) x).target) (c : 𝕜') (w : E) :
+    -- `𝕜'` acts on `E →L[𝕜] E`: by `LinearMap.CompatibleSMul`, each `v ↦ d • v` is `𝕜`-linear.
+    haveI : SMulCommClass 𝕜 𝕜' E := ⟨fun a d v ↦ by
+      simpa only [LinearMap.smul_apply, LinearMap.id_apply] using
+        (LinearMap.CompatibleSMul.map_smul (d • LinearMap.id (R := 𝕜') (M := E)) a v).symm⟩
+    mfderivWithin 𝓘(𝕜, E) 𝓘(𝕜, E) (extChartAt 𝓘(𝕜, E) x).symm (range 𝓘(𝕜, E)) z
+        ((c • ContinuousLinearMap.id 𝕜 E) w) =
+      (c • ContinuousLinearMap.id 𝕜 E)
+        (mfderivWithin 𝓘(𝕜, E) 𝓘(𝕜, E) (extChartAt 𝓘(𝕜, E) x).symm (range 𝓘(𝕜, E)) z w) := by
+  have h := 𝓘(𝕜', E).mfderivWithin_extChartAt_symm_smul 𝕜
+    (by rwa [modelWithCornersSelf_restrictScalars]) c w
+  rw [modelWithCornersSelf_restrictScalars] at h
+  -- The statement feeds vectors of `E` to the self-model tangent spaces, which are `E` by
+  -- definition, and applies `c • ContinuousLinearMap.id 𝕜 E` to tangent vectors. On these spaces
+  -- `tangentSpaceCastModel 𝓘(𝕜, E)` and its inverse are the identity of `E`, so `h`, which reads
+  -- the derivative through these casts, is the claim.
+  exact h
 
 end TauCeti
 

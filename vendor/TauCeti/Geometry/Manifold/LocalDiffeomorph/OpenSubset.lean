@@ -142,6 +142,11 @@ theorem restrOpen_source (hs : IsOpen s) : (Φ.restrOpen s hs).source = Φ.sourc
 theorem coe_restrOpen (hs : IsOpen s) : ⇑(Φ.restrOpen s hs) = Φ :=
   (rfl)
 
+/-- The open partial homeomorphism of a partial diffeomorphism has its source. -/
+theorem toOpenPartialHomeomorph_source :
+    Φ.toOpenPartialHomeomorph.source = Φ.source :=
+  congrArg PartialEquiv.source (Φ.toOpenPartialHomeomorph_toPartialHomeomorph_toPartialEquiv)
+
 /-- The inverse of the open partial homeomorphism of a partial diffeomorphism is the inverse
 function of the partial diffeomorphism. -/
 @[simp]
@@ -188,6 +193,45 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners 𝕜 E H} {n : WithTop ℕ∞}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+/-- An open subset `U` of `M` equal to `⊤` is `C^n` diffeomorphic to `M` through its inclusion. -/
+def ofTop (U : TopologicalSpace.Opens M) (hU : U = ⊤) : U ≃ₘ^n⟮I, I⟯ M where
+  toFun := Subtype.val
+  invFun x := ⟨x, hU.symm ▸ trivial⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  contMDiff_toFun := contMDiff_subtypeVal
+  contMDiff_invFun := (TauCeti.ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
+
+/-- The diffeomorphism `Diffeomorph.ofTop` is the inclusion. -/
+@[simp]
+theorem ofTop_apply {U : TopologicalSpace.Opens M} {hU : U = ⊤} (x : U) :
+    ofTop (I := I) (n := n) U hU x = x :=
+  (rfl)
+
+/-- The diffeomorphism `Diffeomorph.ofTop` is the inclusion, as a function. -/
+theorem coe_ofTop {U : TopologicalSpace.Opens M} {hU : U = ⊤} :
+    ⇑(ofTop (I := I) (n := n) U hU) = Subtype.val :=
+  (rfl)
+
+/-- The inverse of `Diffeomorph.ofTop` sends a point to itself, viewed in `U`. -/
+@[simp]
+theorem coe_ofTop_symm_apply {U : TopologicalSpace.Opens M} {hU : U = ⊤} (x : M) :
+    ((ofTop (I := I) (n := n) U hU).symm x : M) = x :=
+  (rfl)
+
+/-- For nested open subsets `U ≤ D`, the preimage of `U` in `D` is diffeomorphic to `U`. -/
+def nestedOpen {U D : TopologicalSpace.Opens M} (h : U ≤ D) :
+    (TopologicalSpace.Opens.comap (⟨Subtype.val, continuous_subtypeVal⟩ : C(D, M)) U)
+      ≃ₘ^n⟮I, I⟯ U where
+  toFun x := ⟨x.val.val, x.property⟩
+  invFun u := ⟨⟨u.val, h u.property⟩, u.property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  contMDiff_toFun := (TauCeti.ContMDiff.subtypeVal_comp_iff U _).mp
+    ((contMDiff_subtypeVal (I := I) (U := D)).comp contMDiff_subtypeVal)
+  contMDiff_invFun := (TauCeti.ContMDiff.subtypeVal_comp_iff _ _).mp
+    ((TauCeti.ContMDiff.subtypeVal_comp_iff D _).mp contMDiff_subtypeVal)
 
 end Diffeomorph
 

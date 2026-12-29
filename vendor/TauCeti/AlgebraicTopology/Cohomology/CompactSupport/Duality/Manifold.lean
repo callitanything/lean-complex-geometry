@@ -14,6 +14,7 @@ public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Manifold
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClass
 
 import TauCeti.CategoryTheory.Linear.Int
+public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 
 /-!
 # Poincaré duality for oriented manifolds

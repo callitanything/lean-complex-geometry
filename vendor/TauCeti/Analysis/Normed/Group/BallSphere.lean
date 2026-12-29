@@ -71,6 +71,13 @@ lemma compl_singleton_union_compl_singleton_neg {E : Type*} [SeminormedAddCommGr
     apply self_eq_neg.mp
     simpa only [coe_neg_sphere] using congrArg Subtype.val h
 
+/-- Translating by `-h` maps `{x | s < ‖x‖}` into `{x | r < ‖x‖}` when `r + ‖h‖ ≤ s`. -/
+theorem image_sub_const_setOf_lt_norm_subset {E : Type*} [SeminormedAddGroup E] {h : E}
+    {r s : ℝ} (hrs : r + ‖h‖ ≤ s) : (· - h) '' {x : E | s < ‖x‖} ⊆ {x | r < ‖x‖} := by
+  rintro _ ⟨x, hx, rfl⟩
+  have := norm_le_norm_sub_add x h
+  grind
+
 /-! ### Bijections of the closed ball preserving the unit sphere -/
 
 section RestrictUnitSphere

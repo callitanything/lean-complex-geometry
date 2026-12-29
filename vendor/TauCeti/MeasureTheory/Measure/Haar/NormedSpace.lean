@@ -17,6 +17,9 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import TauCeti.MeasureTheory.Function.Lp.Restriction
+import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Group.Integral
@@ -24,9 +27,6 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Algebra.Order.Module.PositiveLinearMap
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Basic.Real.Sign
 import Mathlib.Topology.MetricSpace.Holder
 
 /-!
@@ -232,9 +232,62 @@ theorem _root_.MeasureTheory.Measure.restrict_closedBall_eq_restrict_ball
     mu.restrict (closedBall x r) = mu.restrict (ball x r) :=
   Measure.restrict_congr_set (mu.addHaar_closedBall_ae_eq_ball x r)
 
+/-- **Image of an additive Haar measure under an invertible affine map.** The image of `μ` under
+`x ↦ c + A x` is `μ` scaled by the reciprocal absolute determinant `|det A|⁻¹`. -/
+theorem map_affine_addHaar_eq_smul
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
+    (A : E ≃L[ℝ] E) (c : E) :
+    μ.map (fun x => c + A x) =
+      ENNReal.ofReal |(LinearMap.det (A : E →ₗ[ℝ] E))⁻¹| • μ := by
+  have hdet : LinearMap.det (A : E →ₗ[ℝ] E) ≠ 0 := ((A : E ≃ₗ[ℝ] E).isUnit_det').ne_zero
+  have hmapA : μ.map A = ENNReal.ofReal |(LinearMap.det (A : E →ₗ[ℝ] E))⁻¹| • μ :=
+    Measure.map_linearMap_addHaar_eq_smul_addHaar μ hdet
+  calc
+    μ.map (fun x ↦ c + A x) = (μ.map A).map (fun y : E ↦ c + y) :=
+      (Measure.map_map (by fun_prop) (by fun_prop)).symm
+    _ = (ENNReal.ofReal |(LinearMap.det (A : E →ₗ[ℝ] E))⁻¹| • μ).map (fun y : E ↦ c + y) := by
+      rw [hmapA]
+    _ = ENNReal.ofReal |(LinearMap.det (A : E →ₗ[ℝ] E))⁻¹| • μ := by
+      rw [Measure.map_smul _ ((by fun_prop : Measurable fun y : E ↦ c + y).aemeasurable),
+        map_add_left_eq_self]
+
 end MeasureTheory.Measure
 
 namespace ContinuousAffineMap
+
+/-- A continuous affine self-map of a finite-dimensional real space preserves an additive Haar
+measure if and only if its linear part has determinant of absolute value `1`. -/
+theorem measurePreserving_iff_abs_det_eq_one
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (T : E →ᴬ[ℝ] E) :
+    MeasurePreserving T μ μ ↔ |T.contLinear.det| = 1 := by
+  have hT0 : (T : E → E) = (fun y ↦ y + T 0) ∘ T.contLinear := T.decomp
+  rcases eq_or_ne T.contLinear.det 0 with hdet | hdet
+  · -- A singular linear part maps the whole space into a null set, which `T` cannot preserve.
+    have hdet' : LinearMap.det (T.contLinear : E →ₗ[ℝ] E) = 0 := hdet
+    have h0 : μ (Set.range T) = 0 := by
+      rw [← Set.image_univ, hT0, Set.image_comp, Set.image_add_right, measure_preimage_add_right,
+        Measure.addHaar_image_continuousLinearMap, hdet']
+      simp
+    simp only [hdet, abs_zero, zero_ne_one, iff_false]
+    intro hmp
+    have h := hmp.measure_preimage (NullMeasurableSet.of_null h0)
+    rw [Set.preimage_range, h0, Measure.measure_univ_eq_zero] at h
+    exact NeZero.ne μ h
+  -- Otherwise `T` pushes `μ` forward to `|det|⁻¹ • μ`.
+  have hmap : μ.map T = ENNReal.ofReal |T.contLinear.det|⁻¹ • μ := by
+    have h := Measure.map_linearMap_addHaar_eq_smul_addHaar μ hdet
+    rw [ContinuousLinearMap.coe_coe, abs_inv] at h
+    rw [hT0, ← Measure.map_map (measurable_add_const _) T.contLinear.continuous.measurable, h,
+      Measure.map_smul, map_add_right_eq_self]
+    exact (measurable_add_const _).aemeasurable
+  refine ⟨fun hmp ↦ ?_, fun habs ↦ ⟨T.continuous.measurable, by simp [hmap, habs]⟩⟩
+  -- Compare the measures of the unit ball, which is positive and finite.
+  have h := congrArg (fun ν : Measure E ↦ ν (ball 0 1)) (hmap.symm.trans hmp.map_eq)
+  simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] at h
+  rwa [ENNReal.mul_eq_right (measure_ball_pos μ 0 one_pos).ne' measure_ball_lt_top.ne,
+    ENNReal.ofReal_eq_one, inv_eq_one] at h
 
 end ContinuousAffineMap
 
@@ -316,6 +369,21 @@ namespace MeasureTheory
 end MeasureTheory
 
 namespace TauCeti
+
+/-- **Integrals at scale `s`.** A function on a finite-dimensional real space with an additive
+Haar measure, bounded by `K s ^ μ` on the closed ball of radius `s r` about the origin and
+vanishing off it, has `∫ ‖f‖ ≤ K rᵈ |B(0, 1)| s ^ (μ + d)` with `d` the dimension: the ball has
+measure `(s r)ᵈ |B(0, 1)|`. -/
+theorem integral_norm_le_mul_rpow_add_of_eq_zero_off_closedBall {X E : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [MeasurableSpace X]
+    [BorelSpace X] {mu : Measure X} [mu.IsAddHaarMeasure] [SeminormedAddCommGroup E] {f : X → E}
+    {s r K μ : ℝ} (hs : 0 < s) (hr : 0 ≤ r) (hfK : ∀ ξ ∈ closedBall 0 (s * r), ‖f ξ‖ ≤ K * s ^ μ)
+    (hf0 : ∀ ξ ∉ closedBall 0 (s * r), f ξ = 0) :
+    ∫ ξ, ‖f ξ‖ ∂mu ≤ K * r ^ finrank ℝ X * mu.real (ball 0 1) * s ^ (μ + finrank ℝ X) := by
+  refine (integral_norm_le_of_forall_compl_eq_zero measure_closedBall_lt_top hfK hf0).trans_eq ?_
+  rw [Measure.addHaar_real_closedBall _ _ (by positivity), Real.rpow_add hs, Real.rpow_natCast,
+    mul_pow]
+  ring
 
 section Rescale
 

@@ -9,10 +9,8 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Complex.Orientation
+public import TauCeti.Topology.VectorBundle.Orientation.Prod
 public import TauCeti.Topology.VectorBundle.RestrictScalars
-public import Mathlib.Topology.Covering.Basic
-public import Mathlib.Topology.VectorBundle.FiniteDimensional
-public import TauCeti.Topology.VectorBundle.Orientation.Basic
 
 /-!
 # The canonical orientation of a complex vector bundle
@@ -206,6 +204,42 @@ variable {B : Type*} [TopologicalSpace B]
   {E₂ : B → Type*} [TopologicalSpace (TotalSpace F₂ E₂)] [∀ b, AddCommGroup (E₂ b)]
   [∀ b, Module ℝ (E₂ b)] [∀ b, Module ℂ (E₂ b)] [∀ b, IsScalarTower ℝ ℂ (E₂ b)]
   [∀ b, TopologicalSpace (E₂ b)] [FiberBundle F₂ E₂] [VectorBundle ℂ F₂ E₂]
+
+local instance : FiniteDimensional ℝ F₂ := Module.Finite.trans ℂ F₂
+
+/-- **The canonical orientation of a direct sum** of complex vector bundles is the direct-sum
+orientation of the canonical orientations of the summands, `E₁` before `E₂`, after identifying the
+index types through `2 * r₁ + 2 * r₂ = 2 * (r₁ + r₂)`. -/
+theorem prod_complex (b : B) :
+    prod (complex F₁ E₁) (complex F₂ E₂) finrank_real_eq_two_mul_finrank_complex
+        finrank_real_eq_two_mul_finrank_complex b =
+      Orientation.reindex ℝ (E₁ b × E₂ b) (finCongr (by rw [finrank_prod]; ring))
+        (complex (F₁ × F₂) (E₁ ×ᵇ E₂) b) := by
+  have := VectorBundle.finiteDimensional ℂ F₁ E₁ b
+  have := VectorBundle.finiteDimensional ℂ F₂ E₂ b
+  have : Module.Finite ℝ (E₁ b) := Module.Finite.trans ℂ (E₁ b)
+  have : Module.Finite ℝ (E₂ b) := Module.Finite.trans ℂ (E₂ b)
+  -- The fibre `(E₁ ×ᵇ E₂) b` is by definition `E₁ b × E₂ b` with the product instances, so after
+  -- rewriting only the composite casts of the index types differ.
+  rw [prod_apply, complex_apply, complex_apply, complex_apply, Orientation.prod_reindex_finCongr,
+    prod_complexOrientation, ← Orientation.reindex_trans, ← Orientation.reindex_trans]
+  exact congrArg (Orientation.reindex ℝ _ · _) (Equiv.ext fun _ ↦ by simp)
+
+/-- **The canonical orientation of a direct sum, with recast index types.** The direct-sum
+orientation of the canonical orientations of `E₁` and `E₂`, each indexed by `Fin m` and `Fin n`
+along `2 * finrank ℂ F₁ = m` and `2 * finrank ℂ F₂ = n`, and recast to `Fin k` along
+`m + n = k`, is the canonical orientation of `E₁ ×ᵇ E₂` indexed by `Fin k`. -/
+theorem reindex_prod_reindex_complex {m n k : ℕ} (h₁ : 2 * finrank ℂ F₁ = m)
+    (h₂ : 2 * finrank ℂ F₂ = n) (h : m + n = k) (h' : 2 * finrank ℂ (F₁ × F₂) = k)
+    (hm : finrank ℝ F₁ = m) (hn : finrank ℝ F₂ = n) :
+    reindex (finCongr h) (prod (reindex (finCongr h₁) (complex F₁ E₁))
+        (reindex (finCongr h₂) (complex F₂ E₂)) hm hn) =
+      reindex (finCongr h') (complex (F₁ × F₂) (E₁ ×ᵇ E₂)) := by
+  subst h₁ h₂ h
+  simp only [finCongr_refl, reindex_refl, Equiv.refl_apply]
+  refine ext fun b ↦ ?_
+  rw [reindex_apply]
+  exact prod_complex b
 
 end Prod
 

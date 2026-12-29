@@ -108,6 +108,28 @@ theorem bicartSq_range_toSSet_subtypeVal :
     simp only [Subfunctor.min_obj, Set.mem_inter_iff, mem_range_toSSet_subtypeVal_iff]
     exact Set.subset_inter_iff.symm
 
+/-- For open sets `U` and `V` of a space `M`, the singular simplices of `U ∪ V` lying in `U ∩ V`, in
+`U`, in `V`, and in `U` or in `V` form a bicartesian square of subcomplexes. -/
+theorem bicartSq_range_toSSet_map_inclusion {M : Type*} [TopologicalSpace M]
+    (U V : TopologicalSpace.Opens M) :
+    SSet.Subcomplex.BicartSq
+      (SSet.Subcomplex.range (toSSet.map (ofHom
+        ⟨TopologicalSpace.Opens.inclusion (inf_le_left.trans le_sup_left : U ⊓ V ≤ U ⊔ V),
+          continuous_inclusion (inf_le_left.trans le_sup_left : U ⊓ V ≤ U ⊔ V)⟩)))
+      (SSet.Subcomplex.range (toSSet.map (ofHom
+        ⟨TopologicalSpace.Opens.inclusion (le_sup_left : U ≤ U ⊔ V),
+          continuous_inclusion (le_sup_left : U ≤ U ⊔ V)⟩)))
+      (SSet.Subcomplex.range (toSSet.map (ofHom
+        ⟨TopologicalSpace.Opens.inclusion (le_sup_right : V ≤ U ⊔ V),
+          continuous_inclusion (le_sup_right : V ≤ U ⊔ V)⟩)))
+      ((of ↥(U ⊔ V)).smallSingularSubcomplex ![{x | (x : M) ∈ U}, {x | (x : M) ∈ V}]) := by
+  convert bicartSq_range_toSSet_subtypeVal (X := of ↥(U ⊔ V)) {x | (x : M) ∈ U}
+    {x | (x : M) ∈ V} using 1 <;>
+    ext n σ <;>
+    rw [mem_range_toSSet_map_inclusion_iff, mem_range_toSSet_subtypeVal_iff]
+  -- The points of `U ⊔ V` lying in `U ⊓ V` are those lying in `U` and in `V`.
+  rfl
+
 /-- **The singular simplicial sets of an intersection form a pushout square.** For subsets `U` and
 `V` of `X`, the singular simplicial sets of `U ∩ V`, `U` and `V` form a pushout square with the
 subcomplex of singular simplices of `X` whose image lies in `U` or in `V`. -/

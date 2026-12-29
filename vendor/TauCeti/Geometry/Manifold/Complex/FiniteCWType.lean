@@ -16,9 +16,8 @@ public import TauCeti.Geometry.Manifold.Morse.CWModel.Puncture
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Manifold
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import TauCeti.Geometry.Manifold.Immersion.Basic
+import TauCeti.Analysis.Calculus.IteratedGradient.Basic
+import TauCeti.Geometry.Manifold.Instances.Sphere
 import TauCeti.Geometry.Manifold.Morse.Inequalities
 
 /-!

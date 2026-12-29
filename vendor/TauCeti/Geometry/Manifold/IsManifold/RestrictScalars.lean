@@ -102,6 +102,16 @@ theorem _root_.IsManifold.maximalAtlas_subset_restrictScalars :
 
 namespace ComplexManifold
 
+/-- A `C^n` manifold modelled on a boundaryless complex model `I` is, with the same charts, a real
+`C^n` manifold modelled on `I.restrictScalars ℝ`. Available after
+`open scoped TauCeti.ComplexManifold`. -/
+scoped instance isManifold_restrictScalars_real {n : WithTop ℕ∞} {E H X : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℂ E H} [I.Boundaryless]
+    [TopologicalSpace X] [ChartedSpace H X] [h : IsManifold I n X] :
+    IsManifold (I.restrictScalars ℝ) n X :=
+  I.isManifold_restrictScalars ℝ h
+
 end ComplexManifold
 
 end TauCeti

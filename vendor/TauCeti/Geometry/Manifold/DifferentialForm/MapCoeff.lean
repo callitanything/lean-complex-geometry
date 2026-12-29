@@ -9,10 +9,8 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
+public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import Mathlib.Analysis.Complex.Basic
-public import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
-public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
-public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 
 /-!
 # Coefficient maps and coefficient scalars of differential forms
@@ -102,6 +100,26 @@ theorem mapCoeff_apply (L : F →L[ℝ] G) (φ : RoughForm I M F k) (x : M)
     (v : Fin k → TangentSpace I x) : mapCoeff L φ x v = L (φ x v) :=
   (rfl)
 
+@[simp]
+theorem mapCoeff_add (L : F →L[ℝ] G) (φ ψ : RoughForm I M F k) :
+    mapCoeff L (φ + ψ) = mapCoeff L φ + mapCoeff L ψ := by
+  ext x v
+  simp
+
+@[simp]
+theorem mapCoeff_smul (L : F →L[ℝ] G) (c : ℝ) (φ : RoughForm I M F k) :
+    mapCoeff L (c • φ) = c • mapCoeff L φ := by
+  ext x v
+  simp
+
+/-- Scalar multiplication of the coefficients is the coefficient map given by multiplication by
+the scalar. -/
+theorem smul_eq_mapCoeff {S : Type*} [Monoid S] [DistribMulAction S F]
+    [ContinuousConstSMul S F] [SMulCommClass ℝ S F] (c : S) (φ : RoughForm I M F k) :
+    c • φ = mapCoeff (c • ContinuousLinearMap.id ℝ F) φ := by
+  ext x v
+  simp
+
 /-- In every chart, the coordinate expression of a coefficient map of a form is the coefficient
 map of its coordinate expression. -/
 theorem inChartAt_mapCoeff (L : F →L[ℝ] G) (φ : RoughForm I M F k) (x₀ : M) :
@@ -146,6 +164,26 @@ namespace SmoothForm
 
 variable [IsManifold I 1 M]
 
+/-- A continuous linear map of coefficient spaces, as a linear map on smooth forms. -/
+def mapCoeff (L : F →L[ℝ] G) : SmoothForm I M F k →ₗ[ℝ] SmoothForm I M G k where
+  toFun φ := ⟨RoughForm.mapCoeff L φ.val, (φ.isSmoothForm.mapCoeff L).mem_smoothBundleForms⟩
+  map_add' φ ψ := Subtype.ext (RoughForm.mapCoeff_add L φ.val ψ.val)
+  map_smul' c φ := Subtype.ext (RoughForm.mapCoeff_smul L c φ.val)
+
+/-- The underlying rough form of a coefficient map of a smooth form. -/
+@[simp]
+theorem coe_mapCoeff (L : F →L[ℝ] G) (φ : SmoothForm I M F k) :
+    (mapCoeff L φ).val = RoughForm.mapCoeff L φ.val :=
+  (rfl)
+
+/-- The exterior derivative of smooth forms is natural in the coefficient space. -/
+@[simp]
+theorem mextDerivₗ_mapCoeff [IsManifold I 2 M] (L : F →L[ℝ] G) (φ : SmoothForm I M F k) :
+    mextDerivₗ I k (mapCoeff L φ) = mapCoeff L (mextDerivₗ I k φ) :=
+  Subtype.ext <| by
+    simpa only [mextDerivₗ_apply, coe_mapCoeff] using
+      mextDeriv_mapCoeff L (φ.isSmoothForm.of_le (by simp))
+
 variable [IsManifold I' 1 M']
 
 /-! ### Scalars acting on the coefficients -/
@@ -153,6 +191,53 @@ variable [IsManifold I' 1 M']
 section Scalars
 
 variable {S : Type*}
+
+/-- Scalars acting on the coefficients act on smooth forms pointwise. -/
+instance instSMul [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F]
+    [SMulCommClass ℝ S F] : SMul S (SmoothForm I M F k) where
+  smul c φ := ⟨c • φ.val, by
+    rw [RoughForm.smul_eq_mapCoeff]
+    exact (φ.isSmoothForm.mapCoeff _).mem_smoothBundleForms⟩
+
+/-- The rough form underlying a scalar multiple of a smooth form is the scalar multiple of its
+rough form. -/
+@[simp]
+theorem smul_toRoughForm [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F]
+    [SMulCommClass ℝ S F] (c : S) (φ : SmoothForm I M F k) : (c • φ).val = c • φ.val :=
+  (rfl)
+
+/-- Scalar multiplication of a smooth form is the coefficient map given by multiplication by the
+scalar. -/
+theorem smul_eq_mapCoeff [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F]
+    [SMulCommClass ℝ S F] (c : S) (φ : SmoothForm I M F k) :
+    c • φ = mapCoeff (c • ContinuousLinearMap.id ℝ F) φ :=
+  Subtype.ext (RoughForm.smul_eq_mapCoeff c φ.val)
+
+/-- Scalars acting on the coefficients act on smooth forms, making them a module. For complex
+coefficients this is the complex vector space of complex-valued smooth forms. -/
+instance instModule [Semiring S] [Module S F] [ContinuousConstSMul S F] [SMulCommClass ℝ S F] :
+    Module S (SmoothForm I M F k) :=
+  Function.Injective.module S (smoothBundleForms I F (Bundle.Trivial M F) k).subtype.toAddMonoidHom
+    Subtype.val_injective fun _ _ ↦ (rfl)
+
+/-- When the coefficient scalars restrict to real scalars, so do their actions on smooth forms;
+for complex coefficients, `RCLike.real_smul_eq_coe_smul` then identifies the real action on
+smooth forms with the action of real numbers viewed as complex numbers. -/
+instance [SMul ℝ S] [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F]
+    [SMulCommClass ℝ S F] [IsScalarTower ℝ S F] : IsScalarTower ℝ S (SmoothForm I M F k) where
+  smul_assoc r c φ := Subtype.ext (smul_assoc r c φ.val)
+
+instance [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F] [SMulCommClass ℝ S F] :
+    SMulCommClass ℝ S (SmoothForm I M F k) where
+  smul_comm r c φ := Subtype.ext (smul_comm r c φ.val)
+
+/-- The exterior derivative of smooth forms is linear for scalars acting on the coefficients,
+such as complex scalars on complex-valued forms. -/
+@[simp]
+theorem mextDerivₗ_smul [IsManifold I 2 M] [Monoid S] [DistribMulAction S F]
+    [ContinuousConstSMul S F] [SMulCommClass ℝ S F] (c : S) (φ : SmoothForm I M F k) :
+    mextDerivₗ I k (c • φ) = c • mextDerivₗ I k φ := by
+  rw [smul_eq_mapCoeff, smul_eq_mapCoeff, mextDerivₗ_mapCoeff]
 
 end Scalars
 

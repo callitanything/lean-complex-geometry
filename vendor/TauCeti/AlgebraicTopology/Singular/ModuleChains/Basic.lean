@@ -206,6 +206,17 @@ abbrev singularHomologyMap {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace
       ((singularChains k).obj (TopCat.of Z)).homology n :=
   (HomologicalComplex.homologyMap ((singularChains k).map (TopCat.ofHom g)) n).hom
 
+variable {k n} in
+/-- Singular homology respects composition of continuous maps. -/
+theorem singularHomologyMap_comp {Y Z W : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
+    [TopologicalSpace W] (g : C(Z, W)) (g' : C(Y, Z)) (x) :
+    singularHomologyMap k n (g.comp g') x =
+      singularHomologyMap k n g (singularHomologyMap k n g' x) := by
+  simp only [singularHomologyMap, TopCat.ofHom_comp, Functor.map_comp,
+    HomologicalComplex.homologyMap_comp]
+  -- The composite of linear maps applied to `x` is the iterated application by definition.
+  rfl
+
 end ContinuousMap
 
 namespace Homeomorph

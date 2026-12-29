@@ -10,7 +10,7 @@ module
 
 public import TauCeti.Topology.VectorBundle.EulerClass
 public import TauCeti.Topology.VectorBundle.SphereBundle.Basic
-import Mathlib.Analysis.Convex.PartitionOfUnity
+import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Smul
 
 /-!

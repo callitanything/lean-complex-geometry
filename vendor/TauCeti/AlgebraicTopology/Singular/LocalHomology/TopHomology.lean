@@ -183,4 +183,86 @@ theorem singularHomologyToLocalHomology_injective [CompactSpace M] [ConnectedSpa
   exact singularHomology_ext_of_singularHomologyToLocalHomology N hn (D := {x})
     (fun y ↦ ⟨x, rfl, PathConnectedSpace.joined x y⟩) (by rintro _ rfl; exact h)
 
+/-- **The image of the top homology of a compact manifold in local homology.** A local
+class at `x` is the restriction of a class of `Hₙ(M, M ∖ M; N)` exactly when it is fixed by the
+transport of local homology along every loop at `x`. Connectedness is not needed: off the path
+component of `x` the family of local classes is extended by zero. -/
+theorem mem_range_localHomologySystemCone_π_app_iff [CompactSpace M] {n : ℕ}
+    (hn : finrank ℝ E = n) (x : FundamentalGroupoid M)
+    (z : (localHomology N {x.as} n : ModuleCat.{w} Λ)) :
+    z ∈ range ((localHomologySystemCone N M E n).π.app x) ↔
+      ∀ g : x ⟶ x, localHomologyTransport N M E n g z = z := by
+  constructor
+  · rintro ⟨γ, rfl⟩ g
+    exact ConcreteCategory.congr_hom ((localHomologySystemCone N M E n).w g) γ
+  · intro hz
+    classical
+    -- Spread `z` over the path component of `x` by transport along chosen paths out of `x`,
+    -- and by zero elsewhere.
+    let p {y : FundamentalGroupoid M} (h : Joined x.as y.as) : x ⟶ y :=
+      Path.Homotopic.Quotient.mk h.somePath
+    have hp {y y' : FundamentalGroupoid M} (h : Joined x.as y.as) (h' : Joined x.as y'.as)
+        (f : y ⟶ y') :
+        localHomologyTransport N M E n f (localHomologyTransport N M E n (p h) z) =
+          localHomologyTransport N M E n (p h') z := by
+      -- `p h ≫ f` is the loop `p h ≫ f ≫ inv (p h')` at `x`, followed by `p h'`.
+      have hf : p h ≫ f = (p h ≫ f ≫ inv (p h')) ≫ p h' := by simp
+      rw [← ConcreteCategory.comp_apply, ← localHomologyTransport_comp, hf,
+        localHomologyTransport_comp, ConcreteCategory.comp_apply, hz]
+    obtain ⟨γ, hγ, -⟩ := existsUnique_localHomologyRestriction_eq_of_invariant N hn
+      isCompact_univ
+      (fun y ↦ if h : Joined x.as y then
+        localHomologyTransport N M E n (p (y := FundamentalGroupoid.mk y) h) z else 0)
+      fun {y y'} f ↦ by
+        have hyy' : Joined y.as y'.as := Quotient.inductionOn f fun q ↦ ⟨q⟩
+        by_cases h : Joined x.as y.as
+        · have h' := h.trans hyy'
+          simp only [h, h', dite_true]
+          exact hp h h' f
+        · have h' : ¬ Joined x.as y'.as := fun h' ↦ h (h'.trans hyy'.symm)
+          simp only [h, h', dite_false, map_zero]
+    refine ⟨γ, (hγ x.as (mem_univ _)).trans ?_⟩
+    simpa only [Joined.refl x.as, dite_true] using hz (p (Joined.refl x.as))
+
+/-- **Global classes are fixed by transport along loops.** On a compact manifold `M` of
+dimension `n`, the image of a class of `Hₙ(M; N)` in the local homology `Hₙ(M, M ∖ {x}; N)` is
+fixed by the transport of local homology along every loop at `x`. -/
+theorem localHomologyTransport_singularHomologyToLocalHomology [CompactSpace M] {n : ℕ}
+    (hn : finrank ℝ E = n) (x : M)
+    (μ : ((TopCat.toSSet.obj (TopCat.of M)).homology N n : ModuleCat.{w} Λ))
+    (g : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk x) :
+    localHomologyTransport N M E n g (singularHomologyToLocalHomology N x n μ) =
+      singularHomologyToLocalHomology N x n μ :=
+  (mem_range_localHomologySystemCone_π_app_iff N hn (FundamentalGroupoid.mk x) _).1
+    ⟨((TopPair.ofSubset ((univ : Set (TopCat.of M))ᶜ)).singularHomologyπ N n).hom μ, by
+      rw [localHomologySystemCone_π_app]
+      exact (singularHomologyToLocalHomology_apply N x μ).symm⟩ g
+
+/-- **Nonzero top homology maps onto local homology.** Let `M` be a compact connected manifold of
+dimension `n`, and `N` a module free of rank one over a domain `Λ`. If `Hₙ(M; N)` is nonzero, then
+the restriction `Hₙ(M; N) → Hₙ(M, M ∖ {x}; N)` to the local homology at any point `x` is surjective,
+hence an isomorphism (`TauCeti.singularHomologyToLocalHomology_injective`). Indeed its image is the
+set of local classes fixed by transport along loops at `x`, and transport along a loop acts on the
+local homology, a module free of rank one, by an automorphism, which fixes the nonzero image of a
+nonzero class and is therefore the identity. In other words, `M` is `N`-orientable. -/
+theorem singularHomologyToLocalHomology_surjective_of_ne_zero [IsDomain Λ] (eN : N ≃ₗ[Λ] Λ)
+    [CompactSpace M] [ConnectedSpace M] {n : ℕ} (hn : finrank ℝ E = n) (x : M)
+    {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology N n : ModuleCat.{w} Λ)} (hμ : μ ≠ 0) :
+    Function.Surjective (singularHomologyToLocalHomology N x n) := by
+  -- The image of `μ` is a nonzero local class fixed by transport along every loop.
+  have hμx : singularHomologyToLocalHomology N x n μ ≠ 0 := by
+    rw [← map_zero (singularHomologyToLocalHomology N x n)]
+    exact (singularHomologyToLocalHomology_injective N hn x).ne hμ
+  -- Hence every local class is fixed by transport along loops, and comes from a global class.
+  intro z
+  obtain ⟨γ, hγ⟩ := (mem_range_localHomologySystemCone_π_app_iff N hn
+    (FundamentalGroupoid.mk x) z).2 fun g ↦
+      LinearMap.congr_fun (LinearMap.eq_id_of_apply_eq_self (localHomologyTransport N M E n g).hom
+        (localHomologySingletonLinearEquiv N hn eN x) hμx
+          (localHomologyTransport_singularHomologyToLocalHomology N hn x μ g)) z
+  obtain ⟨γ', rfl⟩ := (singularHomologyπ_compl_univ_bijective M N n).2 γ
+  exact ⟨γ', by
+    rw [← hγ, localHomologySystemCone_π_app]
+    exact singularHomologyToLocalHomology_apply N x γ'⟩
+
 end TauCeti

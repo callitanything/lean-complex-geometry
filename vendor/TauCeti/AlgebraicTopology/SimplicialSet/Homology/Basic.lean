@@ -125,6 +125,61 @@ variable (X : SSet.{w}) {k : Type*} [Ring k]
 
 variable {V W : Type w} [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W] {n : ℕ}
 
+variable (V n) in
+open scoped Classical in
+/-- **The simplicial `n`-chains are the finitely supported functions on `n`-simplices**: the linear
+equivalence sending the chain of a simplex `σ` with coefficient `v` to the function supported at
+`σ` with value `v`. -/
+def chainsLinearEquivFinsupp :
+    (X.chainComplex (ModuleCat.of k V)).X n ≃ₗ[k] (X _⦋n⦌ →₀ V) :=
+  (ModuleCat.coprodIsoDirectSum fun _ : X _⦋n⦌ ↦ ModuleCat.of k V).toLinearEquiv.trans
+    (finsuppLEquivDirectSum k V (X _⦋n⦌)).symm
+
+/-- The chain of a simplex `σ` with coefficient `v` is the function supported at `σ` with value
+`v`. -/
+@[simp]
+theorem chainsLinearEquivFinsupp_ιChainComplex (σ : X _⦋n⦌) (v : V) :
+    X.chainsLinearEquivFinsupp V n (X.ιChainComplex (R := ModuleCat.of k V) σ v) =
+      Finsupp.single σ v := by
+  rw [chainsLinearEquivFinsupp, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply, ιChainComplex,
+    ModuleCat.ι_coprodIsoDirectSum_hom_apply, finsuppLEquivDirectSum_symm_lof]
+
+/-- The function supported at a simplex `σ` with value `v` is the chain of `σ` with coefficient
+`v`. -/
+@[simp]
+theorem chainsLinearEquivFinsupp_symm_single (σ : X _⦋n⦌) (v : V) :
+    (X.chainsLinearEquivFinsupp V n).symm (Finsupp.single σ v) =
+      X.ιChainComplex (R := ModuleCat.of k V) σ v := by
+  rw [LinearEquiv.symm_apply_eq, chainsLinearEquivFinsupp_ιChainComplex]
+
+/-- Linear maps out of the simplicial `n`-chains agree when they agree on every simplex with
+every coefficient. -/
+theorem chainComplex_linearMap_ext {U : Type*} [AddCommMonoid U] [Module k U]
+    {L L' : (X.chainComplex (ModuleCat.of k V)).X n →ₗ[k] U}
+    (h : ∀ σ (v : V), L (X.ιChainComplex (R := ModuleCat.of k V) σ v) =
+      L' (X.ιChainComplex (R := ModuleCat.of k V) σ v)) : L = L' := by
+  have : L ∘ₗ (X.chainsLinearEquivFinsupp V n).symm.toLinearMap =
+      L' ∘ₗ (X.chainsLinearEquivFinsupp V n).symm.toLinearMap :=
+    Finsupp.lhom_ext fun σ v ↦ by simpa using h σ v
+  simpa using congrArg (· ∘ₗ (X.chainsLinearEquivFinsupp V n).toLinearMap) this
+
+/-- The chain map induced by a map of simplicial sets pushes the coefficient functions forward
+along the map on simplices. -/
+theorem chainsLinearEquivFinsupp_chainComplexMap_f {Y : SSet.{w}} (f : X ⟶ Y)
+    (c : (X.chainComplex (ModuleCat.of k V)).X n) :
+    Y.chainsLinearEquivFinsupp V n ((chainComplexMap f (ModuleCat.of k V)).f n c) =
+      Finsupp.mapDomain (f.app _) (X.chainsLinearEquivFinsupp V n c) := by
+  have := X.chainComplex_linearMap_ext
+    (L := (Y.chainsLinearEquivFinsupp V n).toLinearMap ∘ₗ
+      ((chainComplexMap f (ModuleCat.of k V)).f n).hom)
+    (L' := Finsupp.lmapDomain V k (f.app _) ∘ₗ (X.chainsLinearEquivFinsupp V n).toLinearMap)
+    fun σ v ↦ by
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, ← ConcreteCategory.comp_apply,
+        ι_chainComplexMap_f]
+      rw [chainsLinearEquivFinsupp_ιChainComplex, chainsLinearEquivFinsupp_ιChainComplex]
+      simp
+  exact LinearMap.congr_fun this c
+
 end Chains
 
 end SSet

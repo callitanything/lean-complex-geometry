@@ -1,14 +1,17 @@
 # Complex geometry in Lean
 
-This Lean 4 library formalizes theorems about compact complex surfaces, compact Riemann surfaces and coherent sheaves on complex manifolds.
+This Lean 4 library formalizes the [Enriques–Kodaira classification of compact complex surfaces](MainTheorems.md#ten-classes-of-compact-complex-surfaces). It also covers compact Riemann surfaces and coherent sheaves on complex manifolds.
 
 ## Selected results
 
+- **[The ten classes of compact complex surfaces](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean).** For every compact connected complex surface, all minimal models belong to exactly one common class. The class can be read off from the Kodaira dimension and first Betti number of the original surface, using the first positive degree with a nonzero plurigenus to distinguish K3 from Enriques surfaces. Outside the rational and positive-genus ruled cases, there is a unique biholomorphism compatible with the contractions.
+
 - **Compact complex surfaces of algebraic dimension one.** Every such connected surface admits an [elliptic fibration](MainTheorems.md#compact-complex-surfaces-of-algebraic-dimension-one). Its Kodaira dimension and first Betti number determine which of [six types](MainTheorems.md#classification-of-the-minimal-model) occurs on every minimal model.
 - **Compact relatively minimal elliptic surfaces.** The [canonical bundle formula](MainTheorems.md#relatively-minimal-elliptic-surfaces) accounts for multiple fibres and gives criteria for Kodaira dimensions zero and one. The [Euler characteristic criterion](MainTheorems.md#euler-characteristic-and-local-triviality-of-a-relatively-minimal-compact-elliptic-surface) distinguishes smooth fibre supports from local triviality.
-- **Compact complex surfaces.** [Linear and quadratic growth of the plurigenera](MainTheorems.md#growth-of-plurigenera-on-compact-complex-manifolds) characterize properly elliptic surfaces and surfaces of general type. [Minimal models](MainTheorems.md#minimal-models-of-compact-complex-surfaces) exist. For connected surfaces of nonnegative Kodaira dimension, the isomorphism compatible with the contraction maps is unique. The [divisor formulas](MainTheorems.md#effective-divisors-on-compact-complex-surfaces) cover local intersection multiplicities and arithmetic adjunction, including nonreduced divisors.
+- **Compact complex surfaces.** [Linear and quadratic growth of the plurigenera](MainTheorems.md#growth-of-plurigenera-on-compact-complex-manifolds) characterize properly elliptic surfaces and surfaces of general type. The [divisor formulas](MainTheorems.md#effective-divisors-on-compact-complex-surfaces) cover local intersection multiplicities and arithmetic adjunction, including nonreduced divisors.
 - **[Holomorphic line bundles on compact Riemann surfaces](MainTheorems.md#line-bundles-on-compact-riemann-surfaces).** Riemann–Roch computes the Euler characteristic from the degree and genus. Serre duality identifies the dual of the first cohomology group via residues.
 - **Complex manifolds.** The [proper mapping and finiteness theorems](MainTheorems.md#analytic-sets-and-coherent-sheaves-on-complex-manifolds) cover images of analytic sets, coherence of higher direct images and finite-dimensionality of coherent sheaf cohomology on compact manifolds.
+- **[Line bundles on compact complex manifolds](MainTheorems.md#serre-duality-for-line-bundles-on-compact-complex-manifolds).** Serre duality identifies the cohomology in each degree with the dual of the complementary group for the canonical bundle twisted by the dual line bundle. Cohomology vanishes above the complex dimension.
 
 See [Main theorems](MainTheorems.md) for precise hypotheses, formulas and links to the Lean proofs. For individual imports, see the [directory guide and migration table](MIGRATION.md).
 
@@ -16,14 +19,14 @@ See [Main theorems](MainTheorems.md) for precise hypotheses, formulas and links 
 
 These are planned results and gaps in the public library. Some special cases are already available.
 
-- **Dolbeault cohomology on complex manifolds.** Resolve holomorphic vector bundles by smooth forms and compare Dolbeault and sheaf cohomology in every degree. For compact Hermitian manifolds, prove elliptic regularity, orthogonal decomposition and existence and uniqueness of harmonic representatives.
+- **Dolbeault cohomology on complex manifolds.** Connect smooth forms in the library to the [ANNS Dolbeault comparison](vendor/ANNS/ChapterIII/SerreSheafCoefficients.lean) for holomorphic vector bundles. Give direct access to harmonic representatives and orthogonal decomposition on compact Hermitian manifolds.
 - **Cohomology of compact complex manifolds.** Extend the [real de Rham comparison in degree one](ComplexGeometry/Manifold/OneForm/Cohomology/FirstDeRham.lean) to all degrees. Construct the Frölicher spectral sequence and Bott–Chern cohomology, with their comparison maps.
 - **Hodge theory on compact Kähler manifolds.** Prove the Kähler identities, Hodge decomposition and symmetry, the $\partial\bar\partial$ lemma, hard Lefschetz and the Hodge index theorem for compact Kähler surfaces.
 - **Kodaira vanishing and embedding on compact complex manifolds.** Prove the Bochner–Kodaira–Nakano identity, vanishing for the canonical bundle twisted by a positive line bundle, and projective embedding by sufficiently high powers of a positive line bundle. Compact Riemann surfaces already have [vanishing for the canonical bundle twisted by a positive-degree line bundle](ComplexGeometry/Curve/Canonical/CurveCanonicalDegree.lean) and [jet interpolation](ComplexGeometry/Curve/LinearSeries/Interpolation.lean).
-- **Duality beyond line bundles on curves.** Use the [ANNS cohomology comparisons](MainTheorems.md#comparing-sheaf-cohomology-with-anns) to establish Serre duality in every degree for holomorphic vector bundles on compact complex manifolds. Identify the dualizing sheaf and prove duality on compact effective Cartier divisors, including nonreduced divisors.
+- **Serre duality for higher-rank bundles on compact complex manifolds.** Express the [ANNS pairing](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) in terms of locally free sheaves and their canonical twists in this library. Identify the dualizing sheaf and prove duality on compact effective Cartier divisors, including nonreduced divisors.
 - **Characteristic classes and index formulas.** Compare Chern–Weil classes with integral Chern classes after change of coefficients. Identify the top tangent Chern number with the Euler characteristic. Prove analytic Hirzebruch–Riemann–Roch for compact complex manifolds, Noether's formula for compact complex surfaces and the corresponding threefold formulas.
 - **Coherent sheaves and proper maps.** Extend the direct image results to singular analytic spaces and prove cohomology and base change for proper flat families over smooth curves under local constancy of fibre cohomology dimensions.
-- **Enriques–Kodaira classification of compact complex surfaces.** Complete the branches of algebraic dimensions zero and two and combine the three branches into the ten-class theorem for minimal surfaces. Recognition of minimal class VII surfaces with second Betti number zero as Hopf or Inoue surfaces is a separate goal.
+- **Class VII surfaces with $b_2=0$.** Prove that every minimal surface in this case is a Hopf or an Inoue surface. The ten-class theorem identifies class VII by Kodaira dimension and first Betti number.
 
 ## Contributing
 
@@ -44,7 +47,7 @@ import ComplexGeometry
 open ComplexGeometry
 
 #check LineCocycle.exists_elliptic_dual_formula
-#check classification_of_algebraicDimension_one
+#check enriques_kodaira_classification
 #check LineCocycle.intersectionNumber_eq_sum_localIntersection
 #check IsCoherent.higherDirectImage
 ```

@@ -11,6 +11,7 @@ module
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homotopy.Contractible
+public import TauCeti.Topology.PiCurry
 
 /-!
 # The cube and its boundary
@@ -92,12 +93,75 @@ at `0` while releasing the first.
 
 public section
 
+open scoped Topology unitInterval in
+/-- A point of the cube `I^(Option N)` lies on its boundary exactly when its `none` coordinate is
+`0` or `1`, or its remaining coordinates lie on the boundary of `I^N`. -/
+theorem Cube.boundary_option_iff {N : Type*} {y : I^(Option N)} :
+    y ∈ Cube.boundary (Option N) ↔
+      (y none = 0 ∨ y none = 1) ∨ (fun k => y (some k)) ∈ Cube.boundary N := by
+  constructor
+  · rintro ⟨_ | k, hk⟩
+    exacts [Or.inl hk, Or.inr ⟨k, hk⟩]
+  · rintro (h | ⟨k, hk⟩)
+    exacts [⟨none, h⟩, ⟨some k, hk⟩]
+
+open scoped Topology unitInterval in
+/-- The cube over an empty index type is a point, and its boundary is empty. -/
+@[simp]
+theorem Cube.boundary_eq_empty {N : Type*} [IsEmpty N] : Cube.boundary N = ∅ :=
+  Set.eq_empty_of_forall_notMem fun _ ⟨i, _⟩ ↦ isEmptyElim i
+
+open scoped Topology unitInterval in
+/-- **The boundary of a cube indexed by an infinite set is dense.** -/
+theorem Cube.dense_boundary (N : Type*) [Infinite N] : Dense (Cube.boundary N) := fun y ↦ by
+  -- A basic open set constrains only finitely many coordinates, so it meets the boundary through
+  -- a free coordinate set to `0`.
+  rw [mem_closure_iff]
+  intro U hU hyU
+  obtain ⟨s, u, hu, hsU⟩ := isOpen_pi_iff.1 hU y hyU
+  classical
+  obtain ⟨i, hi⟩ := Infinite.exists_notMem_finset s
+  refine ⟨Function.update y i 0, hsU fun a ha ↦ ?_, i, Or.inl (by simp)⟩
+  rw [Function.update_of_ne (by rintro rfl; exact hi (Finset.mem_coe.1 ha))]
+  exact (hu a ha).2
+
 namespace TauCeti
 
 open scoped Topology Topology.Homotopy
 open unitInterval
 
 variable {N : Type*}
+
+/-- The boundary of the cube `I × I^N`: the points whose first coordinate is `0` or `1`, or whose
+second coordinate lies on the boundary of `I^N`. -/
+def Cube.prodBoundary (N : Type*) : Set (I × I^N) :=
+  {y | (y.1 = 0 ∨ y.1 = 1) ∨ y.2 ∈ Cube.boundary N}
+
+@[simp]
+theorem Cube.mem_prodBoundary_iff {y : I × I^N} :
+    y ∈ Cube.prodBoundary N ↔ (y.1 = 0 ∨ y.1 = 1) ∨ y.2 ∈ Cube.boundary N :=
+  Iff.rfl
+
+theorem Cube.mk_zero_mem_prodBoundary (t : I^N) : ((0, t) : I × I^N) ∈ Cube.prodBoundary N :=
+  .inl (.inl rfl)
+
+theorem Cube.mk_mem_prodBoundary {s : I} {t : I^N} (h : s = 1 ∨ t ∈ Cube.boundary N) :
+    ((s, t) : I × I^N) ∈ Cube.prodBoundary N :=
+  h.elim (fun hs => .inl (.inr hs)) .inr
+
+/-- `TauCeti.piOptionEquivProdHomeomorph` identifies the boundary of `I^(Option N)` with the
+boundary of `I × I^N`. -/
+theorem piOptionEquivProdHomeomorph_mem_prodBoundary_iff {y : I^(Option N)} :
+    piOptionEquivProdHomeomorph (fun _ => I) y ∈ Cube.prodBoundary N ↔
+      y ∈ Cube.boundary (Option N) := by
+  simp [Cube.boundary_option_iff]
+
+/-- A point on the boundary of `I × I^N` corresponds to a point on the boundary of
+`I^(Option N)`. -/
+theorem piOptionEquivProdHomeomorph_symm_mem_boundary {y : I × I^N}
+    (h : y ∈ Cube.prodBoundary N) :
+    (piOptionEquivProdHomeomorph fun _ : Option N => I).symm y ∈ Cube.boundary (Option N) :=
+  piOptionEquivProdHomeomorph_mem_prodBoundary_iff.1 (by rwa [Homeomorph.apply_symm_apply])
 
 /-- The straight-line homotopy from the zero vertex to the identity on a standard cube. -/
 def cubeContraction (N : Type*) :
@@ -121,6 +185,10 @@ section Halves
 variable [DecidableEq N]
 
 end Halves
+
+/-- The corner `0` lies on the boundary of the cube (any coordinate is `0`). -/
+theorem zero_mem_cubeBoundary [Nonempty N] : (0 : I^N) ∈ Cube.boundary N :=
+  ⟨Classical.arbitrary N, Or.inl rfl⟩
 
 section Paths
 

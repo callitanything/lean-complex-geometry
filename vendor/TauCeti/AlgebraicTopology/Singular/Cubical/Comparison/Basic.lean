@@ -300,6 +300,16 @@ theorem singularCubicalHomologyIso_hom_singularHomology₀Section {X : TopCat.{u
   rw [singularToCubical_app_f_zero_simplexChain, Equiv.apply_symm_apply,
     normalizedCubicalChainComplexXEquiv_symm_apply]
 
+/-- The comparison isomorphism on homology is natural. -/
+@[reassoc]
+theorem singularCubicalHomologyIso_hom_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (n : ℕ) :
+    HomologicalComplex.homologyMap ((singularChains k).map f) n ≫
+        (singularCubicalHomologyIso k Y n).hom =
+      (singularCubicalHomologyIso k X n).hom ≫
+        HomologicalComplex.homologyMap ((normalizedCubicalChainComplex k).map f) n := by
+  simp only [singularCubicalHomologyIso_hom, ← HomologicalComplex.homologyMap_comp,
+    (singularToCubical k).naturality]
+
 namespace TopCat
 
 end TopCat
