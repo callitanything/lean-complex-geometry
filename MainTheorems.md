@@ -27,6 +27,18 @@ The [six alternatives](ComplexGeometry/Surface/AlgebraicDimension/One/MinimalMod
 
 For a minimal $X$, see [`IsMinimalSurface.recognition_of_algebraicDimension_one`](ComplexGeometry/Surface/AlgebraicDimension/One/Recognition.lean). The class VII case stops at that class.
 
+## Growth of plurigenera on compact complex manifolds
+
+Write $P_m(X)=\dim_{\mathbb C}H^0(X,K_X^{\otimes m})$. For a compact connected complex manifold $X$ and any integer $k\geq 0$, [the bound $\kappa(X)\leq k$](ComplexGeometry/Manifold/Canonical/Growth/TaylorBound.lean) is equivalent to the existence of $C>0$ with $P_m(X)\leq C(m+1)^k$ for all $m\geq 0$. Ratios of sections of the same degree give [the inequality $\kappa(X)\leq a(X)$](ComplexGeometry/Manifold/Canonical/Growth/Comparison.lean).
+
+For a compact connected complex surface and $k=1$ or $2$, $\kappa(X)=k$ holds exactly when there are constants $a,b>0$ such that
+
+$$
+a\,m^k<P_m(X)<b\,m^k
+$$
+
+for **every sufficiently large** $m$. The linear and quadratic cases characterize [properly elliptic surfaces](ComplexGeometry/Surface/Classification/PolynomialGrowth.lean) and [surfaces of general type](ComplexGeometry/Surface/Classification/PositiveDimension.lean), respectively.
+
 ## Relatively minimal elliptic surfaces
 
 ### Canonical bundle formula for relatively minimal compact elliptic surfaces
@@ -142,6 +154,14 @@ See [`IsCoherent.higherDirectImage`](ComplexGeometry/Sheaf/Coherent/Grauert.lean
 If $X$ is compact and $\mathcal F$ is coherent, then $H^q(X,\mathcal F)$ is finite-dimensional over $\mathbb C$ for every $q\ge 0$.
 
 See [`IsCoherent.finiteDimensional_cohomology`](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean).
+
+### Comparing sheaf cohomology with ANNS
+
+For a complex manifold $X$ of dimension $n$, choose complex linear coordinates on its model space. In `ANNSComparison`, [`coordinateAtlas` and `pure`](ComplexGeometry/Sheaf/Comparison/ANNS/Atlas.lean) give an ANNS atlas of pure dimension $n$. The same file proves that the two notions of holomorphic function agree. The resulting isomorphism `structureIso` of sheaves of rings preserves complex constants.
+
+For any $\mathcal O_X$-module $\mathcal F$, [`derivedEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Derived.lean) gives a complex-linear isomorphism from ANNS cohomology after restriction of scalars to $H^q(X,\mathcal F)$ for every $q\geq 0$. See [`lineComparison`](ComplexGeometry/Sheaf/Comparison/ANNS/LineCohomology.lean) for line bundles and [`cohomologyViaFrames`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) for modules with local frames of fixed finite rank.
+
+For a holomorphic line bundle $L$, [`canonicalIso`](ComplexGeometry/Sheaf/Comparison/ANNS/Canonical/CanonicalLine.lean) identifies the sheaf of top forms with the canonical line, and [`SheafMatch.twistIso`](ComplexGeometry/Sheaf/Comparison/ANNS/InternalHom/Twist.lean) identifies the coefficients $L^\vee\otimes\Omega_X^n$ with $\mathcal{H}om(L,K_X)$. [`dualComparison`](ComplexGeometry/Sheaf/Comparison/ANNS/InternalHom/Cohomology.lean) compares their cohomology in the same degree. Serre duality in complementary degrees on general compact complex manifolds remains open in this library.
 
 ## Holomorphic elliptic bundles over elliptic curves
 

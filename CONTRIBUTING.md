@@ -4,11 +4,19 @@ You can contribute a proof, a missing hypothesis, a reference to an existing for
 
 ## Choose a first contribution
 
-Read the [main theorems](MainTheorems.md) and check [existing issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. If you want to take on part of a larger theorem, comment with the lemma you plan to prove. Development can be ahead of the public snapshot. A short discussion helps us agree on definitions and avoid duplicate work.
+Read the [main theorems](MainTheorems.md) and check [existing issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. A parent issue tracks a major theorem. Each sub-issue describes a lemma that fits in one pull request. Comment on the issue with the part you would like to prove. Development can be ahead of the public snapshot.
 
 For a new theorem, give the mathematical statement, hypotheses, a precise reference and a proposed Lean statement or module. Mention any definitions that other proofs would need to share. A single useful lemma makes a good first pull request. Small documentation corrections can go straight to a pull request.
 
 If you find a problem, include the declaration name, the revision and a minimal example or the source passage that shows the discrepancy.
+
+## Reuse a proof from another Lean project
+
+We welcome contributions that reuse existing Lean proofs. Before starting a new proof, check the candidate libraries listed in the issue. If you find a relevant theorem, link to its declaration at a specific revision and explain how its hypotheses match the result we need.
+
+Before adding files to [vendor/](vendor/README.md), agree on the revision and the scope of the import in the issue. Check that the license permits reuse here and that the proof works with our pinned versions of Lean and Mathlib. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+Prove in Lean that the definitions agree, or give the comparison maps and prove the properties needed to transfer the theorem. Record the source, revision, license, adaptations and reproduction steps in [vendor/README.md](vendor/README.md).
 
 ## Check a Lean change
 
@@ -22,7 +30,7 @@ lake build +ComplexGeometry.Curve.LinearSeries.Interpolation
 - State the hypotheses explicitly. A lemma with an extra assumption can be useful when its name and documentation make that dependence clear.
 - Give a use case in [Tests/Examples.lean](Tests/Examples.lean) and add a `#print axioms` entry for each new public theorem to [Tests/Axioms.lean](Tests/Axioms.lean).
 - The checker permits only `propext`, `Classical.choice` and `Quot.sound` as axioms. It rejects proof placeholders, new axioms and `native_decide`, including the corresponding keywords in Lean comments.
-- Discuss changes to shared definitions, dependency versions or [vendored sources](vendor/README.md) before implementing them. For borrowed material, identify the source, revision, license and changes.
+- Discuss changes to shared definitions or dependency versions before implementing them.
 
 ## Submit a pull request
 

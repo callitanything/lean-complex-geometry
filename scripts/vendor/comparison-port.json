@@ -1,0 +1,47 @@
+{
+    "ANNS.ChapterI.AdaptedFormCover": [
+        [16, 0, "set_option synthInstance.maxSize 512\n"]
+    ],
+    "ANNS.ChapterI.AdaptedFormSmooth": [
+        [9, 0, "set_option synthInstance.maxSize 512\n"]
+    ],
+    "ANNS.ChapterI.BundleFormCoordinates": [
+        [15, 0, "set_option synthInstance.maxHeartbeats 220000\n"]
+    ],
+    "ANNS.ChapterI.ComplexHomBundle": [
+        [55, 1, "    ((ContinuousLinearMap.compL ℂ F F G).flip).bilinearRestrictScalars ℝ ℝ\n"],
+        [57, 1, "    (ContinuousLinearMap.compL ℂ F G G).bilinearRestrictScalars ℝ ℝ\n"]
+    ],
+    "ANNS.ChapterI.ConnectionPullback": [
+        [38, 2, "theorem differentiableAt_pullback {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E' → E) (η : E → Form E F p) {x : E'}\n"]
+    ],
+    "ANNS.ChapterI.ExteriorPairing": [
+        [20, 0, "set_option synthInstance.maxHeartbeats 220000\n"]
+    ],
+    "ANNS.ChapterI.FiniteDualFormBundle": [
+        [9, 0, "set_option synthInstance.maxSize 512\n"]
+    ],
+    "ANNS.ChapterI.ManifoldFormPullback": [
+        [14, 0, "set_option synthInstance.maxSize 512\n"]
+    ],
+    "ANNS.ChapterI.SmoothFunctionCompleteness": [
+        [92, 0, "private theorem jetFirstCountable (Z : Type*) [NormedAddCommGroup Z] :\n    FirstCountableTopology Z := inferInstance\n\n"],
+        [95, 0, "  have : ∀ i : ℕ × ℕ, FirstCountableTopology C(K.sets i.1, E [×i.2]→L[ℝ] ℂ) :=\n    fun i ↦ jetFirstCountable C(K.sets i.1, E [×i.2]→L[ℝ] ℂ)\n"]
+    ],
+    "ANNS.ChapterI.SmoothFunctionLimits": [
+        [2, 0, "\npublic import Mathlib.Analysis.Calculus.UniformLimitsDeriv\n"]
+    ],
+    "ANNS.ChapterI.SmoothFunctionNonNormable": [
+        [100, 1, "    apply NNReal.coe_eq_zero.mp\n    exact hs i hi\n"]
+    ],
+    "ANNS.ChapterI.TestFunctionNotFrechet": [
+        [2, 0, "\npublic import Mathlib.Topology.Baire.CompleteMetrizable\n"]
+    ],
+    "ANNS.ChapterII.GeometricDescentHomChange": [
+        [70, 1, "    ((ContinuousLinearMap.compL ℂ F F G).flip).bilinearRestrictScalars ℝ ℝ\n"],
+        [72, 1, "    (ContinuousLinearMap.compL ℂ F G G).bilinearRestrictScalars ℝ ℝ\n"]
+    ],
+    "ANNS.ChapterII.RingedRecovery": [
+        [40, 1, "    exact (sharp_value a V.unop s x).trans (sharp_value b V.unop s x).symm\n"]
+    ]
+}

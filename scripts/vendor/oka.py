@@ -14,8 +14,8 @@ import tarfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from anns import IMPORT, LICENSE_HASH, REV, ROOT, sha  # noqa: E402
 
-ROOTS = ("Oka.CartanSerre", "Oka.RemmertSupport")
-DIGEST = "1d2f040826293cfc9b86218414deb6371aad849b8a638aa30d6e07ea96f385db"
+ROOTS = ("Oka.CartanSerre", "Oka.RemmertSupport", "Oka.OpenCoherenceCover")
+DIGEST = "a5c2b21476ef60b73eeaace5be538d84c2801d5dce9bfe343dcc7eb7f76203cb"
 UEDA = "ThirdPartyLicenses/UedaTypeLinearization-Apache-2.0.txt"
 MANIFEST = "docs/OKA_SOURCES.json"
 HASHES = {
