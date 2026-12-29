@@ -1,0 +1,41 @@
+module
+
+public import ComplexGeometry.Surface.OneForm.IrregularityOne
+public import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
+
+/-!
+# High genus of the period fibres in irregularity one
+-/
+
+@[expose] public noncomputable section
+
+open Function Filter Set TopologicalSpace IsManifold
+open scoped ContDiff Manifold Topology
+
+namespace ComplexGeometry
+
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+
+theorem IsSurfaceOfGeneralType.exists_high_genus_fibration
+    (h : IsSurfaceOfGeneralType E X) (hq : finrank ℂ (holomorphicCohomology E X 1) = 1)
+    (hb : 2 ≤ firstBettiNumber X) :
+    ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace ℂ C)
+      (_ : IsManifold 𝓘(ℂ) ∞ C) (_ : T2Space C) (_ : CompactSpace C)
+      (_ : ConnectedSpace C) (_ : Nontrivial C) (p : X → C)
+      (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p), Surjective p ∧ IsOpenMap p ∧
+      (∀ c, IsConnected (p ⁻¹' {c})) ∧ curveGenus C = 1 ∧
+      (∀ c, 2 ≤ LineCocycle.arithmeticGenus (fibreDivisorSection hp c)) ∧
+      ∀ (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : C)
+        (hr : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)),
+        2 ≤ (regularFibreAtlas e hp c hr).genus := by
+  obtain ⟨C,t,c,u,hT,hK,hC,hn,p,hp,hs,ho,hf,hg⟩ :=
+    exists_genus_one_map_of_irregularity_one h.1.dimension hq hb
+  refine ⟨C,t,c,u,hT,hK,hC,hn,p,hp,hs,ho,hf,hg,h.two_le_arithmeticGenus_fibre hp hs,?_⟩
+  intro e y hr
+  exact h.two_le_genus_regularFibre hp hs y e hr (hf y)
+
+end ComplexGeometry
