@@ -4,9 +4,11 @@ You can contribute a proof, a missing hypothesis, a reference to an existing for
 
 ## Choose a first contribution
 
-Read the [main theorems](MainTheorems.md) and check [existing issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. A parent issue tracks a major theorem. Each sub-issue describes a lemma that fits in one pull request. Comment on the issue with the part you would like to prove. Development can be ahead of the public snapshot. See [the surface classification checklist](https://github.com/callitanything/lean-complex-geometry/issues/8) for work already in progress.
+Check the [main theorems](MainTheorems.md) for existing proofs and the [open issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. Development can be ahead of the public snapshot. Before starting a proof, comment on the relevant issue with the part you plan to tackle.
 
-Two sub-issues illustrate the scope of a single contribution.
+The library proves the [ten-class theorem for compact complex surfaces](MainTheorems.md#ten-classes-of-compact-complex-surfaces). Showing that every minimal class VII surface with vanishing second Betti number is a [Hopf or Inoue surface](https://github.com/callitanything/lean-complex-geometry/issues/18) is a separate step. To help improve existing proofs, see the [review of the surface classification API](https://github.com/callitanything/lean-complex-geometry/issues/22).
+
+Parent issues track larger goals. These two sub-issues show how to pick a task that fits in one pull request.
 
 - For a linear algebra problem, [prove exactness of the Dolbeault symbol](https://github.com/callitanything/lean-complex-geometry/issues/15) on a single cotangent space. The issue points to a contraction identity to try.
 - For a problem on the Riemann sphere, [compare the residue trace with integration](https://github.com/callitanything/lean-complex-geometry/issues/14). The issue specifies the cocycle convention and the sign to check.
