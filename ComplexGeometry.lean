@@ -4854,6 +4854,13 @@ public import ComplexGeometry.Analysis.Dolbeault.FirstOrderBridge
 public import ComplexGeometry.Analysis.Dolbeault.FirstOrderSymbol
 public import ComplexGeometry.Analysis.Dolbeault.FirstJet
 public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
+public import ComplexGeometry.Analysis.Dolbeault.ParitySymbol
+public import ComplexGeometry.Analysis.Dolbeault.SectionSymbolEquiv
+public import ComplexGeometry.Analysis.Dolbeault.ColumnTransition
+public import ComplexGeometry.Analysis.Dolbeault.MetricTransition
+public import ComplexGeometry.Analysis.Dolbeault.RealCovectorTransition
+public import ComplexGeometry.Analysis.Dolbeault.DisplayCovectorTransition
+public import ComplexGeometry.Analysis.Dolbeault.ParityTransitionFamily
 
 public import ComplexGeometry.Algebra.IntersectionMatrix.LargeGraphShape
 public import ComplexGeometry.Surface.Elliptic.FibreType

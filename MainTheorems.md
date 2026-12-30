@@ -41,7 +41,7 @@ $$
 e(X)=\chi(\mathcal O_X)-\chi(\Omega_X^1)+\chi(K_X).
 $$
 
-The [cotangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/Coherence.lean) is coherent in every dimension. The [K3 and Enriques comparisons](ComplexGeometry/Surface/Classification/Table/EnriquesNumbers.lean) relate the expected Euler numbers to the second Betti numbers. The values $24$ and $12$ remain to be proved in the library.
+The [cotangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/Coherence.lean) is coherent in every dimension. For K3 and Enriques surfaces the [core comparison](ComplexGeometry/Surface/Classification/Table/EnriquesNumbers.lean) relates the Euler characteristic to the second Betti number. The [optional package](#hirzebruchriemannroch-and-noethers-formula) computes both using Noether's formula.
 
 ## Compact complex surfaces of algebraic dimension one
 
@@ -229,6 +229,25 @@ $$
 $$
 
 See [`ANNSComparison.dolbeault_index_eq_eulerChar`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) and the [alternating sum formula](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Euler.lean). No Kähler hypothesis is required.
+
+### Hirzebruch–Riemann–Roch and Noether's formula
+
+In the [optional package](hrr/README.md), import `ComplexGeometryHRR`. For the compact complex manifold $X$ of dimension $n$ and the locally free sheaf $\mathcal F$ of fixed finite rank above, [`hirzebruchRiemannRoch_sum`](hrr/ComplexGeometryHRR/NumericalHRR.lean) proves
+
+$$
+\sum_{q=0}^{n}(-1)^q\dim_{\mathbb C}H^q(X,\mathcal F)
+=\int_X \operatorname{ch}(E)\operatorname{td}(T_X).
+$$
+
+The [characteristic number](hrr/ComplexGeometryHRR/SheafCharacteristicNumber.lean) integrates the degree $2n$ component in rational cohomology, with the real and imaginary coordinates paired in complex order. The theorem needs neither a chosen metric nor a Kähler hypothesis. [`hirzebruchRiemannRoch`](hrr/ComplexGeometryHRR/NumericalHRR.lean) uses `moduleEulerChar` on the left.
+
+For a compact complex surface, [`noether_formula`](hrr/ComplexGeometryHRR/NoetherFormula.lean) gives
+
+$$
+K_X^2+e(X)=12\,\chi(X,\mathcal O_X).
+$$
+
+Here $K_X^2$ is the self-intersection of the canonical bundle and $e(X)$ is the topological Euler characteristic. For connected surfaces the [applications](hrr/ComplexGeometryHRR/SurfaceTorsionRows.lean) give $(e,b_2)=(24,22)$ for K3 surfaces and $(12,10)$ for Enriques surfaces.
 
 ### Serre duality for line bundles on compact complex manifolds
 

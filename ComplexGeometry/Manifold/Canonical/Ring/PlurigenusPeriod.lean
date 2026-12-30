@@ -24,8 +24,11 @@ namespace ComplexGeometry
 variable (E M : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
-/-- The first positive degree with a nonzero pluricanonical form, or zero
-when all positive plurigenera vanish. -/
+/-- The first positive degree with positive `plurigenus`, or zero if none exists.
+On a compact Hausdorff complex manifold with finite-dimensional model, this is
+the first positive degree with a nonzero pluricanonical form, or zero when no
+such form exists. In general, `Module.finrank` is zero for an infinite-dimensional
+space, so positivity need not detect nonzero sections. -/
 @[expose] def firstPluricanonicalDegree : ℕ :=
   sInf {n : ℕ | 0 < n ∧ 0 < plurigenus E M n}
 

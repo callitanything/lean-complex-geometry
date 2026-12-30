@@ -48,6 +48,21 @@ import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
 import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.DualBound
 ```
 
+## Import the plurigenus period alongside the numerical table
+
+`ComplexGeometry.Surface.Classification.Table.Numbers` and
+`ComplexGeometry.Surface.Classification.Table.Columns` describe the
+numerical conditions in Table 10. They no longer import the geometry
+of pluricanonical forms. If you used either module to access
+[`firstPluricanonicalDegree`](ComplexGeometry/Manifold/Canonical/Ring/PlurigenusPeriod.lean)
+or its lemmas, add the following import.
+
+```lean
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+```
+
+The umbrella import `ComplexGeometry` still includes all three modules.
+
 ## Explore the library
 
 Start with [Main theorems](MainTheorems.md) for hypotheses and direct links to proofs. The main entry point [ComplexGeometry.lean](ComplexGeometry.lean) lists all public imports.

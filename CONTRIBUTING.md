@@ -10,7 +10,7 @@ The library proves the [ten-class theorem for compact complex surfaces](MainTheo
 
 Parent issues track larger goals. These two sub-issues show how to pick a task that fits in one pull request.
 
-- For a linear algebra problem, [prove exactness of the Dolbeault symbol](https://github.com/callitanything/lean-complex-geometry/issues/15) on a single cotangent space. The issue points to a contraction identity to try.
+- For a linear algebra problem, [compare the Dolbeault symbol in coordinates with the exterior powers of the eigenspace of type $(0,1)$](https://github.com/callitanything/lean-complex-geometry/issues/15). Exactness in the coordinate model is available.
 - For a problem on the Riemann sphere, [compare the residue trace with integration](https://github.com/callitanything/lean-complex-geometry/issues/14). The issue specifies the cocycle convention and the sign to check.
 
 For a new theorem, give the mathematical statement, hypotheses, a precise reference and a proposed Lean statement or module. Mention any definitions that other proofs would need to share. A single useful lemma makes a good first pull request. Small documentation corrections can go straight to a pull request.
@@ -41,7 +41,7 @@ lake build +ComplexGeometry.Curve.LinearSeries.Interpolation
 
 ## Submit a pull request
 
-Explain what the change proves, how it fits the larger goal and what remains. Link the issue if there is one. Run `python3 -I check.py` for a Lean change and report the result. If resource limits prevent a full run, list the checks you ran and what is still unverified.
+Explain what the change proves, how it fits the larger goal and what remains. Link the issue if there is one. Run `python3 -I check.py` for a Lean change and report the result. For changes to [the optional package](hrr/README.md), also run `python3 -I hrr/check.py`. If resource limits prevent a full run, list the checks you ran and what is still unverified.
 
 For documentation changes, check links and compare statements with the linked Lean declarations. The [Check workflow](.github/workflows/check.yml) skips pull requests and pushes to `main` that change only Markdown files or the root `CITATION.cff`. Changes to Lean code or build settings trigger the full check.
 

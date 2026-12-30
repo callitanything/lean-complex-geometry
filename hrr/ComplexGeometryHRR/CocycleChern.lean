@@ -1,0 +1,56 @@
+module
+
+public import ComplexGeometryHRR.LineChern
+public import ComplexGeometryHRR.AbsoluteTransport
+public import ComplexGeometry.LineBundle.Euler.UniversalChernSign
+
+@[expose] public section
+
+noncomputable section
+open Bundle Module CategoryTheory TauCeti AtiyahSinger
+open ComplexGeometry ComplexGeometry.Singular
+namespace IndexInterop
+
+variable {X : Type} [TopologicalSpace X] {ι : Type*}
+
+local instance normOnFibre (Z : VectorBundleCore ℂ X ℂ ι) (x : X) :
+    NormedAddCommGroup (Z.Fiber x) :=
+  inferInstanceAs (NormedAddCommGroup ℂ)
+
+local instance scalarsOnFibre (Z : VectorBundleCore ℂ X ℂ ι) (x : X) :
+    NormedSpace ℂ (Z.Fiber x) :=
+  inferInstanceAs (NormedSpace ℂ ℂ)
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E X]
+  (L : LineCocycle E X ι)
+
+local instance : TopologicalSpace (TotalSpace Unit L.bundleCore.Fiber) :=
+  unitTopology L.bundleCore.Fiber
+local instance : ComplexBundle.IsFiniteRank L.bundleCore.Fiber := line_finite L.bundleCore.Fiber
+
+def indexChern : singularCohomology ℤ X 2 :=
+  AtiyahSinger.firstChernClass L.bundleCore.Fiber (line_rank L.bundleCore.Fiber)
+
+theorem cocycle_euler : indexChern L = lineSign • L.eulerClass := by
+  unfold indexChern
+  rw [line_chern, absolute_forget]
+  rfl
+
+theorem smul_opposite {G : Type} [AddCommGroup G] (k : ℤ) (x : G) :
+    k • -x = (-k) • x := by rw [smul_neg, neg_smul]
+
+theorem cocycle_chern [T2Space X] [ParacompactSpace X] [ConnectedSpace X]
+    [LocallyCompactSpace X] [SecondCountableTopology X] :
+    indexChern L = (-lineSign) • L.firstChernLift := by
+  unfold indexChern
+  rw [line_chern, absolute_transport]
+  have h := L.firstChernLift_eq_neg_eulerClass_of_connected
+  have h' : (integralEvaluationEquiv X 2).symm L.eulerClass = -L.firstChernLift := by
+    apply (integralEvaluationEquiv X 2).injective
+    rw [LinearEquiv.apply_symm_apply, map_neg, h, neg_neg]
+  change lineSign • (integralEvaluationEquiv X 2).symm L.eulerClass = _
+  rw [h']
+  exact smul_opposite lineSign L.firstChernLift
+
+end IndexInterop
+end

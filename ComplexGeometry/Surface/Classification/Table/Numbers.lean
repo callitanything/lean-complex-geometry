@@ -1,15 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import Mathlib.Data.ENat.Lattice
 
 /-!
 # The ten classes in Table 10 of BHPV, Chapter VI
 -/
 
 @[expose] public noncomputable section
-
-open Function Filter Set TopologicalSpace IsManifold
-open scoped ContDiff Manifold Topology
 
 namespace ComplexGeometry
 
