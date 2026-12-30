@@ -54,11 +54,11 @@ open ComplexGeometry
 #check IsCoherent.higherDirectImage
 ```
 
-Lean is fixed by [lean-toolchain](lean-toolchain). The only direct Lake dependency is Mathlib, pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json). Selected third-party Lean sources are included and built here. See [origins, changes and licenses](vendor/README.md).
+Lean is fixed by [lean-toolchain](lean-toolchain). The core package's only direct Lake dependency is Mathlib, pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json). Selected third-party Lean sources are included and built here. See [origins, changes and licenses](vendor/README.md).
 
 ## Using the library
 
-The repository `lean-complex-geometry` contains the Lake package `complex_geometry`. To use it in another Lake project, add the following to the `lakefile.toml` of that project.
+The main Lake package in `lean-complex-geometry` is `complex_geometry`. To use it in another Lake project, add the following to the `lakefile.toml` of that project.
 
 ```toml
 [[require]]
@@ -71,11 +71,13 @@ Replace `<commit>` with the full hash of the revision you are using. Match the L
 
 The vendored libraries `ANNS`, `ComplexAnalysis`, `Oka`, `PaperLib`, `SeveralComplexVariables`, `TauCeti` and `ToMathlib` keep their upstream module names. Modules with the same name from an upstream package conflict with them. A project that depends on this package should therefore not also depend on those upstream packages.
 
+The [optional index package](hrr/README.md) provides the cohomological Atiyah–Singer theorem for elliptic differential operators and atlas pseudodifferential operators. The commands above build only the core. Both packages are included in the Git checkout.
+
 ## Verification
 
-[check.py](check.py) builds the library, checks the module inventory, runs [examples](Tests/Examples.lean) and [surface examples](Tests/SurfaceExamples.lean), and [audits declarations](Tests/Axioms.lean) for transitive axioms. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Add `--verbose` to inspect named reports or `--replay` to run the toolchain's `leanchecker` on every local library module. The two example files run in sequence by default. Pass `--example-jobs 2` to run them concurrently with two Lean threads each, as in CI. The examples include a concrete torus, a scalar Hopf surface and a punctured coordinate domain in complex dimension three.
+[check.py](check.py) builds the core library, checks the module inventory, runs [examples](Tests/Examples.lean) and [surface examples](Tests/SurfaceExamples.lean), and [audits declarations](Tests/Axioms.lean) for transitive axioms. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Add `--verbose` to inspect named reports or `--replay` to run the toolchain's `leanchecker` on every local core module. The two example files run in sequence by default. Pass `--example-jobs 2` to run them concurrently with two Lean threads each, as in CI. The examples include a concrete torus, a scalar Hopf surface and a punctured coordinate domain in complex dimension three.
 
-The optional `--replay` runs a single checker process over the whole library. It can use substantially more memory than a regular build. An earlier run was stopped under memory pressure after the checker reached about 17 GiB of resident memory. A successful regular build does not imply that replay has run.
+The optional `--replay` runs a single checker process over the core library. It can use substantially more memory than a regular build. An earlier run was stopped under memory pressure after the checker reached about 17 GiB of resident memory. A successful regular build does not imply that replay has run.
 
 ## Licensing
 

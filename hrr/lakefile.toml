@@ -1,0 +1,14 @@
+name = "complex_geometry_hrr"
+defaultTargets = ["AtiyahSinger"]
+
+[[require]]
+name = "complex_geometry"
+path = ".."
+
+[[lean_lib]]
+name = "AtiyahSinger"
+globs = ["AtiyahSinger.+"]
+srcDir = "vendor"
+leanOptions = {relaxedAutoImplicit = false, maxSynthPendingDepth = 3, pp.unicode.fun = true}
+# Keep concurrent proofs in large modules within the same memory budget.
+weakLeanArgs = ["-j1"]
