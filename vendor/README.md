@@ -1,6 +1,6 @@
 # Third-party sources
 
-The source revisions were checked on 2026-12-26 and 2026-12-27. We verified the expanded dependency selections on 2026-12-29. These files compile with the package toolchain and Mathlib. The ordinary build requires no upstream checkout. Paths in the commands are relative to the package root.
+The source revisions of the core package were checked on 2026-12-26 and 2026-12-27. We verified the expanded dependency selections on 2026-12-29. These files compile with the package toolchain and Mathlib. The ordinary build requires no upstream checkout. Paths in the commands are relative to the package root.
 
 The regeneration instructions below include optional whole-library kernel replay. Check the [memory requirements](../README.md#verification) before using `--replay`. Run `python3 -I check.py` for the regular build, examples and axiom audit.
 
@@ -101,3 +101,18 @@ the type of `lp` in `GrauertL1`, make ring homomorphisms explicit in
 three comments for the source audit and remove trailing whitespace.
 The theorem statements and hypotheses are preserved. Run
 `python3 -I check.py --replay` after regeneration.
+
+## The global index theorem
+
+The [optional index package](../hrr/README.md) contains 2,011 modules from [Alpha Squared Labs, Lean-Atiyah-Singer](https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/tree/687bb244144ef6153199ae953fc63610221267e4), revision `687bb244144ef6153199ae953fc63610221267e4`, checked on 2026-12-30. The selection is the import closure of `AtiyahSinger.Analysis.BaseCohomologicalIndexTheorem` and `AtiyahSinger.Topology.ExteriorParityThomClass`. It retains upstream copyright and author notices, the [Apache 2.0 license](../hrr/vendor/LICENSE) and the [Poincare license](../hrr/vendor/AtiyahSinger/Reuse/Poincare/LICENSE) accompanying [CompactDisk.lean](../hrr/vendor/AtiyahSinger/Reuse/Poincare/CompactDisk.lean). Comments about human verification in the source describe the upstream review.
+
+The [file inventory](../hrr/vendor/SOURCE.txt) gives SHA-256 digests before and after the port. Of the selected files, 1,792 are unchanged, 215 have compatibility edits for Lean 4.37.0, and four have further changes to proofs or elaboration settings. These four are `AssociatedTensorGradedKernelGreenConstruction`, `AssociatedSphereIndexAssembly`, `AssociatedSphereGreenIndexSummary` and `TubularNeighborhood`. Each modified file carries a notice. The [patch](../hrr/scripts/port.patch) records the edits.
+
+Run the following from the repository root with Git and Python 3.11 or later. The [reproduction script](../hrr/scripts/sources.py) verifies the archive and the original files, applies the patch in a temporary directory and checks the results and both licenses against the same inventory as the installed sources.
+
+~~~sh
+rev=687bb244144ef6153199ae953fc63610221267e4
+archive=$(mktemp)
+curl -fLsS "https://codeload.github.com/alpha-squared-labs/Lean-Atiyah-Singer/tar.gz/$rev" -o "$archive"
+python3 -I hrr/scripts/sources.py "$archive"
+~~~

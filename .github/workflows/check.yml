@@ -21,6 +21,8 @@ concurrency:
 
 jobs:
   check:
+    outputs:
+      index: ${{ steps.index.outputs.run }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     defaults:
@@ -30,7 +32,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install elan
+          fetch-depth: 2
+      - name: Select the optional index check
+        id: index
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # The PR checkout includes the base as a parent of the test merge.
+          # A shallow or non-linear push may not contain the old tip. Check in that case.
+          if git rev-parse --quiet --verify "$BASE^{commit}" >/dev/null &&
+             git diff --quiet "$BASE" HEAD -- hrr/ lean-toolchain lake-manifest.json \
+               lakefile.toml .github/workflows/check.yml; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
+      - &install-elan
+        name: Install elan
         # The installer script is fixed to a commit; it downloads the latest release of elan.
         # The Lean toolchain comes from lean-toolchain, so elan installs no default.
         run: |
@@ -82,3 +100,86 @@ jobs:
         with:
           path: .lake/build
           key: build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Each job has a fresh workspace. Carry Lake's own traces between jobs of
+  # the same run. The last job builds every module and audits every declaration.
+  index-1:
+    needs: check
+    if: needs.check.outputs.index == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PART: '1'
+      PREVIOUS: ''
+    steps: &index-steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *install-elan
+      - name: Restore the optional package from main
+        if: env.PART == '1'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: hrr/.lake/build
+          key: index-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'hrr/lakefile.toml', 'hrr/lake-manifest.json') }}-${{ hashFiles('hrr/vendor/SOURCE.txt') }}
+          restore-keys: |
+            index-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'hrr/lakefile.toml', 'hrr/lake-manifest.json') }}-
+      - name: Download the preceding part
+        if: env.PREVIOUS != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: index-${{ env.PREVIOUS }}
+          path: ${{ runner.temp }}
+      - name: Restore the preceding part
+        if: env.PREVIOUS != ''
+        run: tar --zstd -xf "$RUNNER_TEMP/index.tar.zst" -C hrr
+      - name: Build the optional index package
+        timeout-minutes: 325
+        shell: bash
+        run: |
+          # A single proof can take several minutes without a line from Lake.
+          while true; do
+            echo "resources: $(free -m | awk '/^Mem/ {print $7}') MiB memory available, $(df -m --output=avail . | tail -n 1 | tr -d ' ') MiB disk free"
+            sleep 60 > /dev/null 2>&1
+          done &
+          trap "kill $!" EXIT
+          timeout 320m python3 -I hrr/check.py --cache --part "$PART"
+          find hrr/.lake/build/ir -type f -name '*.setup.json' -delete
+          du -sh hrr/.lake/build
+          if [[ "$PART" != 3 ]]; then
+            tar --zstd -cf "$RUNNER_TEMP/index.tar.zst" -C hrr .lake/build
+          fi
+      - name: Pass this build to the next job
+        if: env.PART != '3'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: index-${{ env.PART }}
+          path: ${{ runner.temp }}/index.tar.zst
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
+      - name: Save the checked optional package
+        if: env.PART == '3' && github.event_name == 'push'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: hrr/.lake/build
+          key: index-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'hrr/lakefile.toml', 'hrr/lake-manifest.json') }}-${{ hashFiles('hrr/vendor/SOURCE.txt') }}
+
+  index-2:
+    needs: index-1
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PART: '2'
+      PREVIOUS: '1'
+    steps: *index-steps
+
+  index-3:
+    needs: index-2
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PART: '3'
+      PREVIOUS: '2'
+    steps: *index-steps

@@ -1,0 +1,5 @@
+# Preserve the exact bytes verified against the archive and local patch.
+vendor/** -text
+scripts/port.patch -text
+# Keep the upstream line endings and final blank lines in the vendored proofs.
+vendor/AtiyahSinger/**/*.lean whitespace=-blank-at-eol,-blank-at-eof
