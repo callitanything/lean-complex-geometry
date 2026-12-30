@@ -204,6 +204,26 @@ For any $\mathcal O_X$-module $\mathcal F$, [`derivedEquiv`](ComplexGeometry/She
 
 For a holomorphic line bundle $L$, [`canonicalIso`](ComplexGeometry/Sheaf/Comparison/ANNS/Canonical/CanonicalLine.lean) identifies the sheaf of top forms with the canonical line, and [`SheafMatch.twistIso`](ComplexGeometry/Sheaf/Comparison/ANNS/InternalHom/Twist.lean) identifies the coefficients $L^\vee\otimes\Omega_X^n$ with $\mathcal{H}om(L,K_X)$. [`dualComparison`](ComplexGeometry/Sheaf/Comparison/ANNS/InternalHom/Cohomology.lean) compares their cohomology in the same degree.
 
+### Harmonic representatives and the Dolbeault index
+
+Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$. Let $\mathcal F$ be an $\mathcal O_X$-module with [local frames of fixed finite rank](ComplexGeometry/Sheaf/Module/Rank/LocalFrames.lean), and let $E$ be the holomorphic vector bundle [constructed from these frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean). Using the coordinates on the model space chosen above, [`ANNSComparison.dolbeaultEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Dolbeault.lean) gives a complex-linear isomorphism
+
+$$
+H^{0,q}_{\bar\partial}(X,E) \simeq H^q(X,\mathcal F)
+$$
+
+for every $q\geq 0$. These spaces are finite-dimensional and vanish for $q>n$.
+
+Choose Hermitian metrics on $X$ and $E$. Under this comparison every sheaf cohomology class has a [unique harmonic representative](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Harmonic.lean). The [operator](ComplexGeometry/Analysis/FrechetHodge/Dolbeault.lean) $D^+=\bar\partial+\bar\partial^*$ from even to odd smooth $(0,q)$-forms with values in $E$ has finite-dimensional kernel and cokernel. Its index satisfies
+
+$$
+\dim_{\mathbb C}\ker D^+ - \dim_{\mathbb C}\operatorname{coker} D^+
+= \sum_{q=0}^n (-1)^q \dim_{\mathbb C} H^q(X,\mathcal F)
+= \chi(X,\mathcal F).
+$$
+
+See [`ANNSComparison.dolbeault_index_eq_eulerChar`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) and the [alternating sum formula](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Euler.lean). No Kähler hypothesis is required.
+
 ### Serre duality for line bundles on compact complex manifolds
 
 Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$ and $L$ a holomorphic line bundle. For $q+\ell=n$ there is a complex linear isomorphism

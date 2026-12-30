@@ -1,8 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Columns
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
 
 /-!
 # Local freeness after changing rings
@@ -23,13 +22,10 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
 
 open ANNS.ChapterII.Ringed
 open ComplexGeometry.HolomorphicModule Oka.Transfer
-set_option maxHeartbeats 1700000
-set_option synthInstance.maxHeartbeats 240000
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 namespace BaseFrame
 variable {r : ℕ} {U : Opens M} (s : Fin r → onOpen N U)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem epi (hs : IsFreeTuple s) : Epi (columns E M e N s) := by
   let P := changeBase E M e N
   let R := (coordinateAtlas E M e).scalarSheaf
@@ -60,15 +56,14 @@ theorem isIso (hs : IsFreeTuple s) : IsIso (columns E M e N s) := by
   exact isIso_of_mono_of_epi _
 end BaseFrame
 
-/-- Every point has a neighbourhood on which a tuple of the specified length is a basis. -/
-def HasFrames (r : ℕ) := ∀ x : M, ∃ U : Opens M, x ∈ U ∧
-  ∃ s : Fin r → onOpen N U, IsFreeTuple s
+/-- Local frames in the argument order used for the change of atlas. -/
+abbrev HasFrames (r : ℕ) := HasLocalFrames N r
 
 /-- Local free tuples give the corresponding rank in ANNS. -/
 theorem rankTransport {r : ℕ} (h : HasFrames E M N r) :
     Modules.Rank (X := (coordinateAtlas E M e).object.space.toRingedSpace) (changeBase E M e N) r := by
   classical
-  unfold HasFrames at h
+  unfold HasFrames HasLocalFrames at h
   choose U hU s hs using h
   let φ := fun x ↦ BaseFrame.columns E M e N (s x)
   have hi (x : M) : IsIso (φ x) := BaseFrame.isIso E M e N (s x) (hs x)

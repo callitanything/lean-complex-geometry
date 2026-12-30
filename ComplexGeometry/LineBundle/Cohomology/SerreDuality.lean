@@ -24,21 +24,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ
   [T2Space X] [CompactSpace X]
 variable {ι : Type*} (L : LineCocycle E X ι)
 
-namespace SerreDuality
-
 open ANNS.ChapterIII.ComplexGeometry
-
-/-- Use the sheaf pairing and finite dimensionality to obtain the algebraic dual. -/
-def groupEquiv {Y : Type} [TopologicalSpace Y] [T2Space Y] [CompactSpace Y]
-    {A : Atlas Y} {F : Serre.Coefficients A} {r n q l : ℕ}
-    {B : HolBundle.Object A r} (b : A.Pure n) (u : F ≅ B.sheaf) (h : q + l = n) :
-    Serre.Group A F q ≃ₗ[ℂ] Module.Dual ℂ (Serre.Group A (Serre.twist b F) l) := by
-  have := (Serre.finite_pair b u q l).2
-  let c : Module.Dual ℂ (Serre.Group A (Serre.twist b F) l) ≃ₗ[ℂ]
-      StrongDual ℂ (Serre.Group A (Serre.twist b F) l) := LinearMap.toContinuousLinearMap
-  exact (Serre.induced u (Tangent.Hermitian.choose b) h).toLinearEquiv.trans c.symm
-
-end SerreDuality
 
 namespace LineCocycle
 

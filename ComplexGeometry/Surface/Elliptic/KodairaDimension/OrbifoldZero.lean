@@ -75,6 +75,83 @@ private theorem member_of_twelve {m : ℕ} (hm : 2 ≤ m) (hd : m ∣ 12) :
   have hb : m ≤ 12 := Nat.le_of_dvd (by decide) hd
   interval_cases m <;> norm_num at *
 
+/-- A divisor of twelve, together with its scaled reciprocal. -/
+private theorem twelve_reciprocal_options (m : ℕ) (hm : 2 ≤ m) (hd : m ∣ 12) :
+    (m = 2 ∧ 12 / m = 6) ∨ (m = 3 ∧ 12 / m = 4) ∨
+    (m = 4 ∧ 12 / m = 3) ∨ (m = 6 ∧ 12 / m = 2) ∨
+    (m = 12 ∧ 12 / m = 1) := by
+  rcases member_of_twelve hm hd with rfl | rfl | rfl | rfl | rfl <;> norm_num
+
+/-- Exact cast of the quotient when a positive multiplicity divides twelve. -/
+private theorem cast_twelve_div (m : ℕ) (hm : 2 ≤ m) (hd : m ∣ 12) :
+    ((12 / m : ℕ) : ℚ) = 12 / (m : ℚ) := by
+  have hm0 : (m : ℚ) ≠ 0 := by exact_mod_cast (by omega : m ≠ 0)
+  apply (eq_div_iff hm0).2
+  have he : (12 / m) * m = 12 := by simpa [Nat.mul_comm] using Nat.mul_div_cancel' hd
+  exact_mod_cast he
+
+/-- Classification in nondecreasing order uses only the smallest multiplicity. -/
+private theorem sorted_twelve_cases (a c d : ℕ)
+    (ha : 2 ≤ a) (hc : 2 ≤ c) (hd : 2 ≤ d)
+    (hac : a ≤ c) (hcd : c ≤ d)
+    (hda : a ∣ 12) (hdc : c ∣ 12) (hdd : d ∣ 12)
+    (hsum : 12 / a + 12 / c + 12 / d = 12) :
+    (a = 2 ∧ c = 3 ∧ d = 6) ∨ (a = 2 ∧ c = 4 ∧ d = 4) ∨
+      (a = 3 ∧ c = 3 ∧ d = 3) := by
+  have hc' := twelve_reciprocal_options c hc hdc
+  have hd' := twelve_reciprocal_options d hd hdd
+  rcases member_of_twelve ha hda with rfl | rfl | rfl | rfl | rfl <;>
+    norm_num at * <;> omega
+
+/-- Transfer a sorted classification to any permutation of the input triple. -/
+private theorem transfer_sorted (a c d u v w : ℕ)
+    (hp : [a,c,d].Perm [u,v,w])
+    (hs : (u = 2 ∧ v = 3 ∧ w = 6) ∨ (u = 2 ∧ v = 4 ∧ w = 4) ∨
+      (u = 3 ∧ v = 3 ∧ w = 3)) :
+    [a,c,d].Perm [2,3,6] ∨ [a,c,d].Perm [2,4,4] ∨ [a,c,d] = [3,3,3] := by
+  rcases hs with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
+  · exact Or.inl hp
+  · exact Or.inr (Or.inl hp)
+  · right; right
+    have ha : a = 3 := by
+      have h := hp.mem_iff.mp (show a ∈ [a,c,d] by simp)
+      simpa using h
+    have hc : c = 3 := by
+      have h := hp.mem_iff.mp (show c ∈ [a,c,d] by simp)
+      simpa using h
+    have hd : d = 3 := by
+      have h := hp.mem_iff.mp (show d ∈ [a,c,d] by simp)
+      simpa using h
+    simp [ha,hc,hd]
+
+/-- Sort once, then transfer the three sorted possibilities by permutation. -/
+private theorem triple_twelve_cases (a c d : ℕ)
+    (ha : 2 ≤ a) (hc : 2 ≤ c) (hd : 2 ≤ d)
+    (hda : a ∣ 12) (hdc : c ∣ 12) (hdd : d ∣ 12)
+    (hsum : 12 / a + 12 / c + 12 / d = 12) :
+    [a,c,d].Perm [2,3,6] ∨ [a,c,d].Perm [2,4,4] ∨ [a,c,d] = [3,3,3] := by
+  by_cases hac : a ≤ c
+  · by_cases hcd : c ≤ d
+    · exact transfer_sorted a c d a c d (List.Perm.refl _)
+        (sorted_twelve_cases a c d ha hc hd hac hcd hda hdc hdd hsum)
+    · by_cases had : a ≤ d
+      · apply transfer_sorted a c d a d c (List.Perm.cons a (List.Perm.swap d c []))
+        exact sorted_twelve_cases a d c ha hd hc had (by omega) hda hdd hdc (by omega)
+      · apply transfer_sorted a c d d a c
+          ((List.Perm.cons a (List.Perm.swap d c [])).trans (List.Perm.swap d a [c]))
+        exact sorted_twelve_cases d a c hd ha hc (by omega) hac hdd hda hdc (by omega)
+  · by_cases had : a ≤ d
+    · apply transfer_sorted a c d c a d (List.Perm.swap c a [d])
+      exact sorted_twelve_cases c a d hc ha hd (by omega) had hdc hda hdd (by omega)
+    · by_cases hcd : c ≤ d
+      · apply transfer_sorted a c d c d a
+          ((List.Perm.swap c a [d]).trans (List.Perm.cons c (List.Perm.swap d a [])))
+        exact sorted_twelve_cases c d a hc hd ha hcd (by omega) hdc hdd hda (by omega)
+      · apply transfer_sorted a c d d c a
+          (((List.Perm.swap c a [d]).trans (List.Perm.cons c (List.Perm.swap d a []))).trans
+            (List.Perm.swap d c [a]))
+        exact sorted_twelve_cases d c a hd hc ha (by omega) (by omega) hdd hdc hda (by omega)
+
 /-- The six possibilities up to permutation, with no bound on the input list. -/
 theorem orbifoldDegree_eq_zero_iff (hm : ∀ m ∈ ms, 2 ≤ m) :
     orbifoldDegree b ms = 0 ↔
@@ -112,10 +189,24 @@ theorem orbifoldDegree_eq_zero_iff (hm : ∀ m ∈ ms, 2 ≤ m) :
           | nil =>
             have : b = 0 := by simp only [List.length_cons, List.length_nil] at hcount; omega
             subst b
-            rcases ha with rfl | rfl | rfl | rfl | rfl <;>
-              rcases hc' with rfl | rfl | rfl | rfl | rfl <;>
-              rcases hd' with rfl | rfl | rfl | rfl | rfl <;>
-              norm_num [orbifoldDegree, List.Perm] at * <;> decide
+            -- Scale the reciprocal equation by twelve before classifying the
+            -- three possible divisors. This avoids normalizing every triple.
+            have hda : a ∣ 12 := hd a (by simp)
+            have hdc : c ∣ 12 := hd c (by simp)
+            have hdd : d ∣ 12 := hd d (by simp)
+            have hsumq : (((12 / a : ℕ) : ℚ) + ((12 / c : ℕ) : ℚ) +
+                ((12 / d : ℕ) : ℚ)) = 12 := by
+              rw [cast_twelve_div a (hm a (by simp)) hda,
+                cast_twelve_div c (hm c (by simp)) hdc,
+                cast_twelve_div d (hm d (by simp)) hdd]
+              norm_num [orbifoldDegree] at hz
+              simp only [div_eq_mul_inv]
+              linarith
+            have hsum : 12 / a + 12 / c + 12 / d = 12 := by
+              exact_mod_cast hsumq
+            have hcases := triple_twelve_cases a c d (hm a (by simp))
+              (hm c (by simp)) (hm d (by simp)) hda hdc hdd hsum
+            rcases hcases with h | h | h <;> simp [h]
           | cons e ts =>
             have he := hc e (by simp)
             cases ts with

@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Sheaf.Duality.Groups.Basic
 public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Cohomology
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.DualBound
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
@@ -29,11 +30,6 @@ variable {ι : Type*} (L : LineCocycle E M ι)
 
 set_option maxRecDepth 5200
 set_option backward.isDefEq.respectTransparency false
-
-def groupComparison (q : ℕ) :
-    Serre.Group (coordinateAtlas E M e) (changeBase E M e N) q ≃ₗ[ℂ] moduleCohomology N q := by
-  let _ := scalarModule (changeBase E M e N) (coordinateAtlas E M e).object.scalar q
-  exact (derivedEquiv E M e N q)
 
 def groupDualLine (q : ℕ) :
     Serre.Group (coordinateAtlas E M e) (DualSheaf E M e L) q ≃ₗ[ℂ]

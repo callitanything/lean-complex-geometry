@@ -2,8 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Expansion
 public import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
-public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCover
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleFibreBasis
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrameRank
 
 /-!
 # Local freeness and rank of the holomorphic cotangent sheaf
@@ -44,16 +43,20 @@ theorem exists_isFreeTuple (x : X) :
 
 variable (E X)
 
-theorem isLocallyFree : (cotangent E X).IsLocallyFree := by
-  apply HolomorphicModule.isLocallyFree_of_freeTuples
-  intro x
-  obtain ⟨U,hx,s,hs⟩ := exists_isFreeTuple (E := E) x
-  exact ⟨U,hx,_,inferInstance,s,hs⟩
+/-- The holomorphic cotangent sheaf has rank equal to the complex dimension. -/
+theorem hasLocalFrames :
+    HolomorphicModule.HasLocalFrames (cotangent E X) (finrank ℂ E) :=
+  fun x ↦ by
+    obtain ⟨U, hx, s, hs⟩ := exists_isFreeTuple (E := E) x
+    exact ⟨U, hx, s, hs⟩
+
+theorem isLocallyFree : (cotangent E X).IsLocallyFree :=
+  (hasLocalFrames E X).isLocallyFree
 
 variable {X}
 
 theorem finrank_moduleFibre (x : X) :
-    finrank ℂ (moduleFibre (cotangent E X) x) = finrank ℂ E := by
-  simpa using (isFreeTuple_frame (finBasis ℂ E) x).finrank_moduleFibre (mem_chartOpen_self E x)
+    finrank ℂ (moduleFibre (cotangent E X) x) = finrank ℂ E :=
+  (hasLocalFrames E X).finrank_moduleFibre x
 
 end ComplexGeometry.HolomorphicDeRham

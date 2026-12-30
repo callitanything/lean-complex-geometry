@@ -200,6 +200,15 @@ public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperAffine
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperCommutator
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperDiagonal
 public import ComplexGeometry.Algebra.GroupExtension.Central.VirtualNilpotence
+public import ComplexGeometry.Manifold.Smooth.FiniteOperator
+public import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
+public import ComplexGeometry.Analysis.Dolbeault.ExteriorComparison
+public import ComplexGeometry.Analysis.Dolbeault.ParityComparison
+public import ComplexGeometry.Analysis.Dolbeault.SymbolExact
+public import ComplexGeometry.Analysis.Dolbeault.SymbolParity
+public import ComplexGeometry.Analysis.Dolbeault.LocalSymbol
+public import ComplexGeometry.Analysis.Dolbeault.MetricSymbol
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
 public import ComplexGeometry.Analysis.Gluing.Charts.AffineChartDerivative
 public import ComplexGeometry.Analysis.Gluing.Charts.AffineChartLimit
 public import ComplexGeometry.Analysis.Lattice.Affine.AffineIncrements
@@ -2035,6 +2044,8 @@ public import ComplexGeometry.Sheaf.Module.Frame.FrameUnit
 public import ComplexGeometry.Sheaf.Module.Frame.FrameValue
 public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCover
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrameRank
 public import ComplexGeometry.Sheaf.Module.Local.GeneratorRelations
 public import ComplexGeometry.Sheaf.Module.Local.GeneratorRemoval
 public import ComplexGeometry.Sheaf.InverseImage.Germ.GermDescent
@@ -4120,6 +4131,9 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Functionals
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.ScalarBound
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.DualBound
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Harmonic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Euler
 public import ComplexGeometry.Fibration.Stein.RankOne.VerticalConstant
 public import ComplexGeometry.Fibration.Stein.RankOne.ScalarFactor
 public import ComplexGeometry.Fibration.Stein.RankOne.CountableSlice
@@ -4218,12 +4232,16 @@ public import ComplexGeometry.Surface.ProjectivePlane.AffineVanishing
 public import ComplexGeometry.Manifold.Canonical.Coordinates.Parametrizations
 public import ComplexGeometry.Surface.ProjectivePlane.CanonicalVanishing
 public import ComplexGeometry.Surface.AlgebraicDimension.Two.NegativeRecognition
+public import ComplexGeometry.Sheaf.Duality.Groups.Basic
+public import ComplexGeometry.Sheaf.Duality.Groups.Equivalence
+public import ComplexGeometry.Sheaf.Duality.Groups.Excess
 public import ComplexGeometry.Sheaf.Duality.Groups.Comparison
 public import ComplexGeometry.Sheaf.Duality.Groups.StrongDual
 public import ComplexGeometry.Sheaf.Duality.Groups.Sections
 public import ComplexGeometry.Sheaf.Duality.Groups.Dimensions
 public import ComplexGeometry.Sheaf.Duality.Dimensions
 public import ComplexGeometry.LineBundle.Cohomology.SerreDuality
+public import ComplexGeometry.LineBundle.Cohomology.SerreEuler
 
 public import ComplexGeometry.Surface.Classification.Table.Numbers
 public import ComplexGeometry.Surface.Classification.Table.Negative
@@ -4748,6 +4766,7 @@ public import ComplexGeometry.Surface.Blowup.Numerical.EulerProduct
 public import ComplexGeometry.Surface.Blowup.Numerical.OrthogonalPair
 public import ComplexGeometry.Surface.Blowup.Numerical.DualPair
 public import ComplexGeometry.Surface.Blowup.Numerical.Anticanonical
+public import ComplexGeometry.Surface.Blowup.Numerical.SerrePair
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Basic
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Constants
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Maps
@@ -4788,3 +4807,22 @@ public import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
 public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCoherent
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Coherence
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.TrivialCanonical
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.SerreEuler
+
+public import ComplexGeometry.Analysis.FrechetHodge.EvenOdd
+public import ComplexGeometry.Analysis.FrechetHodge.Index
+public import ComplexGeometry.Analysis.FrechetHodge.Dolbeault
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Index
+public import ComplexGeometry.Analysis.FrechetHodge.FiniteForms
+public import ComplexGeometry.Analysis.Dolbeault.PointCoordinates
+public import ComplexGeometry.Analysis.Dolbeault.SmoothCoordinates
+public import ComplexGeometry.Analysis.Dolbeault.LocalForms
+public import ComplexGeometry.Analysis.Dolbeault.Glue
+public import ComplexGeometry.Analysis.Dolbeault.FixedDisplay
+public import ComplexGeometry.Analysis.Dolbeault.ProductCore
+public import ComplexGeometry.Analysis.Dolbeault.ProductSections
+public import ComplexGeometry.Analysis.Dolbeault.SectionOperator
+public import ComplexGeometry.Analysis.Dolbeault.FirstOrderBridge
+public import ComplexGeometry.Analysis.Dolbeault.FirstOrderSymbol
+public import ComplexGeometry.Analysis.Dolbeault.FirstJet
+public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
