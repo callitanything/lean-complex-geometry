@@ -12593,4 +12593,545 @@ example {n r : ℕ} (G B : ANNS.ChapterIII.OneOne.Mat n)
 
 end
 
+section EllipticFibreIntersectionTests
+
+open LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p) (b : B)
+  (hm : IsRelativelyMinimal E p)
+
+example (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hcover : ∀ t, t = i ∨ t = j) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    D.componentMatrix f.dimension i j = 2 :=
+  f.two_components_intersection_eq_two b hm i j hij hcover
+
+example (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hcover : ∀ t, t = i ∨ t = j ∨ t = k) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    (∀ t, D.weight t = D.multiplicity) ∧
+      D.componentMatrix f.dimension i j = 1 ∧
+      D.componentMatrix f.dimension i k = 1 ∧
+      D.componentMatrix f.dimension j k = 1 :=
+  f.three_components_form_triangle b hm i j k hij hik hjk hcover
+
+-- The actual fibre bound and the general local classification compose directly.
+example (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hcover : ∀ t, t = i ∨ t = j) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    (∃ x, i.val ∩ j.val = {x} ∧
+      localIntersection (D.component i).reducedSection (D.component j).reducedSection x = 2) ∨
+    (∃ x y, x ≠ y ∧ i.val ∩ j.val = {x,y} ∧
+      localIntersection (D.component i).reducedSection (D.component j).reducedSection x = 1 ∧
+      localIntersection (D.component i).reducedSection (D.component j).reducedSection y = 1) := by
+  dsimp only
+  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  have htwo := f.two_components_intersection_eq_two b hm i j hij hcover
+  rcases D.component_intersection_two f.dimension i j hij htwo with
+    ⟨x,hset,hx,_⟩ | ⟨x,y,hxy,hset,hx,hy,_,_⟩
+  · exact .inl ⟨x,hset,hx⟩
+  · exact .inr ⟨x,y,hxy,hset,hx,hy⟩
+
+example (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hcover : ∀ t, t = i ∨ t = j ∨ t = k) :
+    ∃ x y z, i.val ∩ j.val = {x} ∧ i.val ∩ k.val = {y} ∧ j.val ∩ k.val = {z} ∧
+      ((x = y ∧ y = z) ∨ (x ≠ y ∧ x ≠ z ∧ y ≠ z)) := by
+  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  have htriangle := f.three_components_form_triangle b hm i j k hij hik hjk hcover
+  obtain ⟨x,y,z,hx,hy,hz,hcase,_,_,_⟩ :=
+    D.component_triangle_points f.dimension i j k hij hik hjk htriangle.2.1 htriangle.2.2.1 htriangle.2.2.2
+  exact ⟨x,y,z,hx,hy,hz,hcase⟩
+
+end EllipticFibreIntersectionTests
+
+section EllipticFibreNodeTests
+
+open LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p) (b : B)
+  (hm : IsRelativelyMinimal E p)
+
+example (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j) :
+    IsSmoothHypersurface ℂ E i.val :=
+  f.component_smooth_of_reducible b hm i j hij
+
+example (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hcover : ∀ t, t = i ∨ t = j) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    (∃ x, localIntersection (D.component i).reducedSection (D.component j).reducedSection x = 2) ∨
+    (∃ x y, x ≠ y ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) y) := by
+  dsimp only
+  rcases f.two_components_local_alternatives b hm i j hij hcover with
+    ⟨x,_,hx,_⟩ | ⟨x,y,hxy,_,hx,hy⟩
+  · exact .inl ⟨x,hx⟩
+  · exact .inr ⟨x,y,hxy,hx,hy⟩
+
+example (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hcover : ∀ t, t = i ∨ t = j ∨ t = k) :
+    ∃ x y z, (x = y ∧ y = z) ∨
+      (x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x ∧
+        IsOrdinaryDoublePointAt E (p ⁻¹' {b}) y ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) z) := by
+  obtain ⟨x,y,z,_,_,_,hcase⟩ := f.three_components_local_alternatives b hm i j k hij hik hjk hcover
+  rcases hcase with ⟨hxy,hyz,_,_,_⟩ | hnodes
+  · exact ⟨x,y,z,.inl ⟨hxy,hyz⟩⟩
+  · exact ⟨x,y,z,.inr hnodes⟩
+
+end EllipticFibreNodeTests
+
+section EllipticFibreNormalFormTests
+
+open Function Filter LineCocycle
+open scoped Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p) (b : B)
+  (hm : IsRelativelyMinimal E p)
+
+example (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (hcover : ∀ a, a = i ∨ a = j) (x : X) (hpoint : i.val ∩ j.val = {x}) :
+    ∃ q : X → ℂ × ℂ, IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ q x ∧ q x = 0 ∧
+      ∀ᶠ y in 𝓝 x, y ∈ p ⁻¹' {b} ↔ (q y).2 = 0 ∨ (q y).2 = (q y).1 ^ 2 :=
+  f.two_components_tangent_normal_form b hm i j hij hcover x hpoint
+
+example (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hcover : ∀ a, a = i ∨ a = j ∨ a = k) (x : X)
+    (hxi : x ∈ i.val) (hxj : x ∈ j.val) (hxk : x ∈ k.val) :
+    ∃ q : X → ℂ × ℂ, IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ q x ∧ q x = 0 ∧
+      ∀ᶠ y in 𝓝 x, y ∈ p ⁻¹' {b} ↔
+        (q y).1 = 0 ∨ (q y).2 = 0 ∨ (q y).2 = (q y).1 :=
+  f.triple_components_normal_form b hm i j k hij hik hjk hcover x hxi hxj hxk
+
+-- No local coordinate or intersection-pattern hypothesis is needed for the alternatives.
+example (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (hcover : ∀ a, a = i ∨ a = j) :
+    (∃ (x : X) (q : X → ℂ × ℂ), IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ q x ∧
+      q x = 0 ∧ ∀ᶠ y in 𝓝 x, y ∈ p ⁻¹' {b} ↔ (q y).2 = 0 ∨ (q y).2 = (q y).1 ^ 2) ∨
+    (∃ x y, x ≠ y ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) y) := by
+  rcases f.two_components_normal_form_or_nodes b hm i j hij hcover with
+    ⟨x,q,_,hq,hq0,hform⟩ | ⟨x,y,hxy,_,hx,hy⟩
+  · exact .inl ⟨x,q,hq,hq0,hform⟩
+  · exact .inr ⟨x,y,hxy,hx,hy⟩
+
+example (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hcover : ∀ a, a = i ∨ a = j ∨ a = k) :
+    (∃ (x : X) (q : X → ℂ × ℂ), IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ q x ∧
+      q x = 0 ∧ ∀ᶠ y in 𝓝 x, y ∈ p ⁻¹' {b} ↔
+        (q y).1 = 0 ∨ (q y).2 = 0 ∨ (q y).2 = (q y).1) ∨
+    (∃ x y z, x ≠ y ∧ x ≠ z ∧ y ≠ z ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) y ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) z) := by
+  rcases f.three_components_normal_form_or_nodes b hm i j k hij hik hjk hcover with
+    ⟨x,q,_,_,_,hq,hq0,hform⟩ | ⟨x,y,z,hxy,hxz,hyz,_,_,_,hx,hy,hz⟩
+  · exact .inl ⟨x,q,hq,hq0,hform⟩
+  · exact .inr ⟨x,y,z,hxy,hxz,hyz,hx,hy,hz⟩
+
+end EllipticFibreNormalFormTests
+
+section EllipticFibreGraphTests
+
+open Function Filter LineCocycle
+open scoped Topology Classical
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
+  {p : X → B} (f : IsEllipticFibration E p) (b : B)
+  (hm : IsRelativelyMinimal E p)
+
+example :
+    (curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}).Connected :=
+  f.component_graph_connected b
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    2 * D.primitiveWeight i =
+      ∑ j, if (curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}).Adj i j
+        then D.primitiveWeight j else 0 :=
+  f.primitive_weight_balanced b hm hcard i
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    (curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}).degree i ≤ 4 :=
+  f.component_graph_degree_le_four b hm hcard i
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    G.degree i = 4 → ∀ j, G.Adj i j → ∀ k, G.Adj j k → k = i := by
+  intro D _ G hdeg j hj k hk
+  exact ((f.component_graph_degree_four b hm hcard i hdeg).2 j hj).2 k hk
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    (∀ i, G.degree i ≤ 2) → ∀ i, D.weight i = D.multiplicity :=
+  f.component_graph_cycle_weights b hm hcard
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    G.degree i = 4 → D.weight i = 2 * D.multiplicity ∧
+      ∀ j, G.Adj i j → D.weight j = D.multiplicity :=
+  f.component_graph_degree_four_weights b hm hcard i
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    (∀ i, G.degree i ≤ 2) → ∃ (i : _) (p : G.Walk i i), p.IsCycle ∧ ∀ j, j ∈ p.support := by
+  intro D _ G hdeg
+  exact (f.component_graph_cycle b hm hcard hdeg).1
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    3 ≤ G.degree i → ∃ j k, j ≠ k ∧ G.Adj i j ∧ G.Adj i k ∧
+      D.primitiveWeight j < D.primitiveWeight i ∧ D.primitiveWeight k < D.primitiveWeight i :=
+  f.component_graph_exists_two_lower b hm hcard i
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    3 ≤ G.degree i → ∃ (a c z₁ z₂ : _) (p : G.Walk a z₁) (q : G.Walk c z₂),
+      G.Adj i a ∧ G.Adj i c ∧ z₁ ≠ z₂ ∧ p.IsPath ∧ q.IsPath ∧
+      p.support.Disjoint q.support ∧ G.degree z₁ = 1 ∧ G.degree z₂ = 1 := by
+  intro D _ G hdeg
+  obtain ⟨a,c,z₁,z₂,p,q,ha,hc,_,hne,hp,hq,_,_,hd,_,_,_,_,hz₁,hz₂⟩ :=
+    f.component_graph_two_descending_arms b hm hcard i hdeg
+  exact ⟨a,c,z₁,z₂,p,q,ha,hc,hne,hp,hq,hd,hz₁,hz₂⟩
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    G.degree i = 3 → (∀ j, G.Adj i j → D.primitiveWeight j < D.primitiveWeight i) →
+      ∃ A B C : IntersectionMatrix.DescendingArm G D.primitiveWeight i,
+        (∀ t, t = i ∨ t ∈ A.path.support ∨ t ∈ B.path.support ∨ t ∈ C.path.support) ∧
+        (∀ x ∈ A.path.support, ∀ y ∈ B.path.support, ¬G.Adj x y) := by
+  intro D _ G hdeg hstrict
+  obtain ⟨A,B,C,_,_,_,_,_,_,hcover,hsep,_,_⟩ :=
+    f.component_graph_three_strict_arms b hm hcard i hdeg hstrict
+  exact ⟨A,B,C,hcover,hsep⟩
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    G.degree i = 3 → (∀ j, G.Adj i j → D.primitiveWeight j < D.primitiveWeight i) →
+    (∀ j, D.primitiveWeight j ≤ D.primitiveWeight i) ∧
+    ((Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) = 9 ∧
+      D.primitiveWeight i = 6) ∨
+     (Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) = 8 ∧
+      D.primitiveWeight i = 4) ∨
+     (Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) = 7 ∧
+      D.primitiveWeight i = 3)) :=
+  f.component_graph_three_arm_numerical_cases b hm hcard i
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    3 ≤ G.degree i → (∃ j, G.Adj i j ∧ D.primitiveWeight j = D.primitiveWeight i) →
+      D.primitiveWeight i = 2 := by
+  intro D _ G hdeg hequal
+  exact (f.component_graph_equal_branch_shape b hm hcard i hdeg hequal).1
+
+example (hcard : 3 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    (∀ i, G.degree i ≤ 2) →
+      ∃ (i : _) (q : G.Walk i i), q.IsCycle ∧ (∀ j, j ∈ q.support) ∧
+        ∀ j k, G.Adj j k ↔ q.toSubgraph.Adj j k :=
+  f.component_graph_cycle_edges b hm hcard
+
+example (hcard : 4 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hadj : (curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}).Adj i j) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    ∃ x, i.val ∩ j.val = {x} ∧
+      localIntersection (D.component i).reducedSection (D.component j).reducedSection x = 1 ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x := by
+  intro D
+  obtain ⟨x,hx,hl,_,hn⟩ := f.component_graph_edge_node b hm hcard i j hadj
+  exact ⟨x,hx,hl,hn⟩
+
+example (hcard : 4 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    ∀ i, D.primitiveWeight i ≤ 6 := by
+  intro D _ i
+  rcases f.component_graph_primitive_cases b hm hcard with h | ⟨_,_,h,_⟩ |
+      ⟨_,_,_,h⟩ | ⟨_,_,_,h⟩ | ⟨_,_,_,h⟩
+  · rw [h i]; decide
+  · have := h i; omega
+  · have := h i; omega
+  · have := h i; omega
+  · exact h i
+
+example (hcard : 4 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    let G := curveIntersectionGraph E {x | (fibreDivisorSection f.holomorphic b).val x = 0}
+    ∃! kind : IntersectionMatrix.LargeGraphKind,
+      IntersectionMatrix.LargeGraphShape G D.primitiveWeight kind := by
+  intro D _ G
+  obtain ⟨kind,⟨hs,_,_,_,_⟩,_⟩ := f.component_graph_large_classification b hm hcard
+  exact ⟨kind,hs,fun other ho ↦ IntersectionMatrix.LargeGraphShape.unique G D.primitiveWeight ho hs⟩
+
+example (hcard : 2 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (x : X) (hx : x ∈ p ⁻¹' {b})
+    (hu : ∀ i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)),
+      x ∈ i.val → x ∈ j.val → i = j) :
+    x ∈ hypersurfaceRegularLocus E (p ⁻¹' {b}) :=
+  f.component_graph_regular_of_unique_component b hm hcard x hx hu
+
+example : IntersectionMatrix.LargeGraphKind.toKodairaFibreType (.cycle 4) =
+    ComplexGeometry.KodairaFibreType.I 4 := rfl
+
+example [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))]
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    (D.component i).arithmeticGenus = 1 :=
+  f.sole_component_arithmetic_genus_one b i
+
+example [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))]
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
+    i.val = p ⁻¹' {b} := f.sole_component_eq_fibre b i
+
+example [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))]
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    {Y : Type} [TopologicalSpace Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) ∞ Y]
+    [T2Space Y] [ConnectedSpace Y] {ν : Y → X}
+    (hν : IsCurveNormalization E (p ⁻¹' {b}) ν)
+    (hs : ¬IsSmoothHypersurface ℂ E (p ⁻¹' {b})) :
+    curveGenus Y = 0 ∧ ∃ x,
+      x ∈ (p ⁻¹' {b}) \ hypersurfaceRegularLocus E (p ⁻¹' {b}) ∧ hν.delta x = 1 ∧
+      (∀ y, y ∈ (p ⁻¹' {b}) \ hypersurfaceRegularLocus E (p ⁻¹' {b}) → y = x) ∧
+      (Nat.card ↥(ν ⁻¹' {x}) = 1 ∨ Nat.card ↥(ν ⁻¹' {x}) = 2 ∧
+        IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x) := by
+  rcases f.sole_component_normalization_alternatives b i hν with ⟨h,_⟩ | ⟨hg,x,⟨hx,hd,hu,hc⟩,_⟩
+  · exact (hs h).elim
+  · exact ⟨hg,x,hx,hd,hu,hc⟩
+
+example [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))] :
+    ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : ChartedSpace ℂ Y)
+      (_ : IsManifold 𝓘(ℂ) ∞ Y) (_ : T2Space Y) (_ : CompactSpace Y)
+      (_ : ConnectedSpace Y) (ν : Y → X), IsCurveNormalization E (p ⁻¹' {b}) ν := by
+  obtain ⟨Y,_,_,_,_,_,_,ν,hν,_⟩ := f.exists_sole_component_normalization b
+  exact ⟨Y,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,ν,hν⟩
+
+example [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))]
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    {Y : Type} [TopologicalSpace Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) ∞ Y]
+    [T2Space Y] [ConnectedSpace Y] {ν : Y → X}
+    (hν : IsCurveNormalization E (p ⁻¹' {b}) ν)
+    (hs : ¬IsSmoothHypersurface ℂ E (p ⁻¹' {b})) :
+    ∃ x, (Nat.card ↥(ν ⁻¹' {x}) = 1 ∧ IsOrdinaryCuspAt E (p ⁻¹' {b}) x) ∨
+      (Nat.card ↥(ν ⁻¹' {x}) = 2 ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x) := by
+  rcases f.sole_component_normalization_local_models b i hν with ⟨h,_⟩ | ⟨_,x,⟨_,_,_,hc⟩,_⟩
+  · exact (hs h).elim
+  · exact ⟨x,hc⟩
+
+example (hmult : let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+      let := D.finite.fintype
+      1 < D.multiplicity)
+    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (hcover : ∀ a, a = i ∨ a = j) :
+    ∃ x y, x ≠ y ∧ i.val ∩ j.val = {x,y} ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) y :=
+  f.multiple_two_components_nodes b hm hmult i j hij hcover
+
+example (hmult : let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+      let := D.finite.fintype
+      1 < D.multiplicity)
+    (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (hcover : ∀ a, a = i ∨ a = j ∨ a = k) :
+    ∃ x y z, x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ i.val ∩ j.val = {x} ∧
+      i.val ∩ k.val = {y} ∧ j.val ∩ k.val = {z} ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) y ∧
+      IsOrdinaryDoublePointAt E (p ⁻¹' {b}) z :=
+  f.multiple_three_components_nodes b hm hmult i j k hij hik hjk hcover
+
+example [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))]
+    (hmult : let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+      let := D.finite.fintype
+      1 < D.multiplicity)
+    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    {Y : Type} [TopologicalSpace Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) ∞ Y]
+    [T2Space Y] [ConnectedSpace Y] {ν : Y → X}
+    (hν : IsCurveNormalization E (p ⁻¹' {b}) ν)
+    (hs : ¬IsSmoothHypersurface ℂ E (p ⁻¹' {b})) :
+    ∃ x, Nat.card ↥(ν ⁻¹' {x}) = 2 ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x := by
+  obtain ⟨_,x,⟨_,_,_,hc,hn⟩,_⟩ := f.sole_component_multiple_singular_node b hm hmult i hν hs
+  exact ⟨x,hc,hn⟩
+
+example [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))] :
+    ∃ ty : KodairaFibreType, IrreducibleFibreShape E (p ⁻¹' {b}) ty ∧
+      (ty = .I 0 ∨ ty = .I 1 ∨ ty = .II) := by
+  obtain ⟨ty,hty,_⟩ := f.sole_component_unique_type b
+  refine ⟨ty,hty,?_⟩
+  cases hty with
+  | smooth => exact .inl rfl
+  | node => exact .inr (.inl rfl)
+  | cusp => exact .inr (.inr rfl)
+
+example [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))] :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    0 < D.multiplicity ∧ ∃ ty, IrreducibleFibreShape E (p ⁻¹' {b}) ty := by
+  obtain ⟨hw,ty,hty,_⟩ := f.sole_component_unique_type_and_weights b
+  exact ⟨hw.1,ty,hty⟩
+
+example (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hcover : ∀ a, a = i ∨ a = j) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    ∃ ty, SmallReducibleFibreShape E (p ⁻¹' {b})
+        ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) (fun a ↦ a.val) ty ∧
+      (ty = .I 2 ∨ ty = .III) ∧ D.componentMatrix f.dimension i j = 2 ∧
+      ∀ a, D.weight a = D.multiplicity := by
+  obtain ⟨ty,⟨hty,_,hw,_,hij'⟩,_⟩ := f.two_components_unique_type b hm i j hij hcover
+  have hc := f.two_components_card b i j hij hcover
+  refine ⟨ty,hty,?_,hij',fun a ↦ (hw a).2⟩
+  cases hty <;> first | exact .inl rfl | exact .inr rfl | omega
+
+example (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hcover : ∀ a, a = i ∨ a = j ∨ a = k) :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    ∃ ty, SmallReducibleFibreShape E (p ⁻¹' {b})
+        ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) (fun a ↦ a.val) ty ∧
+      (ty = .I 3 ∨ ty = .IV) ∧ D.componentMatrix f.dimension i j = 1 ∧
+      D.componentMatrix f.dimension i k = 1 ∧ D.componentMatrix f.dimension j k = 1 := by
+  obtain ⟨ty,⟨hty,_,_,_,hmat⟩,_⟩ := f.three_components_unique_type b hm i j k hij hik hjk hcover
+  have hc := f.three_components_card b i j k hij hik hjk hcover
+  refine ⟨ty,hty,?_,hmat⟩
+  cases hty <;> first | exact .inl rfl | exact .inr rfl | omega
+
+example : ∃ ty : KodairaFibreType, ∃ m : ℕ,
+    0 < m ∧ f.FibreGeometry b ty ∧
+      (∀ other, f.FibreGeometry b other → other = ty) ∧
+      (1 < m → ∃ n, ty = .I n) := by
+  obtain ⟨data,h,hunique⟩ := f.kodaira_fibre_classification b hm
+  refine ⟨data.1,data.2,h.2.1,h.2.2.1,?_,h.2.2.2.2.2⟩
+  intro other ho
+  have he : (other,data.2) = data := hunique (other,data.2)
+    ⟨h.1,h.2.1,ho,h.2.2.2.1,h.2.2.2.2.1,
+      fun hmult ↦ f.fibreGeometry_multiple b hm (by dsimp only; rw [← h.1]; exact hmult) ho⟩
+  exact congrArg Prod.fst he
+
+example :
+    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let := D.finite.fintype
+    ∃ m, m = D.multiplicity ∧ 0 < m ∧ ∀ i, D.weight i = m * D.primitiveWeight i := by
+  obtain ⟨data,h,_⟩ := f.kodaira_fibre_classification b hm
+  exact ⟨data.2,h.1,h.2.1,h.2.2.2.1⟩
+
+example (hmult : let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+      let := D.finite.fintype
+      1 < D.multiplicity) :
+    ∃ n, f.FibreGeometry b (.I n) := by
+  obtain ⟨data,h,_⟩ := f.kodaira_fibre_classification b hm
+  have hmult' : 1 < data.2 := by rw [h.1]; exact hmult
+  obtain ⟨n,hn⟩ := h.2.2.2.2.2 hmult'
+  exact ⟨n,hn ▸ h.2.2.1⟩
+
+variable {V : Type*} [Fintype V] (G : SimpleGraph V) (w : V → ℕ)
+  (hbal : ∀ v, 2 * w v = ∑ u, if G.Adj v u then w u else 0)
+
+example {v a c : V} (ha : G.Adj v a) (hc : G.Adj v c)
+    (hac : a ≠ c) (hheavy : w v < w a) : w a + w c = 2 * w v :=
+  IntersectionMatrix.two_neighbours_of_heavier_balance G w hbal ha hc hac hheavy
+
+end EllipticFibreGraphTests
+
+section DefectOneParameterTests
+
+open Function Filter
+open scoped Topology
+
+variable {E X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y] [ChartedSpace ℂ Y]
+  [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ Y]
+  [T2Space X] [T2Space Y] {S : Set X} {ν : Y → X}
+  (h : IsCurveNormalization E S ν) (d : finrank ℂ E = 2)
+  (ha : IsAnalyticHypersurface E S) (x : X) (hd : h.delta x = 1)
+
+example : ∃ f g : X → ℂ, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x ∧
+    ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x ∧ f x = 0 ∧ g x = 0 ∧
+    ∀ y, ν y = x →
+      (f ∘ ν =ᶠ[𝓝 y] fun z ↦ curveParameter y z ^ 2) ∧
+      (g ∘ ν =ᶠ[𝓝 y] fun z ↦ curveParameter y z ^ 3) := by
+  exact h.lift_parameter_square_cube_of_delta_one d ha x hd
+
+example (hc : Nat.card ↥(ν ⁻¹' {x}) = 1) (y : Y) (hy : ν y = x)
+    {f : X → ℂ} (hf : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x) (hf0 : f x = 0) :
+    ∃ g : Y → ℂ, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ g y ∧
+      ∀ᶠ z in 𝓝 y, f (ν z) = curveParameter y z ^ 2 * g z := by
+  have hz := h.mfderiv_eq_zero_of_one_branch d ha x hd hc y hy
+  apply h.pullback_parameter_square_dvd y hz
+  · simpa [hy] using hf
+  · simpa [hy] using hf0
+
+example (hc : Nat.card ↥(ν ⁻¹' {x}) = 1) (y : Y) (hy : ν y = x) :
+    ∃ f g : X → ℂ,
+      IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ (fun z ↦ (f z,g z)) x ∧
+      f x = 0 ∧ g x = 0 ∧
+      (f ∘ ν =ᶠ[𝓝 y] fun z ↦ curveParameter y z ^ 2) ∧
+      (g ∘ ν =ᶠ[𝓝 y] fun z ↦ curveParameter y z ^ 3) := by
+  obtain ⟨f,g,hcoord,hf0,hg0,hlifts⟩ :=
+    h.exists_square_cube_coordinates_of_one_branch d ha x hd hc y hy
+  exact ⟨f,g,hcoord,hf0,hg0,(hlifts y hy).1,(hlifts y hy).2⟩
+
+example (hc : Nat.card ↥(ν ⁻¹' {x}) = 1) : IsOrdinaryCuspAt E S x :=
+  h.cusp_of_one_branch_delta_one d ha x hd hc
+
+example (hcusp : IsOrdinaryCuspAt E S x) : ¬IsOrdinaryDoublePointAt E S x := hcusp.not_node
+
+example (hshape : IrreducibleFibreShape E S .II) :
+    ∃ x, IsOrdinaryCuspAt E S x ∧ HasConnectedNormalizationBranches E S x 1 := by
+  cases hshape with
+  | cusp x _ _ hc hn => exact ⟨x,hc,hn⟩
+
+end DefectOneParameterTests
+
 end ComplexGeometry.Tests

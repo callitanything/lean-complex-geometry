@@ -82,6 +82,12 @@ for **every sufficiently large** $m$. The linear and quadratic cases characteriz
 
 ## Relatively minimal elliptic surfaces
 
+### Kodaira fibre types
+
+Let $p:X\to B$ be a [relatively minimal](ComplexGeometry/Surface/MinimalModel/RelativeMinimality.lean) [elliptic fibration](ComplexGeometry/Surface/Elliptic/Basic.lean) from a compact connected Hausdorff complex surface to a Hausdorff complex curve. Each fibre divisor has a unique [Kodaira type](ComplexGeometry/Surface/Elliptic/FibreType.lean) and a positive multiplicity $m$, the greatest common divisor of its component multiplicities. A section of $p$ is not required.
+
+[`IsEllipticFibration.kodaira_fibre_classification`](ComplexGeometry/Surface/Elliptic/FibreClassification.lean) describes the reduced support, its singularities and the primitive component weights. Each component has multiplicity $m$ times its primitive weight. For example, two components can meet in two transverse points (type $I_2$) or be tangent at a single point (type $III$). If $m\gt 1$, the type is $I_n$ for some $n\ge 0$, including $I_0$ for a smooth elliptic support.
+
 ### Canonical bundle formula for relatively minimal compact elliptic surfaces
 
 Let $p:X\to B$ be a holomorphic map from a compact connected Hausdorff complex surface to a compact connected nontrivial Hausdorff complex curve. Suppose one regular fibre is connected of genus one and no fibre contains an exceptional curve of the first kind. Write $R=R^1p_*\mathcal O_X$ and write the multiple fibres as $m_iF_i$, where $m_i$ is the greatest common divisor of the component multiplicities. Then $R$ is a line bundle and

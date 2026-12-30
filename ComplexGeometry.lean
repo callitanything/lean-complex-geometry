@@ -81,8 +81,17 @@ public import ComplexGeometry.Algebra.Homological.Boundary.FirstBoundaryIso
 public import ComplexGeometry.Algebra.Homological.Boundary.FirstBoundaryUnique
 public import ComplexGeometry.Algebra.Character.FixedCharacters
 public import ComplexGeometry.Surface.Bielliptic.Group.FixedTorsion
+public import ComplexGeometry.Algebra.IntersectionMatrix.EqualBackbone
+public import ComplexGeometry.Algebra.IntersectionMatrix.EqualCard
+public import ComplexGeometry.Algebra.IntersectionMatrix.EqualEdge
 public import ComplexGeometry.Algebra.IntersectionMatrix.GraphGenus
 public import ComplexGeometry.Algebra.IntersectionMatrix.GraphWeight
+public import ComplexGeometry.Algebra.IntersectionMatrix.ArmCover
+public import ComplexGeometry.Algebra.IntersectionMatrix.ArmLengths
+public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedArms
+public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedDegree
+public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
 public import ComplexGeometry.Algebra.LinearMap.HomologyEmbedding
 public import ComplexGeometry.Algebra.Homological.Resolution.HorseshoeComparison
 public import ComplexGeometry.Algebra.Polynomial.IndependentMonomials
@@ -2513,6 +2522,8 @@ public import ComplexGeometry.Surface.Divisor.Component.ComponentGenusSum
 public import ComplexGeometry.Surface.Fibration.Intersection.ComponentIntersection
 public import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
 public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentLocal
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentNode
 public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
 public import ComplexGeometry.Surface.Divisor.Component.ComponentRestrictionBound
 public import ComplexGeometry.Surface.Divisor.Component.ComponentSum
@@ -2699,8 +2710,21 @@ public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageSpecializa
 public import ComplexGeometry.Surface.Residue.Horizontal.GeneratingHorizontalOrder
 public import ComplexGeometry.Surface.Residue.Horizontal.GeneratingHorizontalTrace
 public import ComplexGeometry.Surface.Elliptic.LocalProduct.GenusOneBundle
+public import ComplexGeometry.Surface.Elliptic.Component.FibreEqualBranch
+public import ComplexGeometry.Surface.Elliptic.Component.FibreGraphCases
+public import ComplexGeometry.Surface.Elliptic.Component.FibreNodes
 public import ComplexGeometry.Surface.Elliptic.Component.GenusOneComponents
 public import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
+public import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+public import ComplexGeometry.Surface.Elliptic.Component.ArmOrbifold
+public import ComplexGeometry.Surface.Elliptic.Component.FibreArmClassification
+public import ComplexGeometry.Surface.Elliptic.Component.FibreArmCover
+public import ComplexGeometry.Surface.Elliptic.Component.FibreArms
+public import ComplexGeometry.Surface.Elliptic.Component.FibreCycle
+public import ComplexGeometry.Surface.Elliptic.Component.FibreDegree
+public import ComplexGeometry.Surface.Elliptic.Component.FibreGraph
+public import ComplexGeometry.Surface.Elliptic.Component.LocalConfiguration
+public import ComplexGeometry.Surface.Elliptic.Component.NormalForm
 public import ComplexGeometry.Curve.Uniformization.GenusOneUniformization
 public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroAlternatives
 public import ComplexGeometry.Surface.Elliptic.Betti.GenusZero
@@ -3035,6 +3059,7 @@ public import ComplexGeometry.Surface.Blowup.Transform.StrictSequence
 public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
 public import ComplexGeometry.Surface.Blowup.Transform.StrictTransformSupport
 public import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+public import ComplexGeometry.Surface.Divisor.Component.LocalSupport
 public import ComplexGeometry.Surface.Divisor.Component.SupportedWeights
 public import ComplexGeometry.Fibration.SurfaceFibre.SurfaceBetti
 public import ComplexGeometry.Surface.Resolution.Multiplicity.SurfaceContact
@@ -3894,6 +3919,7 @@ public import ComplexGeometry.Surface.Fibration.Wronskian.CohomologyGrowth
 public import ComplexGeometry.Surface.Fibration.Wronskian.RegularFibreObstruction
 public import ComplexGeometry.Curve.Map.Genus
 public import ComplexGeometry.Surface.Fibration.Wronskian.GenusObstruction
+public import ComplexGeometry.Algebra.IntersectionMatrix.SpanningPath
 public import ComplexGeometry.Algebra.IntersectionMatrix.UpperApproximation
 public import ComplexGeometry.Algebra.IntersectionMatrix.BoundarySlope
 public import ComplexGeometry.Algebra.IntersectionMatrix.BoundaryEstimate
@@ -4036,6 +4062,7 @@ public import ComplexGeometry.Surface.Anticanonical.RatioLength
 public import ComplexGeometry.Surface.Intersection.Equation.LengthTwo
 public import ComplexGeometry.Surface.Intersection.Equation.LengthTwoDirection
 public import ComplexGeometry.Surface.Intersection.Equation.CentredPair
+public import ComplexGeometry.Surface.Intersection.Equation.CommonTangent
 public import ComplexGeometry.Surface.Intersection.Equation.RankTwoQuotient
 public import ComplexGeometry.Manifold.Product.SumDifferential
 public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
@@ -4075,6 +4102,7 @@ public import ComplexGeometry.Surface.Intersection.Local.SliceRestriction
 public import ComplexGeometry.Surface.Intersection.Local.SliceOrder
 public import ComplexGeometry.Surface.Intersection.Local.CentralSlice
 public import ComplexGeometry.Surface.Intersection.Local.SliceExpansion
+public import ComplexGeometry.Surface.Intersection.Local.BranchNormalForm
 public import ComplexGeometry.LineBundle.Section.Jacobian.SwapBasis
 public import ComplexGeometry.LineBundle.Section.Jacobian.CubicRatio
 public import ComplexGeometry.Surface.Anticanonical.CriticalParameters
@@ -4826,3 +4854,31 @@ public import ComplexGeometry.Analysis.Dolbeault.FirstOrderBridge
 public import ComplexGeometry.Analysis.Dolbeault.FirstOrderSymbol
 public import ComplexGeometry.Analysis.Dolbeault.FirstJet
 public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
+
+public import ComplexGeometry.Algebra.IntersectionMatrix.LargeGraphShape
+public import ComplexGeometry.Surface.Elliptic.FibreType
+public import ComplexGeometry.Surface.Elliptic.Component.LargeGraphClassification
+public import ComplexGeometry.Surface.Elliptic.Component.FibreLargeClassification
+
+public import ComplexGeometry.Surface.Normalization.GenusOneAlternatives
+public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFibre
+
+public import ComplexGeometry.Surface.Normalization.Branch.DefectOneParameters
+
+public import ComplexGeometry.Surface.Normalization.Branch.DefectOneDifferential
+
+public import ComplexGeometry.Surface.Normalization.Branch.DefectOneCoordinates
+
+public import ComplexGeometry.Surface.Normalization.Branch.OrdinaryCusp
+public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleLocalModel
+
+public import ComplexGeometry.Curve.Branch.LocalModelIncompatibility
+public import ComplexGeometry.Surface.Normalization.Branch.CuspUniqueness
+public import ComplexGeometry.Surface.Elliptic.Multiple.ReducibleLocalModels
+public import ComplexGeometry.Surface.Elliptic.Multiple.IrreducibleNode
+
+public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFibreType
+
+public import ComplexGeometry.Surface.Elliptic.Component.SmallFibreType
+
+public import ComplexGeometry.Surface.Elliptic.FibreClassification
