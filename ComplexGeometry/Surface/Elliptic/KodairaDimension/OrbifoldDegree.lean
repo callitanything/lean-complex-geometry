@@ -99,40 +99,93 @@ private theorem weight_bound (m : ℕ) (hm : 2 ≤ m) :
   all_goals norm_num at *
   all_goals linarith
 
-private theorem weight_classes (m : ℕ) (hm : 2 ≤ m) :
-    (orbWeight m = 1 / 2 ∧ lowerWeight m = 1 / 2) ∨
-    (orbWeight m = 2 / 3 ∧ lowerWeight m = 2 / 3) ∨
-    (orbWeight m ≤ 4 / 5 ∧ lowerWeight m = 3 / 4) ∨
-    (orbWeight m < 1 ∧ lowerWeight m = 5 / 6) := by
-  by_cases h2 : m < 3
-  · have : m = 2 := by omega
-    subst m
-    norm_num [orbWeight, lowerWeight]
-  by_cases h3 : m < 4
-  · have : m = 3 := by omega
-    subst m
-    norm_num [orbWeight, lowerWeight]
-  by_cases h6 : m < 6
-  · right; right; left
-    constructor
-    · have h5 : m ≤ 5 := by omega
-      have h := reciprocal_bound (m := 5) (k := m) (by omega) h5
-      norm_num at h
-      unfold orbWeight
-      simp only [one_div]
+private theorem lower_at_least_three (m : ℕ) (hm : 3 ≤ m) :
+    (2 : ℚ) / 3 ≤ lowerWeight m := by
+  unfold lowerWeight
+  split_ifs <;> norm_num at *
+  omega
+
+private theorem lower_at_least_four (m : ℕ) (hm : 4 ≤ m) :
+    (3 : ℚ) / 4 ≤ lowerWeight m := by
+  unfold lowerWeight
+  split_ifs <;> norm_num at *
+  all_goals omega
+
+private theorem lower_at_least_six (m : ℕ) (hm : 6 ≤ m) :
+    (5 : ℚ) / 6 ≤ lowerWeight m := by
+  unfold lowerWeight
+  split_ifs <;> norm_num at *
+  all_goals omega
+
+private theorem weight_below_six (m : ℕ) (hm : 2 ≤ m) (h6 : m < 6) :
+    orbWeight m < (5 : ℚ) / 6 := by
+  have hmpos : (0 : ℚ) < m := by exact_mod_cast (by omega : 0 < m)
+  have hlt : (m : ℚ) < 6 := by exact_mod_cast h6
+  have hr : (1 : ℚ) / 6 < 1 / (m : ℚ) := by
+    apply (div_lt_div_iff₀ (by norm_num) hmpos).2
+    linarith
+  unfold orbWeight
+  linarith
+
+/-- The ordered case reduces to the smallest two multiplicities. -/
+private theorem lower_triple_ordered (a b c : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
+    (hab : a ≤ b) (hbc : b ≤ c)
+    (h : 2 ≤ orbWeight a + orbWeight b + orbWeight c) :
+    2 ≤ lowerWeight a + lowerWeight b + lowerWeight c := by
+  by_cases h3 : 3 ≤ a
+  · have wa := lower_at_least_three a h3
+    have wb := lower_at_least_three b (by omega)
+    have wc := lower_at_least_three c (by omega)
+    linarith
+  · have ha2 : a = 2 := by omega
+    subst a
+    by_cases hb2 : b = 2
+    · subst b
+      have wc := (weight_bound c hc).2.1
+      change (1 : ℚ) - 1 / (c : ℚ) < 1 at wc
+      simp only [one_div] at wc
+      norm_num [orbWeight] at h
       linarith
-    · simp [lowerWeight, h2, h3, h6]
-  · right; right; right
-    exact ⟨(weight_bound m hm).2.1, by simp [lowerWeight, h2, h3, h6]⟩
+    · by_cases hb3 : b = 3
+      · subst b
+        have hc6 : 6 ≤ c := by
+          by_contra hn
+          have wc := weight_below_six c hc (by omega)
+          change (1 : ℚ) - 1 / (c : ℚ) < 5 / 6 at wc
+          simp only [one_div] at wc
+          norm_num [orbWeight] at h
+          linarith
+        have wc := lower_at_least_six c hc6
+        have ha : lowerWeight 2 = 1 / 2 := by norm_num [lowerWeight]
+        have hb : lowerWeight 3 = 2 / 3 := by norm_num [lowerWeight]
+        rw [ha, hb]
+        linarith
+      · have hb4 : 4 ≤ b := by omega
+        have wb := lower_at_least_four b hb4
+        have wc := lower_at_least_four c (by omega)
+        have ha : lowerWeight 2 = 1 / 2 := by norm_num [lowerWeight]
+        rw [ha]
+        linarith
 
 private theorem lower_triple (a b c : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
     (h : 2 ≤ orbWeight a + orbWeight b + orbWeight c) :
     2 ≤ lowerWeight a + lowerWeight b + lowerWeight c := by
-  rcases weight_classes a ha with h₁ | h₁ | h₁ | h₁ <;>
-    rcases weight_classes b hb with h₂ | h₂ | h₂ | h₂ <;>
-    rcases weight_classes c hc with h₃ | h₃ | h₃ | h₃ <;>
-    obtain ⟨h₁, h₁'⟩ := h₁ <;> obtain ⟨h₂, h₂'⟩ := h₂ <;>
-    obtain ⟨h₃, h₃'⟩ := h₃ <;> linarith
+  by_cases hab : a ≤ b
+  · by_cases hbc : b ≤ c
+    · exact lower_triple_ordered a b c ha hb hc hab hbc h
+    · by_cases hac : a ≤ c
+      · have hs := lower_triple_ordered a c b ha hc hb hac (by omega) (by linarith)
+        linarith
+      · have hs := lower_triple_ordered c a b hc ha hb (by omega) hab (by linarith)
+        linarith
+  · by_cases hac : a ≤ c
+    · have hs := lower_triple_ordered b a c hb ha hc (by omega) hac (by linarith)
+      linarith
+    · by_cases hbc : b ≤ c
+      · have hs := lower_triple_ordered b c a hb hc ha hbc (by omega) (by linarith)
+        linarith
+      · have hs := lower_triple_ordered c b a hc hb ha (by omega) (by omega) (by linarith)
+        linarith
 
 private def lowerDegree (b : ℕ) (ms : List ℕ) : ℚ :=
   (b : ℚ) - 2 + (ms.map lowerWeight).sum

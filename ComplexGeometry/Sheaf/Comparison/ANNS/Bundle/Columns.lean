@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ANNS.ChapterIII.BundleRecovery
 public import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
 public import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
 
@@ -23,10 +24,6 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
 
 open ANNS.ChapterII.Ringed
 open ComplexGeometry.HolomorphicModule Oka.Transfer
-set_option maxHeartbeats 1700000
-set_option synthInstance.maxHeartbeats 240000
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 namespace BaseFrame
 variable {r : ℕ} {U : Opens M} (s : Fin r → onOpen N U)
 
@@ -48,6 +45,7 @@ theorem cols_columns :
   refine h.trans ?_
   exact rst_id (changeBase E M e N) _
 
+set_option backward.isDefEq.respectTransparency false in
 theorem relation (hs : IsFreeTuple s) {V : Opens M} (h : V ≤ U)
     (f : Fin r → Coeff (coordinateAtlas E M e).scalarSheaf V)
     (hf : Equation (changeBase E M e N) (moved E M e N s) h f) :

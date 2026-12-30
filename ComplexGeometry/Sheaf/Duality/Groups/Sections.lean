@@ -16,11 +16,6 @@ open ComplexGeometry.ANNSComparison
 noncomputable section
 namespace ComplexGeometry.SerreDuality
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 250000
-set_option maxRecDepth 5300
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 variable (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
@@ -38,6 +33,7 @@ def groupDualStructure :
       (canonicalLine E M).sections :=
   (groupDualSections E M e (trivial E M)).trans (canonicalLine E M).sectionsEquivHom.symm
 
+set_option backward.isDefEq.respectTransparency false in
 def groupStructure (q : ℕ) :
     Serre.Group (coordinateAtlas E M e) (changeBase E M e (trivial E M).moduleSheaf) q ≃ₗ[ℂ]
       holomorphicCohomology E M q :=

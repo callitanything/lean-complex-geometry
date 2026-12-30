@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
 public import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
 public import ANNS.ChapterIII.LocallyFreeCoherence
 
@@ -38,5 +39,10 @@ theorem isCoherent_of_freeTuples
   have := hs.isIso_tupleMap
   exact ⟨U,hx,(coherent_freeOn hf U I).of_iso
     ((Slice.realize (holomorphicStructureSheaf E X) U).mapIso (asIso (tupleMap s)))⟩
+
+/-- In particular, a bundle of any fixed finite rank gives a coherent sheaf. -/
+theorem HasLocalFrames.isCoherent {r : ℕ} (h : HasLocalFrames N r)
+    (hr : IsCoherent (SheafOfModules.unit (holomorphicStructureSheaf E X))) : IsCoherent N :=
+  isCoherent_of_freeTuples hr h.freeTuples
 
 end ComplexGeometry.HolomorphicModule

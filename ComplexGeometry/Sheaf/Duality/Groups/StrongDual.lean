@@ -14,11 +14,6 @@ open ComplexGeometry.ANNSComparison
 noncomputable section
 namespace ComplexGeometry.SerreDuality
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 250000
-set_option maxRecDepth 5300
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 variable {M : Type} [TopologicalSpace M] {A : Atlas M}
   {F G : Serre.Coefficients A} {p q : ℕ}

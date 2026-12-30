@@ -27,6 +27,27 @@ The following paths all start with `ComplexGeometry.`.
 
 Replace the module name in each affected import. Preserve modifiers such as `public` and `all`. A directory name alone need not be an importable module. Check a specific import with `lake build +ComplexGeometry.Curve.RiemannRoch.Basic` and rebuild the packages that depend on it. Scripts that name source files or generated files also need the corresponding paths.
 
+## Import local frames and duality separately
+
+`import ComplexGeometry` still exports the declarations below. For a smaller set of dependencies, choose the module for the statement you use.
+
+| Declaration | Module |
+|---|---|
+| `HolomorphicModule.HasLocalFrames` | `ComplexGeometry.Sheaf.Module.Rank.LocalFrames` |
+| Local freeness and the rank of each fibre | `ComplexGeometry.Sheaf.Module.Rank.LocalFrameRank` |
+| `ANNSComparison.framedBundleIso` | `ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation` |
+| `SerreDuality.groupComparison` | `ComplexGeometry.Sheaf.Duality.Groups.Basic` |
+| `SerreDuality.groupEquiv` and `comparison_abstract` | `ComplexGeometry.Sheaf.Duality.Groups.Equivalence` |
+| `SerreDuality.exceeds_abstract` | `ComplexGeometry.Sheaf.Duality.Groups.Excess` |
+
+`ANNSComparison.HasFrames` remains an abbreviation for the local frame condition.
+If your file obtained line bundle or duality lemmas through `Bundle.Columns` or `Bundle.Presentation`, import their defining modules explicitly. For example, `ANNSComparison.bundleIso` and `ANNSComparison.finrank_dual_bound` use the following imports, respectively.
+
+```lean
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.DualBound
+```
+
 ## Explore the library
 
 Start with [Main theorems](MainTheorems.md) for hypotheses and direct links to proofs. The main entry point [ComplexGeometry.lean](ComplexGeometry.lean) lists all public imports.

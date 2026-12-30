@@ -6,6 +6,7 @@ Mathlib's binary cache. Lake may initialise packages on the first invocation.
 
 import argparse
 import collections
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import json
 import os
@@ -13,12 +14,16 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import threading
 import time
 import tomllib
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from libraries import ADAPTED, AXIOMS, IMPORTED, LIBRARIES, PROJECTS, VENDORED  # noqa: E402
+
+EXAMPLES = ("Tests/Examples.lean", "Tests/SurfaceExamples.lean")
+OUTPUT = threading.Lock()
 
 IMPORT = re.compile(r"^(?:public +)?(?:meta +)?import +(?:all +)?([\w.]+)", re.M)
 # Documentation can mention the separation axiom. The environment check below
@@ -57,7 +62,8 @@ def run(*cmd, quiet=False, threads=None):
             for line in process.stdout:
                 lines.append(line)
                 if not quiet:
-                    print(line, end="", flush=True)
+                    with OUTPUT:
+                        print(line, end="", flush=True)
         except BaseException:
             process.kill()
             raise
@@ -108,7 +114,14 @@ def inventory():
                   for m in modules if m.split(".")[0] in ADAPTED + VENDORED + IMPORTED}
     if expected != registered:
         raise SystemExit("Unregistered Lean sources in vendor/")
-    for test in (ROOT / "Tests").rglob("*.lean"):
+    tests = {p.relative_to(ROOT).as_posix() for p in (ROOT / "Tests").rglob("*.lean")}
+    expected = {"Tests/Axioms.lean", *EXAMPLES}
+    if tests != expected:
+        raise SystemExit(f"Unexpected test inventory, difference: {sorted(tests ^ expected)}")
+    for name in sorted(tests):
+        test = ROOT / name
+        if not test.is_file() or test.is_symlink():
+            raise SystemExit(f"Expected a regular test file: {name}")
         if match := PROHIBITED.search(test.read_text()):
             raise SystemExit(f"{test.relative_to(ROOT)} contains {match[0]}")
     return modules, sorted(mathlib)
@@ -135,12 +148,26 @@ def check_axioms(modules, verbose):
           f"and {len(entries)} named axiom reports. Counts by library: {dict(totals)}", flush=True)
 
 
+def check_examples(jobs):
+    if jobs == 1:
+        for name in EXAMPLES:
+            run("lake", "env", "lean", name)
+        return
+    # Each process loads the full library. Bound both levels of parallelism.
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        results = [pool.submit(run, "lake", "env", "lean", name, threads=2) for name in EXAMPLES]
+        for result in results:
+            result.result()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", action="store_true", help="fetch only the Mathlib cache needed here")
     parser.add_argument("--replay", action="store_true", help="replay each local module with leanchecker")
     parser.add_argument("--verbose", action="store_true", help="show each module and axiom report")
     parser.add_argument("--timings", action="store_true", help="report elapsed time for each check stage")
+    parser.add_argument("--example-jobs", type=int, choices=(1, 2), default=1,
+                        help="run one example file at a time, or two with two Lean threads each")
     args = parser.parse_args()
     with stage("Inventory", args.timings):
         modules, mathlib = inventory()
@@ -152,7 +179,7 @@ def main():
     with stage("Axioms", args.timings):
         check_axioms(modules, args.verbose)
     with stage("Examples", args.timings):
-        run("lake", "env", "lean", "Tests/Examples.lean")
+        check_examples(args.example_jobs)
     if args.replay:
         with stage("Replay", args.timings):
             replay = run("lake", "env", "leanchecker", "--verbose", *LIBRARIES,

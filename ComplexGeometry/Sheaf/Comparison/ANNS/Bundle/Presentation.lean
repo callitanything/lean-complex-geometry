@@ -1,10 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.DualBound
-public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Derived
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.LocalRank
-public import ComplexGeometry.Sheaf.Module.Scalar.Basic
-public import ANNS.ChapterII.InternalHomFunctor
+public import ANNS.ChapterIII.BundleRecovery
 
 /-!
 # A holomorphic bundle representing a locally free module
@@ -25,10 +23,6 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
 
 open ANNS.ChapterII ANNS.ChapterII.Ringed AnalyticGeometry.CartanSerre
 open CategoryTheory.Limits
-set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 280000
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 variable {r : ℕ} (hf : HasFrames E M N r)
 def framedBundle : HolBundle.Object (coordinateAtlas E M e) r :=

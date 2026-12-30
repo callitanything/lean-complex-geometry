@@ -13763,6 +13763,11 @@ run_cmd do
 #print axioms ComplexGeometry.ANNSComparison.top_read
 #print axioms ComplexGeometry.ANNSComparison.BaseFrame.epi
 #print axioms ComplexGeometry.ANNSComparison.BaseFrame.isIso
+#print axioms ComplexGeometry.HolomorphicModule.HasLocalFrames
+#print axioms ComplexGeometry.HolomorphicModule.HasLocalFrames.freeTuples
+#print axioms ComplexGeometry.HolomorphicModule.HasLocalFrames.isLocallyFree
+#print axioms ComplexGeometry.HolomorphicModule.HasLocalFrames.finrank_moduleFibre
+#print axioms ComplexGeometry.HolomorphicModule.HasLocalFrames.isCoherent
 #print axioms ComplexGeometry.ANNSComparison.HasFrames
 #print axioms ComplexGeometry.ANNSComparison.rankTransport
 #print axioms ComplexGeometry.ANNSComparison.inCoord
@@ -13800,6 +13805,13 @@ run_cmd do
 #print axioms ComplexGeometry.ANNSComparison.framedBundle
 #print axioms ComplexGeometry.ANNSComparison.framedBundleIso
 #print axioms ComplexGeometry.ANNSComparison.cohomologyViaFrames
+#print axioms ComplexGeometry.ANNSComparison.dolbeaultEquiv
+#print axioms ComplexGeometry.ANNSComparison.finiteDimensional_cohomology
+#print axioms ComplexGeometry.ANNSComparison.subsingleton_cohomology
+#print axioms ComplexGeometry.ANNSComparison.harmonicEquiv
+#print axioms ComplexGeometry.ANNSComparison.harmonicEquiv_apply
+#print axioms ComplexGeometry.ANNSComparison.existsUnique_harmonic
+#print axioms ComplexGeometry.ANNSComparison.moduleEulerChar_eq_dolbeault
 
 -- Give a fibre component quotient a curve atlas from local scalar maps
 #print axioms ComplexGeometry.eventually_eq_snd_of_vertical_deriv
@@ -14009,6 +14021,8 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.serreCohomologyEquiv
 #print axioms ComplexGeometry.LineCocycle.topCohomologyEquiv
 #print axioms ComplexGeometry.LineCocycle.finrank_serre
+#print axioms ComplexGeometry.LineCocycle.holomorphicEulerChar_homLine_canonical
+#print axioms ComplexGeometry.canonical_holomorphicEulerChar
 #print axioms ComplexGeometry.LineCocycle.finrank_top_cohomology
 #print axioms ComplexGeometry.LineCocycle.subsingleton_cohomology_of_finrank_lt
 
@@ -15241,6 +15255,9 @@ run_cmd do
 #print axioms ComplexGeometry.PointBlowup.exists_orthogonal_pair_difference
 #print axioms ComplexGeometry.PointBlowup.surfaceRiemannRoch_of_orthogonal_pairs
 #print axioms ComplexGeometry.PointBlowup.exists_orthogonal_anticanonical_pair
+#print axioms ComplexGeometry.PointBlowup.exists_orthogonal_pair_difference_serre
+#print axioms ComplexGeometry.PointBlowup.surfaceRiemannRoch_of_orthogonal_pairs_serre
+#print axioms ComplexGeometry.PointBlowup.exists_orthogonal_anticanonical_pair_serre
 
 -- Cohomology with constant scalars
 #print axioms ComplexGeometry.SheafScalars
@@ -15384,9 +15401,269 @@ run_cmd do
 #print axioms ComplexGeometry.HolomorphicDeRham.expansionEquiv
 #print axioms ComplexGeometry.HolomorphicDeRham.isFreeTuple_frame
 #print axioms ComplexGeometry.HolomorphicDeRham.exists_isFreeTuple
+#print axioms ComplexGeometry.HolomorphicDeRham.hasLocalFrames
 #print axioms ComplexGeometry.HolomorphicDeRham.isLocallyFree
 #print axioms ComplexGeometry.HolomorphicDeRham.finrank_moduleFibre
 #print axioms ComplexGeometry.HolomorphicModule.isCoherent_of_freeTuples
 #print axioms ComplexGeometry.HolomorphicDeRham.isCoherent
 #print axioms ComplexGeometry.HolomorphicDeRham.finiteDimensional_holomorphicOneForms
 #print axioms ComplexGeometry.HolomorphicDeRham.eulerChar_eq_of_isTrivial
+#print axioms ComplexGeometry.HolomorphicDeRham.eulerChar_eq_two_structure
+
+-- Even-to-odd operator on a smooth Hodge complex.
+#print axioms ComplexGeometry.FrechetOperator.evenDegree
+#print axioms ComplexGeometry.FrechetOperator.evenDegree_eq
+#print axioms ComplexGeometry.FrechetOperator.EvenForms
+#print axioms ComplexGeometry.FrechetOperator.OddForms
+#print axioms ComplexGeometry.FrechetOperator.operator
+#print axioms ComplexGeometry.FrechetOperator.operator_zero
+#print axioms ComplexGeometry.FrechetOperator.b_square
+#print axioms ComplexGeometry.FrechetOperator.component_zero
+#print axioms ComplexGeometry.FrechetOperator.evenHarmonic
+#print axioms ComplexGeometry.FrechetOperator.mem_kernel_iff
+#print axioms ComplexGeometry.FrechetOperator.differential_coexact
+#print axioms ComplexGeometry.FrechetOperator.adjoint_exact
+#print axioms ComplexGeometry.FrechetOperator.oddRest
+#print axioms ComplexGeometry.FrechetOperator.range_le_rest
+#print axioms ComplexGeometry.FrechetOperator.rest_le_range
+#print axioms ComplexGeometry.FrechetOperator.range_eq_rest
+#print axioms ComplexGeometry.FrechetOperator.oddHarmonic
+#print axioms ComplexGeometry.FrechetOperator.rest_harmonic_isCompl
+#print axioms ComplexGeometry.FrechetOperator.kernelHarmonic
+#print axioms ComplexGeometry.FrechetOperator.cokernelHarmonic
+
+-- Finite index of the Hodge operator.
+#print axioms ComplexGeometry.FrechetOperator.truncated
+#print axioms ComplexGeometry.FrechetOperator.evenFinite
+#print axioms ComplexGeometry.FrechetOperator.oddFinite
+#print axioms ComplexGeometry.FrechetOperator.kernelFinite
+#print axioms ComplexGeometry.FrechetOperator.cokernelFinite
+#print axioms ComplexGeometry.FrechetOperator.evenFinrank
+#print axioms ComplexGeometry.FrechetOperator.oddFinrank
+#print axioms ComplexGeometry.FrechetOperator.index_eq
+
+-- Dolbeault operator index.
+#print axioms ComplexGeometry.DolIndex.complex
+#print axioms ComplexGeometry.DolIndex.harmonicDol
+#print axioms ComplexGeometry.DolIndex.harmonic_vanish
+#print axioms ComplexGeometry.DolIndex.index_paired
+#print axioms ComplexGeometry.DolIndex.paired_sum
+#print axioms ComplexGeometry.DolIndex.kernel_finite
+#print axioms ComplexGeometry.DolIndex.cokernel_finite
+#print axioms ComplexGeometry.DolIndex.index_eq_sum
+#print axioms ComplexGeometry.DolIndex.operator_form
+#print axioms ComplexGeometry.ANNSComparison.dolbeault_index_eq_eulerChar
+
+-- Finite products of smooth forms.
+#print axioms ComplexGeometry.DolFinite.restrictProduct
+#print axioms ComplexGeometry.DolFinite.stage_subsingleton
+#print axioms ComplexGeometry.DolFinite.evenFinite
+#print axioms ComplexGeometry.DolFinite.oddFinite
+#print axioms ComplexGeometry.DolFinite.evenFormEquiv
+#print axioms ComplexGeometry.DolFinite.oddFormEquiv
+#print axioms ComplexGeometry.DolFinite.evenFormEquiv_apply
+#print axioms ComplexGeometry.DolFinite.oddFormEquiv_apply
+#print axioms ComplexGeometry.DolFinite.finiteOperator
+#print axioms ComplexGeometry.DolFinite.finiteOperator_apply
+#print axioms ComplexGeometry.DolFinite.finiteOperator_index
+#print axioms ComplexGeometry.DolFinite.finiteFormOperator
+#print axioms ComplexGeometry.DolFinite.finiteFormOperator_eq
+#print axioms ComplexGeometry.DolFinite.finiteFormOperator_index
+#print axioms ComplexGeometry.DolFinite.evenFinite_apply
+#print axioms ComplexGeometry.DolFinite.oddFinite_apply
+#print axioms ComplexGeometry.DolFinite.finiteOperator_interior
+#print axioms ComplexGeometry.DolFinite.finiteOperator_last
+#print axioms ComplexGeometry.DolFinite.finiteOperator_top
+#print axioms ComplexGeometry.DolFinite.finiteOperator_dim_zero
+
+#print axioms ComplexGeometry.DolbeaultSymbol.plus_type
+#print axioms ComplexGeometry.DolbeaultSymbol.plus_square
+#print axioms ComplexGeometry.DolbeaultSymbol.exact_at_succ
+#print axioms ComplexGeometry.DolbeaultSymbol.injective_zero
+#print axioms ComplexGeometry.DolbeaultSymbol.real_coefficient_exact
+#print axioms ComplexGeometry.DolbeaultSymbol.minus_square
+#print axioms ComplexGeometry.DolbeaultSymbol.wedge_sub_contraction_square
+#print axioms ComplexGeometry.DolbeaultSymbol.wedge_sub_contraction_inverse
+#print axioms ComplexGeometry.DolbeaultSymbol.coefficient_kernel_iff
+#print axioms ComplexGeometry.DolbeaultSymbol.real_coefficient_injective_zero
+#print axioms ComplexGeometry.DolbeaultSymbol.realLinear_coefficient_exact
+#print axioms ComplexGeometry.DolbeaultSymbol.real_coefficient_kernel_iff
+#print axioms ComplexGeometry.DolbeaultSymbol.real_wedge_sub_contraction_inverse
+
+#print axioms ComplexGeometry.DolbeaultSymbol.minus_type
+
+#print axioms ComplexGeometry.DolbeaultSymbol.mem_paritySpace
+#print axioms ComplexGeometry.DolbeaultSymbol.parityEquiv
+#print axioms ComplexGeometry.DolbeaultSymbol.normal_local_symbol
+#print axioms ComplexGeometry.DolbeaultSymbol.normalParityEquiv
+#print axioms ComplexGeometry.DolbeaultSymbol.normalParityEquiv_apply
+
+#print axioms ComplexGeometry.DolbeaultSymbol.antiProjection_antiLetter
+#print axioms ComplexGeometry.DolbeaultSymbol.antiExterior_leftInverse
+#print axioms ComplexGeometry.DolbeaultSymbol.antiExterior_injective
+#print axioms ComplexGeometry.DolbeaultSymbol.antiDegree_range
+#print axioms ComplexGeometry.DolbeaultSymbol.antiExterior_wedge
+#print axioms ComplexGeometry.DolbeaultSymbol.antiExterior_contract_inner
+
+#print axioms ComplexGeometry.DolbeaultSymbol.degree_mem_cliffordParityImage
+#print axioms ComplexGeometry.DolbeaultSymbol.paritySpace_component
+#print axioms ComplexGeometry.DolbeaultSymbol.paritySpace_iff_components
+#print axioms ComplexGeometry.DolbeaultSymbol.antiExterior_clifford_symbol
+
+#print axioms ComplexGeometry.DolbeaultSymbol.dualSide_metric_normal
+#print axioms ComplexGeometry.DolbeaultSymbol.metric_normal_ne_zero
+#print axioms ComplexGeometry.DolbeaultSymbol.metric_clifford_symbol
+
+-- Pointwise coordinates and transitions of Dolbeault forms.
+#print axioms ComplexGeometry.DolCoordinates.eval
+#print axioms ComplexGeometry.DolCoordinates.eval_expand
+#print axioms ComplexGeometry.DolCoordinates.constantSmooth
+#print axioms ComplexGeometry.DolCoordinates.constantCoeffs
+#print axioms ComplexGeometry.DolCoordinates.constantForm
+#print axioms ComplexGeometry.DolCoordinates.vector_apply
+#print axioms ComplexGeometry.DolCoordinates.point_constant
+#print axioms ComplexGeometry.DolCoordinates.eval_constant
+#print axioms ComplexGeometry.DolCoordinates.eval_change_of_eq
+#print axioms ComplexGeometry.DolCoordinates.transition
+#print axioms ComplexGeometry.DolCoordinates.transition_off
+#print axioms ComplexGeometry.DolCoordinates.transition_self
+#print axioms ComplexGeometry.DolCoordinates.transition_apply
+#print axioms ComplexGeometry.DolCoordinates.transition_comp
+
+-- Smooth coordinates for Dolbeault forms.
+#print axioms ComplexGeometry.DolCoordinates.eval_frame
+#print axioms ComplexGeometry.DolCoordinates.eval_cut
+#print axioms ComplexGeometry.DolCoordinates.eval_restrict
+#print axioms ComplexGeometry.DolCoordinates.eval_chart
+#print axioms ComplexGeometry.DolCoordinates.eval_contDiffOn
+#print axioms ComplexGeometry.DolCoordinates.transition_contDiffOn
+#print axioms ComplexGeometry.DolCoordinates.slotCoeffs
+#print axioms ComplexGeometry.DolCoordinates.formOfCoeffs
+#print axioms ComplexGeometry.DolCoordinates.eval_formOfCoeffs
+
+-- Gluing local form coordinates.
+#print axioms ComplexGeometry.DolCoordinates.localForm
+#print axioms ComplexGeometry.DolCoordinates.eval_localForm
+#print axioms ComplexGeometry.DolCoordinates.point_eq_of_eval_eq
+#print axioms ComplexGeometry.DolCoordinates.localFamily
+#print axioms ComplexGeometry.DolCoordinates.eval_localFamily
+#print axioms ComplexGeometry.DolCoordinates.localFamily_agrees
+#print axioms ComplexGeometry.DolCoordinates.existsUnique_global
+
+#print axioms ComplexGeometry.DolbeaultRealAtlas.toComplex_axis_real
+#print axioms ComplexGeometry.DolbeaultRealAtlas.toComplex_axis_imag
+#print axioms ComplexGeometry.DolbeaultRealAtlas.chartAt_eq
+#print axioms ComplexGeometry.DolbeaultRealAtlas.transition
+#print axioms ComplexGeometry.DolbeaultRealAtlas.smooth
+#print axioms ComplexGeometry.DolbeaultRealAtlas.positive
+#print axioms ComplexGeometry.DolbeaultRealAtlas.source
+#print axioms ComplexGeometry.DolbeaultRealAtlas.target
+
+#print axioms ComplexGeometry.DolbeaultRealAtlas.contMDiffAt_iff_chart
+#print axioms ComplexGeometry.DolbeaultRealAtlas.contMDiffOn_iff_chart
+#print axioms ComplexGeometry.DolbeaultRealAtlas.display_domain_eq_image
+#print axioms ComplexGeometry.DolbeaultRealAtlas.contMDiffOn_iff_display
+
+#print axioms ComplexGeometry.contMDiffOn_complexCLM_iff
+#print axioms ComplexGeometry.ContMDiffOn.complexCLM_apply
+#print axioms ComplexGeometry.ContMDiffOn.complexCLM_comp_fixed
+
+-- Fixed displays and smooth coordinate transitions.
+#print axioms ComplexGeometry.DolCoordinates.fixedDisplay
+#print axioms ComplexGeometry.DolCoordinates.fixedDisplay_mem
+#print axioms ComplexGeometry.DolCoordinates.fixedDisplay_dim
+#print axioms ComplexGeometry.DolCoordinates.fixedDisplay_cover
+#print axioms ComplexGeometry.DolCoordinates.eval_contMDiffOn
+#print axioms ComplexGeometry.DolCoordinates.transitionCLM
+#print axioms ComplexGeometry.DolCoordinates.transitionCLM_apply
+#print axioms ComplexGeometry.DolCoordinates.transitionCLM_contMDiffOn
+
+-- Finite-degree Dolbeault vector bundle core.
+#print axioms ComplexGeometry.DolCoordinates.ProductModel
+#print axioms ComplexGeometry.DolCoordinates.productTransition
+#print axioms ComplexGeometry.DolCoordinates.productTransition_apply
+#print axioms ComplexGeometry.DolCoordinates.productTransition_self
+#print axioms ComplexGeometry.DolCoordinates.productTransition_comp
+#print axioms ComplexGeometry.DolCoordinates.productTransition_smooth
+#print axioms ComplexGeometry.DolCoordinates.modelTransition
+#print axioms ComplexGeometry.DolCoordinates.modelTransition_self
+#print axioms ComplexGeometry.DolCoordinates.modelTransition_comp
+#print axioms ComplexGeometry.DolCoordinates.modelTransition_smooth
+#print axioms ComplexGeometry.DolCoordinates.productCore
+#print axioms ComplexGeometry.DolCoordinates.productCore_atlas_smooth
+
+-- Smooth product sections and their local coordinates.
+#print axioms ComplexGeometry.DolCoordinates.existsUnique_productForms
+#print axioms ComplexGeometry.DolCoordinates.formsSection
+#print axioms ComplexGeometry.DolCoordinates.formsSection_localTriv
+#print axioms ComplexGeometry.DolCoordinates.formsSection_localTriv_smooth
+#print axioms ComplexGeometry.DolCoordinates.smoothSections
+#print axioms ComplexGeometry.DolCoordinates.formsToSmoothSections
+#print axioms ComplexGeometry.DolCoordinates.formsToSmoothSections_bijective
+#print axioms ComplexGeometry.DolCoordinates.formsEquivSmoothSections
+
+-- Operator on the smooth parity section spaces.
+#print axioms ComplexGeometry.DolCoordinates.index_transport
+#print axioms ComplexGeometry.DolCoordinates.sectionOperator
+#print axioms ComplexGeometry.DolCoordinates.sectionOperator_apply
+#print axioms ComplexGeometry.DolCoordinates.sectionOperator_index
+#print axioms ComplexGeometry.DolCoordinates.sectionOperator_finiteForm_index
+#print axioms ComplexGeometry.DolCoordinates.sectionOperator_index_eq_sum
+
+#print axioms ComplexGeometry.DolCoordinates.euclideanModelEquiv
+#print axioms ComplexGeometry.DolCoordinates.euclideanSectionOperator
+#print axioms ComplexGeometry.DolCoordinates.euclideanSectionOperator_index
+
+-- Actual Dolbeault and adjoint columns and their first-order scalar rules.
+#print axioms ComplexGeometry.DolFirstOrder.column
+#print axioms ComplexGeometry.DolFirstOrder.dbar_column
+#print axioms ComplexGeometry.DolFirstOrder.column_mul
+#print axioms ComplexGeometry.DolFirstOrder.dbar_mul_column
+#print axioms ComplexGeometry.DolFirstOrder.dbar_mul_value
+#print axioms ComplexGeometry.DolFirstOrder.dagger_column
+#print axioms ComplexGeometry.DolFirstOrder.dbar_column_product
+#print axioms ComplexGeometry.DolFirstOrder.dagger_column_product
+#print axioms ComplexGeometry.DolFirstOrder.dagger_mul_column
+#print axioms ComplexGeometry.DolFirstOrder.dagger_mul_value
+
+#print axioms ComplexGeometry.DolFirstOrder.normal_form_commutator
+#print axioms ComplexGeometry.DolFirstOrder.normal_form_commutator_zero
+#print axioms ComplexGeometry.DolFirstOrder.real_read_derivatives
+
+-- First-jet vanishing of the Dolbeault section operator.
+#print axioms ComplexGeometry.DolFirstJet.scalar_smoothOn
+#print axioms ComplexGeometry.DolFirstJet.read_fderiv_eq
+#print axioms ComplexGeometry.DolFirstJet.display_derivative_zero
+#print axioms ComplexGeometry.DolFirstJet.dbar_product_zero
+#print axioms ComplexGeometry.DolFirstJet.dagger_product_zero
+#print axioms ComplexGeometry.DolFirstJet.eval_mul
+#print axioms ComplexGeometry.DolFirstJet.eval_zero_of_column_zero
+#print axioms ComplexGeometry.DolFirstJet.form_product_section
+#print axioms ComplexGeometry.DolFirstJet.scalarSection
+#print axioms ComplexGeometry.DolFirstJet.scalarSection_apply
+#print axioms ComplexGeometry.DolFirstJet.finite_form_interior
+#print axioms ComplexGeometry.DolFirstJet.finite_form_last
+#print axioms ComplexGeometry.DolFirstJet.sectionOperator_zero_jet
+#print axioms ComplexGeometry.DolFirstJet.sectionOperator_zero_jet_of_values
+
+-- Finite parity coordinates and normal coframe transport.
+#print axioms ComplexGeometry.DolParityCoordinates.degree
+#print axioms ComplexGeometry.DolParityCoordinates.Model
+#print axioms ComplexGeometry.DolParityCoordinates.unit_typed
+#print axioms ComplexGeometry.DolParityCoordinates.vector_typed
+#print axioms ComplexGeometry.DolParityCoordinates.coord_other_degree
+#print axioms ComplexGeometry.DolParityCoordinates.coord_vector_other
+#print axioms ComplexGeometry.DolParityCoordinates.vectorLinear
+#print axioms ComplexGeometry.DolParityCoordinates.sumVector
+#print axioms ComplexGeometry.DolParityCoordinates.sumVector_mem
+#print axioms ComplexGeometry.DolParityCoordinates.reconstruct
+#print axioms ComplexGeometry.DolParityCoordinates.coordinates
+#print axioms ComplexGeometry.DolParityCoordinates.coordinates_reconstruct
+#print axioms ComplexGeometry.DolParityCoordinates.generator_reconstruct
+#print axioms ComplexGeometry.DolParityCoordinates.reconstruct_coordinates
+#print axioms ComplexGeometry.DolParityCoordinates.parityCoordinates
+#print axioms ComplexGeometry.DolParityCoordinates.parityCoordinates_apply
+#print axioms ComplexGeometry.DolParityCoordinates.backColumns
+#print axioms ComplexGeometry.DolParityCoordinates.backColumns_mem
+#print axioms ComplexGeometry.DolParityCoordinates.parityBack
+#print axioms ComplexGeometry.DolParityCoordinates.normalParityCoordinates

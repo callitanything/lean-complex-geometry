@@ -55,7 +55,7 @@ jobs:
           done &
           trap "kill $!" EXIT
           # timeout also stops the Lake processes, which must not write while the build is saved.
-          timeout 320m python3 -I check.py --cache --timings 2>&1 | tee "$RUNNER_TEMP/check.log"
+          timeout 320m python3 -I check.py --cache --timings --example-jobs 2 2>&1 | tee "$RUNNER_TEMP/check.log"
       - name: Summarize the build
         if: ${{ !cancelled() }}
         run: |

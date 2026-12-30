@@ -29,11 +29,8 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable (E X)
 
 /-- The coordinate frames give coherence in any finite dimension. -/
-theorem isCoherent : IsCoherent (cotangent E X) := by
-  apply HolomorphicModule.isCoherent_of_freeTuples (isCoherent_structureSheaf E X)
-  intro x
-  obtain ⟨U,hx,s,hs⟩ := exists_isFreeTuple (E := E) x
-  exact ⟨U,hx,_,inferInstance,s,hs⟩
+theorem isCoherent : IsCoherent (cotangent E X) :=
+  (hasLocalFrames E X).isCoherent (isCoherent_structureSheaf E X)
 
 /-- On a compact complex manifold, all holomorphic one-forms form a
 finite-dimensional space, without imposing closedness. -/

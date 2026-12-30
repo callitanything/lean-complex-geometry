@@ -35,23 +35,6 @@ abbrev DualSheaf : SheafOfModules.{0} (coordinateAtlas E M e).scalarSheaf :=
       (InternalHom.dual (changeBase E M e L.moduleSheaf))).obj
       (Tangent.omega (ComplexGeometry.ANNSComparison.pure E M e) n)
 
-def throughIso (F : SheafOfModules.{0} (coordinateAtlas E M e).scalarSheaf)
-    (i : F ≅ changeBase E M e N) (q : ℕ) :
-    let _ := scalarModule F (coordinateAtlas E M e).object.scalar q
-    (Underlying.D (coordinateAtlas E M e).scalarSheaf q).obj F ≃ₗ[ℂ] moduleCohomology N q := by
-  let _ := scalarModule F (coordinateAtlas E M e).object.scalar q
-  let _ := scalarModule (changeBase E M e N) (coordinateAtlas E M e).object.scalar q
-  let f := ((Underlying.D (coordinateAtlas E M e).scalarSheaf q).mapIso i).toLinearEquiv
-  let u : (Underlying.D (coordinateAtlas E M e).scalarSheaf q).obj F ≃ₗ[ℂ]
-      (Underlying.D (coordinateAtlas E M e).scalarSheaf q).obj (changeBase E M e N) :=
-    { toFun := fun x ↦ f x
-      map_add' := fun x y ↦ map_add f x y
-      map_smul' := fun c x ↦ f.map_smul ((coordinateAtlas E M e).object.scalar c) x
-      invFun := fun y ↦ f.symm y
-      left_inv := fun x ↦ f.symm_apply_apply x
-      right_inv := fun y ↦ f.apply_symm_apply y }
-  exact u.trans (derivedEquiv E M e N q)
-
 /-- Transport the cohomology of the dual coefficients to the line of canonical-valued maps. -/
 def dualComparison (q : ℕ) :
     let _ := scalarModule (DualSheaf E M e L) (coordinateAtlas E M e).object.scalar q
