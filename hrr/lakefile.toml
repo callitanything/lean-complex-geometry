@@ -1,5 +1,6 @@
 name = "complex_geometry_hrr"
 defaultTargets = ["AtiyahSinger"]
+packagesDir = "../.lake/packages"
 
 [[require]]
 name = "complex_geometry"
@@ -11,4 +12,9 @@ globs = ["AtiyahSinger.+"]
 srcDir = "vendor"
 leanOptions = {relaxedAutoImplicit = false, maxSynthPendingDepth = 3, pp.unicode.fun = true}
 # Keep concurrent proofs in large modules within the same memory budget.
+weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "ComplexGeometryHRR"
+leanOptions = {autoImplicit = false, warningAsError = true}
 weakLeanArgs = ["-j1"]

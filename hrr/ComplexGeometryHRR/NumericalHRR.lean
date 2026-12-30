@@ -1,0 +1,55 @@
+module
+
+public import ComplexGeometryHRR.SheafCharacteristicNumber
+
+@[expose] public section
+
+/-! Numerical HRR with a sheaf and its local rank as the only bundle data. -/
+
+noncomputable section
+open CategoryTheory Module
+open scoped ContDiff Manifold
+namespace ComplexGeometry
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X]
+  (N : SheafOfModules.{0} (holomorphicStructureSheaf E X))
+  {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r)
+
+/-- Integral of the top component of the Chern character of the bundle
+represented by the locally free sheaf times the Todd class of the holomorphic tangent bundle. The
+orientation uses real and imaginary parts in consecutive pairs. -/
+def chernCharacterToddNumber : ℚ :=
+  IndexInterop.sheafCharacteristicNumber E X
+    (ContinuousLinearEquiv.ofFinrankEq (by simp) : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ)) N hf
+
+/-- Every choice of complex coordinates gives this same characteristic number. -/
+theorem chernCharacterToddNumber_eq_in_coordinates {n : ℕ}
+    (e : E ≃L[ℂ] (Fin n → ℂ)) :
+    chernCharacterToddNumber N hf = IndexInterop.sheafCharacteristicNumber E X e N hf :=
+  IndexInterop.sheafCharacteristicNumber_independent E X _ N hf e hf
+
+/-- Hirzebruch–Riemann–Roch for the sheaf of sections of a holomorphic
+bundle of fixed finite rank on a compact Hausdorff complex manifold. -/
+theorem hirzebruchRiemannRoch :
+    (moduleEulerChar N : ℚ) = chernCharacterToddNumber N hf :=
+  IndexInterop.euler_eq_sheafCharacteristicNumber E X
+    (ContinuousLinearEquiv.ofFinrankEq (by simp) : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ)) N hf
+
+theorem chernCharacterToddNumber_eq_of_iso
+    {P : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {s : ℕ}
+    (hp : HolomorphicModule.HasLocalFrames P s) (i : N ≅ P) :
+    chernCharacterToddNumber N hf = chernCharacterToddNumber P hp := by
+  rw [← hirzebruchRiemannRoch, ← hirzebruchRiemannRoch, moduleEulerChar_eq_of_iso i]
+
+/-- The same number with the full range of contributing cohomology groups explicit. -/
+theorem hirzebruchRiemannRoch_sum :
+    ((∑ q ∈ Finset.range (finrank ℂ E + 1),
+      (-1 : ℤ) ^ q * finrank ℂ (moduleCohomology N q) : ℤ) : ℚ) =
+        chernCharacterToddNumber N hf := by
+  let e : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
+  rw [← hirzebruchRiemannRoch, moduleEulerChar_eq_sum (n := finrank ℂ E + 1)
+    (fun _ hq ↦ ANNSComparison.subsingleton_cohomology E X e N hf hq)]
+
+end ComplexGeometry

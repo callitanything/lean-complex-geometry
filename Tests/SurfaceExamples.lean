@@ -12593,6 +12593,152 @@ example {n r : ℕ} (G B : ANNS.ChapterIII.OneOne.Mat n)
 
 end
 
+section ParitySectionSymbolTests
+
+open ANNS.ChapterIII.ComplexGeometry ANNS.ChapterIII.ComplexTangent
+open ANNS.ChapterIII.ComplexGeometry.HolBundle
+open ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation
+open ANNS.ChapterIII.Bidegree ANNS.ChapterIII.OneOne
+open ANNS.ChapterIII.Bidegree.WithFrame.Connection
+open ComplexGeometry.DolCoordinates ComplexGeometry.DolParityCoordinates
+open scoped Classical
+
+variable {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+  {n r : ℕ} {A : Atlas X} {V : X → Type}
+  [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [TopologicalSpace (Bundle.TotalSpace (H r) V)]
+  {P : HolBundle.Presentation A V r} {b : A.Pure n}
+  (g : Fundamental.Metric b) (h : P.Metric)
+  {f : X → ℝ} (hf : P.SmoothOn ⊤ (Complex.ofReal ∘ f))
+  {Fe Fo : Type} [NormedAddCommGroup Fe] [NormedSpace ℂ Fe]
+  [NormedAddCommGroup Fo] [NormedSpace ℂ Fo]
+  (ee : Fe ≃L[ℂ] Model n r 0) (eo : Fo ≃L[ℂ] Model n r 1)
+  (s : smoothSections b P 0 (degree 0) ee) (x : X) (B : Mat n)
+  (e : pull (((fixedDisplay b P x).baseMetric g).m ((fixedDisplay b P x).e x)) B = 1)
+
+example (hzero : f x = 0) :
+    let G := ((fixedDisplay b P x).baseMetric g).m ((fixedDisplay b P x).e x)
+    let ξ := ANNS.ChapterIII.Bidegree.FiberHodge.dualSide .anti B (f ∘ (fixedDisplay b P x).e.symm) ((fixedDisplay b P x).e x)
+    (normalParityCoordinates (by decide : 1 < 2) G B e
+      (eo ((sectionOperator b P g h 0 ee eo
+        (DolFirstJet.scalarSection (b := b) P 0 ee hf s)).val x))).val =
+    DolbeaultSymbol.parityOperator ξ
+      (normalParityCoordinates (by decide : 0 < 2) G B e (ee (s.val x))).val := by
+  simpa only [hzero, Complex.ofReal_zero, zero_smul, sub_zero] using
+    DolParitySymbol.section_operator_normal_commutator g h hf ee eo s x B e
+
+example (hone : f x = 1) :
+    let G := ((fixedDisplay b P x).baseMetric g).m ((fixedDisplay b P x).e x)
+    let ξ := ANNS.ChapterIII.Bidegree.FiberHodge.dualSide .anti B (f ∘ (fixedDisplay b P x).e.symm) ((fixedDisplay b P x).e x)
+    (normalParityCoordinates (by decide : 1 < 2) G B e
+      (eo ((sectionOperator b P g h 0 ee eo
+        (DolFirstJet.scalarSection (b := b) P 0 ee hf s)).val x))).val -
+      (normalParityCoordinates (by decide : 1 < 2) G B e
+        (eo ((sectionOperator b P g h 0 ee eo s).val x))).val =
+    DolbeaultSymbol.parityOperator ξ
+      (normalParityCoordinates (by decide : 0 < 2) G B e (ee (s.val x))).val := by
+  simpa only [hone, Complex.ofReal_one, one_smul] using
+    DolParitySymbol.section_operator_normal_commutator g h hf ee eo s x B e
+
+example (hne : fderiv ℝ (f ∘ (fixedDisplay b P x).e.symm)
+    ((fixedDisplay b P x).e x) ≠ 0) (hzero : f x = 0) :
+    ∃ T : Fe ≃ₗ[ℂ] Fo, ∀ t : smoothSections b P 0 (degree 0) ee,
+      (sectionOperator b P g h 0 ee eo
+        (DolFirstJet.scalarSection (b := b) P 0 ee hf t)).val x = T (t.val x) := by
+  obtain ⟨T, hT⟩ := DolParitySymbol.exists_section_commutator_equiv g h hf ee eo x hne
+  refine ⟨T, ?_⟩
+  intro t
+  simpa only [hzero, Complex.ofReal_zero, zero_smul, sub_zero] using hT t
+
+end ParitySectionSymbolTests
+
+section ColumnTransitionTests
+
+open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ANNS.ChapterIII.ComplexTangent
+open ANNS.ChapterIII.ComplexGeometry.HolBundle
+open ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation
+open ANNS.ChapterIII.Bidegree ANNS.ChapterIII.OneOne
+open ComplexGeometry.DolCoordinates ComplexGeometry.DolParityCoordinates
+open scoped Classical
+
+example {n m k r s t : ℕ} (C : Matrix (Fin s) (Fin r) ℂ)
+    (D : Matrix (Fin t) (Fin s) ℂ) (J : Matrix (Fin n) (Fin m) ℂ)
+    (K : Matrix (Fin m) (Fin k) ℂ) (v : Fin r → Alg n) :
+    DolParityTransition.columnPull D K (DolParityTransition.columnPull C J v) =
+      DolParityTransition.columnPull (D * C) (J * K) v :=
+  DolParityTransition.columnPull_comp C D J K v
+
+example (v : Fin 0 → Alg 0) :
+    DolParityTransition.columnPull (1 : Matrix (Fin 0) (Fin 0) ℂ) (1 : Mat 0) v = v :=
+  DolParityTransition.columnPull_one v
+
+variable {X : Type} [TopologicalSpace X] {n r : ℕ} {A : Atlas X}
+  {V : X → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [TopologicalSpace (Bundle.TotalSpace (H r) V)]
+  {P : HolBundle.Presentation A V r} (b : A.Pure n)
+
+example {δ : ℕ} (hδ : δ < 2) (i j x : X)
+    (hi : x ∈ (fixedDisplay b P i).base) (hj : x ∈ (fixedDisplay b P j).base)
+    (w : Model n r δ) :
+    parityCoordinates hδ (productTransition b P 0 (degree δ) i j x w) =
+      DolParityTransition.fixedDisplayParityEquiv b i j x hi hj δ (parityCoordinates hδ w) :=
+  DolParityTransition.parityCoordinates_transition_equiv b hδ i j x hi hj w
+
+end ColumnTransitionTests
+
+section MetricTransitionTests
+
+open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ANNS.ChapterIII.ComplexTangent
+open ANNS.ChapterIII.ComplexGeometry.HolBundle
+open ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation
+open ANNS.ChapterIII.Bidegree ANNS.ChapterIII.Bidegree.FiberHodge
+open ANNS.ChapterIII.OneOne
+open ComplexGeometry.DolCoordinates ComplexGeometry.DolParityCoordinates
+open ComplexGeometry.DolParityTransition Complex
+open scoped Classical ComplexConjugate Matrix ComplexOrder
+
+-- A nonunitary tangent change requires the pulled-back metric.
+example {r s : ℕ} (C : Matrix (Fin s) (Fin r) ℂ) (α β : H 1) (v : Fin r → Alg 1) :
+    let J : Mat 1 := (2 : ℂ) • 1
+    columnPull C J (fun j ↦ metricSymbol 1 α β (v j)) =
+      fun i ↦ metricSymbol (pull 1 J) (α ᵥ* J) (conj ((conj β) ᵥ* J)) (columnPull C J v i) := by
+  dsimp only
+  apply columnPull_metricSymbol
+  · exact Matrix.PosDef.one
+  · norm_num [Matrix.det_smul]
+
+
+-- Dimension zero and coefficient rank zero remain admissible.
+example (α β : H 0) (v : Fin 0 → Alg 0) :
+    columnPull (1 : Mat 0) (1 : Mat 0) (fun j ↦ metricSymbol 1 α β (v j)) =
+      fun i ↦ metricSymbol (pull (1 : Mat 0) 1) (α ᵥ* (1 : Mat 0))
+        (conj ((conj β) ᵥ* (1 : Mat 0))) (columnPull (1 : Mat 0) 1 v i) := by
+  exact columnPull_metricSymbol 1 1 1 Matrix.PosDef.one (by simp) α β v
+
+variable {X : Type} [TopologicalSpace X] {n r : ℕ} {A : Atlas X}
+  {V : X → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [TopologicalSpace (Bundle.TotalSpace (H r) V)]
+  {P : HolBundle.Presentation A V r} (b : A.Pure n)
+  (g : Fundamental.Metric b) (i j x : X)
+  (hi : x ∈ (fixedDisplay b P i).base) (hj : x ∈ (fixedDisplay b P j).base)
+
+example (δ : ℕ) (w : Model n r δ) :
+    (fixedParityTransitionEquiv b δ i j x hi hj).symm
+      (fixedParityTransitionEquiv b δ i j x hi hj w) = w :=
+  (fixedParityTransitionEquiv b δ i j x hi hj).symm_apply_apply w
+
+example (ξ : H n →L[ℝ] ℝ) (v : Fin r → Alg n) :
+    let a := fixedDisplay b P i
+    let d := fixedDisplay b P j
+    displayColumnPull a d x (fun k ↦ metricSymbol ((d.baseMetric g).m (d.e x))
+      (dualSide .hol 1 ξ (d.e x)) (dualSide .anti 1 ξ (d.e x)) (v k)) =
+      fun k ↦ metricSymbol ((a.baseMetric g).m (a.e x))
+        (dualSide .hol 1 (ξ ∘ a.coords d) (a.e x))
+        (dualSide .anti 1 (ξ ∘ a.coords d) (a.e x)) (displayColumnPull a d x v k) :=
+  fixedDisplay_realCovectorSymbol_change b g i j x hi hj ξ v
+
+end MetricTransitionTests
+
 section EllipticFibreIntersectionTests
 
 open LineCocycle

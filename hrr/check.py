@@ -1,10 +1,11 @@
-"""Build and check the optional index package with its own Lake workspace."""
+"""Build and check the optional index and Riemann–Roch libraries in their Lake workspace."""
 
 import argparse
 import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import tomllib
@@ -52,6 +53,12 @@ def inventory():
     config = tomllib.loads((ROOT / "lakefile.toml").read_text())
     if config["require"] != [{"name": "complex_geometry", "path": ".."}]:
         raise ValueError("Expected the core at the repository root")
+    expected_dir = "../.lake/packages"
+    if config.get("packagesDir") != expected_dir or local.get("packagesDir") != expected_dir:
+        raise ValueError("The optional package must share the pinned core dependencies")
+    if ([lib["name"] for lib in config["lean_lib"]] != ["AtiyahSinger", "ComplexGeometryHRR"]
+            or config["defaultTargets"] != ["AtiyahSinger"]):
+        raise ValueError("Unexpected optional Lake libraries or default targets")
     parent, = [p for p in local["packages"] if not p["inherited"]]
     if (parent["name"] != "complex_geometry" or parent["type"] != "path" or parent["dir"] != ".."
             or sorted([p for p in local["packages"] if p["inherited"]], key=lambda p: p["name"])
@@ -78,7 +85,8 @@ def run(*args, audit=False):
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc:
         for line in proc.stdout:
             log.append(line)
-            if not audit and ("Built AtiyahSinger." in line or line.startswith("error:")):
+            if not audit and ("Built AtiyahSinger." in line or "Built ComplexGeometryHRR" in line
+                              or line.startswith("error:")):
                 print(line, end="", flush=True)
         status = proc.wait()
     output = "".join(log)
@@ -89,15 +97,15 @@ def run(*args, audit=False):
     if warnings:
         print(f"Lake emitted {warnings} warnings, including replayed diagnostics")
     if audit and warnings:
-        raise ValueError("Unexpected diagnostics in the index test")
+        raise ValueError("Unexpected diagnostics in the optional axiom check")
     return output
 
 
-def audit_modules(modules, report):
+def audit_modules(modules, report, test_name="Index"):
     checked = re.findall(r"^checked-module (\S+) (\d+)$", report, re.M)
     if sorted(name for name, _ in checked) != sorted(modules):
-        raise ValueError("Compiled modules differ from the vendored sources")
-    test = (ROOT / "Tests/Index.lean").read_text(encoding="utf-8")
+        raise ValueError("Compiled modules differ from the expected source inventory")
+    test = (ROOT / f"Tests/{test_name}.lean").read_text(encoding="utf-8")
     requested = re.findall(r"^#print axioms (\S+)$", test, re.M)
     reports = re.findall(
         r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", report)
@@ -112,22 +120,82 @@ def audit_modules(modules, report):
     print(f"Checked {len(checked)} modules, {total} declarations and {len(reports)} named reports")
 
 
+def hrr_inventory():
+    """Check the project library and recover the exact core inventory beside it."""
+    core = runpy.run_path(str(ROOT.parent / "check.py"))
+    core_modules, mathlib = core["inventory"]()
+    paths = sorted((ROOT / "ComplexGeometryHRR").rglob("*.lean"))
+    paths.append(ROOT / "ComplexGeometryHRR.lean")
+    tests = {p.relative_to(ROOT).as_posix() for p in (ROOT / "Tests").rglob("*.lean")}
+    if tests != {"Tests/Index.lean", "Tests/HRR.lean"}:
+        raise ValueError("Unexpected optional test inventory")
+    names, deps = set(), set(mathlib)
+    for path in [*paths, ROOT / "Tests/HRR.lean"]:
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Expected a regular Lean file at {path}")
+        source = path.read_text(encoding="utf-8")
+        if core["PROHIBITED"].search(source):
+            raise ValueError(f"Unchecked declaration in {path}")
+        if re.search(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+all\s+", source, re.M):
+            raise ValueError(f"Private import in {path}")
+        if any(name.split(".", 1)[0] == "Tests" for name in core["IMPORT"].findall(source)):
+            raise ValueError(f"Test dependency in {path}")
+        deps.update(MATHLIB.findall(source))
+        if path in paths:
+            name = ".".join(path.relative_to(ROOT).with_suffix("").parts)
+            if name in names:
+                raise ValueError(f"Duplicate HRR module {name}")
+            names.add(name)
+    return core_modules | names, sorted(deps)
+
+
+def reuse_index():
+    """Exit code 3 is the pinned Lake's request for a build."""
+    print("Checking whether the restored index package is current", flush=True)
+    probe = subprocess.run(["lake", "build", "--no-build", "AtiyahSinger"], cwd=ROOT,
+                           env={"LEAN_NUM_THREADS": "3", **os.environ},
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if probe.returncode == 3:
+        print("Lake requires an index build")
+        return False
+    if probe.returncode:
+        print(probe.stdout, file=sys.stderr)
+        raise SystemExit(probe.returncode)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", action="store_true", help="fetch Mathlib cache entries")
-    parser.add_argument("--part", type=int, choices=PARTS,
-                        help="run one CI job (1 or 2 builds a prefix, 3 completes and audits)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--part", type=int, choices=PARTS,
+                      help="build one index stage; the last stage also checks HRR")
+    mode.add_argument("--if-ready", type=Path, metavar="MARKER",
+                      help="skip a stale index, create MARKER only after both checks pass")
     args = parser.parse_args()
-    modules, mathlib = inventory()
+    if args.if_ready and args.if_ready.exists():
+        raise ValueError("Expected a fresh verification marker")
+    index, mathlib = inventory()
+    if args.part in {None, 3}:
+        project, deps = hrr_inventory()
+        mathlib = sorted(set(mathlib) | set(deps))
     if args.cache:
         run("exe", "cache", "get", *mathlib)
-    for part in ([args.part] if args.part else PARTS):
-        for targets in PARTS[part]:
-            run("build", *targets)
+    if args.if_ready:
+        if not reuse_index():
+            return
+    else:
+        for part in ([args.part] if args.part else PARTS):
+            for targets in PARTS[part]:
+                run("build", *targets)
     if args.part in {None, 3}:
-        result = run("env", "lean", "-DwarningAsError=true", "-DautoImplicit=false",
-                     "Tests/Index.lean", audit=True)
-        audit_modules(modules, result)
+        audit = ("env", "lean", "-DwarningAsError=true", "-DautoImplicit=false")
+        audit_modules(index, run(*audit, "Tests/Index.lean", audit=True))
+        run("build", "ComplexGeometryHRR", "+ComplexGeometryHRR.LineExamples",
+            "+ComplexGeometryHRR.NumericalHRRExamples", "+ComplexGeometry", "+ANNS.ChapterI.MonoUniversal")
+        audit_modules(project | index, run(*audit, "Tests/HRR.lean", audit=True), "HRR")
+        if args.if_ready:
+            args.if_ready.touch(exist_ok=False)
 
 
 if __name__ == "__main__":

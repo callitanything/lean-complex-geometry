@@ -15668,6 +15668,69 @@ run_cmd do
 #print axioms ComplexGeometry.DolParityCoordinates.parityBack
 #print axioms ComplexGeometry.DolParityCoordinates.normalParityCoordinates
 
+-- Parity-coordinate formula for the actual section commutator.
+#print axioms ComplexGeometry.DolParitySymbol.vector_eval_column
+#print axioms ComplexGeometry.DolParitySymbol.sum_positive_commutator
+#print axioms ComplexGeometry.DolParitySymbol.forms_section_normal_coordinates
+#print axioms ComplexGeometry.DolParitySymbol.zero_commutator_full
+#print axioms ComplexGeometry.DolParitySymbol.column_add
+#print axioms ComplexGeometry.DolParitySymbol.finite_operator_value_sum
+#print axioms ComplexGeometry.DolParitySymbol.sum_all_commutator
+#print axioms ComplexGeometry.DolParitySymbol.finite_form_normal_commutator
+#print axioms ComplexGeometry.DolParitySymbol.section_operator_normal_commutator
+
+-- Invertibility of the actual section commutator.
+#print axioms ComplexGeometry.DolParitySymbol.exists_section_commutator_equiv
+
+-- Simultaneous coefficient and exterior transitions.
+#print axioms ComplexGeometry.DolParityTransition.columnPull
+#print axioms ComplexGeometry.DolParityTransition.columnPull_typed
+#print axioms ComplexGeometry.DolParityTransition.columnPull_parity
+#print axioms ComplexGeometry.DolParityTransition.columnPull_comp
+#print axioms ComplexGeometry.DolParityTransition.columnPull_one
+#print axioms ComplexGeometry.DolParityTransition.columnPull_oneCoeff
+#print axioms ComplexGeometry.DolParityTransition.columnPullEquiv
+#print axioms ComplexGeometry.DolParityTransition.parityColumnEquiv
+#print axioms ComplexGeometry.DolParityTransition.displayCoefficientMatrix
+#print axioms ComplexGeometry.DolParityTransition.displayJacobian
+#print axioms ComplexGeometry.DolParityTransition.displayCoefficientMatrix_self
+#print axioms ComplexGeometry.DolParityTransition.displayCoefficientMatrix_comp
+#print axioms ComplexGeometry.DolParityTransition.displayCoefficientMatrix_isUnit
+#print axioms ComplexGeometry.DolParityTransition.displayJacobian_self
+#print axioms ComplexGeometry.DolParityTransition.displayJacobian_comp
+#print axioms ComplexGeometry.DolParityTransition.displayColumnPull
+#print axioms ComplexGeometry.DolParityTransition.displayColumnPull_self
+#print axioms ComplexGeometry.DolParityTransition.displayColumnPull_comp
+#print axioms ComplexGeometry.DolParityTransition.vector_transition
+#print axioms ComplexGeometry.DolParityTransition.fixedDisplayJacobian_isUnit
+#print axioms ComplexGeometry.DolParityTransition.parityCoordinates_transition
+#print axioms ComplexGeometry.DolParityTransition.fixedDisplayParityEquiv
+#print axioms ComplexGeometry.DolParityTransition.parityCoordinates_transition_equiv
+
+-- Metric, real-covector and smooth parity transitions.
+#print axioms ComplexGeometry.DolParityTransition.symbolPlus_eq_gen
+#print axioms ComplexGeometry.DolParityTransition.back_symbolPlus_hol
+#print axioms ComplexGeometry.DolParityTransition.back_symbolPlus_anti
+#print axioms ComplexGeometry.DolParityTransition.metricAdjointSymbol
+#print axioms ComplexGeometry.DolParityTransition.back_metricAdjointSymbol
+#print axioms ComplexGeometry.DolParityTransition.metricSymbol
+#print axioms ComplexGeometry.DolParityTransition.back_metricSymbol
+#print axioms ComplexGeometry.DolParityTransition.columnPull_metricSymbol
+#print axioms ComplexGeometry.DolParityTransition.columnPull_normalFrames
+#print axioms ComplexGeometry.DolParityTransition.metricSymbol_eq_local
+#print axioms ComplexGeometry.DolParityTransition.fixedDisplay_metric_change
+#print axioms ComplexGeometry.DolParityTransition.fixedDisplay_metricSymbol_change
+#print axioms ComplexGeometry.DolParityTransition.normalParityCoordinates_transition
+#print axioms ComplexGeometry.DolParityTransition.dualSide_comp
+#print axioms ComplexGeometry.DolParityTransition.dualSide_hol_matrix
+#print axioms ComplexGeometry.DolParityTransition.dualSide_anti_matrix
+#print axioms ComplexGeometry.DolParityTransition.realCovector_columnPull
+#print axioms ComplexGeometry.DolParityTransition.realCovector_columnPull_linear
+#print axioms ComplexGeometry.DolParityTransition.fixedDisplay_realCovectorSymbol_change
+#print axioms ComplexGeometry.DolParityTransition.fixedParityTransitionEquiv
+#print axioms ComplexGeometry.DolParityTransition.parityTransition_smooth_both
+#print axioms ComplexGeometry.DolParityTransition.fixedParityTransitionEquiv_parity
+
 -- Intersections and local configurations of elliptic fibre components.
 #print axioms ComplexGeometry.IsEllipticFibration.component_intersection_le_two
 #print axioms ComplexGeometry.IsEllipticFibration.component_intersection_eq_two

@@ -1,15 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.Numbers
+public import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
 # Restrictions in the dimension, first Betti number and order columns
 -/
 
 @[expose] public noncomputable section
-
-open Function Filter Set TopologicalSpace IsManifold
-open scoped ContDiff Manifold Topology
 
 namespace ComplexGeometry.SurfaceClass
 

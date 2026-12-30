@@ -116,3 +116,28 @@ archive=$(mktemp)
 curl -fLsS "https://codeload.github.com/alpha-squared-labs/Lean-Atiyah-Singer/tar.gz/$rev" -o "$archive"
 python3 -I hrr/scripts/sources.py "$archive"
 ~~~
+
+### Adaptations in the Riemann–Roch proofs
+
+The following [proofs](../hrr/ComplexGeometryHRR) adapt portions of Lean-Atiyah-Singer at the same revision, under the same [Apache 2.0 license](../hrr/vendor/LICENSE). The headers record the changes. The right column gives paths under `AtiyahSinger/` in the upstream archive, omitting `.lean`. The archive includes sources outside the compiled selection.
+
+| Local module | Upstream source |
+|---|---|
+| [`ChartCycle`](../hrr/ComplexGeometryHRR/ChartCycle.lean) | `Geometry/TangentHomologicalOrientation` |
+| [`CocycleCharacter`](../hrr/ComplexGeometryHRR/CocycleCharacter.lean) | `Topology/ComplexLineThomDefect` |
+| [`ConstantTensorIso`](../hrr/ComplexGeometryHRR/ConstantTensorIso.lean), [`FiniteTensorContinuity`](../hrr/ComplexGeometryHRR/FiniteTensorContinuity.lean) | `Topology/TrivialSupportProduct` |
+| [`EvenReindex`](../hrr/ComplexGeometryHRR/EvenReindex.lean) | `Analysis/BaseCohomologicalIndexTheorem` |
+| [`FirstJetOperator`](../hrr/ComplexGeometryHRR/FirstJetOperator.lean), [`ScalarSymbol`](../hrr/ComplexGeometryHRR/ScalarSymbol.lean) | `Analysis/GlobalDifferentialOperator` |
+| [`FlagReverse`](../hrr/ComplexGeometryHRR/FlagReverse.lean), [`ThomProduct`](../hrr/ComplexGeometryHRR/ThomProduct.lean) | `Topology/ComplexThomCharacter` |
+| [`GlobalFirst`](../hrr/ComplexGeometryHRR/GlobalFirst.lean) | `Topology/ChernCharacterNormalization` |
+| [`IntrinsicBase`](../hrr/ComplexGeometryHRR/IntrinsicBase.lean) | `Analysis/BaseCohomologicalIndexTheorem`, `Analysis/DifferentialIndexTheorem` |
+| [`MetricCliffordNatural`](../hrr/ComplexGeometryHRR/MetricCliffordNatural.lean) | `Topology/ThomNaturality` |
+| [`RealIntegral`](../hrr/ComplexGeometryHRR/RealIntegral.lean) | `Geometry/SpinDiracCharacteristic`, `Topology/RealThomIntegralNaturality`, `Topology/ComplexCohomologyThomNaturality` |
+| [`SplitReverse`](../hrr/ComplexGeometryHRR/SplitReverse.lean) | `Topology/SplitThomCharacteristicIdentity` |
+| [`SymbolPhase`](../hrr/ComplexGeometryHRR/SymbolPhase.lean) | `Topology/SupportTripleTransport` |
+| [`TangentPullback`](../hrr/ComplexGeometryHRR/TangentPullback.lean) | `Topology/CompactSupportCharacterNaturality`, `Geometry/TangentCharacteristicClasses` |
+| [`ToddSeries`](../hrr/ComplexGeometryHRR/ToddSeries.lean) | `Topology/TangentNormalTodd` |
+
+[`InterleavedMetric`](../hrr/ComplexGeometryHRR/InterleavedMetric.lean) adapts `ANNS/ChapterIII/HermitianRiemannianMetric.lean` and `RiemannianPointFrame.lean` at [`113fc6c5`](https://github.com/takayuki-koike-math/anns-lean/tree/113fc6c5c06e11cce6272a2432dfe3c3284423e9) to paired coordinates ([license](LICENSE-ANNS)). [`LineModel`](../hrr/ComplexGeometryHRR/LineModel.lean) specializes `totalSpaceModelFiberHomeomorph` from [Tau Ceti](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Topology/FiberBundle/ModelFiber.lean) ([license](LICENSE-TauCeti)).
+
+These adaptations were checked against the three upstream archives on 2026-12-31. They are maintained as source files. To reproduce the comparison, extract the listed originals at the linked revisions and compare the cited definitions with the local modules. The extraction scripts regenerate only the vendored trees.

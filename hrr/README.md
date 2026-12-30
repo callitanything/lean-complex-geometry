@@ -1,6 +1,6 @@
-# The cohomological index theorem
+# Hirzebruch–Riemann–Roch and the index theorem
 
-This optional Lean package supplies the global Atiyah–Singer index theorem used in the study of complex geometry. The [core package](../README.md) has no dependency on this package. A Git checkout contains the sources for both. Importing `ComplexGeometry` alone does not compile the index library.
+This optional Lean package proves [Hirzebruch–Riemann–Roch and Noether's formula](../MainTheorems.md#hirzebruchriemannroch-and-noethers-formula) using the global Atiyah–Singer index theorem. It depends on the [core](../README.md). Importing `ComplexGeometry` alone does not compile the index library.
 
 ## Use the theorem
 
@@ -17,6 +17,29 @@ subDir = "hrr"
 Match [Lean](lean-toolchain) and the [Mathlib pin](../lakefile.toml). Run `lake update complex_geometry_hrr` and `lake exe cache get` in the downstream project, then build the module that uses the theorem. Avoid a second copy of `AtiyahSinger` on the Lean search path.
 
 ~~~lean
+import ComplexGeometryHRR
+
+#check ComplexGeometry.hirzebruchRiemannRoch
+#check ComplexGeometry.hirzebruchRiemannRoch_sum
+#check ComplexGeometry.noether_formula
+#check ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour
+#check ComplexGeometry.IsEnriquesSurface.secondBetti_eq_ten
+~~~
+
+For Riemann–Roch alone, use `import ComplexGeometryHRR.NumericalHRR`. This narrower import avoids the surface formulas.
+
+### Inputs and conventions
+
+For [numerical Riemann–Roch](ComplexGeometryHRR/NumericalHRR.lean) supply an $\mathcal O_X$-module `N` and a proof of `HolomorphicModule.HasLocalFrames N r`. The model and manifold live in `Type` and the sheaf in `SheafOfModules.{0}`. The rank `r` is fixed across components. Rank zero and dimension zero are allowed. [Examples](ComplexGeometryHRR/NumericalHRRExamples.lean) also cover additivity in short exact sequences. The [hyperplane line test](Tests/HRR.lean) obtains $2$ on the Riemann sphere by comparing with the curve formula.
+
+The [characteristic number](ComplexGeometryHRR/SheafCharacteristicNumber.lean) uses the bundle recovered from the local frames. A [comparison](ComplexGeometryHRR/ActualBundleHRR.lean) identifies the coefficient class for a given holomorphic bundle presentation. The proof uses the index of the Dolbeault operator with its formal adjoint.
+
+- The [complex orientation](ComplexGeometryHRR/HolomorphicOrientation.lean) uses [consecutive real and imaginary parts](ComplexGeometryHRR/InterleavedBasis.lean). In dimension two the [comparison with the core](ComplexGeometryHRR/SurfaceOrientationComparison.lean) identifies the fundamental classes and the integral of two first Chern classes with the surface intersection number.
+- On a complex line the Thom class evaluates to $+1$ on the [positive triangle](vendor/AtiyahSinger/Topology/ComplexOrientationClass.lean) with vertices $-1-i,1,i$. For a line cocycle `L`, [`index_chern_euler` and `index_chern_lift`](ComplexGeometryHRR/LineConvention.lean) compare conventions. The index library's first Chern class is `-L.eulerClass` and, under the stated topological hypotheses, `L.firstChernLift`.
+
+### The index theorem alone
+
+~~~lean
 import AtiyahSinger.Analysis.BaseCohomologicalIndexTheorem
 
 #check AtiyahSinger.DifferentialOperator.index_eq_base_characteristic_number
@@ -25,7 +48,7 @@ import AtiyahSinger.Analysis.BaseCohomologicalIndexTheorem
 
 The [differential operator theorem](vendor/AtiyahSinger/Analysis/BaseCohomologicalIndexTheorem.lean) identifies the analytic index of an elliptic differential operator with a rational characteristic number on the base. It uses the operator's principal symbol. The hypotheses include a compact smooth manifold without boundary, a homological orientation, smooth complex bundles, a smooth tangent metric, a continuous Hermitian metric on the complexified tangent bundle, a smooth positive measure and a quantization presentation. The orientation is used both in fiber integration and in the integral on the base. The sign is $(-1)^{n(n+1)/2}$ in real dimension $n$. The [four-dimensional example](Tests/Index.lean) specializes the formula and checks the positive sign.
 
-The atlas theorem takes a smooth homogeneous representative of the principal symbol off zero, an identification with the principal symbol class and a proof of ellipticity. The [exterior Thom class](vendor/AtiyahSinger/Topology/ExteriorParityThomClass.lean) is also available. Applying the index theorem to the Dolbeault complex, identifying its symbol class and deriving Hirzebruch–Riemann–Roch and Noether's formula remain open tasks here.
+The atlas theorem takes a smooth homogeneous representative of the principal symbol off zero, an identification with the principal symbol class and a proof of ellipticity. The [exterior Thom class](vendor/AtiyahSinger/Topology/ExteriorParityThomClass.lean) is also available.
 
 ## Check the package
 
@@ -37,6 +60,8 @@ python3 -I hrr/check.py --cache
 
 Only Mathlib has a downloadable cache in this command. The initial index build can take several hours. A subsequent `python3 -I hrr/check.py` reuses Lake's local build. The script groups the larger targets to keep independent, memory-intensive proofs apart. It defaults to three Lake workers. The library sets one Lean thread per module to control peak memory. Set `LEAN_NUM_THREADS=1` before the command to build one module at a time.
 
-The check verifies the source inventory and the inherited dependency pins, builds the library and runs [the example and axiom checks](Tests/Index.lean). It matches the loaded modules to the vendored filenames and checks every declaration in those modules against the permitted axioms `propext`, `Classical.choice` and `Quot.sound`. The intermediate builds `--part 1` and `--part 2` let [CI](../.github/workflows/check.yml) carry the build between jobs. Only the final job runs the full check. A change to a core proof alone does not run the optional jobs.
+The script checks the inherited pins and source inventory, then runs the [index](Tests/Index.lean) and [combined](Tests/HRR.lean) axiom checks. They match the loaded modules against the sources and check each declaration's transitive axioms against `propext`, `Classical.choice` and `Quot.sound`. In `hrr/`, plain `lake build` targets the index alone. Use `lake build ComplexGeometryHRR` for the Riemann–Roch entry point.
+
+[CI](../.github/workflows/check.yml) checks both packages on code changes. It first tries the restored index when time permits. If the index needs rebuilding, three jobs share the work and the last job checks both libraries against the current core.
 
 See [source, license and reproduction instructions](../vendor/README.md#the-global-index-theorem) for the exact upstream revision and local changes.
