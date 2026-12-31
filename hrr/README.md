@@ -65,6 +65,20 @@ import ComplexGeometryHRR
 #check IndexInterop.sheafChern_eq_of_coordinates
 ~~~
 
+### Chern forms of a connection
+
+[`deRhamSingular_connectionChernForm`](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) states $[c_k(\nabla)]=c_k(E)$ for a smooth complex linear connection on a smooth complex vector bundle over a compact manifold. The [guide](../MainTheorems.md#chern-forms-of-a-connection) gives the definitions. The model space of the manifold is any finite-dimensional real vector space. The bundle is given by the classes of Mathlib, with model fiber `EuclideanSpace ℂ (Fin r)`, and the [definition of the forms](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) allows any finite-dimensional model fiber with a Hermitian inner product. For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWeil/LineClass.lean) gives the periods of the curvature form of a metric. The norms and the real bundle structure on the fibers of a line bundle are scoped instances, so use `open scoped IndexInterop.ChernWeil`.
+
+~~~lean
+import ComplexGeometryHRR
+
+#check IndexInterop.ChernWeil.connectionChernForm
+#check IndexInterop.ChernWeil.det_curvature_eq_connectionChernForm
+#check IndexInterop.ChernWeil.deRhamSingular_connectionChernForm
+#check IndexInterop.ChernWeil.connectionChernForm_lineChernConnection
+#check IndexInterop.ChernWeil.period_weight_form
+~~~
+
 ### The index theorem alone
 
 ~~~lean
