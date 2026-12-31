@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -298,6 +298,18 @@ $$
 It follows that $\partial^2=0$, $\bar\partial^2=0$ and $\partial\bar\partial+\bar\partial\partial=0$. The wedge product of forms of types $(p,q)$ and $(p',q')$ has [type $(p+p',q+q')$](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Wedge.lean).
 
 The Dolbeault theorems above and the Serre duality theorems below describe forms by their coordinates in charts. [`formEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Global.lean) identifies the forms of type $(p,q)$ with values in the trivial line bundle, in that description, with the smooth forms of type $(p,q)$ on $X$. The identification [commutes with $\bar\partial$](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Differential.lean). At each point, the product of the coordinates of two forms corresponds to [the wedge product of their values](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Wedge.lean).
+
+### Hermitian metrics and the decomposition of forms
+
+A [Hermitian metric](ComplexGeometry/Manifold/Hermitian/Metric.lean) on a complex manifold $X$ is a smooth Riemannian metric $g$ with $g(iv,iw)=g(v,w)$. Its fundamental form is $\omega(v,w)=g(iv,w)$, and the metric is Kähler if $d\omega=0$. Conversely, a smooth real two-form that is invariant under $i$ and satisfies $\omega(v,iv)>0$ for $v\neq0$ is [the fundamental form of a Hermitian metric](ComplexGeometry/Manifold/Hermitian/OfForm.lean). No separation assumption is needed so far. In particular, if $X$ is Hausdorff, a positive curvature form of a holomorphic line bundle is the fundamental form of a Kähler metric.
+
+Let $X$ be compact and Hausdorff, and choose complex linear coordinates on its model space. A Hermitian metric [exists](ComplexGeometry/Manifold/Hermitian/Metric.lean). Write $A^{p,q}(X)$ for the smooth forms of type $(p,q)$ and $\mathcal H^{p,q}$ for the harmonic ones, the kernel of $\bar\partial\bar\partial^*+\bar\partial^*\bar\partial$. The [$L^2$ inner product](ComplexGeometry/Manifold/Hermitian/Pointwise.lean) of forms of type $(p,q)$ is the integral of their pointwise inner product for the volume $\omega^n/n!$. If $b_1,\dots,b_{2n}$ is a real orthonormal basis of a tangent space, the pointwise inner product is the sum of $\varphi(b_J)\overline{\psi(b_J)}$ over the increasing $(p+q)$-tuples $J$. The operator $\bar\partial$ has [a unique adjoint](ComplexGeometry/Manifold/Hermitian/InnerProduct.lean) $\bar\partial^*$, and [`delBar_decomposition`](ComplexGeometry/Manifold/Hermitian/Decomposition.lean) proves the orthogonal decomposition
+
+$$
+A^{p,q}(X)=\mathcal H^{p,q}\oplus\bar\partial A^{p,q-1}(X)\oplus\bar\partial^*A^{p,q+1}(X)
+$$
+
+with $\mathcal H^{p,q}$ finite-dimensional. For $q=0$ the second summand is zero. [Harmonic forms](ComplexGeometry/Manifold/Hermitian/InnerProduct.lean) are those with $\bar\partial\varphi=0$ and $\bar\partial^*\varphi=0$. For $q=0$ the second condition is absent. The metric need not be Kähler. Independence of the linear coordinates is proved only for the pointwise inner product. [`bundle_decomposition`](ComplexGeometry/Manifold/Hermitian/Bundle.lean) is the same statement for forms with values in the bundle of a locally free sheaf of fixed finite rank with a chosen metric.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 
