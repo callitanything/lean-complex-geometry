@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Classification.Table.GeneralTypeZero
 public import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
 
 /-!
-# The Euler number over a curve of positive genus without a connected fibre hypothesis
+# The Euler number over a curve of positive genus without a connected fiber hypothesis
 -/
 
 @[expose] public noncomputable section
@@ -29,7 +29,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X)
 
 include hp hs hm h in
-/-- No connectedness assumption on the fibres of the given surjection. -/
+/-- No connectedness assumption on the fibers of the given surjection. -/
 theorem IsMinimalSurface.eulerChar_eq_zero_iff_positive_genus_map (hg : 0 < curveGenus B) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     eulerChar X = 0 ↔ curveGenus B = 1 ∧
@@ -52,10 +52,10 @@ theorem IsMinimalSurface.exists_submersion_of_small_irregularity
       (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p), Surjective p ∧ IsOpenMap p ∧
       (∀ c, IsConnected (p ⁻¹' {c})) ∧ curveGenus C = 1 ∧
       (∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) ∧
-      (∀ c, 2 ≤ LineCocycle.arithmeticGenus (fibreDivisorSection hp c)) ∧
+      (∀ c, 2 ≤ LineCocycle.arithmeticGenus (fiberDivisorSection hp c)) ∧
       ∀ (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : C)
         (hr : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)),
-        2 ≤ (regularFibreAtlas e hp c hr).genus := by
+        2 ≤ (regularFiberAtlas e hp c hr).genus := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
   intro he
   rcases hm.small_irregularity_euler_alternative h hq with hx|⟨hx,hq',ha,hb,hf⟩

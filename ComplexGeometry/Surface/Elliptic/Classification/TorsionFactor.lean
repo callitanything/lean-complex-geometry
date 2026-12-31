@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.FibreTorsionGenus
+public import ComplexGeometry.Surface.Elliptic.Classification.FiberTorsionGenus
 public import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
 public import ComplexGeometry.Fibration.Stein.Factorization
 
@@ -32,10 +32,10 @@ theorem isEllipticFibration_of_canonicalOrder_pos (hc : ∀ b, IsConnected (p �
     IsEllipticFibration E p := by
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
   exact ⟨hp,hp.continuous.isProperMap,inferInstance,hc,e,
-    genus_regularFibre_eq_one_of_canonicalOrder_pos hp ho hc e⟩
+    genus_regularFiber_eq_one_of_canonicalOrder_pos hp ho hc e⟩
 
 /-- The connected factor gives an elliptic fibration even when the
-original map has disconnected fibres. -/
+original map has disconnected fibers. -/
 theorem isEllipticSurface_of_canonicalOrder_pos (hs : Surjective p) :
     IsEllipticSurface E X := by
   let := ChartedSpace.secondCountable_of_sigmaCompact E X

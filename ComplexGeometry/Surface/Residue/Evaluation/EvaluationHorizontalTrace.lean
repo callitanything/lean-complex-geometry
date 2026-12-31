@@ -27,7 +27,7 @@ variable {X E B : Type} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace
 
 variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
   (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
-  (hc : Dense {x | (fibreDivisorSection hp b).val x ≠ 0})
+  (hc : Dense {x | (fiberDivisorSection hp b).val x ≠ 0})
   [T2Space X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   (hpr : IsProperMap p)
   (e : E ≃ₗ[ℂ] ℂ × ℂ)
@@ -40,7 +40,7 @@ theorem exists_evaluation_horizontal_trace :
     ∃ x ∈ hypersurfaceRegularLocus E (p ⁻¹' {b}), x ∉ Z ∧
       ∃ V : Opens B, b ∈ V ∧ V ≤ A.domain (A.indexAt b) ∧
       ∀ (U : Opens B) (hb : b ∈ U), U ≤ V →
-        ∃ (D : Set (fibreTube hp.continuous U))
+        ∃ (D : Set (fiberTube hp.continuous U))
           (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧ x ∈ Subtype.val '' D ∧
           (∀ᶠ y in 𝓝 (⟨b,hb⟩ : U),
@@ -48,7 +48,7 @@ theorem exists_evaluation_horizontal_trace :
           ∀ s : A.sectionsOn U, (∀ y, s.val y ≠ 0) →
           let f := contMDiff_tubeProjection hp U
           let g := isProperMap_tubeProjection hp.continuous hpr U
-          let T := fibreTube hp.continuous U
+          let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T (directApp hp φ.hom U s)
           ∃ (W : Opens U) (hw : (⟨b,hb⟩ : U) ∈ W) (v : (hD.parts f e).val.obj (op W)),
             (show (canonicalLine ℂ U).sectionsOn W from

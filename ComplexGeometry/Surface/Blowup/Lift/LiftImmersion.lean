@@ -39,30 +39,30 @@ theorem injective_mfderiv_curveLift {b : B} (hd : Injective (mfderiv 𝓘(ℂ) �
   exact fun _ _ h ↦ hd (congrArg (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,E) (blowdown e a)
     (curveLift e a hf hn b)) h)
 
-theorem centreOrder_eq_one_iff {b : B} (hb : f b = a) :
-    (centreLine e a hf hn).vanishingOrder (centreSection e a hf hn) b = 1 ↔
+theorem centerOrder_eq_one_iff {b : B} (hb : f b = a) :
+    (centerLine e a hf hn).vanishingOrder (centerSection e a hf hn) b = 1 ↔
       Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) f b) := by
   have h := contact_exceptional_eq_one_iff e a (contMDiff_curveLift e a hf hn)
     ((blowdown_curveLift e a hf hn b).trans hb)
   rwa [show blowdown e a ∘ curveLift e a hf hn = f from funext (blowdown_curveLift e a hf hn)] at h
 
-theorem isPointSection_centreSection (hi : Injective f) {b : B} (hb : f b = a)
+theorem isPointSection_centerSection (hi : Injective f) {b : B} (hb : f b = a)
     (hd : Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) f b)) :
-    IsPointSection (centreSection e a hf hn) b :=
-  ⟨(centreOrder_eq_one_iff e a hf hn hb).mpr hd, fun x hx h ↦
-    hx (hi (((centreSection_eq_zero e a hf hn x).mp h).trans hb.symm))⟩
+    IsPointSection (centerSection e a hf hn) b :=
+  ⟨(centerOrder_eq_one_iff e a hf hn hb).mpr hd, fun x hx h ↦
+    hx (hi (((centerSection_eq_zero e a hf hn x).mp h).trans hb.symm))⟩
 
-theorem centreDivisor_eq_point [T1Space B] (hi : Injective f) {b : B} (hb : f b = a)
+theorem centerDivisor_eq_point [T1Space B] (hi : Injective f) {b : B} (hb : f b = a)
     (hd : Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) f b)) :
-    centreDivisor e a hf hn = CurveDivisor.point b := by
+    centerDivisor e a hf hn = CurveDivisor.point b := by
   let : ConnectedSpace B := { toNonempty := ⟨b⟩ }
-  exact (isPointSection_centreSection e a hf hn hi hb hd).zeroDivisor_eq
+  exact (isPointSection_centerSection e a hf hn hi hb hd).zeroDivisor_eq
 
-theorem centreDivisor_eq_zero (h : a ∉ range f) : centreDivisor e a hf hn = 0 := by
+theorem centerDivisor_eq_zero (h : a ∉ range f) : centerDivisor e a hf hn = 0 := by
   ext b
   by_contra hb
-  have hm : b ∈ support (centreDivisor e a hf hn) := hb
-  rw [centreDivisor_support] at hm
+  have hm : b ∈ support (centerDivisor e a hf hn) := hb
+  rw [centerDivisor_support] at hm
   exact h ⟨b,hm⟩
 
 end PointBlowup

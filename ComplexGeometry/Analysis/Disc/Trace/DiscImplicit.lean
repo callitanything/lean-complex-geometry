@@ -27,7 +27,7 @@ theorem IsWeierstrassDisc.trace_id_of_degree_one {f : ℂ → ℂ} {c : ℂ} {r 
   simpa [hw,hz] using (h.mem_zeros (z := z)).symm
 
 /-- Solve a scalar analytic equation on a product, locally at a simple
-vertical zero. The solution is unique on a whole neighbourhood. -/
+vertical zero. The solution is unique on a whole neighborhood. -/
 theorem exists_analytic_graph_of_order_one {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {F : E × ℂ → ℂ} {a : E} {c : ℂ}

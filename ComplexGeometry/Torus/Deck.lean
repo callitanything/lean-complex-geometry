@@ -3,14 +3,14 @@ module
 public import ComplexGeometry.Torus.Lift
 public import ComplexGeometry.Topology.Lattice.TranslationPeriods
 import ComplexGeometry.Algebra.Affine.Rigidity
-import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # Deck transformations over a manifold covered by a torus
 
 The linear parts of the iterates of an affine deck transformation repeat.
 The induced lifts into the torus are determined by one value in a finite
-fibre. Two equal lifts there differ by a lattice translation upstairs.
+fiber. Two equal lifts there differ by a lattice translation upstairs.
 -/
 
 public section
@@ -51,7 +51,7 @@ theorem exists_equal_powers_of_torus_lift {f : E → E} (hf : Continuous f)
   let q := translationProjection L
   obtain ⟨d, hd, hs⟩ := exists_finite_local_sheets hπ
   have h : HasLocalSheets E π d := hs
-  have hc := isCoveringMap_of_constant_card hπ.isLocalHomeomorph hd h.card_fibre
+  have hc := isCoveringMap_of_constant_card hπ.isLocalHomeomorph hd h.card_fiber
   have hp (k : ℕ) : π ∘ (q ∘ f^[k]) = π ∘ q := by
     induction k with
     | zero => rfl
@@ -67,7 +67,7 @@ theorem exists_equal_powers_of_torus_lift {f : E → E} (hf : Continuous f)
         pow_succ', mul_apply_eq_comp, add_assoc]
   let F := {x // π x = π (q 0)}
   have : Finite F := Nat.finite_of_card_ne_zero
-    ((h.card_fibre (π (q 0))).trans_ne hd.ne')
+    ((h.card_fiber (π (q 0))).trans_ne hd.ne')
   let b : ℕ → F := fun k ↦ ⟨q (f^[k] 0), congrFun (hp k) 0⟩
   obtain ⟨i, j, hij, heq⟩ := Finite.exists_ne_map_eq_of_infinite b
   have hq := (isCoveringMap_translationProjection L).continuous
@@ -82,7 +82,7 @@ theorem exists_equal_powers_of_torus_lift {f : E → E} (hf : Continuous f)
 include hπ in
 /-- If the canonical bundle is trivial, two lifts of a point differ by a
 translation preserving the entire projection. -/
-theorem torus_fibre_eq_iff_period (hE : finrank ℂ E = 2)
+theorem torus_fiber_eq_iff_period (hE : finrank ℂ E = 2)
     (hY : canonicalOrder E Y = 1) (x y : E) :
     π (translationProjection L x) = π (translationProjection L y) ↔
       x - y ∈ translationPeriods (π ∘ translationProjection L) := by

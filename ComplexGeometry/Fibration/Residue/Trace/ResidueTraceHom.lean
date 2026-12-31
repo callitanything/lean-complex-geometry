@@ -37,11 +37,11 @@ def residueTraceModule (U : Opens B) :
       (holomorphicStructureSheaf ℂ B).obj.obj (op U)]
       (canonicalLine ℂ B).moduleSheaf.val.obj (op U) where
   toFun := residueTraceOn e hp s hj hz hdj hds hcl hf U
-    ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η)
+    ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η)
   map_add' := (residueTraceOn e hp s hj hz hdj hds hcl hf U
-    ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η)).map_add
+    ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η)).map_add
   map_smul' a v := residueTraceOn_smul_right e hp s hj hz hdj hds hcl hf U a
-    ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η) v
+    ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η) v
 
 /-- The trace of the horizontal residue against a fixed two-form. -/
 def residueTraceHom :
@@ -56,25 +56,25 @@ def residueTraceHom :
         intro U V i
         ext v
         exact residueTraceOn_restrict e hp s hj hz hdj hds hcl hf (leOfHom i.unop)
-          ((canonicalLine E M).toOpen (fibreTube hp.continuous (unop U)) η) v
+          ((canonicalLine E M).toOpen (fiberTube hp.continuous (unop U)) η) v
     }
 
 theorem residueTraceHom_app (U : Opens B)
-    (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)) :
+    (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)) :
     (show (canonicalLine ℂ B).sectionsOn U from
       (residueTraceHom e hp s hj hz hdj hds hcl hf η).val.app (op U) v) =
       residueTraceOn e hp s hj hz hdj hds hcl hf U
-        ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η) v := rfl
+        ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η) v := rfl
 
 theorem pullbackUnit_comp_residueTraceHom [T2Space M] (hpr : IsProperMap p)
     (hjj : Injective j) (hs : ∀ x, s.val x = 0 → x ∈ range j) :
     (holomorphicPushforward hp).map (L.pullbackUnit hj) ≫
       residueTraceHom e hp s hj hz hdj hds hcl hf η = 0 := by
   ext U v
-  let W := fibreTube hp.continuous (unop U)
+  let W := fiberTube hp.continuous (unop U)
   change residueTraceOn e hp s hj hz hdj hds hcl hf (unop U)
     ((canonicalLine E M).toOpen W η)
-    (show (L.pullback hj).sectionsOn (fibreTube hj.continuous W) from
+    (show (L.pullback hj).sectionsOn (fiberTube hj.continuous W) from
       (L.pullbackUnit hj).val.app (op W) v) = 0
   erw [pullbackUnit_app]
   exact residueTraceOn_pullback e hp s hj hz hdj hds hcl hf hpr hjj hs (unop U)

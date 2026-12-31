@@ -5,7 +5,7 @@ public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
 public import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!
-# A line bundle trivial on every fibre of a proper submersion to a curve
+# A line bundle trivial on every fiber of a proper submersion to a curve
 -/
 
 public section
@@ -28,8 +28,8 @@ variable {E F ι : Type*} {M B : Type}
   (hc : ∀ b, IsConnected (p ⁻¹' {b})) {L : LineCocycle E M ι}
 
 include hpr hc in
-theorem exists_iso_pullback_of_trivialOnFibres
-    (ht : ∀ b, L.IsTrivialOnRegularFibre e hp b (fun x _ ↦ hd x)) :
+theorem exists_iso_pullback_of_trivialOnFibers
+    (ht : ∀ b, L.IsTrivialOnRegularFiber e hp b (fun x _ ↦ hd x)) :
     ∃ A : LineCocycle ℂ B B, Nonempty ((A.pullback hp).Iso L) := by
   obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_of_regular_rank_one e hp hpr
     (fun b hreg ↦ (ht b).dimension_eq_one e hp

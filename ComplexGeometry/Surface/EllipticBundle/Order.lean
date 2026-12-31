@@ -8,9 +8,9 @@ public import ComplexGeometry.Analysis.Jacobian.ConjugateJacobian
 /-!
 # The canonical character of an elliptic bundle over an elliptic curve
 
-A change of origin in the fibres has no effect on the Jacobian. The
+A change of origin in the fibers has no effect on the Jacobian. The
 canonical order of the total space is exactly the order of the linear
-action on the fibre lattice.
+action on the fiber lattice.
 -/
 
 public section

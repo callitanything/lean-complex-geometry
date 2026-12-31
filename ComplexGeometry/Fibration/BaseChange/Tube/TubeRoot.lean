@@ -2,13 +2,13 @@ module
 
 public import ComplexGeometry.Fibration.BaseChange.Parameter.RootCoordinate
 public import ComplexGeometry.Fibration.Curve.OpenCurveParameter
-public import ComplexGeometry.Fibration.Tube.Filling.IrreducibleTubeFibre
+public import ComplexGeometry.Fibration.Tube.Filling.IrreducibleTubeFiber
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeProper
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
-# Root cover of the inverse image of a coordinate neighbourhood
+# Root cover of the inverse image of a coordinate neighborhood
 -/
 
 public section
@@ -31,12 +31,12 @@ theorem exists_rootPresentation_tube {U : Opens B} (b : U) (hU : IsConnected (U 
     (hu : (U : Set B) ⊆ (chartAt ℂ b.val).source)
     (hi : IsIrreducibleAnalyticSubset E (p ⁻¹' {b.val})) :
     let q := tubeProjection hp.continuous U
-    ∃ D : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b.val (p x.val)),
+    ∃ D : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b.val (p x.val)),
       D.IsReduced ∧ ConnectedSpace D.Cover ∧ IsConnected (D.parameter ⁻¹' {0}) ∧
       D.parameter ⁻¹' {0} = D.projection ⁻¹' (q ⁻¹' {b}) ∧
       ∀ S ∈ analyticComponents E (D.parameter ⁻¹' {0}), D.projection '' S = q ⁻¹' {b} := by
-  let : ConnectedSpace (fibreTube hp.continuous U) :=
-    connectedSpace_fibreTube hp.continuous hpr hc hU
+  let : ConnectedSpace (fiberTube hp.continuous U) :=
+    connectedSpace_fiberTube hp.continuous hpr hc hU
   let : Nonempty U := ⟨b⟩
   let : Infinite U := infinite_curve U
   let : Nontrivial U := inferInstance
@@ -47,7 +47,7 @@ theorem exists_rootPresentation_tube {U : Opens B} (b : U) (hU : IsConnected (U 
   have hb : curveParameter b.val b.val = 0 := by simp [curveParameter]
   exact exists_rootPresentation_of_coordinate (contMDiff_tubeProjection hp U)
     (isProperMap_tubeProjection hp.continuous hpr U)
-    (fun a ↦ isConnected_fibre_tubeProjection hp.continuous a (hc a.val)) b
+    (fun a ↦ isConnected_fiber_tubeProjection hp.continuous a (hc a.val)) b
     (hi.tubeProjection b hp.continuous) ht (isOpenEmbedding_curveParameter hu) hb
 
 end ComplexGeometry

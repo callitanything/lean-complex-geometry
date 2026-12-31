@@ -21,7 +21,7 @@ def spherical234T (z : ℂ) : ℂ := (z^4)^3 - 33*(z^4)^2 - 33*z^4 + 1
 /-- The denominator factor of the spherical map. -/
 def spherical234H (z : ℂ) : ℂ := (z^4)^2+14*z^4+1
 
-/-- The factor controlling the fibre over one. -/
+/-- The factor controlling the fiber over one. -/
 def spherical234F (z : ℂ) : ℂ := z*(z^4-1)
 
 /-- The explicit numerator factor. -/
@@ -181,7 +181,7 @@ theorem spherical234Map_surjective : Surjective spherical234Map := by
   have hq : (q : RiemannSphere → RiemannSphere) = spherical234Map := FiniteHolomorphicMap.coe_ofMDifferentiable _ _
   simpa only [hq] using q.surjective
 
-/-- Every fibre of the spherical map is finite. -/
+/-- Every fiber of the spherical map is finite. -/
 theorem spherical234Map_finite_fiber (y : RiemannSphere) : (spherical234Map ⁻¹' {y}).Finite := by
   let q := FiniteHolomorphicMap.ofMDifferentiable
     (contMDiff_spherical234Map.mdifferentiable (by simp)) spherical234Map_nonconstant

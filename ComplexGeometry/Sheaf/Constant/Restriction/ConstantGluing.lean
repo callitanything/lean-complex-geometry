@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.ProperFibre
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
 
 /-!
-# Gluing by values on all the fibres of a proper map
+# Gluing by values on all the fibers of a proper map
 -/
 
 public section
@@ -37,7 +37,7 @@ theorem constantValue_ext {s t : S (constantImage p P 1).obj U}
     s = t := by
   apply TopCat.Presheaf.section_ext (constantImage p P 1) U
   intro b hb
-  apply (properFibreEquiv p J hp b).injective
+  apply (properFiberEquiv p J hp b).injective
   exact h b hb
 
 theorem constantValue_eq_zero_iff {b : B} (hb : b ∈ U) (s : S (constantImage p P 1).obj U) :
@@ -45,17 +45,17 @@ theorem constantValue_eq_zero_iff {b : B} (hb : b ∈ U) (s : S (constantImage p
       ∃ (V : Opens B) (e : V ≤ U), b ∈ V ∧ res _ e s = 0 := by
   constructor
   · intro hs
-    change properFibreEquiv p J hp b ((constantPresheaf p P).germ U b hb s) = 0 at hs
+    change properFiberEquiv p J hp b ((constantPresheaf p P).germ U b hb s) = 0 at hs
     have hg : (constantPresheaf p P).germ U b hb s =
         (constantPresheaf p P).germ U b hb 0 := by
-      apply (properFibreEquiv p J hp b).injective
+      apply (properFiberEquiv p J hp b).injective
       simpa only [map_zero] using hs
     obtain ⟨V, hV, i, j, he⟩ := (constantPresheaf p P).germ_eq b hb hb _ _ hg
     exact ⟨V, i.le, hV, he.trans (map_zero _)⟩
   · rintro ⟨V, e, hV, hs⟩
     rw [← constantValue_res p J hp b e hV s, hs, map_zero]
 
-theorem existsUnique_constantSection (x : ∀ b : U, fibreCohomology p b.val P)
+theorem existsUnique_constantSection (x : ∀ b : U, fiberCohomology p b.val P)
     (h : ∀ b : U, ∃ (W : Opens B) (e : W ≤ U), b.val ∈ W ∧
       ∃ t : S (constantImage p P 1).obj W,
         ∀ a : W, constantValue p J hp a.val a.property t = x ⟨a.val, e a.property⟩) :

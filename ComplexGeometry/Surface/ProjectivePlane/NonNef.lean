@@ -30,7 +30,7 @@ theorem rational_bundle_or_plane_or_pencil (hm : IsMinimalSurface E M)
     (hn : ¬ (canonicalLine E M).IsNefOnCurves d) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : M → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : M → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     Nonempty (M ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane) ∨
     ((0 < canonicalSquare M d ∧
     (∀ ⦃S : Set M⦄ (C : IsAnalyticHypersurface E S),

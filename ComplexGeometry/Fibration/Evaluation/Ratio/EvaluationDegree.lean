@@ -27,8 +27,8 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
   (ψ : C.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
   (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  {Q R : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
-  (g : ∀ b, HasFibreRatioAt hp (evaluationHom hp ψ.hom) b (R b))
+  {Q R : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  (g : ∀ b, HasFiberRatioAt hp (evaluationHom hp ψ.hom) b (R b))
 
 open CurveDivisor
 

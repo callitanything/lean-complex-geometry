@@ -31,17 +31,17 @@ variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
 
 theorem exists_extension_pullbackOn (he : Topology.IsEmbedding i)
     {b : B} (hd : Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) i b))
-    {U : Opens M} (hx : i b ∈ U) (s : (K.pullback hi).sectionsOn (fibreTube hi.continuous U)) :
+    {U : Opens M} (hx : i b ∈ U) (s : (K.pullback hi).sectionsOn (fiberTube hi.continuous U)) :
     ∃ (V : Opens M) (h : V ≤ U), i b ∈ V ∧
       ∃ t : K.sectionsOn V, K.pullbackOn hi V t = (K.pullback hi).restrictSections
-        (show fibreTube hi.continuous V ≤ fibreTube hi.continuous U from fun _ hz ↦ h hz) s := by
+        (show fiberTube hi.continuous V ≤ fiberTube hi.continuous U from fun _ hz ↦ h hz) s := by
   let j := K.indexAt (i b)
   let D := U ⊓ K.domain j
   have hD : D ≤ U := inf_le_left
   have hj : D ≤ K.domain j := inf_le_right
   have hb : i b ∈ D := ⟨hx,K.mem_domain _⟩
-  let W := fibreTube hi.continuous D
-  have hw : W ≤ fibreTube hi.continuous U := fun _ hz ↦ hD hz
+  let W := fiberTube hi.continuous D
+  have hw : W ≤ fiberTube hi.continuous U := fun _ hz ↦ hD hz
   have hwj : W ≤ (K.pullback hi).domain j := fun _ hz ↦ hj hz
   let f := (K.pullback hi).localCoeffEquiv hwj ((K.pullback hi).restrictSections hw s)
   obtain ⟨V,hV,hxV,g,hg⟩ := exists_extension_of_immersion hi he hd hb (W := W) hb f

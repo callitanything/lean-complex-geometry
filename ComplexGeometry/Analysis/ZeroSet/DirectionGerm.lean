@@ -7,8 +7,8 @@ import Mathlib.Analysis.Analytic.Uniqueness
 /-!
 # A direction in which a zero loses multiplicity
 
-A nonzero germ vanishing at the centre fails to divide at least one of
-its first derivatives. The derivative can still vanish at the centre.
+A nonzero germ vanishing at the center fails to divide at least one of
+its first derivatives. The derivative can still vanish at the center.
 -/
 
 public section

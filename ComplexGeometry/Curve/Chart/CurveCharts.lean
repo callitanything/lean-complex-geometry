@@ -8,7 +8,7 @@ import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 /-!
 # Holomorphic maps to curves in local coordinates
 
-The charts need not be centred at the point of evaluation. A nonsurjective
+The charts need not be centered at the point of evaluation. A nonsurjective
 differential to a curve vanishes, and the derivative of the expression
 in these charts is then zero.
 -/

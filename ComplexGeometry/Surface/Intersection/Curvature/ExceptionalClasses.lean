@@ -54,8 +54,8 @@ theorem exceptional_independent
   · rw [firstMinus,degreeOnCurve_curveLift,degreeOnCurve_power,exceptionalLine_degree]
     norm_num
   · rw [secondMinus,degreeOnCurve_power]
-    have ht : (centreLine e q (contMDiff_exceptional e p) hn).IsTrivial :=
-      ⟨centreSection _ _ _ _,fun z ↦ mt (centreSection_eq_zero e q _ hn z).mp (hq z)⟩
+    have ht : (centerLine e q (contMDiff_exceptional e p) hn).IsTrivial :=
+      ⟨centerSection _ _ _ _,fun z ↦ mt (centerSection_eq_zero e q _ hn z).mp (hq z)⟩
     rw [degreeOnCurve, (RiemannSphere.isTrivial_iff_degree_eq_zero _).mp ht,mul_zero]
   · rw [secondMinus,degreeOnCurve_power,exceptionalLine_degree]
     norm_num

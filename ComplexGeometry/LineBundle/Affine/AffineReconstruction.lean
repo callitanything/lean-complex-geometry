@@ -16,16 +16,16 @@ open scoped Manifold ContDiff Topology
 
 namespace ComplexGeometry.CoverBranches
 
-open LineCocycle LineCocycle.FibrePatch RealUpperAffine
+open LineCocycle LineCocycle.FiberPatch RealUpperAffine
 
 variable {T M B E F G ι : Type*} [TopologicalSpace T] [TopologicalSpace M]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E M]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace B] [ChartedSpace ℂ B] [Group G] [MulAction G T]
   {p : T → M} {π : M → B} {b : B} {t : ℂ} {D : CoverBranches p G}
-  {ρ : G →* RealUpperAffine} {Q : ι → LineCocycle.FibrePatch F π b (D.line E ρ)}
+  {ρ : G →* RealUpperAffine} {Q : ι → LineCocycle.FiberPatch F π b (D.line E ρ)}
 
-def Represents (D : CoverBranches p G) (Q : ι → FibrePatch F π b (D.line E ρ))
+def Represents (D : CoverBranches p G) (Q : ι → FiberPatch F π b (D.line E ρ))
     (σ : G →* RealUpperAffine) (t : ℂ) (g : ι → F → ℂ) (w : T → ℂ) : Prop :=
   ∀ z, π (p z) = (chartAt ℂ b).symm t → ∀ i, p z ∈ (Q i).domain →
     w z = (σ (D.coord (Q i).frame z)).act (g i ((Q i).chart.coord (p z)).1)

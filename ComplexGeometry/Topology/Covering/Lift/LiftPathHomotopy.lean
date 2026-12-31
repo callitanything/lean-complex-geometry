@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Transport.FibrePathLift
-public import ComplexGeometry.Topology.FibreBundle.Transport.ProductTransport
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberPathLift
+public import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
 public import Mathlib.Topology.Order.ProjIcc
 
 /-!
@@ -22,14 +22,14 @@ variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
 
 namespace HasLocalProducts
 
-/-- Lift a path in the base, simultaneously for all points in its initial fibre. -/
-theorem nonempty_fibrePathLift (h : HasLocalProducts p) (γ : Path a b) :
-    Nonempty (FibrePathLift p γ) := by
+/-- Lift a path in the base, simultaneously for all points in its initial fiber. -/
+theorem nonempty_fiberPathLift (h : HasLocalProducts p) (γ : Path a b) :
+    Nonempty (FiberPathLift p γ) := by
   classical
   choose V hVo hVc hVt using h
   let F := ↥(p ⁻¹' {a})
   let R : B → (F → X) → Prop := fun c e ↦ BijOn e univ (p ⁻¹' {c})
-  let transports (c : B) : FibreTransport R (V c) :=
+  let transports (c : B) : FiberTransport R (V c) :=
     ((Classical.choice (hVt c)).nonempty_transport (hVo c) F).some
   let clamp : ℝ → I := Set.projIcc 0 1 (by norm_num)
   let H : ℝ → I → B := fun s t ↦ γ (clamp s * t)
@@ -64,15 +64,15 @@ theorem nonempty_fibrePathLift (h : HasLocalProducts p) (γ : Path a b) :
 
 /-- A deformation relative to both endpoints transports a whole lift while
 keeping its endpoint map fixed. -/
-theorem exists_fibrePathLift_of_homotopic (h : HasLocalProducts p)
-    {δ : Path a b} (hγ : γ.Homotopic δ) (T : FibrePathLift p γ) :
-    ∃ S : FibrePathLift p δ, S.last = T.last := by
+theorem exists_fiberPathLift_of_homotopic (h : HasLocalProducts p)
+    {δ : Path a b} (hγ : γ.Homotopic δ) (T : FiberPathLift p γ) :
+    ∃ S : FiberPathLift p δ, S.last = T.last := by
   classical
   obtain ⟨H₀⟩ := hγ
   choose V hVo hVc hVt using h
   let F := ↥(p ⁻¹' {a})
   let R : B → (F → X) → Prop := fun c e ↦ BijOn e univ (p ⁻¹' {c})
-  let transports (c : B) : FibreTransport R (V c) :=
+  let transports (c : B) : FiberTransport R (V c) :=
     ((Classical.choice (hVt c)).nonempty_transport (hVo c) F).some
   let clamp : ℝ → I := Set.projIcc 0 1 (by norm_num)
   let H : ℝ → I → B := fun s t ↦ H₀ (clamp s, t)
@@ -97,7 +97,7 @@ theorem exists_fibrePathLift_of_homotopic (h : HasLocalProducts p)
   obtain ⟨e, he, hr, heq⟩ := exists_transport_along_homotopy
     (K := (univ : Set I)) (A := {0, 1}) isCompact_univ hVo
     (fun c ↦ ⟨c, hVc c⟩) transports hH (by simp) hA hinit hinitR
-  let S : FibrePathLift p δ := ⟨⟨uncurry e, he⟩, by
+  let S : FiberPathLift p δ := ⟨⟨uncurry e, he⟩, by
     intro x
     exact (congrFun (heq (by simp : (0 : I) ∈ ({0, 1} : Set I))) x).trans (T.start x),
     by

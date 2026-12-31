@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.Curve.Normalization.Defect.FibreQuotient
+public import ComplexGeometry.Curve.Normalization.Defect.FiberQuotient
 
 /-!
 # Kernel of pullback of germs to a reduced image
@@ -29,8 +29,8 @@ namespace LineCocycle
 variable {ι κ : Type*} {L : LineCocycle E M ι} {s : L.sections}
   (K : LineCocycle E M κ)
 
-theorem fibrePullback_sectionGerm (hs : ∀ b, s.val (i b) = 0) (x : M) :
-    fibrePullback hi x (sectionGerm s x) = 0 := by
+theorem fiberPullback_sectionGerm (hs : ∀ b, s.val (i b) = 0) (x : M) :
+    fiberPullback hi x (sectionGerm s x) = 0 := by
   funext a
   rcases a with ⟨z,hz⟩
   change i z = x at hz
@@ -42,9 +42,9 @@ theorem fibrePullback_sectionGerm (hs : ∀ b, s.val (i b) = 0) (x : M) :
     ((L.domain _).isOpen.mem_nhds (L.mem_domain (i z)))] with y hy
   exact (L.coeff_eq_zero_iff s.val hy).mpr (hs y)
 
-theorem IsReducedSection.fibrePullback_eq_zero_iff (hr : L.IsReducedSection s (range i))
+theorem IsReducedSection.fiberPullback_eq_zero_iff (hr : L.IsReducedSection s (range i))
     (hc : IsClosedMap i) (u : holomorphicGerms E x) :
-    fibrePullback hi x u = 0 ↔ sectionGerm s x ∣ u := by
+    fiberPullback hi x u = 0 ↔ sectionGerm s x ∣ u := by
   constructor
   · obtain ⟨f,hf,rfl⟩ := exists_rep u
     intro h
@@ -63,7 +63,7 @@ theorem IsReducedSection.fibrePullback_eq_zero_iff (hr : L.IsReducedSection s (r
       exact hy c rfl)
     exact ⟨ofFun hg,(ofFun_eq_iff hf ((L.mem_sections_iff_at_index.mp s.property x).mul hg)).mpr hfg⟩
   · rintro ⟨v,rfl⟩
-    rw [map_mul,fibrePullback_sectionGerm hi (fun b ↦ (hr.eq_zero_iff _).mpr (mem_range_self b)),
+    rw [map_mul,fiberPullback_sectionGerm hi (fun b ↦ (hr.eq_zero_iff _).mpr (mem_range_self b)),
       zero_mul]
 
 end LineCocycle

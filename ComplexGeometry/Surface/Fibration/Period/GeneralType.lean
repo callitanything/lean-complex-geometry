@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Period.CommonMultiple
-public import ComplexGeometry.Topology.FibreBundle.Transport.PlaneMotion
+public import ComplexGeometry.Topology.FiberBundle.Transport.PlaneMotion
 public import ComplexGeometry.Surface.Fibration.Ramification.SteinEuler
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
 public import ComplexGeometry.Manifold.Topology.CompactHomology
@@ -70,11 +70,11 @@ theorem IsMinimalSurface.eulerChar_pos_of_generalType
   let eE : E ≃ₗ[ℂ] ℂ × ℂ := LinearEquiv.ofFinrankEq _ _ (by
     rw [finrank_prod, hm.dimension]
     simp)
-  let a := regularFibreAtlas eE hp b (fun x _ ↦ hd x)
+  let a := regularFiberAtlas eE hp b (fun x _ ↦ hd x)
   have hgen' : 2 ≤ a.genus := hgen eE b _
   have hn := a.nontrivial_rationalCohomology_of_genus_pos hk (hc b) (by omega)
   have hprod := hasLocalProducts_of_submersion hp hp.continuous.isProperMap hs hd
-  obtain ⟨T⟩ := hprod.nonempty_fibreMotion hu.continuous
+  obtain ⟨T⟩ := hprod.nonempty_fiberMotion hu.continuous
   have ht := T.hasFinitePeriods_of_submersion hm.dimension hp hd hc hu hret
   exact (not_lt.mpr he) (hg.eulerChar_pos_of_finite_periods hp hs
     (fun y ↦ (hc y).isPreconnected) hd e T ht hn)

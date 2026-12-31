@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
 
 /-!
-# Independence of the neighbourhood for a local scalar
+# Independence of the neighborhood for a local scalar
 -/
 
 public section

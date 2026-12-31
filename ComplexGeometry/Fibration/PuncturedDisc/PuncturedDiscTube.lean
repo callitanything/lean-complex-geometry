@@ -27,7 +27,7 @@ variable {f : X → ℂ} (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ f)
 include hr
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] in
-theorem mem_tube_iff_ne_zero (x : X) : x ∈ fibreTube hf.continuous disc ↔ f x ≠ 0 := by
+theorem mem_tube_iff_ne_zero (x : X) : x ∈ fiberTube hf.continuous disc ↔ f x ≠ 0 := by
   have hh : f x ∈ Metric.ball (0 : ℂ) 1 := hr ▸ mem_range_self x
   exact ⟨fun h ↦ h.1,fun hn ↦ ⟨hn,by simpa [Metric.mem_ball] using hh⟩⟩
 
@@ -37,17 +37,17 @@ theorem disc_subset_range : (disc : Set ℂ) ⊆ range f := by
   intro z hz
   simpa [Metric.mem_ball] using hz.2
 
-theorem isAnalyticComplement_tube : IsAnalyticComplement E ℂ (fibreTube hf.continuous disc) := by
+theorem isAnalyticComplement_tube : IsAnalyticComplement E ℂ (fiberTube hf.continuous disc) := by
   intro x _
   let e := chartAt E x
   have hx : x ∈ e.source := mem_chart_source E x
   refine ⟨f ∘ e.symm,(analyticAt_symm_chart_iff x hx).mpr (hf x),?_⟩
   filter_upwards [e.open_source.mem_nhds hx] with y hy
-  change y ∈ fibreTube hf.continuous disc ↔ f (e.symm (e y)) ≠ 0
+  change y ∈ fiberTube hf.continuous disc ↔ f (e.symm (e y)) ≠ 0
   rw [e.left_inv hy,mem_tube_iff_ne_zero hf hr]
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] in
-theorem nonempty_tube : (fibreTube hf.continuous disc : Set X).Nonempty := by
+theorem nonempty_tube : (fiberTube hf.continuous disc : Set X).Nonempty := by
   obtain ⟨x,_⟩ := surjective_tubeProjection_of_subset_range hf.continuous
     (disc_subset_range hr) (proj start)
   exact ⟨x.val,x.property⟩

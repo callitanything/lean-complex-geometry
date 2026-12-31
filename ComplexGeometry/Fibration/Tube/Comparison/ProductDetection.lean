@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Period.EllipticCurve.SectionDetection
 public import ComplexGeometry.Manifold.Product.ComplexProductMap
-public import ComplexGeometry.Manifold.Product.ProductFibre
+public import ComplexGeometry.Manifold.Product.ProductFiber
 public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
 
 /-!
@@ -35,15 +35,15 @@ theorem eq_zero_of_holomorphicFirstPullback_slices (a : X)
     surjective_mfderiv_product_snd
   have hc : ∀ b, IsConnected (p ⁻¹' {b}) := by
     intro b
-    let A := regularFibreAtlas (LinearEquiv.refl ℂ (E × ℂ)) hp b (fun z _ ↦ hd z)
+    let A := regularFiberAtlas (LinearEquiv.refl ℂ (E × ℂ)) hp b (fun z _ ↦ hd z)
     let := A.chartedSpace
-    let v := productFibreEquiv E ℂ X b
+    let v := productFiberEquiv E ℂ X b
     let : ConnectedSpace (p ⁻¹' {b}) := v.toHomeomorph.connectedSpace_iff.mpr inferInstance
     exact isConnected_iff_connectedSpace.mpr inferInstance
-  apply eq_zero_of_holomorphicFirstPullback_section_fibres (LinearEquiv.refl ℂ (E × ℂ))
+  apply eq_zero_of_holomorphicFirstPullback_section_fibers (LinearEquiv.refl ℂ (E × ℂ))
     hp hd hc (contMDiff_product_section a) rfl x ?_ hb
   intro b
-  let A := regularFibreAtlas (LinearEquiv.refl ℂ (E × ℂ)) hp b (fun z _ ↦ hd z)
+  let A := regularFiberAtlas (LinearEquiv.refl ℂ (E × ℂ)) hp b (fun z _ ↦ hd z)
   let := A.chartedSpace
   let := A.isManifold
   have hfst : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞

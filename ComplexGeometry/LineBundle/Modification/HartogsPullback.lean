@@ -35,15 +35,15 @@ theorem bijective_pullbackOn_of_codimTwo (U : Opens Y) : Bijective (L.pullbackOn
   · intro a b hab
     apply Subtype.ext
     funext y
-    let z : fibreTube hp.continuous U := ⟨s y, by
+    let z : fiberTube hp.continuous U := ⟨s y, by
       change p (s y) ∈ U
       rw [hs y]
       exact y.property⟩
     have hz : tubeProjection hp.continuous U z = y := Subtype.ext (hs _)
     simpa only [pullbackOn_apply,hz] using congrFun (congrArg Subtype.val hab) z
   · intro t
-    let f : X → ℂ := Function.extend (Subtype.val : fibreTube hp.continuous U → X) t.val (fun _ ↦ 0)
-    have hft : f ∘ (Subtype.val : fibreTube hp.continuous U → X) = t.val :=
+    let f : X → ℂ := Function.extend (Subtype.val : fiberTube hp.continuous U → X) t.val (fun _ ↦ 0)
+    have hft : f ∘ (Subtype.val : fiberTube hp.continuous U → X) = t.val :=
       funext (Subtype.val_injective.extend_apply t.val (fun _ ↦ 0))
     have hf := (mem_sectionsOn_iff_coeff (L.pullback hp)).mp (hft ▸ t.property)
     have hconst (x : X) (hx : p x ∈ U) : f (s (p x)) = f x := by

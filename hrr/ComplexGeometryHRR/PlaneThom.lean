@@ -52,7 +52,7 @@ theorem realFrame_inv (x : X) (z : ℂ) : (realFrame E x).symm z = (lineFrame E 
   apply (realFrame E x).injective
   rw [ContinuousLinearEquiv.apply_symm_apply, realFrame_eq, ContinuousLinearEquiv.apply_symm_apply]
 
-theorem plane_thom_fibre (x : X) :
+theorem plane_thom_fiber (x : X) :
     TopPair.singularCohomologyMap (fiberThomPairMap ℂ E x) 2 (planeThom E) =
       TopPair.singularCohomologyMap (realFrame E x).complZeroPairIso.hom 2
         (planeOrientation.localCohomologyClass Complex.finrank_real_complex) := by

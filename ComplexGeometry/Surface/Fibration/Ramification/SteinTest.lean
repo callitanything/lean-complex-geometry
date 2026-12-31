@@ -6,7 +6,7 @@ public import ComplexGeometry.Curve.Map.Genus
 public import ComplexGeometry.Surface.Fibration.Ramification.GeneralType
 
 /-!
-# The tangent test for possibly disconnected fibres
+# The tangent test for possibly disconnected fibers
 -/
 
 @[expose] public noncomputable section
@@ -28,7 +28,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X)
 
 include hp hs h in
-/-- Apply the connected-fibre calculation to the first arrow of the
+/-- Apply the connected-fiber calculation to the first arrow of the
 Stein factorization. The second arrow can have ramification, which
 is detected by the genus of the intermediate curve. -/
 theorem IsMinimalSurface.exists_generalType_stein_test (hg : 0 < curveGenus B) :

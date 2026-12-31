@@ -31,7 +31,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
-  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp u b (q b))
+  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp u b (q b))
   {ν : Type*} (A : LineCocycle ℂ B ν)
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   [CompactSpace B] [ConnectedSpace M]
@@ -62,7 +62,7 @@ theorem canonicalOrder_of_torsion_vertical
 open scoped Classical in
 theorem canonicalOrder_eq_ite_of_vertical :
     canonicalOrder E M =
-      if ∀ b, HasProportionalFibreAt hp u b (q b) then
+      if ∀ b, HasProportionalFiberAt hp u b (q b) then
         commonDenominator (ratioDivisor ho hpr.isClosedMap hs h) *
           orderOf (clearedLine A (ratioDivisor ho hpr.isClosedMap hs h)).picardClass
       else 0 := by

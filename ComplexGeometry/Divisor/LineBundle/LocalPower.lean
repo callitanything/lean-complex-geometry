@@ -38,7 +38,7 @@ theorem divisorGerm_stalkEquiv_moduleGerm (s : L.sections) (hx : x ∈ U) (a : K
   rw [LinearEquiv.symm_apply_apply]
 
 /-- The section on the quotient has a single ambient representative on
-a neighbourhood. This makes no reducedness assumption on the section. -/
+a neighborhood. This makes no reducedness assumption on the section. -/
 theorem exists_local_lift_divisorModule (u : moduleCohomology (divisorModule s K) 0)
     (x : X) :
     ∃ (V : Opens X) (_ : x ∈ V) (a : K.sectionsOn V), ∀ y (hy : y ∈ V),

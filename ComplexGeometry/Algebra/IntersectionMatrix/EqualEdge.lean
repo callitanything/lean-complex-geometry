@@ -16,7 +16,7 @@ variable {V : Type*} [Fintype V] (G : SimpleGraph V) (w : V → ℕ)
 
 include hbal in
 /-- Each endpoint of an equal-weight edge has degree two or three. -/
-theorem degree_of_equal_neighbour (hpos : ∀ t, 0 < w t) {v a : V}
+theorem degree_of_equal_neighbor (hpos : ∀ t, 0 < w t) {v a : V}
     (ha : G.Adj v a) (he : w a = w v) : G.degree v = 2 ∨ G.degree v = 3 := by
   have hle := degree_le_four G w hbal hpos v
   have hne₁ : G.degree v ≠ 1 := by
@@ -25,37 +25,37 @@ theorem degree_of_equal_neighbour (hpos : ∀ t, 0 < w t) {v a : V}
     have hleaf : ∀ t, G.Adj v t → t = a := by
       intro t ht
       exact (huniq t ht).trans (huniq a ha).symm
-    have hdouble := (twice_eq_neighbour_iff_leaf G w hbal hpos ha).mpr hleaf
+    have hdouble := (twice_eq_neighbor_iff_leaf G w hbal hpos ha).mpr hleaf
     have hp := hpos v
     omega
   have hne₄ : G.degree v ≠ 4 := by
     intro hdeg
-    have hdouble := (degree_four_neighbours_are_leaves G w hbal hpos v hdeg ha).1
+    have hdouble := (degree_four_neighbors_are_leaves G w hbal hpos v hdeg ha).1
     have hp := hpos v
     omega
   have hp : 0 < G.degree v := ha.degree_pos_left
   omega
 
 include hbal in
-/-- Two further neighbours of an equal-weight edge are leaves of half weight. -/
-theorem equal_neighbour_two_leaves (hpos : ∀ t, 0 < w t) {v a b c : V}
+/-- Two further neighbors of an equal-weight edge are leaves of half weight. -/
+theorem equal_neighbor_two_leaves (hpos : ∀ t, 0 < w t) {v a b c : V}
     (ha : G.Adj v a) (hb : G.Adj v b) (hc : G.Adj v c)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (he : w a = w v) :
     2 * w b = w v ∧ 2 * w c = w v ∧
     (∀ t, G.Adj b t → t = v) ∧ (∀ t, G.Adj c t → t = v) := by
-  have hsum := three_neighbour_weights_le_twice G w hbal ha hb hc hab hac hbc
-  have hb' := neighbour_weight_le_twice G w hbal hb.symm
-  have hc' := neighbour_weight_le_twice G w hbal hc.symm
+  have hsum := three_neighbor_weights_le_twice G w hbal ha hb hc hab hac hbc
+  have hb' := neighbor_weight_le_twice G w hbal hb.symm
+  have hc' := neighbor_weight_le_twice G w hbal hc.symm
   have hwb : 2 * w b = w v := by omega
   have hwc : 2 * w c = w v := by omega
   exact ⟨hwb,hwc,
-    (twice_eq_neighbour_iff_leaf G w hbal hpos hb.symm).mp hwb,
-    (twice_eq_neighbour_iff_leaf G w hbal hpos hc.symm).mp hwc⟩
+    (twice_eq_neighbor_iff_leaf G w hbal hpos hb.symm).mp hwb,
+    (twice_eq_neighbor_iff_leaf G w hbal hpos hc.symm).mp hwc⟩
 
 include hbal in
-/-- At a vertex with an equal-weight neighbour, every other neighbour has the
+/-- At a vertex with an equal-weight neighbor, every other neighbor has the
 same weight or is a leaf of half weight. -/
-theorem equal_neighbour_dichotomy (hpos : ∀ t, 0 < w t) {v a b : V}
+theorem equal_neighbor_dichotomy (hpos : ∀ t, 0 < w t) {v a b : V}
     (ha : G.Adj v a) (hb : G.Adj v b) (he : w a = w v) :
     w b = w v ∨ (2 * w b = w v ∧ ∀ t, G.Adj b t → t = v) := by
   classical
@@ -63,8 +63,8 @@ theorem equal_neighbour_dichotomy (hpos : ∀ t, 0 < w t) {v a b : V}
   · exact .inl hw
   · right
     have hab : a ≠ b := by intro h; subst b; exact hw he
-    rcases degree_of_equal_neighbour G w hbal hpos ha he with hdeg | hdeg
-    · have hsum := two_neighbour_eq_of_degree_two G w hbal ha hb hab hdeg
+    rcases degree_of_equal_neighbor G w hbal hpos ha he with hdeg | hdeg
+    · have hsum := two_neighbor_eq_of_degree_two G w hbal ha hb hab hdeg
       omega
     · have hnot : ¬G.neighborFinset v ⊆ ({a,b} : Finset V) := by
         intro hsub
@@ -75,13 +75,13 @@ theorem equal_neighbour_dichotomy (hpos : ∀ t, 0 < w t) {v a b : V}
       obtain ⟨c,hcmem,hcnot⟩ := Finset.not_subset.mp hnot
       have hc : G.Adj v c := (G.mem_neighborFinset v c).mp hcmem
       simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hcnot
-      have hcase := equal_neighbour_two_leaves G w hbal hpos ha hb hc hab (Ne.symm hcnot.1)
+      have hcase := equal_neighbor_two_leaves G w hbal hpos ha hb hc hab (Ne.symm hcnot.1)
         (Ne.symm hcnot.2) he
       exact ⟨hcase.1,hcase.2.2.1⟩
 
 include hbal in
 /-- An equal-weight edge in a connected positive balanced graph makes every
-vertex either equal-weight with an equal-weight neighbour, or a half-weight
+vertex either equal-weight with an equal-weight neighbor, or a half-weight
 leaf attached to such a vertex. -/
 theorem equal_edge_global_cover (hpos : ∀ t, 0 < w t) (hconn : G.Connected)
     {root a : V} (ha : G.Adj root a) (he : w a = w root) :
@@ -95,7 +95,7 @@ theorem equal_edge_global_cover (hpos : ∀ t, 0 < w t) (hconn : G.Connected)
   | @tail v u hpath hedge ih =>
     rcases ih with ⟨hv, a, hva, hwa⟩ | ⟨hv, a, hva, hwa, hparent, honly⟩
     · have heq : w a = w v := hwa.trans hv.symm
-      rcases equal_neighbour_dichotomy G w hbal hpos hva hedge heq with hu | ⟨hu,hleaf⟩
+      rcases equal_neighbor_dichotomy G w hbal hpos hva hedge heq with hu | ⟨hu,hleaf⟩
       · exact .inl ⟨hu.trans hv,v,hedge.symm,hv⟩
       · exact .inr ⟨by omega,v,hedge.symm,hv,⟨a,hva,hwa⟩,hleaf⟩
     · have hu : u = a := honly u hedge
@@ -111,9 +111,9 @@ theorem equal_edge_primitive_weights (hpos : ∀ t, 0 < w t) (hconn : G.Connecte
     w root = 2 ∧ ∀ x,
       (w x = 2 ∧ ∃ y, G.Adj x y ∧ w y = 2) ∨
       (w x = 1 ∧ ∃ y, G.Adj x y ∧ w y = 2 ∧ ∀ t, G.Adj x t → t = y) := by
-  obtain ⟨b,c,hbc,hb,hc,hblt,hclt⟩ := exists_two_lower_neighbours G w hbal hpos root hdeg
+  obtain ⟨b,c,hbc,hb,hc,hblt,hclt⟩ := exists_two_lower_neighbors G w hbal hpos root hdeg
   have hbhalf : 2 * w b = w root := by
-    rcases equal_neighbour_dichotomy G w hbal hpos ha hb he with h | h
+    rcases equal_neighbor_dichotomy G w hbal hpos ha hb he with h | h
     · omega
     · exact h.1
   have hdall : w b ∣ Finset.univ.gcd w := Finset.dvd_gcd (fun x _ ↦ by
@@ -149,8 +149,8 @@ theorem equal_edge_induced_connected (hpos : ∀ t, 0 < w t) (hconn : G.Connecte
   exact ⟨hpre⟩
 
 include hbal in
-/-- A branch vertex has at most one neighbour of its own weight. -/
-theorem equal_neighbour_unique_at_branch (hpos : ∀ t, 0 < w t) {v a b : V}
+/-- A branch vertex has at most one neighbor of its own weight. -/
+theorem equal_neighbor_unique_at_branch (hpos : ∀ t, 0 < w t) {v a b : V}
     (ha : G.Adj v a) (hb : G.Adj v b) (hea : w a = w v) (heb : w b = w v)
     (hdeg : 3 ≤ G.degree v) : b = a := by
   classical
@@ -164,13 +164,13 @@ theorem equal_neighbour_unique_at_branch (hpos : ∀ t, 0 < w t) {v a b : V}
   obtain ⟨c,hcmem,hcnot⟩ := Finset.not_subset.mp hnot
   have hc : G.Adj v c := (G.mem_neighborFinset v c).mp hcmem
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hcnot
-  have hsum := three_neighbour_weights_le_twice G w hbal ha hb hc (Ne.symm hba)
+  have hsum := three_neighbor_weights_le_twice G w hbal ha hb hc (Ne.symm hba)
     (Ne.symm hcnot.1) (Ne.symm hcnot.2)
   have hp := hpos c
   omega
 
 include hbal in
-/-- In the equal-weight induced graph every vertex has at most two neighbours. -/
+/-- In the equal-weight induced graph every vertex has at most two neighbors. -/
 theorem equal_weight_induced_degree_le_two (hpos : ∀ t, 0 < w t) (root : V) :
     ∀ v : {v // w v = w root},
       (G.induce {v | w v = w root}).degree v ≤ 2 := by
@@ -189,7 +189,7 @@ theorem equal_weight_induced_degree_le_two (hpos : ∀ t, 0 < w t) (root : V) :
   have hxy' : x.val ≠ y.val := fun h ↦ hxy (Subtype.ext h)
   have hxz' : x.val ≠ z.val := fun h ↦ hxz (Subtype.ext h)
   have hyz' : y.val ≠ z.val := fun h ↦ hyz (Subtype.ext h)
-  have hsum := three_neighbour_weights_le_twice G w hbal hx' hy' hz' hxy' hxz' hyz'
+  have hsum := three_neighbor_weights_le_twice G w hbal hx' hy' hz' hxy' hxz' hyz'
   have hp := hpos root
   have hv := v.property
   have hxw := x.property
@@ -211,10 +211,10 @@ theorem equal_edge_branch_induced_degree_one (hpos : ∀ t, 0 < w t) {root a : V
   refine ⟨⟨a,he⟩, ha, ?_⟩
   intro b hb
   apply Subtype.ext
-  exact equal_neighbour_unique_at_branch G w hbal hpos ha hb he b.property hdeg
+  exact equal_neighbor_unique_at_branch G w hbal hpos ha hb he b.property hdeg
 
 include hbal in
-/-- The equal-weight vertices of a branch with an equal-weight neighbour form
+/-- The equal-weight vertices of a branch with an equal-weight neighbor form
 a simple spanning path, with no additional equal-weight edges. -/
 theorem equal_edge_spanning_path (hpos : ∀ t, 0 < w t) (hconn : G.Connected)
     {root a : V} (ha : G.Adj root a) (he : w a = w root) (hdeg : 3 ≤ G.degree root) :
@@ -233,15 +233,15 @@ theorem equal_edge_spanning_path (hpos : ∀ t, 0 < w t) (hconn : G.Connected)
     (equal_edge_branch_induced_degree_one G w hbal hpos ha he hdeg)
 
 include hbal in
-/-- At a degree-two vertex, one equal-weight neighbour forces the other
-neighbour to have the same weight. -/
-theorem equal_neighbour_degree_two_all_equal {v a : V} (ha : G.Adj v a)
+/-- At a degree-two vertex, one equal-weight neighbor forces the other
+neighbor to have the same weight. -/
+theorem equal_neighbor_degree_two_all_equal {v a : V} (ha : G.Adj v a)
     (he : w a = w v) (hdeg : G.degree v = 2) :
     ∀ b, G.Adj v b → w b = w v := by
   intro b hb
   by_cases hba : b = a
   · simpa [hba] using he
-  · have hsum := two_neighbour_eq_of_degree_two G w hbal ha hb (Ne.symm hba) hdeg
+  · have hsum := two_neighbor_eq_of_degree_two G w hbal ha hb (Ne.symm hba) hdeg
     omega
 
 include hbal in
@@ -257,13 +257,13 @@ theorem equal_edge_induced_degree_cases (hpos : ∀ t, 0 < w t) (hconn : G.Conne
   rcases equal_edge_global_cover G w hbal hpos hconn ha he v.val with
     ⟨_,b,hvb,hb⟩ | ⟨hhalf,_,_,_,_,_⟩
   · have hbe : w b = w v.val := hb.trans hv.symm
-    rcases degree_of_equal_neighbour G w hbal hpos hvb hbe with hdeg | hdeg
+    rcases degree_of_equal_neighbor G w hbal hpos hvb hbe with hdeg | hdeg
     · left
       refine ⟨hdeg,?_⟩
       have hsub : G.neighborSet v.val ⊆ {t | w t = w root} := by
         intro t ht
         change w t = w root
-        exact (equal_neighbour_degree_two_all_equal G w hbal hvb hbe hdeg t ht).trans hv
+        exact (equal_neighbor_degree_two_all_equal G w hbal hvb hbe hdeg t ht).trans hv
       simpa [hdeg] using G.degree_induce_of_neighborSet_subset (s := {t | w t = w root}) (v := v) hsub
     · right
       refine ⟨hdeg,?_⟩
@@ -271,7 +271,7 @@ theorem equal_edge_induced_degree_cases (hpos : ∀ t, 0 < w t) (hconn : G.Conne
       refine ⟨⟨b,hb⟩, hvb, ?_⟩
       intro u hu
       apply Subtype.ext
-      exact equal_neighbour_unique_at_branch G w hbal hpos hvb hu hbe
+      exact equal_neighbor_unique_at_branch G w hbal hpos hvb hu hbe
         (u.property.trans hv.symm) (by omega)
   · have hp := hpos root
     omega

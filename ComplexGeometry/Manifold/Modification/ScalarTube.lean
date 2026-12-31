@@ -1,13 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.FiniteCentreModification
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
 public import ComplexGeometry.Manifold.Extension.HartogsDescent
 public import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import ComplexGeometry.LineBundle.Morphism.Basic
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
-# Scalar descent on tubes for a finite centre
+# Scalar descent on tubes for a finite center
 -/
 
 @[expose] public noncomputable section
@@ -25,9 +25,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → Y} (hp : IsModificationOffFinite E p) {ι : Type*} (L : LineCocycle E X ι)
 
 theorem exists_scalar_on_base (d : 2 ≤ finrank ℂ E) {U : Opens Y}
-    (f : HolomorphicFunction E (fibreTube hp.holomorphic.continuous U)) :
+    (f : HolomorphicFunction E (fiberTube hp.holomorphic.continuous U)) :
     ∃ a : Y → ℂ, ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ) ∞ a U ∧
-      ∀ x : fibreTube hp.holomorphic.continuous U, a (p x.val) = f x := by
+      ∀ x : fiberTube hp.holomorphic.continuous U, a (p x.val) = f x := by
   obtain ⟨S,σ,hS,hσ,hr,_,hd⟩ := hp.inverse
   obtain ⟨g,he,hg⟩ := exists_local_representative f
   have hg' : ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ) ∞ g (p ⁻¹' (U : Set Y)) :=
@@ -37,11 +37,11 @@ theorem exists_scalar_on_base (d : 2 ≤ finrank ℂ E) {U : Opens Y}
   exact ⟨a,ha,fun x ↦ (h x.property).trans (he x)⟩
 
 theorem exists_descended_pairing (d : 2 ≤ finrank ℂ E) {U : Opens Y}
-    (v : (L.homLine (trivial E X)).sectionsOn (fibreTube hp.holomorphic.continuous U))
+    (v : (L.homLine (trivial E X)).sectionsOn (fiberTube hp.holomorphic.continuous U))
     (s : L.sections) :
     ∃ a : Y → ℂ, ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ) ∞ a U ∧
-      ∀ x : fibreTube hp.holomorphic.continuous U, a (p x.val) = v.val x * s.val x.val := by
-  let W := fibreTube hp.holomorphic.continuous U
+      ∀ x : fiberTube hp.holomorphic.continuous U, a (p x.val) = v.val x * s.val x.val := by
+  let W := fiberTube hp.holomorphic.continuous U
   have hv : (fun x : W ↦ v.val x * s.val x.val) ∈ (trivial E W).sections :=
     (L.restrict W).hom_mul_mem (trivial E W) v.property (L.toOpen W s).property
   exact hp.exists_scalar_on_base d ⟨_,mem_trivial_sections_iff.mp hv⟩

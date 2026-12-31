@@ -20,7 +20,7 @@ variable {E : Type*} {X B : Type}
   {p : X → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   [T2Space X] [T2Space B]
   {U : Opens B} {b : B} (hu : (U : Set B) ⊆ (chartAt ℂ b).source)
-  (D : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b (p x.val)))
+  (D : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b (p x.val)))
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ X] [IsManifold 𝓘(ℂ) ∞ B]
     [T2Space X] [T2Space B] in

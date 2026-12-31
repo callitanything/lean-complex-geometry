@@ -41,8 +41,8 @@ theorem eventually_eq_add_lift {i : X} (hi : x ∈ D.domain i) :
 theorem contMDiffAt_coord (j : J) :
     ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ (fun y ↦ v y j) x := by
   apply (contMDiffAt_const (c := (v x - D.lift x x) j) |>.add
-    (D.holomorphic x j x (D.centre x))).congr_of_eventuallyEq
-  filter_upwards [D.eventually_eq_add_lift hv he (D.centre x)] with y hy
+    (D.holomorphic x j x (D.center x))).congr_of_eventuallyEq
+  filter_upwards [D.eventually_eq_add_lift hv he (D.center x)] with y hy
   exact congrFun hy j
 
 theorem differential_coord (j : J) :
@@ -50,12 +50,12 @@ theorem differential_coord (j : J) :
   let u := fun y ↦ v y j
   let w := fun y ↦ D.lift x y j
   have hc : (u - w) =ᶠ[𝓝 x] fun _ ↦ u x - w x := by
-    filter_upwards [D.eventually_eq_add_lift hv he (D.centre x)] with y hy
+    filter_upwards [D.eventually_eq_add_lift hv he (D.center x)] with y hy
     exact sub_eq_iff_eq_add.mpr (congrFun hy j)
   have hd : mvfderiv 𝓘(ℂ,E) (u - w) x = mvfderiv 𝓘(ℂ,E) (fun _ ↦ u x - w x) x :=
     hc.mfderiv_eq (I := 𝓘(ℂ,E)) (I' := 𝓘(ℂ))
   rw [mvfderiv_sub ((D.contMDiffAt_coord hv he j).mdifferentiableAt (by simp))
-    ((D.holomorphic x j x (D.centre x)).mdifferentiableAt (by simp)),mvfderiv_const] at hd
-  exact (D.differential x j x (D.centre x)).trans (sub_eq_zero.mp hd).symm
+    ((D.holomorphic x j x (D.center x)).mdifferentiableAt (by simp)),mvfderiv_const] at hd
+  exact (D.differential x j x (D.center x)).trans (sub_eq_zero.mp hd).symm
 
 end ComplexGeometry.LatticePrimitives

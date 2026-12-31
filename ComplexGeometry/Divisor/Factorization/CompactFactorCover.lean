@@ -5,8 +5,8 @@ public import ComplexGeometry.Divisor.Factorization.FactorCover
 /-!
 # Finite factorizations near a compact zero set
 
-Choose the centres on the compact set itself. Every smaller neighbourhood
-of the set then retains a centre for each weight in the original list.
+Choose the centers on the compact set itself. Every smaller neighborhood
+of the set then retains a center for each weight in the original list.
 -/
 
 public section

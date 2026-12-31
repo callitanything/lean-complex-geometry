@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.FibreBundle.BundleChart
+public import ComplexGeometry.Manifold.FiberBundle.BundleChart
 public import ComplexGeometry.Surface.EllipticBundle.Basic
 public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
 public import ComplexGeometry.Topology.Covering.Deck.CoverTower
@@ -9,9 +9,9 @@ public import Mathlib.Analysis.Convex.Contractible
 /-!
 # A universal covering for an elliptic bundle over an elliptic curve
 
-Over the universal base the coordinate in each elliptic fibre can be
+Over the universal base the coordinate in each elliptic fiber can be
 chosen to depend continuously on the base point. Pulling back the covering
-of the fibre then gives a universal covering by the product of two planes.
+of the fiber then gives a universal covering by the product of two planes.
 -/
 
 @[expose] public noncomputable section
@@ -30,15 +30,15 @@ variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- Coordinates on the bundle after pulling back to the complex line. -/
 structure EllipticCoordinates (f : Y → EllipticQuotient B) where
-  bundle : IsHolomorphicFibreBundle E ℂ ℂ (EllipticQuotient F) f
+  bundle : IsHolomorphicFiberBundle E ℂ ℂ (EllipticQuotient F) f
   coord : ℂ → EllipticQuotient F → Y
   continuous : Continuous (uncurry coord)
-  hol : ∀ z, IsHolomorphicFibreCoordinate E ℂ f (translationProjection B z) (coord z)
+  hol : ∀ z, IsHolomorphicFiberCoordinate E ℂ f (translationProjection B z) (coord z)
 
 variable {E B F} {f : Y → EllipticQuotient B}
 
-theorem IsHolomorphicFibreBundle.nonempty_ellipticCoordinates
-    (h : IsHolomorphicFibreBundle E ℂ ℂ (EllipticQuotient F) f) :
+theorem IsHolomorphicFiberBundle.nonempty_ellipticCoordinates
+    (h : IsHolomorphicFiberBundle E ℂ ℂ (EllipticQuotient F) f) :
     Nonempty (EllipticCoordinates E B F f) := by
   obtain ⟨e, he, hr⟩ := h.exists_coordinates (isCoveringMap_translationProjection B).continuous
   exact ⟨⟨h, e, he, hr⟩⟩
@@ -47,7 +47,7 @@ namespace EllipticCoordinates
 
 variable (t : EllipticCoordinates E B F f)
 
-/-- The covering projection using the chosen fibre coordinates. -/
+/-- The covering projection using the chosen fiber coordinates. -/
 def proj (x : ℂ × ℂ) : Y := t.coord x.1 (translationProjection F x.2)
 
 theorem base (x : ℂ × ℂ) : f (t.proj x) = translationProjection B x.1 :=
@@ -56,7 +56,7 @@ theorem base (x : ℂ × ℂ) : f (t.proj x) = translationProjection B x.1 :=
 theorem vertical_eq_iff (z w u : ℂ) : t.proj (z, w) = t.proj (z, u) ↔ w - u ∈ F :=
   (t.hol z).injective.eq_iff.trans (translationProjection_eq_iff F)
 
-theorem exists_fibre_preimage {z : ℂ} {y : Y} (hy : f y = translationProjection B z) :
+theorem exists_fiber_preimage {z : ℂ} {y : Y} (hy : f y = translationProjection B z) :
     ∃ w, t.proj (z, w) = y := by
   obtain ⟨v, hv⟩ := (t.hol z).exists_preimage hy
   obtain ⟨w, rfl⟩ := (show Surjective (translationProjection F) from Quotient.mk_surjective) v
@@ -65,14 +65,14 @@ theorem exists_fibre_preimage {z : ℂ} {y : Y} (hy : f y = translationProjectio
 theorem surjective : Surjective t.proj := by
   intro y
   obtain ⟨z, hz⟩ := (show Surjective (translationProjection B) from Quotient.mk_surjective) (f y)
-  obtain ⟨w, hw⟩ := t.exists_fibre_preimage hz.symm
+  obtain ⟨w, hw⟩ := t.exists_fiber_preimage hz.symm
   exact ⟨(z, w), hw⟩
 
 variable [IsZLattice ℝ F] [T2Space Y]
 
 theorem covering_coord : IsCoveringMap (uncurry t.coord) := by
   have := compactSpace_complexTorus F
-  exact isCoveringMap_of_fibre_coordinates (isCoveringMap_translationProjection B)
+  exact isCoveringMap_of_fiber_coordinates (isCoveringMap_translationProjection B)
     t.bundle.1.continuous t.continuous (fun z ↦ (t.hol z).2.1) (fun z ↦ (t.hol z).injective)
     (fun z _ hy ↦ (t.hol z).exists_preimage hy)
 

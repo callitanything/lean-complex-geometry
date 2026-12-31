@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.FibreLine
+public import ComplexGeometry.Surface.Blowup.Pencil.FiberLine
 public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
 public import ComplexGeometry.LineBundle.Picard.Pullback
 public import ComplexGeometry.Curve.Sphere.LineBundle.Canonical

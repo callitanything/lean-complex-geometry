@@ -30,7 +30,7 @@ every positive plurigenus independently of minimality or algebraic dimension. -/
 theorem kodairaDimension_eq_bot_of_ruled_or_plane (d : finrank ℂ E = 2)
     (h : (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : X → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : X → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     Nonempty (X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)) :
     kodairaDimension E X = ⊥ := by
   rcases h with ⟨B,t,c,a,hT,hK,hC,hN,p,hp⟩ | he
@@ -42,7 +42,7 @@ theorem IsMinimalSurface.negative_recognition_of_algebraicDimension_two_or_obstr
     (hm : IsMinimalSurface E X) (ha : algebraicDimension E X = 2) :
     (((∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : X → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : X → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     Nonempty (X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)) ↔
       kodairaDimension E X = ⊥) ∨
       (∃ A : LineCocycle E X (Fin 2 → X), 0 < A.intersectionNumber hm.dimension A ∧
@@ -66,7 +66,7 @@ theorem MinimalModel.negative_recognition_of_algebraicDimension_two_or_obstructi
     (M : MinimalModel E X) (ha : algebraicDimension E X = 2) :
     (((∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : M.Space → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : M.Space → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     Nonempty (M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)) ↔
       kodairaDimension E X = ⊥) ∨
       (∃ A : LineCocycle E M.Space (Fin 2 → M.Space), 0 < A.intersectionNumber M.finrank A ∧

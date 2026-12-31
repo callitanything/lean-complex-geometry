@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
 /-!
 # The pullback and direct image correspondence for lines
 
-No assumptions on the dimension, compactness or fibres of the
+No assumptions on the dimension, compactness or fibers of the
 holomorphic map enter this comparison.
 -/
 
@@ -56,12 +56,12 @@ theorem directMap_comp_pullback (a : (A.pullback hp).Hom K) (c : C.Hom A) :
   funext x
   change (directApp hp (directMap hp (a.comp (c.pullback hp))) U s).val x =
     (directApp hp (directMap hp a) U (moduleApp c.moduleMap U s)).val x
-  change (show K.sectionsOn (fibreTube hp.continuous U) from
+  change (show K.sectionsOn (fiberTube hp.continuous U) from
     (directMap hp (a.comp (c.pullback hp))).val.app (op U) s).val x = _
   rw [directMap_apply]
   change a.val x.val * c.val (p x.val) * s.val (tubeProjection hp.continuous U x) =
     (directApp hp (directMap hp a) U (moduleApp c.moduleMap U s)).val x
-  change _ = (show K.sectionsOn (fibreTube hp.continuous U) from
+  change _ = (show K.sectionsOn (fiberTube hp.continuous U) from
     (directMap hp a).val.app (op U) (moduleApp c.moduleMap U s)).val x
   rw [directMap_apply, moduleApp_moduleMap, Hom.mapOn_apply]
   change a.val x.val * c.val (p x.val) * s.val (tubeProjection hp.continuous U x) =

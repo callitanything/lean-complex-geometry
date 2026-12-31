@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalOpenClass
-public import ComplexGeometry.Topology.FibreBundle.Parallel.ParallelExtension
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelExtension
 public import Mathlib.Topology.Homotopy.LocallyContractible
 
 /-!
-# Passing from cycles on a tube to their restrictions on fibres
+# Passing from cycles on a tube to their restrictions on fibers
 -/
 
 @[expose] public noncomputable section

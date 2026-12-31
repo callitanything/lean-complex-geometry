@@ -4,9 +4,9 @@ public import ComplexGeometry.Surface.EllipticBundle.Period.ContinuousSlope
 public import ComplexGeometry.Torus.EllipticCurve.Lift
 
 /-!
-# Comparing lifted fibre coordinates with local bundle charts
+# Comparing lifted fiber coordinates with local bundle charts
 
-In a continuous family of holomorphic fibre coordinates the change
+In a continuous family of holomorphic fiber coordinates the change
 to a given bundle chart has locally constant linear part. Only its
 translation term may fail to be holomorphic in the base variable.
 -/

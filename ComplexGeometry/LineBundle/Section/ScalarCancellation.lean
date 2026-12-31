@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Section.ScalarSection
 
 /-!
-# Cancelling a scalar coefficient
+# Canceling a scalar coefficient
 
 When the two scalar functions have no common zero, a scalar equation
 exhibits a local quotient at each zero of the first.

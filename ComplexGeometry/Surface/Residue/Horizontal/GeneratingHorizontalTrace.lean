@@ -27,7 +27,7 @@ variable {X E B : Type} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace
 
 variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
   (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
-  (hc : Dense {x | (fibreDivisorSection hp b).val x ≠ 0})
+  (hc : Dense {x | (fiberDivisorSection hp b).val x ≠ 0})
   [T2Space X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   (hpr : IsProperMap p)
   (e : E ≃ₗ[ℂ] ℂ × ℂ)
@@ -36,20 +36,20 @@ variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
 
 include hc hz hf in
 /-- If the canonical section cannot be divided by the whole Cartier
-fibre, one curve supplies both generation and a nonzero trace value. -/
+fiber, one curve supplies both generation and a nonzero trace value. -/
 theorem exists_generating_horizontal_trace
-    (hn : ¬ DividesSection (fibreDivisorSection hp b) η) :
+    (hn : ¬ DividesSection (fiberDivisorSection hp b) η) :
     ∃ x ∈ hypersurfaceRegularLocus E (p ⁻¹' {b}), x ∉ Z ∧
       ∃ V : Opens B, b ∈ V ∧
       ∀ (U : Opens B) (hb : b ∈ U), U ≤ V →
-        ∃ (D : Set (fibreTube hp.continuous U))
+        ∃ (D : Set (fiberTube hp.continuous U))
           (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧ x ∈ Subtype.val '' D ∧
           (∀ᶠ y in 𝓝 (⟨b,hb⟩ : U),
             Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U) e))) ∧
           let f := contMDiff_tubeProjection hp U
           let g := isProperMap_tubeProjection hp.continuous hpr U
-          let T := fibreTube hp.continuous U
+          let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T ((canonicalLine E X).toOpen T η)
           ∃ (W : Opens U) (hw : (⟨b,hb⟩ : U) ∈ W) (v : (hD.parts f e).val.obj (op W)),
             (show (canonicalLine ℂ U).sectionsOn W from
@@ -57,7 +57,7 @@ theorem exists_generating_horizontal_trace
   obtain ⟨x,hr,hx,V,hV,ht⟩ := exists_generating_horizontal_order.{0} hp hc hpr e hz hf hn
   refine ⟨x,hr,hx,V,hV,fun U hb hU ↦ ?_⟩
   obtain ⟨D,hD,hs,hg,ho⟩ := ht U hb hU
-  let T := fibreTube hp.continuous U
+  let T := fiberTube hp.continuous U
   let := hD.smooth.embeddedAtlas.chartedSpace
   let := hD.smooth.embeddedAtlas.isManifold
   obtain ⟨y,hy,hh⟩ := ho (jacobianIso (isLocalDiffeomorph_subtypeVal (𝕜 := ℂ) (E := E) T))

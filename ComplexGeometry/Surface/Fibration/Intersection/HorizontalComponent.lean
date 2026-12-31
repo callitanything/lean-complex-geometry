@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.FibrePowers
+public import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
 public import ComplexGeometry.Fibration.Curve.CurveSurjection
 
 /-!
-# A nonzero fibre intersection gives a horizontal component
+# A nonzero fiber intersection gives a horizontal component
 -/
 
 @[expose] public noncomputable section

@@ -49,7 +49,7 @@ end IsStrictTransformSequence
 
 /-- A finite sequence ending with smooth support. Repeated components
 of the final divisor are allowed. The list records the multiplicities
-of the actual sections and counts each centre once. -/
+of the actual sections and counts each center once. -/
 def LineCocycle.HasSmoothStrictTransform (s : L.sections) : Prop :=
   ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : ChartedSpace E Y)
       (_ : IsManifold 𝓘(ℂ,E) ∞ Y) (_ : T2Space Y)

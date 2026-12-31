@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.FibrePullback
+public import ComplexGeometry.Surface.Ruled.Numerical.FiberPullback
 public import ComplexGeometry.Surface.Ruled.Numerical.StructureEuler
 public import ComplexGeometry.Surface.AlgebraicDimension.RiemannRoch
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
@@ -14,7 +14,7 @@ public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsHolomorphicFibreBundle
+namespace ComplexGeometry.IsHolomorphicFiberBundle
 
 open Module LineCocycle CurveDivisor
 
@@ -26,10 +26,10 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
 
-/-- The inverse of a line of fibre degree one is acyclic. Its surface
+/-- The inverse of a line of fiber degree one is acyclic. Its surface
 Riemann–Roch identity therefore determines the adjunction expression. -/
 theorem adjunction_of_sphere_degree_one
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p)
     (d : finrank ℂ E = 2) (b : B) {ι : Type*} (L : LineCocycle E X ι)
     (hd : ((line (point b)).pullback h.1).intersectionNumber d L = 1) :
     L.intersectionNumber d L + (canonicalLine E X).intersectionNumber d L =
@@ -43,12 +43,12 @@ theorem adjunction_of_sphere_degree_one
   omega
 
 theorem canonicalSquare_of_sphere
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
     canonicalSquare X d = 8 * (1 - (curveGenus B : ℤ)) := by
   obtain ⟨b⟩ := (inferInstance : Nonempty B)
   obtain ⟨A,ha⟩ := h.exists_line_of_sphere_degree_one d b
   have hj := h.adjunction_of_sphere_degree_one d b A ha
-  have hk := (h.sphere_fibre_numbers d b).2.2.2
+  have hk := (h.sphere_fiber_numbers d b).2.2.2
   have hz : ((line (point b)).pullback h.1).intersectionNumber d
       ((canonicalLine E X).tensor (A.power 2)) = 0 := by
     rw [intersectionNumber_tensor_right,intersectionNumber_power_right,ha,
@@ -61,4 +61,4 @@ theorem canonicalSquare_of_sphere
   unfold canonicalSquare
   omega
 
-end ComplexGeometry.IsHolomorphicFibreBundle
+end ComplexGeometry.IsHolomorphicFiberBundle

@@ -9,7 +9,7 @@ public import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
 /-!
 # Secondary Kodaira surfaces of every possible canonical order
 
-The base and fibre periods are taken from the same quadratic ring.
+The base and fiber periods are taken from the same quadratic ring.
 A horizontal rotation preserves the shear while the carefully chosen
 vertical translation rules out fixed points even over fixed base points.
 -/
@@ -43,7 +43,7 @@ def integralShear (L : Submodule ℤ ℂ) [DiscreteTopology L] [IsZLattice ℝ L
     (hm : ∀ u ∈ L, ∀ v ∈ L, u * v ∈ L) (hc : ∀ u ∈ L, conj u ∈ L)
     (n : ℕ) : ShearPeriods where
   base := L
-  fibre := L
+  fiber := L
   slope := (n : ℂ) • Complex.conjCLE.toContinuousLinearMap
   integral u hu v hv := by
     change (n : ℂ) * conj u * v ∈ L

@@ -27,8 +27,8 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 
 /-- Resolve the pair on the ruled surface, then use the three
 generators to produce the other projection to the projective plane. -/
-theorem IsHolomorphicFibreBundle.isRationalSurface_of_genus_zero
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+theorem IsHolomorphicFiberBundle.isRationalSurface_of_genus_zero
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p)
     (d : finrank ℂ E = 2) (ha : algebraicDimension E X = 2) (hg : curveGenus B = 0)
     (hne : ¬ ∃ J : LineCocycle E X X, finrank ℂ (J.homLine (canonicalLine E X)).sections <
       finrank ℂ (J.cohomology 2)) :

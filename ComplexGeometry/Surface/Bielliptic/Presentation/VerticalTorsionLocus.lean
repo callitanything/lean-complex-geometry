@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Torus.TranslationProjection
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
-# The vertical torsion locus as the fibre of a torus-valued map
+# The vertical torsion locus as the fiber of a torus-valued map
 -/
 
 @[expose] public noncomputable section
@@ -35,7 +35,7 @@ theorem isAnalyticHypersurface_vertical_torsion (L : Submodule ℤ ℂ) [Discret
   obtain ⟨y,hy⟩ := exists_ne (translationProjection L 0)
   obtain ⟨t,rfl⟩ := Quotient.mk_surjective y
   have hn : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hm.ne'
-  apply isAnalyticHypersurface_fibre hq
+  apply isAnalyticHypersurface_fiber hq
   exact ⟨(0,(m : ℂ)⁻¹ * t),(congrArg (translationProjection L)
     (mul_inv_cancel_left₀ hn t)).trans_ne hy⟩
 

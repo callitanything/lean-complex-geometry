@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.BundleTubes
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.BundleTubes
 
 /-!
 # Induction along homotopies with compact support

@@ -23,20 +23,20 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {hp : Continuous p} {U V : Opens B} {c : ℂ → M}
 
 /-- The coefficient has finite order and realizes the minimum over
-all sections defined near the marked fibre inside this tube. -/
-def HasMinimalArcOrder (hp : Continuous p) (s : L.sectionsOn (fibreTube hp U))
+all sections defined near the marked fiber inside this tube. -/
+def HasMinimalArcOrder (hp : Continuous p) (s : L.sectionsOn (fiberTube hp U))
     (c : ℂ → M) : Prop :=
   curveOrderAt (L.arcCoeff s c) 0 ≠ ⊤ ∧
-    ∀ V : Opens B, V ≤ U → p (c 0) ∈ V → ∀ t : L.sectionsOn (fibreTube hp V),
+    ∀ V : Opens B, V ≤ U → p (c 0) ∈ V → ∀ t : L.sectionsOn (fiberTube hp V),
       curveOrderAt (L.arcCoeff s c) 0 ≤ curveOrderAt (L.arcCoeff t c) 0
 
 theorem exists_minimal_arc_order (hU : p (c 0) ∈ U)
-    (s : L.sectionsOn (fibreTube hp U)) (hn : curveOrderAt (L.arcCoeff s c) 0 ≠ ⊤) :
+    (s : L.sectionsOn (fiberTube hp U)) (hn : curveOrderAt (L.arcCoeff s c) 0 ≠ ⊤) :
     ∃ V : Opens B, V ≤ U ∧ p (c 0) ∈ V ∧
-      ∃ t : L.sectionsOn (fibreTube hp V), HasMinimalArcOrder hp t c := by
+      ∃ t : L.sectionsOn (fiberTube hp V), HasMinimalArcOrder hp t c := by
   classical
   let P : ℕ → Prop := fun n ↦ ∃ V : Opens B, V ≤ U ∧ p (c 0) ∈ V ∧
-    ∃ t : L.sectionsOn (fibreTube hp V), curveOrderAt (L.arcCoeff t c) 0 = n
+    ∃ t : L.sectionsOn (fiberTube hp V), curveOrderAt (L.arcCoeff t c) 0 = n
   obtain ⟨n, hn'⟩ := ENat.ne_top_iff_exists.mp hn
   have hex : ∃ n, P n := ⟨n, U, le_rfl, hU, s, hn'.symm⟩
   obtain ⟨V, hVU, hV, t, ht⟩ := Nat.find_spec hex
@@ -53,12 +53,12 @@ theorem exists_minimal_arc_order (hU : p (c 0) ∈ U)
       rw [ht, ← hk]
       exact_mod_cast hmin
 
-theorem HasMinimalArcOrder.restrict {s : L.sectionsOn (fibreTube hp U)}
+theorem HasMinimalArcOrder.restrict {s : L.sectionsOn (fiberTube hp U)}
     (h : HasMinimalArcOrder hp s c) (i : V ≤ U) (hV : p (c 0) ∈ V)
     (hc : ContinuousAt c 0) :
-    HasMinimalArcOrder hp (L.restrictSections (fibreTube_mono hp i) s) c := by
-  have hcV : c 0 ∈ fibreTube hp V := hV
-  have he := curveOrderAt_congr (L.arcCoeff_restrict (fibreTube_mono hp i) s hcV hc)
+    HasMinimalArcOrder hp (L.restrictSections (fiberTube_mono hp i) s) c := by
+  have hcV : c 0 ∈ fiberTube hp V := hV
+  have he := curveOrderAt_congr (L.arcCoeff_restrict (fiberTube_mono hp i) s hcV hc)
   constructor
   · rw [he]
     exact h.1
@@ -66,12 +66,12 @@ theorem HasMinimalArcOrder.restrict {s : L.sectionsOn (fibreTube hp U)}
     rw [he]
     exact h.2 W (hWV.trans i) hW t
 
-theorem HasMinimalArcOrder.exists_quotient {s : L.sectionsOn (fibreTube hp U)}
+theorem HasMinimalArcOrder.exists_quotient {s : L.sectionsOn (fiberTube hp U)}
     (h : HasMinimalArcOrder hp s c) (hc : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, E) ∞ c 0)
-    (hU : p (c 0) ∈ U) (t : L.sectionsOn (fibreTube hp U)) :
+    (hU : p (c 0) ∈ U) (t : L.sectionsOn (fiberTube hp U)) :
     ∃ g : ℂ → ℂ, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ g 0 ∧
       ∀ᶠ z in 𝓝 0, L.arcCoeff t c z = g z * L.arcCoeff s c z := by
-  have hcU : c 0 ∈ fibreTube hp U := hU
+  have hcU : c 0 ∈ fiberTube hp U := hU
   exact (curveOrderAt_le_iff (L.contMDiffAt_arcCoeff s hcU hc)
     (L.contMDiffAt_arcCoeff t hcU hc)).mp (h.2 U le_rfl hU t)
 

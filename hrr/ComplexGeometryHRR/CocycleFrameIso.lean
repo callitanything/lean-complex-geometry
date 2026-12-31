@@ -10,7 +10,7 @@ noncomputable section
 namespace IndexInterop
 open AtiyahSinger AtiyahSinger.ComplexBundle Bundle ComplexGeometry
 open scoped Bundle Topology
-attribute [local instance] normOnFibre scalarsOnFibre
+attribute [local instance] normOnFiber scalarsOnFiber
 variable {E X ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] (L : LineCocycle E X ι)
 local instance : TopologicalSpace (TotalSpace Unit L.bundleCore.Fiber) := unitTopology L.bundleCore.Fiber

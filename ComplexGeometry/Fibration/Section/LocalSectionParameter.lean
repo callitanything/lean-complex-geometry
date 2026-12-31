@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Flow.Global.OrbitCoordinate
 
 /-!
-# A local section in a fibre parameter and uniqueness of its graph
+# A local section in a fiber parameter and uniqueness of its graph
 -/
 
 @[expose] public noncomputable section

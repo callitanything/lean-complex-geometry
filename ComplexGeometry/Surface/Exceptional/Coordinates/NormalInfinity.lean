@@ -16,7 +16,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -27,11 +27,11 @@ open ProjectiveGrowth
 
 namespace Atlas
 
-variable (T : Atlas P) {p q r : ↥T.centres}
+variable (T : Atlas P) {p q r : ↥T.centers}
 
-def inversePatch (p : ↥T.centres) : Set ℂ := atInfinity.symm ⁻¹' T.patch p
+def inversePatch (p : ↥T.centers) : Set ℂ := atInfinity.symm ⁻¹' T.patch p
 
-theorem open_inversePatch (p : ↥T.centres) : IsOpen (T.inversePatch p) :=
+theorem open_inversePatch (p : ↥T.centers) : IsOpen (T.inversePatch p) :=
   (T.isOpen p).preimage (show Continuous atInfinity.symm from
     continuous_iff_continuousAt.mpr fun z ↦ (PointBlowup.contMDiffAt_angle_symm true z).continuousAt)
 
@@ -41,7 +41,7 @@ theorem affine_of_inverse (w : ℂ) (hw : w ∈ T.inversePatch p) (hne : w ≠ 0
   rw [atInfinity_symm,reciprocal_coe hne] at hw
   exact hw
 
-theorem centre_infinity (hp : infinity ∈ T.patch p) : p.val = infinity := by
+theorem center_infinity (hp : infinity ∈ T.patch p) : p.val = infinity := by
   have h := (T.good hp).sphere
   generalize p.val = y at h ⊢
   induction y using OnePoint.rec with
@@ -51,7 +51,7 @@ theorem centre_infinity (hp : infinity ∈ T.patch p) : p.val = infinity := by
 theorem normal_at_inverse (hp : infinity ∈ T.patch p) (v : E) {w : ℂ} (hw : w ≠ 0) :
     normal P p.val (atInfinity.symm w) (w • v) = affineProject P p.val w⁻¹ v := by
   rw [atInfinity_symm,reciprocal_coe hw,affineProject,covector_smul_apply,map_smul,
-    T.centre_infinity hp]
+    T.center_infinity hp]
   simp [transverseScale]
 
 variable {T}
@@ -74,6 +74,6 @@ theorem Arcs.first_infinity [CompleteSpace E] (S : T.Arcs) (hp : infinity ∈ T.
 
 end Atlas
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

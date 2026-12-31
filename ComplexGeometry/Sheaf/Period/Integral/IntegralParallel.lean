@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralLocalClass
 public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafPeriods
 public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
-public import ComplexGeometry.Topology.FibreBundle.Parallel.LocalParallel
+public import ComplexGeometry.Topology.FiberBundle.Parallel.LocalParallel
 
 /-!
 # Integral sections give parallel families of rational cohomology classes
@@ -40,8 +40,8 @@ def rationalizedIntegralValue (a : U) :
 
 set_option backward.isDefEq.respectTransparency false in
 theorem rationalizedIntegralValue_parallel (s : integralFirstSections p U) :
-    (fun a : U ↦ rationalizedIntegralValue p hp hF a s) ∈ parallelFibreClasses p U 1 := by
-  apply mem_parallelFibreClasses_of_locally_restrictToFibres
+    (fun a : U ↦ rationalizedIntegralValue p hp hF a s) ∈ parallelFiberClasses p U 1 := by
+  apply mem_parallelFiberClasses_of_locally_restrictToFibers
   intro b
   obtain ⟨V, e, hb, α, hα⟩ := exists_local_integralClass p hp s b
   let : ParacompactSpace ↥(p ⁻¹' (V : Set B)) := paracompact_open (Opens.comap p V)

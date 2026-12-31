@@ -59,7 +59,7 @@ theorem localIntersection_inclusion (b : R.Curve)
   exact localIntersection_intrinsic e R.smooth b
     (multiplicityAt_ne_top_of_dense R.strict_dense _) ht
 
-theorem sum_on_fibre {A : Type*} [AddCommMonoid A] {f : R.Space → A}
+theorem sum_on_fiber {A : Type*} [AddCommMonoid A] {f : R.Space → A}
     (hf : Function.support f ⊆ {y | R.strict.val y = 0}) (x : X) :
     ∑ᶠ y ∈ R.projection ⁻¹' {x}, f y =
       ∑ᶠ b ∈ R.normalization ⁻¹' {x}, f (R.inclusion b) := by
@@ -83,7 +83,7 @@ theorem localIntersection_eq_sum [CompactSpace X]
     intro y hy
     by_contra hn
     exact hy (by simp [f,localIntersection_eq_zero _ _ _ (fun h ↦ hn h.1)])
-  rw [← Nat.cast_inj (R := ℤ),R.sequence.localIntersection_eq_sum R.dense hf,R.sum_on_fibre hs,
+  rw [← Nat.cast_inj (R := ℤ),R.sequence.localIntersection_eq_sum R.dense hf,R.sum_on_fiber hs,
     finsum_mem_eq_finite_toFinset_sum _ (R.isCurveNormalization.finite x),Nat.cast_sum]
   refine Finset.sum_congr rfl fun b _ ↦ ?_
   exact congrArg Nat.cast (R.localIntersection_inclusion b

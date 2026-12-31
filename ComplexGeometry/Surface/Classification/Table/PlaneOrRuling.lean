@@ -28,7 +28,7 @@ theorem plane_or_rational_ruling_of_firstBettiNumber_zero (d : finrank ℂ E = 2
     (h₁ : firstBettiNumber X = 0)
     (h : ((∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
         (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-        (p : X → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+        (p : X → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
       Nonempty (X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane))) :
     Nonempty (X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane) ∨ IsRuledSurface E X 0 := by
   rcases h with ⟨B,t,c,m,u,k,v,n,p,hp⟩ | he

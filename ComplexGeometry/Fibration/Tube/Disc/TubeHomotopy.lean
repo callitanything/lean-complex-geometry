@@ -6,7 +6,7 @@ public import ComplexGeometry.Manifold.Chart.CoordinateBall
 public import Mathlib.Analysis.Convex.Contractible
 
 /-!
-# A neighbourhood homotopy equivalence for a complex submanifold
+# A neighborhood homotopy equivalence for a complex submanifold
 -/
 
 @[expose] public noncomputable section
@@ -45,7 +45,7 @@ theorem exists_homotopyEquiv_range [T2Space X] [SecondCountableTopology X] {i : 
   · intro x
     exact (he' (k.symm x)).trans (congrArg Subtype.val (k.apply_symm_apply x))
 
-theorem exists_contractible_coordinate_neighbourhood (E : Type*) [NormedAddCommGroup E]
+theorem exists_contractible_coordinate_neighborhood (E : Type*) [NormedAddCommGroup E]
     [NormedSpace ℂ E] {X : Type*} [TopologicalSpace X] [ChartedSpace E X]
     [IsManifold 𝓘(ℂ,E) ∞ X] (x : X) :
     ∃ B : Set X, x ∈ B ∧ IsOpen B ∧ ContractibleSpace B := by

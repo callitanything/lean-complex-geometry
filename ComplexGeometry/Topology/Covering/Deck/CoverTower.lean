@@ -20,7 +20,7 @@ namespace ComplexGeometry
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   {p : X → Y} {q : Y → Z}
 
-/-- Local injectivity and fibre transitivity suffice for the quotient
+/-- Local injectivity and fiber transitivity suffice for the quotient
 covering condition on a connected Hausdorff total space. -/
 theorem isQuotientCoveringMap_of_deck_transitive [T2Space X] [PreconnectedSpace X]
     (hp : IsLocalHomeomorph p) (hs : Surjective p)

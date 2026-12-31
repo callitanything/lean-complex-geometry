@@ -29,7 +29,7 @@ variable [T2Space Y] [IsManifold 𝓘(ℂ, E) ∞ Y] {π : X → Y} (h : IsPrima
 
 include h
 
-theorem canonicalOrder_dvd_card_fibre (y : Y) :
+theorem canonicalOrder_dvd_card_fiber (y : Y) :
     canonicalOrder E Y ∣ Nat.card {x // π x = y} := by
   have := h.primary.1.manifold
   have := h.primary.1.compact
@@ -38,7 +38,7 @@ theorem canonicalOrder_dvd_card_fibre (y : Y) :
   have := h.connectedSpace
   have : FiniteDimensional ℂ E := .of_finrank_pos (by rw [h.primary.1.dimension]; decide)
   simpa only [h.primary.canonicalOrder_eq_one, one_mul] using
-    canonicalOrder_dvd_mul_card_fibre h.localDiffeomorph y
+    canonicalOrder_dvd_mul_card_fiber h.localDiffeomorph y
 
 theorem canonicalRoot_primary [FiniteDimensional ℂ E] {n : ℕ} {s : canonicalPower E Y n}
     {hn : 0 < n} {hs : ∀ y, s.val y ≠ 0} (hd : n = canonicalOrder E Y) :
@@ -114,7 +114,7 @@ theorem exists_cyclic_primary_cover (h : IsSecondaryKodairaSurface E Y) :
   let : ConnectedSpace Z := CanonicalRoot.connectedSpace_of_order rfl
   exact ⟨Z, inferInstance, inferInstance, inferInstance, CanonicalRoot.base,
     ⟨h.canonicalRoot_primary rfl, CanonicalRoot.isLocalDiffeomorph_base,
-      CanonicalRoot.surjective_base⟩, CanonicalRoot.isCoveringMap_base, CanonicalRoot.card_fibre,
+      CanonicalRoot.surjective_base⟩, CanonicalRoot.isCoveringMap_base, CanonicalRoot.card_fiber,
     CanonicalRoot.isCyclic_deck, ⟨CanonicalRoot.deckEquiv⟩⟩
 
 end IsSecondaryKodairaSurface

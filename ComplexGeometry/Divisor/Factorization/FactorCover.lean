@@ -6,11 +6,11 @@ public import ComplexGeometry.Manifold.Open.LocalOpenTarget
 public import ComplexGeometry.Divisor.Equation.CartierEquations
 
 /-!
-# Equations on a neighbourhood of the union of the patch centres
+# Equations on a neighborhood of the union of the patch centers
 
 Each pair of multiplicities gives an effective Cartier divisor on the
-covered open. The patch centres remain in the open so that restricting
-to a smaller neighbourhood preserves the transverse arcs.
+covered open. The patch centers remain in the open so that restricting
+to a smaller neighborhood preserves the transverse arcs.
 -/
 
 @[expose] public noncomputable section
@@ -24,7 +24,7 @@ variable {E M ι I : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] {L : LineCocycle E M ι}
   {T : M → ℂ} {s : L.sections} {U : Opens M}
 
-/-- A family of patches covering an open containing all their centres. -/
+/-- A family of patches covering an open containing all their centers. -/
 structure FactorCover (T : M → ℂ) (s : L.sections) (U : Opens M) (I : Type*) where
   patch : I → FactorPatch T s
   center_mem : ∀ i, (patch i).center ∈ U
@@ -35,7 +35,7 @@ namespace FactorCover
 
 variable (C : FactorCover T s U I)
 
-/-- A single set of pairs for the entire neighbourhood. -/
+/-- A single set of pairs for the entire neighborhood. -/
 def weights [Fintype I] : Finset (ℕ × ℕ) :=
   Finset.univ.biUnion fun i ↦ Finset.univ.image (C.patch i).weight
 

@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 public import ComplexGeometry.Sheaf.Coherent.Basic
 
 /-!
-# Using finite relations to pass from a germ to a neighbourhood
+# Using finite relations to pass from a germ to a neighborhood
 -/
 
 public section
@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U V : Opens X} {x : X}
   {I : Type} [Fintype I] {s : I → onOpen N U}
 
-/-- If every relation vanishes as a germ, then on one common neighbourhood
+/-- If every relation vanishes as a germ, then on one common neighborhood
 all relations vanish on every smaller open subset. -/
 theorem independent_near_of_relations_zero (hc : IsCoherent N) (hx : x ∈ U)
     (h : ∀ ⦃V : Opens X⦄ (e : V ≤ U), x ∈ V →

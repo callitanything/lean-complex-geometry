@@ -6,7 +6,7 @@ public import ComplexGeometry.LineBundle.Canonical.Jacobian
 public import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
-# Canonical powers with zeros confined to the central fibre
+# Canonical powers with zeros confined to the central fiber
 -/
 
 public section

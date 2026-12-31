@@ -23,7 +23,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable [IsManifold 𝓘(ℂ,E) ∞ M] (k : Basis (Fin 2) ℂ E)
 
 /-- The coefficient of the exterior product of two differentials in
-the chart centred at the first point. -/
+the chart centered at the first point. -/
 def chartWedge (f g : M → ℂ) (x y : M) : ℂ :=
   planeWedge k (chartDifferential E ℂ f x y) (chartDifferential E ℂ g x y)
 

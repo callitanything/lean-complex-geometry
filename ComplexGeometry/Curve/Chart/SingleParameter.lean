@@ -7,7 +7,7 @@ public import ComplexGeometry.Curve.Germ.CurveFactor
 # A holomorphic parameter with exactly one simple zero
 
 Use an open curve as the domain. Every point has such a parameter
-on every sufficiently small open neighbourhood.
+on every sufficiently small open neighborhood.
 -/
 
 @[expose] public noncomputable section

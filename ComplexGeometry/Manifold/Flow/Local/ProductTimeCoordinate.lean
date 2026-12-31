@@ -4,7 +4,7 @@ public import ComplexGeometry.Analysis.Cauchy.ParameterPrimitive
 public import ComplexGeometry.Manifold.Derivative.LocalInverse
 
 /-!
-# A fibre coordinate with derivative one along a prescribed nonzero velocity
+# A fiber coordinate with derivative one along a prescribed nonzero velocity
 -/
 
 @[expose] public noncomputable section

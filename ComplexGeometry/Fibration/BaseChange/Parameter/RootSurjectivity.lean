@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeImage
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeImage
 public import ComplexGeometry.Fibration.BaseChange.Tube.TubeRoot
 
 /-!
-# Surjectivity on every component of the central fibre of the root cover
+# Surjectivity on every component of the central fiber of the root cover
 -/
 
 public section
@@ -25,11 +25,11 @@ include hp hpr hc
 
 theorem exists_rootPresentation_surjOn {U : Opens B} (b : U) (hU : IsConnected (U : Set B))
     (hu : (U : Set B) ⊆ (chartAt ℂ b.val).source)
-    {Y : Type*} {f : ↥(fibreTube hp.continuous U) → Y}
+    {Y : Type*} {f : ↥(fiberTube hp.continuous U) → Y}
     (hf : Surjective (f ∘ inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) b))
     (hi : IsIrreducibleAnalyticSubset E (p ⁻¹' {b.val})) :
     let q := tubeProjection hp.continuous U
-    ∃ D : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b.val (p x.val)),
+    ∃ D : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b.val (p x.val)),
       D.IsReduced ∧ ConnectedSpace D.Cover ∧ IsConnected (D.parameter ⁻¹' {0}) ∧
       D.parameter ⁻¹' {0} = D.projection ⁻¹' (q ⁻¹' {b}) ∧
       ∀ S ∈ analyticComponents E (D.parameter ⁻¹' {0}), D.projection '' S = q ⁻¹' {b} ∧
@@ -39,6 +39,6 @@ theorem exists_rootPresentation_surjOn {U : Opens B} (b : U) (hU : IsConnected (
   refine ⟨D, hD, hconn, hzero, heq, ?_⟩
   intro S hS
   have himage := hcomponents S hS
-  exact ⟨himage, surjOn_of_image_tubeFibre ⟨p, hp.continuous⟩ b hf himage⟩
+  exact ⟨himage, surjOn_of_image_tubeFiber ⟨p, hp.continuous⟩ b hf himage⟩
 
 end ComplexGeometry

@@ -50,18 +50,18 @@ theorem orderAlong_axis (h : IsPlaneEquation s φ F 0) :
     L.orderAlong s (fun z ↦ φ (0,z)) = verticalOrder F (0,0) :=
   h.orderAlong_eq (analyticAt_const.prod analyticAt_id) rfl
 
-theorem exists_centred {m : ℕ} (h : IsPlaneEquation s φ F 0)
+theorem exists_centered {m : ℕ} (h : IsPlaneEquation s φ F 0)
     (hv : verticalOrder F (0,0) = ↑(m+1 : ℕ)) :
     ∃ (ψ : ℂ × ℂ → X) (G : ℂ × ℂ → ℂ), ψ 0 = φ 0 ∧
-      IsPlaneEquation s ψ G 0 ∧ IsVerticallyCentred G m := by
-  obtain ⟨u,hu,h0,hv'⟩ := exists_verticallyCentred h.analytic hv
+      IsPlaneEquation s ψ G 0 ∧ IsVerticallyCentered G m := by
+  obtain ⟨u,hu,h0,hv'⟩ := exists_verticallyCentered h.analytic hv
   have hd := PointBlowup.isLocalDiffeomorphAt_verticalTranslation hu
   have he : ((0 : ℂ × ℂ).1,u (0 : ℂ × ℂ).1 + (0 : ℂ × ℂ).2) = (0 : ℂ × ℂ) := by
     simp [h0,Prod.ext_iff]
   exact ⟨φ ∘ (fun p ↦ (p.1,u p.1+p.2)),_,congrArg φ he,h.precomp hd he,hv'⟩
 
 theorem exists_contact_of_not_smooth {m : ℕ} (h : IsPlaneEquation s φ F 0)
-    (hc : IsVerticallyCentred F m) (hn : ¬ HasSmoothSupportAt s (φ 0)) :
+    (hc : IsVerticallyCentered F m) (hn : ¬ HasSmoothSupportAt s (φ 0)) :
     ∃ j < m, verticalContact F j ≠ ⊤ := by
   rcases hc.exists_contact_or_power with he|⟨U,hU,hne,he⟩
   · exact he

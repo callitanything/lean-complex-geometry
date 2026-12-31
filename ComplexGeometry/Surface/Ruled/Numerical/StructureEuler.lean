@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Ruled.Numerical.PullbackCohomology
 public import ComplexGeometry.Surface.Classification.Table.RulingDimension
-public import ComplexGeometry.Surface.Ruled.Rational.FibreDegreeOne
+public import ComplexGeometry.Surface.Ruled.Rational.FiberDegreeOne
 
 /-!
 # The structure sheaf and degree-one lines on a ruling
@@ -13,7 +13,7 @@ public import ComplexGeometry.Surface.Ruled.Rational.FibreDegreeOne
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsHolomorphicFibreBundle
+namespace ComplexGeometry.IsHolomorphicFiberBundle
 
 open Module LineCocycle CurveDivisor
 
@@ -25,7 +25,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
 
-theorem structureEulerChar_of_sphere (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+theorem structureEulerChar_of_sphere (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p)
     (d : finrank ℂ E = 2) :
     structureEulerChar E X = 1 - (curveGenus B : ℤ) := by
   rw [← structureEulerChar_curve B,structureEulerChar,structureEulerChar,
@@ -36,15 +36,15 @@ theorem structureEulerChar_of_sphere (h : IsHolomorphicFibreBundle E ℂ ℂ Rie
   rfl
 
 theorem exists_line_of_sphere_degree_one
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p)
     (d : finrank ℂ E = 2) (b : B) :
     ∃ A : LineCocycle E X X, ((line (point b)).pullback h.1).intersectionNumber d A = 1 := by
-  obtain ⟨_,_,hf,hk⟩ := h.sphere_fibre_numbers d b
+  obtain ⟨_,_,hf,hk⟩ := h.sphere_fiber_numbers d b
   exact exists_intersection_one_of_isotropic (h.algebraicDimension_eq_two_of_sphere d)
     (h.subsingleton_holomorphic_of_sphere d 2 le_rfl) hf hk
 
 theorem euler_zero_of_sphere_degree_neg_one
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p)
     (d : finrank ℂ E = 2) (b : B) {ι : Type*} (L : LineCocycle E X ι)
     (hd : ((line (point b)).pullback h.1).intersectionNumber d L = -1) : L.holomorphicEulerChar = 0 := by
   have hz (q : ℕ) : finrank ℂ (L.cohomology q) = 0 := by
@@ -52,4 +52,4 @@ theorem euler_zero_of_sphere_degree_neg_one
     exact Module.finrank_zero_of_subsingleton
   simp [holomorphicEulerChar_def,hz]
 
-end ComplexGeometry.IsHolomorphicFibreBundle
+end ComplexGeometry.IsHolomorphicFiberBundle

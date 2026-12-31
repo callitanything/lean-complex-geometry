@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Intersection.IsotropicTest
 public import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
 
 /-!
-# Strict positivity of the canonical degree on fibres in the residual case
+# Strict positivity of the canonical degree on fibers in the residual case
 -/
 
 @[expose] public noncomputable section
@@ -30,36 +30,36 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 
 include ha h hk hs
 
-theorem canonical_intersection_fibre_pos_of_nef_of_bot :
+theorem canonical_intersection_fiber_pos_of_nef_of_bot :
     0 < (canonicalLine E M).intersectionNumber d ((line (point b)).pullback hp) := by
   have := hs.compactSpace hp.continuous
   have := hs.connectedSpace hp.continuous
   obtain ⟨c,hc⟩ := exists_ne b
   obtain ⟨x,rfl⟩ := hs c
-  have D := IsCompactDivisor.of_dense (dense_fibreDivisorSection hp b ⟨x,hc⟩)
-  have he := D.fibre_self_intersection hp b d
+  have D := IsCompactDivisor.of_dense (dense_fiberDivisorSection hp b ⟨x,hc⟩)
+  have he := D.fiber_self_intersection hp b d
   rw [D.degree_eq_intersectionNumber] at he
-  obtain ⟨n,hn⟩ := unbounded_sections_fibre hp hs b 1
+  obtain ⟨n,hn⟩ := unbounded_sections_fiber hp hs b 1
   exact IsNefOnCurves.canonical_intersection_pos_of_nef_of_bot ha h hk
-    (isNefOnCurves_fibre hp hs b d) he hn
+    (isNefOnCurves_fiber hp hs b d) he hn
 
-/-- The full fibre includes all multiplicities. Connectedness is not
+/-- The full fiber includes all multiplicities. Connectedness is not
 needed for this bound. -/
-theorem two_le_arithmeticGenus_fibre_of_nef_of_bot :
-    2 ≤ arithmeticGenus (fibreDivisorSection hp b) := by
+theorem two_le_arithmeticGenus_fiber_of_nef_of_bot :
+    2 ≤ arithmeticGenus (fiberDivisorSection hp b) := by
   obtain ⟨c,hc⟩ := exists_ne b
   obtain ⟨x,rfl⟩ := hs c
-  have D := IsCompactDivisor.of_dense (dense_fibreDivisorSection hp b ⟨x,hc⟩)
-  have hn := canonical_intersection_fibre_pos_of_nef_of_bot ha h hk hp hs b
-  rw [← D.degree_eq_intersectionNumber, ← D.fibre_arithmeticGenus hp b d] at hn
+  have D := IsCompactDivisor.of_dense (dense_fiberDivisorSection hp b ⟨x,hc⟩)
+  have hn := canonical_intersection_fiber_pos_of_nef_of_bot ha h hk hp hs b
+  rw [← D.degree_eq_intersectionNumber, ← D.fiber_arithmeticGenus hp b d] at hn
   omega
 
-theorem two_le_genus_regularFibre_of_nef_of_bot (e : E ≃ₗ[ℂ] ℂ × ℂ)
+theorem two_le_genus_regularFiber_of_nef_of_bot (e : E ≃ₗ[ℂ] ℂ × ℂ)
     (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-    (hc : IsConnected (p ⁻¹' {b})) : 2 ≤ (regularFibreAtlas e hp b hd).genus := by
+    (hc : IsConnected (p ⁻¹' {b})) : 2 ≤ (regularFiberAtlas e hp b hd).genus := by
   have := hs.connectedSpace hp.continuous
-  have hg := two_le_arithmeticGenus_fibre_of_nef_of_bot ha h hk hp hs b
-  rw [arithmeticGenus_fibre_of_one_regularFibre hp b hp.continuous.isProperMap e b hd hc] at hg
+  have hg := two_le_arithmeticGenus_fiber_of_nef_of_bot ha h hk hp hs b
+  rw [arithmeticGenus_fiber_of_one_regularFiber hp b hp.continuous.isProperMap e b hd hc] at hg
   omega
 
 end ComplexGeometry

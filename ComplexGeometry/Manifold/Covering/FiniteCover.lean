@@ -35,7 +35,7 @@ theorem surjective_of_compact_localDiffeomorph
   have h : range φ = univ := (show IsClopen (range φ) from ⟨hc, ho⟩).eq_univ hn
   exact range_eq_univ.mp h
 
-/-- All fibres have a common finite index set, locally realized by
+/-- All fibers have a common finite index set, locally realized by
 simultaneously defined inverse branches. -/
 theorem exists_finite_local_sheets
     (hφ : IsLocalDiffeomorph 𝓘(𝕜, E) 𝓘(𝕜, E) ∞ φ) :

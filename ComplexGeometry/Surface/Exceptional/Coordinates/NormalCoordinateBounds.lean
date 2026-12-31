@@ -16,7 +16,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -27,25 +27,25 @@ open ProjectiveGrowth
 
 namespace Atlas
 
-variable (T : Atlas P) {p q r : ↥T.centres}
+variable (T : Atlas P) {p q r : ↥T.centers}
 
 open SeriesMajorant
 
-theorem exists_pair_bound (C : IsEmbeddedRationalCurve E i) (p q : ↥T.centres) :
+theorem exists_pair_bound (C : IsEmbeddedRationalCurve E i) (p q : ↥T.centers) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ z ∈ T.affineCover.U p, z ∈ T.affineCover.U q →
       ∃ f : FormalMultilinearSeries ℂ E E, HasFPowerSeriesAt (T.change p q z) f 0 ∧
         ∀ n, 0 < n → ‖f n‖ ≤ D * D ^ n := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
   let K := closure (T.patch p) ∩ closure (T.patch q)
   have hk : IsCompact K := (isClosed_closure.inter isClosed_closure).isCompact
-  have hc : ContinuousOn (T.centre q) K := fun _ hx ↦
-    (T.regular_centre C hx.2).continuousAt.continuousWithinAt
-  have ht : AnalyticOnNhd ℂ (T.transition p q) (T.centre q '' K) := by
+  have hc : ContinuousOn (T.center q) K := fun _ hx ↦
+    (T.regular_center C hx.2).continuousAt.continuousWithinAt
+  have ht : AnalyticOnNhd ℂ (T.transition p q) (T.center q '' K) := by
     rintro _ ⟨x,hx,rfl⟩
     exact T.analytic_transition hx.1 hx.2
   obtain ⟨D,hD,hb⟩ := compact_offset_expansion (hk.image_of_continuousOn hc) ht
   refine ⟨D,hD,fun z hp hq ↦ ?_⟩
-  have hm : T.node q z ∈ T.centre q '' K :=
+  have hm : T.node q z ∈ T.center q '' K :=
     ⟨↑z,⟨subset_closure hp,subset_closure hq⟩,rfl⟩
   obtain ⟨f,hf,hf'⟩ := hb _ hm
   rw [T.transition_node p hq] at hf
@@ -55,7 +55,7 @@ theorem exists_pair_bound (C : IsEmbeddedRationalCurve E i) (p q : ↥T.centres)
 structure Expansions where
   scale : ℝ
   pos : 1 ≤ scale
-  series : ↥T.centres → ↥T.centres → ℂ → FormalMultilinearSeries ℂ E E
+  series : ↥T.centers → ↥T.centers → ℂ → FormalMultilinearSeries ℂ E E
   valid : ∀ {p q z}, z ∈ T.affineCover.U p → z ∈ T.affineCover.U q →
     HasFPowerSeriesAt (T.change p q z) (series p q z) 0
   bound : ∀ {p q z}, z ∈ T.affineCover.U p → z ∈ T.affineCover.U q →
@@ -65,7 +65,7 @@ theorem exists_expansions (C : IsEmbeddedRationalCurve E i) : Nonempty T.Expansi
   classical
   choose D hD hd using T.exists_pair_bound C
   obtain ⟨B,hB⟩ := Finite.bddAbove_range (uncurry D)
-  let f (p q : ↥T.centres) (z : ℂ) :=
+  let f (p q : ↥T.centers) (z : ℂ) :=
     if h : z ∈ T.affineCover.U p ∧ z ∈ T.affineCover.U q then (hd p q z h.1 h.2).choose else 0
   refine ⟨⟨max 1 B,le_max_left _ _,f,?_,?_⟩⟩
   · intro p q z hp hq
@@ -90,6 +90,6 @@ theorem Expansions.norm_move (H : T.Expansions) (hp : z ∈ T.affineCover.U p)
 
 end Atlas
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

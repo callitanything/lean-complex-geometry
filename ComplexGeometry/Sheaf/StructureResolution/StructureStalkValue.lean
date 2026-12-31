@@ -40,7 +40,7 @@ theorem injective_moduleStalkMap (x : X) (f : J ⟶ Q) [Mono f] :
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
 
 variable (E) in
-/-- Evaluation at the centre on the stalk of the unit module. -/
+/-- Evaluation at the center on the stalk of the unit module. -/
 def structureStalkValue (x : X) :
     moduleStalk OX x →ₗ[ℂ] ℂ :=
   holomorphicGerms.value.toLinearMap.comp (((trivial E X).stalkEquiv x).toLinearMap.comp

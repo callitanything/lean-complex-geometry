@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.Parallel.Irregularity
 public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
-public import ComplexGeometry.Topology.FibreBundle.Parallel.ParallelEvaluation
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelEvaluation
 
 /-!
 # Detecting excess irregularity by an invariant rational class
@@ -30,7 +30,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 include hs hc hd in
 omit [ConnectedSpace B] in
 theorem curveGenus_lt_irregularity_of_parallel
-    (c : parallelFibreClasses (⟨p,hp.continuous⟩ : C(X,B)) ⊤ 1) (hn : c ≠ 0) :
+    (c : parallelFiberClasses (⟨p,hp.continuous⟩ : C(X,B)) ⊤ 1) (hn : c ≠ 0) :
     curveGenus B < finrank ℂ (holomorphicCohomology E X 1) := by
   let := FiniteDimensional.proper ℂ E
   let := ChartedSpace.secondCountable_of_sigmaCompact E X
@@ -42,10 +42,10 @@ theorem curveGenus_lt_irregularity_of_parallel
     (Rat.castHom ℂ).toAddMonoidHom Rat.cast_injective (by simp) s hs'
 
 include hs hc hd in
-/-- The invariant class is only required on one fibre. -/
+/-- The invariant class is only required on one fiber. -/
 theorem curveGenus_lt_irregularity_of_invariant (a : ↥(⊤ : Opens B))
     (α : RationalCohomology ↥(p ⁻¹' {a.val}) 1)
-    (hf : α ∈ invariantFibreClasses (⟨p,hp.continuous⟩ : C(X,B)) a 1) (hn : α ≠ 0) :
+    (hf : α ∈ invariantFiberClasses (⟨p,hp.continuous⟩ : C(X,B)) a 1) (hn : α ≠ 0) :
     curveGenus B < finrank ℂ (holomorphicCohomology E X 1) := by
   let := ChartedSpace.secondCountable_of_sigmaCompact ℂ B
   let := ChartedSpace.locallyPathConnectedSpace ℂ B

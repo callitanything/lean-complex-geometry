@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTube
 public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTransport
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 public import ComplexGeometry.Fibration.Curve.CurveSurjection
 
 /-!
@@ -31,10 +31,10 @@ include hr
 theorem exists_continuous_root_on_tube [T2Space X] [PreconnectedSpace X]
     (hp : IsProperMap (Set.rangeFactorization f))
     (hd : ∀ x, f x ≠ 0 → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) f x)) :
-    ∃ (n : ℕ) (hn : 0 < n) (r : C(fibreTube hf.continuous disc,disc)),
+    ∃ (n : ℕ) (hn : 0 < n) (r : C(fiberTube hf.continuous disc,disc)),
       power hn ∘ r = tubeProjection hf.continuous disc ∧
       ∀ y, IsPathConnected (r ⁻¹' {y}) := by
-  let U := fibreTube hf.continuous disc
+  let U := fiberTube hf.continuous disc
   let p := tubeProjection hf.continuous disc
   have hsm := contMDiff_tubeProjection hf disc
   have hs : Surjective p := surjective_tubeProjection_of_subset_range hf.continuous
@@ -49,7 +49,7 @@ theorem exists_continuous_root_on_tube [T2Space X] [PreconnectedSpace X]
   have ho := isOpenMap_of_surjective_to_curve hsm hs
   have hl := hasLocalProducts_of_submersion hsm hpr hs fun x ↦
     surjective_mfderiv_tubeProjection hf x (hd x.val x.property.1)
-  exact exists_root_with_pathConnected_fibres hpr ho hs hl
+  exact exists_root_with_pathConnected_fibers hpr ho hs hl
 
 end UpperDisc
 

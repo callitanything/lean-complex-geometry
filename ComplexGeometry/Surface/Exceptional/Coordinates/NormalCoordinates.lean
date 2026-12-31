@@ -15,7 +15,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -26,57 +26,57 @@ open ProjectiveGrowth
 
 namespace Atlas
 
-variable (T : Atlas P) {p q r : ↥T.centres}
+variable (T : Atlas P) {p q r : ↥T.centers}
 
-def chart (p : ↥T.centres) := chartAt E (i p.val)
+def chart (p : ↥T.centers) := chartAt E (i p.val)
 
-def centre (p : ↥T.centres) (x : RiemannSphere) : E := T.chart p (i x)
+def center (p : ↥T.centers) (x : RiemannSphere) : E := T.chart p (i x)
 
-def node (p : ↥T.centres) (z : ℂ) : E := T.centre p ↑z
+def node (p : ↥T.centers) (z : ℂ) : E := T.center p ↑z
 
-def transition (p q : ↥T.centres) : E → E := T.chart p ∘ (T.chart q).symm
+def transition (p q : ↥T.centers) : E → E := T.chart p ∘ (T.chart q).symm
 
-def change (p q : ↥T.centres) (z : ℂ) (v : E) : E :=
+def change (p q : ↥T.centers) (z : ℂ) (v : E) : E :=
   T.transition p q (v + T.node q z) - T.node p z
 
-def move (p q : ↥T.centres) (z : ℂ) : E →ₗ[ℂ] E :=
+def move (p q : ↥T.centers) (z : ℂ) : E →ₗ[ℂ] E :=
   (tangentCoordChange 𝓘(ℂ,E) (i q.val) (i p.val) (i ↑z)).toLinearMap
 
-theorem regular_centre (C : IsEmbeddedRationalCurve E i) (hp : x ∈ closure (T.patch p)) :
-    ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ (T.centre p) x :=
+theorem regular_center (C : IsEmbeddedRationalCurve E i) (hp : x ∈ closure (T.patch p)) :
+    ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ (T.center p) x :=
   (contMDiffAt_of_mem_maximalAtlas (chart_mem_maximalAtlas _) (T.regular p x hp).ambient).comp x
     (C.holomorphic x)
 
 theorem analytic_node (C : IsEmbeddedRationalCurve E i) (hp : z ∈ T.affineCover.U p) :
     AnalyticAt ℂ (T.node p) z := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
-  exact affine_analytic (T.regular_centre C (subset_closure hp))
+  exact affine_analytic (T.regular_center C (subset_closure hp))
 
 theorem node_mem (hp : z ∈ T.affineCover.U p) : T.node p z ∈ (T.chart p).target :=
   (T.chart p).map_source (T.good (x := ↑z) (a := p) hp).ambient
 
-theorem transition_node (p : ↥T.centres) (hq : z ∈ T.affineCover.U q) :
+theorem transition_node (p : ↥T.centers) (hq : z ∈ T.affineCover.U q) :
     T.transition p q (T.node q z) = T.node p z :=
   congrArg (T.chart p) ((T.chart q).left_inv (T.good (x := ↑z) (a := q) hq).ambient)
 
-theorem change_zero (p : ↥T.centres) (hq : z ∈ T.affineCover.U q) :
+theorem change_zero (p : ↥T.centers) (hq : z ∈ T.affineCover.U q) :
     T.change p q z 0 = 0 := by
   rw [change,zero_add,T.transition_node p hq,sub_self]
 
-theorem change_compose (p : ↥T.centres) (hq : z ∈ T.affineCover.U q)
+theorem change_compose (p : ↥T.centers) (hq : z ∈ T.affineCover.U q)
     (hr : z ∈ T.affineCover.U r) :
     T.change p q z ∘ T.change q r z =ᶠ[𝓝 0] T.change p r z := by
   have hc : ContinuousAt (fun v ↦ (T.chart r).symm (v + T.node r z)) 0 :=
     ((T.chart r).symm.continuousAt (by rw [zero_add]; exact T.node_mem hr)).comp
       (continuousAt_id.add continuousAt_const)
   have he : (T.chart r).symm ((0 : E) + T.node r z) ∈ (T.chart q).source := by
-    rw [zero_add, node,centre,(T.chart r).left_inv (T.good (x := ↑z) (a := r) hr).ambient]
+    rw [zero_add, node,center,(T.chart r).left_inv (T.good (x := ↑z) (a := r) hr).ambient]
     exact (T.good (x := ↑z) (a := q) hq).ambient
   filter_upwards [hc.preimage_mem_nhds ((T.chart q).open_source.mem_nhds he)] with v hv
   simp only [comp_apply,change,sub_add_cancel,transition]
   rw [(T.chart q).left_inv hv]
 
-theorem derivative_change (p q : ↥T.centres) (z : ℂ) (v : E) :
+theorem derivative_change (p q : ↥T.centers) (z : ℂ) (v : E) :
     fderiv ℂ (T.change p q z) 0 v = T.move p q z v := by
   unfold change move
   rw [fderiv_sub_const,fderiv_comp_add_right,zero_add,
@@ -85,6 +85,6 @@ theorem derivative_change (p q : ↥T.centres) (z : ℂ) (v : E) :
 
 end Atlas
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

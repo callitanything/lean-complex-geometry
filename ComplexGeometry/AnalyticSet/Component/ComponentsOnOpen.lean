@@ -5,7 +5,7 @@ public import ComplexGeometry.AnalyticSet.Component.IrreducibleOpen
 public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
 
 /-!
-# Components of a compact hypersurface inside an open neighbourhood
+# Components of a compact hypersurface inside an open neighborhood
 -/
 
 @[expose] public noncomputable section

@@ -40,7 +40,7 @@ theorem existsUnique_rationalRealization_sphere :
       letI := ChartedSpace.secondCountable_of_sigmaCompact E X
       let c := rationalValues hp (⟨Sᶜ, hs.isClosed.isOpen_compl⟩ : Opens RiemannSphere) γ
       ∀ (b : RiemannSphere) (hb : b ∉ S),
-          let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+          let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
           letI := A.chartedSpace
           letI : CompactSpace ↥(p ⁻¹' {b}) :=
             isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)

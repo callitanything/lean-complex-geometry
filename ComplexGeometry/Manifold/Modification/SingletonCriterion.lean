@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Modification.ProperDominant
-public import ComplexGeometry.Manifold.Modification.FiniteCentreModification
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
 public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import ComplexGeometry.AnalyticSet.AnalyticComponents
 public import ComplexGeometry.AnalyticSet.AnalyticLoci
@@ -48,7 +48,7 @@ theorem isModificationOffFinite_of_regular_singletons
     exact (hu z hz _ (hi.localInverse_right_inv hz')).symm
   · have ha : IsAnalyticSubset E (f ⁻¹' S) := by
       rw [show f ⁻¹' S = ⋃ y ∈ S, f ⁻¹' {y} by ext; simp]
-      exact isAnalyticSubset_biUnion_finite hS (fun y _ ↦ isAnalyticSubset_fibre hf y)
+      exact isAnalyticSubset_biUnion_finite hS (fun y _ ↦ isAnalyticSubset_fiber hf y)
     have hne : f ⁻¹' S ≠ univ := by
       obtain ⟨y,hy⟩ := hS.exists_notMem
       obtain ⟨x,rfl⟩ := hs y

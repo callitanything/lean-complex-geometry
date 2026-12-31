@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFibreRatio
+public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberRatio
 public import ComplexGeometry.Surface.Elliptic.Canonical.Evaluation
 
 /-!
-# The direct image formula with the coefficient at each smooth multiple fibre
+# The direct image formula with the coefficient at each smooth multiple fiber
 -/
 
 @[expose] public noncomputable section
@@ -29,16 +29,16 @@ open CategoryTheory CurveDivisor
 
 include hS hc in
 theorem LineCocycle.exists_elliptic_formula_smooth_multiple
-    (hg : ∀ b, ∀ hb : b ∉ S, (regularFibreAtlas e hp b (hd b hb)).genus = 1)
+    (hg : ∀ b, ∀ hb : b ∉ S, (regularFiberAtlas e hp b (hd b hb)).genus = 1)
     (hm : IsRelativelyMinimal E p) :
     ∃ (A : LineCocycle ℂ B B) (φ : A.moduleSheaf ≅
         (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf)
       (Q : Function.locallyFinsupp B ℚ),
-      (∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
+      (∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
       (∀ x, p x ∉ S → (evaluationHom hp φ.hom).val x ≠ 0) ∧
       (∀ b ∉ S, Q b = 0) ∧
-      (∀ (b : B) (D : IsCompactDivisor (fibreDivisorSection hp b))
-        [Fintype ↥(divisorComponents (fibreDivisorSection hp b))],
+      (∀ (b : B) (D : IsCompactDivisor (fiberDivisorSection hp b))
+        [Fintype ↥(divisorComponents (fiberDivisorSection hp b))],
         (1 < D.multiplicity → IsSmoothHypersurface ℂ E (p ⁻¹' {b})) →
         Q b = 1 - (D.multiplicity : ℚ)⁻¹ ∧
         ∃ f : (D.primitiveLine.power (↑(D.multiplicity-1 : ℕ))).Hom
@@ -56,7 +56,7 @@ theorem LineCocycle.exists_elliptic_formula_smooth_multiple
   obtain ⟨n,hn,hq,f,he,hf⟩ := hfac b D
   have hnon : ∀ x, p x = b → f.val x ≠ 0 := fun x hx hz ↦ (hf x hz).2 hx
   have d : finrank ℂ E = 2 := e.finrank_eq.trans (by simp [finrank_prod])
-  have hall := (isOpenMap_and_connected_fibres_off_finite hp hS hc).2.2
+  have hall := (isOpenMap_and_connected_fibers_off_finite hp hS hc).2.2
   exact D.ratio_and_factor_of_succ hp b A hq he hf
     (D.coefficient_of_smooth hp b hall d A hnon hm hn hsm)
 

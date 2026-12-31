@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingAlong
 public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdge
 
 /-!
-# Restricting first syzygy sections to a fibre
+# Restricting first syzygy sections to a fiber
 -/
 
 @[expose] public noncomputable section

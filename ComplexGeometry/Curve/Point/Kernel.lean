@@ -5,7 +5,7 @@ public import ComplexGeometry.Curve.Point.Section
 public import ComplexGeometry.LineBundle.Tensor.Adjoint
 public import ComplexGeometry.LineBundle.Tensor.Evaluation
 import ComplexGeometry.Divisor.Multiplicity.OrderPullback
-import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # The kernel of evaluation at a reduced point

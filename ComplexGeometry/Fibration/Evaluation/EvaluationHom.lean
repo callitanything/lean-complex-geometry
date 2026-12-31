@@ -30,13 +30,13 @@ def directScalar (x : M) : ℂ :=
   (directApp hp f (A.domain (A.indexAt (p x)))
     (A.localFrame (le_refl (A.domain (A.indexAt (p x)))))).val ⟨x, A.mem_domain (p x)⟩
 
-theorem directApp_apply {U : Opens B} (s : A.sectionsOn U) (x : fibreTube hp.continuous U) :
+theorem directApp_apply {U : Opens B} (s : A.sectionsOn U) (x : fiberTube hp.continuous U) :
     (directApp hp f U s).val x =
       directScalar hp f x.val * s.val (tubeProjection hp.continuous U x) := by
   let i := A.indexAt (p x.val)
   let W : Opens B := U ⊓ A.domain i
   let y : W := ⟨p x.val, x.property, A.mem_domain (p x.val)⟩
-  let z : fibreTube hp.continuous W := ⟨x.val, y.property⟩
+  let z : fiberTube hp.continuous W := ⟨x.val, y.property⟩
   let t := A.restrictSections (inf_le_left : W ≤ U) s
   let frame := A.localFrame (inf_le_right : W ≤ A.domain i)
   let g := A.localCoeffEquiv (inf_le_right : W ≤ A.domain i) t
@@ -80,7 +80,7 @@ def evaluationHom : (A.pullback hp).Hom K :=
   ⟨directScalar hp f, directScalar_mem hp f⟩
 
 theorem evaluationHom_mapOn_pullbackOn (U : Opens B) (s : A.sectionsOn U) :
-    (evaluationHom hp f).mapOn (fibreTube hp.continuous U) (A.pullbackOn hp U s) =
+    (evaluationHom hp f).mapOn (fiberTube hp.continuous U) (A.pullbackOn hp U s) =
       directApp hp f U s := by
   apply Subtype.ext
   funext x

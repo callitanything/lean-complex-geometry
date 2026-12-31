@@ -14,8 +14,8 @@ variable {V : Type*} [Fintype V] (G : SimpleGraph V) (w : V → ℕ)
   (hbal : ∀ v, 2 * w v = ∑ u, if G.Adj v u then w u else 0)
 
 include hbal in
-/-- At a vertex of degree two, the neighbour weights sum to twice its weight. -/
-theorem two_neighbour_eq_of_degree_two {v a b : V} (ha : G.Adj v a)
+/-- At a vertex of degree two, the neighbor weights sum to twice its weight. -/
+theorem two_neighbor_eq_of_degree_two {v a b : V} (ha : G.Adj v a)
     (hb : G.Adj v b) (hab : a ≠ b) (hdeg : G.degree v = 2) :
     w a + w b = 2 * w v := by
   classical
@@ -30,7 +30,7 @@ theorem two_neighbour_eq_of_degree_two {v a b : V} (ha : G.Adj v a)
     apply Finset.eq_of_subset_of_card_le hsub
     rw [card_neighborFinset_eq_degree,hdeg]
     simp [hab]
-  rw [balance_sum_neighbours G w hbal v, ← heq]
+  rw [balance_sum_neighbors G w hbal v, ← heq]
   simp [hab]
 
 private theorem bounded_arithmetic_sequence (f : ℕ → ℕ) (d n : ℕ)
@@ -77,7 +77,7 @@ theorem DescendingArm.weight_at_distance_from_leaf {root : V} (A : DescendingArm
     intro t ht
     exact (huniq t ht).trans (huniq _ hadj).symm
   have h1 : w (q.getVert 1) = 2 * w A.finish :=
-    ((twice_eq_neighbour_iff_leaf G w hbal hpos hadj).mpr hleaf).symm
+    ((twice_eq_neighbor_iff_leaf G w hbal hpos hadj).mpr hleaf).symm
   have hrec (i : ℕ) (hi : i + 2 ≤ q.length) :
       w (q.getVert i) + w (q.getVert (i + 2)) = 2 * w (q.getVert (i + 1)) := by
     have hadj₁ := (q.adj_getVert_succ (i := i) (by omega)).symm
@@ -104,7 +104,7 @@ theorem DescendingArm.weight_at_distance_from_leaf {root : V} (A : DescendingArm
       · exact (hnotend hm).elim
       · exact hm
     have hdeg := A.interior_degree _ hmem hnotstart
-    exact two_neighbour_eq_of_degree_two G w hbal hadj₁ hadj₂ hne hdeg
+    exact two_neighbor_eq_of_degree_two G w hbal hadj₁ hadj₂ hne hdeg
   have hseq := bounded_arithmetic_sequence (fun i ↦ w (q.getVert i)) (w A.finish) q.length
     (by simp [q,p]) h1 hrec
   apply hseq k
@@ -178,7 +178,7 @@ theorem three_arm_leaf_weights_sum {root : V} (hpos : ∀ v, 0 < w v)
     apply Finset.eq_of_subset_of_card_le hsub
     rw [card_neighborFinset_eq_degree,hdeg,
       Finset.card_triple_eq_three_iff.mpr ⟨hab,hac,hbc⟩]
-  have hsum := balance_sum_neighbours G w hbal root
+  have hsum := balance_sum_neighbors G w hbal root
   rw [← heq] at hsum
   simp [hab,hac,hbc] at hsum
   have hA := hroot A

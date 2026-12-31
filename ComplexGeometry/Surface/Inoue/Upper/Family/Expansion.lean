@@ -79,10 +79,10 @@ theorem not_virtuallyNilpotent : ¬ Group.IsVirtuallyNilpotent H := by
     (⟨g, hg⟩ : H) ⟨t, ht⟩ hg' ht'
   · intro x
     change (g.affine.apply x.val).1.re = _
-    simp [affine, AffineFibreMap.apply, hb]
+    simp [affine, AffineFiberMap.apply, hb]
   intro x
   change (t.affine.apply x.val).1.re = _
-  simp [affine, AffineFibreMap.apply, ha]
+  simp [affine, AffineFiberMap.apply, ha]
 
 theorem fundamentalGroup {Y : Type*} [TopologicalSpace Y] {p : InouePlane → Y}
     (hp : IsQuotientCoveringMap p H) (y : Y) :

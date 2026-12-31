@@ -24,20 +24,20 @@ variable {D B : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold �
 variable [T2Space D] (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q)
   (hc : IsClosedMap q) (hf : ∀ t, (q ⁻¹' {t}).Finite)
   {U : Opens B} (hb : b ∈ U)
-  (η : (canonicalLine ℂ D).sectionsOn (fibreTube hq.continuous U))
-  (f : D → ℂ) (he : ∀ y : fibreTube hq.continuous U, f y.val = η.val y)
+  (η : (canonicalLine ℂ D).sectionsOn (fiberTube hq.continuous U))
+  (f : D → ℂ) (he : ∀ y : fiberTube hq.continuous U, f y.val = η.val y)
 
 include hb he in
 omit [T2Space D] [IsManifold 𝓘(ℂ) ∞ B] in
 theorem contMDiffAt_form_extension {x : D} (hx : q x = b) :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ ((canonicalLine ℂ D).coeff f x) x := by
-  have hy : x ∈ fibreTube hq.continuous U := show q x ∈ U from hx.symm ▸ hb
+  have hy : x ∈ fiberTube hq.continuous U := show q x ∈ U from hx.symm ▸ hb
   apply ((canonicalLine ℂ D).contMDiffAt_openCoeff η hy (mem_chart_source ℂ x)).congr_of_eventuallyEq
-  filter_upwards [(fibreTube hq.continuous U).isOpen.mem_nhds hy] with z hz
+  filter_upwards [(fiberTube hq.continuous U).isOpen.mem_nhds hy] with z hz
   exact (congrArg (fun w ↦ transition ℂ z x z * w) (he ⟨z,hz⟩)).trans
     ((canonicalLine ℂ D).openCoeff_apply η x ⟨z,hz⟩).symm
 
-variable [Fintype ↥(q ⁻¹' {b})] (A : FibrePowerCharts q b)
+variable [Fintype ↥(q ⁻¹' {b})] (A : FiberPowerCharts q b)
 
 include hb he
 

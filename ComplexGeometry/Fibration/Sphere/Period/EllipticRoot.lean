@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.Sphere.Period.EllipticMap
 public import ComplexGeometry.Fibration.BaseChange.Parameter.RootSurjectivity
-public import ComplexGeometry.Fibration.Connected.ProperFibrePaths
+public import ComplexGeometry.Fibration.Connected.ProperFiberPaths
 
 /-!
 # One elliptic target with surjective restrictions to all components on the root covers
@@ -53,8 +53,8 @@ theorem exists_disc_ellipticRoot_sphere (hb : bettiNumber X 2 = 0) :
           ∃ (W : Opens RiemannSphere) (hbW : b ∈ W), W ≤ O ∧
             (W : Set RiemannSphere) ⊆ (chartAt ℂ b).source ∧ Nonempty (↥W ≃ₜ ℂ) ∧
             (∀ z, p z ∈ W → p z ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z)) ∧
-            ∃ f : C(↥(fibreTube hp.continuous W), T),
-              ∃ D : RootPresentation E (fun x : fibreTube hp.continuous W ↦ curveParameter b (p x.val)),
+            ∃ f : C(↥(fiberTube hp.continuous W), T),
+              ∃ D : RootPresentation E (fun x : fiberTube hp.continuous W ↦ curveParameter b (p x.val)),
               D.IsReduced ∧ ConnectedSpace D.Cover ∧ IsConnected (D.parameter ⁻¹' {0}) ∧
               D.parameter ⁻¹' {0} = D.projection ⁻¹' (tubeProjection hp.continuous W ⁻¹' {⟨b, hbW⟩}) ∧
               (∀ S ∈ analyticComponents E (D.parameter ⁻¹' {0}),
@@ -76,7 +76,7 @@ theorem exists_disc_ellipticRoot_sphere (hb : bettiNumber X 2 = 0) :
   let : ConnectedSpace W := w.connectedSpace_iff.mpr inferInstance
   have hW : IsConnected (W : Set RiemannSphere) := isConnected_iff_connectedSpace.mpr inferInstance
   have hcf : ∀ c, IsConnected (p ⁻¹' {c}) :=
-    isConnected_fibre_proper hp hp.continuous.isProperMap hsurj hc
+    isConnected_fiber_proper hp hp.continuous.isProperMap hsurj hc
   obtain ⟨D, hD, hconn, hzero, heq, hcomp⟩ :=
     exists_rootPresentation_surjOn hp hp.continuous.isProperMap hcf ⟨b, hbW⟩ hW hWC
       (hsur ⟨b, hbW⟩) hi

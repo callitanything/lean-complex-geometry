@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 /-!
 # Local identifications of quotients on an open set
 
-Agreement of the fibre relations on an open set suffices to compare the
+Agreement of the fiber relations on an open set suffices to compare the
 open images by a partial diffeomorphism.
 -/
 
@@ -52,7 +52,7 @@ theorem contMDiffOn_of_comp_local
     with z hz
   simp only [comp_apply, hπx.localInverse_right_inv hz]
 
-theorem exists_partialDiffeomorph_of_same_fibres_on
+theorem exists_partialDiffeomorph_of_same_fibers_on
     (hπ : ∀ x ∈ s, IsLocalDiffeomorphAt A B n π x)
     (hp : ∀ x ∈ s, IsLocalDiffeomorphAt A C n p x)
     (hs : IsOpen s) (hs₀ : s.Nonempty)
@@ -92,14 +92,14 @@ theorem contMDiffOn_of_comp_chart (hπ : IsLocalDiffeomorph A B n π)
     ContMDiffOn B C n f (π '' s) :=
   contMDiffOn_of_comp_local (fun x ↦ hπ x) hs h
 
-/-- Descent of two local diffeomorphisms with common fibres over the same
+/-- Descent of two local diffeomorphisms with common fibers over the same
 nonempty open subset of their domain. -/
-theorem exists_partialDiffeomorph_of_same_fibres
+theorem exists_partialDiffeomorph_of_same_fibers
     (hπ : IsLocalDiffeomorph A B n π) (hp : IsLocalDiffeomorph A C n p)
     (hs : IsOpen s) (hs₀ : s.Nonempty)
     (he : ∀ x ∈ s, ∀ y ∈ s, π x = π y ↔ p x = p y) :
     ∃ e : PartialDiffeomorph B C Y Z n, e.source = π '' s ∧ e.target = p '' s ∧
       ∀ x ∈ s, e (π x) = p x :=
-  exists_partialDiffeomorph_of_same_fibres_on (fun x _ ↦ hπ x) (fun x _ ↦ hp x) hs hs₀ he
+  exists_partialDiffeomorph_of_same_fibers_on (fun x _ ↦ hπ x) (fun x _ ↦ hp x) hs hs₀ he
 
 end ComplexGeometry

@@ -44,7 +44,7 @@ def holomorphicFirstGerm :
     (injectiveResolution (SheafOfModules.unit (holomorphicStructureSheaf E M)))
     (TopCat.ofHom ⟨g, hg.continuous⟩) hb (holomorphicAdditiveMap hg)
 
-/-- Value of a global section along a map into a fibre. -/
+/-- Value of a global section along a map into a fiber. -/
 def holomorphicFirstValue :
     moduleCohomology (holomorphicFirstDirectImage hf) 0 →+ holomorphicCohomology D P 1 :=
   ((holomorphicFirstGerm hf hg hb).app (D := ⊤) trivial).comp

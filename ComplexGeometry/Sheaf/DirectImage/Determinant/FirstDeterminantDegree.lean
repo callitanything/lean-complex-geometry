@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.DirectImage.Determinant.FirstDeterminant
 public import ComplexGeometry.LineBundle.Determinant.DeterminantDegree
 
 /-!
-# A lower bound on the degree from one fibre
+# A lower bound on the degree from one fiber
 -/
 
 public section
@@ -33,20 +33,20 @@ variable {I : Type} [Fintype I] [DecidableEq I] {ι : Type*}
   (C : HolomorphicModule.TupleCover (holomorphicFirstDirectImage hp) I ι)
   (v : I → moduleCohomology (holomorphicFirstDirectImage hp) 0)
 
-theorem degree_detLine_nonneg_of_fibreValue
+theorem degree_detLine_nonneg_of_fiberValue
     (hv : LinearIndependent ℂ (fun j ↦
       holomorphicFirstValue hp hi (b := b) (fun z ↦ z.property) (v j))) :
     0 ≤ C.detLine.degree := by
   have hw : C.wedgeClasses v ≠ 0 :=
-    (C.wedgeClasses_ne_zero_iff v).mpr ⟨b, wedgeClasses_ne_zero_of_fibreValue hp b hi C v hv⟩
+    (C.wedgeClasses_ne_zero_iff v).mpr ⟨b, wedgeClasses_ne_zero_of_fiberValue hp b hi C v hv⟩
   exact C.degree_detLine_nonneg hw
 
-theorem isFreeTuple_of_fibreValue_of_degree_nonpos
+theorem isFreeTuple_of_fiberValue_of_degree_nonpos
     (hv : LinearIndependent ℂ (fun j ↦
       holomorphicFirstValue hp hi (b := b) (fun z ↦ z.property) (v j))) (hd : C.detLine.degree ≤ 0) :
     HolomorphicModule.IsFreeTuple (fun j ↦ moduleCohomologyZero _ (v j)) := by
   have hw : C.wedgeClasses v ≠ 0 :=
-    (C.wedgeClasses_ne_zero_iff v).mpr ⟨b, wedgeClasses_ne_zero_of_fibreValue hp b hi C v hv⟩
+    (C.wedgeClasses_ne_zero_iff v).mpr ⟨b, wedgeClasses_ne_zero_of_fiberValue hp b hi C v hv⟩
   have hzero : C.detLine.degree = 0 := le_antisymm hd (C.degree_detLine_nonneg hw)
   exact C.isFreeTuple_of_degree_zero hzero hw
 

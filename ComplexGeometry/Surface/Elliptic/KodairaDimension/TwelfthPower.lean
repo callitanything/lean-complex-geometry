@@ -25,7 +25,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
   (hb : curveGenus B = 0) (hχ : 0 ≤ structureEulerChar E X)
 
@@ -35,7 +35,7 @@ include hc hg hm hb hχ
 given nonnegativity of the holomorphic Euler characteristic. -/
 theorem kodairaDimension_eq_zero_iff_twelfth_power_of_elliptic :
     kodairaDimension E X = 0 ↔ ((canonicalLine E X).power 12).IsTrivial := by
-  have hs := surjective_of_nonempty_regularFibre hp hp.continuous.isProperMap hd hc.nonempty
+  have hs := surjective_of_nonempty_regularFiber hp hp.continuous.isProperMap hd hc.nonempty
   rw [isTrivial_canonicalLine_power_iff,mem_trivialDegrees_iff_order_dvd]
   constructor
   · intro hk
@@ -51,7 +51,7 @@ theorem kodairaDimension_eq_zero_iff_twelfth_power_of_elliptic :
 negative Kodaira dimension does not require a torsion calculation. -/
 theorem kodairaDimension_eq_bot_iff_plurigenus_twelve_of_elliptic :
     kodairaDimension E X = ⊥ ↔ plurigenus E X 12 = 0 := by
-  have hs := surjective_of_nonempty_regularFibre hp hp.continuous.isProperMap hd hc.nonempty
+  have hs := surjective_of_nonempty_regularFiber hp hp.continuous.isProperMap hd hc.nonempty
   have h : 0 ≤ 2 * (curveGenus B : ℤ) + structureEulerChar E X := by omega
   have h₁ : 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X =
       structureEulerChar E X - 2 := by omega

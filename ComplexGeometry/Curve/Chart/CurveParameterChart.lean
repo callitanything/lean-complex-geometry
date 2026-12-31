@@ -4,7 +4,7 @@ public import ComplexGeometry.Curve.Chart.CurveParameter
 public import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
 
 /-!
-# A centred parameter is a local biholomorphism throughout its chart
+# A centered parameter is a local biholomorphism throughout its chart
 -/
 
 public section

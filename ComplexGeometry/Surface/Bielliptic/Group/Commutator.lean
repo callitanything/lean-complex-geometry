@@ -6,7 +6,7 @@ public import ComplexGeometry.Algebra.Lattice.Rotation.DerivedPeriods
 /-!
 # Commutators on the universal cover of a bi-elliptic surface
 
-The pure fibre periods and the extra translation in the product
+The pure fiber periods and the extra translation in the product
 presentation both contribute to the commutator group.
 -/
 
@@ -24,7 +24,7 @@ theorem commutator_eq {k l r s : ℕ} {w t : d.lattice}
     {g f : deck (π ∘ d.project)}
     (hg : ∀ x : ℂ × ℂ, g • x = d.transform k l x + w.val)
     (hf : ∀ x : ℂ × ℂ, f • x = d.transform r s x + t.val)
-    (u : d.fibre) (hu : u.val = (d.c ^ k - 1) * (s • d.v + t.val.2) -
+    (u : d.fiber) (hu : u.val = (d.c ^ k - 1) * (s • d.v + t.val.2) -
       (d.c ^ r - 1) * (l • d.v + w.val.2)) :
     ⁅g, f⁆ = h.vertical (.ofAdd u) := by
   rw [commutatorElement_def, mul_inv_eq_iff_eq_mul, mul_inv_eq_iff_eq_mul]
@@ -48,7 +48,7 @@ theorem commutator_le :
   refine ⟨.ofAdd (a - b), d.derivedPeriods.sub_mem ha hb, (h.commutator_eq hg hf _ ?_).symm⟩
   rw [Submodule.coe_sub, he, hi]
 
-theorem difference_mem_commutator (x : d.fibre) :
+theorem difference_mem_commutator (x : d.fiber) :
     h.vertical (.ofAdd (d.difference x)) ∈ commutator (deck (π ∘ d.project)) := by
   obtain ⟨g, hg⟩ := h.exists_deck_transform 1 0 0
   obtain ⟨f, hf⟩ := h.exists_deck_transform 0 0 ⟨(0, x.val), d.base.zero_mem, x.property⟩
@@ -62,7 +62,7 @@ theorem extra_mem_commutator :
   rw [← h.commutator_eq hg hf _ (by simp [d.extra_val])]
   exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
 
-theorem vertical_mem_commutator_iff (u : d.fibre) :
+theorem vertical_mem_commutator_iff (u : d.fiber) :
     h.vertical (.ofAdd u) ∈ commutator (deck (π ∘ d.project)) ↔ u ∈ d.derivedPeriods := by
   constructor
   · intro hu

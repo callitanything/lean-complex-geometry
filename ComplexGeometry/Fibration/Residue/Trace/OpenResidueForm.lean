@@ -27,8 +27,8 @@ variable {D : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(
   (hds : ∀ y, Surjective (sectionDifferential s (j y)))
 
 def residueFormOn (W : Opens M) (η : (canonicalLine E M).sectionsOn W)
-    (v : (L.pullback hj).sectionsOn (fibreTube hj.continuous W)) :
-    (canonicalLine ℂ D).sectionsOn (fibreTube hj.continuous W) :=
+    (v : (L.pullback hj).sectionsOn (fiberTube hj.continuous W)) :
+    (canonicalLine ℂ D).sectionsOn (fiberTube hj.continuous W) :=
   (canonicalOpenEquiv ℂ _).symm (residueForm e (L.toOpen W s)
     (contMDiff_tubeProjection hj W) (fun y ↦ hz y.val)
     (injective_mfderiv_tubeProjection hj hdj W)
@@ -36,8 +36,8 @@ def residueFormOn (W : Opens M) (η : (canonicalLine E M).sectionsOn W)
     (canonicalOpenEquiv E W η) v)
 
 theorem residueFormOn_apply (W : Opens M) (η : (canonicalLine E M).sectionsOn W)
-    (v : (L.pullback hj).sectionsOn (fibreTube hj.continuous W))
-    (y : fibreTube hj.continuous W) :
+    (v : (L.pullback hj).sectionsOn (fiberTube hj.continuous W))
+    (y : fiberTube hj.continuous W) :
     (residueFormOn e s hj hz hdj hds W η v).val y =
       -(normalDeterminant e (modelDifferential ℂ E j y.val) (sectionDifferential s (j y.val)) *
         (η.val (tubeProjection hj.continuous W y) * v.val y)) := by
@@ -47,12 +47,12 @@ theorem residueFormOn_apply (W : Opens M) (η : (canonicalLine E M).sectionsOn W
 
 theorem residueFormOn_restrict {W V : Opens M} (h : W ≤ V)
     (η : (canonicalLine E M).sectionsOn V)
-    (v : (L.pullback hj).sectionsOn (fibreTube hj.continuous V)) :
+    (v : (L.pullback hj).sectionsOn (fiberTube hj.continuous V)) :
     residueFormOn e s hj hz hdj hds W ((canonicalLine E M).restrictSections h η)
-      ((L.pullback hj).restrictSections (show fibreTube hj.continuous W ≤
-        fibreTube hj.continuous V from fun _ hx ↦ h hx) v) =
-    (canonicalLine ℂ D).restrictSections (show fibreTube hj.continuous W ≤
-      fibreTube hj.continuous V from fun _ hx ↦ h hx) (residueFormOn e s hj hz hdj hds V η v) := by
+      ((L.pullback hj).restrictSections (show fiberTube hj.continuous W ≤
+        fiberTube hj.continuous V from fun _ hx ↦ h hx) v) =
+    (canonicalLine ℂ D).restrictSections (show fiberTube hj.continuous W ≤
+      fiberTube hj.continuous V from fun _ hx ↦ h hx) (residueFormOn e s hj hz hdj hds V η v) := by
   apply Subtype.ext
   funext y
   rw [residueFormOn_apply, restrictSections_apply, restrictSections_apply, restrictSections_apply,
@@ -62,8 +62,8 @@ theorem residueFormOn_restrict {W V : Opens M} (h : W ≤ V)
 theorem residueFormOn_toOpen (W : Opens M) (η : (canonicalLine E M).sections)
     (v : (L.pullback hj).sections) :
     residueFormOn e s hj hz hdj hds W ((canonicalLine E M).toOpen W η)
-      ((L.pullback hj).toOpen (fibreTube hj.continuous W) v) =
-    (canonicalLine ℂ D).toOpen (fibreTube hj.continuous W) (residueForm e s hj hz hdj hds η v) := by
+      ((L.pullback hj).toOpen (fiberTube hj.continuous W) v) =
+    (canonicalLine ℂ D).toOpen (fiberTube hj.continuous W) (residueForm e s hj hz hdj hds η v) := by
   apply Subtype.ext
   funext y
   rw [residueFormOn_apply, toOpen_apply, toOpen_apply, toOpen_apply, residueForm_apply]

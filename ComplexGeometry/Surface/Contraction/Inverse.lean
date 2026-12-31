@@ -27,23 +27,23 @@ variable (D : Contraction e i)
 variable [T2Space X]
 
 open scoped Classical in
-def fromBlowup (p : PointBlowup e D.centre) : X :=
-  if p.base ∈ D.centreChart.source then D.localMap (D.modelPoint p) else D.rep p.base
+def fromBlowup (p : PointBlowup e D.center) : X :=
+  if p.base ∈ D.centerChart.source then D.localMap (D.modelPoint p) else D.rep p.base
 
-theorem fromBlowup_chart {p : PointBlowup e D.centre} (hp : p.base ∈ D.centreChart.source) :
+theorem fromBlowup_chart {p : PointBlowup e D.center} (hp : p.base ∈ D.centerChart.source) :
     D.fromBlowup p = D.localMap (D.modelPoint p) := by
   rw [fromBlowup,ite_eq_left hp]
 
-@[simp] theorem project_fromBlowup (p : PointBlowup e D.centre) :
+@[simp] theorem project_fromBlowup (p : PointBlowup e D.center) :
     D.project (D.fromBlowup p) = p.base := by
   unfold fromBlowup
   split
   · exact D.project_modelPoint (by assumption)
   · exact D.project_rep _
 
-theorem fromBlowup_off {p : PointBlowup e D.centre} (hp : p.base ≠ D.centre) :
+theorem fromBlowup_off {p : PointBlowup e D.center} (hp : p.base ≠ D.center) :
     D.fromBlowup p = D.rep p.base := by
-  have h : D.fromBlowup p ∉ range i := by rw [← D.project_eq_centre,D.project_fromBlowup]; exact hp
+  have h : D.fromBlowup p ∉ range i := by rw [← D.project_eq_center,D.project_fromBlowup]; exact hp
   exact (D.rep_project h).symm.trans (congrArg D.rep (D.project_fromBlowup p))
 
 @[simp] theorem fromBlowup_toBlowup (x : X) : D.fromBlowup (D.toBlowup x) = x := by
@@ -53,20 +53,20 @@ theorem fromBlowup_off {p : PointBlowup e D.centre} (hp : p.base ≠ D.centre) :
   · have hn : x ∉ range i := by
       rintro ⟨z,rfl⟩
       exact hx (D.target z)
-    rw [D.fromBlowup_off (mt D.project_eq_centre.mp hn)]
+    rw [D.fromBlowup_off (mt D.project_eq_center.mp hn)]
     exact D.rep_project hn
 
-@[simp] theorem toBlowup_fromBlowup (p : PointBlowup e D.centre) :
+@[simp] theorem toBlowup_fromBlowup (p : PointBlowup e D.center) :
     D.toBlowup (D.fromBlowup p) = p := by
   apply PointReplacement.ext (D.project_fromBlowup p)
-  by_cases hp : p.base ∈ D.centreChart.source
+  by_cases hp : p.base ∈ D.centerChart.source
   · have hs := D.modelPoint_mem hp
     rw [D.fromBlowup_chart hp,D.direction_toBlowup (D.localMap.map_source hs),
       show D.localMap.symm (D.localMap (D.modelPoint p)) = D.modelPoint p from
         D.localMap.left_inv hs]
     rfl
-  · have hn : p.base ≠ D.centre := fun h ↦ hp (h.symm ▸ D.centre_mem)
-    have hn' : (D.toBlowup (D.fromBlowup p)).base ≠ D.centre :=
+  · have hn : p.base ≠ D.center := fun h ↦ hp (h.symm ▸ D.center_mem)
+    have hn' : (D.toBlowup (D.fromBlowup p)).base ≠ D.center :=
       (D.project_fromBlowup p).trans_ne hn
     rw [(D.toBlowup (D.fromBlowup p)).outside hn',p.outside hn]
     exact congrArg _ (D.project_fromBlowup p)
@@ -75,16 +75,16 @@ variable [IsManifold 𝓘(ℂ,E) ∞ X]
 
 theorem holomorphic_fromBlowup : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ D.fromBlowup := by
   intro p
-  have hb := continuous_blowdown e D.centre
-  by_cases hp : p.base ∈ D.centreChart.source
+  have hb := continuous_blowdown e D.center
+  by_cases hp : p.base ∈ D.centerChart.source
   · have hs := D.modelPoint_mem hp
     have h₁ := D.localMap.contMDiffOn.contMDiffAt (D.localMap.open_source.mem_nhds hs)
     apply (h₁.comp p (D.contMDiffAt_modelPoint hp)).congr_of_eventuallyEq
     filter_upwards [hb.continuousAt.preimage_mem_nhds
-      (D.centreChart.open_source.mem_nhds hp)] with q hq
+      (D.centerChart.open_source.mem_nhds hp)] with q hq
     exact D.fromBlowup_chart hq
-  · have hn : p.base ≠ D.centre := fun h ↦ hp (h.symm ▸ D.centre_mem)
-    apply ((D.contMDiffAt_rep hn).comp p (contMDiff_blowdown e D.centre p)).congr_of_eventuallyEq
+  · have hn : p.base ≠ D.center := fun h ↦ hp (h.symm ▸ D.center_mem)
+    apply ((D.contMDiffAt_rep hn).comp p (contMDiff_blowdown e D.center p)).congr_of_eventuallyEq
     filter_upwards [hb.continuousAt.preimage_mem_nhds
       (isClosed_singleton.isOpen_compl.mem_nhds hn)] with q hq
     exact D.fromBlowup_off hq

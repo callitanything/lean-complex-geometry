@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Period.Map.DiscEllipticMap
 public import ComplexGeometry.Fibration.Tube.Period.SmallPeriodClasses
 
 /-!
-# Holomorphic maps to an elliptic curve near an irreducible fibre
+# Holomorphic maps to an elliptic curve near an irreducible fiber
 -/
 
 public section
@@ -50,7 +50,7 @@ theorem exists_disc_ellipticMap_curve (b : B)
     let T := AddAction.orbitRel.Quotient (normalizedPeriodPair htau).lattice ℂ
     ∃ W : Opens B, b ∈ W ∧ W ≤ O ∧ Nonempty (↥W ≃ₜ ℂ) ∧
       (∀ z, p z ∈ W → p z ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z)) ∧
-      ∃ f : C(↥(fibreTube hp.continuous W), T), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f ∧
+      ∃ f : C(↥(fiberTube hp.continuous W), T), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f ∧
         Bijective (RationalCohomology.pullback f 1) ∧
         (∀ a : W, Surjective (f.comp (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a))) ∧
         ∀ a : W, a.val ∈ V → Bijective (RationalCohomology.pullback

@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.FibreComponentAtlas
+public import ComplexGeometry.Fibration.Stein.FiberComponentAtlas
 
 /-!
-# Local scalar descriptions of a fibre component quotient
+# Local scalar descriptions of a fiber component quotient
 -/
 
 @[expose] public noncomputable section
@@ -11,16 +11,16 @@ public import ComplexGeometry.Fibration.Stein.FibreComponentAtlas
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.FibreComponentSpace
+namespace ComplexGeometry.FiberComponentSpace
 
 open Module Topology
 
 variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X]
 
-/-- A scalar coordinate on a saturated open. A scalar fibre can contain
-several fibres of the original map, but its connected subsets lie in
-individual fibres. -/
+/-- A scalar coordinate on a saturated open. A scalar fiber can contain
+several fibers of the original map, but its connected subsets lie in
+individual fibers. -/
 structure ScalarSlice (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [ChartedSpace E X] (p : X → B) where
   domain : Opens X
@@ -37,11 +37,11 @@ namespace ScalarSlice
 variable {p : X → B} (D : ScalarSlice E p)
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
 
-/-- Inside a scalar level set each original fibre is relatively open. -/
-theorem isOpen_fibre_in_level (x : D.domain) :
+/-- Inside a scalar level set each original fiber is relatively open. -/
+theorem isOpen_fiber_in_level (x : D.domain) :
     IsOpen {y : ↥(D.coord ⁻¹' {D.coord x}) | p y.val.val = p x.val} := by
   let F := D.coord ⁻¹' {D.coord x}
-  let := locallyConnectedSpace_fibre D.holomorphic (D.coord x)
+  let := locallyConnectedSpace_fiber D.holomorphic (D.coord x)
   rw [isOpen_iff_mem_nhds]
   intro y hy
   apply mem_of_superset (isOpen_connectedComponent.mem_nhds (mem_connectedComponent (x := y)))
@@ -56,4 +56,4 @@ theorem isOpen_fibre_in_level (x : D.domain) :
 
 end ScalarSlice
 
-end ComplexGeometry.FibreComponentSpace
+end ComplexGeometry.FiberComponentSpace

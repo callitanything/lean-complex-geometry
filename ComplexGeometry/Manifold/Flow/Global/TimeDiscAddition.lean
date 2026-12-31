@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Local.CommonFibreFlow
+public import ComplexGeometry.Manifold.Flow.Local.CommonFiberFlow
 
 /-!
 # The addition law for trajectories on a time disc
@@ -19,8 +19,8 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
   [TopologicalSpace B] [ChartedSpace D B]
   [T2Space X] {U : Set B} {r : ℝ}
-  (h : ∀ x, p x ∈ U → HasFibreTimeCoordinate D p V x)
-  (hF : ∀ x, p x ∈ U → ∀ t ∈ ball (0 : ℂ) r, IsFibreFlowAt p V F t x)
+  (h : ∀ x, p x ∈ U → HasFiberTimeCoordinate D p V x)
+  (hF : ∀ x, p x ∈ U → ∀ t ∈ ball (0 : ℂ) r, IsFiberFlowAt p V F t x)
 
 include h hF
 

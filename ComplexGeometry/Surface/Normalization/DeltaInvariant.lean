@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Normalization.LocalDefect
 public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
-public import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedFibreQuotient
+public import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedFiberQuotient
 
 /-!
 # The delta invariant is finite and detects the singular locus
@@ -31,7 +31,7 @@ variable [T2Space B] (ha : IsAnalyticHypersurface E S)
 include d ha
 
 theorem finiteDimensional_defect (x : X) : FiniteDimensional ℂ (h.defect x) := by
-  apply finiteDimensional_fibreQuotient_of_isolated h.holomorphic h.proper (h.finite x)
+  apply finiteDimensional_fiberQuotient_of_isolated h.holomorphic h.proper (h.finite x)
   filter_upwards [ha.eventually_slice_surface d x] with y hy
   exact h.unique_immersion hy
 
@@ -54,7 +54,7 @@ theorem finite_support_delta [CompactSpace X] : Function.HasFiniteSupport h.delt
   rw [h.support_delta d ha]
   exact ha.finite_singular d
 
-theorem card_fibre_le (x : X) : Nat.card ↥(i ⁻¹' {x}) ≤ h.delta x + 1 := by
+theorem card_fiber_le (x : X) : Nat.card ↥(i ⁻¹' {x}) ≤ h.delta x + 1 := by
   have := h.finiteDimensional_defect d ha x
   exact h.card_le_delta_add_one
 

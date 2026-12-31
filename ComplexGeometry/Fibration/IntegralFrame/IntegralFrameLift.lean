@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.IntegralFrame.Basic
 public import ComplexGeometry.Sheaf.Period.Gluing.IntegralProductValue
 
 /-!
-# Completing a primitive class on a neighbourhood
+# Completing a primitive class on a neighborhood
 -/
 
 public section

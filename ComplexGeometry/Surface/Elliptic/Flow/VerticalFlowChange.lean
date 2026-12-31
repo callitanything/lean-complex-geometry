@@ -27,8 +27,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {i j : κ}
 
 variable [T2Space X] {b : B} {F G : ℂ → X → X}
-  (hF : IsEntireFibreFlow p (verticalField hp hs R U hU e i) (verticalFlowDomain hp R e i) F)
-  (hG : IsEntireFibreFlow p (verticalField hp hs R U hU e j) (verticalFlowDomain hp R e j) G)
+  (hF : IsEntireFiberFlow p (verticalField hp hs R U hU e i) (verticalFlowDomain hp R e i) F)
+  (hG : IsEntireFiberFlow p (verticalField hp hs R U hU e j) (verticalFlowDomain hp R e j) G)
   (hi : b ∈ verticalFlowDomain hp R e i) (hj : b ∈ verticalFlowDomain hp R e j)
 
 include hF hG hi hj
@@ -36,7 +36,7 @@ include hF hG hi hj
 theorem vertical_flow_change {x : X} (hx : p x = b) (t : ℂ) :
     F t x = G (R.factor i j b * t) x := by
   refine hF.scale (D := ℂ) hG hi hj
-    (fun _ hy ↦ hasFibreTimeCoordinate_vertical hp hs R U hU e (hy ▸ hi)) ?_ hx t
+    (fun _ hy ↦ hasFiberTimeCoordinate_vertical hp hs R U hU e (hy ▸ hi)) ?_ hx t
   intro y hy
   have hi' : p y ∈ R.domain i := hy ▸ hi.1
   have hj' : p y ∈ R.domain j := hy ▸ hj.1

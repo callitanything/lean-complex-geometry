@@ -83,7 +83,7 @@ theorem analyticAt_of_normalized (ha : a ∈ interior (P.K k))
   have hc := hs.2.self_of_nhds
   exact hc.2.1.differentiableAt ha hc.1 (hs.2.mono fun _ hs' ↦ hs'.2.2) hs.1
 
-/-- Construct a normalized family from fibrewise existence. For the
+/-- Construct a normalized family from fiberwise existence. For the
 separation test at a nearby parameter we may use a normalized section
 at that parameter, whose existence is first proved by compactness. -/
 theorem Separates.exists_analytic_family (he : P.Separates t k a)

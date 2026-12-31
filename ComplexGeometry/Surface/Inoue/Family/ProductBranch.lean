@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.FibrewiseInoue
+public import ComplexGeometry.Surface.Inoue.FiberwiseInoue
 public import ComplexGeometry.Surface.Inoue.Period.SliceGerm
-public import ComplexGeometry.Topology.FibreBundle.Exact.ProductCoverSlice
+public import ComplexGeometry.Topology.FiberBundle.Exact.ProductCoverSlice
 public import ComplexGeometry.Surface.Inoue.Family.Branch
 
 /-!
@@ -30,7 +30,7 @@ include e hp hpr hd
 
 theorem hasInoueBranchAt_of_marking {T G : Type*} [TopologicalSpace T]
     [Group G] [MulAction G T] {p : T → M} (hq : IsQuotientCoveringMap p G)
-    (H : IsInoueFibreCover p A) (x : M) : HasInoueBranchAt A x := by
+    (H : IsInoueFiberCover p A) (x : M) : HasInoueBranchAt A x := by
   let D := CoverBranches.ofQuotient hq
   obtain ⟨V,ρ,w,hb,hr,hw,ha⟩ := D.exists_inoue_coordinate H e hp hpr hd (π x)
   refine ⟨w ∘ D.lift x,?_⟩
@@ -47,7 +47,7 @@ theorem hasInoueBranchAt_of_product {X : Type*} [TopologicalSpace X]
     (x : M) : HasInoueBranchAt A x := by
   let := (A (π x)).chartedSpace
   obtain ⟨_,G,q,_,hq,_⟩ := H (π x)
-  let i := fibreHomeomorphOfProduct u hu (π x)
+  let i := fiberHomeomorphOfProduct u hu (π x)
   let r := i ∘ q
   have hr : IsQuotientCoveringMap r G :=
     { toIsQuotientMap := i.isQuotientMap.comp hq.toIsQuotientMap
@@ -58,6 +58,6 @@ theorem hasInoueBranchAt_of_product {X : Type*} [TopologicalSpace X]
   let := pullbackCoverAction hr v
   have hc := isQuotientCoveringMap_pullback hr (continuous_snd.comp u.continuous)
   exact hasInoueBranchAt_of_marking e hp hpr hd hc
-    ⟨H,simplyConnected_pullback_fibres u hr.continuous hu⟩ x
+    ⟨H,simplyConnected_pullback_fibers u hr.continuous hu⟩ x
 
 end ComplexGeometry

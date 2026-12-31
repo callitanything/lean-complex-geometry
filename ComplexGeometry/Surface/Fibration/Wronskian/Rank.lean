@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.FibreKernel
+public import ComplexGeometry.Surface.Fibration.Wronskian.FiberKernel
 
 /-!
-# The rank of the Wronskian when restriction to one fibre is injective
+# The rank of the Wronskian when restriction to one fiber is injective
 -/
 
 @[expose] public noncomputable section
@@ -42,7 +42,7 @@ theorem ker_relativeWronskian_eq_span (hs : s ≠ 0) :
       (relativeWronskian_self hp e s))))
   refine ⟨t.val (i y) / s.val (i y),hj ?_⟩
   rw [map_smul]
-  exact (eq_smul_on_fibre_of_relativeWronskian_eq_zero hp e s t hi hc hr
+  exact (eq_smul_on_fiber_of_relativeWronskian_eq_zero hp e s t hi hc hr
     (LinearMap.mem_ker.mp ht) hy).symm
 
 variable (L) in

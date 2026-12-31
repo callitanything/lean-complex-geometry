@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
-public import ComplexGeometry.Manifold.Submersion.FibreParameterDifferential
+public import ComplexGeometry.Manifold.Submersion.FiberParameterDifferential
 
 /-!
 # Local coordinates from the orbit of a holomorphic section
@@ -23,7 +23,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → B} {V : X → E} {U : Set B} {F : ℂ → X → X} {b : B}
   {σ : B → X} {t : ℂ}
   (e : E ≃ₗ[ℂ] ℂ × D) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,D) ∞ p)
-  (hF : IsEntireFibreFlow p V U F) (ho : IsOpen U) (hb : b ∈ U)
+  (hF : IsEntireFiberFlow p V U F) (ho : IsOpen U) (hb : b ∈ U)
 
 variable (hσ : ∀ᶠ c in 𝓝 b, ContMDiffAt 𝓘(ℂ,D) 𝓘(ℂ,E) ∞ σ c ∧ p (σ c) = c)
 
@@ -47,8 +47,8 @@ theorem isLocalDiffeomorphAt_orbit_coordinate (hn : V (F t (σ b)) ≠ 0) :
       (fun w : ℂ × B ↦ F w.1 (σ w.2)) (t,b) := by
   have h := orbit_coordinate_properties hF ho hb hσ t
   have hx : p (σ b) ∈ U := by rw [hσ.self_of_nhds.2]; exact hb
-  apply isLocalDiffeomorphAt_of_fibre_parameter e (hp _) (h.mono fun _ hz ↦ hz.1)
+  apply isLocalDiffeomorphAt_of_fiber_parameter e (hp _) (h.mono fun _ hz ↦ hz.1)
     (h.mono fun _ hz ↦ hz.2)
-  exact IsEntireFibreFlow.injective_trajectory (hF.trajectory hx) hn
+  exact IsEntireFiberFlow.injective_trajectory (hF.trajectory hx) hn
 
 end ComplexGeometry

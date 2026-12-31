@@ -11,7 +11,7 @@ public import ComplexGeometry.Manifold.Flow.Period.PeriodGraph
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsEntireFibreFlow
+namespace ComplexGeometry.IsEntireFiberFlow
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X]
@@ -22,7 +22,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → B} {V : X → E} {U : Set B} {F : ℂ → X → X} {b : B}
   {σ : B → X} {t : ℂ}
   (e : E ≃ₗ[ℂ] ℂ × D) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,D) ∞ p)
-  (hF : IsEntireFibreFlow p V U F) (ho : IsOpen U) (hb : b ∈ U)
+  (hF : IsEntireFiberFlow p V U F) (ho : IsOpen U) (hb : b ∈ U)
   (hd : ∀ y, p y ∈ U → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,D) p y))
   (hn : ∀ y, p y ∈ U → V y ≠ 0)
   (hc : ∀ c ∈ U, IsPreconnected (p ⁻¹' {c}))
@@ -71,4 +71,4 @@ theorem eventually_no_other_period [T2Space X] (hs : b ∈ range p)
     exact hF.eventually_period_zero e hp ho hb hd hn hc hs
   · exact (hF.eventually_not_period e hp ho hb hd hh).mono fun _ h k ↦ False.elim (h k)
 
-end ComplexGeometry.IsEntireFibreFlow
+end ComplexGeometry.IsEntireFiberFlow

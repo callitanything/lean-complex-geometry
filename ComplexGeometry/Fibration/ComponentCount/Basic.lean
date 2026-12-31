@@ -1,13 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeCohomology
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceBasis
-public import ComplexGeometry.Fibration.Connected.SingleRegularFibre
+public import ComplexGeometry.Fibration.Connected.SingleRegularFiber
 
 /-!
-# Components of omitted fibres and invariant periods
+# Components of omitted fibers and invariant periods
 -/
 
 public section
@@ -30,30 +30,30 @@ variable {E : Type*} {X B : Type}
 
 include hp hd hc D hb₁ hb₂
 
-/-- Count irreducible components of the deleted fibres by comparing two
+/-- Count irreducible components of the deleted fibers by comparing two
 computations of the first Betti number of their complement. -/
 theorem card_analyticComponents_eq_add_invariant (hs : IsDiscrete (U : Set B)ᶜ) :
     (Nat.card (analyticComponents E (p ⁻¹' (U : Set B)ᶜ)) : ℕ∞) =
       firstBettiNumber U +
-      (Module.finrank ℚ (invariantFibreClasses (⟨p, hp.continuous⟩ : C(X, B)) a 1) : ℕ∞) := by
+      (Module.finrank ℚ (invariantFiberClasses (⟨p, hp.continuous⟩ : C(X, B)) a 1) : ℕ∞) := by
   have hpr : IsProperMap p := hp.continuous.isProperMap
   have hreg : ∀ x, p x = a.val → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x) := by
     intro x hx
     apply hd x
     simp [hx, a.property]
-  have hsurj : Surjective p := surjective_of_nonempty_regularFibre hp hpr hreg hc.nonempty
+  have hsurj : Surjective p := surjective_of_nonempty_regularFiber hp hpr hreg hc.nonempty
   let : CompactSpace ↥(p ⁻¹' {a.val}) := isCompact_iff_compactSpace.mp (hpr.isCompact_preimage isCompact_singleton)
   let : PathConnectedSpace ↥(p ⁻¹' {a.val}) :=
     isPathConnected_iff_pathConnectedSpace.mp
-      (isPathConnected_fibre_of_one_regularFibre hp hpr hreg hc a.val)
-  have hn : (fibreTube hp.continuous U : Set X).Nonempty := by
+      (isPathConnected_fiber_of_one_regularFiber hp hpr hreg hc a.val)
+  have hn : (fiberTube hp.continuous U : Set X).Nonempty := by
     obtain ⟨x, hx⟩ := hc.nonempty
-    exact ⟨x, by simp [fibreTube, mem_preimage, mem_singleton_iff.mp hx]⟩
-  have hZ := isAnalyticHypersurface_fibreTube hp hs hn
+    exact ⟨x, by simp [fiberTube, mem_preimage, mem_singleton_iff.mp hx]⟩
+  have hZ := isAnalyticHypersurface_fiberTube hp hs hn
   have hcard := hZ.firstBettiNumber_compl_eq_card
-    (V := fibreTube hp.continuous U) (fun _ ↦ not_not.symm) hb₂ hb₁
+    (V := fiberTube hp.continuous U) (fun _ ↦ not_not.symm) hb₂ hb₁
   have hfinite : firstBettiNumber ↥(p ⁻¹' (U : Set B)) ≠ ⊤ := by
-    change firstBettiNumber (fibreTube hp.continuous U) ≠ ⊤
+    change firstBettiNumber (fiberTube hp.continuous U) ≠ ⊤
     rw [hcard]
     exact ENat.natCast_ne_top _
   exact hcard.symm.trans ((hasLocalProducts_tube hp hpr hsurj hd).firstBettiNumber_tube D hfinite)

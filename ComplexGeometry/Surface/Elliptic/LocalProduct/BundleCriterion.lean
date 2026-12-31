@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.LocalProduct.ProductBundle
-public import ComplexGeometry.Manifold.FibreBundle.BundleSubmersion
+public import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
 
 /-!
 # Local triviality of an elliptic fibration characterized by its differential
@@ -28,15 +28,15 @@ include f hm
 theorem submersion_iff_ellipticBundle :
     (∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) ↔
       ∃ (L : Submodule ℤ ℂ) (_ : DiscreteTopology L), IsZLattice ℝ L ∧
-        IsHolomorphicFibreBundle E ℂ ℂ (AddAction.orbitRel.Quotient L ℂ) p := by
+        IsHolomorphicFiberBundle E ℂ ℂ (AddAction.orbitRel.Quotient L ℂ) p := by
   refine ⟨f.exists_ellipticBundle_of_submersion hm,?_⟩
   rintro ⟨L,hL,hl,h⟩
   exact h.surjective_mfderiv
 
 theorem ellipticBundle_iff_euler_eq_zero [CompactSpace B] [ConnectedSpace B] [Nontrivial B] :
     (∃ (L : Submodule ℤ ℂ) (_ : DiscreteTopology L), IsZLattice ℝ L ∧
-        IsHolomorphicFibreBundle E ℂ ℂ (AddAction.orbitRel.Quotient L ℂ) p) ↔
-      structureEulerChar E X = 0 ∧ ∀ b, fibreMultiplicity f.holomorphic f.surjective b = 1 :=
+        IsHolomorphicFiberBundle E ℂ ℂ (AddAction.orbitRel.Quotient L ℂ) p) ↔
+      structureEulerChar E X = 0 ∧ ∀ b, fiberMultiplicity f.holomorphic f.surjective b = 1 :=
   (f.submersion_iff_ellipticBundle hm).symm.trans (f.submersion_iff_euler_eq_zero hm)
 
 end ComplexGeometry.IsEllipticFibration

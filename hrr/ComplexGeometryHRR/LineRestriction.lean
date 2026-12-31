@@ -64,7 +64,7 @@ theorem line_restriction_pair (x : X) :
       (TopPair.singularCohomologyMap (toThom E) 2 (planeThom E)) =
         liftedOrientation.localCohomologyClass dim_lift := by
   rw [← TopPair.singularCohomologyMap_comp_apply, frame_square,
-    TopPair.singularCohomologyMap_comp_apply, plane_thom_fibre,
+    TopPair.singularCohomologyMap_comp_apply, plane_thom_fiber,
     ← TopPair.singularCohomologyMap_comp_apply, plane_square, down_orientation]
 
 theorem line_restriction (x : X) :

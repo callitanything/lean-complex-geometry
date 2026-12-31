@@ -31,7 +31,7 @@ include f in
 theorem kodairaDimension_eq_zero_iff_canonicalOrder_pos (hm : IsRelativelyMinimal E p) :
     kodairaDimension E X = 0 ↔ 0 < canonicalOrder E X := by
   obtain ⟨_,_,_⟩ := f.base_properties
-  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFiber
   exact (kodairaDimension_eq_zero_iff_elliptic f.holomorphic e c hd hc hg hm).trans
     (isTorsion_canonicalLine_iff E X)
 

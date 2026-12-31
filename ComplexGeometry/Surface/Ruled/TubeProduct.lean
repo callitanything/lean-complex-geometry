@@ -2,12 +2,12 @@ module
 
 public import ComplexGeometry.Surface.Ruled.ThreeSections
 public import ComplexGeometry.Manifold.Submersion.DisjointSections
-public import ComplexGeometry.Surface.Ruled.RestrictFibres
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeProper
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Surface.Ruled.RestrictFibers
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
-# Holomorphic products over connected neighbourhoods of rational fibres
+# Holomorphic products over connected neighborhoods of rational fibers
 -/
 
 @[expose] public noncomputable section
@@ -33,9 +33,9 @@ variable [T2Space M] [T2Space B]
     range i = p ⁻¹' {b})
 
 include hp hpr hd hf in
-theorem exists_rational_fibreTube_product (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : B) :
+theorem exists_rational_fiberTube_product (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : B) :
     ∃ U : Opens B, b ∈ U ∧ IsConnected (U : Set B) ∧
-      ∃ d : Diffeomorph 𝓘(ℂ,E) (𝓘(ℂ).prod 𝓘(ℂ)) (fibreTube hp.continuous U)
+      ∃ d : Diffeomorph 𝓘(ℂ,E) (𝓘(ℂ).prod 𝓘(ℂ)) (fiberTube hp.continuous U)
           (U × RiemannSphere) ∞,
         ∀ x, (d x).1 = tubeProjection hp.continuous U x := by
   have hc (c) : IsConnected (p ⁻¹' {c}) := by
@@ -50,16 +50,16 @@ theorem exists_rational_fibreTube_product (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : B)
   have he (j) : p (x j) = b := hr.le (mem_range_self _)
   obtain ⟨U,hb,hcU,g,hg,hs,_,hin⟩ :=
     exists_disjoint_sections_of_regular_points hp e hx he (fun j ↦ hd (x j))
-  let : ConnectedSpace (fibreTube hp.continuous U) :=
-    connectedSpace_fibreTube hp.continuous hpr hc hcU
+  let : ConnectedSpace (fiberTube hp.continuous U) :=
+    connectedSpace_fiberTube hp.continuous hpr hc hcU
   let : Nonempty U := ⟨⟨b,hb⟩⟩
   let : Infinite U := infinite_curve U
   let : Nontrivial U := inferInstance
-  have hD (z : fibreTube hp.continuous U) :=
+  have hD (z : fiberTube hp.continuous U) :=
     surjective_mfderiv_tubeProjection hp z (hd z.val)
   obtain ⟨d,hfst,_,_⟩ := exists_rational_product_of_three_sections
     (contMDiff_tubeProjection hp U) (hg 0) (hs 0) (hg 1) (hs 1) (hg 2) (hs 2)
-    (isProperMap_tubeProjection hp.continuous hpr U) hD (rational_fibres_tubeProjection hp hf U)
+    (isProperMap_tubeProjection hp.continuous hpr U) hD (rational_fibers_tubeProjection hp hf U)
     (fun z ↦ (hin z).ne (by decide : (0 : Fin 3) ≠ 1))
     (fun z ↦ (hin z).ne (by decide : (0 : Fin 3) ≠ 2))
     (fun z ↦ (hin z).ne (by decide : (1 : Fin 3) ≠ 2)) e

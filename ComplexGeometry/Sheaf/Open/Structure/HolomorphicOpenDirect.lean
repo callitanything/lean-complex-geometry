@@ -27,23 +27,23 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 /-- The direct image over the open base and its description by ambient sections. -/
 def directIso :
     holomorphicPushforward hp ⋙ functor F U ≅
-      functor E (fibreTube hp.continuous U) ⋙ holomorphicPushforward (contMDiff_tubeProjection hp U) :=
+      functor E (fiberTube hp.continuous U) ⋙ holomorphicPushforward (contMDiff_tubeProjection hp U) :=
   CategoryTheory.Functor.isoWhiskerRight (commute (f := TopCat.ofHom ⟨p,hp.continuous⟩) (holomorphicStructureMap hp) U)
     (SheafOfModules.restrictScalars (structureIso F U).hom)
 
 theorem tube_up (V : Opens U) :
-    up (fibreTube hp.continuous U) (fibreTube (contMDiff_tubeProjection hp U).continuous V) =
-      fibreTube hp.continuous (up U V) :=
+    up (fiberTube hp.continuous U) (fiberTube (contMDiff_tubeProjection hp U).continuous V) =
+      fiberTube hp.continuous (up U V) :=
   eq_pre U (TopCat.ofHom ⟨p,hp.continuous⟩) V
 
 variable (M : SheafOfModules.{0} (holomorphicStructureSheaf E X))
 
-theorem directIso_hom_apply (V : Opens U) (s : Sec M (fibreTube hp.continuous (up U V))) :
+theorem directIso_hom_apply (V : Opens U) (s : Sec M (fiberTube hp.continuous (up U V))) :
     action ((directIso hp U).hom.app M) V s = rst M (tube_up hp U V).le s := rfl
 
 theorem directIso_inv_apply (V : Opens U)
-    (s : Sec M (up (fibreTube hp.continuous U)
-      (fibreTube (contMDiff_tubeProjection hp U).continuous V))) :
+    (s : Sec M (up (fiberTube hp.continuous U)
+      (fiberTube (contMDiff_tubeProjection hp U).continuous V))) :
     action ((directIso hp U).inv.app M) V s = rst M (tube_up hp U V).ge s := rfl
 
 end HolomorphicOpen

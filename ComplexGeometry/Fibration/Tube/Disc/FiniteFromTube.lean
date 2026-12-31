@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Complement.ComplementFinite
-public import ComplexGeometry.Fibration.Connected.FibreTrace
+public import ComplexGeometry.Fibration.Connected.FiberTrace
 
 /-!
-# Finite generation after restoring a discrete set of fibres
+# Finite generation after restoring a discrete set of fibers
 -/
 
 public section
@@ -23,9 +23,9 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 omit [T2Space B] in
 theorem moduleFinite_firstHomology_of_tube
-    (hd : IsDiscrete (V : Set B)ᶜ) (hn : (fibreTube hp.continuous V : Set M).Nonempty)
-    [Module.Finite ℤ (FirstHomology (fibreTube hp.continuous V))] :
+    (hd : IsDiscrete (V : Set B)ᶜ) (hn : (fiberTube hp.continuous V : Set M).Nonempty)
+    [Module.Finite ℤ (FirstHomology (fiberTube hp.continuous V))] :
     Module.Finite ℤ (FirstHomology M) := by
-  exact (isAnalyticComplement_fibreTube hp hd).moduleFinite_firstHomology hn
+  exact (isAnalyticComplement_fiberTube hp hd).moduleFinite_firstHomology hn
 
 end ComplexGeometry

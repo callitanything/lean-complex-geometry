@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.InverseImage.Along.SectionAlong
 
 /-!
-# Extending a map defined on the opens of a neighbourhood
+# Extending a map defined on the opens of a neighborhood
 -/
 
 public section
@@ -24,7 +24,7 @@ attribute [local instance] BaseMap.left BaseMap.right BaseMap.additive
 
 include h
 
-/-- A morphism out of the inverse image can be specified on neighbourhoods
+/-- A morphism out of the inverse image can be specified on neighborhoods
 contained in any single open set containing the image. -/
 theorem exists_local_along_map
     (a : ∀ (V : Opens X), V ≤ D → S F.obj V →+ S G.obj (BaseMap.pre i V))

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantChangeInjection
-public import ComplexGeometry.Fibration.Tube.Comparison.ProperFibre
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
 
 /-!
 # Torsion in degree one for constant coefficients
@@ -49,7 +49,7 @@ include hp in
 theorem injective_nsmul_integral_stalk (b : B) {n : ℕ} (hn : 0 < n) :
     Function.Injective (fun x : (constantPresheaf p ℤ).stalk b ↦ n • x) := by
   let J := injectiveResolution (GX (TopCat.of X) ℤ)
-  let e := properFibreEquiv p J hp b
+  let e := properFiberEquiv p J hp b
   intro x y hxy
   apply e.injective
   have hinj : Function.Injective (fun a : ℤ ↦ n • a) := by

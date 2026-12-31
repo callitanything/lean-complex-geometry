@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFibre.ProductDivisor
-public import ComplexGeometry.Surface.Fibration.BaseChange.CartierFibreEuler
+public import ComplexGeometry.Fibration.RegularFiber.ProductDivisor
+public import ComplexGeometry.Surface.Fibration.BaseChange.CartierFiberEuler
 
 /-!
 # A line bundle on a product with a connected curve has constant Euler characteristic on slices
@@ -28,7 +28,7 @@ theorem holomorphicEulerChar_product_eq [PreconnectedSpace B] (b c : B) :
     (K.pullback (contMDiff_product_incl b)).holomorphicEulerChar =
       (K.pullback (contMDiff_product_incl c)).holomorphicEulerChar := by
   rw [← moduleEulerChar_product_slice K b, ← moduleEulerChar_product_slice K c]
-  exact moduleEulerChar_fibreLine_eq contMDiff_product_snd b K
+  exact moduleEulerChar_fiberLine_eq contMDiff_product_snd b K
     (isDefiningSection_product_slice b).dense_ne_zero isProperMap_snd_of_compactSpace c
     (isDefiningSection_product_slice c).dense_ne_zero
 

@@ -27,7 +27,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 
 include ha h hk
 
-/-- Separate existence of the fibration from all bounds on its fibre genus.
+/-- Separate existence of the fibration from all bounds on its fiber genus.
 The numerical alternatives refer to the Betti bound in the presence
 of a line of positive self-intersection and to the top cohomology of a line. -/
 theorem exists_positive_genus_image_or_obstruction :

@@ -81,8 +81,8 @@ run_cmd do
 #print axioms IndexInterop.chart_source_value
 #print axioms IndexInterop.line_character_first
 #print axioms IndexInterop.cocycle_character_first
-#print axioms IndexInterop.normOnFibre
-#print axioms IndexInterop.scalarsOnFibre
+#print axioms IndexInterop.normOnFiber
+#print axioms IndexInterop.scalarsOnFiber
 #print axioms IndexInterop.indexChern
 #print axioms IndexInterop.cocycle_euler
 #print axioms IndexInterop.smul_opposite
@@ -415,7 +415,7 @@ run_cmd do
 #print axioms IndexInterop.realFrame
 #print axioms IndexInterop.realFrame_eq
 #print axioms IndexInterop.realFrame_inv
-#print axioms IndexInterop.plane_thom_fibre
+#print axioms IndexInterop.plane_thom_fiber
 #print axioms IndexInterop.triangle_opposite
 #print axioms IndexInterop.basePair
 #print axioms IndexInterop.modelCycle

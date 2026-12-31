@@ -3,10 +3,10 @@ module
 public import ComplexGeometry.Surface.Elliptic.Component.GenusOneComponents
 public import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
 public import ComplexGeometry.Surface.Elliptic.Basic
-public import ComplexGeometry.Surface.Fibration.BaseChange.FibreFirstCohomology
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
 
 /-!
-# Pairwise intersections of components of an elliptic fibre
+# Pairwise intersections of components of an elliptic fiber
 
 The two-component test vector gives the intersection bound and its equality
 case for a relatively minimal elliptic fibration. No section is required.
@@ -53,60 +53,60 @@ private theorem compact_connected_base : CompactSpace B ∧ ConnectedSpace B := 
   let : PreconnectedSpace B := ⟨hc⟩
   exact ⟨f.surjective.compactSpace f.holomorphic.continuous,⟨f.nonempty⟩⟩
 
-/-- Every component of a reducible relatively minimal elliptic fibre has
+/-- Every component of a reducible relatively minimal elliptic fiber has
 self-intersection minus two and is an embedded rational curve. -/
 theorem component_of_reducible (hm : IsRelativelyMinimal E p)
-    [Nontrivial ↥(divisorComponents (fibreDivisorSection f.holomorphic b))]
-    (i : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    [Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b))]
+    (i : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) :
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     D.componentMatrix f.dimension i i = -2 ∧ (D.component i).arithmeticGenus = 0 ∧
       ∃ j : RiemannSphere → X, IsEmbeddedRationalCurve E j ∧ range j = i.val := by
   dsimp only
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
   obtain ⟨_,_⟩ := f.compact_connected_base
-  obtain ⟨e,c,hd,_,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,_,hg⟩ := f.exists_regularFiber
   have hcan := D.canonical_degree_of_genus_one f.holomorphic b f.connected f.dimension e c hd hg
-  exact D.fibre_component_of_reducible f.holomorphic b f.dimension (f.connected b) hm hcan i
+  exact D.fiber_component_of_reducible f.holomorphic b f.dimension (f.connected b) hm hcan i
 
-/-- Two distinct reduced components of a relatively minimal elliptic fibre
+/-- Two distinct reduced components of a relatively minimal elliptic fiber
 have intersection number at most two. -/
 theorem component_intersection_le_two (hm : IsRelativelyMinimal E p)
-    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j) :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    (i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hij : i ≠ j) :
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     D.componentMatrix f.dimension i j ≤ 2 := by
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
-  let : Nontrivial ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
+  let : Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
   have hi := (f.component_of_reducible b hm i).1
   have hj := (f.component_of_reducible b hm j).1
-  have hq := D.fibre_nonpos f.holomorphic b f.dimension (Pi.single i 1 + Pi.single j 1)
+  have hq := D.fiber_nonpos f.holomorphic b f.dimension (Pi.single i 1 + Pi.single j 1)
   rw [pair_quadratic_form, hi, hj, (D.componentMatrix_isSymm f.dimension).apply i j] at hq
   omega
 
 /-- Equality in the pairwise bound determines the support and gives the
 same multiplicity on both components. -/
 theorem component_intersection_eq_two (hm : IsRelativelyMinimal E p)
-    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j) :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    (i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hij : i ≠ j) :
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     let := D.finite.fintype
     D.componentMatrix f.dimension i j = 2 →
       (∀ k, k = i ∨ k = j) ∧ D.weight i = D.multiplicity ∧ D.weight j = D.multiplicity := by
   dsimp only
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
-  let : Nontrivial ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
+  let : Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
   intro htwo
   have hi := (f.component_of_reducible b hm i).1
   have hj := (f.component_of_reducible b hm j).1
-  let v := (Pi.single i 1 + Pi.single j 1 : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) → ℤ)
+  let v := (Pi.single i 1 + Pi.single j 1 : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) → ℤ)
   have hq : v ⬝ᵥ D.componentMatrix f.dimension *ᵥ v = 0 := by
     rw [show v = Pi.single i 1 + Pi.single j 1 from rfl, pair_quadratic_form,
       hi, hj, (D.componentMatrix_isSymm f.dimension).apply i j, htwo]
     norm_num
-  obtain ⟨k,hk⟩ := (D.fibre_eq_zero_iff f.holomorphic b f.dimension (f.connected b) v).mp hq
+  obtain ⟨k,hk⟩ := (D.fiber_eq_zero_iff f.holomorphic b f.dimension (f.connected b) v).mp hq
   have hpos : (0 : ℤ) < D.primitiveWeight i := by exact_mod_cast D.primitiveWeight_pos i
   have hi1 : k * (D.primitiveWeight i : ℤ) = 1 := by
     simpa [v,hij] using (hk i).symm
@@ -133,28 +133,28 @@ theorem component_intersection_eq_two (hm : IsRelativelyMinimal E p)
   · simpa [hpi] using (D.multiplicity_mul_primitiveWeight i).symm
   · simpa [hpj] using (D.multiplicity_mul_primitiveWeight j).symm
 
-/-- If the fibre has exactly two components, their intersection number is two. -/
+/-- If the fiber has exactly two components, their intersection number is two. -/
 theorem two_components_intersection_eq_two (hm : IsRelativelyMinimal E p)
-    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hij : i ≠ j)
     (hcover : ∀ t, t = i ∨ t = j) :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     D.componentMatrix f.dimension i j = 2 := by
   dsimp only
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
-  let : Nontrivial ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
+  let : Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
   have hi := (f.component_of_reducible b hm i).1
   have hj := (f.component_of_reducible b hm j).1
   have hnonneg := D.componentMatrix_nonneg f.dimension i j hij
   have hbound := f.component_intersection_le_two b hm i j hij
   have hcases : D.componentMatrix f.dimension i j = 0 ∨
       D.componentMatrix f.dimension i j = 1 ∨ D.componentMatrix f.dimension i j = 2 := by omega
-  have hu : (Finset.univ : Finset ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) = {i,j} := by
+  have hu : (Finset.univ : Finset ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) = {i,j} := by
     ext t
     simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
     exact hcover t
-  have hw := D.componentMatrix_mul_weight f.dimension (D.component_degree_fibre f.holomorphic b f.dimension)
+  have hw := D.componentMatrix_mul_weight f.dimension (D.component_degree_fiber f.holomorphic b f.dimension)
   have hwi := congrFun hw i
   have hwj := congrFun hw j
   have hsym := (D.componentMatrix_isSymm f.dimension).apply i j
@@ -163,12 +163,12 @@ theorem two_components_intersection_eq_two (hm : IsRelativelyMinimal E p)
   have wj : (0 : ℤ) < D.weight j := by exact_mod_cast D.weight_pos j
   rcases hcases with h | h | h <;> simp [h] at hwi hwj <;> omega
 
-/-- Three pairwise intersecting components exhaust the fibre; their
+/-- Three pairwise intersecting components exhaust the fiber; their
 pairwise intersections are one and their multiplicities agree. -/
 theorem three_component_triangle (hm : IsRelativelyMinimal E p)
-    (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i j k : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)))
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     let := D.finite.fintype
     0 < D.componentMatrix f.dimension i j →
     0 < D.componentMatrix f.dimension i k →
@@ -180,16 +180,16 @@ theorem three_component_triangle (hm : IsRelativelyMinimal E p)
       D.componentMatrix f.dimension j k = 1 := by
   dsimp only
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
-  let : Nontrivial ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
+  let : Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
   intro ha hb hc
   have hi := (f.component_of_reducible b hm i).1
   have hj := (f.component_of_reducible b hm j).1
   have hk := (f.component_of_reducible b hm k).1
   let v := (Pi.single i 1 + Pi.single j 1 + Pi.single k 1 :
-    ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) → ℤ)
-  have hq := D.fibre_nonpos f.holomorphic b f.dimension v
+    ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) → ℤ)
+  have hq := D.fiber_nonpos f.holomorphic b f.dimension v
   rw [show v = Pi.single i 1 + Pi.single j 1 + Pi.single k 1 from rfl,
     triple_quadratic_form, hi, hj, hk, (D.componentMatrix_isSymm f.dimension).apply i j,
     (D.componentMatrix_isSymm f.dimension).apply i k,
@@ -203,7 +203,7 @@ theorem three_component_triangle (hm : IsRelativelyMinimal E p)
       (D.componentMatrix_isSymm f.dimension).apply i k,
       (D.componentMatrix_isSymm f.dimension).apply j k, ha1, hb1, hc1]
     norm_num
-  obtain ⟨z,hz⟩ := (D.fibre_eq_zero_iff f.holomorphic b f.dimension (f.connected b) v).mp hq0
+  obtain ⟨z,hz⟩ := (D.fiber_eq_zero_iff f.holomorphic b f.dimension (f.connected b) v).mp hq0
   have hpos : (0 : ℤ) < D.primitiveWeight i := by exact_mod_cast D.primitiveWeight_pos i
   have hi1 : z * (D.primitiveWeight i : ℤ) = 1 := by
     simpa [v,hij,hik] using (hz i).symm
@@ -230,13 +230,13 @@ theorem three_component_triangle (hm : IsRelativelyMinimal E p)
     exact_mod_cast h
   simpa [hprim] using (D.multiplicity_mul_primitiveWeight t).symm
 
-/-- If a relatively minimal elliptic fibre has exactly three components,
+/-- If a relatively minimal elliptic fiber has exactly three components,
 they form a triangle with equal multiplicities. -/
 theorem three_components_form_triangle (hm : IsRelativelyMinimal E p)
-    (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i j k : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)))
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
     (hcover : ∀ t, t = i ∨ t = j ∨ t = k) :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     let := D.finite.fintype
     (∀ t, D.weight t = D.multiplicity) ∧
       D.componentMatrix f.dimension i j = 1 ∧
@@ -244,9 +244,9 @@ theorem three_components_form_triangle (hm : IsRelativelyMinimal E p)
       D.componentMatrix f.dimension j k = 1 := by
   dsimp only
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
-  let : Nontrivial ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
+  let : Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
   have hi := (f.component_of_reducible b hm i).1
   have hj := (f.component_of_reducible b hm j).1
   have hk := (f.component_of_reducible b hm k).1
@@ -271,11 +271,11 @@ theorem three_components_form_triangle (hm : IsRelativelyMinimal E p)
   have ha : D.componentMatrix f.dimension i j = 0 ∨ D.componentMatrix f.dimension i j = 1 := by omega
   have hb : D.componentMatrix f.dimension i k = 0 ∨ D.componentMatrix f.dimension i k = 1 := by omega
   have hc : D.componentMatrix f.dimension j k = 0 ∨ D.componentMatrix f.dimension j k = 1 := by omega
-  have hu : (Finset.univ : Finset ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) = {i,j,k} := by
+  have hu : (Finset.univ : Finset ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) = {i,j,k} := by
     ext t
     simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
     exact hcover t
-  have hw := D.componentMatrix_mul_weight f.dimension (D.component_degree_fibre f.holomorphic b f.dimension)
+  have hw := D.componentMatrix_mul_weight f.dimension (D.component_degree_fiber f.holomorphic b f.dimension)
   have hwi := congrFun hw i
   have hwj := congrFun hw j
   have hwk := congrFun hw k

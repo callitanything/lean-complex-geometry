@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.Lattice.TranslationPeriods
-public import ComplexGeometry.Manifold.FibreBundle.Basic
+public import ComplexGeometry.Manifold.FiberBundle.Basic
 public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 
 /-!
@@ -9,7 +9,7 @@ public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 
 If every deck transformation translates the base and the kernel acts
 by constant vertical translations, the two period subgroups describe
-the projected fibres and their intersections with a vertical line.
+the projected fibers and their intersections with a vertical line.
 -/
 
 @[expose] public noncomputable section
@@ -38,7 +38,7 @@ theorem mem_horizontalPeriods_of_shift {Y : Type*} {P : ℂ × ℂ → Y} {d : �
 variable {Y : Type*} (P : ℂ × ℂ → Y)
 
 /-- Common periods in the vertical variable. -/
-def fibrePeriods : Submodule ℤ ℂ := translationPeriods (fun w z ↦ P (z, w))
+def fiberPeriods : Submodule ℤ ℂ := translationPeriods (fun w z ↦ P (z, w))
 
 /-- The deck group acts by translations on the base and the kernel
 acts by translations independent of the base point. -/
@@ -49,8 +49,8 @@ structure TranslatesBase : Prop where
 
 variable {P}
 
-theorem mem_fibrePeriods_iff {u : ℂ} :
-    u ∈ fibrePeriods P ↔ ∀ z w : ℂ, P (z, w + u) = P (z, w) :=
+theorem mem_fiberPeriods_iff {u : ℂ} :
+    u ∈ fiberPeriods P ↔ ∀ z w : ℂ, P (z, w + u) = P (z, w) :=
   ⟨fun h z w ↦ congrFun ((show Periodic (fun w z ↦ P (z, w)) u from h) w) z,
     fun h w ↦ funext fun z ↦ h z w⟩
 
@@ -109,7 +109,7 @@ theorem sub_mem_horizontalPeriods (x y : ℂ × ℂ) (he : P x = P y) :
   rw [← hg, h.horizontal, add_sub_cancel_left]
   exact horizontalPeriods_of_deck_shift (h.horizontal g)
 
-theorem vertical_eq_iff (z u w : ℂ) : P (z, u) = P (z, w) ↔ u - w ∈ fibrePeriods P := by
+theorem vertical_eq_iff (z u w : ℂ) : P (z, u) = P (z, w) ↔ u - w ∈ fiberPeriods P := by
   constructor
   · intro he
     obtain ⟨g, hg, _⟩ := existsUnique_smul_of_quotient hq (z, w) (z, u) he.symm
@@ -121,13 +121,13 @@ theorem vertical_eq_iff (z u w : ℂ) : P (z, u) = P (z, w) ↔ u - w ∈ fibreP
       have hv := congrArg Prod.snd hg
       rw [h.vertical g hz, Prod.snd_add] at hv
       exact sub_eq_iff_eq_add.mpr hv.symm
-    rw [hs, mem_fibrePeriods_iff]
+    rw [hs, mem_fiberPeriods_iff]
     intro a b
     have hh := deck.proj_smul g (a, b)
     rw [h.vertical g hz, Prod.mk_add_mk, zero_add, add_comm _ b] at hh
     exact hh
   · intro he
-    simpa using (mem_fibrePeriods_iff.mp he) z w
+    simpa using (mem_fiberPeriods_iff.mp he) z w
 
 end TranslatesBase
 

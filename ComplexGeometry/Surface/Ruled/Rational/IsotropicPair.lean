@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Ruled.Rational.MovingPair
 
 /-!
-# Twisted pencils of fibre degree one
+# Twisted pencils of fiber degree one
 -/
 
 @[expose] public noncomputable section

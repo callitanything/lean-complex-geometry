@@ -33,7 +33,7 @@ theorem IsMinimalSurface.classification_of_algebraicDimension_two_or_obstruction
     ((kodairaDimension E X = ⊥ ∧
         ((∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
             (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-            (p : X → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+            (p : X → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
           Nonempty (X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane))) ∨
       (kodairaDimension E X = 0 ∧
         (IsK3Surface E X ∨ IsEnriquesSurface E X ∨

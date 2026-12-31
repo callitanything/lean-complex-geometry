@@ -16,7 +16,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -27,7 +27,7 @@ open ProjectiveGrowth
 
 namespace Atlas
 
-variable (T : Atlas P) {p q r : ↥T.centres}
+variable (T : Atlas P) {p q r : ↥T.centers}
 
 def linear (C : IsEmbeddedRationalCurve E i) (H : T.Expansions) :
     LinearPatches T.affineCover E where
@@ -87,6 +87,6 @@ theorem exists_arcs (C : IsEmbeddedRationalCurve E i) : Nonempty T.Arcs := by
 
 end Atlas
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

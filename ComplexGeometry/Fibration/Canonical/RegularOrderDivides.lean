@@ -1,12 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFibre
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
 import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
-# Divisibility of the canonical order by a regular fibre order
+# Divisibility of the canonical order by a regular fiber order
 
-The result uses restriction to a single regular fibre. It also applies
+The result uses restriction to a single regular fiber. It also applies
 when the order of the canonical class of the total space is infinite,
 represented by zero.
 -/
@@ -26,14 +26,14 @@ variable {E F : Type*} {M B : Type*}
   {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
 
-theorem regularFibreOrder_dvd_canonicalOrder (b : B)
+theorem regularFiberOrder_dvd_canonicalOrder (b : B)
     (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) :
-    (regularFibreAtlas e hp b hd).order ∣ canonicalOrder E M := by
-  let C := regularFibreAtlas e hp b hd
+    (regularFiberAtlas e hp b hd).order ∣ canonicalOrder E M := by
+  let C := regularFiberAtlas e hp b hd
   let : ChartedSpace F ↥(p ⁻¹' {b}) := C.chartedSpace
   let : IsManifold 𝓘(ℂ, F) ∞ ↥(p ⁻¹' {b}) := C.isManifold
   have hh := orderOf_pullback_dvd C.contMDiff_val (canonicalLine E M)
-  have he := (regularFibreAdjunction e hp b hd).picardClass_eq
+  have he := (regularFiberAdjunction e hp b hd).picardClass_eq
   rw [he, orderOf_canonicalLine, orderOf_canonicalLine] at hh
   exact hh
 

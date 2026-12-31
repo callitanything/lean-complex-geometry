@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.TransitiveFibreFlow
+public import ComplexGeometry.Manifold.Flow.Global.TransitiveFiberFlow
 public import ComplexGeometry.Topology.Lattice.CompactTranslationPeriods
 
 /-!
-# The full lattice of return times on a compact connected fibre
+# The full lattice of return times on a compact connected fiber
 -/
 
 @[expose] public noncomputable section
@@ -12,13 +12,13 @@ public import ComplexGeometry.Topology.Lattice.CompactTranslationPeriods
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsEntireFibreFlow
+namespace ComplexGeometry.IsEntireFiberFlow
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X]
   {B : Type*} {p : X → B} {V : X → E} {F G : ℂ → X → X} {x : X} {t : ℂ}
   {U : Set B}
-  {b : B} (hF : IsEntireFibreFlow p V U F) (hb : b ∈ U)
+  {b : B} (hF : IsEntireFiberFlow p V U F) (hb : b ∈ U)
   (A : EmbeddedAtlas ℂ E (p ⁻¹' {b})) (hn : ∀ x, p x = b → V x ≠ 0)
 
 include hF hb A hn
@@ -51,4 +51,4 @@ theorem isZLattice_periods [CompactSpace ↥(p ⁻¹' {b})]
     IsZLattice ℝ (translationPeriods (fun t ↦ F t x)) :=
   ⟨hF.span_periods hb A hn hc hx⟩
 
-end ComplexGeometry.IsEntireFibreFlow
+end ComplexGeometry.IsEntireFiberFlow

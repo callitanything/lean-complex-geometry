@@ -29,7 +29,7 @@ omit [ConnectedSpace X] in
 theorem firstBettiNumber_eq_of_sphere
     {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
     [T2Space B] [CompactSpace B] [ConnectedSpace B] {p : M.Space → B}
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) :
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) :
     firstBettiNumber X = ((2 * curveGenus B : ℕ) : ℕ∞) :=
   M.firstBettiNumber_eq.trans (h.firstBettiNumber_eq_of_sphere.trans
     (firstBettiNumber_eq_two_mul_curveGenus B))

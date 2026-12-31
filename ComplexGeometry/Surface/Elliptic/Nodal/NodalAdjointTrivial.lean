@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Nodal.NodalAdjointCohomology
-public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFibreOrder
+public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberOrder
 
 /-!
 # Triviality of the adjoint restriction on a compact curve of arithmetic genus one

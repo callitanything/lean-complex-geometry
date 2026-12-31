@@ -51,6 +51,6 @@ theorem IsEnriquesSurface.exists_k3_double_cover (h : IsEnriquesSurface E X) :
   obtain ⟨t,ht,⟨b⟩⟩ := h.exists_double_root
   exact ⟨CanonicalRoot.component b, inferInstance, inferInstance, inferInstance,
     b.componentBase, b.k3_component h, b.isCoveringMap_componentBase,
-    b.surjective_componentBase, b.isLocalDiffeomorph_componentBase, b.card_fibre_enriques h⟩
+    b.surjective_componentBase, b.isLocalDiffeomorph_componentBase, b.card_fiber_enriques h⟩
 
 end ComplexGeometry

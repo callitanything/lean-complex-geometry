@@ -49,7 +49,7 @@ namespace LineCocycle.IsCompactDivisor
 omit [T2Space X] [CompactSpace X] in
 include d in
 /-- A transverse pair is a node of the whole support when no other
-component meets a neighbourhood of the point. -/
+component meets a neighborhood of the point. -/
 theorem node_of_locally_two_components (i j : ↥(divisorComponents s)) (x : X)
     (hx : x ∈ i.val ∩ j.val)
     (hloc : ∀ᶠ y in 𝓝 x, (s.val y = 0 ↔ y ∈ i.val ∨ y ∈ j.val))

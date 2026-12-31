@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.DirectImage.Local.LocalCycleValue
 
 /-!
-# Fibre values of a section of the first rational higher direct image
+# Fiber values of a section of the first rational higher direct image
 -/
 
 @[expose] public noncomputable section

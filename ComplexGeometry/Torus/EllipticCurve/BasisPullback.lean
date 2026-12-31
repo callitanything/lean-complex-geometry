@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalBasisPullback
 public import ComplexGeometry.Torus.EllipticCurve.Cohomology
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductConstant
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
 
 /-!
 # Restriction of two elliptic classes determining a rational isomorphism

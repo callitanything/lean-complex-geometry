@@ -20,7 +20,7 @@ variable {I : Type} [Fintype I] {Q : I → I → ℚ}
 
 /-- Locally the subspace is the kernel of a holomorphically varying
 system of at most half as many equations as unknowns. The row index
-and the equations may depend on the neighbourhood. -/
+and the equations may depend on the neighborhood. -/
 def HasEquations (S : ℂ → Set (I → ℂ)) : Prop :=
   ∀ t : ℂ, ∃ (J : Type) (_ : Fintype J) (A : ℂ → (I → ℂ) →L[ℂ] (J → ℂ)),
     2 * Fintype.card J ≤ Fintype.card I ∧ DifferentiableAt ℂ A t ∧

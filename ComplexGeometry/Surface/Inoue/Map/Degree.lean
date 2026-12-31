@@ -59,10 +59,10 @@ variable {X Y E D : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 include hp hq
 
-theorem card_fibre (h : A.MapsGroup H K) {f : X → Y}
+theorem card_fiber (h : A.MapsGroup H K) {f : X → Y}
     (he : q ∘ A.toDiffeomorph = f ∘ p) (y : Y) :
     Nat.card {x // f x = y} = h.conjugation.range.index :=
-  card_fibre_of_equivariant_lift hp.quotient hq.quotient A.toDiffeomorph.toEquiv
+  card_fiber_of_equivariant_lift hp.quotient hq.quotient A.toDiffeomorph.toEquiv
     h.conjugation h.conjugation_smul he y
 
 theorem exists_biholomorphism (h : A.MapsGroup H K) (hi : (A⁻¹).MapsGroup K H) :

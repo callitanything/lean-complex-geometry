@@ -7,7 +7,7 @@ public import ComplexGeometry.LineBundle.Section.Compact
 # Torsion and the remaining section over the projective line
 
 The comparison uses the actual section of the Hom line. No
-connectivity hypothesis on regular fibres is needed here.
+connectivity hypothesis on regular fibers is needed here.
 -/
 
 public section
@@ -26,7 +26,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {p : M → RiemannSphere} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p}
   {q : RiemannSphere → ℚ} (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  (h : ∀ b, HasFibreRatioAt hp u b (q b))
+  (h : ∀ b, HasFiberRatioAt hp u b (q b))
   {ν : Type*} (A : LineCocycle ℂ RiemannSphere ν)
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   {d : ℤ} (hA : A.picardClass = hyperplane.picardClass ^ d)

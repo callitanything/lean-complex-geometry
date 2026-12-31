@@ -45,7 +45,7 @@ import ComplexGeometry
 open ComplexGeometry
 
 #check enriques_kodaira_classification
-#check IsEllipticFibration.kodaira_fibre_classification
+#check IsEllipticFibration.kodaira_fiber_classification
 #check ANNSComparison.dolbeaultEquiv
 #check IsCoherent.higherDirectImage
 ```

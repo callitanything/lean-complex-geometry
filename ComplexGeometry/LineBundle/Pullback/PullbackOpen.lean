@@ -42,19 +42,19 @@ theorem mem_sectionsOn_iff_coeff {U : Opens B} {f : B → ℂ} :
 
 /-- Pull back over one open, using its full inverse image. -/
 def pullbackOn (U : Opens B) :
-    L.sectionsOn U →ₗ[ℂ] (L.pullback hp).sectionsOn (fibreTube hp.continuous U) :=
+    L.sectionsOn U →ₗ[ℂ] (L.pullback hp).sectionsOn (fiberTube hp.continuous U) :=
   (L.restrict U).pullbackSections (contMDiff_tubeProjection hp U)
 
 @[simp]
 theorem pullbackOn_apply {U : Opens B} (s : L.sectionsOn U)
-    (x : fibreTube hp.continuous U) :
+    (x : fiberTube hp.continuous U) :
     (L.pullbackOn hp U s).val x = s.val (tubeProjection hp.continuous U x) := by
   rfl
 
 theorem pullbackOn_restrict {U V : Opens B} (h : U ≤ V) (s : L.sectionsOn V) :
     L.pullbackOn hp U (L.restrictSections h s) =
-      (L.pullback hp).restrictSections (show fibreTube hp.continuous U ≤
-        fibreTube hp.continuous V from fun _ x ↦ h x) (L.pullbackOn hp V s) := by
+      (L.pullback hp).restrictSections (show fiberTube hp.continuous U ≤
+        fiberTube hp.continuous V from fun _ x ↦ h x) (L.pullbackOn hp V s) := by
   rfl
 
 end ComplexGeometry.LineCocycle

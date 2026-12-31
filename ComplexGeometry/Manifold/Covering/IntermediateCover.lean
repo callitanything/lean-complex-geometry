@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Topology.Covering.Quotient.NormalQuotient
 public import ComplexGeometry.Topology.GroupAction.Proper.ProperQuotient
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 public import ComplexGeometry.Topology.Covering.Deck.CoverTower
 public import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
 

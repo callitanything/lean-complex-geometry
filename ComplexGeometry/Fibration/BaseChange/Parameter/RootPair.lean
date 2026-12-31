@@ -6,7 +6,7 @@ public import ComplexGeometry.Manifold.Submersion.PairTransport
 public import ComplexGeometry.Manifold.Extension.RootRegularity
 
 /-!
-# Joint submersion on a root cover away from the central fibre
+# Joint submersion on a root cover away from the central fiber
 -/
 
 public section

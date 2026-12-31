@@ -107,7 +107,7 @@ theorem hasEllipticBundle_of_sheared_periods
         apply (hk v (z - b v) (t - b v)).mpr
         have ht := (translationProjection_eq_iff F).mp (congrArg Prod.snd h)
         simpa only [sub_sub_sub_cancel_right] using ht
-    obtain ⟨e, h₁, h₂, h₃⟩ := exists_partialDiffeomorph_of_same_fibres_on (π := Q) (p := Prod.map q r) (s := S)
+    obtain ⟨e, h₁, h₂, h₃⟩ := exists_partialDiffeomorph_of_same_fibers_on (π := Q) (p := Prod.map q r) (s := S)
       (fun x hx ↦ hQ x.1 hx.1.2 x.2)
       (fun x _ ↦ isLocalDiffeomorph_prod_domain hq hr x) hS hne hrel
     refine ⟨q '' V, hq.isOpenMap V hV, mem_image_of_mem q hu, e, ?_, ?_, ?_⟩

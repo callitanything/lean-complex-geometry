@@ -3,8 +3,8 @@ module
 public import ComplexGeometry.Fibration.Period.Map.PeriodMapPullback
 public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
 public import ComplexGeometry.Fibration.IntegralFrame.Basic
-public import ComplexGeometry.Fibration.LocalProduct.RegularFibreHomology
-public import ComplexGeometry.Fibration.LocalProduct.RegularFibreContractible
+public import ComplexGeometry.Fibration.LocalProduct.RegularFiberHomology
+public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
 
 /-!
 # A holomorphic map to one elliptic curve on an open tube
@@ -47,10 +47,10 @@ theorem exists_ellipticMap_of_tubeClasses {τ : ℂ} (hτ : 0 < τ.im)
         n • integralFirstValue (⟨p, hp.continuous⟩ : C(M, B)) hpr a.val ha s ∧
       BaseMap.pullConstant (TopCat.ofHom (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)) ℤ 1 y =
         n • integralFirstValue (⟨p, hp.continuous⟩ : C(M, B)) hpr a.val ha t)
-    (hxy : τ • integralHolomorphicClass E (fibreTube hp.continuous U) 1 x =
-      integralHolomorphicClass E (fibreTube hp.continuous U) 1 y) :
+    (hxy : τ • integralHolomorphicClass E (fiberTube hp.continuous U) 1 x =
+      integralHolomorphicClass E (fiberTube hp.continuous U) 1 y) :
     let T := AddAction.orbitRel.Quotient (normalizedPeriodPair hτ).lattice ℂ
-    ∃ f : C(↥(fibreTube hp.continuous U), T), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f ∧
+    ∃ f : C(↥(fiberTube hp.continuous U), T), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f ∧
       ∀ a : U, a.val ∈ V → Bijective (RationalCohomology.pullback
         (f.comp (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)) 1) := by
   obtain ⟨f, hf, hperiod⟩ := exists_ellipticMap_of_periodClasses hτ x y hxy
@@ -63,8 +63,8 @@ theorem exists_ellipticMap_of_tubeClasses {τ : ℂ} (hτ : 0 < τ.im)
     isCompact_iff_compactSpace.mp (hpr.isCompact_preimage isCompact_singleton)
   let : ParacompactSpace ↥(p ⁻¹' {a.val}) := inferInstance
   let : Module.Finite ℤ (IntegralHomology ↥(p ⁻¹' {a.val}) 1) :=
-    moduleFinite_integralHomology_regularFibre hp a.val (hs a.val) hreg 1
-  exact hperiod ↥(p ⁻¹' {a.val}) (locallyContractible_regularFibre hp a.val (hs a.val) hreg)
+    moduleFinite_integralHomology_regularFiber hp a.val (hs a.val) hreg 1
+  exact hperiod ↥(p ⁻¹' {a.val}) (locallyContractible_regularFiber hp a.val (hs a.val) hreg)
     (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)
     (integralFirstValue _ hpr a.val ha s) (integralFirstValue _ hpr a.val ha t)
     (h ⟨a.val, ha⟩) n hn (hres a ha).1 (hres a ha).2

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Homotopy.Lifting
@@ -8,7 +8,7 @@ import Mathlib.GroupTheory.Coset.Card
 import Mathlib.Topology.Connected.LocallyPathConnected
 
 /-!
-# Components of a covering with a group acting simply transitively on each fibre
+# Components of a covering with a group acting simply transitively on each fiber
 
 On a chosen component the relevant group is its setwise stabilizer.
 It need not be the group acting on the total space.
@@ -83,7 +83,7 @@ theorem existsUnique_stabilizer_smul {a : X} (x y : connectedComponent a)
     exact huniq k (congrArg Subtype.val hk)
 
 include hover htrans in
-theorem componentProjection_card_fibre [PathConnectedSpace Y]
+theorem componentProjection_card_fiber [PathConnectedSpace Y]
     (hp : IsCoveringMap p) (a : X) (y : Y) :
     Nat.card {x : connectedComponent a // p x = y} =
       Nat.card (stabilizer G (connectedComponent a)) := by
@@ -110,6 +110,6 @@ theorem componentProjection_isCoveringMap [Finite G] [LocallyConnectedSpace X]
   have hloc : IsLocalHomeomorph (fun x : connectedComponent a ↦ p x) :=
     hp.isLocalHomeomorph.comp (isOpen_connectedComponent.isOpenEmbedding_subtypeVal.isLocalHomeomorph)
   have hpos : 0 < Nat.card (stabilizer G (connectedComponent a)) := Nat.card_pos
-  exact isCoveringMap_of_constant_card hloc hpos (componentProjection_card_fibre hover htrans hp a)
+  exact isCoveringMap_of_constant_card hloc hpos (componentProjection_card_fiber hover htrans hp a)
 
 end ComplexGeometry

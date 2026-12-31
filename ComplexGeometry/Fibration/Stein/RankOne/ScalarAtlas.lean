@@ -13,7 +13,7 @@ public import ComplexGeometry.Fibration.Stein.RankOne.NestedCoordinate
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.FibreComponentSpace
+namespace ComplexGeometry.FiberComponentSpace
 
 open Module Topology
 
@@ -25,8 +25,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hp hs
 
-theorem exists_chart_of_scalar_slices (z : FibreComponentSpace p) :
-    ∃ a : OpenPartialHomeomorph (FibreComponentSpace p) ℂ, z ∈ a.source ∧
+theorem exists_chart_of_scalar_slices (z : FiberComponentSpace p) :
+    ∃ a : OpenPartialHomeomorph (FiberComponentSpace p) ℂ, z ∈ a.source ∧
       IsCurveQuotientChart E (project p) a := by
   obtain ⟨x,rfl⟩ := surjective_project p z
   obtain ⟨D,hx⟩ := hs x
@@ -42,9 +42,9 @@ atlas. Its projection is open and holomorphic, even over critical values. -/
 theorem exists_atlas_of_scalar_slices [SecondCountableTopology X]
     {D : Type} [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
     (e : E ≃ₗ[ℂ] D × ℂ) :
-    T2Space (FibreComponentSpace p) ∧ IsOpenMap (project p) ∧
-      ∃ _ : ChartedSpace ℂ (FibreComponentSpace p),
-        IsManifold 𝓘(ℂ) ∞ (FibreComponentSpace p) ∧
+    T2Space (FiberComponentSpace p) ∧ IsOpenMap (project p) ∧
+      ∃ _ : ChartedSpace ℂ (FiberComponentSpace p),
+        IsManifold 𝓘(ℂ) ∞ (FiberComponentSpace p) ∧
         ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (project p) := by
   have h := exists_chart_of_scalar_slices hp hs
   refine ⟨t2Space hp.isProperMap ?_,isOpenMap_of_curve_quotient_charts h,
@@ -57,4 +57,4 @@ theorem exists_atlas_of_scalar_slices [SecondCountableTopology X]
   · have : IsEmpty ↥(p ⁻¹' {b}) := ⟨fun x ↦ hb ⟨x.val,x.property⟩⟩
     infer_instance
 
-end ComplexGeometry.FibreComponentSpace
+end ComplexGeometry.FiberComponentSpace

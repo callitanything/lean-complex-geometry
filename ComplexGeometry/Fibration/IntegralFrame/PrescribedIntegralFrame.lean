@@ -32,7 +32,7 @@ variable [LocallyCompactSpace X] [SecondCountableTopology X] [StronglyLocallyCon
 
 include h
 
-theorem exists_integralFrame_of_basis_at (b : U) {d : fibreCohomology p b.val ℤ}
+theorem exists_integralFrame_of_basis_at (b : U) {d : fiberCohomology p b.val ℤ}
     (hd : IsIntegerBasisPair (integralFirstValue p hp b.val b.property s) d) :
     ∃ (V : Opens B) (e : V ≤ U) (hb : b.val ∈ V) (t : integralFirstSections p V),
       IsIntegralFrame p hp (integralFirstRestrict p e s) t ∧

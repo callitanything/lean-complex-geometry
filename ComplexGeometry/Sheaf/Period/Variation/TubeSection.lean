@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.Evaluation.FibreCoefficientLift
+public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientLift
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
 public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic

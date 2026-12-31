@@ -31,7 +31,7 @@ open Classical in
 theorem intersectionWith_curveLift :
     (smooth_strictTransform e a D).intersectionWith (contMDiff_curveLift e a hf hn) e.toLinearEquiv =
       D.intersectionWith hf e.toLinearEquiv -
-        if a ∈ S then CurveDivisor.degree (centreDivisor e a hf hn) else 0 := by
+        if a ∈ S then CurveDivisor.degree (centerDivisor e a hf hn) else 0 := by
   let s := D.canonicalSection e.toLinearEquiv
   have hS : IsDefiningSection s S := D.isDefiningSection e.toLinearEquiv
   have hs := (lt_of_le_of_lt (multiplicityAt_le_one_of_defining e a s hS)
@@ -51,7 +51,7 @@ include he hd in
 theorem intersectionWith_strictTransform :
     (smooth_strictTransform e a D).intersectionWith (contMDiff_curveLift e a hf hn) e.toLinearEquiv =
       D.intersectionWith hf e.toLinearEquiv - if a ∈ S ∩ range f then 1 else 0 := by
-  rw [intersectionWith_curveLift e a hf hn D,centreDivisor_degree_of_embedding e a hf hn he hd]
+  rw [intersectionWith_curveLift e a hf hn D,centerDivisor_degree_of_embedding e a hf hn he hd]
   by_cases h : a ∈ S <;> simp [h]
 
 end PointBlowup

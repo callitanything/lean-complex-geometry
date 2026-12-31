@@ -29,7 +29,7 @@ variable (a : (A.pullback hp).Hom K)
 def directMapOn (U : Opens B) :
     A.moduleSheaf.val.obj (op U) →ₗ[(holomorphicStructureSheaf F B).obj.obj (op U)]
       ((holomorphicPushforward hp).obj K.moduleSheaf).val.obj (op U) where
-  toFun s := a.mapOn (fibreTube hp.continuous U) (A.pullbackOn hp U s)
+  toFun s := a.mapOn (fiberTube hp.continuous U) (A.pullbackOn hp U s)
   map_add' := by
     intro s t
     apply Subtype.ext
@@ -59,13 +59,13 @@ def directMap : A.moduleSheaf ⟶ (holomorphicPushforward hp).obj K.moduleSheaf 
     }
 
 theorem directMap_app (U : Opens B) (s : A.sectionsOn U) :
-    (show K.sectionsOn (fibreTube hp.continuous U) from
+    (show K.sectionsOn (fiberTube hp.continuous U) from
       (directMap hp a).val.app (op U) s) =
-      a.mapOn (fibreTube hp.continuous U) (A.pullbackOn hp U s) := by
+      a.mapOn (fiberTube hp.continuous U) (A.pullbackOn hp U s) := by
   rfl
 
-theorem directMap_apply {U : Opens B} (s : A.sectionsOn U) (x : fibreTube hp.continuous U) :
-    (show K.sectionsOn (fibreTube hp.continuous U) from
+theorem directMap_apply {U : Opens B} (s : A.sectionsOn U) (x : fiberTube hp.continuous U) :
+    (show K.sectionsOn (fiberTube hp.continuous U) from
       (directMap hp a).val.app (op U) s).val x =
       a.val x.val * s.val (tubeProjection hp.continuous U x) := by
   rw [directMap_app]

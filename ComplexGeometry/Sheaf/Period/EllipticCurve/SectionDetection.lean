@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Triviality
-public import ComplexGeometry.Sheaf.Fibre.Rank.FibreDetection
+public import ComplexGeometry.Sheaf.Fiber.Rank.FiberDetection
 
 /-!
-# Detecting first holomorphic cohomology on a section and on the fibres
+# Detecting first holomorphic cohomology on a section and on the fibers
 -/
 
 public section
@@ -26,10 +26,10 @@ variable {E F : Type*} {M B : Type}
   {i : B → M} (hi : ContMDiff 𝓘(ℂ) 𝓘(ℂ, E) ∞ i) (hs : p ∘ i = id)
 
 include hc hs in
-theorem eq_zero_of_holomorphicFirstPullback_section_fibres
+theorem eq_zero_of_holomorphicFirstPullback_section_fibers
     (x : holomorphicCohomology E M 1)
     (hx : ∀ b,
-      let A := regularFibreAtlas e hp b (fun z _ ↦ hd z)
+      let A := regularFiberAtlas e hp b (fun z _ ↦ hd z)
       letI := A.chartedSpace
       holomorphicCohomologyPullback A.contMDiff_val 1 x = 0)
     (hxi : holomorphicCohomologyPullback hi 1 x = 0) :
@@ -37,9 +37,9 @@ theorem eq_zero_of_holomorphicFirstPullback_section_fibres
   classical
   choose L u hu using fun z : ℂ ↦ LineCocycle.exists_logAtlas_holomorphicClass (z • x)
   have htriv (z : ℂ) : (L z).IsTrivial := by
-    have ht : ∀ b, (L z).IsTrivialOnRegularFibre e hp b (fun w _ ↦ hd w) := by
+    have ht : ∀ b, (L z).IsTrivialOnRegularFiber e hp b (fun w _ ↦ hd w) := by
       intro b
-      let A := regularFibreAtlas e hp b (fun w _ ↦ hd w)
+      let A := regularFiberAtlas e hp b (fun w _ ↦ hd w)
       let := A.chartedSpace
       let := A.isManifold
       apply (u z).isTrivial_pullback_of_zero A.contMDiff_val
@@ -47,7 +47,7 @@ theorem eq_zero_of_holomorphicFirstPullback_section_fibres
     have hiL : ((L z).pullback hi).IsTrivial := by
       apply (u z).isTrivial_pullback_of_zero hi
       rw [hu z, map_smul, hxi, smul_zero]
-    exact LineCocycle.isTrivial_of_section_and_fibres e hp hp.continuous.isProperMap hd hc hi hs ht hiL
+    exact LineCocycle.isTrivial_of_section_and_fibers e hp hp.continuous.isProperMap hd hc hi hs ht hiL
   have hr : (Set.range fun z ↦ (L z).picardClass).Countable := by
     apply (Set.countable_singleton (1 : PicardGroup E M)).mono
     rintro _ ⟨z, rfl⟩

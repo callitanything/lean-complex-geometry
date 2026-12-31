@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
-# Cancelling the derivative of a power with a variable unit
+# Canceling the derivative of a power with a variable unit
 -/
 
 @[expose] public noncomputable section

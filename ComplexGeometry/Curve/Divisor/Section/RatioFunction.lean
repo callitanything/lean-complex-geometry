@@ -5,10 +5,10 @@ public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
 public import Mathlib.Topology.DiscreteSubset
 
 /-!
-# Characterization of sections admitting a rational divisor of fibre ratios
+# Characterization of sections admitting a rational divisor of fiber ratios
 
 This includes noncompact bases and allows infinitely many exceptional
-fibres with no accumulation in the base.
+fibers with no accumulation in the base.
 -/
 
 public section
@@ -28,7 +28,7 @@ variable {E ι : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 include ho hpr hs
 
 theorem existsUnique_ratioDivisor_iff :
-    (∃! Q : Function.locallyFinsupp B ℚ, ∀ b, HasFibreRatioAt hp s b (Q b)) ↔
+    (∃! Q : Function.locallyFinsupp B ℚ, ∀ b, HasFiberRatioAt hp s b (Q b)) ↔
       ∀ᶠ b in Filter.codiscrete B, ∀ x, p x = b → s.val x ≠ 0 := by
   classical
   let : T1Space B := ChartedSpace.t1Space ℂ B
@@ -36,14 +36,14 @@ theorem existsUnique_ratioDivisor_iff :
   · rintro ⟨Q, hQ, _⟩
     apply mem_codiscrete_iff_forall_mem_nhdsNE.mpr
     intro b
-    apply (existsUnique_hasFibreRatioAt_iff hp ho hpr hs).mp
+    apply (existsUnique_hasFiberRatioAt_iff hp ho hpr hs).mp
     refine ⟨Q b, hQ b, ?_⟩
     intro q hq
     exact hq.unique (hQ b) ho hpr.isClosedMap hs
   · intro h
-    have hlocal : ∀ b, ∃! q, HasFibreRatioAt hp s b q := by
+    have hlocal : ∀ b, ∃! q, HasFiberRatioAt hp s b q := by
       intro b
-      apply (existsUnique_hasFibreRatioAt_iff hp ho hpr hs).mpr
+      apply (existsUnique_hasFiberRatioAt_iff hp ho hpr hs).mpr
       exact mem_codiscrete_iff_forall_mem_nhdsNE.mp h b
     choose q hq using fun b ↦ (hlocal b).exists
     let Q := ratioDivisor ho hpr.isClosedMap hs hq
@@ -56,7 +56,7 @@ theorem existsUnique_ratioDivisor_iff :
 
 theorem existsUnique_ratioDivisor_off_discrete {S : Set B} (hc : IsClosed S) (hS : IsDiscrete S)
     (h : ∀ x, p x ∉ S → s.val x ≠ 0) :
-    ∃! Q : Function.locallyFinsupp B ℚ, ∀ b, HasFibreRatioAt hp s b (Q b) := by
+    ∃! Q : Function.locallyFinsupp B ℚ, ∀ b, HasFiberRatioAt hp s b (Q b) := by
   apply (existsUnique_ratioDivisor_iff hp ho hpr hs).mpr
   let : T1Space B := ChartedSpace.t1Space ℂ B
   have hmem : Sᶜ ∈ Filter.codiscrete B := compl_mem_codiscrete_iff.mpr ⟨hc, hS⟩

@@ -46,14 +46,14 @@ theorem bijective_smul_pullback_tube (ht : IsSingleParameter t b)
     (h : IsResidual (holomorphicPullback hp t) u) (U : Opens B) :
     Bijective (fun f : HolomorphicFunction ℂ U ↦
       holomorphicPullback (contMDiff_tubeProjection hp U) f •
-        L.toOpen (fibreTube hp.continuous U) u) := by
+        L.toOpen (fiberTube hp.continuous U) u) := by
   have hd : Dense {x | t (p x) ≠ 0} := ht.dense.preimage ho
   have hb := bijective_holomorphicPullback_tube e hp ho hs hpr hconn U
   by_cases hbu : b ∈ U
   · have ht' := ht.restrict hbu
-    have hd' : Dense {x : fibreTube hp.continuous U | t (p x.val) ≠ 0} :=
-      hd.preimage (fibreTube hp.continuous U).isOpen.isOpenEmbedding_subtypeVal.isOpenMap
-    have hres := h.toOpen hd (U := fibreTube hp.continuous U) (by
+    have hd' : Dense {x : fiberTube hp.continuous U | t (p x.val) ≠ 0} :=
+      hd.preimage (fiberTube hp.continuous U).isOpen.isOpenEmbedding_subtypeVal.isOpenMap
+    have hres := h.toOpen hd (U := fiberTube hp.continuous U) (by
       intro x hx
       change t (p x) = 0 at hx
       change p x ∈ U

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.PlaneNeighbourhood
+public import ComplexGeometry.Fibration.Plane.PlaneNeighborhood
 public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
@@ -30,7 +30,7 @@ theorem exists_disc_off_criticalValues (b : B) {U : Set B} (hu : U ∈ 𝓝 b) :
   have hc : IsClosed (S \ {b}) := isClosed_of_subset_discrete_closed sdiff_subset hS.2 hS.1
   have hnb : b ∈ (S \ {b})ᶜ := by simp
   have hn : U ∩ (S \ {b})ᶜ ∈ 𝓝 b := inter_mem hu (hc.isOpen_compl.mem_nhds hnb)
-  obtain ⟨V, hb, hV, hplane⟩ := exists_plane_neighbourhood hn
+  obtain ⟨V, hb, hV, hplane⟩ := exists_plane_neighborhood hn
   refine ⟨V, hb, fun y hy ↦ (hV hy).1, hplane, ?_⟩
   intro x hx hxb
   by_contra hcrit

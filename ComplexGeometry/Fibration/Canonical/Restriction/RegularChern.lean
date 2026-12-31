@@ -1,12 +1,12 @@
 module
 
 public import ComplexGeometry.LineBundle.Chern.RationalChern
-public import ComplexGeometry.Fibration.RegularFibre.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
 
 /-!
-# The rational first Chern class of the canonical bundle of a regular fibre
+# The rational first Chern class of the canonical bundle of a regular fiber
 
-Only the chosen value needs to be regular. Neither the smooth fibres
+Only the chosen value needs to be regular. Neither the smooth fibers
 nor the entire map need to be proper.
 -/
 
@@ -17,7 +17,7 @@ open scoped Manifold ContDiff
 
 namespace ComplexGeometry
 
-theorem paracompactSpace_fibre {X Y : Type*} [TopologicalSpace X] [ParacompactSpace X]
+theorem paracompactSpace_fiber {X Y : Type*} [TopologicalSpace X] [ParacompactSpace X]
     [TopologicalSpace Y] [T1Space Y] {f : X → Y} (hf : Continuous f) (y : Y) :
     ParacompactSpace ↥(f ⁻¹' {y}) :=
   (isClosed_singleton.preimage hf).isClosedEmbedding_subtypeVal.paracompactSpace
@@ -35,42 +35,42 @@ variable (e : E ≃ₗ[ℂ] F × D) {p : M → B}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, D) ∞ p) (b : B)
   (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, D) p x))
 
-theorem regularFibre_firstChern :
-    let A := regularFibreAtlas e hp b hy
+theorem regularFiber_firstChern :
+    let A := regularFiberAtlas e hp b hy
     letI := A.chartedSpace
     letI := A.isManifold
-    letI := paracompactSpace_fibre hp.continuous b
+    letI := paracompactSpace_fiber hp.continuous b
     (canonicalLine F ↥(p ⁻¹' {b})).firstChern =
       singularPullback ℤ (⟨Subtype.val,continuous_subtypeVal⟩ : C(↥(p ⁻¹' {b}),M))
         2 (canonicalLine E M).firstChern := by
-  let A := regularFibreAtlas e hp b hy
+  let A := regularFiberAtlas e hp b hy
   let := A.chartedSpace
   let := A.isManifold
-  let := paracompactSpace_fibre hp.continuous b
-  exact (regularFibreAdjunction e hp b hy).firstChern_eq.symm.trans
+  let := paracompactSpace_fiber hp.continuous b
+  exact (regularFiberAdjunction e hp b hy).firstChern_eq.symm.trans
     ((canonicalLine E M).firstChern_pullback A.contMDiff_val)
 
-theorem regularFibre_rationalFirstChern_eq_zero
+theorem regularFiber_rationalFirstChern_eq_zero
     (hc : (canonicalLine E M).rationalFirstChern = 0) :
-    let A := regularFibreAtlas e hp b hy
+    let A := regularFiberAtlas e hp b hy
     letI := A.chartedSpace
     letI := A.isManifold
-    letI := paracompactSpace_fibre hp.continuous b
+    letI := paracompactSpace_fiber hp.continuous b
     (canonicalLine F ↥(p ⁻¹' {b})).rationalFirstChern = 0 := by
-  let A := regularFibreAtlas e hp b hy
+  let A := regularFiberAtlas e hp b hy
   let := A.chartedSpace
   let := A.isManifold
-  let := paracompactSpace_fibre hp.continuous b
-  exact (regularFibreAdjunction e hp b hy).rationalFirstChern_eq.symm.trans
+  let := paracompactSpace_fiber hp.continuous b
+  exact (regularFiberAdjunction e hp b hy).rationalFirstChern_eq.symm.trans
     ((canonicalLine E M).rationalFirstChern_pullback_eq_zero A.contMDiff_val hc)
 
-theorem regularFibre_rationalFirstChern_of_bettiNumber_eq_zero (hb : bettiNumber M 2 = 0) :
-    let A := regularFibreAtlas e hp b hy
+theorem regularFiber_rationalFirstChern_of_bettiNumber_eq_zero (hb : bettiNumber M 2 = 0) :
+    let A := regularFiberAtlas e hp b hy
     letI := A.chartedSpace
     letI := A.isManifold
-    letI := paracompactSpace_fibre hp.continuous b
+    letI := paracompactSpace_fiber hp.continuous b
     (canonicalLine F ↥(p ⁻¹' {b})).rationalFirstChern = 0 :=
-  regularFibre_rationalFirstChern_eq_zero e hp b hy
+  regularFiber_rationalFirstChern_eq_zero e hp b hy
     ((canonicalLine E M).rationalFirstChern_eq_zero_of_bettiNumber_eq_zero hb)
 
 end ComplexGeometry

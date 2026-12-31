@@ -21,7 +21,7 @@ variable {E : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 theorem hasLocalSheets [T2Space M] [IsManifold 𝓘(ℂ, E) ∞ M] :
     HasLocalSheets E D.projection D.multiplicity := by
-  exact hasLocalSheets_of_card_fibre D.isLocalDiffeomorph_projection
+  exact hasLocalSheets_of_card_fiber D.isLocalDiffeomorph_projection
     D.isCoveringMap_projection D.positive D.card_projection
 
 theorem exists_branches [T2Space M] [IsManifold 𝓘(ℂ, E) ∞ M] (x : M) :

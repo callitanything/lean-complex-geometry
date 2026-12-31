@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Topology.GroupAction.Proper.IntegerDisplacement
 
-/-! # Proper discontinuity with finite integer fibres -/
+/-! # Proper discontinuity with finite integer fibers -/
 
 public section
 
@@ -10,7 +10,7 @@ open Function Set
 
 namespace ComplexGeometry
 
-/-- Finite fibres of an integer displacement suffice for proper discontinuity. -/
+/-- Finite fibers of an integer displacement suffice for proper discontinuity. -/
 theorem properlyDiscontinuousSMul_of_finite_integer_displacement {G X : Type*} [Group G]
     [TopologicalSpace X] [MulAction G X]
     (k : G → ℤ) (hk : ∀ n, {g | k g = n}.Finite)

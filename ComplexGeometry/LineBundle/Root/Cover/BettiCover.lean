@@ -55,7 +55,7 @@ theorem exists_cyclic_cover_euler_of_firstBettiNumber_pos
   exact ⟨L.Root s hn hs,_,_,inferInstance,inferInstance,LineCocycle.Root.base,
     inferInstance,inferInstance,LineCocycle.Root.isCoveringMap_base,
     LineCocycle.Root.surjective_base,LineCocycle.Root.isLocalDiffeomorph_base,
-    LineCocycle.Root.card_fibre,isCyclic_of_surjective e e.surjective,⟨e⟩,
+    LineCocycle.Root.card_fiber,isCyclic_of_surjective e e.surjective,⟨e⟩,
     LineCocycle.Root.structureEulerChar_eq_mul hL⟩
 
 end ComplexGeometry

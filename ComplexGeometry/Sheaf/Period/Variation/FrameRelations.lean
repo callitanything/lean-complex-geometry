@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.Reduced.SmoothFibreScalar
+public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
 public import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
 
 /-!

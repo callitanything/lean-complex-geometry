@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Curve.Trace.DifferentialTrace
 
 /-!
-# Independence of power charts and the trace on a ramified fibre
+# Independence of power charts and the trace on a ramified fiber
 -/
 
 @[expose] public noncomputable section
@@ -18,7 +18,7 @@ variable {D B : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold �
   {q : D → B} {b : B}
 variable [T2Space D] (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hc : IsClosedMap q)
   (hf : ∀ t, (q ⁻¹' {t}).Finite)
-variable [Fintype ↥(q ⁻¹' {b})] (A : FibrePowerCharts q b)
+variable [Fintype ↥(q ⁻¹' {b})] (A : FiberPowerCharts q b)
   (η : (canonicalLine ℂ D).sections)
 
 /-- Any family of disjoint power charts computes the germ of the same
@@ -45,7 +45,7 @@ theorem differentialTrace_center :
   have he := (differentialTrace_coeff hq hc hf A η).eq_of_nhds
   change transition ℂ b b b * _ = _ at he
   simpa only [transition_self (mem_chart_source ℂ b), one_mul,
-    FibrePowerCharts.traceCoefficient, curveParameter_self] using he
+    FiberPowerCharts.traceCoefficient, curveParameter_self] using he
 
 open TauCeti.RiemannSurface in
 theorem differentialTrace_center_single (i : ↥(q ⁻¹' {b}))

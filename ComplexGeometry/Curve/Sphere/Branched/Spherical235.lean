@@ -21,7 +21,7 @@ def spherical235T (z : ℂ) : ℂ := (z^5)^6+522*((z^5)^5-z^5)-10005*((z^5)^4+(z
 /-- The denominator factor of the spherical map. -/
 def spherical235H (z : ℂ) : ℂ := (z^5)^4-228*((z^5)^3-z^5)+494*(z^5)^2+1
 
-/-- The factor controlling the fibre over one. -/
+/-- The factor controlling the fiber over one. -/
 def spherical235F (z : ℂ) : ℂ := z*((z^5)^2+11*z^5-1)
 
 /-- The explicit numerator factor. -/
@@ -192,7 +192,7 @@ theorem spherical235Map_surjective : Surjective spherical235Map := by
   have hq : (q : RiemannSphere → RiemannSphere) = spherical235Map := FiniteHolomorphicMap.coe_ofMDifferentiable _ _
   simpa only [hq] using q.surjective
 
-/-- Every fibre of the spherical map is finite. -/
+/-- Every fiber of the spherical map is finite. -/
 theorem spherical235Map_finite_fiber (y : RiemannSphere) : (spherical235Map ⁻¹' {y}).Finite := by
   let q := FiniteHolomorphicMap.ofMDifferentiable
     (contMDiff_spherical235Map.mdifferentiable (by simp)) spherical235Map_nonconstant

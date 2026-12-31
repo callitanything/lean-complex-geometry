@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.PullbackFibre
+public import ComplexGeometry.Surface.Inoue.Period.PullbackFiber
 public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
 
 /-!
@@ -19,7 +19,7 @@ variable {B X E I : Type*} [TopologicalSpace B] [ChartedSpace ℂ B]
   [TopologicalSpace I] [ChartedSpace I X]
 
 /-- A covering over the base curve with the prescribed horizontal action
-on each fibre. The subgroup on a fibre may depend on the base point. -/
+on each fiber. The subgroup on a fiber may depend on the base point. -/
 structure IsUpperFamilyCover (C : ModelWithCorners ℂ E I)
     (π : X → B) (p : InouePlane × B → X) : Prop where
   onto : Surjective p

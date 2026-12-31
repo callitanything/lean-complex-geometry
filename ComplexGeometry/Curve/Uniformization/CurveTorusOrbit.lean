@@ -27,7 +27,7 @@ theorem exists_torus_trajectory (hv : ∀ y, IsHolomorphicVectorFieldAt V y)
         e (translationProjection L 0) = b ∧ IsHolomorphicTrajectory V (e ∘ translationProjection L) := by
   obtain ⟨γ,h₀,hγ,hl,hs,⟨hd,hL⟩,he⟩ := exists_lattice_trajectory hv hn b
   let L := translationPeriods γ
-  obtain ⟨e,h⟩ := exists_diffeomorph_of_same_fibres
+  obtain ⟨e,h⟩ := exists_diffeomorph_of_same_fibers
     (isLocalDiffeomorph_translationProjection L) Quotient.mk_surjective hl hs
     (fun s t ↦ (translationProjection_eq_iff L).trans (he s t).symm)
   exact ⟨L,hd,hL,e,(congrFun h 0).trans h₀, h.symm ▸ hγ⟩

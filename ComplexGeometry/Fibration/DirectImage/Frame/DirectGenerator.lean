@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.DirectImage.App
 public import ComplexGeometry.LineBundle.Section.ScalarSection
 
 /-!
-# A direct image generator has no whole fibre factor
+# A direct image generator has no whole fiber factor
 
 The inverse map is linear over holomorphic functions on the base,
 so divisibility by a scalar pullback descends to the base section.

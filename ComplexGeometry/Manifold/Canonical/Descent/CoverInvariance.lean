@@ -6,7 +6,7 @@ public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
 /-!
 # Invariance of Kodaira dimension under an unramified covering
 
-For each homogeneous term upstairs the fibre polynomial gives a monic
+For each homogeneous term upstairs the fiber polynomial gives a monic
 equation over the canonical ring downstairs. Thus pullback is integral and
 the transcendence degrees agree. This proves the unramified case of Barth,
 Hulek, Peters and Van de Ven, Compact Complex Surfaces, second edition, I.7.4.
@@ -90,16 +90,16 @@ theorem canonicalTerm_isIntegral (n : ℕ) (g : canonicalPower E M (n : ℤ)) :
     RingHom.IsIntegralElem (R := canonicalRing E N) (A := canonicalRing E M)
       (canonicalRingPullback hφ.contMDiff).toRingHom (canonicalTerm n g) := by
   let f (j : ℕ) : canonicalPower E N ((n * (d - j) : ℕ) : ℤ) :=
-    ⟨fun y ↦ (h.fibrePolynomial g y).coeff j, by
+    ⟨fun y ↦ (h.fiberPolynomial g y).coeff j, by
       rw [Nat.cast_mul]
-      exact h.coeff_fibrePolynomial_mem hφ g j⟩
+      exact h.coeff_fiberPolynomial_mem hφ g j⟩
   let a (j : ℕ) := canonicalTerm (n * (d - j)) (f j)
   have ha : a d = 1 := by
     apply canonicalRing_ext
     intro y
     rw [map_one, canonicalRingEval_term]
-    have hc := (h.monic_fibrePolynomial g y).coeff_natDegree
-    rw [h.natDegree_fibrePolynomial g y] at hc
+    have hc := (h.monic_fiberPolynomial g y).coeff_natDegree
+    rw [h.natDegree_fiberPolynomial g y] at hc
     simp [f, hc]
   refine isIntegralElem_of_equation (R := canonicalRing E N) (S := canonicalRing E M)
     (F := (canonicalRingPullback hφ.contMDiff).toRingHom) (x := canonicalTerm n g) d a ha ?_
@@ -114,8 +114,8 @@ theorem canonicalTerm_isIntegral (n : ℕ) (g : canonicalPower E M (n : ℤ)) :
     change C (g.val x) * X ^ n = C (g.val x / J ^ n) * (C (J ^ n) * X ^ n)
     rw [← mul_assoc, ← map_mul, div_mul_cancel₀ _ (pow_ne_zero _ hJ)]
   rw [map_zero, map_sum]
-  refine Eq.trans ?_ (homogenized_eq_zero (h.natDegree_fibrePolynomial g (φ x))
-    (h.eval_fibrePolynomial g x) T)
+  refine Eq.trans ?_ (homogenized_eq_zero (h.natDegree_fiberPolynomial g (φ x))
+    (h.eval_fiberPolynomial g x) T)
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [map_mul, map_pow, hT]
   congr 1

@@ -30,7 +30,7 @@ variable {E X J : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include e hi hc in
 theorem exists_scalarSlice (x : X) :
-    ∃ A : FibreComponentSpace.ScalarSlice E D.periodMap, x ∈ A.domain := by
+    ∃ A : FiberComponentSpace.ScalarSlice E D.periodMap, x ∈ A.domain := by
   obtain ⟨V,v,hx,hv,he,hfact⟩ := exists_quotient_lift D.continuous_periodMap x
   let a (j : J) (y : X) := v y j
   let f (j : J) (y : V) := a j y.val
@@ -53,7 +53,7 @@ theorem exists_scalarSlice (x : X) :
   · intro S hS y hy z hz hconst
     have h : v z.val = v y.val := by
       funext j
-      refine eqOn_fibre_of_cross e (hf i) (hf j) ?_ ho hS hy hz hconst
+      refine eqOn_fiber_of_cross e (hf i) (hf j) ?_ ho hS hy hz hconst
       intro u r s
       simp only [hdf]
       exact hc j u r s

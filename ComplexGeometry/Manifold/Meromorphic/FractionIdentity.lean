@@ -42,7 +42,7 @@ theorem RepresentsAt.cross (h : RepresentsAt E u f g x) (k : RepresentsAt E u p 
   exact (h.iff_cross hp hq hn).mp ⟨hp, hq, hn, he⟩
 
 /-- Any representation of one germ represents the same meromorphic function
-in a neighbourhood of that point. -/
+in a neighborhood of that point. -/
 theorem RepresentsAt.eventually {F : meromorphicFunctions E M}
     (h : RepresentsAt E F.val f g x) :
     ∀ᶠ y in 𝓝 x, RepresentsAt E F.val f g y := by

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.Finite.PersistentFibres
+public import ComplexGeometry.Topology.Map.Finite.PersistentFibers
 public import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
@@ -40,7 +40,7 @@ theorem IsWeierstrassDisc.frequently_zeros_mem
     (inter_mem hN ((h.eventually_degree_eq ha).and (he.and hd)))
   let Z : Set (E × ℂ) := {p | p.2 ∈ ball c r ∧ F p = 0}
   have hUall (x : E) (hx : x ∈ U) := hUN hx
-  obtain ⟨x, hx, hxgood⟩ := exists_fibre_subset_of_persistence (U := U) (Z := Z) (G := G)
+  obtain ⟨x, hx, hxgood⟩ := exists_fiber_subset_of_persistence (U := U) (Z := Z) (G := G)
     (n := h.degree) hUo ⟨a, haU⟩ hg (by
       intro x hx t ht
       obtain ⟨hxN, ⟨hdisc, hdeg⟩, hxa, hxd⟩ := hUall x hx

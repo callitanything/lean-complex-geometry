@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Tube.Period.SmallPeriodClasses
 public import ComplexGeometry.Fibration.Sphere.Period.PeriodFrame
 
 /-!
-# Periods in cohomology near irreducible fibres over the sphere
+# Periods in cohomology near irreducible fibers over the sphere
 -/
 
 public section
@@ -57,8 +57,8 @@ theorem exists_disc_period_classes_sphere (hb : bettiNumber X 2 = 0) :
                   n • integralFirstValue (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) hp.continuous.isProperMap a.val ha s ∧
                 BaseMap.pullConstant (TopCat.ofHom (inclusionInTube (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) a)) ℤ 1 y =
                   n • integralFirstValue (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) hp.continuous.isProperMap a.val ha t) ∧
-              τ • integralHolomorphicClass E (fibreTube hp.continuous W) 1 x =
-                integralHolomorphicClass E (fibreTube hp.continuous W) 1 y := by
+              τ • integralHolomorphicClass E (fiberTube hp.continuous W) 1 x =
+                integralHolomorphicClass E (fiberTube hp.continuous W) 1 y := by
   let : SecondCountableTopology X := ChartedSpace.secondCountable_of_sigmaCompact E X
   obtain ⟨m, hm, β, γ, _, _, hg, n, hn, τ, hτ, s, t, _, hst, hper⟩ :=
     exists_constantPeriodFrame_sphere hp hsurj hc e a hd ha H hb a

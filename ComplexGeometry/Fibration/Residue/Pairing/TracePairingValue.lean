@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Residue.Pairing.TraceMultiplier
 public import ComplexGeometry.Curve.Trace.OpenTraceCoefficient
 
 /-!
-# Fibre values of the trace pairing with a line multiplier
+# Fiber values of the trace pairing with a line multiplier
 -/
 
 @[expose] public noncomputable section
@@ -28,18 +28,18 @@ variable [T2Space D] (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q)
 
 variable [Fintype ↥(q ⁻¹' {b})]
 
-theorem differentialTraceOn_mapOn (A : FibrePowerCharts q b)
-    {U : Opens B} (hb : b ∈ U) (v : L.sectionsOn (fibreTube hq.continuous U))
+theorem differentialTraceOn_mapOn (A : FiberPowerCharts q b)
+    {U : Opens B} (hb : b ∈ U) (v : L.sectionsOn (fiberTube hq.continuous U))
     (g : ↥(q ⁻¹' {b}) → ℂ → ℂ)
     (hg : ∀ i : ↥(q ⁻¹' {b}), (L.openCoeff v (L.indexAt i.val) ∘ (A.chart i).symm)
       =ᶠ[𝓝 (0 : ℂ)] g i) :
     (differentialTraceOn hq hc hf U (a.mapOn _ v)).val ⟨b,hb⟩ =
       ∑ i : ↥(q ⁻¹' {b}), powerResidue (localMultiplicity q i.val)
         (a.chartFactor i.val (A.chart i) * g i) 0 := by
-  let f := Function.extend (Subtype.val : fibreTube hq.continuous U → D) v.val 0
-  have he (y : fibreTube hq.continuous U) : f y.val = v.val y :=
+  let f := Function.extend (Subtype.val : fiberTube hq.continuous U → D) v.val 0
+  have he (y : fiberTube hq.continuous U) : f y.val = v.val y :=
     Subtype.val_injective.extend_apply _ _ y
-  have hv (y : fibreTube hq.continuous U) :
+  have hv (y : fiberTube hq.continuous U) :
       (a.val * f) y.val = (a.mapOn _ v).val y := by
     rw [Pi.mul_apply, he, Hom.mapOn_apply]
   rw [differentialTraceOn_center hq hc hf hb _ (a.val * f) hv A]
@@ -52,19 +52,19 @@ theorem differentialTraceOn_mapOn (A : FibrePowerCharts q b)
   have ht := ((A.chart i).continuousAt_symm ((A.chart i).map_source (A.mem i))).tendsto
   rw [(A.chart i).left_inv (A.mem i), A.center i] at ht
   apply EventuallyEq.comp_tendsto _ ht
-  have hi : i.val ∈ fibreTube hq.continuous U :=
+  have hi : i.val ∈ fiberTube hq.continuous U :=
     show q i.val ∈ U from (show q i.val = b from i.property).symm ▸ hb
-  filter_upwards [(fibreTube hq.continuous U).isOpen.mem_nhds hi] with y hy
+  filter_upwards [(fiberTube hq.continuous U).isOpen.mem_nhds hi] with y hy
   exact (congrArg (fun w ↦ L.factor (L.indexAt y) (L.indexAt i.val) y * w) (he ⟨y,hy⟩)).trans
     (L.openCoeff_apply v _ ⟨y,hy⟩).symm
 
 omit [IsManifold 𝓘(ℂ) ∞ B] [T2Space D] [Fintype ↥(q ⁻¹' {b})] in
-theorem analyticAt_openCoeff_powerChart (A : FibrePowerCharts q b)
-    {U : Opens B} (hb : b ∈ U) (v : L.sectionsOn (fibreTube hq.continuous U))
+theorem analyticAt_openCoeff_powerChart (A : FiberPowerCharts q b)
+    {U : Opens B} (hb : b ∈ U) (v : L.sectionsOn (fiberTube hq.continuous U))
     (i : ↥(q ⁻¹' {b})) :
     AnalyticAt ℂ (L.openCoeff v (L.indexAt i.val) ∘ (A.chart i).symm) 0 := by
   rw [← A.center i]
-  have hi : i.val ∈ fibreTube hq.continuous U :=
+  have hi : i.val ∈ fiberTube hq.continuous U :=
     show q i.val ∈ U from (show q i.val = b from i.property).symm ▸ hb
   exact analyticAt_comp_curveChart (A.compatible i) (A.mem i)
     (L.contMDiffAt_openCoeff v hi (L.mem_domain i.val))

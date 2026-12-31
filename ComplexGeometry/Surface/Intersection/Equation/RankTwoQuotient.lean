@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Equation.LengthTwoDirection
-public import ComplexGeometry.Surface.Intersection.Equation.CentredPair
+public import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
 
 /-!
 # Two equations of colength at most two on a complex surface
@@ -31,7 +31,7 @@ include hf0 hg0 h
 theorem differential_ne_zero_of_length_le_two (e : E ≃L[ℂ] ℂ × ℂ) :
     modelDifferential E ℂ f x ≠ 0 ∨ modelDifferential E ℂ g x ≠ 0 := by
   by_contra! hzero
-  obtain ⟨r,u,hr,hu,hr0,hu0,hi⟩ := exists_centred_pair e x
+  obtain ⟨r,u,hr,hu,hr0,hu0,hi⟩ := exists_centered_pair e x
   obtain ⟨v,hv⟩ := hi.surjective (1,0)
   obtain ⟨w,hw⟩ := hi.surjective (0,1)
   have h₁ : modelDifferential E ℂ r x v = 1 := congrArg Prod.fst hv
@@ -52,7 +52,7 @@ theorem exists_square_identity_of_length_le_two {v : E} (e : E ≃L[ℂ] ℂ × 
       ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ a x ∧ ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ b x ∧
       r x = 0 ∧ modelDifferential E ℂ r x v ≠ 0 ∧
       r * r =ᶠ[𝓝 x] a * f + b * g := by
-  obtain ⟨r,hr,hr0,hv'⟩ := exists_centred_detect e x hn
+  obtain ⟨r,hr,hr0,hv'⟩ := exists_centered_detect e x hn
   have hm := sq_mem_pair_of_direction hf hg hf0 hg0 h hr hr0 hv hw hv'
   obtain ⟨u,w,he⟩ := Ideal.mem_span_pair.mp hm
   obtain ⟨a,ha,rfl⟩ := exists_rep u

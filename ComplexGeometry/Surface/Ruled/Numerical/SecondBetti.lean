@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.FibrePullback
+public import ComplexGeometry.Surface.Ruled.Numerical.FiberPullback
 public import ComplexGeometry.Algebra.LinearMap.IsotropicPairingRank
 public import ComplexGeometry.Surface.Ruled.Numerical.StructureEuler
 public import ComplexGeometry.Surface.Intersection.RankOne.Homology
@@ -14,7 +14,7 @@ public import ComplexGeometry.Surface.Intersection.RankOne.Homology
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsHolomorphicFibreBundle
+namespace ComplexGeometry.IsHolomorphicFiberBundle
 
 open Module LineCocycle CurveDivisor
 
@@ -26,15 +26,15 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
 
-/-- Fibre and relative degree-one classes detect every integral homology
+/-- Fiber and relative degree-one classes detect every integral homology
 class modulo torsion. The calculation applies to nonminimal rulings too. -/
 theorem secondBettiNumber_eq_two_of_sphere
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
     bettiNumber X 2 = 2 := by
   let := finite_integralHomology_complex (E := E) (X := X) 2
   obtain ⟨b⟩ := (inferInstance : Nonempty B)
   let F := ((line (point b)).pullback h.1)
-  have hf : F.intersectionNumber d F = 0 := (h.sphere_fibre_numbers d b).2.2.1
+  have hf : F.intersectionNumber d F = 0 := (h.sphere_fiber_numbers d b).2.2.1
   obtain ⟨A,ha⟩ := h.exists_line_of_sphere_degree_one d b
   let D := surfaceIntegralDuality X d
   let Q := surfacePairing X d
@@ -54,4 +54,4 @@ theorem secondBettiNumber_eq_two_of_sphere
   rw [bettiNumber,← finrank_eq_rank,hr]
   simp
 
-end ComplexGeometry.IsHolomorphicFibreBundle
+end ComplexGeometry.IsHolomorphicFiberBundle

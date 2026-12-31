@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.RegularFibreObstruction
+public import ComplexGeometry.Surface.Fibration.Wronskian.RegularFiberObstruction
 public import ComplexGeometry.Curve.Map.Genus
 public import ComplexGeometry.Fibration.Stein.Factorization
 public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
@@ -33,7 +33,7 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 include ha h hp hs
 
 include hk in
-/-- The fibres of the given map need not be connected. -/
+/-- The fibers of the given map need not be connected. -/
 theorem curveGenus_le_one_or_excess :
     curveGenus B ≤ 1 ∨ ∃ J : LineCocycle E M M, finrank ℂ (J.homLine (canonicalLine E M)).sections <
       finrank ℂ (J.cohomology 2) := by
@@ -49,7 +49,7 @@ theorem curveGenus_le_one_or_excess :
   have := hsq.compactSpace hq.continuous
   have hm := curveGenus_le_of_surjective hr hsr
   obtain ⟨c,hc'⟩ := (dense_regularValues_curve_of_isClosedMap hq hpr.isClosedMap).nonempty
-  exact exists_excess_of_high_genus_regular_fibre ha h hk hq hsq c (by omega) hc' (hc c)
+  exact exists_excess_of_high_genus_regular_fiber ha h hk hq hsq c (by omega) hc' (hc c)
 
 theorem kodairaDimension_ne_bot_or_excess_of_high_genus (hg : 2 ≤ curveGenus B) :
     kodairaDimension E M ≠ ⊥ ∨ ∃ J : LineCocycle E M M, finrank ℂ (J.homLine (canonicalLine E M)).sections <

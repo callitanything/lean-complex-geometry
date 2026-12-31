@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Ruled.Bundle
-public import ComplexGeometry.Manifold.FibreBundle.BundleSubmersion
+public import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
 
 /-!
-# Recognizing holomorphic bundles with fibre the projective line
+# Recognizing holomorphic bundles with fiber the projective line
 -/
 
 @[expose] public noncomputable section
@@ -22,8 +22,8 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [T2Space M]
   {B : Type} {p : M → B}
 
-theorem IsHolomorphicFibreCoordinate.isEmbeddedRationalCurve {b : B}
-    {i : RiemannSphere → M} (h : IsHolomorphicFibreCoordinate E ℂ p b i) :
+theorem IsHolomorphicFiberCoordinate.isEmbeddedRationalCurve {b : B}
+    {i : RiemannSphere → M} (h : IsHolomorphicFiberCoordinate E ℂ p b i) :
     IsEmbeddedRationalCurve E i := by
   refine ⟨h.1,(h.1.continuous.isClosedEmbedding h.injective).isEmbedding,?_⟩
   obtain ⟨hi,hp,k,hk,hk'⟩ := h
@@ -36,8 +36,8 @@ theorem IsHolomorphicFibreCoordinate.isEmbeddedRationalCurve {b : B}
 
 variable [TopologicalSpace B] [ChartedSpace ℂ B]
 
-theorem IsHolomorphicFibreBundle.rational_fibres
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) :
+theorem IsHolomorphicFiberBundle.rational_fibers
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) :
     ∀ b : B, ∃ i : RiemannSphere → M, IsEmbeddedRationalCurve E i ∧
     range i = p ⁻¹' {b} := by
   intro b
@@ -50,13 +50,13 @@ theorem IsHolomorphicFibreBundle.rational_fibres
 
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
 
-theorem isHolomorphicFibreBundle_sphere_iff (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+theorem isHolomorphicFiberBundle_sphere_iff (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
     (hpr : IsProperMap p) (d : finrank ℂ E = 2) :
-    IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p ↔
+    IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p ↔
       (∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) ∧
       ∀ b : B, ∃ i : RiemannSphere → M, IsEmbeddedRationalCurve E i ∧
         range i = p ⁻¹' {b} :=
-  ⟨fun h ↦ ⟨h.surjective_mfderiv,h.rational_fibres⟩,
-    fun h ↦ isHolomorphicFibreBundle_of_rational_fibres hp hpr h.1 h.2 d⟩
+  ⟨fun h ↦ ⟨h.surjective_mfderiv,h.rational_fibers⟩,
+    fun h ↦ isHolomorphicFiberBundle_of_rational_fibers hp hpr h.1 h.2 d⟩
 
 end ComplexGeometry

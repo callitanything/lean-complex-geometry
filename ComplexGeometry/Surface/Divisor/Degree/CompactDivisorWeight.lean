@@ -27,7 +27,7 @@ namespace IsCompactDivisor
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   (D : IsCompactDivisor s) (C : ↥(divisorComponents s))
 
-/-- A transverse disc germ centred on one component and avoiding the others. -/
+/-- A transverse disc germ centered on one component and avoiding the others. -/
 def arc : ℂ → X := (D.hypersurface.exists_transverseArc_component C.property).choose
 
 theorem arc_mem : D.arc C 0 ∈ C.val :=

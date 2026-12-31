@@ -46,7 +46,7 @@ theorem smul_second (g : P.FamilyGroup) (x : InouePlane) (u : ℂ) :
     (g • (x, u)).1.val.2 =
       (P.reference g • x).val.2 + P.degree (P.reference g) * (u - P.d.t) := by
   change (P.deform u (P.reference g) • x).val.2 = ((P.reference g).val • x).val.2 + _
-  simp [val_smul, deform, affine, AffineFibreMap.apply, add_assoc]
+  simp [val_smul, deform, affine, AffineFiberMap.apply, add_assoc]
 
 theorem smul_param (g : P.FamilyGroup) (z : InouePlane × ℂ) : (g • z).2 = z.2 := rfl
 

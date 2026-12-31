@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Inoue.Map.Equations
 public import ComplexGeometry.Surface.Inoue.Family.LocalChoice
 
 /-!
-# A common horizontal action near an Inoue fibre
+# A common horizontal action near an Inoue fiber
 
 The realization locus of each expanding action with translations is
 closed. Finiteness up to positive conjugacy gives openness as well.
@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 namespace ComplexGeometry.CoverBranches
 
-open LineCocycle LineCocycle.FibrePatch RealUpperAffine
+open LineCocycle LineCocycle.FiberPatch RealUpperAffine
 
 variable {T M B E F G : Type*} [TopologicalSpace T] [TopologicalSpace M]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E M]
@@ -24,7 +24,7 @@ variable {T M B E F G : Type*} [TopologicalSpace T] [TopologicalSpace M]
   [Group G] [MulAction G T]
   {p : T → M} {π : M → B} {b : B} {D : CoverBranches p G}
   {ρ : G →* RealUpperAffine}
-  {A : ∀ b, EmbeddedAtlas F E (π ⁻¹' {b})} (H : IsInoueFibreCover p A)
+  {A : ∀ b, EmbeddedAtlas F E (π ⁻¹' {b})} (H : IsInoueFiberCover p A)
 
 theorem UpperOn.congr {S : Set M} [ChartedSpace F S] {w v : T → ℂ}
     (hw : D.UpperOn F S ρ w) (he : ∀ z, p z ∈ S → w z = v z) : D.UpperOn F S ρ v := by

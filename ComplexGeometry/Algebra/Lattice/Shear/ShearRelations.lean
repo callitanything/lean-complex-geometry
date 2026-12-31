@@ -75,8 +75,8 @@ theorem periodMap_surjective : Surjective d.periodMap := by
 
 theorem periodMap_transform (l : Fin 2 → ℤ) (k : ℤ) :
     d.periodMap (d.transform l k) = d.periodMap (d.lattice.period l k) := by
-  have hc : d.periodMap (d.lattice.centre ^ d.N.det) = d.periodMap d.lattice.centre := by
-    rw [d.lattice.centre_zpow, d.periodMap_apply, d.q_sign]
+  have hc : d.periodMap (d.lattice.center ^ d.N.det) = d.periodMap d.lattice.center := by
+    rw [d.lattice.center_zpow, d.periodMap_apply, d.q_sign]
     exact (d.periodMap_apply _ _).symm
   have hg (i : Fin 2) : d.periodMap (d.lattice.period (d.N i) (d.p i)) =
       d.periodMap (d.lattice.generator i) := by

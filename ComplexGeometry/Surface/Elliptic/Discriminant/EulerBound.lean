@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Nonnegativity of the holomorphic Euler characteristic of an elliptic surface
@@ -45,7 +45,7 @@ theorem exists_discriminantDivisor [CompactSpace B] (hm : IsRelativelyMinimal E 
     D.support_discriminantDivisor_subset,D.degree_discriminantDivisor⟩
 
 /-- A compact relatively minimal elliptic surface has nonnegative
-holomorphic Euler characteristic. Singular and multiple fibres are allowed. -/
+holomorphic Euler characteristic. Singular and multiple fibers are allowed. -/
 theorem structureEulerChar_nonneg (hm : IsRelativelyMinimal E p) :
     0 ≤ structureEulerChar E X := by
   obtain ⟨h₁,h₂,h₃⟩ := f.base_properties

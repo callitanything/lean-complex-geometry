@@ -36,17 +36,17 @@ theorem ker_blowdown (b : RiemannSphere) :
   have hle : u.range ≤ k.ker :=
     LinearMap.range_le_ker_iff.mpr (modelDifferential_comp_of_constant
       (contMDiff_exceptional e a) (contMDiff_blowdown e a) (b := a) (fun _ ↦ rfl) b)
-  have hx : p ∈ (coord e a (index b)).source := ⟨mem_centredChart_source e a,mem_angle b⟩
+  have hx : p ∈ (coord e a (index b)).source := ⟨mem_centeredChart_source e a,mem_angle b⟩
   have h := isRegularEquationAt_axis e a (index b) hx
   have hd := h.surjective (h.zero_iff.mpr (mem_range_self b))
   have hf := (contMDiffAt_iff_contDiffAt.mpr (contDiff_axis (index b)).contDiffAt).comp
-    (blowdown e a p) (contMDiffAt_centredChart e a (mem_centredChart_source e a))
+    (blowdown e a p) (contMDiffAt_centeredChart e a (mem_centeredChart_source e a))
   rw [mfderiv_comp p (hf.mdifferentiableAt (by simp))
     ((contMDiff_blowdown e a p).mdifferentiableAt (by simp))] at hd
   have hlt : k.ker < ⊤ := by
     apply lt_top_iff_ne_top.mpr
     intro he
-    change Surjective ((modelDifferential E ℂ (axis (index b) ∘ centredChart e a)
+    change Surjective ((modelDifferential E ℂ (axis (index b) ∘ centeredChart e a)
       (blowdown e a p)).comp k) at hd
     obtain ⟨v,hv⟩ := hd 1
     have hz : k v = 0 := LinearMap.mem_ker.mp (by rw [he]; exact Submodule.mem_top)

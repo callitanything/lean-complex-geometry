@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
-public import ComplexGeometry.Surface.Fibration.Rational.FibreCriterion
+public import ComplexGeometry.Surface.Fibration.Rational.FiberCriterion
 public import ComplexGeometry.Surface.Intersection.Adjoint.HalfIntegral
 
 /-!
-# The half-integral threshold and the rational fibre alternative
+# The half-integral threshold and the rational fiber alternative
 -/
 
 @[expose] public noncomputable section
@@ -45,7 +45,7 @@ theorem LineCocycle.IsNefOnCurves.half_integral_threshold :
   exact (hbad.ne' ((image_numbers d M).2.2 M J)).elim
 
 include hm in
-theorem SurfaceAnalysis.rational_fibres_or_proportional_curve
+theorem SurfaceAnalysis.rational_fibers_or_proportional_curve
     (hn : ¬ (canonicalLine E M).IsNefOnCurves d) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
@@ -53,8 +53,8 @@ theorem SurfaceAnalysis.rational_fibres_or_proportional_curve
         (hs : Surjective p), IsProperMap p ∧ (∀ b, IsConnected (p ⁻¹' {b})) ∧
         (∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) ∧
         ∀ b, (canonicalLine E M).intersectionNumber d ((line (point b)).pullback hp) = -2 ∧
-          arithmeticGenus (fibreDivisorSection hp b) = 0 ∧
-          fibreMultiplicity hp hs b = 1 ∧
+          arithmeticGenus (fiberDivisorSection hp b) = 0 ∧
+          fiberMultiplicity hp hs b = 1 ∧
           ∃ f : RiemannSphere → M, IsEmbeddedRationalCurve E f ∧
             range f = p ⁻¹' {b} ∧ HasNormalDegree E f 0) ∨
     (∃ (S : Set M) (C : IsAnalyticHypersurface E S),
@@ -65,7 +65,7 @@ theorem SurfaceAnalysis.rational_fibres_or_proportional_curve
       ∀ B : LineCocycle E M M, H.intersectionNumber d H *
         (canonicalLine E M).intersectionNumber d B =
         (canonicalLine E M).intersectionNumber d H * H.intersectionNumber d B)) := by
-  rcases rational_fibres_or_proportional_curve_or_excess hm hn with
+  rcases rational_fibers_or_proportional_curve_or_excess hm hn with
     hgood | hprop | ⟨J,hbad⟩
   · exact Or.inl hgood
   · exact Or.inr hprop

@@ -2,12 +2,12 @@ module
 
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductBasis
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductConstant
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
 
 /-!
-# Single-fibre detection over a connected regular open set
+# Single-fiber detection over a connected regular open set
 -/
 
 public section
@@ -39,9 +39,9 @@ variable (hp : IsProperMap p) (h : HasProductBasis p U)
 
 include hp h
 
-/-- One may choose a single neighbourhood on which any zero of the
-given section forces vanishing on the whole neighbourhood. -/
-theorem exists_detection_neighbourhood (s : S (constantImage p P 1).obj U) (a : U) :
+/-- One may choose a single neighborhood on which any zero of the
+given section forces vanishing on the whole neighborhood. -/
+theorem exists_detection_neighborhood (s : S (constantImage p P 1).obj U) (a : U) :
     ∃ (V : Opens B) (e : V ≤ U), a.val ∈ V ∧ ∀ (b : B) (hb : b ∈ V),
       constantValue p J hp b (e hb) s = 0 → res _ e s = 0 := by
   obtain ⟨W, w, ha, z, hz⟩ := exists_local_project p J s a.val a.property
@@ -69,7 +69,7 @@ theorem isClopen_constantValue_zero (s : S (constantImage p P 1).obj U) :
   let A : Set U := {b : U | constantValue p J hp b.val b.property s = 0}
   have hlocal (a : U) : ∃ V : Opens B, ∃ e : V ≤ U, a.val ∈ V ∧
       ∀ b : U, b.val ∈ V → (b ∈ A ↔ a ∈ A) := by
-    obtain ⟨V, e, ha, hd⟩ := exists_detection_neighbourhood p J hp h s a
+    obtain ⟨V, e, ha, hd⟩ := exists_detection_neighborhood p J hp h s a
     refine ⟨V, e, ha, ?_⟩
     intro b hb
     constructor

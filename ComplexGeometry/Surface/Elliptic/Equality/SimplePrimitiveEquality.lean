@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Elliptic.Equality.SmoothPrimitiveFromPerio
 public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
 
 /-!
-# Transversality of the primitive fibre in the equality case
+# Transversality of the primitive fiber in the equality case
 -/
 
 @[expose] public noncomputable section
@@ -30,7 +30,7 @@ include hm hχ
 /-- Equality excludes both a singular reduced support and multiplicities
 remaining after the common geometric multiplicity has been removed. -/
 theorem isDefiningSection_of_euler_eq_zero (b : B) :
-    IsDefiningSection (primitiveFibreSection f.holomorphic f.surjective b) (p ⁻¹' {b}) := by
+    IsDefiningSection (primitiveFiberSection f.holomorphic f.surjective b) (p ⁻¹' {b}) := by
   obtain ⟨D⟩ := f.nonempty_periodData hm
   obtain ⟨i,c,hi⟩ := D.exists_flowDomain
   obtain ⟨hd,hl⟩ := D.lattice hi
@@ -40,7 +40,7 @@ theorem isDefiningSection_of_euler_eq_zero (b : B) :
   have hnorm := ha.self_of_nhds.1.continuousAt.norm
   have hb : ∀ᶠ z in 𝓝 b, ‖a z‖ < ‖a b‖ + 1 :=
     hnorm.eventually (gt_mem_nhds (lt_add_one _))
-  apply isDefiningSection_primitiveFibre_of_periods f.holomorphic f.surjective
+  apply isDefiningSection_primitiveFiber_of_periods f.holomorphic f.surjective
     D.R D.U D.correction D.e hj (timePeriods p (D.flow i) c) (M := ‖a b‖ + 1)
   filter_upwards [ha,hb] with z hz hbound
   intro hreg x hx

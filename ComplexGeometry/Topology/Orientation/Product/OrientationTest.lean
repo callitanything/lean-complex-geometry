@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Orientation.Coordinates
 
 /-!
-# Testing a local homology map in a target coordinate neighbourhood
+# Testing a local homology map in a target coordinate neighborhood
 -/
 
 @[expose] public noncomputable section

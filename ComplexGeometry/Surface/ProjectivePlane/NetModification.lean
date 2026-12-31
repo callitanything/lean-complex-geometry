@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.FiniteNetFibre
+public import ComplexGeometry.Surface.ProjectivePlane.FiniteNetFiber
 public import ComplexGeometry.Surface.Divisor.Component.ModificationCriterion
 
 /-!
@@ -35,15 +35,15 @@ theorem isModificationOffFinite_threeSectionMap (hu : H.intersectionNumber d H =
     ext x
     change e.symm (threeSectionMap b h x) = y ↔ threeSectionMap b h x = e y
     exact e.symm_apply_eq
-  refine isModificationOffFinite_of_fibre_equations (H := H)
+  refine isModificationOffFinite_of_fiber_equations (H := H)
     (e.symm.contMDiff.comp (contMDiff_threeSectionMap b h)) d
     (e.symm.surjective.comp (surjective_threeSectionMap_of_ne_zero b h hn)) ?_ ?_
   · intro y
     obtain ⟨i,hy⟩ := exists_mem_patch (e y)
-    exact ⟨_,_,net_equation_ne_zero b h hn i _, (hf y).trans (threeSectionMap_fibre b h hy)⟩
+    exact ⟨_,_,net_equation_ne_zero b h hn i _, (hf y).trans (threeSectionMap_fiber b h hy)⟩
   intro y hfin
   rw [hf] at hfin
-  obtain ⟨x,hx,hl⟩ := regular_singleton_of_finite_threeSectionMap_fibre b h hu (e y) hfin
+  obtain ⟨x,hx,hl⟩ := regular_singleton_of_finite_threeSectionMap_fiber b h hu (e y) hfin
   exact ⟨x,(hf y).trans hx,hl.comp _ _ (e.symm.isLocalDiffeomorph _)⟩
 
 end ComplexGeometry.LineCocycle

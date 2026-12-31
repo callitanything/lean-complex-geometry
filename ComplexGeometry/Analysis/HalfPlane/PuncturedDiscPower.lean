@@ -42,7 +42,7 @@ theorem surjective_power : Surjective (power hn) := by
   obtain ⟨z,hz⟩ := IsAlgClosed.exists_pow_nat_eq y.val hn
   exact ⟨⟨z,(pow_mem_disc_iff hn z).mp (hz.symm ▸ y.property)⟩,Subtype.ext hz⟩
 
-theorem card_fibre_power (y : disc) : Nat.card {x : disc // power hn x = y} = n := by
+theorem card_fiber_power (y : disc) : Nat.card {x : disc // power hn x = y} = n := by
   classical
   let e : {x : disc // power hn x = y} ≃ ↥(nthRootsFinset n y.val) :=
     { toFun := fun x ↦ ⟨x.val.val,(mem_nthRootsFinset hn _).mpr (congrArg Subtype.val x.property)⟩

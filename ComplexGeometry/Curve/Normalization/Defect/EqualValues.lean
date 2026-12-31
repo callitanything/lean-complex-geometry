@@ -28,7 +28,7 @@ variable (a : ↥(i ⁻¹' {x}))
 /-- Every family of germs with the same value extends from a single germ. -/
 def ExtendsEqualValues (x : M) : Prop :=
   ∀ u : (∀ c : ↥(i ⁻¹' {x}), ↥(holomorphicGerms F c.val)),
-    (∀ c d, value (u c) = value (u d)) → ∃ v, fibrePullback hi x v = u
+    (∀ c d, value (u c) = value (u d)) → ∃ v, fiberPullback hi x v = u
 
 theorem injective_branchValues_iff :
     Injective (branchValues hi a) ↔ ExtendsEqualValues hi x := by
@@ -39,7 +39,7 @@ theorem injective_branchValues_iff :
       funext c
       rw [branchValues_mk,hu c a,sub_self,add_zero]
       rfl
-    exact (Submodule.Quotient.mk_eq_zero (LinearMap.range (fibrePullback hi x).toLinearMap)).mp
+    exact (Submodule.Quotient.mk_eq_zero (LinearMap.range (fiberPullback hi x).toLinearMap)).mp
       (congrArg Prod.fst (h _ he))
   · rintro h ⟨w,z⟩ he
     obtain ⟨u,rfl⟩ := Submodule.Quotient.mk_surjective _ w
@@ -51,9 +51,9 @@ theorem injective_branchValues_iff :
     exact Prod.ext ((Submodule.Quotient.mk_eq_zero _).mpr
       (h u (fun c d ↦ (hx c).trans (hx d).symm))) rfl
 
-theorem card_eq_finrank_fibreQuotient_add_one_iff (hf : (i ⁻¹' {x}).Finite)
-    (hn : (i ⁻¹' {x}).Nonempty) [FiniteDimensional ℂ (fibreQuotient hi x)] :
-    Nat.card ↥(i ⁻¹' {x}) = finrank ℂ (fibreQuotient hi x) + 1 ↔ ExtendsEqualValues hi x := by
+theorem card_eq_finrank_fiberQuotient_add_one_iff (hf : (i ⁻¹' {x}).Finite)
+    (hn : (i ⁻¹' {x}).Nonempty) [FiniteDimensional ℂ (fiberQuotient hi x)] :
+    Nat.card ↥(i ⁻¹' {x}) = finrank ℂ (fiberQuotient hi x) + 1 ↔ ExtendsEqualValues hi x := by
   let := hf.fintype
   let b : ↥(i ⁻¹' {x}) := Classical.choice hn.to_subtype
   rw [← injective_branchValues_iff hi b,Nat.card_eq_fintype_card,

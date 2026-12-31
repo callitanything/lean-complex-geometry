@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 /-!
 # Local continuous potentials with holomorphic differences on a torus
 
-The potentials are indexed by centres on the universal covering plane.
+The potentials are indexed by centers on the universal covering plane.
 Only their restrictions to discs of a common radius carry information.
 The difference with a radial average is independent of the choice of
 potential on smaller discs.

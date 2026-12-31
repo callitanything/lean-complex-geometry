@@ -7,7 +7,7 @@ public import ComplexGeometry.LineBundle.Section.Ratio
 
 A section has an n-th root if its line and its section can be
 presented simultaneously as n-th powers. This does not choose
-a root in every fibre independently.
+a root in every fiber independently.
 -/
 
 public section

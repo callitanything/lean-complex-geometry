@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Translation.RotatingFibre
+public import ComplexGeometry.Sheaf.Period.Translation.RotatingFiber
 
 /-!
 # Bounding irregularity by the horizontal elliptic curve

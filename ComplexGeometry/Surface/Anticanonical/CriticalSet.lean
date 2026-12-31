@@ -44,7 +44,7 @@ theorem commonZeros_cubic_quartic :
     subst y
     have hz := hy.1
     rw [he,e.sectionsEquiv_zero_iff] at hz
-    exact weightedJacobian_ne_at_centre hu hp hs hn ha hv k hz
+    exact weightedJacobian_ne_at_center hu hp hs hn ha hv k hz
   · rintro ⟨hy,hb⟩
     have h : s.val y ≠ 0 ∨ t.val y ≠ 0 := by
       by_contra! hn'
@@ -57,7 +57,7 @@ theorem finite_commonZeros_cubic_quartic :
     (commonZeros v (weightedJacobian k s t v)).Finite := by
   have h₀ : v.val a ≠ 0 := by
     rw [he,Ne,e.sectionsEquiv_zero_iff]
-    exact weightedJacobian_ne_at_centre hu hp hs hn ha hv k
+    exact weightedJacobian_ne_at_center hu hp hs hn ha hv k
   have hn' : v ≠ 0 := fun h ↦ h₀ (h ▸ rfl)
   let D := IsCompactDivisor.of_dense ((H.power 3).dense_nonzero hn')
   apply (D.finite_commonZeros_iff d).mpr

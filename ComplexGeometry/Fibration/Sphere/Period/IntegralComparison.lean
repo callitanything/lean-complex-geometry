@@ -5,7 +5,7 @@ public import ComplexGeometry.Fibration.Sphere.Period.IntegralLift
 public import ComplexGeometry.Fibration.Sphere.Rank.FirstValueExt
 
 /-!
-# Identification of the global coefficient image by regular fibre values
+# Identification of the global coefficient image by regular fiber values
 -/
 
 public section
@@ -65,7 +65,7 @@ theorem integralFirstToHolomorphic_eq_edge_sphere
     exact hy ⟨y, hn, rfl⟩
   apply holomorphicFirstValue_ext_sphere hp hK hd e hsurj hc
   intro c hck
-  let A := regularFibreAtlas e hp c (fun y hy ↦ hd y (hy.symm ▸ hck))
+  let A := regularFiberAtlas e hp c (fun y hy ↦ hd y (hy.symm ▸ hck))
   let : ChartedSpace F ↥(p ⁻¹' {c}) := A.chartedSpace
   change holomorphicFirstValue hp A.contMDiff_val (b := c) (fun z ↦ z.property)
     (integralFirstToHolomorphic hp γ) =

@@ -53,7 +53,7 @@ theorem expansion (h : U ≤ chartOpen E a) (s : sections E U) :
   coefficient_ext e h fun i ↦ coefficient_expansion e h _ i
 
 /-- A frame gives an equivalence on every smaller open, even when
-the smaller open omits the original chart centre. -/
+the smaller open omits the original chart center. -/
 def expansionEquiv (h : U ≤ chartOpen E a) :
     (I → HolomorphicFunction E U) ≃ₗ[HolomorphicFunction E U] sections E U :=
   LinearEquiv.symm (show sections E U ≃ₗ[HolomorphicFunction E U]

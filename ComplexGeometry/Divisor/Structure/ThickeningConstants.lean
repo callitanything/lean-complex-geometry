@@ -4,7 +4,7 @@ public import ComplexGeometry.Divisor.Structure.ThickeningRestriction
 public import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
 
 /-!
-# When the successive infinitesimal neighbourhoods have only constant functions
+# When the successive infinitesimal neighborhoods have only constant functions
 -/
 
 @[expose] public noncomputable section

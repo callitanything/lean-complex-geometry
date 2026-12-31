@@ -28,13 +28,13 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {ι ν I : Type*} {κ : Type u} [Fintype I] {L : LineCocycle E X ι} {A : LineCocycle ℂ B κ}
   {s : I → L.sections} (hi : LinearIndependent ℂ s)
   {H : LineCocycle ℂ B ν} {t : ((H.pullback hp).tensor L).sections}
-  (h : ∀ b, ∀ u : L.sections, DividesSection (fibreDivisorSection hp b) u → u = 0)
+  (h : ∀ b, ∀ u : L.sections, DividesSection (fiberDivisorSection hp b) u → u = 0)
   {u : H.sections} (hu : u ≠ 0) (hH : finrank ℂ H.sections = 1)
   (ht : ∀ v : L.sections, (H.pullback hp).tensorSections L (H.pullbackSections hp u) v ≠ t)
 
 include hs hi h hu hH ht
 
-/-- If the original sections stay independent modulo each full fibre,
+/-- If the original sections stay independent modulo each full fiber,
 one section outside their twist by a single generator adds a new
 independent direction even with varying coefficients on the base. -/
 theorem injective_relationMap (A : LineCocycle ℂ B κ) : Injective (relationMap hp A s t) := by

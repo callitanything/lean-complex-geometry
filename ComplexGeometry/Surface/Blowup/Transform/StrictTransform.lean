@@ -6,7 +6,7 @@ public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
 # The strict transform of a divisor presented by a section
 
 The residual section is characterized by the total transform identity.
-Finiteness of the point multiplicity is local to the centre.
+Finiteness of the point multiplicity is local to the center.
 -/
 
 @[expose] public noncomputable section

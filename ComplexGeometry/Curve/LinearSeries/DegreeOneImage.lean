@@ -62,7 +62,7 @@ theorem exists_embeddedRationalCurve_of_degree_one [T2Space M]
   have hinj : Injective p := by
     intro x y he
     obtain ⟨_,hv⟩ := F.exists_point_restriction hp hz hi hd h y
-    exact F.unique_fibre_of_pointSection hp hz hv x he
+    exact F.unique_fiber_of_pointSection hp hz hv x he
   refine ⟨p ∘ φ.symm,⟨hp.comp φ.symm.contMDiff,
     (hp.continuous.isClosedEmbedding hinj).isEmbedding.comp φ.symm.toHomeomorph.isEmbedding,?_⟩,?_⟩
   · intro z

@@ -24,7 +24,7 @@ namespace ComplexGeometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
-/-- The model for the fibre of the holomorphic canonical line bundle. -/
+/-- The model for the fiber of the holomorphic canonical line bundle. -/
 abbrev TopForm (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] :=
   E [⋀^Fin (finrank ℂ E)]→L[ℂ] ℂ
 

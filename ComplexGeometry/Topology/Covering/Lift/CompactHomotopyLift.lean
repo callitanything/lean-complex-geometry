@@ -31,7 +31,7 @@ theorem HasLocalProducts.exists_lift_compact_homotopy
   classical
   choose V hVo hVc hVt using h
   let R : B → (Unit → X) → Prop := fun b e ↦ p (e ()) = b
-  let transports (b : B) : FibreTransport R (V b) :=
+  let transports (b : B) : FiberTransport R (V b) :=
     ((Classical.choice (hVt b)).nonempty_pointTransport (hVo b)).some
   let clamp : ℝ → I := Set.projIcc 0 1 (by norm_num)
   let H' : ℝ → I × K → B := fun s y ↦ H (clamp s * y.1, y.2)

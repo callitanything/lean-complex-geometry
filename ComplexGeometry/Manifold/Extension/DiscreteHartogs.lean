@@ -9,8 +9,8 @@ public import Mathlib.Topology.DiscreteSubset
 /-!
 # Discrete subsets in dimension at least two
 
-Each point admits centred coordinates with two distinguished components
-that vanish on the subset within the coordinate neighbourhood.
+Each point admits centered coordinates with two distinguished components
+that vanish on the subset within the coordinate neighborhood.
 -/
 
 public section

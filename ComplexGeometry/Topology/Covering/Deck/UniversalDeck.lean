@@ -17,7 +17,7 @@ namespace ComplexGeometry
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [SimplyConnectedSpace X] [LocallyPathConnectedSpace X] {p : X → Y}
 
-/-- Two points of a fibre of a simply connected covering space are
+/-- Two points of a fiber of a simply connected covering space are
 related by a unique deck transformation. -/
 theorem existsUnique_deck_smul (hp : IsCoveringMap p) (x y : X) (h : p x = p y) :
     ∃! g : deck p, g • x = y := by

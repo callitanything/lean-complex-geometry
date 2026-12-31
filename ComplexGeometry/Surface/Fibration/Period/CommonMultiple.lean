@@ -34,7 +34,7 @@ theorem IsSurfaceOfGeneralType.eulerChar_pos_of_finite_periods
     (hc : ∀ b, IsPreconnected (p ⁻¹' {b}))
     (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
     (e : EllipticQuotient L ≃ₘ⟮𝓘(ℂ),𝓘(ℂ)⟯ B)
-    (T : FibreMotion p (e ∘ translationProjection L) F)
+    (T : FiberMotion p (e ∘ translationProjection L) F)
     (hr : T.HasFinitePeriods)
     (hn : Nontrivial (RationalCohomology ↥(p ⁻¹' {e (translationProjection L 0)}) 1)) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
@@ -47,7 +47,7 @@ theorem IsSurfaceOfGeneralType.eulerChar_pos_of_finite_periods
   have hg : 0 < curveGenus (EllipticQuotient L) :=
     (isComplexTorus_iff_curveGenus_eq_one.mp (isComplexTorus_translationQuotient L)).symm ▸
       Nat.zero_lt_one
-  apply FibreSquare.positive_after_base_change (g := fun z ↦ (n : ℂ) * z)
+  apply FiberSquare.positive_after_base_change (g := fun z ↦ (n : ℂ) * z)
     h hp hs hc hd hq hg T (isCoveringMap_translationProjection L)
     Quotient.mk_surjective (continuous_const.mul continuous_id) (mul_zero _) _ _ hn
   · intro z

@@ -39,7 +39,7 @@ theorem exists_cohomologyZeroGerm_of_forall_isStalkSectionAt
   refine (moduleGerm_res (A := A) (U := ⊤) le_top (hw x) _).symm.trans ?_
   exact (congrArg (moduleGerm A (hw x)) (hs x)).trans (hv x x (hw x))
 
-/-- A section over a neighbourhood of the support extends globally. -/
+/-- A section over a neighborhood of the support extends globally. -/
 theorem exists_cohomologyZeroGerm_of_supported {Z : Set M} (hz : IsClosed Z)
     (h : ∀ x ∉ Z, Subsingleton (moduleStalk A x)) (hu : Z ⊆ U) (a : A.val.obj (op U)) :
     ∃ s : moduleCohomology A 0, ∀ x (hx : x ∈ U),

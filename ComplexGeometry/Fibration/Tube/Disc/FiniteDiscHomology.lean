@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.Plane.PlaneTube
 /-!
 # Finite generation of integral first homology on a disc tube
 
-The marked fibre need not have irreducible support.
+The marked fiber need not have irreducible support.
 -/
 
 public section
@@ -27,11 +27,11 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hpr hs e hd hc in
 theorem moduleFinite_firstHomology_disc :
-    Module.Finite ℤ (FirstHomology (fibreTube hp.continuous U)) := by
+    Module.Finite ℤ (FirstHomology (fiberTube hp.continuous U)) := by
   let : ConnectedSpace U := e.connectedSpace_iff.mpr inferInstance
   have hU : IsConnected (U : Set B) := isConnected_iff_connectedSpace.mpr inferInstance
   have hf (y : B) (hy : y ∈ U) : IsConnected (p ⁻¹' {y}) := ⟨hs y, hc y hy⟩
-  let : ConnectedSpace (fibreTube hp.continuous U) :=
+  let : ConnectedSpace (fiberTube hp.continuous U) :=
     isConnected_iff_connectedSpace.mp (isConnected_preimage_of_closedMap hpr.isClosedMap hU hf)
   let q := tubeProjection hp.continuous U
   have hq := contMDiff_tubeProjection hp U
@@ -42,6 +42,6 @@ theorem moduleFinite_firstHomology_disc :
     exact surjective_mfderiv_tubeProjection hp x
       (hd x.val x.property (fun he ↦ hx (Subtype.ext he)))
   · intro y hy
-    exact (isConnected_fibre_tubeProjection hp.continuous y (hf y.val y.property)).isPreconnected
+    exact (isConnected_fiber_tubeProjection hp.continuous y (hf y.val y.property)).isPreconnected
 
 end ComplexGeometry

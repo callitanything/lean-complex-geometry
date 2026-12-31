@@ -7,7 +7,7 @@ public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderTorsion
 # Exactly which positive powers are trivial
 
 For any direct image line with evaluation ratios, the two conditions
-are divisibility by the base period and proportionality on every fibre.
+are divisibility by the base period and proportionality on every fiber.
 Infinite order is represented by zero.
 -/
 
@@ -33,7 +33,7 @@ variable {E F ι : Type*} {M B : Type}
       IsPreconnected (p ⁻¹' {b}))
   {κ : Type*} {A : LineCocycle ℂ B κ}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
   [CompactSpace B] [ConnectedSpace M]
 
 include e ho hs hpr hconn φ h
@@ -41,7 +41,7 @@ include e ho hs hpr hconn φ h
 theorem isTrivial_power_iff_of_evaluation {k : ℕ} (hk : 0 < k) :
     (L.power k).IsTrivial ↔
       commonDenominator Q * orderOf (clearedLine A Q).picardClass ∣ k ∧
-        ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b) := by
+        ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) := by
   let : CompactSpace M := ⟨by simpa using hpr.isCompact_preimage isCompact_univ⟩
   have hQ : ratioDivisor ho hpr.isClosedMap hs h = Q := by
     ext b
@@ -71,11 +71,11 @@ theorem isTrivial_power_iff_of_evaluation {k : ℕ} (hk : 0 < k) :
 open scoped Classical in
 theorem orderOf_eq_ite_of_evaluation :
     orderOf L.picardClass =
-      if ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b) then
+      if ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) then
         commonDenominator Q * orderOf (clearedLine A Q).picardClass
       else 0 := by
   classical
-  by_cases hprop : ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b)
+  by_cases hprop : ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b)
   · rw [ite_eq_left hprop]
     have hper (k : ℕ) : orderOf L.picardClass ∣ k ↔
         commonDenominator Q * orderOf (clearedLine A Q).picardClass ∣ k := by
@@ -95,10 +95,10 @@ theorem orderOf_eq_ite_of_evaluation :
 
 theorem isTorsion_iff_of_evaluation :
     L.IsTorsion ↔ (clearedLine A Q).IsTorsion ∧
-      ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b) := by
+      ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) := by
   rw [isTorsion_iff_isOfFinOrder, (clearedLine A Q).isTorsion_iff_isOfFinOrder,
     ← orderOf_pos_iff, ← orderOf_pos_iff, orderOf_eq_ite_of_evaluation e hp ho hs hpr hconn φ h]
-  by_cases hp : ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b)
+  by_cases hp : ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b)
   · simp [hp, commonDenominator_pos Q]
   · simp [hp]
 

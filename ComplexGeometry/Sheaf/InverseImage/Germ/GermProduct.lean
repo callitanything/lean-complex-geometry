@@ -37,7 +37,7 @@ theorem restrict_section_smul (i : V ≤ U) (f : HolomorphicFunction E U)
     rst A i (f • a) = holomorphicRestrict i f • rst A i a :=
   rst_smul A i f a
 
-/-- The product of two germs computed on a common neighbourhood. -/
+/-- The product of two germs computed on a common neighborhood. -/
 def GermProduct (u : holomorphicGerms E x) (v w : moduleStalk A x) : Prop :=
   ∃ (U : Opens M) (hx : x ∈ U) (f : HolomorphicFunction E U) (a : A.val.obj (op U)),
     ofOpen E hx f = u ∧ moduleGerm A hx a = v ∧ moduleGerm A hx (f • a) = w

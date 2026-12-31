@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import ComplexGeometry.Surface.Intersection.Equation.CentredPair
+public import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
 
 /-! # A coordinate detecting the tangent line of a smooth plane branch -/
 
@@ -54,7 +54,7 @@ theorem exists_coordinate_for_common_tangent (e : E ≃L[ℂ] ℂ × ℂ)
   have hv' : (a.prod b) v = 0 := hv
   have hav : a v = 0 := congrArg Prod.fst hv'
   have hbv : b v = 0 := congrArg Prod.snd hv'
-  obtain ⟨z,hz,hz0,hzv⟩ := exists_centred_detect e x hvne
+  obtain ⟨z,hz,hz0,hzv⟩ := exists_centered_detect e x hvne
   exact ⟨z,hz,hz0,
     injective_pair_of_kernel_direction e.toLinearEquiv a _ ha v hvne hav hzv,
     injective_pair_of_kernel_direction e.toLinearEquiv b _ hb v hvne hbv hzv⟩

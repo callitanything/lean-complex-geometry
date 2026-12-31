@@ -172,7 +172,7 @@ theorem commonMultiplierShear_proper (a b : ℂˣ) (m n : ℕ) (hm : 0 < m) (hn 
     intro h
     exact hr1 ((pow_eq_one_iff_of_nonneg hr.le (Nat.ne_of_gt hn)).mp h)
   apply properlyDiscontinuousSMul_of_finite_integer_displacement
-    (commonMultiplierDegree a b m) (finite_commonMultiplierDegree_fibre a b hm)
+    (commonMultiplierDegree a b m) (finite_commonMultiplierDegree_fiber a b hm)
     (fun p ↦ weightedPairHeight 1 (r ^ n) (shearStraighten r n hn p.2) -
       weightedPairHeight 1 (r ^ n) (shearStraighten r n hn p.1))
   · exact (((weightedPairHeight_continuous (by norm_num) _).comp

@@ -22,23 +22,23 @@ variable {E F M B ι κ ν : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace B] [ChartedSpace F B] {p : M → B}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ p)
   (A : LineCocycle F B ν) {L : LineCocycle E M ι} {K : LineCocycle E M κ}
-  (a : L.Hom K) (ha : ∀ U : Opens B, Bijective (a.mapOn (fibreTube hp.continuous U)))
+  (a : L.Hom K) (ha : ∀ U : Opens B, Bijective (a.mapOn (fiberTube hp.continuous U)))
 
 include ha in
 theorem Hom.bijective_mapOn_tensorLeft_pullback (U : Opens B) :
-    Bijective ((a.tensorLeft (A.pullback hp)).mapOn (fibreTube hp.continuous U)) := by
+    Bijective ((a.tensorLeft (A.pullback hp)).mapOn (fiberTube hp.continuous U)) := by
   apply (a.tensorLeft (A.pullback hp)).bijective_mapOn_tube_of_basis hp.continuous
   intro W b hb
   let V : Opens B := W ⊓ A.domain (A.indexAt b)
   have hbV : b ∈ V := ⟨hb, A.mem_domain b⟩
   have hVW : V ≤ W := inf_le_left
   let R := A.pullback hp
-  have hR : fibreTube hp.continuous V ≤ R.domain (A.indexAt b) := by
+  have hR : fiberTube hp.continuous V ≤ R.domain (A.indexAt b) := by
     intro x hx
     exact hx.2
-  have htriv : (R.restrict (fibreTube hp.continuous V)).IsTrivial :=
+  have htriv : (R.restrict (fiberTube hp.continuous V)).IsTrivial :=
     ⟨R.localFrame hR, R.localFrame_ne_zero hR⟩
-  exact ⟨V, hbV, hVW, a.bijective_tensorLeft_on R (fibreTube hp.continuous V) htriv (ha V)⟩
+  exact ⟨V, hbV, hVW, a.bijective_tensorLeft_on R (fiberTube hp.continuous V) htriv (ha V)⟩
 
 include ha in
 theorem Hom.bijective_mapSections_of_tubes :

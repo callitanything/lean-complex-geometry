@@ -45,11 +45,11 @@ omit [FiniteDimensional ℂ D] [IsManifold 𝓘(ℂ, E) ∞ X]
 theorem rationalValues_firstEdge (U : Opens B)
     (α : RationalCohomology ↥(p ⁻¹' (U : Set B)) 1) :
     (rationalValues hp U (rationalFirstEdge hp U α)).val =
-      restrictToFibres (⟨p, hp.continuous⟩ : C(X, B)) U 1 α := by
+      restrictToFibers (⟨p, hp.continuous⟩ : C(X, B)) U 1 α := by
   let := FiniteDimensional.proper ℂ E
   let := ChartedSpace.locallyCompactSpace E X
   let := stronglyLocallyContractible_of_real_model E X
-  exact rationalFibreValues_tubeEdge (⟨p, hp.continuous⟩ : C(X, B))
+  exact rationalFiberValues_tubeEdge (⟨p, hp.continuous⟩ : C(X, B))
     (CategoryTheory.injectiveResolution (GX (TopCat.of X) ℚ)) U α
 
 theorem surjective_rationalFirstEdge_of_planeCover [SecondCountableTopology U]
@@ -62,8 +62,8 @@ theorem surjective_rationalFirstEdge_of_planeCover [SecondCountableTopology U]
   let H := hasLocalProducts_tube hp hpr hs hd
   intro s
   have hm : (rationalValues hp U s).val ∈
-      LinearMap.range (restrictToFibres (⟨p, hp.continuous⟩ : C(X, B)) U 1) := by
-    rw [H.range_restrictToFibres t]
+      LinearMap.range (restrictToFibers (⟨p, hp.continuous⟩ : C(X, B)) U 1) := by
+    rw [H.range_restrictToFibers t]
     exact (rationalValues hp U s).property
   obtain ⟨α, hα⟩ := hm
   refine ⟨α, (bijective_rationalValues hp hpr hs hd).1 ?_⟩

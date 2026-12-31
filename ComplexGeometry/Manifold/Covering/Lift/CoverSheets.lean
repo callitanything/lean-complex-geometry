@@ -13,7 +13,7 @@ open scoped ContDiff Manifold Topology
 
 namespace ComplexGeometry
 
-theorem hasLocalSheets_of_card_fibre {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+theorem hasLocalSheets_of_card_fiber {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y] [ChartedSpace E Y]
     {p : X → Y} (hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ p)
     (hc : IsCoveringMap p) {d : ℕ} (hd : 0 < d)

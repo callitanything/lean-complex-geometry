@@ -13,7 +13,7 @@ namespace ComplexGeometry.ShearLattice
 
 theorem le_of_unimodular (d : ShearLattice) (K : Subgroup UpperAffine)
     (N : Matrix (Fin 2) (Fin 2) ℤ) (hn : IsUnit N.det) (p : Fin 2 → ℤ)
-    (hc : d.centre.val ∈ K) (hg : ∀ i, (d.period (N i) (p i)).val ∈ K) :
+    (hc : d.center.val ∈ K) (hg : ∀ i, (d.period (N i) (p i)).val ∈ K) :
     d.group ≤ K := by
   classical
   let H := K.subgroupOf d.group
@@ -59,13 +59,13 @@ theorem le_of_unimodular (d : ShearLattice) (K : Subgroup UpperAffine)
   have hwK : w.val ∈ K := v.toMul.property
   have hwi : d.index w = d.index h := hv
   have hwform : d.period (d.index h) (d.central h) =
-      w * d.centre ^ (d.central h - d.central w) := by
+      w * d.center ^ (d.central h - d.central w) := by
     calc
       d.period (d.index h) (d.central h) = d.period (d.index w) (d.central h) := by rw [hwi]
       _ = d.period (d.index w) (d.central w) *
           d.period 0 (d.central h - d.central w) := by rw [d.mul_period]; simp
-      _ = w * d.centre ^ (d.central h - d.central w) := by rw [d.period_index, d.centre_zpow]
-  have hm : (w * d.centre ^ (d.central h - d.central w)).val ∈ K := by
+      _ = w * d.center ^ (d.central h - d.central w) := by rw [d.period_index, d.center_zpow]
+  have hm : (w * d.center ^ (d.central h - d.central w)).val ∈ K := by
     exact K.mul_mem hwK (K.zpow_mem hc _)
   rw [← hwform, d.period_index] at hm
   exact hm

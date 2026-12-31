@@ -7,7 +7,7 @@ public import ComplexGeometry.Manifold.Product.ProductCharts
 /-!
 # Local volume coordinates on the universal cover of an elliptic bundle
 
-A continuous shear removes the translation term of the local fibre
+A continuous shear removes the translation term of the local fiber
 coordinate. This gives an atlas in which all transitions over the
 identity have unit Jacobian.
 -/
@@ -24,7 +24,7 @@ variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B F : Submodule ℤ ℂ} [DiscreteTopology B] [DiscreteTopology F]
   {f : Y → EllipticQuotient B} (t : EllipticCoordinates E B F f)
 
-/-- Change of fibre origin followed by a fixed identification with the model space. -/
+/-- Change of fiber origin followed by a fixed identification with the model space. -/
 def shear (j : E ≃L[ℂ] ℂ × ℂ) (b : ℂ → ℂ) : (ℂ × ℂ) ≃ E where
   toFun x := j.symm (x.1, x.2 + b x.1)
   invFun u := ((j u).1, (j u).2 - b (j u).1)
@@ -42,7 +42,7 @@ theorem shear_regular (j : E ≃L[ℂ] ℂ × ℂ) (b : ℂ → ℂ) (x : ℂ ×
 
 variable [IsZLattice ℝ F] [T2Space Y]
 
-theorem exists_shear_near_fibre (j : E ≃L[ℂ] ℂ × ℂ) (u : ℂ) :
+theorem exists_shear_near_fiber (j : E ≃L[ℂ] ℂ × ℂ) (u : ℂ) :
     ∃ b, ∀ᶠ z in 𝓝 u, ∀ w : ℂ, IsCoverCoordinate t.proj (shear j b) (z, w) := by
   obtain ⟨U, hu, ⟨c⟩⟩ := t.bundle.exists_chart (translationProjection B u)
   obtain ⟨k, a, ha⟩ := t.eventually_chart c hu
@@ -80,7 +80,7 @@ theorem exists_shear_near_fibre (j : E ≃L[ℂ] ℂ × ℂ) (u : ℂ) :
 
 theorem exists_shear (j : E ≃L[ℂ] ℂ × ℂ) (x : ℂ × ℂ) :
     ∃ b, IsCoverCoordinate t.proj (shear j b) x := by
-  obtain ⟨b, hb⟩ := t.exists_shear_near_fibre j x.1
+  obtain ⟨b, hb⟩ := t.exists_shear_near_fiber j x.1
   exact ⟨b, hb.self_of_nhds x.2⟩
 
 end ComplexGeometry.EllipticCoordinates

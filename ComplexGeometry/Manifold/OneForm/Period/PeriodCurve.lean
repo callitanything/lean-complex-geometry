@@ -4,7 +4,7 @@ public import ComplexGeometry.Manifold.OneForm.Period.PeriodSlice
 public import ComplexGeometry.Fibration.Stein.RankOne.ScalarAtlas
 
 /-!
-# Factor the period map through a compact curve with connected fibres
+# Factor the period map through a compact curve with connected fibers
 -/
 
 @[expose] public noncomputable section
@@ -38,7 +38,7 @@ theorem exists_ne_periodMap : ∃ x y, D.periodMap x ≠ D.periodMap y := by
     Eventually.of_forall (h x)
   exact (D.differential_coord (v := v) continuousAt_const he i).trans (mvfderiv_const _)
 
-open FibreComponentSpace
+open FiberComponentSpace
 
 include e hi hc in
 theorem exists_period_curve [IsZLattice ℝ L] :
@@ -53,10 +53,10 @@ theorem exists_period_curve [IsZLattice ℝ L] :
   obtain ⟨ht,ho,c,hm,hq⟩ :=
     exists_atlas_of_scalar_slices D.continuous_periodMap (D.exists_scalarSlice e hi hc) e
   obtain ⟨x,y,hxy⟩ := D.exists_ne_periodMap hi
-  have hn : Nontrivial (FibreComponentSpace D.periodMap) :=
+  have hn : Nontrivial (FiberComponentSpace D.periodMap) :=
     ⟨project _ x,project _ y,fun h ↦ hxy (congrArg (base D.periodMap) h)⟩
-  exact ⟨FibreComponentSpace D.periodMap,inferInstance,c,hm,ht,inferInstance,inferInstance,
-    hn,project _,hq,surjective_project _,ho,isConnected_fibre_project _,base _,
+  exact ⟨FiberComponentSpace D.periodMap,inferInstance,c,hm,ht,inferInstance,inferInstance,
+    hn,project _,hq,surjective_project _,ho,isConnected_fiber_project _,base _,
     continuous_base _ D.continuous_periodMap,rfl⟩
 
 end ComplexGeometry.LatticePrimitives

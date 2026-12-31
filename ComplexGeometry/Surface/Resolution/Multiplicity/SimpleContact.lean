@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownKernel
-public import ComplexGeometry.Surface.Blowup.Transform.CentreDivisor
+public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
 
 /-!
 # Immersions and simple contacts with the exceptional curve

@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Normalization.EllipticAdjunction
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
-# Cancelling a normal power by adding a canonical multiple
+# Canceling a normal power by adding a canonical multiple
 -/
 
 @[expose] public noncomputable section

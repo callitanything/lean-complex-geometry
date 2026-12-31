@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.Sphere.Period.IntegralComparison
-public import ComplexGeometry.Sheaf.Fibre.Reduced.ReducedCoefficientValue
+public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedCoefficientValue
 
 /-!
-# A global integral section whose holomorphic image is detected on every reduced fibre
+# A global integral section whose holomorphic image is detected on every reduced fiber
 -/
 
 public section
@@ -36,7 +36,7 @@ include hsurj hc
 /-- An exponential lift of a positive multiple of a prescribed point
 gives a section of the first higher direct image of the integers.
 Its image by the coefficient morphism agrees with the edge section
-of the lift and restricts nontrivially even on singular reduced fibres. -/
+of the lift and restricts nontrivially even on singular reduced fibers. -/
 theorem exists_integralFirstToHolomorphic_sphere (hb : bettiNumber X 2 = 0) (a : RiemannSphere) :
     ∃ (n : ℕ) (_ : 0 < n) (x : holomorphicCohomology E X 1)
       (γ : integralFirstSections (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) ⊤),

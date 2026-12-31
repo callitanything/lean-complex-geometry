@@ -25,7 +25,7 @@ include hp hq
 
 theorem affine_lift (hd : d.c ≠ 0) {f : X → Y}
     (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f) {x y : ℂ × ℂ} (he : q y = f (p x)) :
-    ∃ A : AffineFibreMap, A.MapsPeriods d e ∧ A.apply x = y ∧ q ∘ A.apply = f ∘ p := by
+    ∃ A : AffineFiberMap, A.MapsPeriods d e ∧ A.apply x = y ∧ q ∘ A.apply = f ∘ p := by
   obtain ⟨u, ⟨hu, hxy, hcomm⟩, _⟩ := existsUnique_contMDiff_lift hq.quotient.isCoveringMap
     hq.localDiffeomorph (hf.comp hp.localDiffeomorph.contMDiff) (x := x) he
   have h : d.RespectsPowers e 1 u := by
@@ -40,7 +40,7 @@ theorem affine_lift (hd : d.c ≠ 0) {f : X → Y}
 
 theorem holomorphic_iff (hd : d.c ≠ 0) {f : X → Y} :
     ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f ↔
-      ∃ A : AffineFibreMap, A.MapsPeriods d e ∧ q ∘ A.apply = f ∘ p := by
+      ∃ A : AffineFiberMap, A.MapsPeriods d e ∧ q ∘ A.apply = f ∘ p := by
   constructor
   · intro hf
     obtain ⟨y, hy⟩ := hq.surjective (f (p 0))
@@ -51,7 +51,7 @@ theorem holomorphic_iff (hd : d.c ≠ 0) {f : X → Y} :
   rw [← he]
   exact hq.localDiffeomorph.contMDiff.comp A.contDiff.contMDiff
 
-theorem descend {A : AffineFibreMap} (h : A.MapsPeriods d e) :
+theorem descend {A : AffineFiberMap} (h : A.MapsPeriods d e) :
     ∃! f : X → Y, ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f ∧ q ∘ A.apply = f ∘ p := by
   obtain ⟨s, hs⟩ := hp.surjective.hasRightInverse
   let f := q ∘ A.apply ∘ s

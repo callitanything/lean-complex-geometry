@@ -20,13 +20,13 @@ variable {n m : ℕ} (d : BiellipticData n m)
 
 theorem exists_product_equiv :
     ∃ e : d.Product ≃ₘ⟮𝓘(ℂ, ℂ × ℂ), 𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)⟯
-      (EllipticQuotient d.base × EllipticQuotient d.fibre),
-      e ∘ d.project = Prod.map (translationProjection d.base) (translationProjection d.fibre) := by
+      (EllipticQuotient d.base × EllipticQuotient d.fiber),
+      e ∘ d.project = Prod.map (translationProjection d.base) (translationProjection d.fiber) := by
   have hp := isLocalDiffeomorph_prod_domain (isLocalDiffeomorph_translationProjection d.base)
-    (isLocalDiffeomorph_translationProjection d.fibre)
-  have hs : Surjective (Prod.map (translationProjection d.base) (translationProjection d.fibre)) :=
+    (isLocalDiffeomorph_translationProjection d.fiber)
+  have hs : Surjective (Prod.map (translationProjection d.base) (translationProjection d.fiber)) :=
     Surjective.prodMap Quotient.mk_surjective Quotient.mk_surjective
-  refine exists_diffeomorph_of_same_fibres_models (isLocalDiffeomorph_translationProjection d.lattice)
+  refine exists_diffeomorph_of_same_fibers_models (isLocalDiffeomorph_translationProjection d.lattice)
     Quotient.mk_surjective hp hs ?_
   rintro ⟨x₁, x₂⟩ ⟨y₁, y₂⟩
   simp only [Prod.map_apply, Prod.mk.injEq, translationProjection_eq_iff,

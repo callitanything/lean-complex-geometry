@@ -2,11 +2,11 @@ module
 
 public import ComplexGeometry.Sheaf.Period.Rational.ParallelEdge
 public import ComplexGeometry.Fibration.Plane.PunctureCover
-public import ComplexGeometry.Fibration.RegularFibre.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Curve.Sphere.Basic
 
 /-!
-# Realization on all fibres over a finitely punctured sphere
+# Realization on all fibers over a finitely punctured sphere
 -/
 
 public section
@@ -34,12 +34,12 @@ include hp hs hn hd hsurj hb₁ hb₂
 
 /-- Use the level-set manifold structure from the submersion theorem to evaluate
 one global section at all points outside the finite set. -/
-theorem exists_section_parallelFibreClasses_sphere
-    (c : parallelFibreClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
+theorem exists_section_parallelFiberClasses_sphere
+    (c : parallelFiberClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
       ⟨Sᶜ, hs.isClosed.isOpen_compl⟩ 1) :
     ∃ s : moduleCohomology (holomorphicFirstDirectImage hp) 0,
       ∀ (b : RiemannSphere) (hb : b ∉ S),
-        let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+        let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
         letI := A.chartedSpace
         letI : CompactSpace ↥(p ⁻¹' {b}) :=
           isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
@@ -55,10 +55,10 @@ theorem exists_section_parallelFibreClasses_sphere
   have hdis : IsDiscrete (U : Set RiemannSphere)ᶜ := by
     change IsDiscrete (Sᶜ)ᶜ
     simpa using hs.isDiscrete
-  obtain ⟨s, hs'⟩ := exists_section_parallelFibreClasses hp hd' hsurj D hb₁ hb₂ hdis c
+  obtain ⟨s, hs'⟩ := exists_section_parallelFiberClasses hp hd' hsurj D hb₁ hb₂ hdis c
   refine ⟨s, ?_⟩
   intro b hb
-  let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+  let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
   let : ChartedSpace F ↥(p ⁻¹' {b}) := A.chartedSpace
   exact hs' ⟨b, hb⟩ A.contMDiff_val
 

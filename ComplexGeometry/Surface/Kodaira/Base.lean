@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Inoue.Upper.VerticalCommutator
 /-!
 # Preservation of the lifted fibration under every deck transformation
 
-The base coordinate on a lifted fibre is affine by lattice periodicity
+The base coordinate on a lifted fiber is affine by lattice periodicity
 of its derivative. A surviving vertical commutator supplies a nonzero
 period, forcing this affine function to be constant.
 -/
@@ -44,7 +44,7 @@ theorem vertical_increments (g : deck (π ∘ t.proj)) :
   change g • ((0, n • v) + (z, w)) = _ at he
   simpa only [Prod.mk_add_mk, zero_add, add_comm (n • v)] using he
 
-theorem preserves_fibres (g : deck (π ∘ t.proj)) (x : ℂ × ℂ) :
+theorem preserves_fibers (g : deck (π ∘ t.proj)) (x : ℂ × ℂ) :
     (g • x).1 = (g • (x.1, (0 : ℂ))).1 := by
   obtain ⟨n, hn, hp⟩ := h.vertical_increments t g
   let φ := fun w : ℂ ↦ (g • (x.1, w)).1
@@ -71,18 +71,18 @@ theorem affine_base (g : deck (π ∘ t.proj)) :
   obtain ⟨n, hn, hp⟩ := h.exists_conjugate_power t
   let φ := fun z : ℂ ↦ (g • (z, (0 : ℂ))).1
   have hd : Differentiable ℂ φ := t.differentiable_induced_base h.localDiffeomorph
-    h.primary.1.dimension g (a := φ) (h.preserves_fibres t g)
+    h.primary.1.dimension g (a := φ) (h.preserves_fibers t g)
   obtain ⟨c, hc, hL⟩ := affine_of_plane_periods B B hd hn (by
     intro v hv z
     obtain ⟨k, hk⟩ := t.displacement_surjective (Multiplicative.ofAdd (⟨v, hv⟩ : B))
     obtain ⟨l, hl⟩ := hp g k
     have he := congrArg Prod.fst (conjugate_smul t hl (z, 0))
-    rw [h.preserves_fibres t g (k ^ n • _), t.fst_smul, map_pow, hk, toAdd_pow, t.fst_smul] at he
+    rw [h.preserves_fibers t g (k ^ n • _), t.fst_smul, map_pow, hk, toAdd_pow, t.fst_smul] at he
     change φ (n • v + z) = (t.displacement l).toAdd.val + φ z at he
     rw [add_comm z, he, add_sub_cancel_right]
     exact (t.displacement l).toAdd.property)
   refine ⟨c, fun x ↦ ?_, n, hn, hL⟩
-  exact (h.preserves_fibres t g x).trans (hc x.1)
+  exact (h.preserves_fibers t g x).trans (hc x.1)
 
 end IsPrimaryKodairaCover
 

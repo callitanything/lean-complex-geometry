@@ -28,17 +28,17 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 open Module LineCocycle HolomorphicModule
 
 include hpr hc in
-/-- A single regular fibre of genus one gives one line working
+/-- A single regular fiber of genus one gives one line working
 simultaneously for every twist from the compact base. -/
 theorem exists_elliptic_pullback_comparison [CompactSpace B]
-    (hg : (regularFibreAtlas e hp c hd).genus = 1) :
+    (hg : (regularFiberAtlas e hp c hd).genus = 1) :
     ∃ R : LineCocycle ℂ B B, Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage hp) ∧
       ∀ {ι : Type*} (L : LineCocycle ℂ B ι),
         Nonempty ((R.tensor L).moduleSheaf ≅ higherDirectImage hp (L.pullback hp).moduleSheaf 1) ∧
         Nonempty ((L.pullback hp).cohomology 2 ≃ₗ[ℂ] (R.tensor L).cohomology 1) := by
   obtain ⟨R,⟨φ⟩⟩ := exists_firstImageLine_of_genus_one hp hpr e c hd hc hg
   have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
-  have ha (b : B) := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc b).isConnected
+  have ha (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   exact ⟨R,⟨φ⟩,fun L ↦ ⟨⟨L.pullbackProjectionIso hp 1 φ⟩,
     ⟨L.secondPullbackEquiv hp φ hpr ha d⟩⟩⟩
 

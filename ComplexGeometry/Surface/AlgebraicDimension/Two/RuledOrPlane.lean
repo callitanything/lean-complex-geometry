@@ -25,7 +25,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpa
 theorem IsMinimalSurface.negative_recognition_of_algebraicDimension_two (hm : IsMinimalSurface E X) (ha : algebraicDimension E X = 2) :
     (((∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
             (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-            (p : X → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+            (p : X → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
           Nonempty (X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)) ↔
       kodairaDimension E X = ⊥) := by
   rcases hm.negative_recognition_of_algebraicDimension_two_or_obstruction ha with
@@ -38,7 +38,7 @@ theorem IsMinimalSurface.negative_recognition_of_algebraicDimension_two (hm : Is
 theorem MinimalModel.negative_recognition_of_algebraicDimension_two (M : MinimalModel E X) (ha : algebraicDimension E X = 2) :
     (((∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
             (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-            (p : M.Space → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+            (p : M.Space → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
           Nonempty (M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)) ↔
       kodairaDimension E X = ⊥) := by
   rcases M.negative_recognition_of_algebraicDimension_two_or_obstruction ha with

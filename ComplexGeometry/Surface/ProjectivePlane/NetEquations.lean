@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.ProjectivePlane.ThreeSections
 public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
-# Equations of a point fibre in the plane
+# Equations of a point fiber in the plane
 -/
 
 @[expose] public noncomputable section
@@ -33,7 +33,7 @@ theorem net_pivot_ne_zero (i : Fin 3) {x : X}
   · exact hj
   · exact hk
 
-theorem threeSectionMap_fibre {i : Fin 3} {p : ProjectivePlane}
+theorem threeSectionMap_fiber {i : Fin 3} {p : ProjectivePlane}
     (hp : p ∈ (affine i).source) :
     threeSectionMap b h ⁻¹' {p} =
       commonZeros (b (i.succAbove 0) - (affine i p).1 • b i)

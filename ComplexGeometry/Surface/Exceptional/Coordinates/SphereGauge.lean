@@ -17,7 +17,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 open ProjectiveGrowth
 
@@ -92,6 +92,6 @@ theorem normal_factor (ha : (↑z : RiemannSphere) ∈ hyperplane.domain a) :
   | infty => simp [coeff_formValue_infinity _ _ ha,transverseScale]
   | coe u => simp [coeff_formValue_finite _ _ _ ha,transverseScale,formValue]
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

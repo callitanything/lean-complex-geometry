@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeProper
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
@@ -44,7 +44,7 @@ theorem isProperMap_tubeProjection_of_subset_range [T2Space B] [LocallyCompactSp
   · rintro ⟨y,hy,he⟩
     have he' : y.val = f x := congrArg Subtype.val he
     have hx : f x ∈ U := by rw [← he']; exact y.property
-    let z : fibreTube hf U := ⟨x,hx⟩
+    let z : fiberTube hf U := ⟨x,hx⟩
     have heq : y = tubeProjection hf U z := Subtype.ext he'
     exact ⟨z,show tubeProjection hf U z ∈ K from heq ▸ hy,rfl⟩
 

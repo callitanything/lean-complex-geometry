@@ -5,7 +5,7 @@ public import ComplexGeometry.Fibration.Sphere.Period.PeriodFrame
 public import ComplexGeometry.Fibration.Sphere.Edge.FrameConsequences
 
 /-!
-# Integral periods and the Chern kernel for bi-elliptic fibres over the sphere
+# Integral periods and the Chern kernel for bi-elliptic fibers over the sphere
 -/
 
 public section
@@ -35,7 +35,7 @@ variable {E : Type*} {X : Type}
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiniteDimensional ℂ F] (e : E ≃ₗ[ℂ] F × ℂ)
   (hF : ∀ a : RiemannSphere, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     letI := A.chartedSpace
     IsBiellipticSurface F ↥(p ⁻¹' {a}))
 
@@ -63,9 +63,9 @@ theorem exists_bielliptic_period_frame_sphere (hb : bettiNumber X 2 = 0) (y : Ri
   have hc : ∀ c, (∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {c}) := by
     intro c hreg
-    exact (bielliptic_regularFibre e hp c hreg (hF c hreg)).1.isPreconnected
+    exact (bielliptic_regularFiber e hp c hreg (hF c hreg)).1.isPreconnected
   obtain ⟨a, hd⟩ := (dense_regularValues_curve hp).nonempty
-  have ha := (bielliptic_regularFibre e hp a hd (hF a hd)).2.1
+  have ha := (bielliptic_regularFiber e hp a hd (hF a hd)).2.1
   obtain ⟨H⟩ := nonempty_frameCover_bielliptic_sphere hp hsurj e hF hb
   obtain ⟨m, hm, β, γ, hexp, hγ, hframe, hperiod⟩ :=
     exists_constantPeriodFrame_sphere hp hsurj hc e a hd ha H hb y

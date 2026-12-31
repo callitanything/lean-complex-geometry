@@ -4,7 +4,7 @@ public import ComplexGeometry.LineBundle.Section.OnSubset.Ratio
 public import ComplexGeometry.Manifold.Extension.RootRegularity
 
 /-!
-# Extending equal values on a fibre of a compact source for a torsion line
+# Extending equal values on a fiber of a compact source for a torsion line
 -/
 
 @[expose] public noncomputable section
@@ -29,7 +29,7 @@ variable {E F M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hs hw hn
 
-theorem power_coeff_on_fibre {x : M} {z : ℂ} (hx : x ∈ S)
+theorem power_coeff_on_fiber {x : M} {z : ℂ} (hx : x ∈ S)
     (ht : ∀ b, i b = x → t.val b = z) :
     ∃ g : M → ℂ, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x ∧ g x = z ^ m ∧
       (z = 0 → 0 < m → ∀ y, g y = 0) ∧ ∀ b, i b = x →
@@ -55,11 +55,11 @@ theorem power_coeff_on_fibre {x : M} {z : ℂ} (hx : x ∈ S)
     field_simp
 
 include hm in
-theorem extend_equal_coeff_on_fibre {x : M} {z : ℂ} (hx : x ∈ S)
+theorem extend_equal_coeff_on_fiber {x : M} {z : ℂ} (hx : x ∈ S)
     (ht : ∀ b, i b = x → t.val b = z) :
     ∃ g : M → ℂ, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x ∧ ∀ b, i b = x →
       (K.pullback hi).coeff t.val (K.indexAt x) =ᶠ[𝓝 b] g ∘ i := by
-  obtain ⟨g,hg,hgx,h0,he⟩ := power_coeff_on_fibre hi hs hw hn t hx ht
+  obtain ⟨g,hg,hgx,h0,he⟩ := power_coeff_on_fiber hi hs hw hn t hx ht
   by_cases hz : z = 0
   · refine ⟨fun _ ↦ 0,contMDiffAt_const,fun b hb ↦ ?_⟩
     filter_upwards [he b hb] with y hy

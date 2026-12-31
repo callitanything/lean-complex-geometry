@@ -17,7 +17,7 @@ variable {X Y G : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Group G]
   [MulAction G X] {p : X → Y}
 
 /-- Normality makes the original deck transformations descend through the
-intermediate quotient, hence the new deck group is fibre-transitive. -/
+intermediate quotient, hence the new deck group is fiber-transitive. -/
 theorem deck_transitive_of_normal_quotient (hp : IsQuotientCoveringMap p G)
     (H : Subgroup G) [H.Normal] {f : MulAction.orbitRel.Quotient H X → Y}
     (hf : f ∘ orbitProjection H = p) :

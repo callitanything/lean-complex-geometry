@@ -26,7 +26,7 @@ variable {κ : Type*} {K : LineCocycle E M κ}
   {t : (K.power n).sections} {ht : ∀ x, t.val x ≠ 0}
   (e : L.Iso K) (h : ∀ x, e.hom.val x ^ n * s.val x = t.val x)
 
-/-- Map a root by the specified fibrewise multiplier. -/
+/-- Map a root by the specified fiberwise multiplier. -/
 def change (h : ∀ x, e.hom.val x ^ n * s.val x = t.val x)
     (r : L.Root s hn hs) : K.Root t hn ht :=
   ⟨r.base, e.hom.val r.base * r.value, by

@@ -22,11 +22,11 @@ namespace ComplexGeometry
 /-- Affine lifts of two generators, with exact periods on the factors. -/
 structure BiellipticData (n m : ℕ) where
   base : Submodule ℤ ℂ
-  fibre : Submodule ℤ ℂ
+  fiber : Submodule ℤ ℂ
   [baseDiscrete : DiscreteTopology base]
-  [fibreDiscrete : DiscreteTopology fibre]
+  [fiberDiscrete : DiscreteTopology fiber]
   [baseFull : IsZLattice ℝ base]
-  [fibreFull : IsZLattice ℝ fibre]
+  [fiberFull : IsZLattice ℝ fiber]
   b : ℂ
   u : ℂ
   v : ℂ
@@ -34,19 +34,19 @@ structure BiellipticData (n m : ℕ) where
   nontrivial : 1 < n
   positive : 0 < m
   primitive : IsPrimitiveRoot c n
-  preserves : ∀ w ∈ fibre, c * w ∈ fibre
-  fixed : c * v - v ∈ fibre
+  preserves : ∀ w ∈ fiber, c * w ∈ fiber
+  fixed : c * v - v ∈ fiber
   independent : ∀ k l : ℕ, k • b + l • u ∈ base ↔ n ∣ k ∧ m ∣ l
-  period : ∀ l : ℕ, l • v ∈ fibre ↔ m ∣ l
+  period : ∀ l : ℕ, l • v ∈ fiber ↔ m ∣ l
 
-attribute [instance] BiellipticData.baseDiscrete BiellipticData.fibreDiscrete
-  BiellipticData.baseFull BiellipticData.fibreFull
+attribute [instance] BiellipticData.baseDiscrete BiellipticData.fiberDiscrete
+  BiellipticData.baseFull BiellipticData.fiberFull
 
 namespace BiellipticData
 
 variable {n m : ℕ} (d : BiellipticData n m)
 
-abbrev lattice : Submodule ℤ (ℂ × ℂ) := d.base.prod d.fibre
+abbrev lattice : Submodule ℤ (ℂ × ℂ) := d.base.prod d.fiber
 
 instance discrete : DiscreteTopology d.lattice := discrete_product_lattice _ _
 instance full : IsZLattice ℝ d.lattice := isZLattice_prod _ _
@@ -113,11 +113,11 @@ theorem jacobian_shift (x : ℂ × ℂ) : jacobian d.shift x = 1 := by
   simpa only [one_mul] using
     jacobian_triangular 1 d.u 1 (z := x) (g := fun _ ↦ d.v) (differentiableAt_const _)
 
-theorem fibre_faithful (k l : ℕ) :
-    (∀ w : ℂ, d.c ^ k * w + l • d.v - w ∈ d.fibre) ↔ n ∣ k ∧ m ∣ l := by
+theorem fiber_faithful (k l : ℕ) :
+    (∀ w : ℂ, d.c ^ k * w + l • d.v - w ∈ d.fiber) ↔ n ∣ k ∧ m ∣ l := by
   constructor
   · intro h
-    let D : ℂ → d.fibre := fun w ↦ ⟨_, h w⟩
+    let D : ℂ → d.fiber := fun w ↦ ⟨_, h w⟩
     have hd : Continuous D := by unfold D; fun_prop
     have he : D 1 = D 0 := (isPreconnected_range hd).subsingleton
       (Set.mem_range_self _) (Set.mem_range_self _)

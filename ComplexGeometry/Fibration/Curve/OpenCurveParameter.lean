@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Curve.Chart.CurveParameter
 
 /-!
-# Centred coordinates give an open embedding of the base neighbourhood
+# Centered coordinates give an open embedding of the base neighborhood
 -/
 
 public section

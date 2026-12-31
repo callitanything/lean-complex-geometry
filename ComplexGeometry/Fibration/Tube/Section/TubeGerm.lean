@@ -8,7 +8,7 @@ public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
 # Detecting a section germ upstairs
 
 A section that stays nonzero on arbitrarily small tubes has a nonzero
-germ at some point of the central fibre when the projection is closed.
+germ at some point of the central fiber when the projection is closed.
 The value of the section at that point may still be zero.
 -/
 
@@ -60,37 +60,37 @@ end
 variable {B : Type*} [TopologicalSpace B] {p : M → B}
   (hp : Continuous p) {U V : Opens B} {b : B}
 
-theorem exists_nonzero_germ_on_fibre (hc : IsClosedMap p) (hb : b ∈ U)
-    (s : L.sectionsOn (fibreTube hp U))
+theorem exists_nonzero_germ_on_fiber (hc : IsClosedMap p) (hb : b ∈ U)
+    (s : L.sectionsOn (fiberTube hp U))
     (hs : ∀ V : Opens B, ∀ j : V ≤ U, b ∈ V →
-      L.restrictSections (fibreTube_mono hp j) s ≠ 0) :
+      L.restrictSections (fiberTube_mono hp j) s ≠ 0) :
     ∃ x : M, p x = b ∧ ¬ L.openCoeff s (L.indexAt x) =ᶠ[𝓝 x] 0 := by
   classical
   by_contra h
   push Not at h
-  let Z : Set M := {y | ∃ hy : y ∈ fibreTube hp U, s.val ⟨y, hy⟩ = 0}
+  let Z : Set M := {y | ∃ hy : y ∈ fiberTube hp U, s.val ⟨y, hy⟩ = 0}
   let V : Opens M := ⟨interior Z, isOpen_interior⟩
   have hKV : p ⁻¹' {b} ⊆ (V : Set M) := by
     intro x hx
     have hpx : p x = b := by simpa using hx
-    have hxU : x ∈ fibreTube hp U := by
+    have hxU : x ∈ fiberTube hp U := by
       change p x ∈ U
       simpa [hpx] using hb
     have hzero := h x hpx
     apply mem_interior_iff_mem_nhds.mpr
-    filter_upwards [hzero, (fibreTube hp U).isOpen.mem_nhds hxU,
+    filter_upwards [hzero, (fiberTube hp U).isOpen.mem_nhds hxU,
       (L.domain (L.indexAt x)).isOpen.mem_nhds (L.mem_domain x)] with y hy hyU hyi
     refine ⟨hyU, ?_⟩
     apply (L.openCoeff_eq_zero_iff s hyi).mp
     exact hy
-  obtain ⟨W, hbW, hWU, hWV⟩ := exists_fibreTube_le hp hc hKV hb
+  obtain ⟨W, hbW, hWU, hWV⟩ := exists_fiberTube_le hp hc hKV hb
   apply hs W hWU hbW
   apply Subtype.ext
   funext y
   have hyV := hWV y.property
   have hyZ : y.val ∈ Z := interior_subset hyV
   obtain ⟨hyU, hyzero⟩ := hyZ
-  change s.val (Opens.inclusion (fibreTube_mono hp hWU) y) = 0
+  change s.val (Opens.inclusion (fiberTube_mono hp hWU) y) = 0
   exact hyzero
 
 end ComplexGeometry.LineCocycle

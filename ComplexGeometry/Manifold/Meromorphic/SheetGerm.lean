@@ -23,8 +23,8 @@ variable {E F M N : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
   (u : meromorphicFunctions E M)
 
-/-- Transport the germ at a point of the fibre to the base by inverting
-the local pullback. No labelling on a neighbourhood is involved. -/
+/-- Transport the germ at a point of the fiber to the base by inverting
+the local pullback. No labeling on a neighborhood is involved. -/
 def sheetGerm {y : N} (x : {x : M // p x = y}) : meromorphicGerms F y := by
   rcases x with ⟨x, rfl⟩
   exact (meromorphicGerms.pullbackEquiv (hp x)).symm (u.val x)

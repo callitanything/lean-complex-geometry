@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
 public import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductConstantSurjection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstantSurjection
 
 /-!
 # A local integral section is determined freely by one value in a product chart
@@ -33,7 +33,7 @@ include h
 
 set_option backward.isDefEq.respectTransparency false in
 theorem bijective_integralFirstValue [PreconnectedSpace ↥U] {F : Type} [TopologicalSpace F]
-    (t : FibreProductChart p (U : Set B) F) (a : U) :
+    (t : FiberProductChart p (U : Set B) F) (a : U) :
     Function.Bijective (integralFirstValue p hp a.val a.property) := by
   let J := injectiveResolution (GX (TopCat.of X) ℤ)
   let : CompactSpace ↥(p ⁻¹' {a.val}) :=

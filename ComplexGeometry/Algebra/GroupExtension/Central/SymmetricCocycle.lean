@@ -12,7 +12,7 @@ namespace ComplexGeometry
 
 @[ext] private structure CocycleExtension (B A : Type*) where
   base : B
-  fibre : A
+  fiber : A
 
 /-- No normalization at zero is required. -/
 theorem exists_symmetric_primitive {B A : Type*} [AddCommGroup B] [Module.Free ℤ B]
@@ -26,8 +26,8 @@ theorem exists_symmetric_primitive {B A : Type*} [AddCommGroup B] [Module.Free �
     simp only [zero_add] at h
     exact (add_right_cancel h).symm
   let : Zero (CocycleExtension B A) := ⟨⟨0, -k 0 0⟩⟩
-  let : Add (CocycleExtension B A) := ⟨fun x y ↦ ⟨x.base + y.base, x.fibre + y.fibre + k x.base y.base⟩⟩
-  let : Neg (CocycleExtension B A) := ⟨fun x ↦ ⟨-x.base, -x.fibre - k x.base (-x.base) - k 0 0⟩⟩
+  let : Add (CocycleExtension B A) := ⟨fun x y ↦ ⟨x.base + y.base, x.fiber + y.fiber + k x.base y.base⟩⟩
+  let : Neg (CocycleExtension B A) := ⟨fun x ↦ ⟨-x.base, -x.fiber - k x.base (-x.base) - k 0 0⟩⟩
   let : AddCommGroup (CocycleExtension B A) :=
     { zero := 0
       add := (· + ·)
@@ -39,7 +39,7 @@ theorem exists_symmetric_primitive {B A : Type*} [AddCommGroup B] [Module.Free �
         apply CocycleExtension.ext
         · change 0 + x.base = x.base
           exact zero_add _
-        · change -k 0 0 + x.fibre + k 0 x.base = x.fibre
+        · change -k 0 0 + x.fiber + k 0 x.base = x.fiber
           rw [hz x.base]
           abel
       add_zero := by
@@ -47,7 +47,7 @@ theorem exists_symmetric_primitive {B A : Type*} [AddCommGroup B] [Module.Free �
         apply CocycleExtension.ext
         · change x.base + 0 = x.base
           exact add_zero _
-        · change x.fibre + -k 0 0 + k x.base 0 = x.fibre
+        · change x.fiber + -k 0 0 + k x.base 0 = x.fiber
           rw [hs x.base 0, hz x.base]
           abel
       add_assoc := by
@@ -55,17 +55,17 @@ theorem exists_symmetric_primitive {B A : Type*} [AddCommGroup B] [Module.Free �
         apply CocycleExtension.ext
         · change (x.base + y.base) + z.base = x.base + (y.base + z.base)
           exact add_assoc _ _ _
-        · change (x.fibre + y.fibre + k x.base y.base) + z.fibre + k (x.base + y.base) z.base =
-            x.fibre + (y.fibre + z.fibre + k y.base z.base) + k x.base (y.base + z.base)
+        · change (x.fiber + y.fiber + k x.base y.base) + z.fiber + k (x.base + y.base) z.base =
+            x.fiber + (y.fiber + z.fiber + k y.base z.base) + k x.base (y.base + z.base)
           calc
-            _ = (x.fibre + y.fibre + z.fibre) + (k x.base y.base + k (x.base + y.base) z.base) := by abel
-            _ = (x.fibre + y.fibre + z.fibre) + (k y.base z.base + k x.base (y.base + z.base)) := by rw [hc]
+            _ = (x.fiber + y.fiber + z.fiber) + (k x.base y.base + k (x.base + y.base) z.base) := by abel
+            _ = (x.fiber + y.fiber + z.fiber) + (k y.base z.base + k x.base (y.base + z.base)) := by rw [hc]
             _ = _ := by abel
       add_comm := by
         intro x y
         apply CocycleExtension.ext
         · exact add_comm _ _
-        · change x.fibre + y.fibre + k x.base y.base = y.fibre + x.fibre + k y.base x.base
+        · change x.fiber + y.fiber + k x.base y.base = y.fiber + x.fiber + k y.base x.base
           rw [hs]
           abel
       neg_add_cancel := by
@@ -73,7 +73,7 @@ theorem exists_symmetric_primitive {B A : Type*} [AddCommGroup B] [Module.Free �
         apply CocycleExtension.ext
         · change -x.base + x.base = 0
           exact neg_add_cancel _
-        · change (-x.fibre - k x.base (-x.base) - k 0 0) + x.fibre + k (-x.base) x.base = -k 0 0
+        · change (-x.fiber - k x.base (-x.base) - k 0 0) + x.fiber + k (-x.base) x.base = -k 0 0
           rw [hs (-x.base) x.base]
           abel }
   let π : CocycleExtension B A →+ B :=
@@ -84,12 +84,12 @@ theorem exists_symmetric_primitive {B A : Type*} [AddCommGroup B] [Module.Free �
   have hsurj : Function.Surjective π' := fun b ↦ ⟨⟨b, 0⟩, rfl⟩
   obtain ⟨s, hsec⟩ := Module.projective_lifting_property π' LinearMap.id hsurj
   have hbase (u : B) : (s u).base = u := LinearMap.congr_fun hsec u
-  refine ⟨fun u ↦ -(s u).fibre, ?_⟩
+  refine ⟨fun u ↦ -(s u).fiber, ?_⟩
   intro u v
-  have he := congrArg CocycleExtension.fibre (s.map_add u v)
-  change (s (u + v)).fibre = (s u).fibre + (s v).fibre + k (s u).base (s v).base at he
+  have he := congrArg CocycleExtension.fiber (s.map_add u v)
+  change (s (u + v)).fiber = (s u).fiber + (s v).fiber + k (s u).base (s v).base at he
   rw [hbase, hbase] at he
-  change k u v = -(s u).fibre + -(s v).fibre - (-(s (u + v)).fibre)
+  change k u v = -(s u).fiber + -(s v).fiber - (-(s (u + v)).fiber)
   rw [he]
   abel
 

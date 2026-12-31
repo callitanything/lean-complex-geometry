@@ -32,14 +32,14 @@ theorem IsAnalyticHypersurface.comap_localDiffeomorph {Y F : Type}
   refine ⟨_,hu.comp y (hp y).contMDiffAt,?_,(hp y).contMDiffAt.continuousAt.eventually hz⟩
   exact fun h ↦ hn ((eventually_iff_of_localDiffeomorphAt (hp y) (fun z ↦ ¬u z ≠ 0)).mpr h)
 
-theorem exists_isolated_hypersurface_neighbourhood (d : finrank ℂ E = 2)
+theorem exists_isolated_hypersurface_neighborhood (d : finrank ℂ E = 2)
     (hf : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x)
     (hn : ∃ᶠ y in 𝓝 x, f y ≠ 0) (hs : ∀ᶠ y in 𝓝 x, y ∈ S ↔ f y = 0) :
     ∃ U : Opens X, x ∈ U ∧ T2Space U ∧
       IsAnalyticHypersurface E ((Subtype.val : U → X) ⁻¹' S) ∧
       ∀ y : U, y.val ≠ x → y.val ∈ S →
         IsHolomorphicSliceAt ℂ ℂ E ((Subtype.val : U → X) ⁻¹' S) y := by
-  obtain ⟨V,hx,hV,ha⟩ := exists_hypersurface_neighbourhood hf hn hs
+  obtain ⟨V,hx,hV,ha⟩ := exists_hypersurface_neighborhood hf hn hs
   let b : V := ⟨x,hx⟩
   have h := ha.eventually_slice_surface d b
   rw [eventually_nhdsWithin_iff] at h

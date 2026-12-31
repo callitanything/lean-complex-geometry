@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownAway
 /-!
 # Contractions of disjoint exceptional curves commute
 
-The two composites have the same fibres. Descent across a finite set
+The two composites have the same fibers. Descent across a finite set
 identifies their targets by a unique biholomorphism.
 -/
 

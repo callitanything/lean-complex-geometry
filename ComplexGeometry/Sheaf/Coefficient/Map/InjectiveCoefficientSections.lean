@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.Reduced.ReducedCoefficientValue
+public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedCoefficientValue
 
 /-!
 # Detecting classes with real coefficients on compact connected hypersurfaces

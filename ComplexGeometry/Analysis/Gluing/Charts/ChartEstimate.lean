@@ -75,7 +75,7 @@ theorem Separates.bounded_of_zero (he : P.Separates t k a) (ha : a ∈ interior 
   rw [hs, mul_zero]
 
 /-- After shrinking, a section exists with a fixed normalization.
-Positive dimension is needed on the nearby fibres, while injectivity of
+Positive dimension is needed on the nearby fibers, while injectivity of
 evaluation here is required only for the central equations. -/
 theorem Separates.eventually_exists_sectionAt (he : P.Separates t k a)
     (ha : a ∈ interior (P.K k)) (hcover : P.Covers t)

@@ -1,6 +1,6 @@
 module
 public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
-public import ComplexGeometry.Curve.Map.FibreRootCover
+public import ComplexGeometry.Curve.Map.FiberRootCover
 public import ComplexGeometry.Manifold.Germ.PowerBranches
 public import ComplexGeometry.Topology.Covering.SheafBranches
 public import TauCeti.Geometry.Manifold.Complex.Analytic
@@ -18,11 +18,11 @@ variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  {p : X → B} {q : D → B} {b : B} (A : FibrePowerCharts q b) (U : Opens X) (m : ℕ)
+  {p : X → B} {q : D → B} {b : B} (A : FiberPowerCharts q b) (U : Opens X) (m : ℕ)
 
 variable (E p) in
 /-- A local power equation compatible with all the power charts over a base value. -/
-structure FibreLiftPowerData where
+structure FiberLiftPowerData where
   coordinate : U → ℂ
   regular : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ coordinate
   power : ∀ x : U, coordinate x ^ m = curveParameter b (p x.val)
@@ -30,29 +30,29 @@ structure FibreLiftPowerData where
   order : ∀ i : ↥(q ⁻¹' {b}), localMultiplicity q i.val = m
   nonzero_germ : ∀ x : U, ¬ ∀ᶠ y in 𝓝 x, coordinate y = 0
 
-variable {A U m} (H : FibreLiftPowerData E p A U m)
+variable {A U m} (H : FiberLiftPowerData E p A U m)
 
 /-- A root of unity and a chart over the base value determine a local lift. -/
-def FibreLiftPowerData.branch (i : ↥(q ⁻¹' {b})) (ζ : {z : ℂ // z ^ m = 1}) : U → D :=
+def FiberLiftPowerData.branch (i : ↥(q ⁻¹' {b})) (ζ : {z : ℂ // z ^ m = 1}) : U → D :=
   fun x ↦ (A.chart i).symm (ζ.val * H.coordinate x)
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
 /-- The value of a local branch in its power chart. -/
-theorem FibreLiftPowerData.branch_apply (i : ↥(q ⁻¹' {b}))
+theorem FiberLiftPowerData.branch_apply (i : ↥(q ⁻¹' {b}))
     (ζ : {z : ℂ // z ^ m = 1}) (x : U) :
     H.branch i ζ x = (A.chart i).symm (ζ.val * H.coordinate x) := by
-  unfold FibreLiftPowerData.branch
+  unfold FiberLiftPowerData.branch
   rfl
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
-theorem FibreLiftPowerData.branch_target (i : ↥(q ⁻¹' {b}))
+theorem FiberLiftPowerData.branch_target (i : ↥(q ⁻¹' {b}))
     (ζ : {z : ℂ // z ^ m = 1}) (x : U) :
     ζ.val * H.coordinate x ∈ (A.chart i).target := by
   apply (H.charts_cover x).roots i
   rw [H.order i, mul_pow, ζ.property, one_mul, H.power]
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
-theorem FibreLiftPowerData.branch_smooth (i : ↥(q ⁻¹' {b}))
+theorem FiberLiftPowerData.branch_smooth (i : ↥(q ⁻¹' {b}))
     (ζ : {z : ℂ // z ^ m = 1}) : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (H.branch i ζ) := by
   intro x
   have he : A.chart i ∈ IsManifold.maximalAtlas 𝓘(ℂ) ∞ D := by
@@ -62,40 +62,40 @@ theorem FibreLiftPowerData.branch_smooth (i : ↥(q ⁻¹' {b}))
     (contMDiffAt_const.mul (H.regular x))
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
-theorem FibreLiftPowerData.branch_lifts (i : ↥(q ⁻¹' {b}))
+theorem FiberLiftPowerData.branch_lifts (i : ↥(q ⁻¹' {b}))
     (ζ : {z : ℂ // z ^ m = 1}) (x : U) : q (H.branch i ζ x) = p x.val := by
   apply (H.charts_cover x).map_root i
   rw [H.order i, mul_pow, ζ.property, one_mul, H.power]
 
 /-- The local branch as a section of the sheaf of holomorphic lifts. -/
-def FibreLiftPowerData.branchSection (i : ↥(q ⁻¹' {b})) (ζ : {z : ℂ // z ^ m = 1}) :
+def FiberLiftPowerData.branchSection (i : ↥(q ⁻¹' {b})) (ζ : {z : ℂ // z ^ m = 1}) :
     (holomorphicLiftSheaf E p q).presheaf.obj (op U) :=
   holomorphicLiftSection E p q U (H.branch i ζ) (H.branch_smooth i ζ) (H.branch_lifts i ζ)
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
 /-- The section associated with a branch has the branch as its underlying map. -/
-theorem FibreLiftPowerData.branchSection_val (i : ↥(q ⁻¹' {b}))
+theorem FiberLiftPowerData.branchSection_val (i : ↥(q ⁻¹' {b}))
     (ζ : {z : ℂ // z ^ m = 1}) : (H.branchSection i ζ).val = H.branch i ζ := by
-  unfold FibreLiftPowerData.branchSection
+  unfold FiberLiftPowerData.branchSection
   exact holomorphicLiftSection_val E p q U _ _ _
 
 /-- The germ represented by a power-chart branch. -/
-def FibreLiftPowerData.branchGerm (x : U)
+def FiberLiftPowerData.branchGerm (x : U)
     (v : ↥(q ⁻¹' {b}) × {z : ℂ // z ^ m = 1}) :
     (holomorphicLiftSheaf E p q).presheaf.stalk x.val :=
   (holomorphicLiftSheaf E p q).presheaf.germ U x.val x.property (H.branchSection v.1 v.2)
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
 /-- The branch germ is represented by its branch section. -/
-theorem FibreLiftPowerData.branchGerm_apply (x : U)
+theorem FiberLiftPowerData.branchGerm_apply (x : U)
     (v : ↥(q ⁻¹' {b}) × {z : ℂ // z ^ m = 1}) :
     H.branchGerm x v = (holomorphicLiftSheaf E p q).presheaf.germ U x.val x.property
       (H.branchSection v.1 v.2) := by
-  unfold FibreLiftPowerData.branchGerm
+  unfold FiberLiftPowerData.branchGerm
   rfl
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
-theorem FibreLiftPowerData.branchGerm_injective (x : U) : Function.Injective (H.branchGerm x) := by
+theorem FiberLiftPowerData.branchGerm_injective (x : U) : Function.Injective (H.branchGerm x) := by
   intro ⟨i,ζ⟩ ⟨j,η⟩ h
   have heval : H.branch i ζ x = H.branch j η x := by
     have hv := congrArg (TopCat.stalkToFiber (holomorphicLiftPredicate E p q) x.val) h
@@ -131,7 +131,7 @@ theorem FibreLiftPowerData.branchGerm_injective (x : U) : Function.Injective (H.
 
 omit [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
 /-- Every germ of a lift is represented by one of the power-chart branches. -/
-theorem FibreLiftPowerData.branchGerm_surjective (x : U) : Function.Surjective (H.branchGerm x) := by
+theorem FiberLiftPowerData.branchGerm_surjective (x : U) : Function.Surjective (H.branchGerm x) := by
   intro t
   let F := (holomorphicLiftSheaf E p q).presheaf
   obtain ⟨W,hxW,s,hs⟩ := F.exists_germ_eq t
@@ -189,14 +189,14 @@ theorem FibreLiftPowerData.branchGerm_surjective (x : U) : Function.Surjective (
 
 omit [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
 /-- The power-chart branches enumerate the germs of local lifts. -/
-theorem FibreLiftPowerData.branchGerm_bijective (x : U) : Bijective (H.branchGerm x) :=
+theorem FiberLiftPowerData.branchGerm_bijective (x : U) : Bijective (H.branchGerm x) :=
   ⟨H.branchGerm_injective x, H.branchGerm_surjective x⟩
 
 omit [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
-/-- Local power data on connected neighbourhoods make the germ projection a covering. -/
+/-- Local power data on connected neighborhoods make the germ projection a covering. -/
 theorem holomorphicLiftBase_isCovering_of_powerData
     (h : ∀ x : X, ∃ U : Opens X, x ∈ U ∧ IsPreconnected (U : Set X) ∧
-      ∃ (b : B) (m : ℕ) (A : FibrePowerCharts q b), Nonempty (FibreLiftPowerData E p A U m)) :
+      ∃ (b : B) (m : ℕ) (A : FiberPowerCharts q b), Nonempty (FiberLiftPowerData E p A U m)) :
     IsCoveringMap (holomorphicLiftBase E p q) := by
   apply etale_covering_of_local_branches (holomorphicLiftSheaf E p q)
   intro x

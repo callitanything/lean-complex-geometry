@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Smooth.SmoothDisjointUnion
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
-# Smooth horizontal curves with finite fibres
+# Smooth horizontal curves with finite fibers
 -/
 
 @[expose] public noncomputable section
@@ -21,7 +21,7 @@ variable {X E B : Type} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace
 
 open scoped Function
 
-/-- A closed smooth curve meeting every fibre in a finite set. Neither
+/-- A closed smooth curve meeting every fiber in a finite set. Neither
 connectedness nor surjectivity over the base is required. -/
 structure IsSmoothHorizontalCurve (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [ChartedSpace E X] (p : X → B) (D : Set X) : Prop where
@@ -43,7 +43,7 @@ theorem onTube [TopologicalSpace B] (h : IsSmoothHorizontalCurve E p D) (hp : Co
     IsSmoothHorizontalCurve E (tubeProjection hp U) (Subtype.val ⁻¹' D) := by
   refine ⟨h.smooth.preimage_open _,fun y ↦ ?_⟩
   apply ((h.finite y.val).preimage
-    (show Injective (Subtype.val : fibreTube hp U → X) from Subtype.val_injective).injOn).subset
+    (show Injective (Subtype.val : fiberTube hp U → X) from Subtype.val_injective).injOn).subset
   exact fun z hz ↦ ⟨hz.1,congrArg Subtype.val (show tubeProjection hp U z = y from hz.2)⟩
 
 theorem finite_preimage (h : IsSmoothHorizontalCurve E p D) (y : B) :

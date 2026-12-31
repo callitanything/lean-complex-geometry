@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
-public import ComplexGeometry.Surface.Elliptic.Vertical.FibreExcess
+public import ComplexGeometry.Surface.Elliptic.Vertical.FiberExcess
 
 /-!
-# Finiteness of the singular points on finitely many fibre supports
+# Finiteness of the singular points on finitely many fiber supports
 -/
 
 @[expose] public noncomputable section
@@ -24,14 +24,14 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [Nontrivial B] (hs : Surjective p) (S : Set B) [Fintype S]
 
 include hp hs in
-/-- Only finitely many points on a finite list of fibres fail to be
+/-- Only finitely many points on a finite list of fibers fail to be
 regular on the corresponding reduced support. -/
-theorem finite_singular_fibre_supports (d : finrank ℂ E = 2) :
+theorem finite_singular_fiber_supports (d : finrank ℂ E = 2) :
     {x | p x ∈ S ∧ x ∉ hypersurfaceRegularLocus E (p ⁻¹' {p x})}.Finite := by
   have h (b : S) :
       (p ⁻¹' {b.val} \ hypersurfaceRegularLocus E (p ⁻¹' {b.val})).Finite := by
-    have ha := (IsCompactDivisor.of_surjective_fibre hp b.val hs).hypersurface
-    rw [fibreDivisor_support] at ha
+    have ha := (IsCompactDivisor.of_surjective_fiber hp b.val hs).hypersurface
+    rw [fiberDivisor_support] at ha
     exact (ha.finite_singularOn d isCompact_univ).subset fun x hx ↦ ⟨mem_univ x,hx⟩
   exact (Set.finite_iUnion h).subset fun x hx ↦
     Set.mem_iUnion.mpr ⟨⟨p x,hx.1⟩,show x ∈ p ⁻¹' {p x} \ hypersurfaceRegularLocus E

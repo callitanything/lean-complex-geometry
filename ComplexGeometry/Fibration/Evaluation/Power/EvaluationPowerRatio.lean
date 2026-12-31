@@ -36,7 +36,7 @@ variable {E F ι : Type*} {M B : Type}
       IsPreconnected (p ⁻¹' {b}))
   {κ : Type*} {A : LineCocycle ℂ B κ}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
   {μ : Type*} (k : ℕ) {C : LineCocycle ℂ B μ}
   (ψ : C.moduleSheaf ≅ (holomorphicPushforward hp).obj (L.power k).moduleSheaf)
 
@@ -71,10 +71,10 @@ private theorem exists_evaluation_remainder_iso :
 
 include e ho hs hpr hconn φ h
 
-theorem hasFibreRatioAt_evaluation_power (b : B) :
-    HasFibreRatioAt hp (evaluationHom hp ψ.hom) b (Int.fract ((k : ℚ) * Q b)) := by
+theorem hasFiberRatioAt_evaluation_power (b : B) :
+    HasFiberRatioAt hp (evaluationHom hp ψ.hom) b (Int.fract ((k : ℚ) * Q b)) := by
   obtain ⟨θ, hθ⟩ := exists_evaluation_remainder_iso e hp ho hs hpr hconn φ h k ψ
-  have hr := (hasFibreRatioAt_floorRemainder ho hpr.isClosedMap hs h k b).map_iso θ
+  have hr := (hasFiberRatioAt_floorRemainder ho hpr.isClosedMap hs h k b).map_iso θ
   rw [hθ] at hr
   have hn : (0 : ℚ) ≤ (k : ℚ) * Q b := mul_nonneg (Nat.cast_nonneg _) (h b).nonneg
   have he : ((floorDivisor ho hpr.isClosedMap hs h k b).toNat : ℚ) =
@@ -86,7 +86,7 @@ theorem hasFibreRatioAt_evaluation_power (b : B) :
 theorem evaluation_power_nowhere_zero_iff [CompactSpace B] (hk : 0 < k) :
     (∀ x, (evaluationHom hp ψ.hom).val x ≠ 0) ↔
       commonDenominator Q ∣ k ∧
-        ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b) := by
+        ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) := by
   obtain ⟨θ, hθ⟩ := exists_evaluation_remainder_iso e hp ho hs hpr hconn φ h k ψ
   have he : (∀ x, (evaluationHom hp ψ.hom).val x ≠ 0) ↔
       ∀ x, (floorRemainder ho hpr.isClosedMap hs h k).val x ≠ 0 := by

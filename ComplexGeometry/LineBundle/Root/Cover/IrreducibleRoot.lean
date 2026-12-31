@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 public import ComplexGeometry.LineBundle.Root.Cover.IrreduciblePower
 public import ComplexGeometry.LineBundle.Section.ScalarSection
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 
 /-!
 # A root presentation for a function with irreducible zero set
@@ -24,7 +24,7 @@ theorem exists_reduced_rootPresentation [FiniteDimensional ℂ E] [IsManifold �
     (hn : ∃ x, f x ≠ 0)
     (hi : IsIrreducibleAnalyticSubset E (f ⁻¹' {0})) :
     ∃ D : RootPresentation E f, D.IsReduced := by
-  let hZ := isAnalyticHypersurface_fibre hf hn
+  let hZ := isAnalyticHypersurface_fiber hf hn
   obtain ⟨L, v, hv⟩ := hZ.exists_reduced_section
   let u : (LineCocycle.trivial E M).sections := LineCocycle.scalarSection ⟨f, hf⟩
   have hu : u ≠ 0 := by

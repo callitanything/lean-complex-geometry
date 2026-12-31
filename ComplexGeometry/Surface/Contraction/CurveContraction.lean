@@ -1,13 +1,13 @@
 module
 
 public import ComplexGeometry.Topology.Excision.ProperCollapse
-public import ComplexGeometry.Surface.Exceptional.ExceptionalNeighbourhood
+public import ComplexGeometry.Surface.Exceptional.ExceptionalNeighborhood
 
 /-!
 # The underlying space of a contraction
 
 Use the quotient topology of the original surface after identifying
-the points of the given curve. The neighbourhood comparison specifies
+the points of the given curve. The neighborhood comparison specifies
 a chart around the collapsed point.
 -/
 
@@ -37,7 +37,7 @@ namespace Contraction
 theorem of_exceptional [FiniteDimensional ℂ E] [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X]
     (e : E ≃L[ℂ] ℂ × ℂ) (C : IsExceptionalCurveOfFirstKind E i) :
     Nonempty (Contraction e i) := by
-  obtain ⟨D,hD⟩ := ExceptionalNeighbourhood.exists_neighbourhood e C
+  obtain ⟨D,hD⟩ := ExceptionalNeighborhood.exists_neighborhood e C
   exact ⟨⟨C.toIsEmbeddedRationalCurve,D,fun x ↦ (hD x).1,fun x ↦ (hD x).2⟩⟩
 
 def anchor (i : RiemannSphere → X) : range i := ⟨i infinity,mem_range_self _⟩
@@ -48,13 +48,13 @@ variable (D : Contraction e i)
 
 instance : TopologicalSpace D.Space := inferInstanceAs (TopologicalSpace (PointCollapse (anchor i)))
 
-def centre : D.Space := PointCollapse.centre (anchor i)
+def center : D.Space := PointCollapse.center (anchor i)
 
 def project : X → D.Space := PointCollapse.project (anchor i)
 
 def rep : D.Space → X := PointCollapse.rep (a := anchor i)
 
-instance : Nonempty D.Space := ⟨D.centre⟩
+instance : Nonempty D.Space := ⟨D.center⟩
 
 include D in
 theorem compact_range : IsCompact (range i) := isCompact_range D.curve.holomorphic.continuous
@@ -69,16 +69,16 @@ theorem continuous : Continuous D.project := PointCollapse.continuous_project _
 theorem rep_project {x : X} (h : x ∉ range i) : D.rep (D.project x) = x :=
   PointCollapse.rep_project _ h
 
-@[simp] theorem project_eq_centre {x : X} : D.project x = D.centre ↔ x ∈ range i :=
-  PointCollapse.project_eq_centre _
+@[simp] theorem project_eq_center {x : X} : D.project x = D.center ↔ x ∈ range i :=
+  PointCollapse.project_eq_center _
 
-@[simp] theorem project_curve (x : RiemannSphere) : D.project (i x) = D.centre :=
-  (D.project_eq_centre).mpr (mem_range_self x)
+@[simp] theorem project_curve (x : RiemannSphere) : D.project (i x) = D.center :=
+  (D.project_eq_center).mpr (mem_range_self x)
 
-theorem fibre_centre : D.project ⁻¹' {D.centre} = range i := PointCollapse.fibre_centre _
+theorem fiber_center : D.project ⁻¹' {D.center} = range i := PointCollapse.fiber_center _
 
-theorem fibre_ne_centre {y : D.Space} (hy : y ≠ D.centre) :
-    D.project ⁻¹' {y} = {D.rep y} := PointCollapse.fibre_ne_centre _ hy
+theorem fiber_ne_center {y : D.Space} (hy : y ≠ D.center) :
+    D.project ⁻¹' {y} = {D.rep y} := PointCollapse.fiber_ne_center _ hy
 
 instance [CompactSpace X] : CompactSpace D.Space := D.surjective.compactSpace D.continuous
 

@@ -19,7 +19,7 @@ namespace ComplexGeometry.LineCocycle
 variable {E M ι κ ν : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M]
 
-/-- A nowhere vanishing section of the line of fibrewise maps. -/
+/-- A nowhere vanishing section of the line of fiberwise maps. -/
 @[ext]
 structure Iso (L : LineCocycle E M ι) (K : LineCocycle E M κ) where
   /-- Holomorphic multiplier in the forward direction. -/

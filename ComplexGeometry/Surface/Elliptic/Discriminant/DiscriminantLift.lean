@@ -30,7 +30,7 @@ variable {Y C : Type} [TopologicalSpace Y] [ChartedSpace E Y] [T2Space Y] [IsMan
 
 /-- On a dense set the lifted field has precisely the original periods.
 Continuity of the discriminants then suffices at the remaining points.
-The map need not be injective on those fibres. -/
+The map need not be injective on those fibers. -/
 theorem discriminant_ne_zero_of_lift
     (hu : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ u) (hpr : IsProperMap u)
     (hd : ∀ y, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) u y))

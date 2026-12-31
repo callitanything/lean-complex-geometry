@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalParallel
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductCohomology
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductBasis
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!
 # Local realization of a parallel family in the derived direct image
@@ -31,7 +31,7 @@ attribute [local instance] push_leftExact push_additive enough has_ext
 attribute [local instance] paracompact_open
 
 theorem exists_local_section_parallel (h : HasProductBasis p U)
-    (c : parallelFibreClasses p U 1) (b : U) :
+    (c : parallelFiberClasses p U 1) (b : U) :
     ∃ (W : Opens B) (e : W ≤ U), b.val ∈ W ∧
       ∃ s : S (constantImage p ℚ 1).obj W,
         ∀ a : W, rationalValue p J a s = c.val ⟨a.val, e a.property⟩ := by
@@ -44,19 +44,19 @@ theorem exists_local_section_parallel (h : HasProductBasis p U)
   obtain ⟨z, hz⟩ := surjective_rationalOpenClass J
     (locallyContractible_open (Opens.comap p W)) α
   let s := project p J W z
-  let c' : parallelFibreClasses p W 1 :=
-    ⟨fun x ↦ c.val ⟨x.val, e x.property⟩, mem_parallelFibreClasses_restrict e c⟩
-  let d := rationalFibreValues p J W s
-  have hv : evaluateFibre p a 1 d = evaluateFibre p a 1 c' := by
+  let c' : parallelFiberClasses p W 1 :=
+    ⟨fun x ↦ c.val ⟨x.val, e x.property⟩, mem_parallelFiberClasses_restrict e c⟩
+  let d := rationalFiberValues p J W s
+  have hv : evaluateFiber p a 1 d = evaluateFiber p a 1 c' := by
     change rationalValue p J a (project p J W z) = c.val b
     rw [rationalValue_project]
     change RationalCohomology.pullback (inclusionInTube p a) 1
       (rationalOpenClass J (locallyContractible_open (Opens.comap p W)) z) = c.val b
     rw [hz, hα]
-  have hd : d = c' := t.injective_evaluateFibre a 1 hv
+  have hd : d = c' := t.injective_evaluateFiber a 1 hv
   refine ⟨W, e, hb, s, ?_⟩
   intro x
-  exact congrArg (fun q : parallelFibreClasses p W 1 ↦ q.val x) hd
+  exact congrArg (fun q : parallelFiberClasses p W 1 ↦ q.val x) hd
 
 end DirectImage
 

@@ -18,7 +18,7 @@ variable {F G : ℂ × ℂ → ℂ} {z : ℂ} {m n j : ℕ}
 namespace IsPlaneTransformAt
 
 theorem exists_axis_factor (h : IsPlaneTransformAt F G (m+1) z)
-    (hf : IsVerticallyCentred F m) :
+    (hf : IsVerticallyCentered F m) :
     ∃ U : ℂ × ℂ → ℂ, AnalyticAt ℂ U (0,z) ∧ U (0,z) ≠ 0 ∧
       ∀ᶠ p in 𝓝 (0,z), verticalDeriv m G p = U p * p.2 := by
   obtain ⟨V,hV,hn,hv⟩ := hf.exists_factor
@@ -39,15 +39,15 @@ theorem exists_axis_factor (h : IsPlaneTransformAt F G (m+1) z)
   exact hp
 
 theorem slope_eq_zero (h : IsPlaneTransformAt F G (m+1) z)
-    (hf : IsVerticallyCentred F m) (hg : ↑(m+1 : ℕ) ≤ verticalOrder G (0,z)) :
+    (hf : IsVerticallyCentered F m) (hg : ↑(m+1 : ℕ) ≤ verticalOrder G (0,z)) :
     z = 0 := by
   obtain ⟨U,_,hu,he⟩ := h.exists_axis_factor hf
   have hz := (le_verticalOrder_iff h.analytic).mp hg m (Nat.lt_succ_self m)
   exact (mul_eq_zero.mp (he.self_of_nhds.symm.trans hz)).resolve_left hu
 
-theorem isVerticallyCentred (h : IsPlaneTransformAt F G (m+1) 0)
-    (hf : IsVerticallyCentred F m) (hg : ↑(m+1 : ℕ) ≤ verticalOrder G (0,0)) :
-    IsVerticallyCentred G m := by
+theorem isVerticallyCentered (h : IsPlaneTransformAt F G (m+1) 0)
+    (hf : IsVerticallyCentered F m) (hg : ↑(m+1 : ℕ) ≤ verticalOrder G (0,0)) :
+    IsVerticallyCentered G m := by
   refine ⟨h.analytic, le_antisymm (verticalOrder_le_of_ne_zero h.analytic ?_) hg,?_⟩
   · have he := (h.verticalDeriv_eq hf.analytic (le_refl _)).self_of_nhds
     simp only [mul_zero, tsub_self, pow_zero, one_mul] at he

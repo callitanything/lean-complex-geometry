@@ -6,9 +6,9 @@ public import ComplexGeometry.LineBundle.Picard.Order
 /-!
 # Addition of divisors and tensor product
 
-The local equations are multiplicative off the centre, even when
+The local equations are multiplicative off the center, even when
 the two multiplicities have opposite signs. Compare transitions on
-common neighbourhoods where all three charts are available.
+common neighborhoods where all three charts are available.
 -/
 
 @[expose] public noncomputable section

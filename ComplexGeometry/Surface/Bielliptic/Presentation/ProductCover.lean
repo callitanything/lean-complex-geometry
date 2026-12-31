@@ -29,7 +29,7 @@ theorem presentation_of_plane {p : ℂ × ℂ → Y}
   obtain ⟨Z, _, _, _, q, _, hq, _⟩ := d.exists_quotient
   have hd : IsLocalDiffeomorph 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) ∞ (q ∘ d.project) :=
     fun x ↦ (isLocalDiffeomorph_translationProjection d.lattice x).comp _ _ (hq.localDiffeomorph _)
-  obtain ⟨e, hf⟩ := exists_diffeomorph_of_same_fibres_models hd
+  obtain ⟨e, hf⟩ := exists_diffeomorph_of_same_fibers_models hd
     (hq.surjective.comp Quotient.mk_surjective) hp hs
     (fun x y ↦ (hq.orbits x y).trans (he x y).symm)
   refine ⟨e ∘ q, ⟨fun x ↦ (hq.localDiffeomorph x).comp _ _ (e.isLocalDiffeomorph _),
@@ -50,7 +50,7 @@ theorem cover :
     obtain ⟨a, rfl⟩ := (show Surjective d.project from Quotient.mk_surjective) x
     obtain ⟨b, rfl⟩ := (show Surjective d.project from Quotient.mk_surjective) y
     exact (hq.orbits a b).trans (h.orbits a b).symm
-  obtain ⟨e, rfl⟩ := exists_diffeomorph_of_same_fibres_models hq.localDiffeomorph hq.surjective
+  obtain ⟨e, rfl⟩ := exists_diffeomorph_of_same_fibers_models hq.localDiffeomorph hq.surjective
     h.localDiffeomorph h.surjective he
   exact transport_cover hc hf ⟨hg⟩ e.toHomeomorph
 
@@ -73,7 +73,7 @@ theorem exists_shift_cover {p : ℂ × ℂ → Y}
   have heq (x y : ℂ × ℂ) : (q ∘ d.project) x = (q ∘ d.project) y ↔ p x = p y := by
     simp only [comp_apply, hg, translation, project, translationQuotientMap_iterate,
       translationProjection_eq_iff, he]
-  obtain ⟨e, hπ⟩ := exists_diffeomorph_of_same_fibres_models hq
+  obtain ⟨e, hπ⟩ := exists_diffeomorph_of_same_fibers_models hq
     (ht.comp Quotient.mk_surjective) hp hs heq
   exact ⟨e ∘ q, fun x ↦ (hd x).comp _ _ (e.isLocalDiffeomorph _), e.surjective.comp ht,
     hπ, transport_cover hc hf hk e.toHomeomorph⟩

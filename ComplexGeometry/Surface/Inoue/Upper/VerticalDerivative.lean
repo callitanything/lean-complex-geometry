@@ -46,11 +46,11 @@ theorem verticalDeriv_smul (g : UpperAffine) {r s t : ℂ}
   have heq : U ∘ L = fun z => r * V z + s * x.val.1 + t := by
     funext z
     have hh := he ⟨(x.val.1, z), x.property⟩
-    simpa [U, V, L, val_smul, UpperAffine.affine, AffineFibreMap.apply, add_assoc] using hh
+    simpa [U, V, L, val_smul, UpperAffine.affine, AffineFiberMap.apply, add_assoc] using hh
   have hU : DifferentiableAt ℂ U (L x.val.2) := by
     have hh := hf (g • x)
     have hl : L x.val.2 = (g • x).val.2 := by
-      simp [L, val_smul, UpperAffine.affine, AffineFibreMap.apply, add_assoc]
+      simp [L, val_smul, UpperAffine.affine, AffineFiberMap.apply, add_assoc]
     rw [hl]
     exact hh.comp ((g • x).val.2) ((differentiableAt_const _).prodMk differentiableAt_id)
   have hV : DifferentiableAt ℂ V x.val.2 :=
@@ -66,7 +66,7 @@ theorem verticalDeriv_smul (g : UpperAffine) {r s t : ℂ}
   have he' := hleft.congr_of_eventuallyEq (Filter.Eventually.of_forall (fun z => (congrFun heq z).symm))
   have hh := he'.unique hright
   have hl : L x.val.2 = (g • x).val.2 := by
-    simp [L, val_smul, UpperAffine.affine, AffineFibreMap.apply, add_assoc]
+    simp [L, val_smul, UpperAffine.affine, AffineFiberMap.apply, add_assoc]
   simpa [U, V, verticalDeriv, hl, mul_comm] using hh
 
 theorem affine_of_verticalDeriv_eq {c : ℂ}

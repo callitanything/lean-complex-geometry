@@ -32,7 +32,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
-  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp u b (q b))
+  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp u b (q b))
   {ν : Type*} (A : LineCocycle ℂ B ν)
   (φ : ((A.pullback hp).tensor L).Iso (canonicalLine E M))
   (k : ℕ)
@@ -67,12 +67,12 @@ theorem verticalCanonicalEquiv_apply
 
 theorem verticalCanonicalImageIso_hom_toOpen (U : Opens B)
     (f : ((A.power k).tensor (CurveDivisor.line (floorDivisor ho hpr.isClosedMap hs h k))).sections) :
-    (show ((canonicalLine E M).power k).sectionsOn (fibreTube hp.continuous U) from
+    (show ((canonicalLine E M).power k).sectionsOn (fiberTube hp.continuous U) from
       (verticalCanonicalImageIso e hp ho hs hpr hconn h A φ k).hom.val.app (op U)
         (((A.power k).tensor (CurveDivisor.line (floorDivisor ho hpr.isClosedMap hs h k))).toOpen U f)) =
-      ((canonicalLine E M).power k).toOpen (fibreTube hp.continuous U)
+      ((canonicalLine E M).power k).toOpen (fiberTube hp.continuous U)
         (verticalCanonicalEquiv e hp ho hs hpr hconn h A φ k f) := by
-  change (φ.ofTensorPower k).hom.moduleMap.val.app (op (fibreTube hp.continuous U))
+  change (φ.ofTensorPower k).hom.moduleMap.val.app (op (fiberTube hp.continuous U))
     ((verticalTwistDirectImageIso e hp ho hs hpr hconn
       (floorDivisor_nonneg ho hpr.isClosedMap hs h k)
       (hasVerticalOrderAt_floorDivisor ho hpr.isClosedMap hs h k) (A.power k)).hom.val.app (op U)
@@ -85,7 +85,7 @@ theorem verticalCanonicalImageIso_hom_toOpen (U : Opens B)
   funext x
   have hhx := congrFun (congrArg Subtype.val hh) x
   change (φ.ofTensorPower k).hom.val x.val *
-    (show ((A.power k).pullback hp |>.tensor (L.power k)).sectionsOn (fibreTube hp.continuous U) from
+    (show ((A.power k).pullback hp |>.tensor (L.power k)).sectionsOn (fiberTube hp.continuous U) from
       (verticalTwistDirectImageIso e hp ho hs hpr hconn
         (floorDivisor_nonneg ho hpr.isClosedMap hs h k)
         (hasVerticalOrderAt_floorDivisor ho hpr.isClosedMap hs h k) (A.power k)).hom.val.app (op U)

@@ -18,23 +18,23 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
   [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
   {p : X → B}
 
-/-- A matched spherical base change handles all three-multiple-fibre cases. -/
+/-- A matched spherical base change handles all three-multiple-fiber cases. -/
 theorem IsClassVII.hasPuncturedCover_of_spherical_three_multiples
     (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0) (ha : algebraicDimension E X = 1)
     (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p) (k j : ℕ)
-    (hperm : (multipleFibreList f.holomorphic f.surjective).Perm [2,k,j])
+    (hperm : (multipleFiberList f.holomorphic f.surjective).Perm [2,k,j])
     (hkj : (k = 2 ∧ 2 ≤ j) ∨ (k = 3 ∧ (j = 3 ∨ j = 4 ∨ j = 5))) :
     letI : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
     HasPuncturedCover E X := by
   let : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
-  obtain ⟨hg,hsm⟩ := hVII.elliptic_base_and_smooth_fibres f hm
+  obtain ⟨hg,hsm⟩ := hVII.elliptic_base_and_smooth_fibers f hm
   obtain ⟨q,hq,hclosed,hqs,hqf,hmat⟩ :=
     exists_matched_spherical_three_map f.holomorphic f.surjective hg k j hperm hkj
   have hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
-      localMultiplicity q i.val = fibreMultiplicity f.holomorphic f.surjective b := by
+      localMultiplicity q i.val = fiberMultiplicity f.holomorphic f.surjective b := by
     intro b i
     rw [hmat i.val]
-    exact congrArg (fibreMultiplicity f.holomorphic f.surjective) i.property
+    exact congrArg (fiberMultiplicity f.holomorphic f.surjective) i.property
   exact hasPuncturedCover_of_matchedLift f hq hclosed hqs hqf hmatch hsm hVII ha hb
 
 /-- A class VII surface with vanishing second Betti number and algebraic dimension one has a punctured cover. -/

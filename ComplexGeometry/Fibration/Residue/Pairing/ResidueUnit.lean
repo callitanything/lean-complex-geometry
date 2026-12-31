@@ -35,9 +35,9 @@ variable [T2Space D] (hcl : IsClosedMap (p ∘ j)) (hf : ∀ t, ((p ∘ j) ⁻¹
 variable (η : (canonicalLine E M).sections) {b : B}
 
 theorem residueTraceOn_eq_trace_multiplier (U : Opens B)
-    (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)) :
+    (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)) :
     residueTraceOn e hp s hj hz hdj hds hcl hf U
-      ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η) v =
+      ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η) v =
     differentialTraceOn (hp.comp hj) hcl hf U
       ((residueMultiplier e s hj hz hdj hds η).mapOn _ v) := by
   rw [residueTraceOn_apply]
@@ -52,9 +52,9 @@ theorem exists_residueTraceOn_eq_one {x : D} (hx : (p ∘ j) x = b)
     (hlt : ((canonicalLine E M).pullback hj).vanishingOrder ((canonicalLine E M).pullbackSections hj η) x <
       localMultiplicity (p ∘ j) x) :
     ∃ (U : Opens B) (hb : b ∈ U)
-      (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)),
+      (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
       (residueTraceOn e hp s hj hz hdj hds hcl hf U
-        ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η) v).val ⟨b,hb⟩ = 1 := by
+        ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η) v).val ⟨b,hb⟩ = 1 := by
   obtain ⟨U,hb,v,hv⟩ := exists_differentialTraceOn_eq_one (hp.comp hj) hcl hf
     (residueMultiplier e s hj hz hdj hds η) hx
     ((residueMultiplier_vanishingOrder e s hj hz hdj hds η x).trans_lt hlt)
@@ -62,9 +62,9 @@ theorem exists_residueTraceOn_eq_one {x : D} (hx : (p ∘ j) x = b)
 
 theorem exists_residueTraceOn_ne_zero_iff :
     (∃ (U : Opens B) (hb : b ∈ U)
-      (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)),
+      (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
       (residueTraceOn e hp s hj hz hdj hds hcl hf U
-        ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η) v).val ⟨b,hb⟩ ≠ 0) ↔
+        ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η) v).val ⟨b,hb⟩ ≠ 0) ↔
     ∃ x, (p ∘ j) x = b ∧
       ((canonicalLine E M).pullback hj).vanishingOrder ((canonicalLine E M).pullbackSections hj η) x <
         localMultiplicity (p ∘ j) x := by

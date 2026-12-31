@@ -8,7 +8,7 @@ public import ComplexGeometry.Topology.Covering.Deck.DeckAction
 # Quotients by free properly discontinuous holomorphic actions
 
 The projection is a local biholomorphism with simply transitive action on
-every fibre. A connected total space identifies the group with the deck group.
+every fiber. A connected total space identifies the group with the deck group.
 -/
 
 @[expose] public noncomputable section
@@ -47,7 +47,7 @@ theorem existsUnique_smul_of_orbitProjection (x y : X)
   exact ⟨g, hg, fun g' hg' ↦ IsCancelSMul.right_cancel' g' g x (hg'.trans hg.symm)⟩
 
 omit [TopologicalSpace X] in
-theorem card_fibre_orbitProjection (y : MulAction.orbitRel.Quotient G X) :
+theorem card_fiber_orbitProjection (y : MulAction.orbitRel.Quotient G X) :
     Nat.card {x // orbitProjection G x = y} = Nat.card G := by
   obtain ⟨x, rfl⟩ := Quotient.mk_surjective y
   let e : G → {z // orbitProjection G z = orbitProjection G x} :=

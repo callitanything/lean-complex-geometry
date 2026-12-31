@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
 
 variable {i : κ} {F : ℂ → X → X}
-  (hF : IsEntireFibreFlow p (verticalField hp hs R U hU e i) (verticalFlowDomain hp R e i) F)
+  (hF : IsEntireFiberFlow p (verticalField hp hs R U hU e i) (verticalFlowDomain hp R e i) F)
   (hc : ∀ c, IsConnected (p ⁻¹' {c})) {b : B} (hb : b ∈ verticalFlowDomain hp R e i)
 
 include hF hc hb

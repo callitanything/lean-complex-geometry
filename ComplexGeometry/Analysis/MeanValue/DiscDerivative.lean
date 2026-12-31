@@ -41,7 +41,7 @@ theorem cauchyRiemann_average {f : ℂ → ℂ} (hf : ContDiff ℝ 1 f) (z : ℂ
   exact mul_smul_comm _ _ _
 
 /-- If a local continuous potential differs from its average by a constant,
-it is real differentiable at the centre. -/
+it is real differentiable at the center. -/
 theorem differentiableAt_of_difference {f : ℂ → ℂ} (hf : Continuous f) {z c : ℂ}
     (he : ∀ᶠ w in 𝓝 z, f w - K.average f w = c) : DifferentiableAt ℝ f z := by
   have h : f =ᶠ[𝓝 z] fun w ↦ K.average f w + c :=

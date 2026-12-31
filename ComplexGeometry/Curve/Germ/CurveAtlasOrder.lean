@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Curve.Map.FibrePowerCharts
+public import ComplexGeometry.Curve.Map.FiberPowerCharts
 public import ComplexGeometry.Curve.Germ.CurveOrder
 
 /-!

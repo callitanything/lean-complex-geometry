@@ -9,7 +9,7 @@ public import ComplexGeometry.AnalyticSet.Basic
 
 The period extension criterion places the normal coordinate first.
 The two conventions agree after exchanging coordinates and shrinking
-the chart to the neighbourhood where the local equation holds.
+the chart to the neighborhood where the local equation holds.
 -/
 
 @[expose] public noncomputable section

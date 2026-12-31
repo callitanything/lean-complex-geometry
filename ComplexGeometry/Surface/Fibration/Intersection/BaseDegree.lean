@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Fibration.Intersection.PullbackDegreeTest
 public import ComplexGeometry.Surface.AlgebraicDimension.HorizontalCriterion
-public import ComplexGeometry.Surface.Fibration.Intersection.FibreNumericalClass
+public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 
 /-!
 # When the curve test on the surface detects degree on the base
@@ -45,13 +45,13 @@ theorem intersectionNumber_pullback_zero_of_algebraicDimension_le_one
   have hf := finite_image_hypersurface_of_algebraicDimension_le_one d ha hp hs C
   let := infinite_curve B
   obtain ⟨b,hb⟩ := hf.exists_notMem
-  have he : commonZeros (fibreDivisorSection hp b) C.reducedSection = ∅ := by
+  have he : commonZeros (fiberDivisorSection hp b) C.reducedSection = ∅ := by
     apply Set.eq_empty_iff_forall_notMem.mpr
     exact fun x hx ↦ hb ⟨x,(C.isReduced_reducedSection.eq_zero_iff x).mp hx.2,
-      (fibreDivisorSection_zero_iff hp b x).mp hx.1⟩
+      (fiberDivisorSection_zero_iff hp b x).mp hx.1⟩
   obtain ⟨c,hc⟩ := exists_ne b
   obtain ⟨x,rfl⟩ := hs c
-  have hd := dense_fibreDivisorSection hp b ⟨x,hc⟩
+  have hd := dense_fiberDivisorSection hp b ⟨x,hc⟩
   rw [intersectionNumber_pullback_of_degree hp b]
   exact mul_eq_zero_of_right _ ((intersectionNumber_eq_zero_iff d hd
     (Set.finite_empty.subset he.subset)).mpr he)
@@ -70,6 +70,6 @@ theorem isNefOnCurves_pullback_iff (d : finrank ℂ E = 2) (L : LineCocycle ℂ 
     · exact (intersectionNumber_pullback_zero_of_algebraicDimension_le_one hp hs d ha L C).ge
     obtain ⟨b⟩ := (inferInstance : Nonempty B)
     rw [intersectionNumber_pullback_of_degree hp b]
-    exact mul_nonneg hl (isNefOnCurves_fibre hp hs b d C hi)
+    exact mul_nonneg hl (isNefOnCurves_fiber hp hs b d C hi)
 
 end ComplexGeometry.LineCocycle

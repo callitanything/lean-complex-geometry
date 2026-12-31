@@ -8,7 +8,7 @@ public import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
 # Extension of periods by tests on filling discs
 
 It suffices to test discs that are straight in a chart. Neither test
-requires regularity of the centre on the analytic set.
+requires regularity of the center on the analytic set.
 -/
 
 public section

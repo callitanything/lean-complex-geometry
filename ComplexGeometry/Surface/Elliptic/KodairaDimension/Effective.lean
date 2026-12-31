@@ -23,14 +23,14 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
 
 include hc hg hm
 
 theorem kodairaDimension_cases_of_elliptic :
     kodairaDimension E X = ⊥ ∨ kodairaDimension E X = 0 ∨ kodairaDimension E X = 1 := by
-  have hs := surjective_of_nonempty_regularFibre hp hp.continuous.isProperMap hd hc.nonempty
+  have hs := surjective_of_nonempty_regularFiber hp hp.continuous.isProperMap hd hc.nonempty
   rw [kodairaDimension_of_elliptic hp e c hd hc hg hm hs]
   split_ifs <;> simp
 

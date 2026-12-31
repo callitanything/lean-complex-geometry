@@ -42,13 +42,13 @@ def principalPartsTrace :
     (hpr.isClosedMap.comp he.isClosedMap) hf η
 
 theorem principalPartsTrace_app (U : Opens B)
-    (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)) :
+    (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)) :
     (show (canonicalLine ℂ B).sectionsOn U from
       (principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v) =
     residueTraceOn e hp s hj (fun y ↦ (hs.zero_iff (j y)).mpr (mem_range_self y)) hd
     (fun y ↦ hs.transverse (j y) ((hs.zero_iff (j y)).mpr (mem_range_self y)))
     (hpr.isClosedMap.comp he.isClosedMap) hf U
-      ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η) v := rfl
+      ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η) v := rfl
 
 variable [T2Space M]
 

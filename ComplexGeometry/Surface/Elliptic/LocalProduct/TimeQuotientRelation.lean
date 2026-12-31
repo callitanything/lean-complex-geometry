@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
-# Fibre relation and image of the orbit map after a change of time
+# Fiber relation and image of the orbit map after a change of time
 -/
 
 @[expose] public noncomputable section

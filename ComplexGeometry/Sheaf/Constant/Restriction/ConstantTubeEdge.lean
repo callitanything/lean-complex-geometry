@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.ProperFibre
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeCohomology
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # The degree-one edge map for constant coefficients on an open tube

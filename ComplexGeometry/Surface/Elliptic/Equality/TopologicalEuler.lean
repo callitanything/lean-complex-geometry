@@ -29,7 +29,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include f
 
-/-- Multiple fibres are allowed. It is the differential of the primitive
+/-- Multiple fibers are allowed. It is the differential of the primitive
 equation that detects zeros of a normalized local vertical field. -/
 theorem eulerChar_eq_zero_of_structureEulerChar_eq_zero (hm : IsRelativelyMinimal E p)
     (hχ : structureEulerChar E X = 0) :

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Arc.OpenTransverseArcs
-public import ComplexGeometry.Fibration.Parameter.FibreParameterIso
+public import ComplexGeometry.Fibration.Parameter.FiberParameterIso
 public import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
@@ -29,16 +29,16 @@ variable {U : Opens B} {t : HolomorphicFunction ℂ U}
 
 namespace LineCocycle.IsCompactDivisor
 
-variable (D : IsCompactDivisor (fibreDivisorSection hp b))
-  [Fintype ↥(divisorComponents (fibreDivisorSection hp b))]
+variable (D : IsCompactDivisor (fiberDivisorSection hp b))
+  [Fintype ↥(divisorComponents (fiberDivisorSection hp b))]
 
 theorem presents_parameter (hU : U ≤ CurveDivisor.domain (point b) b)
     (ht : ∀ z : U, t z = curveParameter b z.val) :
-    Presents (fun j ↦ (D.equations.line j).restrict (fibreTube hp.continuous U))
-      (fun j ↦ (D.equations.line j).toOpen (fibreTube hp.continuous U) (D.equations.sectionAt j))
+    Presents (fun j ↦ (D.equations.line j).restrict (fiberTube hp.continuous U))
+      (fun j ↦ (D.equations.line j).toOpen (fiberTube hp.continuous U) (D.equations.sectionAt j))
       D.weight (scalarSection (holomorphicPullback (contMDiff_tubeProjection hp U) t)) := by
-  obtain ⟨e,he⟩ := exists_fibreParameterIso hp b hU ht
-  have hh := (D.presents.toOpen (fibreTube hp.continuous U)).map_iso e.symm
+  obtain ⟨e,he⟩ := exists_fiberParameterIso hp b hU ht
+  have hh := (D.presents.toOpen (fiberTube hp.continuous U)).map_iso e.symm
   rw [← he] at hh
   rw [show e.symm.sectionsEquiv (e.sectionsEquiv _) = _ from e.sectionsEquiv.symm_apply_apply
     (scalarSection (holomorphicPullback (contMDiff_tubeProjection hp U) t))] at hh
@@ -46,15 +46,15 @@ theorem presents_parameter (hU : U ≤ CurveDivisor.domain (point b) b)
 
 theorem exists_primitiveParameterIso (hU : U ≤ CurveDivisor.domain (point b) b)
     (ht : ∀ z : U, t z = curveParameter b z.val) :
-    ∃ e : (LineCocycle.trivial E (fibreTube hp.continuous U)).Iso
-        ((D.primitiveLine.restrict (fibreTube hp.continuous U)).power D.multiplicity),
+    ∃ e : (LineCocycle.trivial E (fiberTube hp.continuous U)).Iso
+        ((D.primitiveLine.restrict (fiberTube hp.continuous U)).power D.multiplicity),
       e.sectionsEquiv (scalarSection (holomorphicPullback (contMDiff_tubeProjection hp U) t)) =
-        (D.primitiveLine.restrict (fibreTube hp.continuous U)).powSection
-          (D.primitiveLine.toOpen (fibreTube hp.continuous U) D.primitiveSection)
+        (D.primitiveLine.restrict (fiberTube hp.continuous U)).powSection
+          (D.primitiveLine.toOpen (fiberTube hp.continuous U) D.primitiveSection)
           D.multiplicity := by
-  obtain ⟨e,he⟩ := exists_fibreParameterIso hp b hU ht
+  obtain ⟨e,he⟩ := exists_fiberParameterIso hp b hU ht
   obtain ⟨q,hq⟩ := D.exists_iso_primitive_pow
-  let W := fibreTube hp.continuous U
+  let W := fiberTube hp.continuous U
   let r := q.pullback (contMDiff_subtypeVal (U := W))
   refine ⟨e.trans r,Subtype.ext (funext fun x ↦ ?_)⟩
   have he' := congrFun (congrArg Subtype.val he) x
@@ -65,13 +65,13 @@ theorem exists_primitiveParameterIso (hU : U ≤ CurveDivisor.domain (point b) b
     D.primitiveSection.val x.val ^ D.multiplicity
   rw [mul_assoc,he',hq']
 
-omit [Fintype ↥(divisorComponents (fibreDivisorSection hp b))] in
+omit [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] in
 theorem tube_hasTransverseArcs (hb : b ∈ U) :
-    HasTransverseArcs (fun j ↦ (D.equations.line j).restrict (fibreTube hp.continuous U))
-      (fun j ↦ (D.equations.line j).toOpen (fibreTube hp.continuous U) (D.equations.sectionAt j)) := by
+    HasTransverseArcs (fun j ↦ (D.equations.line j).restrict (fiberTube hp.continuous U))
+      (fun j ↦ (D.equations.line j).toOpen (fiberTube hp.continuous U) (D.equations.sectionAt j)) := by
   apply D.hasTransverseArcs.toOpen
   intro j x hx
-  have he := (fibreDivisorSection_zero_iff hp b x).mp
+  have he := (fiberDivisorSection_zero_iff hp b x).mp
     (component_zero j (((D.equations.reduced j).eq_zero_iff x).mp hx))
   exact (show p x ∈ U from he.symm ▸ hb)
 

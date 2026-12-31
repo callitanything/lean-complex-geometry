@@ -27,11 +27,11 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [T2Space B] [PreconnectedSpace X] [PreconnectedSpace B] [Nontrivial B]
   (c : B) (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (b : B) {Z : Set X} (hz : IsClosed Z) (hf : (Z ∩ p ⁻¹' {b}).Finite)
 
 include hc hg hz hf in
-/-- At every value one can prescribe a closed obstacle meeting the fibre in
+/-- At every value one can prescribe a closed obstacle meeting the fiber in
 a finite set and obtain a pairing from a horizontal curve avoiding it. -/
 theorem exists_localResiduePairing :
     ∃ a : LocalResiduePairing hp hpr e φ ρ, b ∈ up a.U a.W ∧

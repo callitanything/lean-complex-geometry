@@ -28,10 +28,10 @@ theorem vertical_pairing_nonneg :
     0 ≤ (f.saturatedVerticalLine S R).intersectionNumber f.dimension
       ((f.saturatedVerticalLine S R).homLine ((canonicalLine E X).power (-1 : ℤ))) := by
   rw [f.vertical_pairing S R hm, neg_nonneg, verticalExcess_square]
-  exact Finset.sum_nonpos fun b _ ↦ fibreExcess_square_nonpos
+  exact Finset.sum_nonpos fun b _ ↦ fiberExcess_square_nonpos
     f.holomorphic f.surjective b.val f.dimension
 
-/-- No multiple fibre is excluded. Vanishing means that the primitive
+/-- No multiple fiber is excluded. Vanishing means that the primitive
 equation has multiplicity one on each component over the chosen values. -/
 theorem vertical_pairing_eq_zero_iff :
     (f.saturatedVerticalLine S R).intersectionNumber f.dimension
@@ -42,11 +42,11 @@ theorem vertical_pairing_eq_zero_iff :
   · intro h x
     rw [verticalExcess_square] at h
     have he := (Finset.sum_eq_zero_iff_of_nonpos
-      (fun (b : S) _ ↦ fibreExcess_square_nonpos
+      (fun (b : S) _ ↦ fiberExcess_square_nonpos
         f.holomorphic f.surjective b.val f.dimension)).mp h
     rw [verticalExcessSection_apply]
     exact Finset.prod_ne_zero_iff.mpr fun b hb ↦
-      fibreExcessSection_ne_zero_of_square_eq_zero f.holomorphic f.surjective b.val
+      fiberExcessSection_ne_zero_of_square_eq_zero f.holomorphic f.surjective b.val
         f.dimension (f.connected b.val) (he b hb) x
   · intro h
     have ht : (verticalExcessLine f.holomorphic f.surjective S).IsTrivial :=

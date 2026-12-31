@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Bielliptic.PeriodsSphere
 public import ComplexGeometry.Fibration.IntegralFrame.CofiniteIntegralFrame
 
 /-!
-# A single reducible fibre in a bi-elliptic fibration with two vanishing Betti numbers
+# A single reducible fiber in a bi-elliptic fibration with two vanishing Betti numbers
 -/
 
 public section
@@ -34,13 +34,13 @@ variable {E : Type*} {X : Type}
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiniteDimensional ℂ F] (e : E ≃ₗ[ℂ] F × ℂ)
   (hF : ∀ a : RiemannSphere, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     letI := A.chartedSpace
     IsBiellipticSurface F ↥(p ⁻¹' {a}))
 
 include hsurj hF in
 
-theorem unique_reducible_fibre_bielliptic_sphere
+theorem unique_reducible_fiber_bielliptic_sphere
     (hb₁ : firstBettiNumber X = 0) (hb₂ : bettiNumber X 2 = 0) :
     ∃ b, b ∉ regularValueOpen e hp hp.continuous.isProperMap ∧
       Nat.card (analyticComponents E (p ⁻¹' {b})) = 2 ∧
@@ -55,11 +55,11 @@ theorem unique_reducible_fibre_bielliptic_sphere
     exact (mem_regularValueOpen e hp hp.continuous.isProperMap (p x)).mp hx x rfl
   have hc (a : RiemannSphere) (ha : a ∈ V) : IsConnected (p ⁻¹' {a}) := by
     have hreg := (mem_regularValueOpen e hp hp.continuous.isProperMap a).mp ha
-    exact (bielliptic_regularFibre e hp a hreg (hF a hreg)).1
+    exact (bielliptic_regularFiber e hp a hreg (hF a hreg)).1
   have hf (a : RiemannSphere) (ha : a ∈ V) : firstBettiNumber ↥(p ⁻¹' {a}) = 2 := by
     have hreg := (mem_regularValueOpen e hp hp.continuous.isProperMap a).mp ha
-    exact (bielliptic_regularFibre e hp a hreg (hF a hreg)).2.1
-  exact existsUnique_reducible_fibre_of_cofinite_integralFrame hp hsurj hd hst
+    exact (bielliptic_regularFiber e hp a hreg (hF a hreg)).2.1
+  exact existsUnique_reducible_fiber_of_cofinite_integralFrame hp hsurj hd hst
     (finite_compl_regularValueOpen_curve hp e hp.continuous.isProperMap) hc hf hb₁ hb₂
 
 end ComplexGeometry

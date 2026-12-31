@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Topology.Thom.ThomPropagation
 
 /-!
-# A single fibre detects cohomology of a Thom pair in the rank degree
+# A single fiber detects cohomology of a Thom pair in the rank degree
 -/
 
 public section
@@ -24,14 +24,14 @@ variable {E : B → Type u} [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E]
   [VectorBundle ℝ F E] [LocallyPathConnectedSpace B]
 
-theorem injective_fibre_restriction_thomPair [PreconnectedSpace B] (b : B) :
+theorem injective_fiber_restriction_thomPair [PreconnectedSpace B] (b : B) :
     Function.Injective (TopPair.singularCohomologyMap (R := R) (k := k) (M := M)
       (fiberThomPairMap F E b) (finrank ℝ F)) := by
   refine (injective_iff_map_eq_zero _).mpr fun a ha ↦ ?_
   apply singularCohomology_thomPair_ext
   intro x
   rw [map_zero]
-  exact (thomPair_fibre_vanish_locallyConstant a).apply_eq_of_preconnectedSpace b x ▸ ha
+  exact (thomPair_fiber_vanish_locallyConstant a).apply_eq_of_preconnectedSpace b x ▸ ha
 
 /-- A Thom class spans in the rank degree over a connected base. -/
 theorem exists_smul_thomClass [ConnectedSpace B]
@@ -46,7 +46,7 @@ theorem exists_smul_thomClass [ConnectedSpace B]
     rw [show Submodule.span k {f t} = ⊤ from (isThomClass_iff.mp ht).2 b]
     exact Submodule.mem_top
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hm
-  refine ⟨c, injective_fibre_restriction_thomPair b ?_⟩
+  refine ⟨c, injective_fiber_restriction_thomPair b ?_⟩
   rw [map_smul]
   exact hc
 

@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Chern.TorsionHomology
 
 /-!
-# Cancelling a common power of line bundles
+# Canceling a common power of line bundles
 
 The difference class has order dividing the exponent. Monodromy
 identifies a cyclic quotient of first integral homology of this order.
@@ -21,7 +21,7 @@ variable {E M ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {L : LineCocycle E M ι} {K : LineCocycle E M κ}
   {n : ℕ}
 
-/-- The Hom line measures the obstruction to cancelling the power. -/
+/-- The Hom line measures the obstruction to canceling the power. -/
 theorem isTrivial_power_homLine_iff :
     ((L.homLine K).power n).IsTrivial ↔ Nonempty ((L.power n).Iso (K.power n)) := by
   rw [← picardClass_eq_one_iff, picardClass_power, homLine, picardClass_tensor,

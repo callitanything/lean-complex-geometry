@@ -66,7 +66,7 @@ theorem dvd_index_kernel : n ∣ h.character.ker.index := by
   rwa [Subgroup.index_ker]
 
 theorem character_eq_one_of_commuting {g : deck (π ∘ d.project)}
-    {v : d.fibre} (hv : v ≠ 0) (hc : g * h.vertical (.ofAdd v) = h.vertical (.ofAdd v) * g) :
+    {v : d.fiber} (hv : v ≠ 0) (hc : g * h.vertical (.ofAdd v) = h.vertical (.ofAdd v) * g) :
     h.character g = 1 := by
   have hh := congrArg (fun f : deck (π ∘ d.project) ↦ (f • (0 : ℂ × ℂ)).2) hc
   simp only [mul_smul, h.vertical_smul, add_zero, Prod.snd_add] at hh
@@ -80,10 +80,10 @@ theorem character_eq_one_of_commuting {g : deck (π ∘ d.project)}
 
 theorem abelian_le_kernel (H : Subgroup (deck (π ∘ d.project))) [IsMulCommutative H]
     (hi : H.index ≠ 0) : H ≤ h.character.ker := by
-  have := ZLattice.module_free ℝ d.fibre
-  have := ZLattice.module_finite ℝ d.fibre
-  let b := finBasisOfFinrankEq ℤ d.fibre
-    (show finrank ℤ d.fibre = 2 by rw [ZLattice.rank ℝ _, Complex.finrank_real_complex])
+  have := ZLattice.module_free ℝ d.fiber
+  have := ZLattice.module_finite ℝ d.fiber
+  let b := finBasisOfFinrankEq ℤ d.fiber
+    (show finrank ℤ d.fiber = 2 by rw [ZLattice.rank ℝ _, Complex.finrank_real_complex])
   obtain ⟨k, hk, _, hw⟩ := Subgroup.exists_pow_mem_of_index_ne_zero hi
     (h.vertical (.ofAdd (b 0)))
   rw [← map_pow, ← ofAdd_nsmul] at hw

@@ -6,7 +6,7 @@ public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 public import ComplexGeometry.LineBundle.Euler.LineEulerPullback
 
 /-!
-# The integral intersection form under a modification with finite centre
+# The integral intersection form under a modification with finite center
 -/
 
 @[expose] public noncomputable section

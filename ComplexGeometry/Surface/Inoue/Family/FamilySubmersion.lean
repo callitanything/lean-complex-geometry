@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Product.ProductSubmersion
-public import ComplexGeometry.Surface.Inoue.Family.FamilyFibre
+public import ComplexGeometry.Surface.Inoue.Family.FamilyFiber
 
 /-!
 # The positive Inoue family is a proper holomorphic submersion

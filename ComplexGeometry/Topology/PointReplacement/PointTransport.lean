@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Transport.ProductTransport
+public import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
 
 /-!
 # Transport of individual points in a local product
@@ -16,9 +16,9 @@ namespace ComplexGeometry
 variable {X B F : Type} [TopologicalSpace X] [TopologicalSpace B] [TopologicalSpace F]
   {p : C(X, B)} {U : Set B}
 
-theorem FibreProductChart.nonempty_pointTransport
-    (t : FibreProductChart p U F) (ho : IsOpen U) :
-    Nonempty (FibreTransport (fun b (e : Unit → X) ↦ p (e ()) = b) U) := by
+theorem FiberProductChart.nonempty_pointTransport
+    (t : FiberProductChart p U F) (ho : IsOpen U) :
+    Nonempty (FiberTransport (fun b (e : Unit → X) ↦ p (e ()) = b) U) := by
   obtain ⟨T⟩ := t.nonempty_transport ho F
   refine ⟨{ move := T.move, stay := ?_, continuousAt := ?_, preserve := ?_ }⟩
   · intro b hb e he w

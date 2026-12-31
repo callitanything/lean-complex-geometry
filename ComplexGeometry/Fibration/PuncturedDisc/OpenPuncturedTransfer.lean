@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
 
 /-!
-# Working on punctured neighbourhoods in an open subset
+# Working on punctured neighborhoods in an open subset
 -/
 
 @[expose] public noncomputable section
@@ -15,7 +15,7 @@ namespace ComplexGeometry
 
 variable {B : Type*} [TopologicalSpace B] {U : Opens B}
 
-/-- Transfer a punctured-neighbourhood calculation to the ambient base,
+/-- Transfer a punctured-neighborhood calculation to the ambient base,
 keeping a witness in the open set. -/
 theorem eventually_nhdsNE_open_val {b : U} {P : U → Prop} (h : ∀ᶠ u in 𝓝[≠] b, P u) :
     ∀ᶠ y in 𝓝[≠] b.val, ∃ u : U, u.val = y ∧ P u := by

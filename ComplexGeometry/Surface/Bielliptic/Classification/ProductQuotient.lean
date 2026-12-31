@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
 public import ComplexGeometry.Torus.Model
-public import ComplexGeometry.Surface.Bielliptic.Group.Fibre
+public import ComplexGeometry.Surface.Bielliptic.Group.Fiber
 public import ComplexGeometry.Surface.Bielliptic.Group.Realization
 public import ComplexGeometry.Analysis.Jacobian.ConjugateJacobian
 public import ComplexGeometry.Manifold.Canonical.Descent.JacobianOrder

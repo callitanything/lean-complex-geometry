@@ -1,5 +1,5 @@
 module
-public import ComplexGeometry.Fibration.BaseChange.LiftFiniteFibres
+public import ComplexGeometry.Fibration.BaseChange.LiftFiniteFibers
 public import ComplexGeometry.Topology.Covering.Components.FiniteCoverCompact
 
 /-! # Compactness of the matched lift covering -/
@@ -19,7 +19,7 @@ variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
   (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
   (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
-    localMultiplicity q i.val = fibreMultiplicity hp hs b)
+    localMultiplicity q i.val = fiberMultiplicity hp hs b)
 
 include hp hs hq hqclosed hqsurj hf hmatch in
 /-- The germ space of matched finite covers is compact over a compact connected base. -/
@@ -32,6 +32,6 @@ theorem compactSpace_holomorphicLiftSpace : CompactSpace (HolomorphicLiftSpace E
   let : PathConnectedSpace X := PathConnectedSpace.of_locallyPathConnectedSpace
   obtain ⟨hπ,hπsurj⟩ := holomorphicLiftBase_covering_of_matchedMultiplicity hp hs hq hqclosed hqsurj hf hmatch
   obtain ⟨y,_⟩ := hπsurj x
-  exact compactSpace_of_covering_finite_fibre hπ y
-    (finite_holomorphicLiftBase_fibre hp hs hq hqclosed hf hmatch (holomorphicLiftBase E p q y))
+  exact compactSpace_of_covering_finite_fiber hπ y
+    (finite_holomorphicLiftBase_fiber hp hs hq hqclosed hf hmatch (holomorphicLiftBase E p q y))
 end ComplexGeometry

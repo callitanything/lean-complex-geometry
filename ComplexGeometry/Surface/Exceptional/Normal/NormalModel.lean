@@ -16,15 +16,15 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 open PointBlowup ProjectiveGrowth
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (e : E ≃L[ℂ] ℂ × ℂ) {y : PointBlowup e (0 : E)}
 
-theorem plane_chart (x : E) : centredChart e (0 : E) x = e x := by
-  rw [centredChart_apply]
+theorem plane_chart (x : E) : centeredChart e (0 : E) x = e x := by
+  rw [centeredChart_apply]
   change e (x - (0 : E)) = e x
   rw [sub_zero]
 
@@ -69,6 +69,6 @@ theorem exceptional_mem_tube {ρ : ℝ} (hr : 0 < ρ) (x : RiemannSphere) :
   change ‖e (0 : E)‖ < ρ
   simpa using hr
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

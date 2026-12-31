@@ -1,13 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FibreFloor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberFloor
 import Mathlib.Tactic.FieldSimp
 
 /-!
 # Remaining multiplicities of a vertical divisor
 
 At a multiple clearing the local denominator, subtracting the whole
-fibres gives zero on precisely the components attaining the minimum.
+fibers gives zero on precisely the components attaining the minimum.
 -/
 
 @[expose] public section

@@ -19,7 +19,7 @@ open LineCocycle
 variable {D B : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
   [TopologicalSpace B] [ChartedSpace D B] {U : Set B} {b₀ : B}
 
-/-- Holomorphic motion of three points suffices. The neighbourhood works
+/-- Holomorphic motion of three points suffices. The neighborhood works
 simultaneously for all points of the sphere, including poles. -/
 theorem exists_local_fractionalLinear
     {f : B → RiemannSphere → RiemannSphere}

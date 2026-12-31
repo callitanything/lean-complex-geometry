@@ -26,14 +26,14 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
   (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
   [T2Space X] {F : κ → ℂ → X → X}
-  (hF : ∀ i, IsEntireFibreFlow p (verticalField hp hs R U hU e i)
+  (hF : ∀ i, IsEntireFiberFlow p (verticalField hp hs R U hU e i)
     (verticalFlowDomain hp R e i) (F i))
   (hc : ∀ c, IsConnected (p ⁻¹' {c})) {k : ℕ} (hk : 2 < k)
 
 include hF hk hc
 
 /-- The prescribed coefficient is an inverse power sum on each regular
-fibre. At a singular value the theorem gives the unique holomorphic
+fiber. At a singular value the theorem gives the unique holomorphic
 extension, with no lattice prescribed at that value. -/
 theorem existsUnique_periodSumSection :
     ∃! s : (R.power (-(k : ℤ))).sections, ∀ i, ∀ b ∈ verticalFlowDomain hp R e i,

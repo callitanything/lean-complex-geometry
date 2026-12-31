@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Curve.Point.Fibre
+public import ComplexGeometry.Curve.Point.Fiber
 public import ComplexGeometry.Curve.Point.Kernel
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 import Oka.LocalImage
@@ -9,7 +9,7 @@ import Oka.LocalImage
 # The short exact sequence for subtracting one point
 
 For a section cutting out a simple point, contraction gives the kernel
-of the sheaf map to the fibre. No compactness or connectedness is used.
+of the sheaf map to the fiber. No compactness or connectedness is used.
 -/
 
 @[expose] public noncomputable section
@@ -33,7 +33,7 @@ theorem IsPointSection.contractSection_comp_pointEvaluation :
   apply (K.pointEvaluation_eq_zero_iff b _).2
   exact (h.mem_range_contractSection_iff _).1 ⟨t, rfl⟩
 
-/-- The sequence of `Hom(L,K)`, `K` and the skyscraper of the fibre at `b`. -/
+/-- The sequence of `Hom(L,K)`, `K` and the skyscraper of the fiber at `b`. -/
 def IsPointSection.pointSequence (h : IsPointSection s b) (K : LineCocycle ℂ B κ) :
     ShortComplex (SheafOfModules.{0} (holomorphicStructureSheaf ℂ B)) :=
   ShortComplex.mk _ _ (h.contractSection_comp_pointEvaluation K)

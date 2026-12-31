@@ -35,13 +35,13 @@ include d h hr hz
 theorem exists_section_branch_differences (w : B → ℂ) :
     ∃ t : (K.pullback h.holomorphic).sections, ∀ b c, i b = i c →
       t.val b - t.val c = w b - w c := by
-  obtain ⟨t,ht⟩ := h.exists_section_mod_fibrePullback d hr K hz
+  obtain ⟨t,ht⟩ := h.exists_section_mod_fiberPullback d hr K hz
     (fun _ y ↦ constants ℂ y.val (w y.val))
   refine ⟨t,fun b c he ↦ ?_⟩
   obtain ⟨a,ha⟩ := ht (i c)
   have hv (y : ↥(i ⁻¹' {i c})) : t.val y.val - w y.val = value a := by
     have he' := congrArg value (ha y)
-    rw [map_sub,value_sectionGerm,value_fibrePullback] at he'
+    rw [map_sub,value_sectionGerm,value_fiberPullback] at he'
     exact he'
   have hb : t.val b - w b = value a := hv ⟨b,he⟩
   have hc : t.val c - w c = value a := hv ⟨c,rfl⟩

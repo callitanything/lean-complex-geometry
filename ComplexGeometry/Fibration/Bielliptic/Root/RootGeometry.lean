@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.Fibre.Pair
-public import ComplexGeometry.Surface.Fibration.Primitive.RootFibreFactorization
+public import ComplexGeometry.Fibration.Bielliptic.Fiber.Pair
+public import ComplexGeometry.Surface.Fibration.Primitive.RootFiberFactorization
 
 /-!
-# Bi-elliptic geometry on a root cover away from the centre
+# Bi-elliptic geometry on a root cover away from the center
 -/
 
 public section
@@ -24,16 +24,16 @@ variable {E F : Type*} {X B : Type}
   (e : E ≃ₗ[ℂ] F × ℂ) {p : X → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   [T2Space X] [T2Space B]
   {U : Opens B} {b : B} (hu : (U : Set B) ⊆ (chartAt ℂ b).source)
-  (D : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b (p x.val)))
+  (D : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b (p x.val)))
   {K : Submodule ℤ ℂ} [DiscreteTopology K] [IsZLattice ℝ K]
-  {f : fibreTube hp.continuous U → EllipticQuotient K}
+  {f : fiberTube hp.continuous U → EllipticQuotient K}
   (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f)
   (hd : ∀ x, p x ∈ U → p x ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
   (hF : ∀ a : B, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     letI := A.chartedSpace
     IsBiellipticSurface F ↥(p ⁻¹' {a}))
-  (hs : ∀ a : U, a.val ≠ b → Surjective (f ∘ fibreToTube hp a))
+  (hs : ∀ a : U, a.val ≠ b → Surjective (f ∘ fiberToTube hp a))
 
 omit [T2Space B] in
 include hf hu hd hF hs in

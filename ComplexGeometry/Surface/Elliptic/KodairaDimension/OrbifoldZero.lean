@@ -267,7 +267,7 @@ theorem roundedOrbifoldDegree_zero_iff_of_degree_zero (hm : ∀ m ∈ ms, 2 ≤ 
     roundedOrbifoldDegree b ms n = 0 ↔ ∀ m ∈ ms, m ∣ n := by
   simpa [hz] using roundedOrbifoldDegree_eq_iff b n hm
 
-/-- The total loss to rounding is at most the number of multiple fibres. -/
+/-- The total loss to rounding is at most the number of multiple fibers. -/
 theorem orbifoldDegree_mul_sub_length_le (b : ℕ) (ms : List ℕ) (n : ℕ) :
     n * orbifoldDegree b ms - ms.length ≤ (roundedOrbifoldDegree b ms n : ℚ) := by
   induction ms with

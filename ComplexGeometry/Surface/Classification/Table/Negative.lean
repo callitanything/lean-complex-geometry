@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.FiniteCentreCanonical
+public import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
 public import ComplexGeometry.Surface.AlgebraicDimension.Two.NegativeRecognition
 public import ComplexGeometry.Surface.Ruled.BaseBetti
 
@@ -44,7 +44,7 @@ def IsRuledSurface (g : ℕ) : Prop :=
   IsCompactComplexSurface E X ∧
     ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : X → B), curveGenus B = g ∧ IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p
+      (p : X → B), curveGenus B = g ∧ IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p
 
 variable {E X} [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]

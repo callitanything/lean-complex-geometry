@@ -34,7 +34,7 @@ theorem eulerChar_component :
   let := ComplexManifold.finiteCWType (component a) 𝓘(ℂ,E) (n := ∞) (by simp)
   have hc (x : X) : Nat.card {y : component a // componentBase a y = x} =
       canonicalOrder E X :=
-    (a.card_fibre_componentBase x).trans a.card_componentGroup_eq_canonicalOrder
+    (a.card_fiber_componentBase x).trans a.card_componentGroup_eq_canonicalOrder
   have hp : 0 < canonicalOrder E X := a.card_componentGroup_eq_canonicalOrder ▸
     Nat.card_pos (α := componentGroup a)
   have hf : ∀ x, Finite ↥(componentBase a ⁻¹' {x}) :=

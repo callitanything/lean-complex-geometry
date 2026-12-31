@@ -60,7 +60,7 @@ theorem IsHolomorphicVectorFieldAt.eventually_stationary (h : IsHolomorphicVecto
     obtain ⟨z,hz,he⟩ := hrep w
     rw [← he]
     have he₀ : coordinateVelocity V a (f a) = 0 :=
-      (coordinateVelocity_centre V a).trans ha
+      (coordinateVelocity_center V a).trans ha
     have he' := hg.mapsTo_chartBall (z := z) ht hxs hd₀
       (fun t ht' hi hder ↦ by
         have hu := dist_le_of_stationary_velocity (γ := fun u : ℝ ↦ f (γ (u * z)))

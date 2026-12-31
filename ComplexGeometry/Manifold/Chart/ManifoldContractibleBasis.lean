@@ -7,7 +7,7 @@ import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Normed.Module.Convex
 
 /-!
-# A basis of contractible neighbourhoods on a charted space
+# A basis of contractible neighborhoods on a charted space
 -/
 
 public section

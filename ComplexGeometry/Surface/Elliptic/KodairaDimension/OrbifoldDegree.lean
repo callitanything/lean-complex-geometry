@@ -11,7 +11,7 @@ import Mathlib.Tactic.NormNum
 # The degree calculation for elliptic fibrations
 
 For a base of genus g and a nonnegative holomorphic Euler characteristic χ,
-write b = χ + 2g. The multiple fibres contribute weights 1 - 1/m. These
+write b = χ + 2g. The multiple fibers contribute weights 1 - 1/m. These
 are the rational degree and the rounded degrees occurring in the canonical
 bundle formula. The following numerical results apply to arbitrary lists
 of multiplicities, including the empty list.

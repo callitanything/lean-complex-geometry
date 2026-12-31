@@ -22,7 +22,7 @@ structure LatticePrimitives (E X : Type) [NormedAddCommGroup E] [NormedSpace ℂ
     [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
     {J : Type} (L : Submodule ℤ (J → ℂ)) where
   domain : X → Opens X
-  centre : ∀ i, i ∈ domain i
+  center : ∀ i, i ∈ domain i
   lift : X → X → J → ℂ
   forms : J → holomorphicOneForms E X
   holomorphic : ∀ i j x, x ∈ domain i →
@@ -46,7 +46,7 @@ def periodMap (x : X) : AddAction.orbitRel.Quotient L (J → ℂ) :=
 
 theorem periodMap_eq {x i : X} (hi : x ∈ D.domain i) :
     D.periodMap x = translationProjection L (D.lift i x) :=
-  (translationProjection_eq_iff L).mpr (D.periods _ _ _ hi (D.centre x))
+  (translationProjection_eq_iff L).mpr (D.periods _ _ _ hi (D.center x))
 
 omit [Fintype J] in
 theorem continuousAt_lift {x i : X} (hi : x ∈ D.domain i) : ContinuousAt (D.lift i) x :=
@@ -58,8 +58,8 @@ theorem continuous_periodMap : Continuous D.periodMap := by
   rw [continuous_iff_continuousAt]
   intro x
   apply ((isCoveringMap_translationProjection L).continuous.continuousAt.comp
-    (D.continuousAt_lift (D.centre x))).congr_of_eventuallyEq
-  filter_upwards [(D.domain x).isOpen.mem_nhds (D.centre x)] with y hy
+    (D.continuousAt_lift (D.center x))).congr_of_eventuallyEq
+  filter_upwards [(D.domain x).isOpen.mem_nhds (D.center x)] with y hy
   exact D.periodMap_eq hy
 
 end LatticePrimitives

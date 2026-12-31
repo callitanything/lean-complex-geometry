@@ -38,7 +38,7 @@ theorem IsMinimalSurface.ruled_or_plane_of_not_isNefOnCurves (hm : IsMinimalSurf
     (hn : ¬ (canonicalLine E M).IsNefOnCurves d) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : M → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : M → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     Nonempty (M ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane) := by
   rcases rational_bundle_or_plane_or_obstruction hm hn with hr | hi | hq |
      ⟨J,hJ⟩ | ⟨L,s,hs,c,m,J,hJ⟩
@@ -52,7 +52,7 @@ theorem IsMinimalSurface.ruled_or_plane_of_algebraicDimension_two (hm : IsMinima
     (ha : algebraicDimension E M = 2) (hk : kodairaDimension E M = ⊥) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : M → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : M → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     Nonempty (M ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane) := by
   apply IsMinimalSurface.ruled_or_plane_of_not_isNefOnCurves (d:=hm.dimension) hm
   intro h

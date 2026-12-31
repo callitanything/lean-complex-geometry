@@ -13,11 +13,11 @@ namespace IndexInterop
 
 variable {X : Type} [TopologicalSpace X] {ι : Type*}
 
-local instance normOnFibre (Z : VectorBundleCore ℂ X ℂ ι) (x : X) :
+local instance normOnFiber (Z : VectorBundleCore ℂ X ℂ ι) (x : X) :
     NormedAddCommGroup (Z.Fiber x) :=
   inferInstanceAs (NormedAddCommGroup ℂ)
 
-local instance scalarsOnFibre (Z : VectorBundleCore ℂ X ℂ ι) (x : X) :
+local instance scalarsOnFiber (Z : VectorBundleCore ℂ X ℂ ι) (x : X) :
     NormedSpace ℂ (Z.Fiber x) :=
   inferInstanceAs (NormedSpace ℂ ℂ)
 

@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Fibration.RegularValue.RegularTrace
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.TubeHomeomorph
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
 public import ComplexGeometry.Fibration.LocalProduct.Ehresmann
 
 /-!
-# The homeomorphism type of a regular fibre
+# The homeomorphism type of a regular fiber
 
 Ehresmann's theorem is applied above a second countable chart.
 The analytic discriminant gives connectedness of the regular locus.
@@ -32,7 +32,7 @@ variable (hs : Surjective f)
 include hf hp hs
 
 /-- Local constancy of the homeomorphism type at an arbitrary regular value. -/
-theorem eventually_homeomorphic_fibre {b : B}
+theorem eventually_homeomorphic_fiber {b : B}
     (hb : ∀ x, f x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) f x)) :
     ∀ᶠ c in 𝓝 b, Nonempty (↥(f ⁻¹' {c}) ≃ₜ ↥(f ⁻¹' {b})) := by
   let := ChartedSpace.locallyCompactSpace F B
@@ -50,11 +50,11 @@ theorem eventually_homeomorphic_fibre {b : B}
     V.isOpen.isOpenMap_subtypeVal _ U.isOpen
   filter_upwards [ho.mem_nhds ⟨⟨b,hbV⟩,hbU,rfl⟩] with c hc
   obtain ⟨d,hd,rfl⟩ := hc
-  exact ⟨((tubeFibreHomeomorph hf.continuous d).trans
-    (fibreHomeomorphOfTubeProduct hq.continuous e he ⟨d,hd⟩)).trans
-      (tubeFibreHomeomorph hf.continuous ⟨b,hbV⟩).symm⟩
+  exact ⟨((tubeFiberHomeomorph hf.continuous d).trans
+    (fiberHomeomorphOfTubeProduct hq.continuous e he ⟨d,hd⟩)).trans
+      (tubeFiberHomeomorph hf.continuous ⟨b,hbV⟩).symm⟩
 
-theorem homeomorphic_regularFibres [PreconnectedSpace B] {b c : B}
+theorem homeomorphic_regularFibers [PreconnectedSpace B] {b c : B}
     (hb : ∀ x, f x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) f x))
     (hc : ∀ x, f x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) f x)) :
     Nonempty (↥(f ⁻¹' {b}) ≃ₜ ↥(f ⁻¹' {c})) := by
@@ -67,7 +67,7 @@ theorem homeomorphic_regularFibres [PreconnectedSpace B] {b c : B}
   have h : IsLocallyConstant P := by
     apply (IsLocallyConstant.iff_eventually_eq _).mpr
     intro y
-    have hy := eventually_homeomorphic_fibre hf hp hs
+    have hy := eventually_homeomorphic_fiber hf hp hs
       ((mem_regularValueLocus hf hp y.val).mp y.property)
     filter_upwards [continuous_subtypeVal.continuousAt.eventually hy] with z hz
     obtain ⟨g⟩ := hz

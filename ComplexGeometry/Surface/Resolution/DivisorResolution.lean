@@ -25,7 +25,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 
 include d
 
-/-- Resolve above a neighbourhood of any compact set. The composite
+/-- Resolve above a neighborhood of any compact set. The composite
 is proper and holomorphic by `IsStrictTransformSequence.isBlowdownSequence`.
 It is an isomorphism off the singular points of the support in that set. -/
 theorem exists_resolutionOn (hK : IsCompact K)

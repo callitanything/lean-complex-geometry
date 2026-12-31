@@ -74,7 +74,7 @@ theorem branches_of_delta_one (h : IsCurveNormalization E S i)
   obtain ⟨b,hb⟩ := h.exists_point hx
   let : Nonempty ↥(i ⁻¹' {x}) := ⟨⟨b,hb⟩⟩
   have hp : 0 < Nat.card ↥(i ⁻¹' {x}) := Nat.card_pos
-  have hb := h.card_fibre_le d ha x
+  have hb := h.card_fiber_le d ha x
   omega
 
 omit [ConnectedSpace B] [CompactSpace X] in
@@ -97,7 +97,7 @@ theorem node_of_unique_delta_one (h : IsCurveNormalization E S i)
         exact hy (hu y hs)
       have hs : Subsingleton (h.defect y) := finrank_zero_iff.mp hz
       intro u _
-      exact (subsingleton_fibreQuotient_iff h.holomorphic).mp hs u
+      exact (subsingleton_fiberQuotient_iff h.holomorphic).mp hs u
   let := (h.finite x).fintype
   let : Nontrivial ↥(i ⁻¹' {x}) := Fintype.one_lt_card_iff_nontrivial.mp (by
     rw [← Nat.card_eq_fintype_card]

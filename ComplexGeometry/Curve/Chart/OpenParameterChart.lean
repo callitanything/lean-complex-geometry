@@ -4,7 +4,7 @@ public import ComplexGeometry.Curve.Chart.CurveParameterChart
 public import ComplexGeometry.Manifold.Open.OpenRestriction
 
 /-!
-# Centred parameters on open subsets of curve charts
+# Centered parameters on open subsets of curve charts
 -/
 
 public section

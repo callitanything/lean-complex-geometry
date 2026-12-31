@@ -4,7 +4,7 @@ public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceImage
 public import ComplexGeometry.LineBundle.Root.Cover.ConnectedRootCover
 
 /-!
-# Images of the components of the lifted central fibre
+# Images of the components of the lifted central fiber
 -/
 
 public section

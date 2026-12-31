@@ -19,7 +19,7 @@ open LineCocycle PointBlowup Module
 universe u
 
 /-- Record the strict transform at each step and the multiplicities at
-the successive centres, in order starting on the original surface. -/
+the successive centers, in order starting on the original surface. -/
 inductive IsStrictTransformSequence {E : Type}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] :
     {X Y : Type} → [TopologicalSpace X] → [ChartedSpace E X] → [IsManifold 𝓘(ℂ,E) ∞ X] →

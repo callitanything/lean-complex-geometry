@@ -15,7 +15,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -26,11 +26,11 @@ open ProjectiveGrowth
 
 namespace Atlas.Arcs
 
-variable {T : Atlas P} {p q r : ↥T.centres} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
+variable {T : Atlas P} {p q r : ↥T.centers} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
 
-def output (S : T.Arcs) (p : ↥T.centres) (z t : ℂ) := S.sol.value p z t + T.node p z
+def output (S : T.Arcs) (p : ↥T.centers) (z t : ℂ) := S.sol.value p z t + T.node p z
 
-@[simp] theorem output_zero (S : T.Arcs) (p : ↥T.centres) (z : ℂ) :
+@[simp] theorem output_zero (S : T.Arcs) (p : ↥T.centers) (z : ℂ) :
     S.output p z 0 = T.node p z := by simp [output]
 
 theorem compatible_output [CompleteSpace E] (S : T.Arcs) (hp : z ∈ T.affineCover.U p)
@@ -104,6 +104,6 @@ end Radius
 
 end Atlas.Arcs
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

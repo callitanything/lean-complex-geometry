@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Group.Fibre
+public import ComplexGeometry.Surface.Kodaira.Group.Fiber
 
 /-!
 # The canonical character of a quotient of a primary Kodaira surface

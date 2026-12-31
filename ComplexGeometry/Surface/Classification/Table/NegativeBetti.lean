@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.Negative
-public import ComplexGeometry.Manifold.Modification.FiniteCentreHomology
+public import ComplexGeometry.Manifold.Modification.FiniteCenterHomology
 public import ComplexGeometry.Surface.ProjectivePlane.FirstHomology
 
 /-!

@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveBaseEdge
 public import ComplexGeometry.Sheaf.Coefficient.Map.InjectiveCoefficientSections
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 
 /-!
 # Growth of irregularity from a global section of the first direct image
@@ -40,7 +40,7 @@ theorem curveGenus_lt_irregularity_of_coefficient_section
   have hz (b : B) : IsAnalyticHypersurface E (p ⁻¹' {b}) := by
     obtain ⟨a,ha⟩ := exists_ne b
     obtain ⟨x,rfl⟩ := hs a
-    exact isAnalyticHypersurface_fibre hp ⟨x,ha⟩
+    exact isAnalyticHypersurface_fiber hp ⟨x,ha⟩
   have hi' := injective_coefficientFirstToHolomorphic hp c ht hz hc hi hr
   have hv : coefficientFirstToHolomorphic hp c s ≠ 0 := by
     rw [← map_zero (coefficientFirstToHolomorphic hp c)]

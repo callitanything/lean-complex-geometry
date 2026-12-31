@@ -42,7 +42,7 @@ theorem surjective_pencilMap (ht : t ≠ 0) (hn : ∀ c : ℂ, s ≠ c • t) :
     (contMDiff_pencilMap s t h).continuous.isProperMap (nonconstant_pencilMap s t h ht hn)
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M] [PreconnectedSpace M] in
-/-- The fibre at infinity also admits an equation whose companion does
+/-- The fiber at infinity also admits an equation whose companion does
 not vanish anywhere on it. -/
 theorem exists_pencil_member (ht : t ≠ 0) (hn : ∀ c : ℂ, s ≠ c • t) (b : RiemannSphere) :
     ∃ u v : L.sections, u ≠ 0 ∧ ∀ x, pencilMap s t h x = b → u.val x = 0 ∧ v.val x ≠ 0 := by

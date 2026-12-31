@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Trace.LocalFormCoefficient
-public import ComplexGeometry.Curve.Trace.FibreTraceCoefficient
+public import ComplexGeometry.Curve.Trace.FiberTraceCoefficient
 
 /-!
 # Finite trace sums for arbitrary fields of covectors
@@ -20,9 +20,9 @@ variable {D B : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold �
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {q : D → B} {b : B}
 
-namespace FibrePowerCharts
+namespace FiberPowerCharts
 
-variable (A : FibrePowerCharts q b) (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (f : D → ℂ)
+variable (A : FiberPowerCharts q b) (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (f : D → ℂ)
 
 include hq
 
@@ -42,8 +42,8 @@ open Polynomial
 
 variable [Fintype ↥(q ⁻¹' {b})] {A} {t : B}
 
-/-- This identity lives on regular fibres. Only the subsequent extension
-over the centre needs holomorphicity of the coefficients. -/
+/-- This identity lives on regular fibers. Only the subsequent extension
+over the center needs holomorphicity of the coefficients. -/
 theorem Covers.sum_formChartCoeff (h : A.Covers t) (hne : t ≠ b)
     (T : Finset D) (hT : ∀ x, x ∈ T ↔ q x = t) :
     ∑ i : ↥(q ⁻¹' {b}),
@@ -66,6 +66,6 @@ theorem Covers.sum_formChartCoeff (h : A.Covers t) (hne : t ≠ b)
   rw [h.map_root i (hr z hz), (A.chart i).right_inv hm] at hh
   exact hh
 
-end FibrePowerCharts
+end FiberPowerCharts
 
 end ComplexGeometry

@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Divisor.Reduced.ReducedRestrictionExact
 public import ComplexGeometry.Divisor.Structure.DivisorEuler
-public import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedFibreQuotient
+public import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedFiberQuotient
 
 /-!
 # Euler characteristic of a reduced divisor from a finite parametrization
@@ -42,13 +42,13 @@ variable {ι κ : Type*} {L : LineCocycle E M ι} {s : L.sections}
 variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
   [IsManifold 𝓘(ℂ,E) ∞ M] [IsManifold 𝓘(ℂ,F) ∞ B]
 variable [T2Space M] [CompactSpace M] (hp : IsProperMap i) (hf : ∀ y, (i ⁻¹' {y}).Finite)
-  {S : Set M} (hS : S.Finite) (ho : ∀ x ∉ S, Subsingleton (fibreQuotient hi x))
+  {S : Set M} (hS : S.Finite) (ho : ∀ x ∉ S, Subsingleton (fiberQuotient hi x))
 
 include hp hf hS ho
 
 theorem moduleEulerChar_pullbackQuotient :
     moduleEulerChar (K.pullbackQuotient hi) =
-      ∑ᶠ y, (finrank ℂ (fibreQuotient hi y) : ℤ) := by
+      ∑ᶠ y, (finrank ℂ (fiberQuotient hi y) : ℤ) := by
   have := (K.isCoherent_pullbackQuotient hi hp).finiteDimensional_cohomology 0
   let e := fun y ↦ K.pullbackQuotientStalkEquiv hi hp.isClosedMap (hf y)
   have hz : ∀ y ∉ S, Subsingleton (moduleStalk (K.pullbackQuotient hi) y) :=
@@ -66,7 +66,7 @@ include hr
 
 theorem moduleEulerChar_divisorModule_pullback :
     moduleEulerChar (divisorModule s K) = (K.pullback hi).holomorphicEulerChar -
-      ∑ᶠ y, (finrank ℂ (fibreQuotient hi y) : ℤ) := by
+      ∑ᶠ y, (finrank ℂ (fiberQuotient hi y) : ℤ) := by
   let D := hr.pullbackSequence hi K
   have ha : IsCoherent D.X₁ := isCoherent_divisorModule s K
   have hb : IsCoherent D.X₂ := (K.pullback hi).isCoherent_directImage hi hp
@@ -81,10 +81,10 @@ theorem moduleEulerChar_divisorModule_pullback :
 
 theorem arithmeticGenus_pullback :
     arithmeticGenus s = 1 - structureEulerChar F B +
-      ∑ᶠ y, (finrank ℂ (fibreQuotient hi y) : ℤ) := by
+      ∑ᶠ y, (finrank ℂ (fiberQuotient hi y) : ℤ) := by
   have he := hr.moduleEulerChar_divisorModule_pullback hi (trivial E M) hp hf hS ho
   change moduleEulerChar (divisorStructureModule s) =
-    structureEulerChar F B - ∑ᶠ y, (finrank ℂ (fibreQuotient hi y) : ℤ) at he
+    structureEulerChar F B - ∑ᶠ y, (finrank ℂ (fiberQuotient hi y) : ℤ) at he
   rw [arithmeticGenus,he]
   omega
 

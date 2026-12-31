@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.InverseImage.Restriction.RestrictionSmooth
 public import ComplexGeometry.Fibration.Sphere.Rank.PointSupport
 
 /-!
-# Detection of first holomorphic cohomology on a reduced regular fibre
+# Detection of first holomorphic cohomology on a reduced regular fiber
 -/
 
 public section
@@ -64,9 +64,9 @@ theorem exists_regular_holomorphicRestriction_ne_zero {x : holomorphicCohomology
     obtain ⟨y, hy⟩ := hsurj b
     exact ⟨⟨y, hy⟩, hc b (hd b hb)⟩
   apply hx
-  apply eq_zero_of_holomorphicCohomologyPullback_fibres e hp hK hd hconn x
+  apply eq_zero_of_holomorphicCohomologyPullback_fibers e hp hK hd hconn x
   intro c hck
-  let A := regularFibreAtlas e hp c (hd c hck)
+  let A := regularFiberAtlas e hp c (hd c hck)
   let : ChartedSpace F ↥(p ⁻¹' {c}) := A.chartedSpace
   change holomorphicCohomologyPullback A.contMDiff_val 1 x = 0
   rw [holomorphicCohomologyPullback_restriction A.contMDiff_val, hvan c (hd c hck), map_zero]

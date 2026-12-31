@@ -5,7 +5,7 @@ public import ComplexGeometry.Curve.Topology.CurveHomology
 public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
 
 /-!
-# The genus of a curve dominated with connected regular fibres
+# The genus of a curve dominated with connected regular fibers
 -/
 
 @[expose] public noncomputable section

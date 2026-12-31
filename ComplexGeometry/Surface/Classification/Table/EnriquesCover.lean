@@ -28,9 +28,9 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 
 /-- Each component is a double cover even when the original root
 has degree greater than two. -/
-theorem card_fibre_enriques (h : IsEnriquesSurface E X) (x : X) :
+theorem card_fiber_enriques (h : IsEnriquesSurface E X) (x : X) :
     Nat.card {y : component a // componentBase a y = x} = 2 :=
-  (a.card_fibre_componentBase x).trans (a.card_componentGroup_eq_canonicalOrder.trans h.2.2)
+  (a.card_fiber_componentBase x).trans (a.card_componentGroup_eq_canonicalOrder.trans h.2.2)
 
 /-- Only classification of the component is used. No value of either
 Euler characteristic is required. -/

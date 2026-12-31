@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.Residue.Trace.OpenResidueTrace
 public import ComplexGeometry.Fibration.Residue.Trace.ResidueTraceLift
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeProper
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
 
 /-!
@@ -32,25 +32,25 @@ variable {D : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(
 variable [T2Space D] (hcl : IsClosedMap (p ∘ j)) (hf : ∀ t, ((p ∘ j) ⁻¹' {t}).Finite)
 
 theorem residueTraceOn_restrict {U V : Opens B} (h : U ≤ V)
-    (η : (canonicalLine E M).sectionsOn (fibreTube hp.continuous V))
-    (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous V)) :
+    (η : (canonicalLine E M).sectionsOn (fiberTube hp.continuous V))
+    (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous V)) :
     residueTraceOn e hp s hj hz hdj hds hcl hf U
-      ((canonicalLine E M).restrictSections (show fibreTube hp.continuous U ≤
-        fibreTube hp.continuous V from fun _ hx ↦ h hx) η)
-      ((L.pullback hj).restrictSections (show fibreTube (hp.comp hj).continuous U ≤
-        fibreTube (hp.comp hj).continuous V from fun _ hy ↦ h hy) v) =
+      ((canonicalLine E M).restrictSections (show fiberTube hp.continuous U ≤
+        fiberTube hp.continuous V from fun _ hx ↦ h hx) η)
+      ((L.pullback hj).restrictSections (show fiberTube (hp.comp hj).continuous U ≤
+        fiberTube (hp.comp hj).continuous V from fun _ hy ↦ h hy) v) =
     (canonicalLine ℂ B).restrictSections h (residueTraceOn e hp s hj hz hdj hds hcl hf V η v) := by
   rw [residueTraceOn_apply, residueTraceOn_apply]
   erw [← differentialTraceOn_restrict (hp.comp hj) hcl hf h]
   apply congrArg
-  exact residueFormOn_restrict e s hj hz hdj hds (show fibreTube hp.continuous U ≤
-    fibreTube hp.continuous V from fun _ hx ↦ h hx) η v
+  exact residueFormOn_restrict e s hj hz hdj hds (show fiberTube hp.continuous U ≤
+    fiberTube hp.continuous V from fun _ hx ↦ h hx) η v
 
 theorem residueTraceOn_toOpen (U : Opens B) (η : (canonicalLine E M).sections)
     (v : (L.pullback hj).sections) :
     residueTraceOn e hp s hj hz hdj hds hcl hf U
-      ((canonicalLine E M).toOpen (fibreTube hp.continuous U) η)
-      ((L.pullback hj).toOpen (fibreTube (hp.comp hj).continuous U) v) =
+      ((canonicalLine E M).toOpen (fiberTube hp.continuous U) η)
+      ((L.pullback hj).toOpen (fiberTube (hp.comp hj).continuous U) v) =
     (canonicalLine ℂ B).toOpen U (residueTrace e hp s hj hz hdj hds hcl hf η v) := by
   rw [residueTraceOn_apply, residueTrace_apply, ← differentialTraceOn_toOpen]
   apply congrArg
@@ -60,19 +60,19 @@ variable [T2Space M] (hpr : IsProperMap p) (hjj : Injective j) (hs : ∀ x, s.va
 
 include hpr hjj hs in
 theorem residueTraceOn_pullback (U : Opens B)
-    (η : (canonicalLine E M).sectionsOn (fibreTube hp.continuous U))
-    (u : L.sectionsOn (fibreTube hp.continuous U)) :
+    (η : (canonicalLine E M).sectionsOn (fiberTube hp.continuous U))
+    (u : L.sectionsOn (fiberTube hp.continuous U)) :
     residueTraceOn e hp s hj hz hdj hds hcl hf U η
-      (L.pullbackOn hj (fibreTube hp.continuous U) u) = 0 := by
+      (L.pullbackOn hj (fiberTube hp.continuous U) u) = 0 := by
   apply (canonicalOpenEquiv ℂ U).injective
   rw [map_zero]
   exact residueTrace_pullback e (contMDiff_tubeProjection hp U)
-    (L.toOpen (fibreTube hp.continuous U) s)
-    (contMDiff_tubeProjection hj (fibreTube hp.continuous U)) (fun y ↦ hz y.val)
+    (L.toOpen (fiberTube hp.continuous U) s)
+    (contMDiff_tubeProjection hj (fiberTube hp.continuous U)) (fun y ↦ hz y.val)
     (injective_mfderiv_tubeProjection hj hdj _)
     (surjective_sectionDifferential_tubeProjection s hj hds _)
     (isClosedMap_tubeProjection_of_finite (hp.comp hj).continuous hcl hf U)
-    (finite_fibre_tubeProjection (hp.comp hj).continuous hf U)
+    (finite_fiber_tubeProjection (hp.comp hj).continuous hf U)
     (isProperMap_tubeProjection hp.continuous hpr U)
     (injective_tubeProjection_of_injective hj hjj _)
     (mem_range_tubeProjection_of_section s hj hs _) (canonicalOpenEquiv E _ η) u

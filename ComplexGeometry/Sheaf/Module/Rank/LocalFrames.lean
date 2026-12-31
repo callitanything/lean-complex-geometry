@@ -18,7 +18,7 @@ namespace ComplexGeometry.HolomorphicModule
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {X : Type} [TopologicalSpace X] [ChartedSpace E X]
 
-/-- Every point has a neighbourhood with a basis of `r` local sections. -/
+/-- Every point has a neighborhood with a basis of `r` local sections. -/
 def HasLocalFrames (N : SheafOfModules.{0} (holomorphicStructureSheaf E X)) (r : ℕ) : Prop :=
   ∀ x : X, ∃ U : Opens X, x ∈ U ∧ ∃ s : Fin r → onOpen N U, IsFreeTuple s
 

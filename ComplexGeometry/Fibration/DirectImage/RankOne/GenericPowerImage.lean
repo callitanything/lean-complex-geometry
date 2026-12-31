@@ -2,11 +2,11 @@ module
 
 public import ComplexGeometry.Fibration.Evaluation.Ratio.Divisor
 public import ComplexGeometry.Fibration.Evaluation.Power.DirectImage
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 import ComplexGeometry.Manifold.Chart.ChartCovers
 
 /-!
-# All powers from triviality on general connected fibres
+# All powers from triviality on general connected fibers
 
 One base line and one rational divisor with coefficients in the
 half-open unit interval work simultaneously in all degrees.
@@ -32,13 +32,13 @@ variable {E F ι : Type*} {M B : Type}
   {L : LineCocycle E M ι} (hpr : IsProperMap p)
   [T2Space M] [T2Space B] [PreconnectedSpace M] [Nontrivial B]
   (ht : ∀ᶠ b in Filter.codiscrete B, ∃ hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      IsConnected (p ⁻¹' {b}) ∧ L.IsTrivialOnRegularFibre e hp b hd)
+      IsConnected (p ⁻¹' {b}) ∧ L.IsTrivialOnRegularFiber e hp b hd)
 
 include hpr ht in
 theorem exists_roundedLine_of_trivial_restriction [SigmaCompactSpace B] :
     ∃ (A : LineCocycle ℂ B B) (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
       (Q : Function.locallyFinsupp B ℚ),
-        (∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
+        (∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
         (∀ b, 0 ≤ Q b ∧ Q b < 1) ∧
         (∀ b, HasVerticalOrderAt hp (evaluationHom hp φ.hom) b 0) ∧
         ∀ k : ℕ, Nonempty ((roundedLine A Q k).moduleSheaf ≅
@@ -54,14 +54,14 @@ theorem exists_roundedLine_of_trivial_restriction [SigmaCompactSpace B] :
   have hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}) := by
     intro b _
-    exact (isConnected_fibre_of_codiscrete hpr ho hcod b).isPreconnected
+    exact (isConnected_fiber_of_codiscrete hpr ho hcod b).isPreconnected
   obtain ⟨A, φ, Q, hQ, huniq⟩ := exists_directImageLine_with_ratios e hp hpr ht
   refine ⟨A, φ, Q, hQ, ?_, ?_, ?_⟩
   · intro b
-    exact ⟨(hQ b).nonneg, fibreRatio_lt_one_of_evaluation hp ho hs hpr.isClosedMap φ (hQ b)⟩
+    exact ⟨(hQ b).nonneg, fiberRatio_lt_one_of_evaluation hp ho hs hpr.isClosedMap φ (hQ b)⟩
   · intro b
     exact ((hQ b).order_zero_iff ho hpr.isClosedMap hs).mpr
-      (fibreRatio_lt_one_of_evaluation hp ho hs hpr.isClosedMap φ (hQ b))
+      (fiberRatio_lt_one_of_evaluation hp ho hs hpr.isClosedMap φ (hQ b))
   · intro k
     exact ⟨⟨evaluationPowerImageIso e hp ho hs hpr hconn φ hQ k⟩,
       finrank_power_of_evaluation e hp ho hs hpr hconn φ hQ k⟩

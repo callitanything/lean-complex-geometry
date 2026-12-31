@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.DirectImageResolution
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
-# A local exactness criterion allowing the base neighbourhood to shrink
+# A local exactness criterion allowing the base neighborhood to shrink
 -/
 
 @[expose] public noncomputable section
@@ -29,12 +29,12 @@ variable (J : InjectiveResolution A)
 /-- A closed section over a tube becomes a boundary over a smaller tube.
 The smaller open may depend on the section as well as the point. -/
 def LocallyExactOnTubes (n : ℕ) : Prop :=
-  ∀ (U : Opens N) (x : Sec (term J (n+1)) (fibreTube hp.continuous U)),
+  ∀ (U : Opens N) (x : Sec (term J (n+1)) (fiberTube hp.continuous U)),
     action (d J (n+1)) _ x = 0 → ∀ z ∈ U,
       ∃ (V : Opens N) (i : V ≤ U), z ∈ V ∧
-        ∃ y : Sec (term J n) (fibreTube hp.continuous V),
-          action (d J n) _ y = rst _ (show fibreTube hp.continuous V ≤
-            fibreTube hp.continuous U from fun _ h ↦ i h) x
+        ∃ y : Sec (term J n) (fiberTube hp.continuous V),
+          action (d J n) _ y = rst _ (show fiberTube hp.continuous V ≤
+            fiberTube hp.continuous U from fun _ h ↦ i h) x
 
 theorem isZero_higherDirectImage_iff (n : ℕ) :
     IsZero (higherDirectImage hp A (n+1)) ↔ LocallyExactOnTubes hp J n := by
@@ -47,10 +47,10 @@ theorem isZero_higherDirectImage_iff (n : ℕ) :
       rw [h0.eq_of_tgt (Cech.π σ J (n+1)) 0]
       rfl
     obtain ⟨V,i,hv,a,ha⟩ := (Cech.quotient_zero σ _).mp hπ z hzu
-    let y : Sec (term J n) (fibreTube hp.continuous V) := a
+    let y : Sec (term J n) (fiberTube hp.continuous V) := a
     refine ⟨V,i,hv,y,?_⟩
-    let j : fibreTube hp.continuous V ≤ fibreTube hp.continuous U := fun _ h ↦ i h
-    have hy : action (proj J n) (fibreTube hp.continuous V) y = rst _ j t := ha
+    let j : fiberTube hp.continuous V ≤ fiberTube hp.continuous U := fun _ h ↦ i h
+    have hy : action (proj J n) (fiberTube hp.continuous V) y = rst _ j t := ha
     rw [← proj_inc,← action_comp,hy,action_res,ht]
   · intro h
     apply IsZero.of_iso _ (Cech.iso σ J (n+1))
@@ -60,12 +60,12 @@ theorem isZero_higherDirectImage_iff (n : ℕ) :
     ext U t
     apply (Cech.quotient_zero σ (D := unop U) t).mpr
     intro z hzu
-    let b : Sec (syz J (n+1)) (fibreTube hp.continuous (unop U)) := upstairs σ _ (unop U) t
+    let b : Sec (syz J (n+1)) (fiberTube hp.continuous (unop U)) := upstairs σ _ (unop U) t
     obtain ⟨V,i,hv,y,hy⟩ := h (unop U) (action (inc J (n+1)) _ b)
       (action_null (inc_d J (n+1)) b) z hzu
     refine ⟨V,i,hv,y,?_⟩
-    let j : fibreTube hp.continuous V ≤ fibreTube hp.continuous (unop U) := fun _ h ↦ i h
-    change action (proj J n) (fibreTube hp.continuous V) y = rst _ j b
+    let j : fiberTube hp.continuous V ≤ fiberTube hp.continuous (unop U) := fun _ h ↦ i h
+    change action (proj J n) (fiberTube hp.continuous V) y = rst _ j b
     apply Cech.inj (inc_mono J (n+1)) _
     rw [action_comp,proj_inc,hy,action_res]
 

@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.RegularValue.IsolatedCriticalDisc
 public import ComplexGeometry.Fibration.Tube.Integral.TubeAnyRestriction
 
 /-!
-# Small tubes detected on any fibre
+# Small tubes detected on any fiber
 -/
 
 public section

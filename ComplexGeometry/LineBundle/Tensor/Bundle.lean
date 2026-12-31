@@ -31,7 +31,7 @@ local notation "U" => VectorBundleCore.Fiber (bundleCore (tensor L K))
 local notation "P" => ProjectiveTensor ℂ ℂ ℂ
 local notation "T" => fun x : M ↦ V x ⊗[ℂ] W x
 
-/-- Canonical identification on each fibre. -/
+/-- Canonical identification on each fiber. -/
 def tensorBundleEquiv (x : M) : U x ≃L[ℂ] V x ⊗[ℂ] W x :=
   letI : IsModuleTopology ℂ (U x) := inferInstanceAs (IsModuleTopology ℂ ℂ)
   let e : U x ≃ₗ[ℂ] V x ⊗[ℂ] W x := (TensorProduct.lid ℂ ℂ).symm

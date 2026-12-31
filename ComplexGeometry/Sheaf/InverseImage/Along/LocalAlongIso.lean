@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExtension
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
 
 /-!
-# A local isomorphism on a neighbourhood induces one on the inverse image
+# A local isomorphism on a neighborhood induces one on the inverse image
 -/
 
 public section

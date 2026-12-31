@@ -53,7 +53,7 @@ theorem PointBlowup.isPointBlowdown (e : E ≃L[ℂ] ℂ × ℂ) (a : Y) :
 theorem Contraction.isPointBlowdown [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X]
     {e : E ≃L[ℂ] ℂ × ℂ} {i : RiemannSphere → X} (D : Contraction e i) :
     IsPointBlowdown E D.project :=
-  ⟨e,D.centre,D.blowupEquiv,D.blowdown_blowupEquiv⟩
+  ⟨e,D.center,D.blowupEquiv,D.blowdown_blowupEquiv⟩
 
 variable [IsManifold 𝓘(ℂ,E) ∞ Y]
 

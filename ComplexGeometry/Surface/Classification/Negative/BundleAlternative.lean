@@ -35,7 +35,7 @@ include hm in
 theorem ruled_or_rank_one (hn : ¬ (canonicalLine E M).IsNefOnCurves d) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : M → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : M → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     (0 < canonicalSquare M d ∧
     (∀ ⦃S : Set M⦄ (C : IsAnalyticHypersurface E S),
       IsIrreducibleAnalyticSubset E S →

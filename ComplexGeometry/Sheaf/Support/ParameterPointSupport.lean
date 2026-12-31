@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Module.Rank.IndependentSection
 public import ComplexGeometry.Manifold.Germ.ParameterCancellation
 public import ComplexGeometry.Sheaf.Stalk.StalkExact
 public import ComplexGeometry.Sheaf.Support.PointSupport
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Eliminating sections supported at a point using parameter cancellation

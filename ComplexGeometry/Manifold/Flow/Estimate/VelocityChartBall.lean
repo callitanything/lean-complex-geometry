@@ -28,7 +28,7 @@ theorem coordinateVelocity_chart {x : X} (hx : x ∈ (chartAt E a).source) :
   rw [coordinateVelocity,comp_apply,(chartAt E a).left_inv hx]
 
 @[simp]
-theorem coordinateVelocity_centre (V : X → E) (a : X) :
+theorem coordinateVelocity_center (V : X → E) (a : X) :
     coordinateVelocity V a (chartAt E a a) = V a := by
   rw [coordinateVelocity_chart (mem_chart_source _ _),chartVelocity_self]
 

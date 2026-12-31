@@ -6,7 +6,7 @@ public import ComplexGeometry.Manifold.Function.PowerDecomposition
 /-!
 # Synthesis of sections on a cover with coefficients in a pulled-back line bundle
 
-The sum is computed in the chosen fibre coordinate of the line bundle.
+The sum is computed in the chosen fiber coordinate of the line bundle.
 The Jacobian appears for the canonical powers, and the pullback of the
 other line bundle simply uses the chosen coordinate downstairs.
 -/

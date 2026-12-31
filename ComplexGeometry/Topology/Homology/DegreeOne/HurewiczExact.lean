@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Exact.VerticalLoop
+public import ComplexGeometry.Topology.FiberBundle.Exact.VerticalLoop
 public import Mathlib.Algebra.Exact.Basic
 
 /-!

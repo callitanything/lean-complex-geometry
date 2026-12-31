@@ -10,7 +10,7 @@ import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
 
 The two products have the same factors with possibly different exponents.
 Nearby the factors remain reduced and relatively prime, even when
-irreducibility changes. The indexing set is fixed across the neighbourhood.
+irreducibility changes. The indexing set is fixed across the neighborhood.
 -/
 
 public section
@@ -63,7 +63,7 @@ theorem ReducedEquationsAt.eventually_of_prime (h : ReducedEquationsAt f g s m a
   obtain ⟨hi, hj, hh⟩ := hsepy i j hij
   exact hh
 
-/-- A single finite list of equations works on a neighbourhood of the centre. -/
+/-- A single finite list of equations works on a neighborhood of the center. -/
 theorem exists_reducedEquationsAt (hf : AnalyticAt ℂ f x) (hg : AnalyticAt ℂ g x)
     (hn : ¬ f =ᶠ[𝓝 x] 0) (hs : ∀ᶠ y in 𝓝 x, g y = 0 → f y = 0) :
     ∃ (n : ℕ) (s : Fin n → E → ℂ) (m a : Fin n → ℕ)

@@ -1,11 +1,11 @@
 module
-public import ComplexGeometry.Fibration.BaseChange.MatchedFibreCover
+public import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
 public import ComplexGeometry.Fibration.BaseChange.PowerBranchRegular
-public import ComplexGeometry.Surface.Elliptic.Period.LocalRegularFibrePower
+public import ComplexGeometry.Surface.Elliptic.Period.LocalRegularFiberPower
 public import ComplexGeometry.Manifold.Covering.Lift.LiftValueSubmersion
 public import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
 
-/-! # Submersive lift evaluation over smooth fibre supports -/
+/-! # Submersive lift evaluation over smooth fiber supports -/
 
 public noncomputable section
 open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
@@ -22,14 +22,14 @@ variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q)
   (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
   (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
-    localMultiplicity q i.val = fibreMultiplicity hp hs b)
+    localMultiplicity q i.val = fiberMultiplicity hp hs b)
   (hπ : IsCoveringMap (holomorphicLiftBase E p q))
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (hc : ∀ b, IsConnected (p ⁻¹' {b}))
   (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
 
 include hp hs hq hqclosed hf hmatch e hc hsm in
-/-- With smooth connected fibre supports, evaluation of the lift covering is submersive. -/
-theorem holomorphicLiftValue_submersive_of_smoothFibres :
+/-- With smooth connected fiber supports, evaluation of the lift covering is submersive. -/
+theorem holomorphicLiftValue_submersive_of_smoothFibers :
     letI : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
     letI : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) :=
       isManifold_liftAtlas hπ.isLocalHomeomorph
@@ -45,7 +45,7 @@ theorem holomorphicLiftValue_submersive_of_smoothFibres :
       exact hz.1
     · intro hz
       exact ((hsm (p x)).slice z hz).mem_hypersurfaceRegularLocus e hz
-  obtain ⟨g,hg,hg0,hgd,hnon,hpow⟩ := primitiveFibre_local_regular_power hp hs (p x) rfl e (hc (p x)) hr
+  obtain ⟨g,hg,hg0,hgd,hnon,hpow⟩ := primitiveFiber_local_regular_power hp hs (p x) rfl e (hc (p x)) hr
   obtain ⟨U,hx,hpre,b,m,A,H,hcoord⟩ := exists_powerData_of_local_power hp hs hq hqclosed hf hmatch x g hg hpow
   let xu : U := ⟨x,hx⟩
   have hcoordEq : H.coordinate = g ∘ (Subtype.val : U → X) := funext hcoord

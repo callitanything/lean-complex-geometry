@@ -8,7 +8,7 @@ public import ComplexGeometry.LineBundle.Tensor.Local
 # Change of base for the roots of a line bundle
 
 Use the holomorphic root construction on the source as the ordinary
-topological fibre product. The new projection to the original root
+topological fiber product. The new projection to the original root
 space is holomorphic even if the model dimensions differ.
 -/
 

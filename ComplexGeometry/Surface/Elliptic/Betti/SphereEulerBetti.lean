@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Betti.SphereTubeBetti
-public import ComplexGeometry.Surface.Elliptic.Betti.FibreComplement
+public import ComplexGeometry.Surface.Elliptic.Betti.FiberComplement
 public import ComplexGeometry.Manifold.Topology.CompactHomology
 
 /-!
@@ -28,7 +28,7 @@ include f ha hχ
 
 /-- Compare the complement count by meridians with that by invariant
 periods. Include one extra point so that the base open is punctured
-even in the absence of multiple fibres. -/
+even in the absence of multiple fibers. -/
 theorem firstBettiNumber_of_sphere_euler_zero (hm : IsRelativelyMinimal E p) :
     firstBettiNumber X = 1 := by
   let c := Classical.choice f.nonempty
@@ -38,7 +38,7 @@ theorem firstBettiNumber_of_sphere_euler_zero (hm : IsRelativelyMinimal E p) :
   have hd (x : X) (h : p x ∉ S) : Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) :=
     by_contra fun hx ↦ h (Set.mem_insert_of_mem c ⟨x,hx,rfl⟩)
   have hb := (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
-  have h₁ := f.firstBettiNumber_delete_fibres hb ha hχ hm hs
+  have h₁ := f.firstBettiNumber_delete_fibers hb ha hχ hm hs
   have hF : firstBettiNumber X = (Module.finrank ℚ (RationalCohomology X 1) : ℕ∞) :=
     bettiNumber_eq_finrank_rationalCohomology_compact E X 1
   have hfin : firstBettiNumber ↥(p ⁻¹' Sᶜ) ≠ ⊤ := by

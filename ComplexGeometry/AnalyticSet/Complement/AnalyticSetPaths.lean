@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Analysis.Hypersurface.Path.ZeroSetPaths
-public import ComplexGeometry.Fibration.Connected.FibreTrace
+public import ComplexGeometry.Fibration.Connected.FiberTrace
 public import ComplexGeometry.AnalyticSet.Basic
 
 /-!
-# Local path connectivity of analytic sets, including singular fibres
+# Local path connectivity of analytic sets, including singular fibers
 -/
 
 public section
@@ -78,11 +78,11 @@ theorem IsAnalyticComplement.locallyPathConnectedSpace_compl {U : Opens X}
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ, E) ∞ X] [IsManifold 𝓘(ℂ) ∞ B] {p : X → B}
 
-theorem locallyPathConnectedSpace_fibre_curve
+theorem locallyPathConnectedSpace_fiber_curve
     (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p) (b : B) :
     LocallyPathConnectedSpace (p ⁻¹' {b}) := by
   apply locallyPathConnectedSpace_of_analytic_equations (E := E) (F := ℂ)
   rintro x (rfl : p x = b)
-  exact exists_analytic_fibre_equation hp x
+  exact exists_analytic_fiber_equation hp x
 
 end ComplexGeometry

@@ -39,7 +39,7 @@ theorem isAnalyticSubset_compl_regularValueLocus :
   exact (isAnalyticSubset_criticalPoints hf).image hf hp
 
 theorem isAnalyticSubset_compl_regularTube :
-    IsAnalyticSubset E ((fibreTube hf.continuous (regularValueLocus hf hp) : Set X)ᶜ : Set X) :=
+    IsAnalyticSubset E ((fiberTube hf.continuous (regularValueLocus hf hp) : Set X)ᶜ : Set X) :=
   (isAnalyticSubset_compl_regularValueLocus hf hp).preimage hf
 
 variable [PreconnectedSpace X] (hs : Surjective f)
@@ -54,18 +54,18 @@ theorem hasConnectedTrace_regularValueLocus [Nonempty B] :
 
 omit [PreconnectedSpace X] [T2Space X] in
 theorem nonempty_regularTube [Nonempty B] :
-    (fibreTube hf.continuous (regularValueLocus hf hp) : Set X).Nonempty := by
+    (fiberTube hf.continuous (regularValueLocus hf hp) : Set X).Nonempty := by
   obtain ⟨b,hb⟩ := (dense_regularValueLocus hf hp).nonempty
   obtain ⟨x,rfl⟩ := hs b
   exact ⟨x,hb⟩
 
 theorem dense_regularTube [Nonempty B] :
-    Dense (fibreTube hf.continuous (regularValueLocus hf hp) : Set X) :=
+    Dense (fiberTube hf.continuous (regularValueLocus hf hp) : Set X) :=
   (isAnalyticSubset_compl_regularTube hf hp).isAnalyticComplement.dense
     (nonempty_regularTube hf hp hs)
 
 theorem pathConnectedSpace_regularTube [Nonempty B] :
-    PathConnectedSpace (fibreTube hf.continuous (regularValueLocus hf hp)) :=
+    PathConnectedSpace (fiberTube hf.continuous (regularValueLocus hf hp)) :=
   (isAnalyticSubset_compl_regularTube hf hp).isAnalyticComplement.pathConnected
     (nonempty_regularTube hf hp hs)
 

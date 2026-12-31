@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
-# Cancelling a rational cohomology isomorphism on the source
+# Canceling a rational cohomology isomorphism on the source
 -/
 
 public section

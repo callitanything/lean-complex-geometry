@@ -4,7 +4,7 @@ public import ComplexGeometry.Analysis.Gluing.Charts.ParametricCharts
 public import ComplexGeometry.Analysis.Cauchy.ParameterDivision
 
 /-!
-# Equations for differences of sections on nearby fibres
+# Equations for differences of sections on nearby fibers
 
 Differencing the coefficients at fixed vertical coordinates introduces
 one extra term on an overlap. It is the parameter derivative of a

@@ -7,7 +7,7 @@ public import ComplexGeometry.Manifold.Derivative.LocalInverse
 # Slices in holomorphic coordinates
 
 The embedding condition excludes other sheets of an immersion from
-a neighbourhood of the chosen image point.
+a neighborhood of the chosen image point.
 -/
 
 @[expose] public noncomputable section
@@ -17,7 +17,7 @@ open scoped ContDiff Manifold Topology
 
 namespace ComplexGeometry
 
-/-- A neighbourhood of a point where a set is the horizontal slice. -/
+/-- A neighborhood of a point where a set is the horizontal slice. -/
 def IsHolomorphicSliceAt (F D E : Type*)
     [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup D] [NormedSpace ℂ D]
     [NormedAddCommGroup E] [NormedSpace ℂ E]

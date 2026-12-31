@@ -22,7 +22,7 @@ variable {E M ι κ ν : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M]
   (L : LineCocycle E M ι) (K : LineCocycle E M κ)
 
-/-- The line of fibrewise linear maps from the first bundle to the second. -/
+/-- The line of fiberwise linear maps from the first bundle to the second. -/
 abbrev homLine : LineCocycle E M (ι × κ) := (L.power (-1)).tensor K
 
 /-- Holomorphic maps of the two lines over the identity. -/

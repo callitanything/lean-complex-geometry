@@ -46,13 +46,13 @@ theorem moduleFinite_firstHomology_of_plane :
   let : PathConnectedSpace V := C.pathConnectedSpace
   have hreg (x : M) (hx : p x ∈ V) : Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x) :=
     hd x ((hv (p x)).mp hx)
-  let : Module.Finite ℤ (FirstHomology (fibreTube hp.continuous V)) :=
+  let : Module.Finite ℤ (FirstHomology (fiberTube hp.continuous V)) :=
     moduleFinite_firstHomology_regularTube hp hpr hs hreg a (hc c hcb)
   have hdisc : IsDiscrete (V : Set B)ᶜ := by
     change IsDiscrete ({b}ᶜ : Set B)ᶜ
     simpa using (Set.finite_singleton b).isDiscrete
   obtain ⟨x, hx⟩ := hs c
-  have hn : (fibreTube hp.continuous V : Set M).Nonempty := by
+  have hn : (fiberTube hp.continuous V : Set M).Nonempty := by
     refine ⟨x, ?_⟩
     change p x ∈ V
     rw [hx]

@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Inoue.Period.TubePeriod
 
 /-!
-# The first Betti number for Inoue fibres off a closed discrete subset
+# The first Betti number for Inoue fibers off a closed discrete subset
 -/
 
 public section
@@ -21,10 +21,10 @@ variable {E F : Type*} {M B : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ F] [FiniteDimensional ℂ E]
   [IsManifold 𝓘(ℂ,E) ∞ M] [IsManifold 𝓘(ℂ) ∞ B] {π : M → B}
   {e : E ≃ₗ[ℂ] F × ℂ} {hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ π}
-  {V : Opens B} (h : HasInoueFibresOn e hp V)
+  {V : Opens B} (h : HasInoueFibersOn e hp V)
   (hd : IsDiscrete (V : Set B)ᶜ) (hn : (V : Set B).Nonempty)
 
-namespace HasInoueFibresOn
+namespace HasInoueFibersOn
 
 include h hd hn
 
@@ -33,7 +33,7 @@ theorem surjective_firstHomology_map [PreconnectedSpace B] :
     Surjective (FirstHomology.map (⟨π,hp.continuous⟩ : C(M,B))) := by
   let := ChartedSpace.locallyPathConnectedSpace E M
   have hid : IsAnalyticComplement ℂ ℂ V :=
-    isAnalyticComplement_fibreTube (f := id) (E := ℂ) contMDiff_id hd
+    isAnalyticComplement_fiberTube (f := id) (E := ℂ) contMDiff_id hd
   exact surjective_firstHomology_map_of_open_tube hp.continuous hid hn
     (isOpenMap_of_surjective_mfderiv e (contMDiff_tubeProjection hp V) h.submersion)
     h.tube.surjective (fun b ↦ (h.tube.isConnected b).isPreconnected)
@@ -45,8 +45,8 @@ theorem firstBettiNumber_add_one_le [PreconnectedSpace M] [PreconnectedSpace B] 
   obtain ⟨b,hb⟩ := hn
   obtain ⟨a,ha⟩ := hL b hb
   exact firstBettiNumber_add_one_le_of_character hs
-    (L := L) (FirstHomology.map_fibre (⟨π,hp.continuous⟩ : C(M,B)) (b := b) a) ha.ne'
+    (L := L) (FirstHomology.map_fiber (⟨π,hp.continuous⟩ : C(M,B)) (b := b) a) ha.ne'
 
-end HasInoueFibresOn
+end HasInoueFibersOn
 
 end ComplexGeometry

@@ -35,7 +35,7 @@ include h
 theorem bundle_of_trivial (hc : h.baseCharacter t = 1) : HasEllipticBundle E Y := by
   have ht := h.translatesBase_of_trivial t hc
   obtain ⟨_, _⟩ := h.horizontalPeriods_lattice t ht
-  obtain ⟨_, _⟩ := h.fibrePeriods_lattice t ht
+  obtain ⟨_, _⟩ := h.fiberPeriods_lattice t ht
   have hE := h.primary.1.dimension
   have : FiniteDimensional ℂ E := .of_finrank_pos (by rw [hE]; decide)
   obtain ⟨e⟩ : Nonempty (E ≃ₗ[ℂ] ℂ × ℂ) :=
@@ -43,10 +43,10 @@ theorem bundle_of_trivial (hc : h.baseCharacter t = 1) : HasEllipticBundle E Y :
   let j := e.toContinuousLinearEquiv
   have hq := h.quotient t
   apply hasEllipticBundle_of_sheared_periods (horizontalPeriods (π ∘ t.proj))
-    (fibrePeriods (π ∘ t.proj)) hq.surjective j _ (ht.sub_mem_horizontalPeriods hq)
+    (fiberPeriods (π ∘ t.proj)) hq.surjective j _ (ht.sub_mem_horizontalPeriods hq)
     (fun _ hv ↦ hv) (ht.vertical_eq_iff hq)
   intro u
-  obtain ⟨b, hb⟩ := t.exists_shear_near_fibre j u
+  obtain ⟨b, hb⟩ := t.exists_shear_near_fiber j u
   refine ⟨b, ?_⟩
   filter_upwards [hb] with z hz
   intro w

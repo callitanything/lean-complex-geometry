@@ -32,7 +32,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
-  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp u b (q b))
+  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp u b (q b))
   {ν : Type*} (A : LineCocycle ℂ B ν)
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   [CompactSpace B] [ConnectedSpace B]

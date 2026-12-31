@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
-public import ComplexGeometry.Fibration.Connected.FibreTrace
+public import ComplexGeometry.Fibration.Connected.FiberTrace
 public import ComplexGeometry.Surface.Inoue.Upper.Period.PeriodComparison
 
 /-!
-# Log-height periods across singular fibres
+# Log-height periods across singular fibers
 
 No stratification of the discriminant or of its inverse image is needed.
 The positivity conclusion concerns the original level sets in the ambient
@@ -38,7 +38,7 @@ theorem exists_positive_period_of_analytic_complement {U : Opens X} {π : C(U, B
   refine ⟨M, hp, fun hm ↦ h.logPeriod_ne_zero ?_, fun b ↦ ?_⟩
   · rw [← he, hm]
     rfl
-  obtain ⟨a, hpos⟩ := h.logPeriod_positive_on_fibre b
+  obtain ⟨a, hpos⟩ := h.logPeriod_positive_on_fiber b
   let i : C(π ⁻¹' {b}, U) := ⟨Subtype.val, continuous_subtypeVal⟩
   refine ⟨a, ?_⟩
   change 0 < M (FirstHomology.map (j.comp i) a)
@@ -50,23 +50,23 @@ variable [FiniteDimensional ℂ E] {f : X → B}
   (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) ∞ f) {V : Opens B}
   (h : IsLocallyUpperFamily 𝓘(ℂ, E)
     (⟨tubeProjection hf.continuous V, continuous_tubeProjection _ _⟩ :
-      C(fibreTube hf.continuous V, V)))
+      C(fiberTube hf.continuous V, V)))
   (hd : IsDiscrete (V : Set B)ᶜ) (hn : (V : Set B).Nonempty)
 
 include h hd hn
 
 /-- A single extended character is positive on a cycle from each
-fibre over the chosen nonempty open set. -/
-theorem exists_positive_period_of_fibres :
+fiber over the chosen nonempty open set. -/
+theorem exists_positive_period_of_fibers :
     ∃ M : FirstHomology X →+ ℝ, HasPeriodPotential M ∧ M ≠ 0 ∧
       ∀ b ∈ V, ∃ a : FirstHomology (f ⁻¹' {b}),
         0 < M (FirstHomology.map
           (⟨Subtype.val, continuous_subtypeVal⟩ : C(f ⁻¹' {b}, X)) a) := by
-  let π : C(fibreTube hf.continuous V, V) :=
+  let π : C(fiberTube hf.continuous V, V) :=
     ⟨tubeProjection hf.continuous V, continuous_tubeProjection _ _⟩
   obtain ⟨x, _⟩ := h.surjective hn.to_subtype.some
   obtain ⟨M, hp, hm, he⟩ := h.exists_positive_period_of_analytic_complement
-    (isAnalyticComplement_fibreTube hf hd) ⟨x.val, x.property⟩
+    (isAnalyticComplement_fiberTube hf hd) ⟨x.val, x.property⟩
   refine ⟨M, hp, hm, fun b hb ↦ ?_⟩
   let c : V := ⟨b, hb⟩
   obtain ⟨a, ha⟩ := he c
@@ -77,8 +77,8 @@ theorem exists_positive_period_of_fibres :
   rw [← FirstHomology.map_comp]
   exact ha
 
-theorem firstBettiNumber_pos_of_fibres : 0 < firstBettiNumber X := by
-  obtain ⟨_, _, hm, _⟩ := h.exists_positive_period_of_fibres hf hd hn
+theorem firstBettiNumber_pos_of_fibers : 0 < firstBettiNumber X := by
+  obtain ⟨_, _, hm, _⟩ := h.exists_positive_period_of_fibers hf hd hn
   exact firstBettiNumber_pos_of_character hm
 
 end ComplexGeometry.IsLocallyUpperFamily

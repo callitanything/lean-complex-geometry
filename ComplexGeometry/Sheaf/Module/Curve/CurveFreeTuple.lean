@@ -23,7 +23,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
   {N : SheafOfModules.{0} (holomorphicStructureSheaf ℂ X)}
   {U V : Opens X} {x : X}
 
-/-- Every point has a neighbourhood with a finite frame when no nonzero
+/-- Every point has a neighborhood with a finite frame when no nonzero
 global section can be supported at a point. -/
 theorem exists_freeTuple_of_hasNoPointSections (hc : IsCoherent N)
     (h : HasNoPointSections N) (x : X) :

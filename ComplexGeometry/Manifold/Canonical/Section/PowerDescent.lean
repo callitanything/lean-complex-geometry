@@ -7,7 +7,7 @@ public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
 
 Pullback respects composition and detects regularity on a surjective local
 biholomorphism. The descent condition below is equality in one and the same
-fibre downstairs, hence involves the Jacobian of each lift. It works in negative
+fiber downstairs, hence involves the Jacobian of each lift. It works in negative
 degrees as well.
 -/
 

@@ -83,7 +83,7 @@ theorem nonconstant_on_vertical_of_affine {H : Subgroup UpperAffine} {Z : Type*}
   have hxs (n : ℕ) : (xs n).val.1 = ((K n) • x).val.1 := by
     change Complex.I + ((t.b / g.a ^ n : ℝ) : ℂ) =
       ((K n).val.affine.apply x.val).1
-    simp [UpperAffine.affine, AffineFibreMap.apply, hka, hkb, x, base]
+    simp [UpperAffine.affine, AffineFiberMap.apply, hka, hkb, x, base]
   have hlimR : Filter.Tendsto (fun n : ℕ ↦ t.b / g.a ^ n) Filter.atTop (nhds 0) := by
     have hh := (tendsto_pow_atTop_nhds_zero_of_lt_one (inv_nonneg.mpr g.pos.le)
       ((inv_lt_one₀ g.pos).mpr hg1)).const_mul t.b

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff
 
 namespace ComplexGeometry
 
-/-- Periods detected on a single fibre, together with horizontal lifts. -/
+/-- Periods detected on a single fiber, together with horizontal lifts. -/
 structure HasAffinePeriods {Y : Type*} (P : ℂ × ℂ → Y) (B F : Submodule ℤ ℂ)
     (c : ℂ) (q : B → ℂ) : Prop where
   horizontal : ∀ x y, P x = P y → x.1 - y.1 ∈ B

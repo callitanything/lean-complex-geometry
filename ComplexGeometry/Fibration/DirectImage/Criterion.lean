@@ -35,12 +35,12 @@ variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable {a : (A.pullback hp).Hom K} {q : B → ℚ}
 
 include e ho hs hpr hconn in
-theorem isIso_directMap_iff_fibreRatio_lt_one
-    (h : ∀ b, HasFibreRatioAt hp a b (q b)) :
+theorem isIso_directMap_iff_fiberRatio_lt_one
+    (h : ∀ b, HasFiberRatioAt hp a b (q b)) :
     IsIso (directMap hp a) ↔ ∀ b, q b < 1 := by
   constructor
   · intro ha b
-    exact fibreRatio_lt_one_of_isIso_directMap hp ha ho hpr.isClosedMap hs (h b)
+    exact fiberRatio_lt_one_of_isIso_directMap hp ha ho hpr.isClosedMap hs (h b)
   · intro hq
     apply isIso_directMap_of_vertical_order_zero e hp ho hs hpr hconn
     intro b
@@ -48,11 +48,11 @@ theorem isIso_directMap_iff_fibreRatio_lt_one
 
 omit [IsManifold 𝓘(ℂ, E) ∞ M] [FiniteDimensional ℂ E] [SecondCountableTopology M] in
 include ho hs in
-theorem fibreRatio_lt_one_of_evaluation (hc : IsClosedMap p)
+theorem fiberRatio_lt_one_of_evaluation (hc : IsClosedMap p)
     (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj K.moduleSheaf)
-    {b : B} {r : ℚ} (h : HasFibreRatioAt hp (evaluationHom hp φ.hom) b r) :
+    {b : B} {r : ℚ} (h : HasFiberRatioAt hp (evaluationHom hp φ.hom) b r) :
     r < 1 := by
-  apply fibreRatio_lt_one_of_isIso_directMap hp ?_ ho hc hs h
+  apply fiberRatio_lt_one_of_isIso_directMap hp ?_ ho hc hs h
   rw [directMap_evaluationHom]
   infer_instance
 

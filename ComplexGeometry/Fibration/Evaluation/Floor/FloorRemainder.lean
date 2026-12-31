@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.VerticalDivisor.VerticalDirectImage
 public import ComplexGeometry.Fibration.Evaluation.Floor.FloorDivisor
 
 /-!
-# The vertical section remaining after removing whole fibres
+# The vertical section remaining after removing whole fibers
 
 It is a section of a Hom line. Its product with the distinguished
 pullback section is exactly the original tensor power.
@@ -23,9 +23,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p}
   [T1Space B] {q : B → ℚ} (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  (h : ∀ b, HasFibreRatioAt hp u b (q b)) (k : ℕ)
+  (h : ∀ b, HasFiberRatioAt hp u b (q b)) (k : ℕ)
 
-/-- Remove the whole fibres of the floor divisor. -/
+/-- Remove the whole fibers of the floor divisor. -/
 def floorRemainderLine : LineCocycle E M (B × ι) :=
   ((CurveDivisor.line (floorDivisor ho hc hs h k)).pullback hp).homLine (L.power k)
 
@@ -55,7 +55,7 @@ theorem floorRemainder_ne_zero [Nonempty M] :
     floorRemainder ho hc hs h k ≠ 0 := by
   obtain ⟨x⟩ := ‹Nonempty M›
   obtain ⟨U, hb, hchart, t, ht, htval, w, hw, hres⟩ := (h (p x)).order ho hc hs 1
-  let _ : Nonempty (fibreTube hp.continuous U) := ⟨⟨x, hb⟩⟩
+  let _ : Nonempty (fiberTube hp.continuous U) := ⟨⟨x, hb⟩⟩
   obtain ⟨y, hy⟩ := (dense_parameter_on_tube hp ho ht).nonempty
   have hw0 := hres.ne_zero hy
   have hh := congrFun (congrArg Subtype.val hw) y

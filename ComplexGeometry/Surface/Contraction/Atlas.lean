@@ -27,18 +27,18 @@ variable (D : Contraction e i)
 variable [T2Space X]
 
 def patch : Option X → OpenPartialHomeomorph D.Space E
-  | none => D.centreChart
+  | none => D.centerChart
   | some x => D.outside.trans (chartAt E x)
 
 open scoped Classical in
 def patchIndex (y : D.Space) : Option X :=
-  if y = D.centre then none else some (D.rep y)
+  if y = D.center then none else some (D.rep y)
 
 theorem mem_patch (y : D.Space) : y ∈ (D.patch (D.patchIndex y)).source := by
-  by_cases h : y = D.centre
+  by_cases h : y = D.center
   · subst y
     rw [patchIndex, ite_eq_left rfl]
-    exact D.centre_mem
+    exact D.center_mem
   · rw [patchIndex, ite_eq_right h]
     exact ⟨h,mem_chart_source E (D.rep y)⟩
 
@@ -48,12 +48,12 @@ instance : ChartedSpace E D.Space where
   mem_chart_source := D.mem_patch
   chart_mem_atlas y := ⟨D.patchIndex y,rfl⟩
 
-theorem chartAt_centre : chartAt E D.centre = D.centreChart := by
-  change D.patch (D.patchIndex D.centre) = _
+theorem chartAt_center : chartAt E D.center = D.centerChart := by
+  change D.patch (D.patchIndex D.center) = _
   rw [patchIndex,ite_eq_left rfl]
   rfl
 
-theorem chartAt_outside {y : D.Space} (hy : y ≠ D.centre) :
+theorem chartAt_outside {y : D.Space} (hy : y ≠ D.center) :
     chartAt E y = D.outside.trans (chartAt E (D.rep y)) :=
   congrArg D.patch (ite_eq_right hy : D.patchIndex y = some (D.rep y))
 
@@ -71,14 +71,14 @@ theorem contMDiffAt_rep_project {x : X} (hx : x ∉ range i) :
   filter_upwards [D.compact_range.isClosed.isOpen_compl.mem_nhds hx] with y hy
   exact D.rep_project hy
 
-theorem contMDiffAt_rep_param {v : E} (hv : v ∈ D.centreChart.target)
-    (hne : D.param v ≠ D.centre) :
+theorem contMDiffAt_rep_param {v : E} (hv : v ∈ D.centerChart.target)
+    (hne : D.param v ≠ D.center) :
     ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ (D.rep ∘ D.param) v := by
   have hn : v ≠ 0 := fun h ↦ hne (h.symm ▸ D.param_zero)
   have hm : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ (D.localMap ∘ lift e (0 : E)) v :=
     (D.localMap.contMDiffOn.contMDiffAt (D.localMap.open_source.mem_nhds hv)).comp v
       (contMDiffAt_lift _ _ hn)
-  have hx : (D.localMap ∘ lift e (0 : E)) v ∉ range i := mt D.project_eq_centre.mpr hne
+  have hx : (D.localMap ∘ lift e (0 : E)) v ∉ range i := mt D.project_eq_center.mpr hne
   exact (D.contMDiffAt_rep_project hx).comp (f := D.localMap ∘ lift e (0 : E)) v hm
 
 end Contraction

@@ -2,11 +2,11 @@ module
 
 public import ComplexGeometry.Curve.Sphere.ConstantMap
 public import ComplexGeometry.AnalyticSet.Hypersurface.DoubleImage
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
-# Disjoint images of fibres under a two-sheeted projection
+# Disjoint images of fibers under a two-sheeted projection
 -/
 
 @[expose] public noncomputable section
@@ -25,7 +25,7 @@ variable {E F : Type*} {M Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [ConnectedSpace B] [CompactSpace B]
 
-/-- It suffices to parametrize a single fibre. No action of the
+/-- It suffices to parametrize a single fiber. No action of the
 involution on the base curve is postulated. -/
 theorem exists_disjoint_hypersurfaces_of_pair
     (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p) (hs : Surjective p)
@@ -40,7 +40,7 @@ theorem exists_disjoint_hypersurfaces_of_pair
   have hA (a : B) : IsAnalyticHypersurface F (p '' (f ⁻¹' {a})) := by
     obtain ⟨a',ha⟩ := exists_ne a
     obtain ⟨x,rfl⟩ := hu a'
-    exact (isAnalyticHypersurface_fibre hf ⟨x,ha⟩).image_of_pair hp hs hσ hpair
+    exact (isAnalyticHypersurface_fiber hf ⟨x,ha⟩).image_of_pair hp hs hσ hpair
   have hN (a : B) : (p '' (f ⁻¹' {a})).Nonempty := by
     obtain ⟨y,hy⟩ := hu a
     exact ⟨_,y,hy,rfl⟩

@@ -1,6 +1,6 @@
 # Updating imports and declarations
 
-If you use `import ComplexGeometry`, keep it. This page lists changes that affect users who import individual modules or who use declarations that were removed.
+If you use `import ComplexGeometry`, keep it. This page lists changes that affect users who import individual modules or who use declarations that were removed, renamed or changed.
 
 ## Import local frames and duality separately
 
@@ -109,3 +109,21 @@ without a sign. `serreDualityEquiv` and the equalities of dimensions did not cha
 | `serrePairing_integral`, with value `(Partners.evaluation _).integrate g w.val v.val` | The same name, with value `(Partners.evaluation _).flip.integrate g v.val w.val`. For the old integral use `serreDualityEquiv_dolbeault` on the classes of `v` and `w` |
 | `serrePairing_eq_trace` and `pairingDol_eq_formTrace`, with `topForm _ (contract h w.val v.val)` | The same names, with `ANNSComparison.FormSheaf.wedgeCycle (Partners.evaluation _) v w h`. In `pairingDol_eq_formTrace` the left side is now the pairing of `(Partners.evaluation _).flip` |
 | `SerreDuality.contract h w v` | `ANNSComparison.FormSheaf.wedge (Partners.evaluation B.data) v w h`, equal to `(-1) ^ q` times the old form |
+
+## Use American spelling in names
+
+The names of declarations, namespaces, modules and files now use `Fiber`, `Center` and `Neighborhood`. They used `Fibre`, `Centre` and `Neighbourhood` before. Lowercase forms and derived forms such as `centred` change in the same way. For example, `kodaira_fibre_classification` is now `kodaira_fiber_classification`, and the module `ComplexGeometry.Curve.Point.Fibre` is now `ComplexGeometry.Curve.Point.Fiber`. The statements did not change, and the old names were not kept.
+
+To update your files, commit them and run this command in the directory that contains them. It also changes your own names and comments that use the old spelling.
+
+```sh
+find . -name .lake -prune -o -name '*.lean' -type f -exec perl -pi -e \
+  'BEGIN { %n = (ibre => "iber", ibred => "ibered", entre => "enter", entred => "entered", eighbour => "eighbor") } s/\b(?:ANNS|Oka)\.[\w.]+(*SKIP)(*FAIL)|(?<=[Ff])ibred?|(?<=[Cc])entred?|(?<=[Nn])eighbour/$n{$&}/g' {} +
+```
+
+The bundled libraries keep their spelling, and the command skips names that start with `ANNS.` or `Oka.`. Restore the old spelling by hand in the first three cases below, and use the full name in the last one:
+
+- short names from these two libraries after `open`, such as `atFibre` after `open ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation.Hodge`, or `FibrePairs.trace` after `open Oka.Grauert`;
+- fields and lemmas of these two libraries in dot notation, such as `C.centre` for `C : Oka.Grauert.Montel.Coordinates A U`;
+- the few Mathlib names with the old spelling, such as `FibreFunctor.end_isUnit`;
+- a short name that is now ambiguous. For example, after `open Set ComplexGeometry.ShearLattice`, write `ShearLattice.center`, because `center` can also mean `Set.center`.

@@ -28,24 +28,24 @@ variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
   (e : E ≃ₗ[ℂ] F × ℂ) (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
   {V : Opens B}
   (hd : ∀ (c : V) (x : M), p x = c.val → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
-  (hr : ∀ c : V, let A := regularFibreAtlas e hp c.val (hd c)
+  (hr : ∀ c : V, let A := regularFiberAtlas e hp c.val (hd c)
                  letI := A.chartedSpace
                  letI := A.isManifold
                  Module.finrank ℂ (L.pullback A.contMDiff_val).sections = 1)
 
 include hpr hr in
 theorem exists_directFrame_of_proper_regular (b : V) :
-    ∃ U : Opens B, U ≤ V ∧ b.val ∈ U ∧ ∃ s : L.sectionsOn (fibreTube hp.continuous U),
+    ∃ U : Opens B, U ≤ V ∧ b.val ∈ U ∧ ∃ s : L.sectionsOn (fiberTube hp.continuous U),
       IsDirectFrame hp s ∧ ∀ c : U, ∃ x, tubeProjection hp.continuous U x = c ∧ s.val x ≠ 0 := by
   obtain ⟨U, i, hb, s, hs⟩ := exists_tube_section_of_finrank_one e hp hpr hd hr b
-  exact ⟨U, i, hb, s, isDirectFrame_of_ne_zero_on_fibres e hp
+  exact ⟨U, i, hb, s, isDirectFrame_of_ne_zero_on_fibers e hp
     (fun c ↦ hd (Opens.inclusion i c)) (fun c ↦ hr (Opens.inclusion i c)) s hs, hs⟩
 
 include hpr in
-/-- No compactness of the base or connectedness of the fibres is required. -/
+/-- No compactness of the base or connectedness of the fibers is required. -/
 theorem exists_directImageLine_of_proper_submersion
     (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
-    (hr : ∀ b, fibreSectionDimension e hp hd L b = 1) :
+    (hr : ∀ b, fiberSectionDimension e hp hd L b = 1) :
     ∃ A : LineCocycle ℂ B B,
       Nonempty (A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf) := by
   apply (exists_directImageLine_iff hp L).mpr

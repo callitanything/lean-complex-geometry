@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
 
 /-!
-# Gluing integral sections on an arbitrary open by a condition on each fibre
+# Gluing integral sections on an arbitrary open by a condition on each fiber
 -/
 
 public section
@@ -26,7 +26,7 @@ variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
 attribute [local instance] push_leftExact push_additive enough has_ext
 
 theorem existsUnique_integralFirstSection_of_local
-    (Q : ∀ b : U, fibreCohomology p b.val ℤ → Prop)
+    (Q : ∀ b : U, fiberCohomology p b.val ℤ → Prop)
     (hu : ∀ b x y, Q b x → Q b y → x = y)
     (hl : ∀ b : U, ∃ (V : Opens B) (e : V ≤ U), b.val ∈ V ∧
       ∃ s : integralFirstSections p V, ∀ a : V,
@@ -35,7 +35,7 @@ theorem existsUnique_integralFirstSection_of_local
       Q b (integralFirstValue p hp b.val b.property s) := by
   classical
   choose W e hw t ht using hl
-  let z (b : U) : fibreCohomology p b.val ℤ :=
+  let z (b : U) : fiberCohomology p b.val ℤ :=
     integralFirstValue p hp b.val (hw b) (t b)
   have hz (b : U) : Q b (z b) := ht b ⟨b.val, hw b⟩
   let J := injectiveResolution (GX (TopCat.of X) ℤ)

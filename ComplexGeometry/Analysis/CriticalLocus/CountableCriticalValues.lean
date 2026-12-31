@@ -7,7 +7,7 @@ public import ComplexGeometry.Topology.Map.Compact.CountableImage
 /-!
 # Countably many critical values of an analytic scalar function
 
-An uncountable image would persist in every neighbourhood of a
+An uncountable image would persist in every neighborhood of a
 nonempty part of the critical set. A regular equation puts such a part
 in a hypersurface, reducing the dimension.
 -/

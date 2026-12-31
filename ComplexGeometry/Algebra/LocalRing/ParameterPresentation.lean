@@ -24,7 +24,7 @@ variable (k : Type*) [Field k] {R : Type*} [CommRing R] [Algebra k R]
 variable {k M} [IsDomain R] [IsPrincipalIdealRing R] {I : Type*} [Fintype I]
 
 /-- A presentation by a free module, with no condition on torsion in `M`.
-The dimension of the special fibre is the rank of the module plus
+The dimension of the special fiber is the rank of the module plus
 the dimension of the kernel of multiplication by the parameter. -/
 theorem finiteDimensional_parameterAction_of_surjective
     (ε : R →ₐ[k] k) {t : R} (hn : t ≠ 0) (ht : ∀ u, t ∣ u ↔ ε u = 0)

@@ -30,7 +30,7 @@ theorem exists_germ_normalization (d : finrank ℂ E = 2)
       IsAnalyticHypersurface E ((Subtype.val : U → X) ⁻¹' S) ∧
       ∀ y : U, y ≠ ⟨x,hx⟩ → y.val ∈ S →
         IsHolomorphicSliceAt ℂ ℂ E ((Subtype.val : U → X) ⁻¹' S) y := by
-  obtain ⟨U,hx,hU,ha,ho⟩ := exists_isolated_hypersurface_neighbourhood d hf hn hs
+  obtain ⟨U,hx,hU,ha,ho⟩ := exists_isolated_hypersurface_neighborhood d hf hn hs
   let b : U := ⟨x,hx⟩
   have hv (y : U) (hy : y ≠ b) := ho y (fun he ↦ hy (Subtype.ext he))
   obtain ⟨B,hb,hc,hm,ht,i,hi⟩ := ha.exists_normalization_of_finite d (by

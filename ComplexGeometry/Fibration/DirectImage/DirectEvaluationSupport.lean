@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
 public import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
-# Splitting a line bundle trivial over the general fibre
+# Splitting a line bundle trivial over the general fiber
 -/
 
 public section
@@ -28,7 +28,7 @@ variable {E F ι : Type*} {M B : Type}
   {S : Set B} (hc : IsClosed S) (hS : IsDiscrete S)
   (hd : ∀ b ∉ S, ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
   (hconn : ∀ b ∉ S, IsConnected (p ⁻¹' {b}))
-  (ht : ∀ b, ∀ hb : b ∉ S, L.IsTrivialOnRegularFibre e hp b (hd b hb))
+  (ht : ∀ b, ∀ hb : b ∉ S, L.IsTrivialOnRegularFiber e hp b (hd b hb))
 
 include hc hS hconn ht hpr in
 theorem exists_effective_factor_off_discrete (hn : Sᶜ.Nonempty) :
@@ -36,7 +36,7 @@ theorem exists_effective_factor_off_discrete (hn : Sᶜ.Nonempty) :
       v ≠ 0 ∧ (∀ x, v.val x = 0 → p x ∈ S) ∧
       L.picardClass = (A.pullback hp).picardClass * K.picardClass := by
   have hr : ∀ b, ∀ hb : b ∉ S,
-      regularFibreSectionDimension e hp L b (hd b hb) = 1 := by
+      regularFiberSectionDimension e hp L b (hd b hb) = 1 := by
     intro b hb
     exact (ht b hb).dimension_eq_one e hp (hpr.isCompact_preimage isCompact_singleton) (hconn b hb)
   obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_off_discrete e hp hpr hc hS hd hr

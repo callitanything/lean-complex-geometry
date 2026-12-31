@@ -7,7 +7,7 @@ public import ComplexGeometry.Surface.EllipticBundle.Period.SkewPeriods
 # The complex torus underlying a topologically split elliptic bundle
 
 The product presentation here is continuous and need only be holomorphic
-after a local change of fibre origin. A simultaneous correction changes the
+after a local change of fiber origin. A simultaneous correction changes the
 product periods to skew periods and makes the projection holomorphic.
 -/
 
@@ -26,7 +26,7 @@ variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 theorem isComplexTorus_of_product_periods (j : E ≃L[ℂ] ℂ × ℂ)
     (B F : Submodule ℤ ℂ) [DiscreteTopology B] [DiscreteTopology F]
     [IsZLattice ℝ B] [IsZLattice ℝ F] {P : ℂ × ℂ → Y} (hs : Surjective P)
-    (h : ∀ x, ∃ b, ∀ᶠ z in 𝓝 x, IsFibreOrigin P j z b)
+    (h : ∀ x, ∃ b, ∀ᶠ z in 𝓝 x, IsFiberOrigin P j z b)
     (he : ∀ x y, P x = P y ↔ x.1 - y.1 ∈ B ∧ x.2 - y.2 ∈ F) :
     IsComplexTorus E Y := by
   have ht (u : ℂ) (hu : u ∈ B) : ∃ c : ℂ → ℂ, Differentiable ℂ c ∧

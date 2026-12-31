@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Elliptic.Multiple.ReducibleLocalModels
 
-/-! # Singular loci of reducible elliptic fibres -/
+/-! # Singular loci of reducible elliptic fibers -/
 
 @[expose] public noncomputable section
 open Function Filter Set TopologicalSpace IsManifold
@@ -16,39 +16,39 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [CompactSpace X] [PreconnectedSpace X] [T2Space X]
   {p : X → B} (f : IsEllipticFibration E p) (b : B)
 
-/-- The singular points of a reducible relatively minimal fibre are exactly
+/-- The singular points of a reducible relatively minimal fiber are exactly
 the points lying on two distinct components. -/
 theorem singular_iff_component_intersection (hm : IsRelativelyMinimal E p)
-    (hcard : 2 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (hcard : 2 ≤ Nat.card ↥(divisorComponents (fiberDivisorSection f.holomorphic b)))
     (x : X) :
     x ∈ (p ⁻¹' {b}) \ hypersurfaceRegularLocus E (p ⁻¹' {b}) ↔
-    ∃ i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)),
+    ∃ i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)),
       i ≠ j ∧ x ∈ i.val ∧ x ∈ j.val := by
   constructor
   · intro hx
     exact f.singular_point_on_component_intersection b hm hcard x hx.1 hx.2
   · rintro ⟨i,j,hij,hi,hj⟩
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
-    have hxzero : (fibreDivisorSection f.holomorphic b).val x = 0 := i.property.1.2 hi
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
+    have hxzero : (fiberDivisorSection f.holomorphic b).val x = 0 := i.property.1.2 hi
     have hx : x ∈ p ⁻¹' {b} := by
-      rw [← fibreDivisor_support f.holomorphic b]
+      rw [← fiberDivisor_support f.holomorphic b]
       exact hxzero
     refine ⟨hx,?_⟩
     intro hr
-    have hr' : x ∈ hypersurfaceRegularLocus E {y | (fibreDivisorSection f.holomorphic b).val y = 0} := by
-      rwa [fibreDivisor_support f.holomorphic b]
+    have hr' : x ∈ hypersurfaceRegularLocus E {y | (fiberDivisorSection f.holomorphic b).val y = 0} := by
+      rwa [fiberDivisor_support f.holomorphic b]
     exact hij (Subtype.ext (D.hypersurface.eq_component_of_regular i.property j.property hr' hi hj))
 
 /-- For two components the singular locus is their intersection. -/
 theorem two_components_singular_set (hm : IsRelativelyMinimal E p)
-    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hij : i ≠ j)
     (hcover : ∀ a, a = i ∨ a = j) :
     (p ⁻¹' {b}) \ hypersurfaceRegularLocus E (p ⁻¹' {b}) = i.val ∩ j.val := by
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
-  let : Nontrivial ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
-  have hcard : 2 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := by
+  let : Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
+  have hcard : 2 ≤ Nat.card ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := by
     rw [Nat.card_eq_fintype_card]
     exact Fintype.one_lt_card_iff_nontrivial.mpr inferInstance
   ext x
@@ -61,16 +61,16 @@ theorem two_components_singular_set (hm : IsRelativelyMinimal E p)
 
 /-- For three components the singular locus is the union of pair intersections. -/
 theorem three_components_singular_set (hm : IsRelativelyMinimal E p)
-    (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i j k : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)))
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
     (hcover : ∀ a, a = i ∨ a = j ∨ a = k) :
     (p ⁻¹' {b}) \ hypersurfaceRegularLocus E (p ⁻¹' {b}) =
       (i.val ∩ j.val) ∪ (i.val ∩ k.val) ∪ (j.val ∩ k.val) := by
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
-  let : Nontrivial ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
-  have hcard : 2 ≤ Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) := by
+  let : Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := ⟨⟨i,j,hij⟩⟩
+  have hcard : 2 ≤ Nat.card ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) := by
     rw [Nat.card_eq_fintype_card]
     exact Fintype.one_lt_card_iff_nontrivial.mpr inferInstance
   ext x
@@ -87,11 +87,11 @@ theorem three_components_singular_set (hm : IsRelativelyMinimal E p)
 omit [CompactSpace X] [T2Space X] in
 /-- The listed components give the actual component count. -/
 theorem two_components_card
-    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hij : i ≠ j)
     (hcover : ∀ a, a = i ∨ a = j) :
-    Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) = 2 := by
+    Nat.card ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) = 2 := by
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
   rw [Nat.card_eq_fintype_card,← Finset.card_univ]
   apply Finset.card_eq_two.mpr
@@ -103,12 +103,12 @@ theorem two_components_card
 omit [CompactSpace X] [T2Space X] in
 /-- The listed components give the actual component count. -/
 theorem three_components_card
-    (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i j k : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)))
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
     (hcover : ∀ a, a = i ∨ a = j ∨ a = k) :
-    Nat.card ↥(divisorComponents (fibreDivisorSection f.holomorphic b)) = 3 := by
+    Nat.card ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) = 3 := by
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
   rw [Nat.card_eq_fintype_card,← Finset.card_univ]
   apply Finset.card_eq_three.mpr

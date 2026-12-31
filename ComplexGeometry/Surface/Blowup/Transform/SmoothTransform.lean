@@ -44,14 +44,14 @@ theorem isSmoothHypersurface_strictTransformSet :
 
 open Classical in
 include he hd in
-theorem centreDivisor_degree_of_embedding :
-    CurveDivisor.degree (centreDivisor e a hf hn) = if a ∈ range f then 1 else 0 := by
+theorem centerDivisor_degree_of_embedding :
+    CurveDivisor.degree (centerDivisor e a hf hn) = if a ∈ range f then 1 else 0 := by
   split
   · rename_i h
     obtain ⟨b,hb⟩ := h
-    rw [centreDivisor_eq_point e a hf hn he.injective hb (hd b),CurveDivisor.degree_point]
+    rw [centerDivisor_eq_point e a hf hn he.injective hb (hd b),CurveDivisor.degree_point]
   · rename_i h
-    rw [centreDivisor_eq_zero e a hf hn h,map_zero]
+    rw [centerDivisor_eq_zero e a hf hn h,map_zero]
 
 open Classical in
 theorem selfIntersection_curveLift (D : IsSmoothHypersurface ℂ E (range f)) :
@@ -61,7 +61,7 @@ theorem selfIntersection_curveLift (D : IsSmoothHypersurface ℂ E (range f)) :
   have h := (isSmoothHypersurface_curveLift e a hf hn he hd).adjunction_degree
     (contMDiff_curveLift e a hf hn) e.toLinearEquiv (isEmbedding_curveLift e a hf hn he)
     (fun b ↦ injective_mfderiv_curveLift e a hf hn (hd b))
-  rw [degreeOnCurve_canonicalLine,centreDivisor_degree_of_embedding e a hf hn he hd] at h
+  rw [degreeOnCurve_canonicalLine,centerDivisor_degree_of_embedding e a hf hn he hd] at h
   have hD := D.adjunction_degree hf e.toLinearEquiv he hd
   omega
 

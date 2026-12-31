@@ -36,7 +36,7 @@ variable (W : SheafOfModules.{0} (holomorphicStructureSheaf E M))
 
 /-- Dolbeault classes of type `(p,q)` with values in `B` are the cohomology
 of `W` in degree `q`, when `W` is the section sheaf of `F`. The encoding
-identifies the fibres of `F` with the `B`-valued forms of type `(p,0)`.
+identifies the fibers of `F` with the `B`-valued forms of type `(p,0)`.
 Consequently holomorphic sections of `F` are the kernel of the Dolbeault
 operator, by `Encoding.kernelEquiv`. -/
 def encodedEquiv {F : HolBundle.Object (coordinateAtlas E M e) s}

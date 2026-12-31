@@ -28,7 +28,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hs hK in
 /-- The pairing gives the product of the two signed Euler numbers as
-a lower bound. The equality test needs connected fibres of arithmetic
+a lower bound. The equality test needs connected fibers of arithmetic
 genus different from one. -/
 theorem exists_relativeTangent_euler_test (b : B) :
     ∃ (ι : Type) (L : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
@@ -36,13 +36,13 @@ theorem exists_relativeTangent_euler_test (b : B) :
       (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •
         modelDifferential E E (chartAt E x) y (V y)) x) ∧
       {x | V x = 0}.Finite ∧
-      (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fibreDivisorSection hp b) - 2) ≤
+      (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fiberDivisorSection hp b) - 2) ≤
         L.intersectionNumber d (L.homLine ((canonicalLine E X).power (-1 : ℤ))) ∧
       ((∀ b, IsConnected (p ⁻¹' {b})) →
-        arithmeticGenus (fibreDivisorSection hp b) ≠ 1 →
+        arithmeticGenus (fiberDivisorSection hp b) ≠ 1 →
         ((∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) ↔
           L.intersectionNumber d (L.homLine ((canonicalLine E X).power (-1 : ℤ))) =
-            (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fibreDivisorSection hp b) - 2) ∧
+            (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fiberDivisorSection hp b) - 2) ∧
           ∀ x, V x ≠ 0)) := by
   let S := p '' {x | ¬ Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)}
   let : Fintype S := (finite_criticalValues_curve hp hp.continuous.isProperMap.isClosedMap).fintype
@@ -50,15 +50,15 @@ theorem exists_relativeTangent_euler_test (b : B) :
   refine ⟨_, relativeTangentLine hp hs S, V, hV, hfin,
     relativeTangent_pairing_ge_genera hp hs S d hK b, ?_⟩
   intro hc hg
-  let D := IsCompactDivisor.of_surjective_fibre hp b hs
+  let D := IsCompactDivisor.of_surjective_fiber hp b hs
   have hk (c : B) : (canonicalLine E X).intersectionNumber d ((line (point c)).pullback hp) ≠ 0 := by
-    let H := IsCompactDivisor.of_surjective_fibre hp c hs
-    rw [← H.degree_eq_intersectionNumber, ← D.degree_fibre_eq hp b d c H,
-      ← D.fibre_arithmeticGenus hp b d]
+    let H := IsCompactDivisor.of_surjective_fiber hp c hs
+    rw [← H.degree_eq_intersectionNumber, ← D.degree_fiber_eq hp b d c H,
+      ← D.fiber_arithmeticGenus hp b d]
     omega
   have ht := relativeTangent_pairing_eq_iff hp hs S d hK b hc hk
   dsimp only at ht
-  rw [D.fibre_arithmeticGenus hp b d, D.degree_eq_intersectionNumber, ht]
+  rw [D.fiber_arithmeticGenus hp b d, D.degree_eq_intersectionNumber, ht]
   simp only [he, forall_and]
 
 end ComplexGeometry

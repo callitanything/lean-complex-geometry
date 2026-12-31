@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # Counting the sheets of a composite map
@@ -16,7 +16,7 @@ variable {X Y Z : Type*} {p : Y → X} {q : Z → Y} {m n : ℕ}
 
 /-- Only the sheets over the chosen point and over its inverse image
 enter the calculation. -/
-theorem card_fibre_comp_of_positive {x : X} (hm : 0 < m) (hn : 0 < n)
+theorem card_fiber_comp_of_positive {x : X} (hm : 0 < m) (hn : 0 < n)
     (hp : Nat.card {y // p y = x} = m)
     (hq : ∀ y, p y = x → Nat.card {z // q z = y} = n) :
     Nat.card {z // (p ∘ q) z = x} = m * n := by

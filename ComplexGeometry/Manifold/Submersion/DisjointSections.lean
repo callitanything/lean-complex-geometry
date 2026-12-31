@@ -23,13 +23,13 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 variable {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
 
 include hp in
-/-- Only the prescribed points of the central fibre need be regular. -/
+/-- Only the prescribed points of the central fiber need be regular. -/
 theorem exists_disjoint_sections_of_regular_points [T2Space M]
     (e : E ≃ₗ[ℂ] ℂ × ℂ) {ι : Type*} [Finite ι] {b : B} {x : ι → M}
     (hx : Injective x) (hb : ∀ i, p (x i) = b)
     (hd : ∀ i, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p (x i))) :
     ∃ (U : Opens B) (h : b ∈ U), IsConnected (U : Set B) ∧
-      ∃ g : ι → U → fibreTube hp.continuous U,
+      ∃ g : ι → U → fiberTube hp.continuous U,
         (∀ i, ContMDiff 𝓘(ℂ) 𝓘(ℂ,E) ∞ (g i)) ∧
         (∀ i, LeftInverse (tubeProjection hp.continuous U) (g i)) ∧
         (∀ i, (g i ⟨b,h⟩).val = x i) ∧ ∀ z, Injective (fun i ↦ g i z) := by
@@ -58,11 +58,11 @@ theorem exists_disjoint_sections_of_regular_points [T2Space M]
     inferInstance b _ (hw.and ha)
   let U : Opens B := ⟨W,ho⟩
   have hh (i) (z : U) : p (s i z) = z := hr i z ((hW z.property).1 i)
-  let g (i) (z : U) : fibreTube hp.continuous U :=
+  let g (i) (z : U) : fiberTube hp.continuous U :=
     ⟨s i z,show p (s i z) ∈ U from (hh i z).symm ▸ z.property⟩
   refine ⟨U,hb',hc',g,?_,fun i z ↦ Subtype.ext (hh i z),he,?_⟩
   · intro i
-    apply (ContMDiff.subtypeVal_comp_iff (fibreTube hp.continuous U) _).mp
+    apply (ContMDiff.subtypeVal_comp_iff (fiberTube hp.continuous U) _).mp
     exact (hs' i).comp_contMDiff contMDiff_subtypeVal (fun z ↦ (hW z.property).1 i)
   · intro z i j h
     exact (hW z.property).2 (congrArg Subtype.val h)

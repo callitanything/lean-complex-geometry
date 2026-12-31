@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Subpath
 
 /-!
-# Checking a property of paths by passing to small neighbourhoods
+# Checking a property of paths by passing to small neighborhoods
 
 The property may depend on both endpoints. A local statement stable
 under composition and homotopy relative to the endpoints extends to
@@ -26,7 +26,7 @@ private theorem path_property_cast (R : ∀ a b : B, Path a b → Prop)
   subst d
   exact h
 
-/-- It suffices to check the property on paths in one neighbourhood of each point. -/
+/-- It suffices to check the property on paths in one neighborhood of each point. -/
 theorem path_induction_of_local (R : ∀ a b : B, Path a b → Prop)
     (hlocal : ∀ x : B, ∃ U ∈ 𝓝 x, ∀ (a b : B) (γ : Path a b), range γ ⊆ U → R a b γ)
     (htrans : ∀ {a b c : B} (γ : Path a b) (δ : Path b c),

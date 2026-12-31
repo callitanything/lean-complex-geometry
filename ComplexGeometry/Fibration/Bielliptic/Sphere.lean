@@ -35,7 +35,7 @@ variable {E : Type*} {X : Type}
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiniteDimensional ℂ F] (e : E ≃ₗ[ℂ] F × ℂ)
   (hF : ∀ a : RiemannSphere, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     letI := A.chartedSpace
     IsBiellipticSurface F ↥(p ⁻¹' {a}))
 
@@ -50,8 +50,8 @@ theorem exists_bielliptic_reduction_sphere (hb : bettiNumber X 2 = 0) :
           ∃ (W : Opens RiemannSphere) (hbW : b ∈ W), W ≤ O ∧
             (W : Set RiemannSphere) ⊆ (chartAt ℂ b).source ∧ Nonempty (↥W ≃ₜ ℂ) ∧
             (∀ z, p z ∈ W → p z ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z)) ∧
-            ∃ f : C(↥(fibreTube hp.continuous W), T),
-              ∃ D : RootPresentation E (fun x : fibreTube hp.continuous W ↦ curveParameter b (p x.val)),
+            ∃ f : C(↥(fiberTube hp.continuous W), T),
+              ∃ D : RootPresentation E (fun x : fiberTube hp.continuous W ↦ curveParameter b (p x.val)),
               D.IsReduced ∧ D.IsNormalization ∧ ConnectedSpace D.Cover ∧ IsConnected (D.parameter ⁻¹' {0}) ∧
               D.parameter ⁻¹' {0} = D.projection ⁻¹' (tubeProjection hp.continuous W ⁻¹' {⟨b, hbW⟩}) ∧
               (∀ S ∈ analyticComponents E (D.parameter ⁻¹' {0}),
@@ -66,10 +66,10 @@ theorem exists_bielliptic_reduction_sphere (hb : bettiNumber X 2 = 0) :
               ∀ a : W, a.val ∈ V → Bijective (RationalCohomology.pullback
                 (f.comp (inclusionInTube (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) a)) 1) := by
   obtain ⟨a, hd⟩ := (dense_regularValues_curve_of_isClosedMap hp hp.continuous.isProperMap.isClosedMap).nonempty
-  have hq : let A := regularFibreAtlas e hp a hd
+  have hq : let A := regularFiberAtlas e hp a hd
       letI := A.chartedSpace
       Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {a}) 1) ≤ 1 := by
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     let := A.chartedSpace
     exact (hF a hd).finrank_holomorphicCohomology_one.le
   exact exists_bielliptic_reduction_of_irregularity_sphere hp hsurj e hF a hd hq hb

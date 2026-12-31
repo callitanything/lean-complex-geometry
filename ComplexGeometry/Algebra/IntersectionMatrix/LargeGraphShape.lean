@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Algebra.IntersectionMatrix.ArmLengths
 public import ComplexGeometry.Algebra.IntersectionMatrix.EqualCard
 
-/-! # Geometric data for the large reducible fibre graph cases -/
+/-! # Geometric data for the large reducible fiber graph cases -/
 
 @[expose] public noncomputable section
 
@@ -11,7 +11,7 @@ open Function SimpleGraph
 open scoped Classical
 namespace ComplexGeometry.IntersectionMatrix
 
-/-- The possible graph kinds for a reducible fibre with at least four components. -/
+/-- The possible graph kinds for a reducible fiber with at least four components. -/
 inductive LargeGraphKind
   | cycle (n : ℕ)
   | star (n : ℕ)
@@ -44,7 +44,7 @@ def CycleGraphData : Prop :=
   ∃ (i : V) (q : G.Walk i i), q.IsCycle ∧ (∀ j, j ∈ q.support) ∧
     ∀ j k, G.Adj j k ↔ q.toSubgraph.Adj j k
 
-/-- A degree-four centre with four leaves. -/
+/-- A degree-four center with four leaves. -/
 def FourStarGraphData : Prop :=
   ∃ i, G.degree i = 4 ∧ w i = 2 ∧
     ∀ j, j = i ∨ (G.Adj i j ∧ w j = 1 ∧ ∀ k, G.Adj j k → k = i)

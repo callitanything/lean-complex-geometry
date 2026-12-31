@@ -22,8 +22,8 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 
 /-- Use the quotient and the kernel of the same multiplication. This
 also applies when the module has sections supported at a point. -/
-theorem finrank_moduleFibre_sub_kernel (hf : N.IsFiniteType) (b : B) :
-    (finrank ℂ (moduleFibre N b) : ℤ) - finrank ℂ (moduleParameterKernel N b) =
+theorem finrank_moduleFiber_sub_kernel (hf : N.IsFiniteType) (b : B) :
+    (finrank ℂ (moduleFiber N b) : ℤ) - finrank ℂ (moduleParameterKernel N b) =
       finrank (holomorphicGerms ℂ b) (moduleStalk N b) := by
   rw [(finiteDimensional_moduleParameterKernel b hf).2.2, Nat.cast_add, add_sub_cancel_right]
 
@@ -33,11 +33,11 @@ theorem finrank_moduleStalk_eq_of_preconnected [PreconnectedSpace B]
       finrank (holomorphicGerms ℂ c) (moduleStalk N c) :=
   (isLocallyConstant_finrank_moduleStalk hc).apply_eq_of_preconnectedSpace b c
 
-theorem finrank_moduleFibre_sub_kernel_eq_of_preconnected [PreconnectedSpace B]
+theorem finrank_moduleFiber_sub_kernel_eq_of_preconnected [PreconnectedSpace B]
     (hc : IsCoherent N) (b c : B) :
-    (finrank ℂ (moduleFibre N b) : ℤ) - finrank ℂ (moduleParameterKernel N b) =
-      (finrank ℂ (moduleFibre N c) : ℤ) - finrank ℂ (moduleParameterKernel N c) := by
-  rw [finrank_moduleFibre_sub_kernel hc.1 b, finrank_moduleFibre_sub_kernel hc.1 c,
+    (finrank ℂ (moduleFiber N b) : ℤ) - finrank ℂ (moduleParameterKernel N b) =
+      (finrank ℂ (moduleFiber N c) : ℤ) - finrank ℂ (moduleParameterKernel N c) := by
+  rw [finrank_moduleFiber_sub_kernel hc.1 b, finrank_moduleFiber_sub_kernel hc.1 c,
     finrank_moduleStalk_eq_of_preconnected hc b c]
 
 end ComplexGeometry

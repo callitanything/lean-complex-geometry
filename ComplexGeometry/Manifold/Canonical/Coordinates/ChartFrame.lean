@@ -6,7 +6,7 @@ public import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
 /-!
 # Local frames of each integral canonical power
 
-The centre of the ambient chart need not belong to the open on which
+The center of the ambient chart need not belong to the open on which
 the frame is used. This matters when comparing frames on intersections.
 -/
 
@@ -57,7 +57,7 @@ theorem chartPowerFrame_mem (h : U ≤ chartOpen E p) (m : ℤ) :
   simp only [powerCoeff, transition_subtypeVal hx, ← mul_zpow]
   rw [← transition_comp hxp (mem_chart_source E x.val) hxq]
 
-/-- The mth power of the volume element in the chart centred at `p`. -/
+/-- The mth power of the volume element in the chart centered at `p`. -/
 def chartPowerFrame (hp : U ≤ chartOpen E p) (m : ℤ) : canonicalPower E U m :=
   ⟨_, chartPowerFrame_mem hp m⟩
 

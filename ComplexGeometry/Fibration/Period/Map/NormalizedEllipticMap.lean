@@ -5,7 +5,7 @@ public import ComplexGeometry.Fibration.Sphere.Period.EllipticRoot
 public import ComplexGeometry.Fibration.BaseChange.Root.PowerNormalization
 
 /-!
-# Elliptic maps and normalized root covers from the irregularity of one fibre
+# Elliptic maps and normalized root covers from the irregularity of one fiber
 -/
 
 public section
@@ -41,7 +41,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   (a : RiemannSphere) (hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
   (ha : bettiNumber ↥(p ⁻¹' {a}) 1 = 2)
 
-variable (hq : let A := regularFibreAtlas e hp a hd
+variable (hq : let A := regularFiberAtlas e hp a hd
       letI := A.chartedSpace
       Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {a}) 1) ≤ 1)
 
@@ -55,8 +55,8 @@ theorem exists_normalized_ellipticMap_sphere (hb : bettiNumber X 2 = 0) :
           ∃ (W : Opens RiemannSphere) (hbW : b ∈ W), W ≤ O ∧
             (W : Set RiemannSphere) ⊆ (chartAt ℂ b).source ∧ Nonempty (↥W ≃ₜ ℂ) ∧
             (∀ z, p z ∈ W → p z ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z)) ∧
-            ∃ f : C(↥(fibreTube hp.continuous W), T),
-              ∃ D : RootPresentation E (fun x : fibreTube hp.continuous W ↦ curveParameter b (p x.val)),
+            ∃ f : C(↥(fiberTube hp.continuous W), T),
+              ∃ D : RootPresentation E (fun x : fiberTube hp.continuous W ↦ curveParameter b (p x.val)),
               D.IsReduced ∧ D.IsNormalization ∧ ConnectedSpace D.Cover ∧ IsConnected (D.parameter ⁻¹' {0}) ∧
               D.parameter ⁻¹' {0} = D.projection ⁻¹' (tubeProjection hp.continuous W ⁻¹' {⟨b, hbW⟩}) ∧
               (∀ S ∈ analyticComponents E (D.parameter ⁻¹' {0}),

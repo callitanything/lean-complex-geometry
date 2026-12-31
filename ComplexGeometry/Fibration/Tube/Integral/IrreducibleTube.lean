@@ -1,12 +1,12 @@
 module
 
 public import ComplexGeometry.Fibration.Tube.Filling.FilledFrame
-public import ComplexGeometry.Sheaf.Fibre.Rank.RegularRestriction
+public import ComplexGeometry.Sheaf.Fiber.Rank.RegularRestriction
 public import ComplexGeometry.Fibration.Tube.Filling.TubeRestriction
 public import ComplexGeometry.Fibration.RegularValue.RegularValues
 
 /-!
-# Rational restriction is an isomorphism on a regular fibre of a disc tube
+# Rational restriction is an isomorphism on a regular fiber of a disc tube
 -/
 
 public section
@@ -58,7 +58,7 @@ theorem bijective_rationalPullback_tube_curve :
     intro x hx
     exact hd x (hx.symm ▸ hy) (hx ▸ hne)
   · intro y _
-    exact (isConnected_fibre_curve hp hs hc hpr y).isPreconnected
+    exact (isConnected_fiber_curve hp hs hc hpr y).isPreconnected
   · exact hi
   · exact (mem_regularValueOpen d hp hpr a.val).mpr ha
 

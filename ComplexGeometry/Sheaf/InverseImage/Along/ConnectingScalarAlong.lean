@@ -5,7 +5,7 @@ public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarVanish
 public import ComplexGeometry.Sheaf.Cohomology.Connecting.ConnectingComparison
 
 /-!
-# Vanishing after the connecting homomorphism on a fibre
+# Vanishing after the connecting homomorphism on a fiber
 -/
 
 public section

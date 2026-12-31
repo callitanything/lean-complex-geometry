@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Normalization.Branch.DefectOneDifferential
 public import ComplexGeometry.Surface.Intersection.Local.TransverseLength
-public import ComplexGeometry.Surface.Intersection.Equation.CentredPair
+public import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
 
 /-! # Coordinates at a one-branch defect-one point -/
 
@@ -69,7 +69,7 @@ theorem pullback_parameter_four_dvd (h : IsCurveNormalization E S i)
     (hdf : modelDifferential E ℂ f (i b) = 0) :
     ∃ g : B → ℂ, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ g b ∧
       ∀ᶠ z in 𝓝 b, f (i z) = curveParameter b z ^ 4 * g z := by
-  obtain ⟨r,s,hr,hs,hr0,hs0,hpair⟩ := exists_centred_pair e (i b)
+  obtain ⟨r,s,hr,hs,hr0,hs0,hpair⟩ := exists_centered_pair e (i b)
   have hlen := (finrank_pair_eq_one_iff_injective e hr hs hr0 hs0).mpr hpair.1
   have hmem := (finrank_pair_eq_one_iff (a := ofFun hr) (b := ofFun hs) hr0 hs0).mp hlen
     (ofFun hf) (by simpa using hf0)

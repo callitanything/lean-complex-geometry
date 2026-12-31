@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.FibreChernTorsion
+public import ComplexGeometry.Surface.Elliptic.Classification.FiberChernTorsion
 public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroK3
 
 /-!
@@ -30,15 +30,15 @@ theorem euler_ne_one_of_genus_zero : structureEulerChar E X ≠ 1 := by
   intro h
   obtain ⟨_,_,_⟩ := f.base_properties
   let b := Classical.choice f.nonempty
-  obtain ⟨_,β,_,hβ,_⟩ := exists_ne_zero_exponential_fibre f.holomorphic b ha
+  obtain ⟨_,β,_,hβ,_⟩ := exists_ne_zero_exponential_fiber f.holomorphic b ha
     f.connected f.dimension ((f.subsingleton_second_iff_of_genus_zero hb).mpr h.le)
   exact hβ (((f.subsingleton_first_iff_of_genus_zero hb).mpr h.ge).elim β 0)
 
-theorem exists_fibre_exponent_of_genus_zero (h : structureEulerChar E X = 0) (b : B) :
+theorem exists_fiber_exponent_of_genus_zero (h : structureEulerChar E X = 0) (b : B) :
     ∃ n : ℕ, 0 < n ∧ n • ((CurveDivisor.line (CurveDivisor.point b)).pullback
       f.holomorphic).firstChern = 0 := by
   obtain ⟨_,_,_⟩ := f.base_properties
-  exact exists_nsmul_firstChern_fibre_eq_zero f.holomorphic b ha f.connected f.dimension
+  exact exists_nsmul_firstChern_fiber_eq_zero f.holomorphic b ha f.connected f.dimension
     ((f.subsingleton_second_iff_of_genus_zero hb).mpr (by omega))
 
 theorem genus_zero_euler_cases (hm : IsRelativelyMinimal E p) :

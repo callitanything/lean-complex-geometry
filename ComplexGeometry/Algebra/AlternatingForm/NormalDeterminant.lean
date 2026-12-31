@@ -36,7 +36,7 @@ theorem comp_normalLift (hv : Surjective v) :
     v.comp (normalLift v) = LinearMap.id := by
   simp [normalLift, hv, (v.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hv)).choose_spec]
 
-/-- Determinant with the fibre directions first. -/
+/-- Determinant with the fiber directions first. -/
 def normalDeterminant : ℂ :=
   LinearMap.det (e.toLinearMap.comp (u.coprod (normalLift v)))
 

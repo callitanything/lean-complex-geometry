@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.DirectImage.FibreGermKernel
+public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermKernel
 public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
 
 /-!
-# Vanishing of a connecting class on a compact fibre
+# Vanishing of a connecting class on a compact fiber
 -/
 
 public section
@@ -46,7 +46,7 @@ theorem exists_tube_boundary
     rw [show p x = b from hx]
     exact hb
   obtain ⟨V, hKV, e, t, ht⟩ := (alongConnecting_eq_zero_iff hT hK hKU s).mp hs
-  obtain ⟨W, hW, hWU, hWV⟩ := exists_fibreTube_le p.continuous hp.isClosedMap hKV hb
+  obtain ⟨W, hW, hWU, hWV⟩ := exists_fiberTube_le p.continuous hp.isClosedMap hKV hb
   refine ⟨W, hWU, hW, res _ hWV t, ?_⟩
   have hn := ConcreteCategory.congr_hom (T.g.hom.naturality (homOfLE hWV).op) t
   change T.g.hom.app (op (Opens.comap p W)) (res _ hWV t) =

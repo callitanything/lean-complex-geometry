@@ -1,14 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFibreDimension
+public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
 public import ComplexGeometry.Fibration.DirectImage.RankOne.RankOneExtension
-import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Local sections near an exceptional value
 
-Regular fibres of section dimension one occur on a punctured
-neighbourhood. Their extensions have nonzero restrictions over
+Regular fibers of section dimension one occur on a punctured
+neighborhood. Their extensions have nonzero restrictions over
 points arbitrarily close to the missing value.
 -/
 
@@ -30,27 +30,27 @@ variable {E F ι : Type*} {M B : Type}
 
 theorem frequently_tube_section_of_punctured_rank_one [T1Space B] (hpr : IsProperMap p)
     (hr : ∀ᶠ a in 𝓝[≠] b, ∃ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFibreSectionDimension e hp L a hd = 1) :
+      regularFiberSectionDimension e hp L a hd = 1) :
     ∃ᶠ a in 𝓝 b, ∃ W : Opens B, a ∈ W ∧
-      ∃ (s : L.sectionsOn (fibreTube hp.continuous W)) (x : fibreTube hp.continuous W),
+      ∃ (s : L.sectionsOn (fiberTube hp.continuous W)) (x : fiberTube hp.continuous W),
         p x.val = a ∧ s.val x ≠ 0 := by
   classical
   have hfreq : ∃ᶠ a in 𝓝 b, a ≠ b :=
     Filter.frequently_iff_neBot.mpr (nhdsNE_neBot_curve b)
   have hnear : ∀ᶠ a in 𝓝 b, a ≠ b →
       ∃ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-        regularFibreSectionDimension e hp L a hd = 1 := by
+        regularFiberSectionDimension e hp L a hd = 1 := by
     simpa only [mem_compl_iff, mem_singleton_iff] using (eventually_nhdsWithin_iff.mp hr)
   obtain ⟨S, hS, hSo, hbS⟩ := mem_nhds_iff.mp hnear
   let V : Opens B := ⟨S \ {b}, hSo.sdiff isClosed_singleton⟩
   have hreg (a : V) : ∃ hd : ∀ x, p x = a.val →
       Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFibreSectionDimension e hp L a.val hd = 1 := by
+      regularFiberSectionDimension e hp L a.val hd = 1 := by
     apply hS a.property.1
     simpa using a.property.2
   let hd : ∀ (a : V) (x : M), p x = a.val →
       Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x) := fun a ↦ (hreg a).choose
-  have hdim : ∀ a : V, let A := regularFibreAtlas e hp a.val (hd a)
+  have hdim : ∀ a : V, let A := regularFiberAtlas e hp a.val (hd a)
       letI := A.chartedSpace
       letI := A.isManifold
       Module.finrank ℂ (L.pullback A.contMDiff_val).sections = 1 := by

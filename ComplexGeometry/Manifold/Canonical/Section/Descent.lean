@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.FiniteCentreCanonical
+public import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
 public import ComplexGeometry.LineBundle.Canonical.Basic
 
 /-!
-# Transport of nonzero pluricanonical sections through modifications with finite centre
+# Transport of nonzero pluricanonical sections through modifications with finite center
 -/
 
 @[expose] public noncomputable section

@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Tube.Period.DiscPeriodClasses
 public import ComplexGeometry.Fibration.Tube.Detection.SmallIrreducibleTube
 
 /-!
-# Integral period classes near an irreducible fibre of a proper map to a curve
+# Integral period classes near an irreducible fiber of a proper map to a curve
 -/
 
 public section
@@ -55,8 +55,8 @@ theorem exists_disc_period_classes_curve (b : B)
             n • integralFirstValue (⟨p, hp.continuous⟩ : C(M, B)) hpr a.val ha s ∧
           BaseMap.pullConstant (TopCat.ofHom (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)) ℤ 1 y =
             n • integralFirstValue (⟨p, hp.continuous⟩ : C(M, B)) hpr a.val ha t) ∧
-        τ • integralHolomorphicClass E (fibreTube hp.continuous W) 1 x =
-          integralHolomorphicClass E (fibreTube hp.continuous W) 1 y := by
+        τ • integralHolomorphicClass E (fiberTube hp.continuous W) 1 x =
+          integralHolomorphicClass E (fiberTube hp.continuous W) 1 y := by
   obtain ⟨U, hbU, hUO, ⟨e⟩, hd⟩ := exists_disc_off_criticalValues hp hpr b (O.isOpen.mem_nhds hb)
   have i : ∀ y ∈ U, y ≠ b → y ∈ regularValueOpen d hp hpr := by
     intro y hy hn
@@ -65,7 +65,7 @@ theorem exists_disc_period_classes_curve (b : B)
     exact hd x (hx.symm ▸ hy) (hx ▸ hn)
   have hcU : ∀ y ∈ U, IsPreconnected (p ⁻¹' {y}) := by
     intro y _
-    exact (isConnected_fibre_curve hp hs hc hpr y).isPreconnected
+    exact (isConnected_fiber_curve hp hs hc hpr y).isPreconnected
   have hgU := hg.restrict (show U ≤ O from hUO)
   obtain ⟨W, hbW, hWU, hW, n, hn, x, y, hv, he⟩ :=
     exists_disc_period_classes hp hpr hs e

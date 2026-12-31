@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
 public import ComplexGeometry.Sheaf.Period.Rational.RationalSectionModule
-public import ComplexGeometry.Topology.FibreBundle.Parallel.ParallelEvaluation
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelEvaluation
 
 /-!
 # The vector space of sections over regular values
@@ -30,7 +30,7 @@ variable [SecondCountableTopology X] (hpr : IsProperMap p) (hs : Surjective p)
 /-- A linear isomorphism with the parallel families on a regular open set. -/
 def rationalValuesEquiv :
     rationalFirstSections (⟨p, hp.continuous⟩ : C(X, B)) U ≃ₗ[ℚ]
-      parallelFibreClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1 :=
+      parallelFiberClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1 :=
   LinearEquiv.ofBijective (rationalValues hp U).toRatLinearMap
     (bijective_rationalValues hp hpr hs hd)
 
@@ -38,20 +38,20 @@ include hpr hs hd
 
 theorem finrank_rationalFirstSections [PathConnectedSpace U] (a : U) :
     Module.finrank ℚ (rationalFirstSections (⟨p, hp.continuous⟩ : C(X, B)) U) =
-      Module.finrank ℚ (invariantFibreClasses (⟨p, hp.continuous⟩ : C(X, B)) a 1) := by
+      Module.finrank ℚ (invariantFiberClasses (⟨p, hp.continuous⟩ : C(X, B)) a 1) := by
   calc
-    _ = Module.finrank ℚ (parallelFibreClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1) :=
+    _ = Module.finrank ℚ (parallelFiberClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1) :=
       (rationalValuesEquiv hp hpr hs hd).finrank_eq
-    _ = _ := (hasLocalProducts_tube hp hpr hs hd).finrank_parallelFibreClasses
+    _ = _ := (hasLocalProducts_tube hp hpr hs hd).finrank_parallelFiberClasses
       (fun b ↦ hpr.isCompact_preimage isCompact_singleton) a 1
 
 theorem range_evaluate_rationalValues [PathConnectedSpace U] (a : U) :
-    LinearMap.range ((evaluateFibre (⟨p, hp.continuous⟩ : C(X, B)) a 1).comp
+    LinearMap.range ((evaluateFiber (⟨p, hp.continuous⟩ : C(X, B)) a 1).comp
       (rationalValues hp U).toRatLinearMap) =
-      invariantFibreClasses (⟨p, hp.continuous⟩ : C(X, B)) a 1 := by
+      invariantFiberClasses (⟨p, hp.continuous⟩ : C(X, B)) a 1 := by
   rw [LinearMap.range_comp_of_range_eq_top _
     (LinearMap.range_eq_top.mpr (bijective_rationalValues hp hpr hs hd).surjective)]
-  exact (hasLocalProducts_tube hp hpr hs hd).range_evaluateFibre
+  exact (hasLocalProducts_tube hp hpr hs hd).range_evaluateFiber
     (fun b ↦ hpr.isCompact_preimage isCompact_singleton) a 1
 
 end ComplexGeometry

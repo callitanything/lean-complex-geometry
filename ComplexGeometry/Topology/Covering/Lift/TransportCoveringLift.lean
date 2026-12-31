@@ -4,7 +4,7 @@ public import ComplexGeometry.Topology.Covering.Lift.LiftPathHomotopy
 public import Mathlib.Topology.Covering.Basic
 
 /-!
-# Transport of a connected fibre in a lift through a covering
+# Transport of a connected fiber in a lift through a covering
 -/
 
 @[expose] public noncomputable section
@@ -17,12 +17,12 @@ namespace ComplexGeometry
 variable {X Y B : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace B]
   {r : C(X,Y)} {q : C(Y,B)} {a b : Y}
 
-/-- Transport for the composite respects the smaller fibres of the lift.
+/-- Transport for the composite respects the smaller fibers of the lift.
 It suffices to know that transport is onto at the endpoint. -/
-theorem isPathConnected_fibre_of_covered_path (hq : IsCoveringMap q)
+theorem isPathConnected_fiber_of_covered_path (hq : IsCoveringMap q)
     (hp : HasLocalProducts (q.comp r)) (γ : Path a b)
     (ha : IsPathConnected (r ⁻¹' {a})) : IsPathConnected (r ⁻¹' {b}) := by
-  let T := (hp.nonempty_fibrePathLift (γ.map q.continuous)).some
+  let T := (hp.nonempty_fiberPathLift (γ.map q.continuous)).some
   let A := ↥(r ⁻¹' {a})
   let D := ↥(q.comp r ⁻¹' {q a})
   let i : A → D := fun x ↦ ⟨x.val,congrArg q (show r x.val = a from x.property)⟩

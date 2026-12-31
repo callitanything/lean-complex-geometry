@@ -34,7 +34,7 @@ structure PeriodData (f : IsEllipticFibration E p) where
   U : ((R.homLine (canonicalLine ℂ B)).pullback f.holomorphic).Hom (canonicalLine E X)
   correction : IsPrimitiveCorrection f.holomorphic f.surjective U
   flow : B → ℂ → X → X
-  entire : ∀ i, IsEntireFibreFlow p (verticalField f.holomorphic f.surjective R U correction e i)
+  entire : ∀ i, IsEntireFiberFlow p (verticalField f.holomorphic f.surjective R U correction e i)
     (verticalFlowDomain f.holomorphic R e i) (flow i)
   s₄ : (R.power (-4)).sections
   s₆ : (R.power (-6)).sections

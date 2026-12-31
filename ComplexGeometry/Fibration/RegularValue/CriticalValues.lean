@@ -9,7 +9,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Basic
 
 Sard's lemma on the real vector space underlying a complex chart shows that
 the critical values have measure zero in each target chart. Compactness gives
-a finite source atlas. No finite-fibre hypothesis is needed.
+a finite source atlas. No finite-fiber hypothesis is needed.
 -/
 
 public section

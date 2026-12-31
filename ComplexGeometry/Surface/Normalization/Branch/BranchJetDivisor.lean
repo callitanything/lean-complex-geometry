@@ -48,14 +48,14 @@ theorem branchJetDivisor_toNat (b : B) :
     (h.branchJetDivisor d ha b).toNat = h.delta (i b) + h.delta (i b) * h.delta (i b) :=
   Int.toNat_natCast _
 
-theorem mem_range_fibrePullback_of_jet (x : X)
+theorem mem_range_fiberPullback_of_jet (x : X)
     (v : ∀ a : ↥(i ⁻¹' {x}), holomorphicGerms ℂ a.val)
     (hv : ∀ a, parameter a.val ^ (h.branchJetDivisor d ha a.val).toNat ∣ v a) :
-    v ∈ Set.range (fibrePullback h.holomorphic x) := by
+    v ∈ Set.range (fiberPullback h.holomorphic x) := by
   let := (h.finite x).to_subtype
   have := h.finiteDimensional_defect d ha x
   apply mem_range_of_parameter_pow_dvd (fun a : ↥(i ⁻¹' {x}) ↦ a.val)
-    (fibrePullback h.holomorphic x) (h.delta x + h.delta x * h.delta x) le_rfl v
+    (fiberPullback h.holomorphic x) (h.delta x + h.delta x * h.delta x) le_rfl v
   intro a
   have he : i a.val = x := a.property
   simpa only [branchJetDivisor_toNat,he] using hv a

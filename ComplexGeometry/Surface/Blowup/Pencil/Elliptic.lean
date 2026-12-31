@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibres
+public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
 public import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
 public import ComplexGeometry.Surface.Intersection.IsotropicPencil
 
@@ -43,14 +43,14 @@ theorem exists_resolved_elliptic_pencil :
       D.projection ∘ j = id ∧ range j = range (exceptional e a)) ∧
       ∀ b : RiemannSphere, IsIrreducibleAnalyticSubset E (D.projection ⁻¹' {b}) ∧
         ((CurveDivisor.line (CurveDivisor.point b)).pullback D.holomorphic).IsReducedSection
-      (fibreDivisorSection D.holomorphic b) (D.projection ⁻¹' {b}) ∧
-        arithmeticGenus (fibreDivisorSection D.holomorphic b) = 1 := by
+      (fiberDivisorSection D.holomorphic b) (D.projection ⁻¹' {b}) ∧
+        arithmeticGenus (fiberDivisorSection D.holomorphic b) = 1 := by
   obtain ⟨t,s,hs,ht⟩ := exists_independent_sections_of_one_lt_finrank
     (show 1 < finrank ℂ H.sections by omega)
   obtain ⟨a,hz,hi⟩ := exists_unique_transverse_of_degree_one hu hp hs ht
   obtain ⟨D⟩ := nonempty_pencilResolution e a s t hu hz hi
   exact ⟨a,s,t,D,hs,ht,hz,D.elliptic hu hp hk,D.exists_exceptional_section,
-    fun b ↦ ⟨D.irreducible_fibre hu hp b,D.reduced_fibre hu hp b,
-      D.arithmeticGenus_fibre b hu hk⟩⟩
+    fun b ↦ ⟨D.irreducible_fiber hu hp b,D.reduced_fiber hu hp b,
+      D.arithmeticGenus_fiber b hu hk⟩⟩
 
 end ComplexGeometry.PointBlowup

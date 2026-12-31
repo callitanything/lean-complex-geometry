@@ -34,8 +34,8 @@ variable (hp : IsProperMap p)
 
 include hd
 
-/-- Over a neighbourhood chosen for the section, vanishing at any one
-point gives vanishing on that neighbourhood. -/
+/-- Over a neighborhood chosen for the section, vanishing at any one
+point gives vanishing on that neighborhood. -/
 theorem exists_detection_of_tubes (s : S (constantImage p P 1).obj U) (a : U) :
     ∃ (V : Opens B) (e : V ≤ U), a.val ∈ V ∧ ∀ (b : B) (hb : b ∈ V),
       constantValue p J hp b (e hb) s = 0 → res _ e s = 0 := by

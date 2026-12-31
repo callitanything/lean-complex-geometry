@@ -9,7 +9,7 @@ public import ComplexGeometry.Topology.Covering.Components.CoveringComponent
 
 A homeomorphism over the base can be adjusted by a deck transformation
 on the target to send a chosen component to any chosen component, provided
-the latter projects surjectively and the group is transitive on fibres.
+the latter projects surjectively and the group is transitive on fibers.
 -/
 
 public section

@@ -8,7 +8,7 @@ import Mathlib.Data.Nat.Factorial.Basic
 # Inclusion of deck groups in a tower of covers
 
 The subgroup of deck maps fixing the intermediate projection need not
-be normal. Finite fibres of the lower map suffice for finite index.
+be normal. Finite fibers of the lower map suffice for finite index.
 -/
 
 @[expose] public section

@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Period.Gluing.PeriodValueCongr
 
 /-!
-# An additive period map on each fibre, including singular fibres
+# An additive period map on each fiber, including singular fibers
 -/
 
 public section
@@ -35,11 +35,11 @@ include hφ
 
 include hp in
 theorem existsUnique_periodValue (b : U) :
-    ∃! f : fibreCohomology p b.val ℤ →+ ℂ,
+    ∃! f : fiberCohomology p b.val ℤ →+ ℂ,
       ∀ (V : Opens B) (e : V ≤ U) (hb : b.val ∈ V) (t : integralFirstSections p V),
         f (integralFirstValue p hp b.val hb t) = φ e t ⟨b.val, hb⟩ := by
   classical
-  have hex : ∀ x : fibreCohomology p b.val ℤ, ∃ z : ℂ,
+  have hex : ∀ x : fiberCohomology p b.val ℤ, ∃ z : ℂ,
       ∀ (V : Opens B) (e : V ≤ U) (hb : b.val ∈ V) (t : integralFirstSections p V),
         integralFirstValue p hp b.val hb t = x → φ e t ⟨b.val, hb⟩ = z := by
     intro x
@@ -47,7 +47,7 @@ theorem existsUnique_periodValue (b : U) :
     refine ⟨φ e t ⟨b.val, hb⟩, ?_⟩
     intro W i hw s hs
     exact periodValue_eq_of_integralFirstValue_eq φ hφ i e b.val hw hb s t (hs.trans ht.symm)
-  let f : fibreCohomology p b.val ℤ → ℂ := fun x ↦ Classical.choose (hex x)
+  let f : fiberCohomology p b.val ℤ → ℂ := fun x ↦ Classical.choose (hex x)
   have hf : ∀ (V : Opens B) (e : V ≤ U) (hb : b.val ∈ V) (t : integralFirstSections p V),
       f (integralFirstValue p hp b.val hb t) = φ e t ⟨b.val, hb⟩ := by
     intro V e hb t
@@ -75,7 +75,7 @@ theorem existsUnique_periodValue (b : U) :
     change f (x + y) = ((φ (inf_le_left.trans e)) s') ⟨b.val, hk⟩ + ((φ (inf_le_left.trans e)) t') ⟨b.val, hk⟩ at hab
     rw [← has, ← hat, hs', ht'] at hab
     exact hab
-  let F : fibreCohomology p b.val ℤ →+ ℂ := { toFun := f, map_zero' := fzero, map_add' := fadd }
+  let F : fiberCohomology p b.val ℤ →+ ℂ := { toFun := f, map_zero' := fzero, map_add' := fadd }
   refine ⟨F, ?_, ?_⟩
   · exact hf
   · intro G hG

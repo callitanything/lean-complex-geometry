@@ -80,8 +80,8 @@ theorem equal_edge_backbone_branch_iff (hpos : ∀ t, 0 < w t) (hconn : G.Connec
       · exact hfull
 
 include hbal in
-/-- A degree-three vertex with an equal-weight neighbour has exactly two
-other neighbours, both leaves of half weight. -/
+/-- A degree-three vertex with an equal-weight neighbor has exactly two
+other neighbors, both leaves of half weight. -/
 theorem equal_branch_exactly_two_leaves (hpos : ∀ t, 0 < w t) {v a : V}
     (ha : G.Adj v a) (he : w a = w v) (hdeg : G.degree v = 3) :
     ∃ b c, b ≠ c ∧ a ≠ b ∧ a ≠ c ∧ G.Adj v b ∧ G.Adj v c ∧
@@ -99,7 +99,7 @@ theorem equal_branch_exactly_two_leaves (hpos : ∀ t, 0 < w t) {v a : V}
   have hc' := Finset.mem_erase.mp hcmem
   have hb := (G.mem_neighborFinset v b).mp hb'.2
   have hc := (G.mem_neighborFinset v c).mp hc'.2
-  have hcases := equal_neighbour_two_leaves G w hbal hpos ha hb hc (Ne.symm hb'.1)
+  have hcases := equal_neighbor_two_leaves G w hbal hpos ha hb hc (Ne.symm hb'.1)
     (Ne.symm hc'.1) hbc he
   refine ⟨b,c,hbc,Ne.symm hb'.1,Ne.symm hc'.1,hb,hc,hcases.1,hcases.2.1,
     hcases.2.2.1,hcases.2.2.2,?_⟩
@@ -149,7 +149,7 @@ theorem equal_edge_primitive_backbone (hpos : ∀ t, 0 < w t) (hconn : G.Connect
       · rcases equal_edge_global_cover G w hbal hpos hconn ha he y with
           ⟨_,b,hyb,hb⟩ | ⟨hyhalf,_,_,_,_,_⟩
         · have hbe : w b = w y := hb.trans hys.symm
-          have hxye := equal_neighbour_degree_two_all_equal G w hbal hyb hbe hydeg x hxy.symm
+          have hxye := equal_neighbor_degree_two_all_equal G w hbal hyb hbe hydeg x hxy.symm
           omega
         · have hp := hpos root
           omega
@@ -163,8 +163,8 @@ theorem equal_edge_primitive_backbone (hpos : ∀ t, 0 < w t) (hconn : G.Connect
 
 include hbal in
 /-- Each branching vertex of a primitive equal-weight case has one
-weight-two neighbour and exactly two weight-one leaf neighbours. -/
-theorem equal_edge_primitive_branch_neighbours (hpos : ∀ t, 0 < w t) (hconn : G.Connected)
+weight-two neighbor and exactly two weight-one leaf neighbors. -/
+theorem equal_edge_primitive_branch_neighbors (hpos : ∀ t, 0 < w t) (hconn : G.Connected)
     {root a : V} (ha : G.Adj root a) (he : w a = w root) (hdeg : 3 ≤ G.degree root)
     (hprimitive : Finset.univ.gcd w = 1) {v : V} (hv : w v = w root)
     (hvdeg : G.degree v = 3) :
@@ -209,7 +209,7 @@ theorem equal_edge_primitive_graph (hpos : ∀ t, 0 < w t) (hconn : G.Connected)
     equal_edge_primitive_backbone G w hbal hpos hconn ha he hdeg hprimitive
   refine ⟨hroot,z,p,hpath,hne,hspan,hedges,hbranch,hweights,?_⟩
   intro v hv
-  exact equal_edge_primitive_branch_neighbours G w hbal hpos hconn ha he hdeg hprimitive
+  exact equal_edge_primitive_branch_neighbors G w hbal hpos hconn ha he hdeg hprimitive
     v.property ((hbranch v).mpr hv)
 
 end ComplexGeometry.IntersectionMatrix

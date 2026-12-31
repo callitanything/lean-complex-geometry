@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Flow.Global.OrbitLattice
 
 /-!
-# The common periods of a flow on a connected fibre
+# The common periods of a flow on a connected fiber
 -/
 
 @[expose] public noncomputable section
@@ -15,8 +15,8 @@ namespace ComplexGeometry
 
 variable {E X B : Type*}
 
-/-- Times which are periods of every orbit on the fibre. On the empty
-fibre this is the whole space, so the lattice result uses a point. -/
+/-- Times which are periods of every orbit on the fiber. On the empty
+fiber this is the whole space, so the lattice result uses a point. -/
 def timePeriods (p : X → B) (F : ℂ → X → X) (b : B) : Submodule ℤ ℂ :=
   ⨅ x : ↥(p ⁻¹' {b}), translationPeriods (fun t ↦ F t x.val)
 
@@ -25,12 +25,12 @@ theorem mem_timePeriods {t : ℂ} {p : X → B} {F : ℂ → X → X} {b : B} :
   rw [timePeriods,Submodule.mem_iInf]
   exact ⟨fun h x hx ↦ h ⟨x,hx⟩,fun h x ↦ h x.val x.property⟩
 
-namespace IsEntireFibreFlow
+namespace IsEntireFiberFlow
 
 variable [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] {V : X → E}
   {p : X → B} {F : ℂ → X → X} {U : Set B} {b : B}
-  (hF : IsEntireFibreFlow p V U F) (hb : b ∈ U)
+  (hF : IsEntireFiberFlow p V U F) (hb : b ∈ U)
 
 include hF hb
 
@@ -62,6 +62,6 @@ theorem timePeriods_lattice [CompactSpace ↥(p ⁻¹' {b})] {x : X} (hx : p x =
   let hd := hF.discrete_periods hb A hn hx
   exact ⟨hd,hF.isZLattice_periods hb A hn hc hx⟩
 
-end IsEntireFibreFlow
+end IsEntireFiberFlow
 
 end ComplexGeometry

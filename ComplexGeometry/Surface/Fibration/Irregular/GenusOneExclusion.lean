@@ -30,7 +30,7 @@ variable {C : Type} [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(�
 
 include ha h hk hp hs hz hq
 
-/-- The test at degree two suffices. Singular fibres and disconnected fibres
+/-- The test at degree two suffices. Singular fibers and disconnected fibers
 are allowed. -/
 theorem second_excess_of_genus_one_base (hg : curveGenus C = 1) :
     ∃ J : LineCocycle E X X, finrank ℂ (J.homLine (canonicalLine E X)).sections <
@@ -40,7 +40,7 @@ theorem second_excess_of_genus_one_base (hg : curveGenus C = 1) :
   let F := (line (point b)).pullback hp
   have hfk : 0 < F.intersectionNumber d K := by
     rw [intersectionNumber_comm]
-    exact canonical_intersection_fibre_pos_of_nef_of_bot ha h hk hp hs b
+    exact canonical_intersection_fiber_pos_of_nef_of_bot ha h hk hp hs b
   rcases degree_zero_twist_or_excess ha h hk hp hs hz hq hg (le_refl 2) with
     ⟨P, hP, s, ht⟩ | he
   · let L := (P.pullback hp).tensor (K.power (2 : ℕ))

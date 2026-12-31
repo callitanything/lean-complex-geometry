@@ -6,7 +6,7 @@ public import ComplexGeometry.LineBundle.Root.Cover.IrreducibleRoot
 public import ComplexGeometry.Fibration.Curve.CurveSurjection
 
 /-!
-# A connected unramified cover with reduced central fibre for a map to a coordinate domain
+# A connected unramified cover with reduced central fiber for a map to a coordinate domain
 -/
 
 public section
@@ -55,12 +55,12 @@ theorem exists_rootPresentation_of_coordinate [ConnectedSpace M] [Nontrivial B]
   have hi' : IsIrreducibleAnalyticSubset E ((t ∘ p) ⁻¹' {0}) := by
     simpa only [hzero] using hi
   obtain ⟨D, hD⟩ := exists_reduced_rootPresentation hf hn hi'
-  obtain ⟨hconn, hfibre, heq⟩ := D.connected_of_base_parameter hpr ho hc he hb
+  obtain ⟨hconn, hfiber, heq⟩ := D.connected_of_base_parameter hpr ho hc he hb
   refine ⟨D, hD, hconn, ?_, heq, ?_⟩
   · rw [heq]
-    exact hfibre
+    exact hfiber
   · intro S hS
-    have hZ := isAnalyticHypersurface_fibre hf hn
+    have hZ := isAnalyticHypersurface_fiber hf hn
     simpa only [hzero] using D.image_component_parameter hZ hi' hS
 
 end ComplexGeometry

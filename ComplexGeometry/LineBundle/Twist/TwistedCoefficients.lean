@@ -7,7 +7,7 @@ public import ComplexGeometry.Manifold.Function.PowerDecomposition
 # Changes of frame of the coefficients in the twisted decomposition
 
 In each frame of the line bundle, apply the decomposition of holomorphic
-functions. Along a fibre the change of frame is a single scalar, so it
+functions. Along a fiber the change of frame is a single scalar, so it
 commutes with extraction of a character coefficient.
 -/
 

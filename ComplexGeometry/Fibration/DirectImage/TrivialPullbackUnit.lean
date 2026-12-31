@@ -36,18 +36,18 @@ theorem trivialPullbackUnit :
       holomorphicAdditiveMap hi := by
   ext U g
   change HolomorphicFunction E U.unop at g
-  change (show HolomorphicFunction F (fibreTube hi.continuous U.unop) from
-    (trivialModuleIso F Z).hom.val.app (op (fibreTube hi.continuous U.unop))
+  change (show HolomorphicFunction F (fiberTube hi.continuous U.unop) from
+    (trivialModuleIso F Z).hom.val.app (op (fiberTube hi.continuous U.unop))
       ((trivial E M).pullbackUnit hi |>.val.app U ((trivialModuleIso E M).inv.val.app U g))) = _
   ext x
   let t : (trivial E M).sectionsOn U.unop := (trivialModuleIso E M).inv.val.app U g
-  let u : (trivial F Z).sectionsOn (fibreTube hi.continuous U.unop) :=
+  let u : (trivial F Z).sectionsOn (fiberTube hi.continuous U.unop) :=
     ((trivial E M).pullbackUnit hi).val.app U t
   change (show HolomorphicFunction F _ from (trivialModuleIso F Z).hom.val.app _ u) x = _
   calc
     _ = u.val x := trivialModuleIso_hom_apply F Z u x
     _ = t.val ⟨i x, x.property⟩ := by
-      change (show ((trivial E M).pullback hi).sectionsOn (fibreTube hi.continuous U.unop) from
+      change (show ((trivial E M).pullback hi).sectionsOn (fiberTube hi.continuous U.unop) from
         ((trivial E M).pullbackUnit hi).val.app U t).val x = _
       rw [pullbackUnit_app, pullbackOn_apply]
       rfl

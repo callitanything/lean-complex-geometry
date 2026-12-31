@@ -76,15 +76,15 @@ theorem isClosedMap_project (hS : IsClosed S) : IsClosedMap (project a) := by
 theorem isProperMap_project [T2Space X] (hS : IsCompact S) : IsProperMap (project a) := by
   rw [isProperMap_iff_isClosedMap_and_compact_fibers]
   refine ⟨continuous_project a,isClosedMap_project a hS.isClosed,fun y ↦ ?_⟩
-  by_cases hy : y = centre a
-  · rwa [hy,fibre_centre]
-  · rw [fibre_ne_centre a hy]
+  by_cases hy : y = center a
+  · rwa [hy,fiber_center]
+  · rw [fiber_ne_center a hy]
     exact isCompact_singleton
 
 theorem t2Space [T2Space X] (hS : IsCompact S) : T2Space (PointCollapse a) :=
   t2Space_of_proper_surjective (isProperMap_project a hS) (surjective_project a)
 
-theorem continuousAt_rep (hS : IsClosed S) {y : PointCollapse a} (hy : y ≠ centre a) :
+theorem continuousAt_rep (hS : IsClosed S) {y : PointCollapse a} (hy : y ≠ center a) :
     ContinuousAt rep y := by
   apply continuousAt_through_closed_map (isClosedMap_project a hS) (surjective_project a)
   intro x hx
@@ -96,15 +96,15 @@ theorem continuousAt_rep (hS : IsClosed S) {y : PointCollapse a} (hy : y ≠ cen
 def away (hS : IsClosed S) : OpenPartialHomeomorph (PointCollapse a) X where
   toFun := rep
   invFun := project a
-  source := {centre a}ᶜ
+  source := {center a}ᶜ
   target := Sᶜ
   map_source' := fun _ h ↦ mt (rep_mem a).mp h
-  map_target' := fun _ h ↦ mt (project_eq_centre a).mp h
+  map_target' := fun _ h ↦ mt (project_eq_center a).mp h
   left_inv' := fun _ _ ↦ project_rep a _
   right_inv' := fun _ h ↦ rep_project a h
   open_source := by
-    have hc : IsClosed ({centre a} : Set (PointCollapse a)) := by
-      rw [← (isQuotientMap a).isCoinducing.isClosed_preimage,fibre_centre]
+    have hc : IsClosed ({center a} : Set (PointCollapse a)) := by
+      rw [← (isQuotientMap a).isCoinducing.isClosed_preimage,fiber_center]
       exact hS
     exact hc.isOpen_compl
   open_target := hS.isOpen_compl

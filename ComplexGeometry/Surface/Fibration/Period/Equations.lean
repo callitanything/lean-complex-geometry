@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Variation.EquationMatrix
-public import ComplexGeometry.Sheaf.Period.Variation.FibreRelations
+public import ComplexGeometry.Sheaf.Period.Variation.FiberRelations
 public import ComplexGeometry.Sheaf.Period.Variation.MarkedSection
 public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLocallyFree
 public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
@@ -36,8 +36,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
 
 include hu he hc in
 set_option backward.isDefEq.respectTransparency false in
-theorem hasEquations_fibrePeriodRelations :
-    PeriodKernel.HasEquations (fun t ↦ fibrePeriodRelations hp hpr a (u t) (fun y _ ↦ hd y) (e t) x) := by
+theorem hasEquations_fiberPeriodRelations :
+    PeriodKernel.HasEquations (fun t ↦ fiberPeriodRelations hp hpr a (u t) (fun y _ ↦ hd y) (e t) x) := by
   classical
   intro t
   have d : finrank ℂ E = 2 := by rw [a.finrank_eq, finrank_prod]; simp
@@ -60,7 +60,7 @@ theorem hasEquations_fibrePeriodRelations :
     eventually_all.mpr hv] with z hz hvz
   intro l
   rw [hAf z hz]
-  refine mem_fibrePeriodRelations_iff hp hpr a (u z) (fun y _ ↦ hd y)
+  refine mem_fiberPeriodRelations_iff hp hpr a (u z) (fun y _ ↦ hd y)
     (e z) x hz (hn _) hs v f hf ?_ l
   intro A k
   let := A.chartedSpace

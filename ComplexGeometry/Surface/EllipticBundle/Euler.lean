@@ -4,7 +4,7 @@ public import ComplexGeometry.Torus.SubmersionEuler
 public import ComplexGeometry.Manifold.Covering.EulerVanishing
 public import ComplexGeometry.Surface.Kodaira.Basic
 public import ComplexGeometry.Surface.EllipticBundle.Basic
-public import ComplexGeometry.Manifold.FibreBundle.BundleSubmersion
+public import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
 
 /-!
 # Euler vanishing for elliptic bundles and their unramified quotients

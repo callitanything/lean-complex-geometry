@@ -16,7 +16,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -27,21 +27,21 @@ open ProjectiveGrowth
 
 namespace Atlas.Arcs
 
-variable {T : Atlas P} {p q r : ↥T.centres} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
+variable {T : Atlas P} {p q r : ↥T.centers} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
 
 open PointBlowup
 
 variable (e : E ≃L[ℂ] ℂ × ℂ) {y : PointBlowup e (0 : E)}
 
-theorem expression_ray_finite (S : T.Arcs) (p : ↥T.centres) (z : ℂ) :
+theorem expression_ray_finite (S : T.Arcs) (p : ↥T.centers) (z : ℂ) :
     S.expression e p ∘ ray e (↑z : RiemannSphere) =
       fun t ↦ S.sol.value p z t + T.node p z := by
   funext t
   rw [comp_apply,S.expression_finite e p (ray_direction e _ t),ray_fst,output]
 
-theorem expression_ray_infinity (S : T.Arcs) (p : ↥T.centres) :
+theorem expression_ray_infinity (S : T.Arcs) (p : ↥T.centers) :
     S.expression e p ∘ ray e infinity =
-      fun t ↦ S.sol.inverseValue p 0 t + T.centre p infinity := by
+      fun t ↦ S.sol.inverseValue p 0 t + T.center p infinity := by
   funext t
   rw [comp_apply,expression,S.correction_inverse e p (by simp),ray_direction,
     atInfinity_infinity,ray_snd]
@@ -52,7 +52,7 @@ theorem projected_first_infinity [CompleteSpace E] (S : T.Arcs) (hp : infinity �
   have h := S.first_infinity hp
   have he : (hyperplane.power (-1)).factor ((hyperplane.power (-1)).indexAt infinity)
       ((hyperplane.power (-1)).indexAt p.val) infinity = 1 := by
-    rw [T.centre_infinity hp]
+    rw [T.center_infinity hp]
     exact (hyperplane.power (-1)).self _ _ ((hyperplane.power (-1)).mem_domain infinity)
   change normalChart (hyperplane.power (-1)) i P.project p.val infinity
     (fderiv ℂ (S.sol.inverseValue p 0) 0 1) = 1 at h
@@ -72,6 +72,6 @@ theorem normal_ray [CompleteSpace E] (S : T.Arcs) (hp : x ∈ T.patch p) :
 
 end Atlas.Arcs
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

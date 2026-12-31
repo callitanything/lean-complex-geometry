@@ -41,19 +41,19 @@ theorem position_period (l : Fin 2 → ℤ) (k : ℤ) (x : InouePlane) :
   have hs : (d.element l k • x).val.2.im / height (d.element l k • x) =
       x.val.2.im / height x + d.slope (cast l) := by
     rw [height_smul, val_smul]
-    simp [element, shift, affine, AffineFibreMap.apply, height, add_div]
+    simp [element, shift, affine, AffineFiberMap.apply, height, add_div]
     exact mul_div_cancel_right₀ _ (height_pos x).ne'
   unfold position
   rw [hs, val_smul]
   have hb : ((d.element l k).affine.apply x.val).1.re = x.val.1.re + d.base (cast l) := by
-    simp [element, shift, affine, AffineFibreMap.apply]
+    simp [element, shift, affine, AffineFiberMap.apply]
   rw [hb, d.coords_add, d.coords_apply]
 
 theorem central_period_re (l : Fin 2 → ℤ) (k : ℤ) (x : InouePlane) :
     (d.period l k • x).val.2.re =
       x.val.2.re + d.slope (cast l) * x.val.1.re + (d.offset (cast l) + k * d.D) := by
   change (d.element l k • x).val.2.re = _
-  simp [val_smul, element, shift, affine, AffineFibreMap.apply, add_assoc]
+  simp [val_smul, element, shift, affine, AffineFiberMap.apply, add_assoc]
 
 def code (g : d.group) : Fin 3 → ℤ := ![d.index g 0, d.index g 1, d.central g]
 

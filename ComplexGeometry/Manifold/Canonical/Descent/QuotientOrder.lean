@@ -11,7 +11,7 @@ public import Mathlib.Topology.Covering.Deck
 # The canonical order of an unramified quotient
 
 Suppose a compact connected manifold carries a holomorphic volume form
-and a group acts by biholomorphisms transitively in each fibre. A canonical
+and a group acts by biholomorphisms transitively in each fiber. A canonical
 power on the quotient is trivial exactly when the corresponding power of
 the character on the volume form is trivial. Its order is the size of the
 image of this character, even if the action is not faithful.

@@ -7,8 +7,8 @@ public import Mathlib.Data.Finset.Card
 # Separating a family of persistent points of constant cardinality
 
 Choose pairwise disjoint neighborhoods around the points of the central
-fibre. Persistence gives one point in each, exhausting every nearby
-fibre.
+fiber. Persistence gives one point in each, exhausting every nearby
+fiber.
 -/
 
 public section

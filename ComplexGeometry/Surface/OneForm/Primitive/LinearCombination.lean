@@ -24,7 +24,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ
 
 open holomorphicGerms
 
-/-- Holomorphic primitives in a neighbourhood of each point. No choice of
+/-- Holomorphic primitives in a neighborhood of each point. No choice of
 lattice, global branches or common domain is part of the condition. -/
 @[expose] def HasLocalPrimitives (α : holomorphicOneForms E X) : Prop :=
   ∀ x : X, ∃ u : X → ℂ, ∀ᶠ y in 𝓝 x,
@@ -38,7 +38,7 @@ theorem period_hasLocalPrimitives {J : Type} {A : Submodule ℤ (J → ℂ)}
     (D : LatticePrimitives E X A) (j : J) : HasLocalPrimitives (D.forms j) := by
   intro x
   refine ⟨fun y ↦ D.lift x y j, ?_⟩
-  filter_upwards [(D.domain x).isOpen.mem_nhds (D.centre x)] with y hy
+  filter_upwards [(D.domain x).isOpen.mem_nhds (D.center x)] with y hy
   exact ⟨D.holomorphic _ _ _ hy, D.differential _ _ _ hy⟩
 
 theorem HasLocalPrimitives.add (h : HasLocalPrimitives α) (k : HasLocalPrimitives β) :

@@ -6,7 +6,7 @@ public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
 # Descent under a family of deck transformations
 
 It suffices to check equality of pulled-back tensors for a family that acts
-transitively in each fibre. The family need not be indexed without repetitions.
+transitively in each fiber. The family need not be indexed without repetitions.
 -/
 
 public section

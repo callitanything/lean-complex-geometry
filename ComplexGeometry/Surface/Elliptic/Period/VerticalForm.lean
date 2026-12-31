@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace B] [ConnectedSpace B]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
 
 open CategoryTheory Module
@@ -35,7 +35,7 @@ include hc hg hm in
 
 /-- The line of time parameters has degree minus the holomorphic Euler
 characteristic. Evaluation has the precise primitive power in every
-fibre, for one fixed isomorphism on the entire base. -/
+fiber, for one fixed isomorphism on the entire base. -/
 theorem exists_elliptic_vertical_form :
     ∃ (R : LineCocycle ℂ B B)
       (φ : (R.homLine (canonicalLine ℂ B)).moduleSheaf ≅
@@ -46,7 +46,7 @@ theorem exists_elliptic_vertical_form :
   have hpr := hp.continuous.isProperMap
   obtain ⟨R,⟨ρ⟩,⟨φ⟩⟩ := exists_elliptic_image_duality hp hpr e c hd hc hg
   have ha : ∀ b, IsConnected (p ⁻¹' {b}) :=
-    fun b ↦ (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc b).isConnected
+    fun b ↦ (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   have d : finrank ℂ E = 2 := e.finrank_eq.trans (by simp [finrank_prod])
   exact ⟨R,φ,⟨ρ⟩,structureEulerChar_eq_neg_degree_firstImage hp hpr ha d ρ,
     isPrimitiveCorrection_evaluationHom hp hs e c hd hc hg hm φ⟩
@@ -59,7 +59,7 @@ theorem IsEllipticFibration.exists_vertical_form (f : IsEllipticFibration E p)
       Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage f.holomorphic) ∧
       structureEulerChar E X = -R.degree ∧
       IsPrimitiveCorrection f.holomorphic f.surjective U := by
-  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFiber
   obtain ⟨R,φ,hR,hχ,hU⟩ :=
     exists_elliptic_vertical_form f.holomorphic f.surjective e c hd hc hg hm
   exact ⟨R,evaluationHom f.holomorphic φ.hom,hR,hχ,hU⟩

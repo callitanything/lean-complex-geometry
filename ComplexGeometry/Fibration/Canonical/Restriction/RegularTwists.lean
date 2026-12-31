@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Log.Period.IrrationalTwist
 public import ComplexGeometry.Fibration.Sphere.Rational.RationalLift
-public import ComplexGeometry.Fibration.Sphere.Rank.FibreInjection
+public import ComplexGeometry.Fibration.Sphere.Rank.FiberInjection
 
 /-!
 # Uniform irrational twists over the regular values
@@ -34,7 +34,7 @@ variable {E : Type*} {X : Type}
 include hsurj hc hb₁ hb₂
 
 /-- Nonzero rational sections give classes on the total space whose
-irrational twists have infinite order on every fibre over the given open
+irrational twists have infinite order on every fiber over the given open
 set. The lift is linear and injective. -/
 theorem exists_injective_rationalLift_sphere :
     ∃ L : rationalFirstSections (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
@@ -45,14 +45,14 @@ theorem exists_injective_rationalLift_sphere :
         letI := ChartedSpace.secondCountable_of_sigmaCompact E X
         let c := rationalValues hp (⟨Sᶜ, hs.isClosed.isOpen_compl⟩ : Opens RiemannSphere) γ
         ∀ (b : RiemannSphere) (hb : b ∉ S),
-          let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+          let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
           letI := A.chartedSpace
           letI : CompactSpace ↥(p ⁻¹' {b}) :=
             isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
           holomorphicCohomologyPullback A.contMDiff_val 1 (L γ) =
             rationalToHolomorphic F ↥(p ⁻¹' {b}) 1 (c.val ⟨b, hb⟩)) ∧
       ∀ γ, γ ≠ 0 → ∀ (b : RiemannSphere) (hb : b ∉ S),
-        let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+        let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
         letI := A.chartedSpace
         letI : CompactSpace ↥(p ⁻¹' {b}) :=
           isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
@@ -73,7 +73,7 @@ theorem exists_injective_rationalLift_sphere :
   have hLinj : Injective L := by
     intro γ δ hγδ
     obtain ⟨b, hb⟩ := hs.exists_notMem
-    let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+    let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
     let : ChartedSpace F ↥(p ⁻¹' {b}) := A.chartedSpace
     let := A.isManifold
     let : CompactSpace ↥(p ⁻¹' {b}) :=
@@ -84,7 +84,7 @@ theorem exists_injective_rationalLift_sphere :
     rw [← hL γ b hb, ← hL δ b hb, hγδ]
   refine ⟨L, hLinj, hL, ?_⟩
   intro γ hγ b hb
-  let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+  let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
   let : ChartedSpace F ↥(p ⁻¹' {b}) := A.chartedSpace
   let := A.isManifold
   let : CompactSpace ↥(p ⁻¹' {b}) :=

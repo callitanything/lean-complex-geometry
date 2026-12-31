@@ -32,7 +32,7 @@ theorem algebraicDimension_eq_one [ConnectedSpace Y] (d : finrank ℂ E = 2)
   exact (hu.trans ha.le).antisymm (one_le_algebraicDimension_of_curve_map hq.holomorphic hq.surjective)
 
 /-- The factor is defined on the given target, with the same base as
-the original fibration. No choice of contraction centres is required. -/
+the original fibration. No choice of contraction centers is required. -/
 theorem exists_elliptic_factor (d : finrank ℂ E = 2) (ha : algebraicDimension E X = 1) :
     ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)

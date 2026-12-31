@@ -2,11 +2,11 @@ module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralEvaluation
 public import ComplexGeometry.Sheaf.Module.Rank.FrameEvaluation
-public import ComplexGeometry.Fibration.LocalProduct.RegularFibreHomology
-public import ComplexGeometry.Fibration.LocalProduct.RegularFibreContractible
+public import ComplexGeometry.Fibration.LocalProduct.RegularFiberHomology
+public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
 
 /-!
-# Integral generators realize every parallel rational value on a regular fibre
+# Integral generators realize every parallel rational value on a regular fiber
 -/
 
 public section
@@ -38,10 +38,10 @@ attribute [local instance] push_leftExact push_additive enough has_ext
 
 include hs hd
 
-theorem surjective_evaluateFibre_of_integralFrame
+theorem surjective_evaluateFiber_of_integralFrame
     {s t : integralFirstSections (⟨p, hp.continuous⟩ : C(X, B)) U}
     (h : IsIntegralFrame (⟨p, hp.continuous⟩ : C(X, B)) hpr s t) (a : U) :
-    Surjective (evaluateFibre (⟨p, hp.continuous⟩ : C(X, B)) a 1) := by
+    Surjective (evaluateFiber (⟨p, hp.continuous⟩ : C(X, B)) a 1) := by
   let : ProperSpace E := FiniteDimensional.proper ℂ E
   let : LocallyCompactSpace X := ChartedSpace.locallyCompactSpace E X
   let : StronglyLocallyContractibleSpace X := stronglyLocallyContractible_of_real_model E X
@@ -51,11 +51,11 @@ theorem surjective_evaluateFibre_of_integralFrame
     rw [hx]
     exact b.property
   have hF (b : U) : LocallyContractibleSpace ↥(p ⁻¹' {b.val}) :=
-    locallyContractible_regularFibre hp b.val (hs b.val) (hreg b)
+    locallyContractible_regularFiber hp b.val (hs b.val) (hreg b)
   let : CompactSpace ↥(p ⁻¹' {a.val}) :=
     isCompact_iff_compactSpace.mp (hpr.isCompact_preimage isCompact_singleton)
   let : Module.Finite ℤ (IntegralHomology ↥(p ⁻¹' {a.val}) 1) :=
-    moduleFinite_integralHomology_regularFibre hp a.val (hs a.val) (hreg a) 1
-  exact surjective_evaluateFibre_of_integralFirstValue _ hpr hF a (h.surjective_value _ hpr a)
+    moduleFinite_integralHomology_regularFiber hp a.val (hs a.val) (hreg a) 1
+  exact surjective_evaluateFiber_of_integralFirstValue _ hpr hF a (h.surjective_value _ hpr a)
 
 end ComplexGeometry

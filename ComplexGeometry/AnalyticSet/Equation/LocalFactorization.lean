@@ -7,8 +7,8 @@ public import ComplexGeometry.Analysis.Hypersurface.Reduced.MarkedEquation
 # Factorization of two local holomorphic functions on a manifold
 
 The first equation need only define a nonzero germ. A single finite
-family works on a neighbourhood, and each weight occurs at smooth
-points arbitrarily close to the centre.
+family works on a neighborhood, and each weight occurs at smooth
+points arbitrarily close to the center.
 -/
 
 public section

@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U V : Opens M} {x : M}
 
 variable (A) in
-/-- Every point has a neighbourhood on which only its own stalk may be nonzero. -/
+/-- Every point has a neighborhood on which only its own stalk may be nonzero. -/
 def HasDiscreteStalkSupport : Prop :=
   ∀ x : M, ∃ V : Opens M, x ∈ V ∧ ∀ y ∈ V, y ≠ x → Subsingleton (moduleStalk A y)
 

@@ -34,7 +34,7 @@ theorem HasEllipticBundle.compactSpace (h : HasEllipticBundle E Y) : CompactSpac
     obtain ⟨u, hu⟩ := hk x.1
     have hp : f (t.proj x) = translationProjection B (x.1 + u) :=
       (t.base x).trans (periodic_translationProjection B u.property _).symm
-    obtain ⟨w, hw⟩ := t.exists_fibre_preimage hp
+    obtain ⟨w, hw⟩ := t.exists_fiber_preimage hp
     exact ⟨(x.1 + u, translationProjection F w), ⟨hu, trivial⟩, hw⟩
   exact isCompact_univ_iff.mp (he ▸ (hK.prod isCompact_univ).image t.continuous)
 
@@ -65,7 +65,7 @@ theorem HasEllipticBundle.isComplexTorus_iff (h : HasEllipticBundle E Y)
     intro y
     obtain ⟨x, rfl⟩ := t.surjective y
     exact ⟨(x.1, x.2 - b x.1), by simp [EllipticCoordinates.shifted]⟩
-  exact isComplexTorus_of_product_periods j B F hs (t.exists_fibreOrigin_shifted j hc) he
+  exact isComplexTorus_of_product_periods j B F hs (t.exists_fiberOrigin_shifted j hc) he
 
 theorem HasEllipticBundle.classification (h : HasEllipticBundle E Y)
     (hE : finrank ℂ E = 2) :

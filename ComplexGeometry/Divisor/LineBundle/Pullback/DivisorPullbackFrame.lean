@@ -37,13 +37,13 @@ theorem dense_pullback_canonicalSection (ho : IsOpenMap p) :
 
 theorem exists_pullback_frame {U : Opens B} (hU : U ≤ domain D b)
     {t : HolomorphicFunction ℂ U} (ht : ∀ z : U, t z = curveParameter b z.val) :
-    ∃ w : ((line D).pullback hp).sectionsOn (fibreTube hp.continuous U),
+    ∃ w : ((line D).pullback hp).sectionsOn (fiberTube hp.continuous U),
       (∀ x, w.val x ≠ 0) ∧
-      ((line D).pullback hp).toOpen (fibreTube hp.continuous U)
+      ((line D).pullback hp).toOpen (fiberTube hp.continuous U)
         ((line D).pullbackSections hp (canonicalSection D hD)) =
         (holomorphicPullback (contMDiff_tubeProjection hp U) t ^ (D b).toNat) • w := by
   let Q := (line D).pullback hp
-  have hQ : fibreTube hp.continuous U ≤ Q.domain b := by
+  have hQ : fiberTube hp.continuous U ≤ Q.domain b := by
     intro x hx
     exact hU hx
   refine ⟨Q.localFrame hQ, Q.localFrame_ne_zero hQ, ?_⟩

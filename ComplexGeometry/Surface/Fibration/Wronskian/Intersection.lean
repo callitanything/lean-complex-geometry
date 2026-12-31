@@ -37,7 +37,7 @@ theorem intersectionNumber_wronskianLine {ι μ : Type*}
     intersectionNumber_pullback_of_degree hp b,degree_canonicalLine,intersectionNumber_comm d A
       ((line (point b)).pullback hp)]
 
-theorem canonical_intersection_wronskian_add_fibre (m : ℤ) :
+theorem canonical_intersection_wronskian_add_fiber (m : ℤ) :
     let K := canonicalLine E X
     let F := (line (point b)).pullback hp
     K.intersectionNumber d ((F.tensor (K.power m)).wronskianLine hp) =

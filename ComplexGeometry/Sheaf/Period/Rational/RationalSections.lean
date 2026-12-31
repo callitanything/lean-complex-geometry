@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalGluing
-public import ComplexGeometry.Topology.FibreBundle.Parallel.ParallelRestriction
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelRestriction
 
 /-!
 # Sections of the first rational direct image on an arbitrary open set
@@ -37,10 +37,10 @@ abbrev rationalFirstRestrict (e : V ≤ U) :
 variable [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X]
   [StronglyLocallyContractibleSpace X]
 
-/-- Restriction to the fibres via the standard injective resolution. -/
+/-- Restriction to the fibers via the standard injective resolution. -/
 abbrev rationalFirstValues (U : Opens B) :
-    rationalFirstSections p U →+ parallelFibreClasses p U 1 :=
-  rationalFibreValues p (injectiveResolution (GX (TopCat.of X) ℚ)) U
+    rationalFirstSections p U →+ parallelFiberClasses p U 1 :=
+  rationalFiberValues p (injectiveResolution (GX (TopCat.of X) ℚ)) U
 
 theorem rationalFirstValues_restrict (e : V ≤ U) (s : rationalFirstSections p U) :
     rationalFirstValues p V (rationalFirstRestrict p e s) =
@@ -51,7 +51,7 @@ theorem rationalFirstValues_restrict (e : V ≤ U) (s : rationalFirstSections p 
 
 theorem bijective_rationalFirstValues (h : HasProductBasis p U) :
     Function.Bijective (rationalFirstValues p U) := by
-  exact (rationalFibreEquiv p (injectiveResolution (GX (TopCat.of X) ℚ)) h).bijective
+  exact (rationalFiberEquiv p (injectiveResolution (GX (TopCat.of X) ℚ)) h).bijective
 
 theorem bijective_rationalFirstRestrict (h : HasProductBasis p U) (e : V ≤ U)
     (he : Function.Bijective (restrictParallel p e 1)) :

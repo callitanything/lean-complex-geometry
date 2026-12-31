@@ -6,7 +6,7 @@ public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
 public import ComplexGeometry.Torus.EllipticCurve.Isogeny
 
 /-!
-# The fibrewise rotation differs from the identity by an isogeny
+# The fiberwise rotation differs from the identity by an isogeny
 -/
 
 public section
@@ -21,26 +21,26 @@ attribute [local instance] nontrivial_ellipticQuotient
 variable {n m : ℕ} (d : BiellipticData n m)
 
 theorem BiellipticData.exists_rotation_isogeny :
-    ∃ q : EllipticQuotient d.fibre →+ EllipticQuotient d.fibre,
+    ∃ q : EllipticQuotient d.fiber →+ EllipticQuotient d.fiber,
       IsLocalDiffeomorph 𝓘(ℂ) 𝓘(ℂ) ∞ q ∧ IsEllipticIsogeny q ∧
-      ∀ y, q (translationProjection d.fibre y) + translationProjection d.fibre y =
-        translationProjection d.fibre (d.c * y) := by
+      ∀ y, q (translationProjection d.fiber y) + translationProjection d.fiber y =
+        translationProjection d.fiber (d.c * y) := by
   let A : ℂ →L[ℂ] ℂ := (d.c - 1) • ContinuousLinearMap.id ℂ ℂ
-  have hA (v : ℂ) (hv : v ∈ d.fibre) : A v ∈ d.fibre := by
-    change (d.c - 1) * v ∈ d.fibre
-    simpa only [sub_mul, one_mul] using d.fibre.sub_mem (d.preserves v hv) hv
-  obtain ⟨q, ⟨hq, he⟩, _⟩ := existsUnique_torusHom_of_linear d.fibre d.fibre A hA
+  have hA (v : ℂ) (hv : v ∈ d.fiber) : A v ∈ d.fiber := by
+    change (d.c - 1) * v ∈ d.fiber
+    simpa only [sub_mul, one_mul] using d.fiber.sub_mem (d.preserves v hv) hv
+  obtain ⟨q, ⟨hq, he⟩, _⟩ := existsUnique_torusHom_of_linear d.fiber d.fiber A hA
   have hc : d.c - 1 ≠ 0 := sub_ne_zero.mpr (d.primitive.ne_one d.nontrivial)
   have hsur : Surjective q := by
     intro y
-    obtain ⟨w, rfl⟩ := (show Surjective (translationProjection d.fibre) from Quotient.mk_surjective) y
-    refine ⟨translationProjection d.fibre ((d.c - 1)⁻¹ * w), ?_⟩
+    obtain ⟨w, rfl⟩ := (show Surjective (translationProjection d.fiber) from Quotient.mk_surjective) y
+    refine ⟨translationProjection d.fiber ((d.c - 1)⁻¹ * w), ?_⟩
     rw [he]
-    change translationProjection d.fibre ((d.c - 1) * ((d.c - 1)⁻¹ * w)) = _
+    change translationProjection d.fiber ((d.c - 1) * ((d.c - 1)⁻¹ * w)) = _
     rw [← mul_assoc, mul_inv_cancel₀ hc, one_mul]
   have hn : q ≠ 0 := by
     intro hz
-    obtain ⟨y, hy⟩ := exists_ne (0 : EllipticQuotient d.fibre)
+    obtain ⟨y, hy⟩ := exists_ne (0 : EllipticQuotient d.fiber)
     obtain ⟨x, hx⟩ := hsur y
     apply hy
     rw [← hx, hz]
@@ -49,7 +49,7 @@ theorem BiellipticData.exists_rotation_isogeny :
   refine ⟨q, hlocal, hisog, ?_⟩
   intro y
   rw [he]
-  change translationProjection d.fibre ((d.c - 1) * y) + translationProjection d.fibre y = _
+  change translationProjection d.fiber ((d.c - 1) * y) + translationProjection d.fiber y = _
   rw [← Submodule.orbitRelQuotient_mk_add]
   congr 1
   ring

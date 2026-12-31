@@ -22,7 +22,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → B} {b : B} {S : Set X} {ι : Type*}
   {L : LineCocycle E X ι} {s : L.sections}
 
-/-- No exceptional curve of the first kind is contained in a fibre.
+/-- No exceptional curve of the first kind is contained in a fiber.
 Regularity and dimension hypotheses on the map are imposed separately. -/
 def IsRelativelyMinimal (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
     {X B : Type} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]

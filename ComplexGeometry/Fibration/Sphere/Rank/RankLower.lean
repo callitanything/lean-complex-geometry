@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.Rank.FibreRankLower
+public import ComplexGeometry.Sheaf.Fiber.Rank.FiberRankLower
 public import ComplexGeometry.Fibration.Sphere.Rank.FirstRank
-public import ComplexGeometry.Fibration.RegularFibre.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
 
 /-!
-# A smooth fibre gives a lower bound on the rank over the whole sphere
+# A smooth fiber gives a lower bound on the rank over the whole sphere
 -/
 
 public section
@@ -42,17 +42,17 @@ variable {V : Opens RiemannSphere}
   {I : Type} [Fintype I] {s : I → HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) V}
 
 include e hd in
-theorem firstBetti_le_twice_card_regularFibre_sphere
+theorem firstBetti_le_twice_card_regularFiber_sphere
     (hv : (V : Set RiemannSphere).Nonempty) (hs : HolomorphicModule.IsFreeTuple s) :
     bettiNumber ↥(p ⁻¹' {b}) 1 ≤ (↑(2 * Fintype.card I) : ℕ∞) := by
   obtain ⟨W, hw, J, hJ, t, ht⟩ := exists_freeTuple_holomorphicFirstDirectImage_sphere hp hsurj hc b
   let : Fintype J := hJ
   have hcard := card_freeTuple_holomorphicFirstDirectImage_sphere hp hsurj hc hv hs ⟨b, hw⟩ ht
-  let A := regularFibreAtlas e hp b hd
+  let A := regularFiberAtlas e hp b hd
   let : ChartedSpace F ↥(p ⁻¹' {b}) := A.chartedSpace
   let : IsManifold 𝓘(ℂ, F) ∞ ↥(p ⁻¹' {b}) := A.isManifold
   let : PreconnectedSpace ↥(p ⁻¹' {b}) := Subtype.preconnectedSpace (hc b hd)
   rw [hcard]
-  exact firstBetti_le_twice_card_of_fibre hp b hw A.contMDiff_val ht hp.continuous.isProperMap
+  exact firstBetti_le_twice_card_of_fiber hp b hw A.contMDiff_val ht hp.continuous.isProperMap
 
 end ComplexGeometry

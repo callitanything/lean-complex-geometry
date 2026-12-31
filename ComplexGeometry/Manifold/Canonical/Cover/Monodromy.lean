@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
-public import ComplexGeometry.Topology.FibreBundle.Transport.Monodromy
+public import ComplexGeometry.Topology.FiberBundle.Transport.Monodromy
 public import Mathlib.GroupTheory.Abelianization.Defs
 
 /-!
@@ -47,7 +47,7 @@ theorem exists_monodromy [ConnectedSpace (CanonicalRoot s hn hs)] (y : Y) :
     (isQuotientCoveringMap_base (s := s) (hn := hn) (hs := hs)) y
   refine ⟨x, χ, he, hχ, ?_⟩
   rw [hk]
-  exact ⟨(index_fundamentalGroup_map isCoveringMap_base he).trans (card_fibre y),
+  exact ⟨(index_fundamentalGroup_map isCoveringMap_base he).trans (card_fiber y),
     ⟨(MonoidHom.ofInjective (injective_fundamentalGroup_map isCoveringMap_base he)).symm⟩⟩
 
 end CanonicalRoot

@@ -5,7 +5,7 @@ public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
 public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
 
 /-!
-# Lifting a collection of uniquely prescribed cohomology classes on the fibres
+# Lifting a collection of uniquely prescribed cohomology classes on the fibers
 -/
 
 public section
@@ -32,10 +32,10 @@ variable (hp : IsProperMap p)
 
 include hp
 
-/-- A fibrewise condition that determines at most one class can be
+/-- A fiberwise condition that determines at most one class can be
 checked locally on tubes. No compatibility choices remain on overlaps. -/
 theorem existsUnique_constantSection_of_local_lift
-    (Q : ∀ b : B, fibreCohomology p b P → Prop)
+    (Q : ∀ b : B, fiberCohomology p b P → Prop)
     (hu : ∀ b x y, Q b x → Q b y → x = y)
     (hl : ∀ a : B, ∃ U : Opens B, a ∈ U ∧
       ∃ x : Hs (GX (TopCat.of (Opens.comap p U)) P) 1, ∀ (b : B) (hb : b ∈ U),
@@ -44,7 +44,7 @@ theorem existsUnique_constantSection_of_local_lift
       ∀ b : B, Q b (constantValue p J hp b (U := ⊤) trivial s) := by
   classical
   choose W hW α hα using hl
-  let x (b : B) : fibreCohomology p b P :=
+  let x (b : B) : fiberCohomology p b P :=
     BaseMap.pullConstant (TopCat.ofHom (inclusionInTube p (U := W b) ⟨b, hW b⟩)) P 1 (α b)
   have hx (b : B) : Q b (x b) := hα b b (hW b)
   have hlocal : ∀ b : (⊤ : Opens B), ∃ (V : Opens B) (e : V ≤ ⊤), b.val ∈ V ∧

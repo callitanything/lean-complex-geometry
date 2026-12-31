@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Ruled.DisjointImages
 public import ComplexGeometry.Surface.Intersection.RankOne.Intersection
-public import ComplexGeometry.Surface.Ruled.ModifiedFibre
+public import ComplexGeometry.Surface.Ruled.ModifiedFiber
 public import ComplexGeometry.Surface.Ruled.BaseBetti
 public import ComplexGeometry.Surface.MinimalModel.Reduction
 public import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
@@ -44,13 +44,13 @@ theorem firstBettiNumber_eq_zero_of_ruled_pair_of_rank_one
     (m : MinimalModel E Y)
     {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
     [T2Space B] [CompactSpace B] [ConnectedSpace B]
-    {f : m.Space → B} (hf : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere f) :
+    {f : m.Space → B} (hf : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere f) :
     firstBettiNumber M = 0 := by
   by_contra hn
   have hb : 0 < firstBettiNumber B := by
     rw [← hf.firstBettiNumber_eq_of_sphere,← m.firstBettiNumber_eq]
     exact lt_of_lt_of_le (pos_of_ne_zero hn) (firstBettiNumber_le_of_compact_localDiffeomorph hp)
-  obtain ⟨_,i,hi,he⟩ := m.isModificationOffFinite.exists_rational_fibre hf
+  obtain ⟨_,i,hi,he⟩ := m.isModificationOffFinite.exists_rational_fiber hf
   obtain ⟨_,_,hS,hT,hs',ht,hst⟩ := exists_disjoint_hypersurfaces_of_pair hp hs hσ hpair hb
     (hf.1.comp m.holomorphic) (hf.2.1.comp m.surjective) hi he
   exact (inter_nonempty_of_rank_one h hS hT hs' ht).ne_empty hst.inter_eq

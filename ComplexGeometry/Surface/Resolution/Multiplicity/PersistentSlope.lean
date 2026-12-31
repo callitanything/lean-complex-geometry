@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Resolution.Equation.AdaptedEquation
 public import ComplexGeometry.Surface.Resolution.Multiplicity.PlaneMultiplicity
 
 /-!
-# A point of unchanged multiplicity has slope zero in a centred chart
+# A point of unchanged multiplicity has slope zero in a centered chart
 -/
 
 @[expose] public noncomputable section
@@ -39,7 +39,7 @@ theorem ne_zero_vertical_direction (hg : AnalyticAt ℂ G (0,0))
     (ENat.add_right_injective_of_ne_top (ENat.natCast_ne_top n) (hf.trans (add_zero _).symm))
 
 theorem persistent_slope {c : Bool} {b : ℂ}
-    (hc : c = true → b = 0) (hf : IsVerticallyCentred F m)
+    (hc : c = true → b = 0) (hf : IsVerticallyCentered F m)
     (hg : AnalyticAt ℂ G (0,b)) (h0 : G (0,b) = 0)
     (hm : ↑(m+1 : ℕ) ≤ verticalOrder G (0,b))
     (he : ∀ᶠ p in 𝓝 ((0,b) : ℂ × ℂ), F (model c p) = p.1^(m+1) * G p) :

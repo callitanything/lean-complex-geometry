@@ -45,7 +45,7 @@ def differentialTraceHom :
     }
 
 theorem differentialTraceHom_app (U : Opens B)
-    (η : (canonicalLine ℂ D).sectionsOn (fibreTube hq.continuous U)) :
+    (η : (canonicalLine ℂ D).sectionsOn (fiberTube hq.continuous U)) :
     (show (canonicalLine ℂ B).sectionsOn U from
       (differentialTraceHom hq hc hf).val.app (op U) η) =
       differentialTraceOn hq hc hf U η := rfl

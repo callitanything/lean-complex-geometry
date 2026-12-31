@@ -1,13 +1,13 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.ScalarSection
-public import ComplexGeometry.Divisor.Weight.WholeFibre
+public import ComplexGeometry.Divisor.Weight.WholeFiber
 
 /-!
-# Removing all whole fibres from a vertical section
+# Removing all whole fibers from a vertical section
 
 A residual section need not restrict nontrivially to the reduced
-fibre. It may still vanish on every component.
+fiber. It may still vanish on every component.
 -/
 
 @[expose] public noncomputable section
@@ -71,7 +71,7 @@ variable {J : Type*} [Fintype J] [Nonempty J] {κ : J → Type*}
 theorem Presents.existsUnique_residual (hT : Presents A s m (scalarSection T))
     (hu : Presents A s a u) (ht : HasTransverseArcs A s) (hm : ∀ j, 0 < m j)
     (hd : Dense {x | T x ≠ 0}) (k : ℕ) :
-    ∃! w : (L.power k).sections, L.powSection u k = (T ^ fibreFloor m a k) • w ∧
+    ∃! w : (L.power k).sections, L.powSection u k = (T ^ fiberFloor m a k) • w ∧
       IsResidual T w := by
   apply LineCocycle.existsUnique_residual hd
   · obtain ⟨n, hn⟩ := hT.divides_pow hu hm k

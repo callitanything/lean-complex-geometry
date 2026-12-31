@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Module.Rank.FrameCoverRank
 public import ComplexGeometry.Fibration.Sphere.Rank.FirstLocallyFree
 public import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
-public import ComplexGeometry.Sheaf.Fibre.Reduced.LocalReducedValue
+public import ComplexGeometry.Sheaf.Fiber.Reduced.LocalReducedValue
 
 /-!
 # Rank of the first higher direct image over the sphere

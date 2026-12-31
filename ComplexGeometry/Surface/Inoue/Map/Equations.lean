@@ -5,9 +5,9 @@ public import ComplexGeometry.Surface.Inoue.Period.Slice
 public import ComplexGeometry.Analysis.Gluing.Charts.AffineChartDerivative
 
 /-!
-# Solvability of the affine coordinate equations on Inoue fibres
+# Solvability of the affine coordinate equations on Inoue fibers
 
-Use the actual preimage of a fibre in the given covering. Its
+Use the actual preimage of a fiber in the given covering. Its
 simple connectedness identifies the spaces of homogeneous solutions
 with those on the Inoue plane.
 -/
@@ -27,9 +27,9 @@ variable {T M B E F G : Type*} [TopologicalSpace T] [TopologicalSpace M]
   [TopologicalSpace B] [Group G] [MulAction G T]
   {p : T → M} {π : M → B}
 
-/-- All fibres are Inoue surfaces and the covering restricts to a
-universal covering on each fibre. The marking is topological. -/
-structure IsInoueFibreCover (p : T → M) {π : M → B}
+/-- All fibers are Inoue surfaces and the covering restricts to a
+universal covering on each fiber. The marking is topological. -/
+structure IsInoueFiberCover (p : T → M) {π : M → B}
     (A : ∀ b, EmbeddedAtlas F E (π ⁻¹' {b})) : Prop where
   inoue : ∀ b, letI := (A b).chartedSpace
                IsInoueSurface F (π ⁻¹' {b})
@@ -37,7 +37,7 @@ structure IsInoueFibreCover (p : T → M) {π : M → B}
 
 namespace CoverBranches
 
-open LineCocycle LineCocycle.FibrePatch
+open LineCocycle LineCocycle.FiberPatch
 
 def RealizesAt (D : CoverBranches p G) (A : ∀ b, EmbeddedAtlas F E (π ⁻¹' {b}))
     (c : B) (ρ : G →* RealUpperAffine) : Prop :=
@@ -45,9 +45,9 @@ def RealizesAt (D : CoverBranches p G) (A : ∀ b, EmbeddedAtlas F E (π ⁻¹' 
   ∃ w, D.UpperOn F (π ⁻¹' {c}) ρ w
 
 variable {A : ∀ b, EmbeddedAtlas F E (π ⁻¹' {b})}
-  (H : IsInoueFibreCover p A) {D : CoverBranches p G} {ρ : G →* RealUpperAffine}
+  (H : IsInoueFiberCover p A) {D : CoverBranches p G} {ρ : G →* RealUpperAffine}
   [ChartedSpace ℂ B] [FiniteDimensional ℂ F] {b : B} {ι : Type*} {t : ℂ}
-  {Q : ι → FibrePatch F π b (D.line E ρ)}
+  {Q : ι → FiberPatch F π b (D.line E ρ)}
 
 include H in
 theorem trivialKernel_of_inoue (hr : HasExpansion ρ) (h : CoversAt Q t) :

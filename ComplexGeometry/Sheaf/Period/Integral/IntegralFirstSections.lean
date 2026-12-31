@@ -35,7 +35,7 @@ abbrev integralFirstRestrict (e : V ≤ U) :
 variable [T2Space X] (hp : IsProperMap p)
 
 abbrev integralFirstValue (b : B) (hb : b ∈ U) :
-    integralFirstSections p U →+ fibreCohomology p b ℤ :=
+    integralFirstSections p U →+ fiberCohomology p b ℤ :=
   constantValue p (injectiveResolution (GX (TopCat.of X) ℤ)) hp b hb
 
 theorem integralFirstValue_restrict (e : V ≤ U) (b : B) (hb : b ∈ V)

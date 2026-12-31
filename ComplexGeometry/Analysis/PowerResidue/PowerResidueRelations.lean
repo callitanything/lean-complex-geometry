@@ -23,7 +23,7 @@ theorem powerResidue_sub (hm : 0 < m) (hF : AnalyticAt ℂ F 0) (hG : AnalyticAt
   simp only [Pi.sub_apply, powerResidue_of_ne m _ ht, sub_div, Finset.sum_sub_distrib]
 
 /-- The pairings with all holomorphic test functions agree at the
-centre exactly when the two representatives agree modulo `z^m`. -/
+center exactly when the two representatives agree modulo `z^m`. -/
 theorem powerResidue_mul_eq_iff (hm : 0 < m) (hF : AnalyticAt ℂ F 0) (hG : AnalyticAt ℂ G 0) :
     (∀ H : ℂ → ℂ, AnalyticAt ℂ H 0 → powerResidue m (F * H) 0 = powerResidue m (G * H) 0) ↔
       ∃ K : ℂ → ℂ, AnalyticAt ℂ K 0 ∧ ∀ᶠ z in 𝓝 (0 : ℂ), F z - G z = z ^ m * K z := by
@@ -34,8 +34,8 @@ theorem powerResidue_mul_eq_iff (hm : 0 < m) (hF : AnalyticAt ℂ F 0) (hG : Ana
   refine forall_congr' fun H ↦ imp_congr_right fun hH ↦ ?_
   rw [sub_mul, powerResidue_sub hm (hF.mul hH) (hG.mul hH), Pi.sub_apply, sub_eq_zero]
 
-/-- A relation among sums on regular fibres holds as an equality of
-germs as soon as it holds on a set accumulating at the centre. -/
+/-- A relation among sums on regular fibers holds as an equality of
+germs as soon as it holds on a set accumulating at the center. -/
 theorem sum_powerResidue_eventuallyEq {ι : Type*} (s : Finset ι) (n : ι → ℕ)
     (f : ι → ℂ → ℂ) (hn : ∀ i ∈ s, 0 < n i) (hf : ∀ i ∈ s, AnalyticAt ℂ (f i) 0)
     (hG : AnalyticAt ℂ G 0)

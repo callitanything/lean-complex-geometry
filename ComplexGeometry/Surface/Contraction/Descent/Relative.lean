@@ -31,12 +31,12 @@ variable {E : Type*} {X : Type w} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 def projection : C(X,D.Space) := ⟨D.project,D.continuous⟩
 
-theorem mapsTo_curve : MapsTo D.projection (range i) {D.centre} :=
-  fun _ ↦ D.project_eq_centre.mpr
+theorem mapsTo_curve : MapsTo D.projection (range i) {D.center} :=
+  fun _ ↦ D.project_eq_center.mpr
 
 abbrev relativeMap :
     TopPair.ofSubset (X := TopCat.of X) (range i) ⟶
-      TopPair.ofSubset (X := TopCat.of D.Space) {D.centre} :=
+      TopPair.ofSubset (X := TopCat.of D.Space) {D.center} :=
   Singular.subsetHom D.projection D.mapsTo_curve
 
 variable [T2Space X]
@@ -50,13 +50,13 @@ theorem isIso_relativeMap [SecondCountableTopology X] {A : Type u} [Category.{v}
     [HasCoproducts.{w} A] [Abelian A] (R : A) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap D.relativeMap R n) := by
   let := e.symm.toLinearEquiv.finiteDimensional
-  obtain ⟨B,ha,ho,hc⟩ := exists_contractible_coordinate_neighbourhood E D.centre
+  obtain ⟨B,ha,ho,hc⟩ := exists_contractible_coordinate_neighborhood E D.center
   have hs : range i ⊆ D.project ⁻¹' B := by
     rintro _ ⟨z,rfl⟩
     rwa [mem_preimage,D.project_curve]
   obtain ⟨U,hU,hi,hW,φ,hφ⟩ := exists_homotopyEquiv_range D.curve.holomorphic
     D.curve.embedding D.curve.immersion (ho.preimage D.continuous) hs
-  exact Singular.isIso_relative_of_collapse R D.projection (fun _ ↦ D.project_eq_centre)
+  exact Singular.isIso_relative_of_collapse R D.projection (fun _ ↦ D.project_eq_center)
     (D.proper.isClosedMap.isQuotientMap D.continuous D.surjective)
     D.isOpenEmbedding_off ha hc hU hi hW φ hφ n
 

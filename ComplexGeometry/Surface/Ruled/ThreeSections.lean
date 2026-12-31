@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.FibreCoordinates
+public import ComplexGeometry.Surface.Ruled.FiberCoordinates
 public import ComplexGeometry.Manifold.Quotient.QuotientModels
 
 /-!
@@ -36,16 +36,16 @@ variable [T2Space M] [T2Space B] [PreconnectedSpace M] [Nontrivial B]
 
 include hp hσ hsσ hτ hsτ hρ hsρ hpr hd hf h₀ h₁ h₂
 
-/-- A proper submersion with parametrized rational fibres and three
+/-- A proper submersion with parametrized rational fibers and three
 disjoint holomorphic sections is a holomorphic product over its base. -/
 theorem exists_rational_product_of_three_sections (e : E ≃ₗ[ℂ] ℂ × ℂ) :
     ∃ d : Diffeomorph 𝓘(ℂ,E) (𝓘(ℂ).prod 𝓘(ℂ)) M (B × RiemannSphere) ∞,
       (∀ x, (d x).1 = p x) ∧
       (∀ b, d (σ b) = (b,↑(0 : ℂ))) ∧ (∀ b, d (τ b) = (b,RiemannSphere.infinity)) := by
-  obtain ⟨q,hq,hz,hi,hc⟩ := exists_fibrePencil_of_three_sections hp hσ hsσ hτ hsτ
+  obtain ⟨q,hq,hz,hi,hc⟩ := exists_fiberPencil_of_three_sections hp hσ hsσ hτ hsτ
     hρ hsρ hpr hd hf h₀ h₁ h₂ e
-  have hb := bijective_of_rational_fibre_coordinates hf hc
-  have hl := isLocalDiffeomorph_of_rational_fibre_coordinates hp hf hc e hd hq
+  have hb := bijective_of_rational_fiber_coordinates hf hc
+  have hl := isLocalDiffeomorph_of_rational_fiber_coordinates hp hf hc e hd hq
   let a := Equiv.ofBijective _ hb
   have hg : ContMDiff (𝓘(ℂ).prod 𝓘(ℂ)) 𝓘(ℂ,E) ∞ a.symm := by
     apply contMDiff_of_surjective_chart hl hb.2

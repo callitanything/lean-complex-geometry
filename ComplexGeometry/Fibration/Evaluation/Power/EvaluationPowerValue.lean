@@ -4,10 +4,10 @@ public import ComplexGeometry.Fibration.Evaluation.EvaluationRemainder
 import ComplexGeometry.Fibration.DirectImage.Adjunction
 
 /-!
-# Evaluating a power after removing its full fibres
+# Evaluating a power after removing its full fibers
 
 The value in preferred frames agrees everywhere with the remaining
-section, including on the fibres where the rounding divisor is positive.
+section, including on the fibers where the rounding divisor is positive.
 -/
 
 public section
@@ -32,7 +32,7 @@ variable {E F ι : Type*} {M B : Type}
       IsPreconnected (p ⁻¹' {b}))
   {κ : Type*} {A : LineCocycle ℂ B κ}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
   (k : ℕ)
 
 theorem evaluationHom_power_apply (x : M) :
@@ -46,28 +46,28 @@ theorem evaluationHom_power_apply (x : M) :
   let P := roundedLine A Q k
   let U := P.domain (P.indexAt (p x))
   let f := P.localFrame (le_refl U)
-  let z : fibreTube hp.continuous U := ⟨x, P.mem_domain (p x)⟩
+  let z : fiberTube hp.continuous U := ⟨x, P.mem_domain (p x)⟩
   have hh := verticalTwistDirectImageIso_hom_app e hp ho hs hpr hconn
-    (roundedDivisor_nonneg_of_fibreRatio h k)
+    (roundedDivisor_nonneg_of_fiberRatio h k)
     (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k) U f
   have hhx := congrFun (congrArg Subtype.val hh) z
   change (((A.pullback hp).tensorHomIso L).ofTensorPower k).hom.val x *
     (show ((A.power k).pullback hp |>.tensor ((A.pullback hp).homLine L |>.power k)).sectionsOn
-      (fibreTube hp.continuous U) from
+      (fiberTube hp.continuous U) from
         (verticalTwistDirectImageIso e hp ho hs hpr hconn
-          (roundedDivisor_nonneg_of_fibreRatio h k)
+          (roundedDivisor_nonneg_of_fiberRatio h k)
           (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k)).hom.val.app (op U) f).val z = _
   rw [Iso.ofTensorPower_apply, tensorHomIso_apply, one_zpow, one_mul, hhx]
   rw [Hom.mapOn_apply]
-  change (verticalTwistMap hp ho (roundedDivisor_nonneg_of_fibreRatio h k)
+  change (verticalTwistMap hp ho (roundedDivisor_nonneg_of_fiberRatio h k)
     (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k)).val x *
       f.val ⟨p x, P.mem_domain (p x)⟩ = _
   rw [localFrame_apply]
-  change (verticalTwistMap hp ho (roundedDivisor_nonneg_of_fibreRatio h k)
+  change (verticalTwistMap hp ho (roundedDivisor_nonneg_of_fiberRatio h k)
     (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k)).val x *
       P.factor (P.indexAt (p x)) (P.indexAt (p x)) (p x) = _
   rw [P.self _ _ (P.mem_domain (p x)), mul_one]
-  change (verticalMap hp ho (roundedDivisor_nonneg_of_fibreRatio h k)
+  change (verticalMap hp ho (roundedDivisor_nonneg_of_fiberRatio h k)
     (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs)).val x =
       (verticalMap hp ho (floorDivisor_nonneg ho hpr.isClosedMap hs h k)
         (hasVerticalOrderAt_floorDivisor ho hpr.isClosedMap hs h k)).val x

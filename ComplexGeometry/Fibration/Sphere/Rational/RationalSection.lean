@@ -42,7 +42,7 @@ theorem existsUnique_section_rationalFirstSections_sphere
     let c := rationalValues hp (⟨Sᶜ, hs.isClosed.isOpen_compl⟩ : Opens RiemannSphere) γ
     ∃! s : moduleCohomology (holomorphicFirstDirectImage hp) 0,
       ∀ (b : RiemannSphere) (hb : b ∉ S),
-        let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+        let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
         letI := A.chartedSpace
         letI : CompactSpace ↥(p ⁻¹' {b}) :=
           isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
@@ -50,7 +50,7 @@ theorem existsUnique_section_rationalFirstSections_sphere
           rationalToHolomorphic F ↥(p ⁻¹' {b}) 1 (c.val ⟨b, hb⟩) := by
   let := FiniteDimensional.proper ℂ E
   let := ChartedSpace.secondCountable_of_sigmaCompact E X
-  exact existsUnique_section_parallelFibreClasses_sphere hp hs hd e hsurj hc hb₁ hb₂
+  exact existsUnique_section_parallelFiberClasses_sphere hp hs hd e hsurj hc hb₁ hb₂
     (rationalValues hp ⟨Sᶜ, hs.isClosed.isOpen_compl⟩ γ)
 
 end ComplexGeometry

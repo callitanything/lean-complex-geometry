@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Orientation.Coordinates
 public import ComplexGeometry.Manifold.Immersion.EquationRetraction
 
 /-!
-# The local intersection of a smooth curve with the fibre of a retraction
+# The local intersection of a smooth curve with the fiber of a retraction
 -/
 
 public section

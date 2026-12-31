@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Branch.BranchGermLength
-public import ComplexGeometry.Manifold.Modification.FibreVanishing
+public import ComplexGeometry.Manifold.Modification.FiberVanishing
 public import ComplexGeometry.Curve.Normalization.Basic
 
 /-!
@@ -27,9 +27,9 @@ variable (h : IsCurveNormalization E S i)
 variable [IsManifold 𝓘(ℂ) ∞ B] [T1Space B] {g : X → ℂ}
   (hg : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x)
 
-theorem isolated_iff_fibrePullback_ne_zero :
+theorem isolated_iff_fiberPullback_ne_zero :
     (∀ᶠ y in 𝓝 x, y ∈ S → g y = 0 → y = x) ↔
-      ∀ a : ↥(i ⁻¹' {x}), fibrePullback h.holomorphic x (ofFun hg) a ≠ 0 := by
+      ∀ a : ↥(i ⁻¹' {x}), fiberPullback h.holomorphic x (ofFun hg) a ≠ 0 := by
   constructor
   · rintro hi ⟨a,ha⟩ hh
     change i a = x at ha

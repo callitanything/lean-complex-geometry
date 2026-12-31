@@ -29,7 +29,7 @@ theorem algebraicDimension_eq_two_of_plane
     algebraicDimension E X = 2 := by
   let u := (LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ)
     (by simp [finrank_prod,d])).toContinuousLinearEquiv
-  rw [← PointBlowup.algebraicDimension_eq u (pencilCentre e)]
+  rw [← PointBlowup.algebraicDimension_eq u (pencilCenter e)]
   exact (isRuledSurface_pointBlowup e u).algebraicDimension_eq_two
 
 omit [CompactSpace X] in

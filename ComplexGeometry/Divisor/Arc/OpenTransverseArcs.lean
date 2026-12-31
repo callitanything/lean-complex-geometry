@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Divisor.Factorization.OpenPresentation
 
 /-!
-# Restriction of transversal discs centred in an open subset
+# Restriction of transversal discs centered in an open subset
 -/
 
 @[expose] public noncomputable section

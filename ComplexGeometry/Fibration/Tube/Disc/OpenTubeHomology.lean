@@ -2,12 +2,12 @@ module
 
 public import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
 public import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Surjectivity on first homology from an open part of the base
 
-No condition on the omitted fibres is needed. Even the surjectivity of
+No condition on the omitted fibers is needed. Even the surjectivity of
 the map is used only away from the analytic set.
 -/
 
@@ -29,15 +29,15 @@ theorem surjective_firstHomology_map_of_open_tube
     (hs : Surjective (tubeProjection hp V))
     (hc : ∀ b : V, IsPreconnected (tubeProjection hp V ⁻¹' {b})) :
     Surjective (FirstHomology.map (⟨π,hp⟩ : C(X,B))) := by
-  let := (fibreTube hp V).isOpen.locallyPathConnectedSpace
+  let := (fiberTube hp V).isOpen.locallyPathConnectedSpace
   let := ha.pathConnected hn
-  let q : C(fibreTube hp V,V) := ⟨tubeProjection hp V,continuous_tubeProjection hp V⟩
-  let j : C(fibreTube hp V,X) := ⟨Subtype.val,continuous_subtypeVal⟩
+  let q : C(fiberTube hp V,V) := ⟨tubeProjection hp V,continuous_tubeProjection hp V⟩
+  let j : C(fiberTube hp V,X) := ⟨Subtype.val,continuous_subtypeVal⟩
   let k : C(V,B) := ⟨Subtype.val,continuous_subtypeVal⟩
   obtain ⟨x,_⟩ := hs hn.to_subtype.some
   have hq : Surjective (FirstHomology.map q) := by
     apply surjective_firstHomology_map_of_fundamentalGroup (x := x)
-    exact surjective_fundamentalGroup_map_of_dense_fibres q.continuous ho hs
+    exact surjective_fundamentalGroup_map_of_dense_fibers q.continuous ho hs
       (dense_univ.mono fun b _ ↦ hc b) (exists_simplyConnected_open_of_real_model E) x
   intro a
   obtain ⟨b,hb⟩ := ha.surjective_firstHomology_map hn a

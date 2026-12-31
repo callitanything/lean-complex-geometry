@@ -22,7 +22,7 @@ variable {E M N : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {d : ℕ}
 
 variable (E) in
-/-- Families representable by one fraction on a neighbourhood of the given
+/-- Families representable by one fraction on a neighborhood of the given
 point. No condition is imposed on the other germs of the family. -/
 def representedNear (y : N) : Subalgebra ℂ (∀ z : N, meromorphicGerms E z) where
   carrier := {v | ∃ f g : N → ℂ, ∀ᶠ z in 𝓝 y, RepresentsAt E v f g z}
@@ -38,7 +38,7 @@ theorem mem_iff_representedNear {v : ∀ z : N, meromorphicGerms E z} :
     v ∈ meromorphicFunctions E N ↔ ∀ y : N, v ∈ representedNear E y := Iff.rfl
 
 /-- A simultaneous enumeration that works at one specified point can be
-completed arbitrarily away from its neighbourhood. -/
+completed arbitrarily away from its neighborhood. -/
 theorem exists_representedNear_sheetGerm (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ p)
     (hs : HasLocalSheets E p d) (u : meromorphicFunctions E M) (y : N) :
     ∃ e : ∀ z, Fin d ≃ {x : M // p x = z}, ∀ i,

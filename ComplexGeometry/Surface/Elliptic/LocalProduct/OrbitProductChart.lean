@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Elliptic.LocalProduct.TimeQuotientChart
 public import ComplexGeometry.Manifold.Flow.Global.OrbitCoordinate
-public import ComplexGeometry.Fibration.RegularFibre.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
 
 /-!
 # A product chart over an open set carrying a section and a period scale
@@ -13,7 +13,7 @@ public import ComplexGeometry.Fibration.RegularFibre.Basic
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsEntireFibreFlow
+namespace ComplexGeometry.IsEntireFiberFlow
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X]
@@ -24,7 +24,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → B} {V : X → E} {U : Set B} {F : ℂ → X → X} {b : B}
   {σ : B → X} {t : ℂ}
   (e : E ≃ₗ[ℂ] ℂ × D) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,D) ∞ p)
-  (hF : IsEntireFibreFlow p V U F) (ho : IsOpen U)
+  (hF : IsEntireFiberFlow p V U F) (ho : IsOpen U)
   (hd : ∀ y, p y ∈ U → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,D) p y))
   (hn : ∀ y, p y ∈ U → V y ≠ 0)
   (hc : ∀ c ∈ U, IsPreconnected (p ⁻¹' {c}))
@@ -47,7 +47,7 @@ theorem exists_productChartOn {W : Set B} (hw : IsOpen W) (hw' : W.Nonempty) (hs
   have hu (c : B) (h : c ∈ W) : p (σ c) ∈ U := by rw [(hσ _ h).2]; exact hs h
   have hπ (s : ℂ) (c : B) (h : c ∈ W) : p (P (s,c)) = c :=
     (hF.projection (hu c h) s).trans (hσ _ h).2
-  have hd' (c : B) (h : c ∈ W) := regularFibreAtlas e hp c
+  have hd' (c : B) (h : c ∈ W) := regularFiberAtlas e hp c
     (fun y hy ↦ hd y (hy ▸ hs h))
   refine exists_timeQuotientChart L hq hi hw ha hw' ?_ hπ ?_ ?_
   · rintro ⟨s,c⟩ h
@@ -61,4 +61,4 @@ theorem exists_productChartOn {W : Set B} (hw : IsOpen W) (hw' : W.Nonempty) (hs
       (fun y hy ↦ hn y (hy ▸ hs h)) (hc _ (hs h)) (hσ c h).2]
     exact (hF.sub_mem_periods_iff (hu c h)).symm
 
-end ComplexGeometry.IsEntireFibreFlow
+end ComplexGeometry.IsEntireFiberFlow

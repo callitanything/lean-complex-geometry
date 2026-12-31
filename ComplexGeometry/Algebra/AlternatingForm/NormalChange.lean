@@ -33,7 +33,7 @@ theorem normalDeterminant_change_identification (e' : E ≃ₗ[ℂ] F × D)
   rw [normalDeterminant, he, LinearMap.det_comp]
   rfl
 
-/-- A change of the fibre coordinates acts on the right, a change of
+/-- A change of the fiber coordinates acts on the right, a change of
 ambient coordinates on the left and a change of base coordinates inversely. -/
 theorem normalDeterminant_change (hu : Injective u) (hv : Surjective v)
     (hvu : v.comp u = 0) (r : F ≃ₗ[ℂ] F) (g : E ≃ₗ[ℂ] E) (k : D ≃ₗ[ℂ] D) :
@@ -67,7 +67,7 @@ theorem normalDeterminant_change (hu : Injective u) (hv : Surjective v)
     LinearMap.det_comp, LinearMap.det_comp, LinearMap.det_conj, LinearMap.det_prodMap]
   simp only [normalDeterminant, mul_assoc]
 
-theorem normalDeterminant_change_fibre (hu : Injective u) (hv : Surjective v)
+theorem normalDeterminant_change_fiber (hu : Injective u) (hv : Surjective v)
     (hvu : v.comp u = 0) (r : F ≃ₗ[ℂ] F) (g : E ≃ₗ[ℂ] E) :
     normalDeterminant e (g.toLinearMap.comp (u.comp r.toLinearMap))
       (v.comp g.symm.toLinearMap) =

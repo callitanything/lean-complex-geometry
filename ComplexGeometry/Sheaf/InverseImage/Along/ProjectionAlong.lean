@@ -5,7 +5,7 @@ public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
 public import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
 
 /-!
-# First cohomology on the fibre only depends on the projected section
+# First cohomology on the fiber only depends on the projected section
 -/
 
 @[expose] public noncomputable section

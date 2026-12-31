@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Exceptional.Normal.NormalFrame
 
 /-!
-# Neighbourhoods of regular tangent and normal frames
+# Neighborhoods of regular tangent and normal frames
 -/
 
 @[expose] public noncomputable section
@@ -15,7 +15,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -79,6 +79,6 @@ theorem exists_patch (F : Frame P a) (e : E ≃L[ℂ] ℂ × ℂ) (C : IsEmbedde
 
 end Frame
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

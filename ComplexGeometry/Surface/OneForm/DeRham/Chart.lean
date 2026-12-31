@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
 
 /-!
-# Holomorphic covectors in a neighbourhood of a point
+# Holomorphic covectors in a neighborhood of a point
 -/
 
 @[expose] public noncomputable section

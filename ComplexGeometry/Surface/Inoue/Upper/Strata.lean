@@ -58,7 +58,7 @@ theorem exists_positive_period_of_strata :
   · rw [← he, hm]
     rfl
   let i : C(π ⁻¹' {b}, U) := ⟨Subtype.val, continuous_subtypeVal⟩
-  obtain ⟨a, ha⟩ := h.logPeriod_positive_on_fibre b
+  obtain ⟨a, ha⟩ := h.logPeriod_positive_on_fiber b
   refine ⟨a, ?_⟩
   change 0 < M (FirstHomology.map (k.comp i) a)
   rw [FirstHomology.map_comp]

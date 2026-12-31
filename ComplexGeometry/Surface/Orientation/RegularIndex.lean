@@ -41,8 +41,8 @@ theorem complexOrientation_on_open (U : Opens X) (x : U) :
   exact map_complexOrientation_of_regular hE hE j hj hi.contMDiffAt
     (hi.mfderivToContinuousLinearEquiv (by simp)).bijective
 
-/-- The point is isolated in its fibre inside the specified open set.
-The rest of that fibre may contain critical points or have positive dimension. -/
+/-- The point is isolated in its fiber inside the specified open set.
+The rest of that fiber may contain critical points or have positive dimension. -/
 theorem localIndex_of_regular_on_open {U : Opens X} {x : X} (hx : x ∈ U)
     (hu : ∀ z ∈ U, f z = f x → z = x)
     (hf : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ f x)

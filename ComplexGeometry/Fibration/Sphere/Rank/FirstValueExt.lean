@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.Rank.FibreDetection
+public import ComplexGeometry.Sheaf.Fiber.Rank.FiberDetection
 public import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
 
 /-!
@@ -32,12 +32,12 @@ variable {E : Type*} {X : Type}
 include hs hsurj hc
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Equality of values on a cofinite set of regular fibres suffices.
+/-- Equality of values on a cofinite set of regular fibers suffices.
 No assumption on the local freeness of the direct image is required. -/
 theorem holomorphicFirstValue_ext_sphere
     {s t : moduleCohomology (holomorphicFirstDirectImage hp) 0}
     (h : ∀ b, ∀ hb : b ∉ S,
-      let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+      let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
       letI := A.chartedSpace
       holomorphicFirstValue hp A.contMDiff_val (b := b) (fun z ↦ z.property) s =
         holomorphicFirstValue hp A.contMDiff_val (b := b) (fun z ↦ z.property) t) :
@@ -52,9 +52,9 @@ theorem holomorphicFirstValue_ext_sphere
   obtain ⟨u, hu⟩ := (bijective_holomorphicFirstEdge_sphere hp hproper hsurj hc).2 s
   obtain ⟨v, hv⟩ := (bijective_holomorphicFirstEdge_sphere hp hproper hsurj hc).2 t
   have hzero : u - v = 0 := by
-    apply eq_zero_of_holomorphicCohomologyPullback_fibres e hp hs hd' hconn
+    apply eq_zero_of_holomorphicCohomologyPullback_fibers e hp hs hd' hconn
     intro b hb
-    let A := regularFibreAtlas e hp b (hd' b hb)
+    let A := regularFiberAtlas e hp b (hd' b hb)
     let := A.chartedSpace
     have hh := h b hb
     dsimp only at hh ⊢

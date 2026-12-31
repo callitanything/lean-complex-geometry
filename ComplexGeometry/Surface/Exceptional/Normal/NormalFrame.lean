@@ -17,7 +17,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -25,7 +25,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable (P : NormalProjection E i (hyperplane.power (-1)))
 variable [FiniteDimensional ℂ E]
 
-/-- Tangent vector in the two fixed charts centred at a and i a. -/
+/-- Tangent vector in the two fixed charts centered at a and i a. -/
 def tangent (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] {X : Type*}
     [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
     (i : RiemannSphere → X) (a x : RiemannSphere) : E :=
@@ -91,6 +91,6 @@ theorem regular_normal (e : E ≃L[ℂ] ℂ × ℂ) (a : RiemannSphere) :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E →L[ℂ] ℂ) ∞ (normal P a) a :=
   regular_covector e (P.regular a)
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

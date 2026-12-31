@@ -27,9 +27,9 @@ theorem dense_regular_of_finite_curve_map :
   exact mem_codiscrete_iff_forall_mem_nhdsNE.mpr (eventually_regular_of_finite_curve_map hq hc hf)
 
 open DifferentialTrace in
-/-- The trace is characterized on regular fibres by summing the
+/-- The trace is characterized on regular fibers by summing the
 coefficient divided by the differential. Its holomorphic extension
-also covers ramified and empty fibres. -/
+also covers ramified and empty fibers. -/
 def differentialTrace :
     (canonicalLine ℂ D).sections →ₗ[ℂ] (canonicalLine ℂ B).sections where
   toFun η := ⟨_, mem_sections hq hc hf η⟩

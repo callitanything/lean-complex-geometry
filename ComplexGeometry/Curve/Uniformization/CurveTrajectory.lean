@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.RegularFibreFlow
+public import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
 public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
 
 /-!
@@ -17,7 +17,7 @@ namespace ComplexGeometry
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   [T2Space B] [CompactSpace B] [ConnectedSpace B] {V : B → ℂ}
 
-/-- The zero-dimensional base makes the whole curve one regular fibre. -/
+/-- The zero-dimensional base makes the whole curve one regular fiber. -/
 theorem exists_lattice_trajectory (hv : ∀ y, IsHolomorphicVectorFieldAt V y)
     (hn : ∀ y, V y ≠ 0) (b : B) :
     ∃ γ : ℂ → B, γ 0 = b ∧ IsHolomorphicTrajectory V γ ∧
@@ -32,7 +32,7 @@ theorem exists_lattice_trajectory (hv : ∀ y, IsHolomorphicVectorFieldAt V y)
     fun w ↦ ⟨0,Subsingleton.elim (_ : D) w⟩
   obtain ⟨F,hF⟩ := exists_entire_flow_of_regular e hp hp.continuous.isProperMap isOpen_univ
     (fun y _ ↦ hd y) (fun y _ ↦ hv y) (fun _ _ ↦ Subsingleton.elim _ _) (fun y _ ↦ hn y)
-  let A := regularFibreAtlas e hp 0 (fun y _ ↦ hd y)
+  let A := regularFiberAtlas e hp 0 (fun y _ ↦ hd y)
   have he : p ⁻¹' {(0 : D)} = univ := Set.eq_univ_of_forall fun _ ↦ rfl
   let : CompactSpace ↥(p ⁻¹' {(0 : D)}) := isCompact_iff_compactSpace.mp (he ▸ isCompact_univ)
   have hc : IsPreconnected (p ⁻¹' {(0 : D)}) := he ▸ isPreconnected_univ
@@ -41,7 +41,7 @@ theorem exists_lattice_trajectory (hv : ∀ y, IsHolomorphicVectorFieldAt V y)
   let γ := fun t ↦ F t b
   have hγ : IsHolomorphicTrajectory V γ := hF.trajectory hb
   refine ⟨γ,hF.initial hb,hγ,isLocalDiffeomorph_of_injective_mfderiv hγ.holomorphic
-    (fun z ↦ IsEntireFibreFlow.injective_trajectory (E := ℂ) (t := z) hγ (hn (γ z))),?_,?_,?_⟩
+    (fun z ↦ IsEntireFiberFlow.injective_trajectory (E := ℂ) (t := z) hγ (hn (γ z))),?_,?_,?_⟩
   · exact fun y ↦ hF.transitive hb A h hc (x := b) (y := y) rfl rfl
   · let hL : DiscreteTopology (translationPeriods γ) := hF.discrete_periods hb A h (x := b) rfl
     exact ⟨hL,hF.isZLattice_periods hb A h hc (x := b) rfl⟩

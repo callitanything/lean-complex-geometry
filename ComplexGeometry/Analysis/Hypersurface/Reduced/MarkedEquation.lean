@@ -9,7 +9,7 @@ import Mathlib.Analysis.Analytic.Order
 # Local equations selected by their multiplicities
 
 The product associated to each mark has a simple transverse arc avoiding
-all other marks arbitrarily close to any centre carrying that mark.
+all other marks arbitrarily close to any center carrying that mark.
 -/
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalValue
-public import ComplexGeometry.Topology.FibreBundle.Parallel.LocalParallel
+public import ComplexGeometry.Topology.FiberBundle.Parallel.LocalParallel
 
 /-!
 # The parallel family obtained from a section of the derived direct image
@@ -49,9 +49,9 @@ theorem rationalValue_zero (a : U) : rationalValue p J a 0 = 0 := by
   have h := rationalValue_project p J a (0 : S (firstCycles J).obj (Opens.comap p U))
   simpa using h
 
-theorem rationalValue_mem_parallelFibreClasses (s : S (constantImage p ℚ 1).obj U) :
-    (fun a : U ↦ rationalValue p J a s) ∈ parallelFibreClasses p U 1 := by
-  apply mem_parallelFibreClasses_of_locally_restrictToFibres
+theorem rationalValue_mem_parallelFiberClasses (s : S (constantImage p ℚ 1).obj U) :
+    (fun a : U ↦ rationalValue p J a s) ∈ parallelFiberClasses p U 1 := by
+  apply mem_parallelFiberClasses_of_locally_restrictToFibers
   intro b
   obtain ⟨V, e, hb, z, hz⟩ := exists_local_project p J s b.val b.property
   refine ⟨V, e, hb, tubeClass p J V z, ?_⟩
@@ -59,9 +59,9 @@ theorem rationalValue_mem_parallelFibreClasses (s : S (constantImage p ℚ 1).ob
   exact (rationalValue_of_project p J s e a hz).symm
 
 /-- Restriction of sections of the higher direct image to parallel families. -/
-def rationalFibreValues (U : Opens B) :
-    S (constantImage p ℚ 1).obj U →+ parallelFibreClasses p U 1 where
-  toFun s := ⟨fun a ↦ rationalValue p J a s, rationalValue_mem_parallelFibreClasses p J s⟩
+def rationalFiberValues (U : Opens B) :
+    S (constantImage p ℚ 1).obj U →+ parallelFiberClasses p U 1 where
+  toFun s := ⟨fun a ↦ rationalValue p J a s, rationalValue_mem_parallelFiberClasses p J s⟩
   map_zero' := by
     ext a
     exact rationalValue_zero p J a

@@ -47,15 +47,15 @@ theorem exists_direction_chart {p : PointBlowup e a} (hp : blowdown e a p = a) :
       ∀ t : ℂ, φ (0,t) = blowdown e a ((coord e a c).symm (t,b)) := by
   obtain ⟨c,b,hb,he⟩ := exists_exceptional_chart e a hp
   obtain ⟨F,hF,h0,hv⟩ := exists_direction_change c b
-  refine ⟨(centredChart e a).symm ∘ F,c,b,hF.comp 𝓘(ℂ,E) X ?_,?_,hb,he,?_⟩
+  refine ⟨(centeredChart e a).symm ∘ F,c,b,hF.comp 𝓘(ℂ,E) X ?_,?_,hb,he,?_⟩
   · rw [h0]
-    exact isLocalDiffeomorphAt_centredChart_symm e a
-  · rw [comp_apply,h0,centredChart_symm_zero]
+    exact isLocalDiffeomorphAt_centeredChart_symm e a
+  · rw [comp_apply,h0,centeredChart_symm_zero]
   · intro t
     rw [comp_apply,hv]
     exact (base_coord_symm e a c (t,b)).symm
 
-/-- The translation used to centre a plane equation is a local
+/-- The translation used to center a plane equation is a local
 biholomorphism even when the translating function is given only as a germ. -/
 theorem isLocalDiffeomorphAt_verticalTranslation {u : ℂ → ℂ} (hu : AnalyticAt ℂ u 0) :
     IsLocalDiffeomorphAt 𝓘(ℂ,ℂ × ℂ) 𝓘(ℂ,ℂ × ℂ) ∞

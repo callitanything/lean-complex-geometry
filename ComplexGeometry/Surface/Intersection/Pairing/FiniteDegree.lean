@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Intersection.Pairing.DegreeFormula
 public import ComplexGeometry.Surface.Intersection.Pairing.ModificationIntersection
 
 /-!
-# Intersection numbers under maps of known fibre degree
+# Intersection numbers under maps of known fiber degree
 -/
 
 @[expose] public noncomputable section
@@ -43,15 +43,15 @@ theorem intersectionNumber_pullback_diffeomorph (φ : X ≃ₘ⟮𝓘(ℂ,E),�
 
 variable [ConnectedSpace Y]
 
-/-- A map may be ramified away from the selected fibre. -/
-theorem intersectionNumber_pullback_of_regular_fibre (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
+/-- A map may be ramified away from the selected fiber. -/
+theorem intersectionNumber_pullback_of_regular_fiber (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
     {y : Y} (hy : (p ⁻¹' {y}).Finite)
     (hd : ∀ x, p x = y → Bijective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) p x))
     (L : LineCocycle F Y ι) (P : LineCocycle F Y κ) :
     (L.pullback hp).intersectionNumber hE (P.pullback hp) =
       (p ⁻¹' {y}).ncard * L.intersectionNumber hF P := by
   rw [intersectionNumber, intersectionNumber, eulerClass_pullback, eulerClass_pullback]
-  exact intersectionForm_of_finite_regular_fibre hE hF ⟨p,hp.continuous⟩ hy
+  exact intersectionForm_of_finite_regular_fiber hE hF ⟨p,hp.continuous⟩ hy
     (fun x _ ↦ hp x) hd _ _
 
 theorem intersectionNumber_pullback_of_localDiffeomorph
@@ -65,6 +65,6 @@ theorem intersectionNumber_pullback_of_localDiffeomorph
   have hf : (p ⁻¹' {y}).Finite := Set.finite_of_ncard_ne_zero (hy.trans_ne hn.ne')
   have hd (x : X) (_ : p x = y) : Bijective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) p x) :=
     ((hp x).mfderivToContinuousLinearEquiv (by simp)).bijective
-  rw [intersectionNumber_pullback_of_regular_fibre hE hF hp.contMDiff hf hd, hy]
+  rw [intersectionNumber_pullback_of_regular_fiber hE hF hp.contMDiff hf hd, hy]
 
 end ComplexGeometry.LineCocycle

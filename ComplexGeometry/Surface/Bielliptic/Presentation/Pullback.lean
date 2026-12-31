@@ -25,7 +25,7 @@ variable {E : Type*} {Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 theorem BiellipticData.IsPresentation.injective_holomorphicFirstPullback
     (hπ : d.IsPresentation E π) (hc : IsCoveringMap π)
     (hd : ∀ y, Nat.card {x // π x = y} = n * m)
-    (e : (EllipticQuotient d.fibre × EllipticQuotient d.base) ≃ₘ^∞⟮𝓘(ℂ, ℂ × ℂ),
+    (e : (EllipticQuotient d.fiber × EllipticQuotient d.base) ≃ₘ^∞⟮𝓘(ℂ, ℂ × ℂ),
         𝓘(ℂ, ℂ × ℂ)⟯ d.Product) :
     Injective (holomorphicCohomologyPullback (hπ.localDiffeomorph.contMDiff.comp e.contMDiff) 1) := by
   let : CompactSpace d.Product := compactSpace_complexTorus d.lattice

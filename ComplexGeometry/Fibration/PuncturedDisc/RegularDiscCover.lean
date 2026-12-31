@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Tube.Disc.DiscPlaneCover
-public import ComplexGeometry.Topology.FibreBundle.Exact.LocalProductLoops
+public import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
 
 /-!
 # The regular part of a disc with at most one omitted point

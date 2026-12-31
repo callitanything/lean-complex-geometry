@@ -86,7 +86,7 @@ theorem isProperMap_componentBase : IsProperMap (componentBase a) := by
   apply isProperMap_of_constant_card (d := Nat.card (componentGroup a))
     (isLocalDiffeomorph_componentBase a).isLocalHomeomorph
   · exact Nat.card_pos
-  · exact card_fibre_componentBase a
+  · exact card_fiber_componentBase a
 
 /-- Sections on the base correspond to functions with the indicated weight. -/
 def componentWeightDescent (i : ℤ) :

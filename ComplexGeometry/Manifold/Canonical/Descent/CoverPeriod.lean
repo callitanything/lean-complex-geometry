@@ -28,7 +28,7 @@ namespace HasLocalSheets
 variable (h : HasLocalSheets E φ d)
 
 include h in
-theorem dense_fibre_subset {S : Set M} (ho : IsOpen S) (hd : Dense S) :
+theorem dense_fiber_subset {S : Set M} (ho : IsOpen S) (hd : Dense S) :
     Dense {y | ∀ x, φ x = y → x ∈ S} := by
   apply dense_iff_inter_open.mpr
   intro V hV hVne
@@ -65,7 +65,7 @@ variable [IsManifold 𝓘(ℂ, E) ∞ M] [IsManifold 𝓘(ℂ, E) ∞ N] [Finite
 
 theorem HasLocalSheets.normSection_ne_zero (h : HasLocalSheets E φ d)
     {m : ℤ} {g : canonicalPower E M m} (hg : g ≠ 0) : h.normSection hφ g ≠ 0 := by
-  have hd := h.dense_fibre_subset (isOpen_nonzero_canonicalPower g.property)
+  have hd := h.dense_fiber_subset (isOpen_nonzero_canonicalPower g.property)
     (dense_nonzero_canonicalPower g.property (fun he ↦ hg (Subtype.ext he)))
   have : Nonempty N := Nonempty.map φ inferInstance
   obtain ⟨y, hy⟩ := hd.nonempty
@@ -85,12 +85,12 @@ theorem HasLocalSheets.canonicalPower_ne_bot_mul (h : HasLocalSheets E φ d)
 variable [CompactSpace M] [T2Space M] [T2Space N] [PreconnectedSpace N]
 
 include hφ in
-theorem canonicalPower_ne_bot_mul_card_fibre {m : ℤ}
+theorem canonicalPower_ne_bot_mul_card_fiber {m : ℤ}
     (hm : canonicalPower E M m ≠ ⊥) (y : N) :
     canonicalPower E N (m * (Nat.card {x : M // φ x = y} : ℤ)) ≠ ⊥ := by
   obtain ⟨d, _, hd⟩ := exists_finite_local_sheets hφ
   have h : HasLocalSheets E φ d := hd
-  rw [h.card_fibre]
+  rw [h.card_fiber]
   exact h.canonicalPower_ne_bot_mul hφ hm
 
 include hφ in
@@ -111,7 +111,7 @@ theorem firstPluricanonicalDegree_dvd_of_cover (hk : kodairaDimension E M ≤ 0)
     (plurigenus_le_of_surjective hφ.contMDiff hs _)
 
 include hφ in
-theorem firstPluricanonicalDegree_dvd_mul_card_fibre (hk : kodairaDimension E M ≤ 0)
+theorem firstPluricanonicalDegree_dvd_mul_card_fiber (hk : kodairaDimension E M ≤ 0)
     (y : N) :
     firstPluricanonicalDegree E N ∣
       firstPluricanonicalDegree E M * Nat.card {x : M // φ x = y} := by
@@ -123,6 +123,6 @@ theorem firstPluricanonicalDegree_dvd_mul_card_fibre (hk : kodairaDimension E M 
   have hp := plurigenus_firstPluricanonicalDegree_pos E M
   rw [Nat.pos_iff_ne_zero, Ne, plurigenus_eq_zero_iff] at hp ⊢
   rw [Nat.cast_mul]
-  exact canonicalPower_ne_bot_mul_card_fibre hφ hp y
+  exact canonicalPower_ne_bot_mul_card_fiber hφ hp y
 
 end ComplexGeometry

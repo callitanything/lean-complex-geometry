@@ -78,9 +78,9 @@ theorem le_horizontalPeriods (π : X → Y) : B ≤ horizontalPeriods (π ∘ t.
 
 omit h [T2Space X] [T2Space Y] [IsManifold 𝓘(ℂ, E) ∞ Y] [IsZLattice ℝ B] [IsZLattice ℝ F]
     [TopologicalSpace Y] [ChartedSpace E Y] in
-theorem le_fibrePeriods (π : X → Y) : F ≤ fibrePeriods (π ∘ t.proj) := by
+theorem le_fiberPeriods (π : X → Y) : F ≤ fiberPeriods (π ∘ t.proj) := by
   intro v hv
-  rw [mem_fibrePeriods_iff]
+  rw [mem_fiberPeriods_iff]
   intro z w
   apply congrArg π
   rw [t.vertical_eq_iff, add_sub_cancel_left]
@@ -104,14 +104,14 @@ theorem horizontalPeriods_lattice (ht : TranslatesBase (π ∘ t.proj)) :
   exact (t.displacement k).toAdd.property
 
 omit [IsManifold 𝓘(ℂ, E) ∞ Y] [IsZLattice ℝ B] in
-theorem fibrePeriods_lattice (ht : TranslatesBase (π ∘ t.proj)) :
-    ∃ _ : DiscreteTopology (fibrePeriods (π ∘ t.proj)),
-      IsZLattice ℝ (fibrePeriods (π ∘ t.proj)) := by
+theorem fiberPeriods_lattice (ht : TranslatesBase (π ∘ t.proj)) :
+    ∃ _ : DiscreteTopology (fiberPeriods (π ∘ t.proj)),
+      IsZLattice ℝ (fiberPeriods (π ∘ t.proj)) := by
   obtain ⟨n, hn, hp⟩ := h.exists_power t
-  apply isZLattice_of_bounded_denominators F _ (le_fibrePeriods t π) hn
+  apply isZLattice_of_bounded_denominators F _ (le_fiberPeriods t π) hn
   intro v hv
   have hw : (π ∘ t.proj) (0, v) = (π ∘ t.proj) 0 := by
-    have ha := (mem_fibrePeriods_iff.mp hv) 0 0
+    have ha := (mem_fiberPeriods_iff.mp hv) 0 0
     rw [zero_add] at ha
     exact ha
   obtain ⟨g, hg, _⟩ := existsUnique_smul_of_quotient (h.quotient t) 0 (0, v) hw.symm

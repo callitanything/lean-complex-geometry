@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.PuncturedDisc.RegularDiscCover
 public import ComplexGeometry.Fibration.IntegralFrame.RegularIntegralValue
 
 /-!
-# A single rational class inducing the prescribed integral section on every regular fibre
+# A single rational class inducing the prescribed integral section on every regular fiber
 -/
 
 public section
@@ -46,7 +46,7 @@ include i hc hi
 
 theorem existsUnique_rationalClass_tube_of_integralFrame
     (z : integralFirstSections (⟨p, hp.continuous⟩ : C(M, B)) V) :
-    ∃! α : RationalCohomology (fibreTube hp.continuous U) 1,
+    ∃! α : RationalCohomology (fiberTube hp.continuous U) 1,
       ∀ (a : U) (ha : a.val ∈ V),
         RationalCohomology.pullback (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a) 1 α =
           regularIntegralValue hp hpr hs hd ⟨a.val, ha⟩ z := by
@@ -59,7 +59,7 @@ theorem existsUnique_rationalClass_tube_of_integralFrame
   let : PathConnectedSpace ↥(U ⊓ V : Opens B) := pathConnectedSpace_disc_inter e b i
   let p' : C(M, B) := ⟨p, hp.continuous⟩
   let hF : ∀ a : V, LocallyContractibleSpace ↥(p' ⁻¹' {a.val}) := fun a ↦
-    locallyContractible_regularFibre hp a.val (hs a.val) (fun x hx ↦ hd x (hx.symm ▸ a.property))
+    locallyContractible_regularFiber hp a.val (hs a.val) (fun x hx ↦ hd x (hx.symm ▸ a.property))
   let hprod := hasLocalProducts_tube hp hpr hs (U := U ⊓ V) (fun x hx ↦ hd x hx.2)
   obtain ⟨a⟩ := nonempty_disc_inter e b i
   have hbij := bijective_rationalPullback_inclusionInTube_of_integralFrame hp hpr hs e hd h b i hc hi

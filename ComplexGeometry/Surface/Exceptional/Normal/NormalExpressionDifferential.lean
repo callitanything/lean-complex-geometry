@@ -17,7 +17,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -28,7 +28,7 @@ open ProjectiveGrowth
 
 namespace Atlas.Arcs
 
-variable {T : Atlas P} {p q r : ↥T.centres} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
+variable {T : Atlas P} {p q r : ↥T.centers} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
 
 open PointBlowup
 
@@ -85,6 +85,6 @@ end Radius
 
 end Atlas.Arcs
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
 public import ComplexGeometry.Manifold.Product.ComplexProductModel
 
 /-!
-# Fibre-first coordinates on the product cover of a bi-elliptic surface
+# Fiber-first coordinates on the product cover of a bi-elliptic surface
 -/
 
 public section
@@ -18,14 +18,14 @@ attribute [local instance 100] productCharts
 
 variable {n m : ℕ} (d : BiellipticData n m)
 
-theorem BiellipticData.exists_fibreProductChart :
-    ∃ q : (EllipticQuotient d.fibre × EllipticQuotient d.base) ≃ₘ^∞⟮𝓘(ℂ, ℂ × ℂ),
+theorem BiellipticData.exists_fiberProductChart :
+    ∃ q : (EllipticQuotient d.fiber × EllipticQuotient d.base) ≃ₘ^∞⟮𝓘(ℂ, ℂ × ℂ),
         𝓘(ℂ, ℂ × ℂ)⟯ d.Product,
-      ∀ x y, q (translationProjection d.fibre y, translationProjection d.base x) =
+      ∀ x y, q (translationProjection d.fiber y, translationProjection d.base x) =
         d.project (x, y) := by
   obtain ⟨e, he⟩ := d.exists_product_equiv
   let s := Diffeomorph.prodComm 𝓘(ℂ) 𝓘(ℂ)
-    (EllipticQuotient d.fibre) (EllipticQuotient d.base) ∞
+    (EllipticQuotient d.fiber) (EllipticQuotient d.base) ∞
   let : ChartedSpace (ℂ × ℂ) (ℂ × ℂ) := chartedSpaceSelf _
   let q := s.trans e.symm
   refine ⟨{ toEquiv := q.toEquiv, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }, ?_⟩
@@ -35,7 +35,7 @@ theorem BiellipticData.exists_fibreProductChart :
     exact q.contMDiff_invFun
   · intro x y
     apply e.injective
-    change e (e.symm (translationProjection d.base x, translationProjection d.fibre y)) =
+    change e (e.symm (translationProjection d.base x, translationProjection d.fiber y)) =
       e (d.project (x, y))
     rw [e.apply_symm_apply]
     exact (congrFun he (x, y)).symm

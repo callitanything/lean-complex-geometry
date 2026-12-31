@@ -44,7 +44,7 @@ theorem exists_primaryCover (h : IsKodairaSurface E X) :
 theorem exists_affine_cover (h : IsKodairaSurface E X) :
     ∃ p : ℂ × ℂ → X, IsLocalDiffeomorph 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, E) ∞ p ∧
       IsQuotientCoveringMap p (deck p) ∧ ∀ g : deck p,
-        ∃ A : AffineFibreMap, (∀ z : ℂ × ℂ, g • z = A.apply z) ∧
+        ∃ A : AffineFiberMap, (∀ z : ℂ × ℂ, g • z = A.apply z) ∧
           IsOfFinOrder A.a ∧ A.r = 1 := by
   have := h.surface.hausdorff
   obtain ⟨U, _, _, σ, hs⟩ := h.exists_primaryCover

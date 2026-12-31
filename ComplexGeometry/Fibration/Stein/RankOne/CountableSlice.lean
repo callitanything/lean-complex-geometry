@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.Stein.RankOne.ScalarFactor
 public import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
 
 /-!
-# Images of scalar fibres in rank one
+# Images of scalar fibers in rank one
 -/
 
 @[expose] public noncomputable section
@@ -50,7 +50,7 @@ theorem eventually_eq_of_cross_at_regular {x : X}
 
 variable [SecondCountableTopology X]
 
-theorem countable_image_fibre_of_cross (c : ℂ) : (g '' (f ⁻¹' {c})).Countable := by
+theorem countable_image_fiber_of_cross (c : ℂ) : (g '' (f ⁻¹' {c})).Countable := by
   let T := {x | Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) g x)}
   have ht : (g '' (f ⁻¹' {c} ∩ T)).Countable := by
     apply countable_image_of_locally
@@ -65,9 +65,9 @@ theorem countable_image_fibre_of_cross (c : ℂ) : (g '' (f ⁻¹' {c})).Countab
   · exact .inl (mem_image_of_mem g ⟨hx,h⟩)
   · exact .inr (mem_image_of_mem g h)
 
-theorem eqOn_fibre_of_cross {S : Set X} (hc : IsPreconnected S) {x y : X}
+theorem eqOn_fiber_of_cross {S : Set X} (hc : IsPreconnected S) {x y : X}
     (hx : x ∈ S) (hy : y ∈ S) (h : ∀ z ∈ S, f z = f x) : g y = g x := by
-  have hs := (countable_image_fibre_of_cross e hf hg hfg ho (f x)).isTotallyDisconnected
+  have hs := (countable_image_fiber_of_cross e hf hg hfg ho (f x)).isTotallyDisconnected
     (g '' S) (image_mono (show S ⊆ f ⁻¹' {f x} from h)) (hc.image g hg.continuous.continuousOn)
   exact hs (mem_image_of_mem g hy) (mem_image_of_mem g hx)
 

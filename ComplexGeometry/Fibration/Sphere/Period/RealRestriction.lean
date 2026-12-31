@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.Sphere.Period.IntegralSection
 public import ComplexGeometry.Sheaf.Constant.Restriction.IntegralRelation
 
-/-! # Nonvanishing of real periods on fibres over the sphere -/
+/-! # Nonvanishing of real periods on fibers over the sphere -/
 
 public noncomputable section
 
@@ -27,7 +27,7 @@ variable {E : Type*} {X : Type}
     IsPreconnected (p ⁻¹' {b}))
 
 include hp hsurj hc in
-/-- A nonzero integral holomorphic period has nonzero real restriction to every fibre. -/
+/-- A nonzero integral holomorphic period has nonzero real restriction to every fiber. -/
 theorem integralPeriod_realRestriction_ne_zero_sphere
     (v : Hs (GX (TopCat.of X) ℤ) 1) (hv : integralHolomorphicClass E X 1 v ≠ 0)
     (b : RiemannSphere) :

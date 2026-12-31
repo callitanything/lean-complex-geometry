@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Variation.TubeSection
-public import ComplexGeometry.Topology.FibreBundle.Transport.MarkedTubes
+public import ComplexGeometry.Topology.FiberBundle.Transport.MarkedTubes
 
 /-!
-# One section realizing a marked class throughout a parameter neighbourhood
+# One section realizing a marked class throughout a parameter neighborhood
 -/
 
 @[expose] public noncomputable section
@@ -30,7 +30,7 @@ include hpr hu he ht in
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_section_of_marked_class {Y : Type} [TopologicalSpace Y]
     [ContractibleSpace ↥U]
-    (w : FibreProductChart (⟨p,hp.continuous⟩ : C(X,B)) (U : Set B) Y)
+    (w : FiberProductChart (⟨p,hp.continuous⟩ : C(X,B)) (U : Set B) Y)
     (x : RationalCohomology F 1) :
     ∃ v : HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) U,
       ∀ᶠ s in 𝓝 t, ∀ (hs : u s ∈ U) [ChartedSpace ℂ ↥(p ⁻¹' {u s})]

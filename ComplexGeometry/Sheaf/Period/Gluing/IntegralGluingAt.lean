@@ -27,7 +27,7 @@ variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
 attribute [local instance] push_leftExact push_additive enough has_ext
 
 theorem existsUnique_integralFirstSection_of_eventually
-    (Q : ∀ b : U, fibreCohomology p b.val ℤ → Prop)
+    (Q : ∀ b : U, fiberCohomology p b.val ℤ → Prop)
     (hu : ∀ b x y, Q b x → Q b y → x = y)
     (hl : ∀ b : U, ∃ (V : Opens B) (e : V ≤ U) (hb : b.val ∈ V)
       (t : integralFirstSections p V), ∀ᶠ a in 𝓝 (⟨b.val, hb⟩ : V),

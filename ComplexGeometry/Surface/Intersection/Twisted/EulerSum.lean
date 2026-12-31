@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Twisted.FibreMaps
+public import ComplexGeometry.Surface.Intersection.Twisted.FiberMaps
 public import ComplexGeometry.Surface.Intersection.Twisted.Avoidance
 public import ComplexGeometry.Surface.Intersection.Twisted.TotalMaps
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.DisjointZeros

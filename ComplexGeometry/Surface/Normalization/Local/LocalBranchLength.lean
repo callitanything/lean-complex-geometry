@@ -33,7 +33,7 @@ theorem isolatedCommonZeroAt_iff [T1Space B] [IsManifold 𝓘(ℂ) ∞ B]
     IsolatedCommonZeroAt s t x ↔ ∀ a, i a = x → h.branchOrder t a ≠ ⊤ := by
   refine ⟨fun ho a e ↦ h.branchOrder_ne_top hs (e.symm ▸ ho),fun hb ↦ ?_⟩
   have hg := K.mem_sections_iff_at_index.mp t.property x
-  have he := (h.isolated_iff_fibrePullback_ne_zero hg).mpr (by
+  have he := (h.isolated_iff_fiberPullback_ne_zero hg).mpr (by
     rintro ⟨a,ha⟩ hh
     change i a = x at ha
     subst x

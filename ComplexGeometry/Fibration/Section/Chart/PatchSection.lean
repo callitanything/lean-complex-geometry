@@ -1,13 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Section.Chart.FibreReading
+public import ComplexGeometry.Fibration.Section.Chart.FiberReading
 public import ComplexGeometry.LineBundle.Frame.GlueCoefficients
 
 /-!
 # From solutions of the chart equations to a section
 
-Use the same open patches for gluing on an embedded fibre and
-on a neighbourhood of that fibre.
+Use the same open patches for gluing on an embedded fiber and
+on a neighborhood of that fiber.
 -/
 
 public section
@@ -15,7 +15,7 @@ public section
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.LineCocycle.FibrePatch
+namespace ComplexGeometry.LineCocycle.FiberPatch
 
 variable {E F M B κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F]
@@ -23,7 +23,7 @@ variable {E F M B κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace B] [ChartedSpace ℂ B]
   {p : M → B} {b c : B} {L : LineCocycle E M κ}
 
-variable {ι : Type*} {Q : ι → FibrePatch F p b L}
+variable {ι : Type*} {Q : ι → FiberPatch F p b L}
   [FiniteDimensional ℂ F] {t : ℂ}
 
 theorem change_of_solves {g : ι → F → ℂ} (h : (equations Q).Solves t 0 g)
@@ -47,7 +47,7 @@ theorem solves_of_sectionAt {g : ι → F → ℂ} (h : (equations Q).SectionAt 
   ⟨fun i x hx ↦ h.1 i x (interior_subset hx),
     fun i j x hx ht ↦ h.2 i j x (interior_subset hx) ht⟩
 
-/-- Glue on either a fibre or a tube. The parameter function may
+/-- Glue on either a fiber or a tube. The parameter function may
 be constant, in which case only analytic dependence on the vertical
 coordinate is needed for the last hypothesis. -/
 theorem exists_section_of_solutions {G Y : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
@@ -69,4 +69,4 @@ theorem exists_section_of_solutions {G Y : Type*} [NormedAddCommGroup G] [Normed
       (fun _ _ h ↦ h.1.2) hv
       (fun _ _ y hi hj ↦ change_of_solves (hs y) (ht y) (he y) hi hj)).exists
 
-end ComplexGeometry.LineCocycle.FibrePatch
+end ComplexGeometry.LineCocycle.FiberPatch

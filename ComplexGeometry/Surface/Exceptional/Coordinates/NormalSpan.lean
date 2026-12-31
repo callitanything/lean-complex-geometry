@@ -13,7 +13,7 @@ open scoped ContDiff Manifold Topology
 
 namespace ComplexGeometry
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
@@ -33,6 +33,6 @@ theorem injective_of_normal_image (D : E →ₗ[ℂ] E) (L : E ≃ₗ[ℂ] E) (Q
   rw [map_add,map_smul,hu,hw,map_sub,map_smul,L.apply_symm_apply,
     L.apply_symm_apply,sub_add_cancel]
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

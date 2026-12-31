@@ -2,14 +2,14 @@ module
 
 public import ComplexGeometry.Surface.Inoue.Family.InoueOverOpen
 public import ComplexGeometry.Fibration.Tube.Disc.OpenTubeHomology
-public import ComplexGeometry.Fibration.Connected.FibreTrace
+public import ComplexGeometry.Fibration.Connected.FiberTrace
 public import ComplexGeometry.Topology.Betti.VerticalCharacter
 
 /-!
-# Periods across the exceptional fibres of an Inoue fibration
+# Periods across the exceptional fibers of an Inoue fibration
 
 The inverse image of the selected open set is proper over it. The
-exceptional fibres are arbitrary. The height character is defined on
+exceptional fibers are arbitrary. The height character is defined on
 the entire space, with a prescribed restriction to the smooth part.
 -/
 
@@ -26,27 +26,27 @@ variable {E F M B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ F] [FiniteDimensional ℂ E]
   [IsManifold 𝓘(ℂ,E) ∞ M] [IsManifold 𝓘(ℂ) ∞ B] {π : M → B}
   {e : E ≃ₗ[ℂ] F × ℂ} {hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ π}
-  {V : Opens B} (h : HasInoueFibresOn e hp V)
+  {V : Opens B} (h : HasInoueFibersOn e hp V)
   (hd : IsDiscrete (V : Set B)ᶜ) (hn : (V : Set B).Nonempty)
 
-namespace HasInoueFibresOn
+namespace HasInoueFibersOn
 
 include h hd hn
 
 omit [T2Space M] [T2Space B] in
-theorem pathConnected [PreconnectedSpace M] : PathConnectedSpace (fibreTube hp.continuous V) := by
+theorem pathConnected [PreconnectedSpace M] : PathConnectedSpace (fiberTube hp.continuous V) := by
   obtain ⟨x,_⟩ := h.tube.surjective hn.to_subtype.some
-  exact (isAnalyticComplement_fibreTube hp hd).pathConnected ⟨x.val,x.property⟩
+  exact (isAnalyticComplement_fiberTube hp hd).pathConnected ⟨x.val,x.property⟩
 
 theorem exists_positive_period [PreconnectedSpace M] :
     ∃ L : FirstHomology M →+ ℝ, HasPeriodPotential L ∧ L ≠ 0 ∧
       ∀ b ∈ V, ∃ a : FirstHomology (π ⁻¹' {b}), 0 < L (FirstHomology.map
         (⟨Subtype.val,continuous_subtypeVal⟩ : C(π ⁻¹' {b},M)) a) := by
   let := h.pathConnected hd hn
-  let U := fibreTube hp.continuous V
+  let U := fiberTube hp.continuous V
   let : ConnectedSpace M := ⟨Nonempty.map (Subtype.val : U → M) inferInstance⟩
   obtain ⟨W,hW⟩ := h.exists_upperAtlas_positive
-  obtain ⟨L,hL,he⟩ := (isAnalyticComplement_fibreTube hp hd).exists_extension_logPeriod W
+  obtain ⟨L,hL,he⟩ := (isAnalyticComplement_fiberTube hp hd).exists_extension_logPeriod W
   have hpos (b : B) (hb : b ∈ V) : ∃ a : FirstHomology (π ⁻¹' {b}), 0 < L (FirstHomology.map
       (⟨Subtype.val,continuous_subtypeVal⟩ : C(π ⁻¹' {b},M)) a) := by
     let c : V := ⟨b,hb⟩
@@ -65,6 +65,6 @@ theorem firstBettiNumber_pos [PreconnectedSpace M] : 0 < firstBettiNumber M := b
   obtain ⟨_,_,hl,_⟩ := h.exists_positive_period hd hn
   exact firstBettiNumber_pos_of_character hl
 
-end HasInoueFibresOn
+end HasInoueFibersOn
 
 end ComplexGeometry

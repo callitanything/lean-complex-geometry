@@ -37,10 +37,10 @@ theorem IsMinimalSurface.small_irregularity_euler_alternative
       (_ : ConnectedSpace C) (_ : Nontrivial C) (p : X → C)
       (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p), Surjective p ∧ IsOpenMap p ∧
       (∀ c, IsConnected (p ⁻¹' {c})) ∧ curveGenus C = 1 ∧
-      (∀ c, 2 ≤ LineCocycle.arithmeticGenus (fibreDivisorSection hp c)) ∧
+      (∀ c, 2 ≤ LineCocycle.arithmeticGenus (fiberDivisorSection hp c)) ∧
       ∀ (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : C)
         (hr : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)),
-        2 ≤ (regularFibreAtlas e hp c hr).genus := by
+        2 ≤ (regularFiberAtlas e hp c hr).genus := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
   by_cases he : 0 < eulerChar X
   · exact .inl he

@@ -8,8 +8,8 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 # Surjectivity on fundamental groups by connected preimages
 
 It suffices that preimages of connected open sets are connected.
-This holds for a closed map with connected fibres, and also for
-an open surjection with preconnected fibres over a dense subset.
+This holds for a closed map with connected fibers, and also for
+an open surjection with preconnected fibers over a dense subset.
 -/
 
 public section
@@ -94,11 +94,11 @@ include hp ho hs hd hb
 theorem exists_projected_path {x y : X} (γ : Path (p x) (p y)) :
     ∃ δ : Path x y, (δ.map hp).Homotopic γ :=
   exists_projected_path_of_connected_preimages hp hs
-    (fun hu hc ↦ isConnected_preimage_of_dense_fibres hp ho hs hd hu hc) hb γ
+    (fun hu hc ↦ isConnected_preimage_of_dense_fibers hp ho hs hd hu hc) hb γ
 
-theorem surjective_fundamentalGroup_map_of_dense_fibres (x : X) :
+theorem surjective_fundamentalGroup_map_of_dense_fibers (x : X) :
     Surjective (FundamentalGroup.map (⟨p, hp⟩ : C(X, B)) x) :=
   surjective_fundamentalGroup_map_of_connected_preimages hp hs
-    (fun hu hc ↦ isConnected_preimage_of_dense_fibres hp ho hs hd hu hc) hb x
+    (fun hu hc ↦ isConnected_preimage_of_dense_fibers hp ho hs hd hu hc) hb x
 
 end ComplexGeometry

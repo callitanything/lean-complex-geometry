@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Analysis.ZeroSet.LineAvoidance
 public import ComplexGeometry.Topology.Period.Path.LocalPeriodTest
-public import ComplexGeometry.Topology.FibreBundle.Transport.HomologyFamilies
+public import ComplexGeometry.Topology.FiberBundle.Transport.HomologyFamilies
 public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
 
 /-!

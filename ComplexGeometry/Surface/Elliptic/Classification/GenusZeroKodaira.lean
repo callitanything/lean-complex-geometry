@@ -29,14 +29,14 @@ include f hm hb
 theorem kodaira_cases_of_genus_zero :
     kodairaDimension E X = ⊥ ∨ kodairaDimension E X = 0 ∨ kodairaDimension E X = 1 := by
   obtain ⟨_,_,_⟩ := f.base_properties
-  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFiber
   rw [kodairaDimension_of_elliptic_genus_zero f.holomorphic e c hd hc hg hm f.surjective hb]
   split_ifs <;> simp
 
 theorem kodaira_zero_of_two_le_of_ne_one (hχ : 2 ≤ structureEulerChar E X)
     (hk : kodairaDimension E X ≠ 1) : kodairaDimension E X = 0 := by
   obtain ⟨_,_,_⟩ := f.base_properties
-  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFiber
   have hn := ellipticDegree_nonneg_of_two_le f.holomorphic f.surjective (by omega)
   rw [kodairaDimension_of_elliptic_genus_zero f.holomorphic e c hd hc hg hm f.surjective hb,
     ite_eq_right (not_lt.mpr hn)] at hk ⊢
@@ -47,7 +47,7 @@ theorem canonicalOrder_of_euler_zero_of_kodaira_zero (hχ : structureEulerChar E
     canonicalOrder E X = 2 ∨ canonicalOrder E X = 3 ∨
     canonicalOrder E X = 4 ∨ canonicalOrder E X = 6 := by
   obtain ⟨_,_,_⟩ := f.base_properties
-  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFiber
   have h := (kodairaDimension_eq_zero_iff_elliptic_cases f.holomorphic e c hd hc hg hm
     f.surjective hb (f.structureEulerChar_nonneg hm)).mp hk
   simp [hχ] at h

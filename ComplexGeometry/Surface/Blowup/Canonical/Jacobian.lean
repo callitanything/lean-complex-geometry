@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Blowup.Canonical.Determinant
 public import ComplexGeometry.LineBundle.Canonical.Jacobian
 
 /-!
-# The Jacobian in the preferred charts over the centre
+# The Jacobian in the preferred charts over the center
 -/
 
 @[expose] public noncomputable section
@@ -30,9 +30,9 @@ theorem chart_blowdown {q : RiemannSphere} {v : E}
     chartAt E a (blowdown e a ((chartAt E (exceptional e a q)).symm v)) =
       e.symm (model (index q) (e v)) + chartAt E a a := by
   rw [chartAt_exceptional] at hv ⊢
-  have hm : model (index q) (e v) ∈ (centredChart e a).target :=
+  have hm : model (index q) (e v) ∈ (centeredChart e a).target :=
     (patch_inr_target e a).mp hv
-  rw [patch_inr_symm, blowdown, base_coord_symm, centredChart_symm_apply]
+  rw [patch_inr_symm, blowdown, base_coord_symm, centeredChart_symm_apply]
   exact (chartAt E a).right_inv hm
 
 omit [IsManifold 𝓘(ℂ, E) ∞ X] [FiniteDimensional ℂ E] in
@@ -55,7 +55,7 @@ theorem jacobianHom_zero_exceptional (q : RiemannSphere) :
   change mapJacobian E (blowdown e a) (exceptional e a q) a (exceptional e a q) = 0
   rw [mapJacobian_exceptional e a (mem_chart_source E _), signedAxis_eq_zero,
     chartAt_exceptional, patch_inr_apply, e.apply_symm_apply]
-  change axis (index q) (centredChart e a a) = 0
+  change axis (index q) (centeredChart e a a) = 0
   simp [axis]
 
 theorem jacobianHom_zero_iff (p : PointBlowup e a) :

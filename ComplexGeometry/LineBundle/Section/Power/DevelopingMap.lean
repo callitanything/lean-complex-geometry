@@ -73,7 +73,7 @@ noncomputable def developingRaw : C((pairCocycle D Q hcover).ChartSpace
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] in
 set_option backward.isDefEq.respectTransparency false in
-/-- The local chart formulas agree on fibres of the gluing map. -/
+/-- The local chart formulas agree on fibers of the gluing map. -/
 theorem developingRaw_factors : Function.FactorsThrough (developingRaw D Q hcover s t)
     ((pairCocycle D Q hcover).gluingMap (F := PairMultiplierGroup D Q)) := by
   intro a b hab

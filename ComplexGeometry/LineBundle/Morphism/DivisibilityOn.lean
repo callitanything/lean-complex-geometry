@@ -4,11 +4,11 @@ public import ComplexGeometry.Divisor.Equation.LocalDivisibility
 public import ComplexGeometry.LineBundle.Section.Ratio
 
 /-!
-# Checking divisibility on neighbourhoods of the zero set
+# Checking divisibility on neighborhoods of the zero set
 
 Where a section is a frame any other section is divisible by it.
 At each of its zeros a quotient need only be given on some open
-neighbourhood. Density makes the quotients agree.
+neighborhood. Density makes the quotients agree.
 -/
 
 public section

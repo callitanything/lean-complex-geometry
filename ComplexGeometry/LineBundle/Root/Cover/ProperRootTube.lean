@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeSubmersion
 public import ComplexGeometry.Fibration.BaseChange.Tube.TubeRoot
 
 /-!
-# Properness and connected fibres after taking roots on a coordinate tube
+# Properness and connected fibers after taking roots on a coordinate tube
 -/
 
 @[expose] public noncomputable section
@@ -18,24 +18,24 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) {b : B} {U : Opens B}
-  (A : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b (p x.val)))
+  (A : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b (p x.val)))
 
-theorem parameter_fibres_tube [T2Space X] [T2Space B] (hpr : IsProperMap p)
+theorem parameter_fibers_tube [T2Space X] [T2Space B] (hpr : IsProperMap p)
     (hc : ∀ z, IsConnected (p ⁻¹' {z})) (hb : b ∈ U) (hU : IsConnected (U : Set B))
     (hu : (U : Set B) ⊆ (chartAt ℂ b).source) :
     IsOpenMap A.parameter ∧ IsProperMap (rangeFactorization A.parameter) ∧
       ∀ z, IsPreconnected (A.parameter ⁻¹' {z}) := by
-  let : ConnectedSpace (fibreTube hp.continuous U) :=
-    connectedSpace_fibreTube hp.continuous hpr hc hU
+  let : ConnectedSpace (fiberTube hp.continuous U) :=
+    connectedSpace_fiberTube hp.continuous hpr hc hU
   let : Nonempty U := ⟨⟨b,hb⟩⟩
   let : Infinite U := infinite_curve U
   let : Nontrivial U := inferInstance
   have hs : Surjective p := fun z ↦ (hc z).nonempty
-  exact parameter_fibres (t := fun z : U ↦ curveParameter b z.val)
+  exact parameter_fibers (t := fun z : U ↦ curveParameter b z.val)
     (p := tubeProjection hp.continuous U) A (isProperMap_tubeProjection hp.continuous hpr U)
     (isOpenMap_of_surjective_to_curve (contMDiff_tubeProjection hp U)
       (surjective_tubeProjection hp.continuous hs U))
-    (fun z ↦ isConnected_fibre_tubeProjection hp.continuous z (hc z.val))
+    (fun z ↦ isConnected_fiber_tubeProjection hp.continuous z (hc z.val))
     (isOpenEmbedding_curveParameter hu)
 
 end ComplexGeometry.RootPresentation

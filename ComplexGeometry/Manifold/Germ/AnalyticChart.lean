@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Analytic.Basic
 # Scalar holomorphic germs in arbitrary charts
 
 Over the complex numbers smoothness of a germ gives analyticity on a
-neighbourhood. The chosen chart need not be centred at the point.
+neighborhood. The chosen chart need not be centered at the point.
 -/
 
 public section

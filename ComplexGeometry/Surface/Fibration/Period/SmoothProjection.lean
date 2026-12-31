@@ -18,9 +18,9 @@ namespace ComplexGeometry
 
 open scoped ContDiff Manifold
 
-theorem FibreMotion.connectedSpace {X B F : Type} [TopologicalSpace X]
+theorem FiberMotion.connectedSpace {X B F : Type} [TopologicalSpace X]
     [TopologicalSpace F] [ConnectedSpace F] {p : X → B} {u : ℂ → B}
-    (T : FibreMotion p u F) (hu : Surjective u) : ConnectedSpace X := by
+    (T : FiberMotion p u F) (hu : Surjective u) : ConnectedSpace X := by
   have hs : Surjective T.toContinuousMap := by
     intro x
     obtain ⟨z,hz⟩ := hu (p x)
@@ -28,14 +28,14 @@ theorem FibreMotion.connectedSpace {X B F : Type} [TopologicalSpace X]
     exact ⟨(z,w),congrArg Subtype.val hw⟩
   exact hs.connectedSpace T.toContinuousMap.continuous
 
-namespace FibreSquare
+namespace FiberSquare
 
 variable {E X B C : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [TopologicalSpace C] [ChartedSpace ℂ C]
   {p : X → B} {q : C → B}
 
-theorem base_submersion [ChartedSpace E (FibreSquare p q)]
+theorem base_submersion [ChartedSpace E (FiberSquare p q)]
     (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
     (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
     (hq : IsLocalDiffeomorph 𝓘(ℂ) 𝓘(ℂ) ∞ q)
@@ -49,7 +49,7 @@ theorem base_submersion [ChartedSpace E (FibreSquare p q)]
   obtain ⟨x,hx⟩ := hd (total p q y) (mfderiv 𝓘(ℂ) 𝓘(ℂ) q (base p q y) w)
   obtain ⟨v,hv⟩ := ((ht y).mfderivToContinuousLinearEquiv (by simp)).surjective x
   refine ⟨v,((hq (base p q y)).mfderivToContinuousLinearEquiv (by simp)).injective ?_⟩
-  let diff : (FibreSquare p q → B) → (E →L[ℂ] ℂ) :=
+  let diff : (FiberSquare p q → B) → (E →L[ℂ] ℂ) :=
     fun k ↦ mfderiv 𝓘(ℂ,E) 𝓘(ℂ) k y
   have he := congrArg diff (commutes p q)
   dsimp only [diff] at he
@@ -60,6 +60,6 @@ theorem base_submersion [ChartedSpace E (FibreSquare p q)]
   exact (DFunLike.congr_fun he v).trans
     ((congrArg (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p (total p q y)) hv).trans hx)
 
-end FibreSquare
+end FiberSquare
 
 end ComplexGeometry

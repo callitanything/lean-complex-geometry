@@ -5,7 +5,7 @@ public import ComplexGeometry.Manifold.Chart.ChartCovers
 public import Oka.SteinIntersections
 
 /-!
-# A two-open test for a coherent module near a fibre
+# A two-open test for a coherent module near a fiber
 -/
 
 @[expose] public noncomputable section

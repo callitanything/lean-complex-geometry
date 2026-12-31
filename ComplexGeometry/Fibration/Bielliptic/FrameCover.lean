@@ -2,11 +2,11 @@ module
 
 public import ComplexGeometry.Surface.Bielliptic.Classification.Irregularity
 public import ComplexGeometry.Fibration.Sphere.Rank.RankBound
-public import ComplexGeometry.Fibration.Bielliptic.Fibre.FibrePower
+public import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
 public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
-# The first higher direct image for bi-elliptic fibres over the sphere
+# The first higher direct image for bi-elliptic fibers over the sphere
 -/
 
 public section
@@ -36,7 +36,7 @@ variable {E : Type*} {X : Type}
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiniteDimensional ℂ F] (e : E ≃ₗ[ℂ] F × ℂ)
   (hF : ∀ a : RiemannSphere, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     letI := A.chartedSpace
     IsBiellipticSurface F ↥(p ⁻¹' {a}))
 
@@ -48,11 +48,11 @@ theorem nonempty_frameCover_bielliptic_sphere (hb : bettiNumber X 2 = 0) :
   have hc : ∀ c, (∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {c}) := by
     intro c hreg
-    exact (bielliptic_regularFibre e hp c hreg (hF c hreg)).1.isPreconnected
-  have hq : let A := regularFibreAtlas e hp a hd
+    exact (bielliptic_regularFiber e hp c hreg (hF c hreg)).1.isPreconnected
+  have hq : let A := regularFiberAtlas e hp a hd
       letI := A.chartedSpace
       Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {a}) 1) ≤ 1 := by
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     let := A.chartedSpace
     exact (hF a hd).finrank_holomorphicCohomology_one.le
   exact nonempty_frameCover_holomorphicFirstDirectImage_sphere hp hsurj hc e a hd hb hq

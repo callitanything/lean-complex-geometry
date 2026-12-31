@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Stalk.StalkSection
 public import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
 
 /-!
-# Local generators and fibre coordinates for lines on effective divisors
+# Local generators and fiber coordinates for lines on effective divisors
 -/
 
 @[expose] public noncomputable section

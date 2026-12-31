@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Modification.Descent
 
 /-!
-# Uniqueness of a modification target from the fibres of the projection
+# Uniqueness of a modification target from the fibers of the projection
 -/
 
 @[expose] public noncomputable section

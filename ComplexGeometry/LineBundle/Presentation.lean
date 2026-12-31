@@ -41,7 +41,7 @@ def isoOfFactorEq (L : LineCocycle E M ι) (K : LineCocycle E M κ)
   ⟩
   ne_zero _ := one_ne_zero
 
-/-- Use at each point its entire preferred frame neighbourhood. -/
+/-- Use at each point its entire preferred frame neighborhood. -/
 def centered (L : LineCocycle E M ι) : LineCocycle E M M where
   domain x := L.domain (L.indexAt x)
   indexAt x := x

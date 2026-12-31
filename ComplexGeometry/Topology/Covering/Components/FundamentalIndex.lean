@@ -7,7 +7,7 @@ public import Mathlib.GroupTheory.Index
 # Index of the fundamental group of a covering space
 
 The range of the map from the fundamental group upstairs is the
-stabilizer of the chosen point of the fibre. A path-connected covering
+stabilizer of the chosen point of the fiber. A path-connected covering
 space makes the monodromy action transitive.
 -/
 
@@ -66,7 +66,7 @@ theorem monodromy_pretransitive [PathConnectedSpace X] (hp : IsCoveringMap p) (y
   erw [Path.Homotopic.Quotient.cast_cast, Path.Homotopic.Quotient.cast_rfl_rfl]
 
 /-- The formula uses the same zero convention for an infinite index and
-for an infinite fibre. -/
+for an infinite fiber. -/
 theorem index_fundamentalGroup_map [PathConnectedSpace X] (hp : IsCoveringMap p) (he : p x = y) :
     (FundamentalGroup.mapOfEq ⟨p, hp.continuous⟩ he).range.index =
       Nat.card {z : X // p z = y} := by
@@ -76,7 +76,7 @@ theorem index_fundamentalGroup_map [PathConnectedSpace X] (hp : IsCoveringMap p)
   exact MulAction.index_stabilizer_of_transitive _ _
 
 /-- The subgroup associated to a connected covering space has index the
-cardinality of the chosen fibre, with no regularity assumption. -/
+cardinality of the chosen fiber, with no regularity assumption. -/
 theorem exists_subgroup_of_covering [PathConnectedSpace X] (hp : IsCoveringMap p)
     (he : p x = y) :
     ∃ H : Subgroup (FundamentalGroup Y y), H.index = Nat.card {z : X // p z = y} ∧

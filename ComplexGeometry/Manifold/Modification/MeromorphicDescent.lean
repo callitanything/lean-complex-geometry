@@ -6,7 +6,7 @@ public import ComplexGeometry.LineBundle.Meromorphic.DetectPullback
 public import ComplexGeometry.Manifold.Meromorphic.Pullback
 
 /-!
-# Meromorphic descent over a finite centre
+# Meromorphic descent over a finite center
 -/
 
 @[expose] public noncomputable section

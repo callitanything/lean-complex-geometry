@@ -17,7 +17,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {L : LineCocycle E X ι} {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
   (D : IntegralFlatFrames L U z m) (j : B → X) (hj : Continuous j)
 
-/-- The centred pullback of the flat-frame cover. -/
+/-- The centered pullback of the flat-frame cover. -/
 def curveCover (b : B) : Opens B := Opens.comap ⟨j,hj⟩ (D.cover (j b))
 
 /-- The pullback cover refines the pullback of the original integral cover. -/

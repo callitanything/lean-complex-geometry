@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Map.MapTower
-public import ComplexGeometry.Algebra.Affine.FibreEquiv
+public import ComplexGeometry.Algebra.Affine.FiberEquiv
 public import ComplexGeometry.Topology.GroupAction.Orbit.VerticalImage
 
 /-!
@@ -15,15 +15,15 @@ open scoped Manifold ContDiff
 
 namespace ComplexGeometry
 
-theorem AffineFibreMap.fst_iterate_sub (A : AffineFibreMap) (n : ℕ) (x y : ℂ × ℂ) :
+theorem AffineFiberMap.fst_iterate_sub (A : AffineFiberMap) (n : ℕ) (x y : ℂ × ℂ) :
     (A.apply^[n] x).1 - (A.apply^[n] y).1 = A.a ^ n * (x.1 - y.1) := by
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [iterate_succ_apply', iterate_succ_apply', pow_succ', AffineFibreMap.apply,
-      AffineFibreMap.apply, add_sub_add_right_eq_sub, ← mul_sub, ih, mul_assoc]
+    rw [iterate_succ_apply', iterate_succ_apply', pow_succ', AffineFiberMap.apply,
+      AffineFiberMap.apply, add_sub_add_right_eq_sub, ← mul_sub, ih, mul_assoc]
 
-theorem AffineFibreMap.vertical_of_torsion (A : AffineFibreMap) {c : ℂ} (hc : c ≠ 0)
+theorem AffineFiberMap.vertical_of_torsion (A : AffineFiberMap) {c : ℂ} (hc : c ≠ 0)
     (he : A.r * c = c * star A.a * A.a) (ha : IsOfFinOrder A.a) :
     A.r = 1 := by
   have hu := (IsPrimitiveRoot.orderOf A.a).norm'_eq_one (orderOf_pos_iff.mpr ha).ne'
@@ -43,7 +43,7 @@ variable {E V Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 include h hp
 
 theorem plane_deck (g : deck (π ∘ p)) :
-    ∃ A : AffineFibreMap, (∀ x : ℂ × ℂ, g • x = A.apply x) ∧ IsOfFinOrder A.a ∧ A.r = 1 := by
+    ∃ A : AffineFiberMap, (∀ x : ℂ × ℂ, g • x = A.apply x) ∧ IsOfFinOrder A.a ∧ A.r = 1 := by
   have := h.primary.1.manifold
   have := h.primary.1.hausdorff
   have hc := (hp.primary_iff h.primary.1.dimension).mp h.primary

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreProductChart
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
 public import ComplexGeometry.Fibration.LocalProduct.RegularHomeomorph
 
 /-!
@@ -42,7 +42,7 @@ theorem hasLocalProducts_tube {U : Opens B} [SecondCountableTopology U]
   have hq := contMDiff_tubeProjection hp U
   have hpr' := isProperMap_tubeProjection hp.continuous hpr U
   have hs' := surjective_tubeProjection hp.continuous hs U
-  let : SigmaCompactSpace (fibreTube hp.continuous U) := sigmaCompactSpace_of_properMap hpr'
+  let : SigmaCompactSpace (fiberTube hp.continuous U) := sigmaCompactSpace_of_properMap hpr'
   exact hasLocalProducts_of_submersion hq hpr' hs'
     (fun x ↦ surjective_mfderiv_tubeProjection hp x (hd x.val x.property))
 

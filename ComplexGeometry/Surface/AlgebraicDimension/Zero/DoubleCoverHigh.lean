@@ -42,7 +42,7 @@ theorem exists_double_cover_of_high_cohomology
   have hp := Root.isLocalDiffeomorph_base (s := s) (hn := hn) (hs := hs)
   exact ⟨A.Root s hn hs,_,_,inferInstance,inferInstance,Root.base,
     ⟨inferInstance,inferInstance,inferInstance,inferInstance,d⟩,
-    Root.isCoveringMap_base,Root.surjective_base,hp,Root.card_fibre,
+    Root.isCoveringMap_base,Root.surjective_base,hp,Root.card_fiber,
     isCyclic_of_surjective e e.surjective,
     (algebraicDimension_eq_of_compact_localDiffeomorph hp).trans ha,
     firstBettiNumber_le_of_compact_localDiffeomorph hp,

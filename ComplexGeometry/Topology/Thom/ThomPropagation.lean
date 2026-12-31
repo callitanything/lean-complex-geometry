@@ -19,7 +19,7 @@ variable {B : Type u} [TopologicalSpace B]
   {k : Type*} [CommRing k] [Linear k (ModuleCat.{u} k)]
   {R M : ModuleCat.{u} k} [Module.Projective k R]
 
-theorem prodThomPair_fibre_eq_of_joined {x y : B} (h : Joined x y)
+theorem prodThomPair_fiber_eq_of_joined {x y : B} (h : Joined x y)
     (a : (prodThomPair B F).singularCohomology R k M (finrank ℝ F)) :
     TopPair.singularCohomologyMap (prodThomPairFiberMap F x) _ a =
       TopPair.singularCohomologyMap (prodThomPairFiberMap F y) _ a := by
@@ -35,7 +35,7 @@ variable {E : B → Type u} [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E]
 
 omit [FiniteDimensional ℝ F] [Module.Projective k R] in
-theorem thomPairOver_fibre_eq_zero_iff
+theorem thomPairOver_fiber_eq_zero_iff
     (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {W : Set B} (hW : W ⊆ e.baseSet) (b : W)
     (a : (thomPairOver F E W).singularCohomology R k M (finrank ℝ F)) :
@@ -51,7 +51,7 @@ theorem thomPairOver_fibre_eq_zero_iff
     i.hom (finrank ℝ F)) h
   simpa [← TopPair.singularCohomologyMap_comp_apply, i] using h'
 
-theorem thomPair_fibre_vanish_locallyConstant
+theorem thomPair_fiber_vanish_locallyConstant
     [VectorBundle ℝ F E] [LocallyPathConnectedSpace B]
     (a : (thomPair F E).singularCohomology R k M (finrank ℝ F)) :
     IsLocallyConstant (fun x ↦
@@ -68,7 +68,7 @@ theorem thomPair_fibre_vanish_locallyConstant
       TopPair.singularCohomologyMap (fiberThomPairMap F E z.val) _ a = 0 ↔
         TopPair.singularCohomologyMap (prodThomPairFiberMap F z) _
           (TopPair.singularCohomologyMap (e.thomPairOverIso ℝ Subset.rfl).inv _ u) = 0 := by
-    rw [← thomPairOver_fibre_eq_zero_iff]
+    rw [← thomPairOver_fiber_eq_zero_iff]
     simp only [u, r, ← TopPair.singularCohomologyMap_comp_apply,
       fiberThomPairOverMap_comp_restrictPreimagePairMap]
   filter_upwards [(e.open_baseSet.pathComponentIn x).mem_nhds
@@ -76,7 +76,7 @@ theorem thomPair_fibre_vanish_locallyConstant
   change JoinedIn e.baseSet x y at hy
   apply propext
   exact (he ⟨y, hy.target_mem⟩).trans
-    ((by rw [prodThomPair_fibre_eq_of_joined hy.joined_subtype] :
+    ((by rw [prodThomPair_fiber_eq_of_joined hy.joined_subtype] :
       _ ↔ _).trans (he ⟨x, hx⟩).symm)
 
 end ComplexGeometry

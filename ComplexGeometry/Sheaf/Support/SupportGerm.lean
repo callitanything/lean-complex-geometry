@@ -8,7 +8,7 @@ import Oka.FiniteSections
 # Closed support and nonzero germs of finite type modules
 
 On a finite type sheaf the closed support can be tested by one
-section whose restriction to every neighbourhood is nonzero.
+section whose restriction to every neighborhood is nonzero.
 -/
 
 public section

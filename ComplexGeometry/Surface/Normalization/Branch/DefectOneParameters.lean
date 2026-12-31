@@ -30,9 +30,9 @@ theorem lift_parameter_power_of_delta_one (h : IsCurveNormalization E S i)
   let := (h.finite x).to_subtype
   let := h.finiteDimensional_defect d ha x
   let u (a : ↥(i ⁻¹' {x})) : holomorphicGerms ℂ a.val := parameter a.val ^ k
-  have hu : u ∈ Set.range (fibrePullback h.holomorphic x) := by
+  have hu : u ∈ Set.range (fiberPullback h.holomorphic x) := by
     apply mem_range_of_parameter_pow_dvd (fun a : ↥(i ⁻¹' {x}) ↦ a.val)
-      (fibrePullback h.holomorphic x) 2
+      (fiberPullback h.holomorphic x) 2
     · change h.delta x + h.delta x * h.delta x ≤ 2
       simp [hd]
     · intro a

@@ -25,7 +25,7 @@ variable {R : Type*} [AddCommGroup R]
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- Test only straight discs with centre in the missing set. -/
+/-- Test only straight discs with center in the missing set. -/
 @[expose] public def ZeroOnAffineDiscs {X : Type*} [TopologicalSpace X] {U : Opens E}
     (V : Opens E) (i : C(U,X)) (L : FirstHomology X →+ R) : Prop :=
   ∀ x ∈ V, x ∉ U → ∀ (v : E) (j : C(UpperDisc.disc,U)), ContMDiff 𝓘(ℂ) 𝓘(ℂ,E) ∞ j →

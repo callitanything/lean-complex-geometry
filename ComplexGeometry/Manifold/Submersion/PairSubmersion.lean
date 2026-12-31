@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Submersion.FibrePairDifferential
+public import ComplexGeometry.Manifold.Submersion.FiberPairDifferential
 
 /-!
 # Regularity of a parameter in a submersive pair

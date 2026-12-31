@@ -47,7 +47,7 @@ open holomorphicGerms
 variable {u v : ∀ y : M, meromorphicGerms E y}
 
 variable (E) in
-/-- A denominator must be a nonzero germ. Its value at the centre may be zero. -/
+/-- A denominator must be a nonzero germ. Its value at the center may be zero. -/
 def RepresentsAt (u : ∀ y : M, meromorphicGerms E y) (f g : M → ℂ) (x : M) : Prop :=
   ∃ (hf : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x) (hg : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x),
     ofFun hg ≠ 0 ∧ u x = toFraction E x (ofFun hf) / toFraction E x (ofFun hg)

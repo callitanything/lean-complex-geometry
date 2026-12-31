@@ -27,10 +27,10 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 omit [IsManifold 𝓘(ℂ,E) ∞ M] in
-theorem finite_fibre_base (y : M) :
+theorem finite_fiber_base (y : M) :
     Set.Finite (base (s := s) (hn := hn) (hs := hs) ⁻¹' {y}) := by
   have h : Nat.card ↥(base (s := s) (hn := hn) (hs := hs) ⁻¹' {y}) ≠ 0 :=
-    (card_fibre y).trans_ne hn.ne'
+    (card_fiber y).trans_ne hn.ne'
   let := Nat.finite_of_card_ne_zero h
   exact Set.toFinite _
 
@@ -44,7 +44,7 @@ def cohomologyEquiv (q : ℕ) :
   have e : (trivial E (L.Root s hn hs)).cohomology q ≃ₗ[ℂ]
       ((i : Fin (Nat.card (rootsOfUnity n ℂ))) → (L.power (-(i.val : ℤ))).cohomology q) :=
     (finiteDirectImageEquiv isLocalDiffeomorph_base.contMDiff isProperMap_base.isClosedMap
-      finite_fibre_base (trivial E (L.Root s hn hs)).moduleSheaf q).trans
+      finite_fiber_base (trivial E (L.Root s hn hs)).moduleSheaf q).trans
       ((moduleCohomologyEquiv q directImageFrameIso).trans (moduleCohomologySum q _))
   rw [Complex.card_rootsOfUnity n] at e
   exact e

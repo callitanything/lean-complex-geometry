@@ -22,8 +22,8 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (D : IsCompactDivisor s) [Fintype ↥(divisorComponents s)]
   [T2Space X] (d : finrank ℂ E = 2)
 
-/-- A cycle on a connected fibre which has self-intersection zero
-is detected by any line of nonzero total degree on the fibre. -/
+/-- A cycle on a connected fiber which has self-intersection zero
+is detected by any line of nonzero total degree on the fiber. -/
 theorem weighted_eq_zero_of_two_degrees (hc : IsConnected {x | s.val x = 0})
     (h₀ : ∀ i, (D.componentDivisor i).degree d L = 0)
     {κ : Type*} (K : LineCocycle E X κ) (hne : D.degree d K ≠ 0)

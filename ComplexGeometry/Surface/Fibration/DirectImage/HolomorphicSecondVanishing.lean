@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Module.Local.StalkNakayama
 public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveSecondImage
-public import ComplexGeometry.Surface.Fibration.BaseChange.FibreImageScalar
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageScalar
 
 /-!
 # Vanishing of the second direct image of the structure sheaf
@@ -31,8 +31,8 @@ theorem subsingleton_holomorphicSecondStalk :
   have hf := ((isCoherent_structureSheaf E X).higherDirectImage hp hpr 2).isFiniteType
   let D := (CurveDivisor.line (CurveDivisor.point b)).domain b
   have hb : b ∈ D := CurveDivisor.mem_domain (CurveDivisor.point b) b
-  exact subsingleton_moduleStalk_of_surjective_smul hf hb (fibreParameter b le_rfl)
-    (fibreParameter_zero b le_rfl hb) (surjective_smul_fibreParameter_second hp b le_rfl hpr hc d hb)
+  exact subsingleton_moduleStalk_of_surjective_smul hf hb (fiberParameter b le_rfl)
+    (fiberParameter_zero b le_rfl hb) (surjective_smul_fiberParameter_second hp b le_rfl hpr hc d hb)
 
 theorem isZero_holomorphicSecondDirectImage :
     IsZero (holomorphicHigherDirectImage hp 2) :=

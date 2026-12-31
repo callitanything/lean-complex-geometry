@@ -23,7 +23,7 @@ set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 190000
 
 /-- The degree remains zero after independent changes of the base
-and fibre coordinates. No orientation convention for either change is needed. -/
+and fiber coordinates. No orientation convention for either change is needed. -/
 theorem change_model_degree {n : ℕ} (o : VectorBundleOrientation F E (Fin (n+1)))
     (hF : Module.finrank ℝ F = n+1)
     (hV : Module.finrank ℝ V = n+1)

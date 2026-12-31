@@ -19,7 +19,7 @@ variable {E F ι : Type*} {M N : Type} [NormedAddCommGroup E] [NormedSpace ℂ E
   [TopologicalSpace N] [ChartedSpace F N] (L : LineCocycle E M ι)
   {f : N → M} (hf : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,E) ∞ f)
 
-/-- Identity on preferred fibre coordinates. -/
+/-- Identity on preferred fiber coordinates. -/
 def pullbackBundleEquiv (x : N) :
     (L.pullback hf).bundleCore.Fiber x ≃L[ℂ] L.bundleCore.Fiber (f x) :=
   ContinuousLinearEquiv.refl ℂ ℂ

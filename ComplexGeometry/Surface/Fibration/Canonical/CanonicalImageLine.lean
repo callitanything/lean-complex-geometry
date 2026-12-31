@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
-public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFibre
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
 public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericDirectLine
 
 /-!
@@ -30,19 +30,19 @@ open Module LineCocycle HolomorphicModule
 
 include hpr hc in
 /-- The direct image of the canonical line is a line as soon as
-one nonempty connected regular fibre has genus one. -/
+one nonempty connected regular fiber has genus one. -/
 theorem exists_canonicalImageLine_of_genus_one [Nontrivial B]
-    (hg : (regularFibreAtlas e hp c hd).genus = 1) :
+    (hg : (regularFiberAtlas e hp c hd).genus = 1) :
     ∃ A : LineCocycle ℂ B B, Nonempty (A.moduleSheaf ≅
       (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf) := by
   apply exists_directImageLine_of_regular_rank_one e hp hpr
   intro b hb
   have hk : IsCompact (p ⁻¹' {b}) := hpr.isCompact_preimage isCompact_singleton
-  have ha := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc b).isConnected
-  have hbg : (regularFibreAtlas e hp b hb).genus = 1 :=
+  have ha := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
+  have hbg : (regularFiberAtlas e hp b hb).genus = 1 :=
     (finrank_divisorStructure_regular hp b e hb).symm.trans
-      ((finrank_divisorStructure_of_one_regularFibre hp hpr e c hd hc b).trans hg)
-  have ho := ((regularFibreAtlas e hp b hb).order_eq_one_iff hk ha).mpr hbg
-  exact ((isTrivialOnRegularFibre_canonical_iff e hp b hb).mpr ho).dimension_eq_one e hp hk ha
+      ((finrank_divisorStructure_of_one_regularFiber hp hpr e c hd hc b).trans hg)
+  have ho := ((regularFiberAtlas e hp b hb).order_eq_one_iff hk ha).mpr hbg
+  exact ((isTrivialOnRegularFiber_canonical_iff e hp b hb).mpr ho).dimension_eq_one e hp hk ha
 
 end ComplexGeometry

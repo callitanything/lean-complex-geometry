@@ -16,7 +16,7 @@ namespace ComplexGeometry
 /-- The horizontal slope at a period is its real part times the given integer. -/
 def squareShear (m : ℕ) : ShearPeriods where
   base := squareLattice
-  fibre := squareLattice
+  fiber := squareLattice
   slope := (m : ℂ) • Complex.ofRealCLM.comp Complex.reCLM
   integral u hu v hv := by
     obtain ⟨a, ha⟩ := squareLattice_re_integer ⟨u, hu⟩

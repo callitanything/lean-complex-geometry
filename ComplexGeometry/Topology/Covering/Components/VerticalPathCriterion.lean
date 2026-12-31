@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Exact.ProductPathHomotopy
+public import ComplexGeometry.Topology.FiberBundle.Exact.ProductPathHomotopy
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
 /-!
-# Paths in a fibre from the image of the fundamental group
+# Paths in a fiber from the image of the fundamental group
 -/
 
 @[expose] public noncomputable section

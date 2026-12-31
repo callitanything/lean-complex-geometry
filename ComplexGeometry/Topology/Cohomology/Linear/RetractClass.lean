@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Topology.Cohomology.Support.SupportedPoint
 
 /-!
-# Classes on a neighbourhood of a retract
+# Classes on a neighborhood of a retract
 
 A retraction may be replaced by any continuous left inverse on the
 same open set. Injectivity of restriction to the subspace is enough.

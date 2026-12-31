@@ -35,7 +35,7 @@ theorem order_dvd (hs : ∀ x, s.val x ≠ 0) : canonicalOrder E M ∣ n := by
 theorem connectedSpace_of_order (hd : n = canonicalOrder E M) :
     ConnectedSpace (CanonicalRoot s hn hs) :=
   connectedSpace_of_minimal_cover isLocalDiffeomorph_base canonicalOrder_eq_one
-    (fun y ↦ (card_fibre y).le.trans hd.le)
+    (fun y ↦ (card_fiber y).le.trans hd.le)
 
 variable {d k : ℕ}
 

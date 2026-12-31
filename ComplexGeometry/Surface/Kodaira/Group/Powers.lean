@@ -12,8 +12,8 @@ namespace ComplexGeometry.KodairaData
 
 variable {d e : KodairaData}
 
-def vertical (d : KodairaData) (v : d.fibre) : d.Shift :=
-  ⟨0, v, d.fibre.sub_mem v.property d.q_zero⟩
+def vertical (d : KodairaData) (v : d.fiber) : d.Shift :=
+  ⟨0, v, d.fiber.sub_mem v.property d.q_zero⟩
 
 theorem pow_u (g : d.Shift) (n : ℕ) : (g ^ n).u = n • g.u := by
   induction n with
@@ -25,7 +25,7 @@ theorem pow_lift_u (u : d.base) (n : ℕ) :
   rw [pow_u]
   simp [lift]
 
-theorem pow_vertical_smul (v : d.fibre) (n : ℕ) (x : ℂ × ℂ) :
+theorem pow_vertical_smul (v : d.fiber) (n : ℕ) (x : ℂ × ℂ) :
     d.vertical v ^ n • x = (x.1, x.2 + n • (v : ℂ)) := by
   induction n with
   | zero => simp

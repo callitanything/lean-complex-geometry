@@ -31,7 +31,7 @@ theorem line_isEmbeddedEllipticCurve (b : ℂ) :
     (ht.line_eq_iff hq b)
 
 include hs ht hp hq in
-theorem image_of_affine_lift {f : X → Y} {A : AffineFibreMap}
+theorem image_of_affine_lift {f : X → Y} {A : AffineFiberMap}
     (hr : A.r * d.c = e.c * star A.a * A.a)
     (he : (π ∘ q) ∘ A.apply = f ∘ σ ∘ p) :
     (Surjective f ∧ IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f) ∨
@@ -46,7 +46,7 @@ theorem image_of_affine_lift {f : X → Y} {A : AffineFibreMap}
   · have hd := (hp.primary_iff hs.primary.1.dimension).mp hs.primary
     have hv := A.r_eq_zero hr hd ha
     have hj (x : ℂ × ℂ) : f (σ (p x)) = π (q (A.b, A.s * x.1 + A.t)) := by
-      simpa only [comp_apply, AffineFibreMap.apply, ha, hv, zero_mul, zero_add]
+      simpa only [comp_apply, AffineFiberMap.apply, ha, hv, zero_mul, zero_add]
         using (congrFun he x).symm
     refine .inr ⟨fun hf ↦ ht.not_surjective_vertical hq A.b (fun y ↦ ?_), ?_⟩
     · obtain ⟨x, hx⟩ := (hf.comp hP) y

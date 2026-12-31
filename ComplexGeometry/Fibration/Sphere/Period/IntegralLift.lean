@@ -34,7 +34,7 @@ variable {E : Type*} {X : Type}
 include hsurj hc
 
 /-- A multiple of the pullback of any point has an exponential lift whose
-integral classes and holomorphic restrictions on all reduced fibres are
+integral classes and holomorphic restrictions on all reduced fibers are
 simultaneously nonzero. The first Betti number is unrestricted. -/
 theorem exists_integralSection_sphere (hb : bettiNumber X 2 = 0) (a : RiemannSphere) :
     ∃ (n : ℕ) (_ : 0 < n) (x : holomorphicCohomology E X 1)

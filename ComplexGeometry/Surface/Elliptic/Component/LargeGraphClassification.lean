@@ -56,7 +56,7 @@ theorem exists_large_graph_shape (hpos : ∀ v, 0 < w v) (hconn : G.Connected)
       intro v
       rcases hstar v with h | hv
       · exact .inl h
-      · exact .inr ⟨hv,hwleaf v hv,(degree_four_neighbours_are_leaves G w hbal hpos root hdeg4 hv).2⟩
+      · exact .inr ⟨hv,hwleaf v hv,(degree_four_neighbors_are_leaves G w hbal hpos root hdeg4 hv).2⟩
     · have hdeg3 : G.degree root = 3 := by omega
       by_cases heq : ∃ a, G.Adj root a ∧ w a = w root
       · obtain ⟨a,ha,he⟩ := heq

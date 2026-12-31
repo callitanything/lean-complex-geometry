@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameComponents
-public import ComplexGeometry.Fibration.RegularFibre.RegularFibreIrreducible
+public import ComplexGeometry.Fibration.RegularFiber.RegularFiberIrreducible
 
 /-!
-# A rank-two integral frame on a cofinite regular open determines the reducible fibre
+# A rank-two integral frame on a cofinite regular open determines the reducible fiber
 -/
 
 public section
@@ -39,7 +39,7 @@ variable {V : Opens RiemannSphere}
 attribute [local instance] push_leftExact push_additive enough has_ext
 
 include hsurj hd h in
-theorem existsUnique_reducible_fibre_of_cofinite_integralFrame
+theorem existsUnique_reducible_fiber_of_cofinite_integralFrame
     (hV : (V : Set RiemannSphere)ᶜ.Finite)
     (hc : ∀ b ∈ V, IsConnected (p ⁻¹' {b}))
     (hf : ∀ b ∈ V, firstBettiNumber ↥(p ⁻¹' {b}) = 2)
@@ -58,12 +58,12 @@ theorem existsUnique_reducible_fibre_of_cofinite_integralFrame
   obtain ⟨a, ha⟩ := hS.exists_notMem
   have haV : a ∈ V := hSV ha
   obtain ⟨b, hbS, hcard, hnot, hother⟩ :=
-    unique_reducible_fibre_sphere_of_integralFrame hp hsurj hd h hS hSne hSV ha
+    unique_reducible_fiber_sphere_of_integralFrame hp hsurj hd h hS hSne hSV ha
       (hc a haV) (hf a haV) hb₁ hb₂
   have hbV : b ∉ V := by
     intro hb
     apply hnot
-    apply isIrreducibleAnalyticSubset_of_regularFibre hp (b := b) ?_ hsurj (hc b hb)
+    apply isIrreducibleAnalyticSubset_of_regularFiber hp (b := b) ?_ hsurj (hc b hb)
     intro x hx
     apply hd x
     rw [hx]

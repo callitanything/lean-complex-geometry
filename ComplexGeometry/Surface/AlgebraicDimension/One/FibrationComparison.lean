@@ -37,7 +37,7 @@ include d hc
 
 omit [T2Space X] in
 /-- Every map to a compact curve descends, with no regularity
-condition on the fibres. -/
+condition on the fibers. -/
 theorem existsUnique_curve_factor_of_algebraicDimension_le_one :
     ∃! g : B → C, ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ g ∧ g ∘ p = q := by
   let := infinite_curve B
@@ -45,7 +45,7 @@ theorem existsUnique_curve_factor_of_algebraicDimension_le_one :
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
   have hs : Surjective p := fun y ↦ (hc y).nonempty
   exact existsUnique_descend_to_curve e hp (isOpenMap_of_surjective_to_curve hp hs) hs hq
-    fun _ _ ↦ eq_of_same_fibre_of_algebraicDimension_le_one hp ha hq hc
+    fun _ _ ↦ eq_of_same_fiber_of_algebraicDimension_le_one hp ha hq hc
 
 omit [T2Space X] in
 /-- The isomorphism of bases is uniquely determined by the projections. -/

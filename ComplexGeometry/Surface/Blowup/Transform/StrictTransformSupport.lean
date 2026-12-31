@@ -27,7 +27,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {ι : Type*} {L : LineCocycle E X ι} (s : L.sections)
   (hs : L.multiplicityAt s a ≠ ⊤)
 
-/-- Closure of the inverse image away from the centre. -/
+/-- Closure of the inverse image away from the center. -/
 def strictTransformSet (S : Set X) : Set (PointBlowup e a) :=
   closure (blowdown e a ⁻¹' (S \ {a}))
 

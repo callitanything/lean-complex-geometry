@@ -5,7 +5,7 @@ public import ComplexGeometry.Sheaf.Stein.CousinPair
 public import ComplexGeometry.LineBundle.Cohomology.AcyclicPullback
 
 /-!
-# Higher direct images from a scalar Cousin problem along each fibre
+# Higher direct images from a scalar Cousin problem along each fiber
 -/
 
 @[expose] public noncomputable section
@@ -21,7 +21,7 @@ variable {E F : Type*} {M N : Type}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace M] [ChartedSpace E M]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace N] [ChartedSpace F N]
 
-/-- Every neighbourhood contains a pair of Stein opens with scalar
+/-- Every neighborhood contains a pair of Stein opens with scalar
 Cousin splitting after shrinking, still covering the prescribed subset. -/
 def HasSteinPairBasis (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     {M : Type} [TopologicalSpace M] [ChartedSpace E M] (S : Set M) : Prop :=

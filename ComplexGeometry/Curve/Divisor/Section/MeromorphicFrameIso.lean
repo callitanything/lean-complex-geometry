@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrame
-import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 import ComplexGeometry.Curve.Germ.CurveFactor
 public import ComplexGeometry.LineBundle.Picard.Basic
 

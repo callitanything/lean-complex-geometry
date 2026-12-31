@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.LineBundle.Determinant.DeterminantClasses
-public import ComplexGeometry.Sheaf.Fibre.Reduced.SmoothFibreScalar
+public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
 
 /-!
-# Evaluating exterior products of direct image sections on a fibre
+# Evaluating exterior products of direct image sections on a fiber
 -/
 
 public section
@@ -31,7 +31,7 @@ variable {I : Type} [Fintype I] [DecidableEq I] {ι : Type*}
   (C : HolomorphicModule.TupleCover (holomorphicFirstDirectImage hp) I ι)
   (v : I → moduleCohomology (holomorphicFirstDirectImage hp) 0)
 
-theorem wedgeClasses_ne_zero_of_fibreValue
+theorem wedgeClasses_ne_zero_of_fiberValue
     (hv : LinearIndependent ℂ (fun j ↦
       holomorphicFirstValue hp hi (b := b) (fun z ↦ z.property) (v j))) :
     (C.wedgeClasses v).val b ≠ 0 := by
@@ -40,7 +40,7 @@ theorem wedgeClasses_ne_zero_of_fibreValue
     (fun hx f t ↦ holomorphicFirstGerm_smul hp b hx hi f t) _ (by trivial)
   exact hv
 
-theorem wedgeClasses_ne_zero_iff_fibreValue {i : ι} (hi' : b ∈ C.domain i)
+theorem wedgeClasses_ne_zero_iff_fiberValue {i : ι} (hi' : b ∈ C.domain i)
     (hs : LinearIndependent ℂ (fun j ↦
       (holomorphicFirstGerm hp hi (b := b) (fun z ↦ z.property)).app hi' (C.frame i j))) :
     (C.wedgeClasses v).val b ≠ 0 ↔

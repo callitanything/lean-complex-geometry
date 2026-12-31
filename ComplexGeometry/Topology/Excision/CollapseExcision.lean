@@ -6,8 +6,8 @@ public import Mathlib.Topology.Homotopy.Contractible
 /-!
 # Relative homology of collapsing a closed subset to one point
 
-The closed subset must have arbitrarily small neighbourhoods in which its
-inclusion is a homotopy equivalence. A single contractible neighbourhood
+The closed subset must have arbitrarily small neighborhoods in which its
+inclusion is a homotopy equivalence. A single contractible neighborhood
 of the image point suffices.
 -/
 

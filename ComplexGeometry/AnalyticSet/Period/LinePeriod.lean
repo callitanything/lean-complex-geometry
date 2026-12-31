@@ -34,7 +34,7 @@ private theorem period_zero_of_factor {Y A : Type*} [TopologicalSpace A] [Topolo
   rw [hp]
   exact h a (.of (.mk δ))
 
-/-- Test only affine rescalings centred at a missing point of the line. -/
+/-- Test only affine rescalings centered at a missing point of the line. -/
 @[expose] def ZeroOnRescaledDiscs {V : Opens ℂ} {U : Opens V} (f : C(U, X))
     (L : FirstHomology X →+ R) : Prop :=
   ∀ x : V, x ∉ U → ∀ r : ℝ, 0 < r → ∀ j : C(UpperDisc.disc,U),

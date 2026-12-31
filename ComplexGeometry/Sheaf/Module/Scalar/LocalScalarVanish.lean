@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
 
 /-!
-# Killing a local scalar on a fibre
+# Killing a local scalar on a fiber
 -/
 
 public section

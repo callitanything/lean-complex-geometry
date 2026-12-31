@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.ProjectivePlane.Surface
 public import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
 public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.Fibration.SurfaceFibre.SurfaceBetti
+public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
 
 @[expose] public section
 

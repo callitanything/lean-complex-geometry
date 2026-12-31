@@ -34,9 +34,9 @@ theorem intersectionNumber_pullback_of_finite_commonZeros (hp : IsLocalDiffeomor
     hs.preimage hp.isOpenMap
   have hf' : (commonZeros (L.pullbackSections hp.contMDiff s)
       (K.pullbackSections hp.contMDiff t)).Finite :=
-    finite_preimage_of_card_fibre hf hn hc
+    finite_preimage_of_card_fiber hf hn hc
   rw [intersectionNumber_eq_sum_commonZeros d hs' hf',intersectionNumber_eq_sum_commonZeros d hs hf,
-    ← sum_preimage_of_card_fibre hf hn hc hf' (fun x ↦ (localIntersection s t x : ℤ))]
+    ← sum_preimage_of_card_fiber hf hn hc hf' (fun x ↦ (localIntersection s t x : ℤ))]
   exact Finset.sum_congr rfl fun y _ ↦ congrArg Nat.cast
     (localIntersection_pullback s t hp.contMDiff (hp y))
 

@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Orientation.SurfaceDegree
 public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionCup
 
 /-!
-# Pulling back the cup pairing through regular singleton fibres
+# Pulling back the cup pairing through regular singleton fibers
 -/
 
 @[expose] public noncomputable section

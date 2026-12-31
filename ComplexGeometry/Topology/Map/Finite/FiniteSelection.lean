@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Map.Finite.OpenFiniteFibres
+public import ComplexGeometry.Topology.Map.Finite.OpenFiniteFibers
 public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
-# Continuous selection from finite fibres
+# Continuous selection from finite fibers
 
 Persistence gives an open projection even at a multiple root. Constancy
 of the number of distinct points then makes the projection a covering.
@@ -26,7 +26,7 @@ abbrev Graph := {p : A × Z // p.2 ∈ S p.1}
 
 def proj (p : Graph S) : A := p.val.1
 
-def fibreEquiv (a : A) : {p : Graph S // proj S p = a} ≃ ↥(S a) where
+def fiberEquiv (a : A) : {p : Graph S // proj S p = a} ≃ ↥(S a) where
   toFun p := ⟨p.val.val.2, Eq.ndrec (motive := fun b ↦ p.val.val.2 ∈ S b)
     p.val.property p.property⟩
   invFun z := ⟨⟨(a, z.val), z.property⟩, rfl⟩
@@ -72,7 +72,7 @@ theorem isCoveringMap_proj {a : A}
   apply isCoveringMap_of_open_of_constant_card continuous_proj (isOpenMap_proj hp)
     (Finset.card_pos.mpr hne)
   intro b
-  rw [Nat.card_congr (fibreEquiv S b), Nat.card_eq_fintype_card, Fintype.card_coe, hc b]
+  rw [Nat.card_congr (fiberEquiv S b), Nat.card_eq_fintype_card, Fintype.card_coe, hc b]
 
 theorem isClopen_test {U : Set (A × Z)} [∀ p, Decidable (p ∈ U)] {d : ℕ}
     (ho : IsOpenMap (proj S)) (hu : ∀ a, ∀ z ∈ S a, (a,z) ∈ U → U ∈ 𝓝 (a,z))

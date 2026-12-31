@@ -5,7 +5,7 @@ public import ComplexGeometry.Manifold.Open.OpenInclusion
 public import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
 
 /-!
-# A smooth slice at an immersive singleton fibre of a closed map
+# A smooth slice at an immersive singleton fiber of a closed map
 -/
 
 @[expose] public noncomputable section

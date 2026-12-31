@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Divisor.NormalBundle.FramedNormal
 public import ComplexGeometry.Topology.EulerClass.HyperplaneEuler
-public import ComplexGeometry.Fibration.Adjunction.FibreNormal
+public import ComplexGeometry.Fibration.Adjunction.FiberNormal
 
 /-!
 # Euler class of the tangent bundle along a hypersurface
@@ -68,18 +68,18 @@ variable {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(
 
 /-- The tangent Euler class on the actual level set, with the complex
 atlas supplied by a regular value. -/
-theorem regularFibre_tangentEuler_eq_pullback :
-    let A := regularFibreAtlas e hp b hy
+theorem regularFiber_tangentEuler_eq_pullback :
+    let A := regularFiberAtlas e hp b hy
     letI := A.chartedSpace
     letI := A.isManifold
     complexEulerClass F (TangentSpace 𝓘(ℂ,F) : ↥(p ⁻¹' {b}) → Type u) hF =
       TopCat.singularCohomologyMap (TopCat.ofHom
         (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥(p ⁻¹' {b}),M))) (2 * r + 2)
         (hyperplaneEuler E (TangentSpace 𝓘(ℂ,E) : M → Type u) hE) := by
-  let A := regularFibreAtlas e hp b hy
+  let A := regularFiberAtlas e hp b hy
   let := A.chartedSpace
   let := A.isManifold
-  apply (regularFibreNormalProjection e hp b hy).tangentEuler_eq_pullback hF hE
+  apply (regularFiberNormalProjection e hp b hy).tangentEuler_eq_pullback hF hE
     A.contMDiff_val A.injective_mfderiv_val
   refine ⟨fun _ ↦ 1, fun _ ↦ one_ne_zero, fun _ ↦ ?_⟩
   change ContinuousOn (fun _ : ↥(p ⁻¹' {b}) ↦ (1 : ℂ) * 1) _

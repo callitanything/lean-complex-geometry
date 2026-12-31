@@ -50,7 +50,7 @@ include hτ hc in
 theorem IsNormalized.existsUnique_frame_of_exponential :
     ∃! t : integralFirstSections p U, IsIntegralFrame p hp s t ∧
       ∀ b : U, P.period le_rfl t b = τ := by
-  let Q : ∀ b : U, fibreCohomology p b.val ℤ → Prop := fun b d ↦
+  let Q : ∀ b : U, fiberCohomology p b.val ℤ → Prop := fun b d ↦
     IsIntegerBasisPair (integralFirstValue p hp b.val b.property s) d ∧ P.value b d = τ
   have hu : ∀ b x y, Q b x → Q b y → x = y := by
     intro b x y hx hy

@@ -30,7 +30,7 @@ theorem powerResidue_congr (hm : 0 < m) (he : F =ᶠ[𝓝 (0 : ℂ)] G) :
   rw [hez]
 
 /-- A continuous candidate for the extended sum is determined by its values
-on a punctured neighbourhood. -/
+on a punctured neighborhood. -/
 theorem powerResidue_unique (hm : 0 < m) (hF : AnalyticAt ℂ F 0) (hG : ContinuousAt G 0)
     (he : ∀ᶠ t in 𝓝[≠] (0 : ℂ), (∑ z ∈ nthRootsFinset m t,
       F z / ((m : ℂ) * z ^ (m - 1))) = G t) :

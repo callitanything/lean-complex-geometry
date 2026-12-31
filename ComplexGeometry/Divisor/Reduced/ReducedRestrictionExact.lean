@@ -38,13 +38,13 @@ variable [T2Space B] (hc : IsClosedMap i) (hf : ∀ y, (i ⁻¹' {y}).Finite)
 theorem divisorPullback_divisorGerm (u : holomorphicGerms E x) :
     K.directStalkCoeffEquiv hi hc (hf x)
       (moduleStalkMap x (hr.divisorPullback hi K) (divisorGerm s K x u)) =
-      fibrePullback hi x u := by
+      fiberPullback hi x u := by
   let v := (K.stalkEquiv x).symm u
   change K.directStalkCoeffEquiv hi hc (hf x)
     (moduleStalkMap x _ (moduleStalkMap x (divisorProjection s K) v)) = _
   rw [← moduleStalkMap_comp,divisorProjection_comp_divisorPullback,
     directStalkCoeffEquiv_pullbackUnit]
-  exact congrArg (fibrePullback hi x) ((K.stalkEquiv x).apply_symm_apply u)
+  exact congrArg (fiberPullback hi x) ((K.stalkEquiv x).apply_symm_apply u)
 
 include hc hf in
 theorem mono_divisorPullback : Mono (hr.divisorPullback hi K) := by
@@ -53,7 +53,7 @@ theorem mono_divisorPullback : Mono (hr.divisorPullback hi K) := by
   apply (injective_iff_map_eq_zero _).mpr
   intro v hv
   obtain ⟨u,rfl⟩ := surjective_divisorGerm s K y v
-  rw [divisorGerm_eq_zero_iff,← hr.fibrePullback_eq_zero_iff hi hc,
+  rw [divisorGerm_eq_zero_iff,← hr.fiberPullback_eq_zero_iff hi hc,
     ← hr.divisorPullback_divisorGerm hi K hc hf,hv,map_zero]
 
 include hc hf in

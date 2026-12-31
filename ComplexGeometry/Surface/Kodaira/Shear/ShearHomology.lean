@@ -21,7 +21,7 @@ def horizontal : d.Shift →* Multiplicative d.base where
   map_one' := rfl
   map_mul' _ _ := rfl
 
-def vertical : Multiplicative d.fibre →* d.Shift where
+def vertical : Multiplicative d.fiber →* d.Shift where
   toFun z := ⟨0, z.toAdd⟩
   map_one' := rfl
   map_mul' z w := by
@@ -73,7 +73,7 @@ theorem commutator_period (x y : d.base)
 
 theorem firstHomology (x y : d.base) (h : ∀ z : d.base, ∃ a b : ℤ, z = a • x + b • y) :
     Nonempty (FirstHomology d.Surface ≃+
-      d.base × (d.fibre ⧸ AddSubgroup.zmultiples (d.cross x y - d.cross y x))) := by
+      d.base × (d.fiber ⧸ AddSubgroup.zmultiples (d.cross x y - d.cross y x))) := by
   obtain ⟨e⟩ := d.fundamentalGroup (d.proj 0)
   obtain ⟨a⟩ := split_abelianization_of_period d.vertical d.vertical_injective d.horizontal
     d.horizontal_surjective d.ker_horizontal _ (d.commutator_period x y h)

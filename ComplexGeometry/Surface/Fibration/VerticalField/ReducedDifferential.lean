@@ -21,7 +21,7 @@ variable {E X J : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [DecidableEq J] (s : Finset J) (c : J → X → ℂ) (n : J → ℕ)
 
 /-- The product rule for factors of multiplicity `n i + 1`, after
-cancelling the product with exponents `n i`. This formula uses no inverses. -/
+canceling the product with exponents `n i`. This formula uses no inverses. -/
 def reducedProductDifferential (x y : X) : E →ₗ[ℂ] ℂ :=
   ∑ i ∈ s, (((n i : ℂ) + 1) * ∏ j ∈ s.erase i, c j y) • chartDifferential E ℂ (c i) x y
 

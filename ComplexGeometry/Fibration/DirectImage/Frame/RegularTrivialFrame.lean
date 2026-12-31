@@ -29,12 +29,12 @@ variable {E F : Type*} {X B : Type}
   {ι : Type*} {L : LineCocycle E X ι}
   (hpr : IsProperMap p)
   (ht : ∀ a : B, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    IsConnected (p ⁻¹' {a}) ∧ L.IsTrivialOnRegularFibre e hp a hd)
+    IsConnected (p ⁻¹' {a}) ∧ L.IsTrivialOnRegularFiber e hp a hd)
 
 include hpr ht in
 theorem exists_directFrame_ne_zero_of_regular_trivial (b : B) :
-    ∃ U : Opens B, b ∈ U ∧ ∃ s : L.sectionsOn (fibreTube hp.continuous U),
-      IsDirectFrame hp s ∧ ∀ y : fibreTube hp.continuous U,
+    ∃ U : Opens B, b ∈ U ∧ ∃ s : L.sectionsOn (fiberTube hp.continuous U),
+      IsDirectFrame hp s ∧ ∀ y : fiberTube hp.continuous U,
         (∀ x, p x = p y.val → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) → s.val y ≠ 0 := by
   obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_of_regular_rank_one e hp hpr
     (fun a hd ↦ (ht a hd).2.dimension_eq_one e hp

@@ -11,7 +11,7 @@ public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.FibreComponentSpace
+namespace ComplexGeometry.FiberComponentSpace
 
 open Module Topology
 
@@ -27,7 +27,7 @@ theorem exists_quotient_chart_of_slice {x : W} {Z : Opens W} (hx : x ∈ Z)
     (hsZ : project q ⁻¹' (project q '' (Z : Set W)) = (Z : Set W))
     {F : Z → ℂ} (hF : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ F) (ho : IsOpenMap F)
     (hsep : ∀ y z : Z, project q y.val = project q z.val ↔ F y = F z) :
-    ∃ a : OpenPartialHomeomorph (FibreComponentSpace p) ℂ,
+    ∃ a : OpenPartialHomeomorph (FiberComponentSpace p) ℂ,
       project p x.val ∈ a.source ∧ IsCurveQuotientChart E (project p) a := by
   let U : Opens X := ⟨Subtype.val '' (Z : Set W),W.isOpenEmbedding'.isOpenMap _ Z.isOpen⟩
   have hxU : x.val ∈ U := mem_image_of_mem _ hx
@@ -52,4 +52,4 @@ theorem exists_quotient_chart_of_slice {x : W} {Z : Opens W} (hx : x ∈ Z)
   rw [funext haj]
   exact ⟨hF.comp hj,ho.comp hj'.isOpenMap⟩
 
-end ComplexGeometry.FibreComponentSpace
+end ComplexGeometry.FiberComponentSpace

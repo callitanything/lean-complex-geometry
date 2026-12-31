@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
 
 /-!
-# A point blow-down is a local biholomorphism exactly on singleton fibres
+# A point blow-down is a local biholomorphism exactly on singleton fibers
 -/
 
 @[expose] public noncomputable section

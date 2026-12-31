@@ -12,7 +12,7 @@ open Set Polynomial
 namespace ComplexGeometry
 
 /-- A positive power equation has finitely many complex solutions. -/
-theorem finite_complex_power_fibre {m : ℕ} (hm : 0 < m) (c : ℂ) :
+theorem finite_complex_power_fiber {m : ℕ} (hm : 0 < m) (c : ℂ) :
     {z : ℂ | z ^ m = c}.Finite := by
   have h := Polynomial.finite_setOfPred_isRoot (Polynomial.X_pow_sub_C_ne_zero hm c)
   convert h using 1
@@ -20,16 +20,16 @@ theorem finite_complex_power_fibre {m : ℕ} (hm : 0 < m) (c : ℂ) :
   simp [Polynomial.IsRoot, sub_eq_zero]
 
 /-- Only finitely many pairs have any prescribed positive powers. -/
-theorem finite_unit_pair_power_fibre {m : ℕ} (hm : 0 < m) (a b : ℂˣ) :
+theorem finite_unit_pair_power_fiber {m : ℕ} (hm : 0 < m) (a b : ℂˣ) :
     {g : ℂˣ × ℂˣ | g.1 ^ m = a ∧ g.2 ^ m = b}.Finite := by
   let S : Set ℂˣ := {z | z ^ m = a}
   let T : Set ℂˣ := {z | z ^ m = b}
   have hS : S.Finite := by
-    refine ((finite_complex_power_fibre hm (a : ℂ)).preimage Units.val_injective.injOn).subset ?_
+    refine ((finite_complex_power_fiber hm (a : ℂ)).preimage Units.val_injective.injOn).subset ?_
     intro x hx
     simpa using congrArg (fun u : ℂˣ ↦ (u : ℂ)) hx
   have hT : T.Finite := by
-    refine ((finite_complex_power_fibre hm (b : ℂ)).preimage Units.val_injective.injOn).subset ?_
+    refine ((finite_complex_power_fiber hm (b : ℂ)).preimage Units.val_injective.injOn).subset ?_
     intro x hx
     simpa using congrArg (fun u : ℂˣ ↦ (u : ℂ)) hx
   exact hS.prod hT
@@ -45,9 +45,9 @@ theorem commonMultiplierDegree_spec (a b : ℂˣ) (m : ℕ)
   Classical.choose_spec g.property
 
 /-- Every multiplier with a fixed exponent lies in a finite set. -/
-theorem finite_commonMultiplierDegree_fibre (a b : ℂˣ) {m : ℕ} (hm : 0 < m) (n : ℤ) :
+theorem finite_commonMultiplierDegree_fiber (a b : ℂˣ) {m : ℕ} (hm : 0 < m) (n : ℤ) :
     {g : commonPowerMultipliers a b m | commonMultiplierDegree a b m g = n}.Finite := by
-  refine ((finite_unit_pair_power_fibre hm (a ^ ((m : ℤ) * n))
+  refine ((finite_unit_pair_power_fiber hm (a ^ ((m : ℤ) * n))
     (b ^ ((m : ℤ) * n))).preimage Subtype.val_injective.injOn).subset ?_
   intro g hg
   change commonMultiplierDegree a b m g = n at hg

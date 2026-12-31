@@ -16,7 +16,7 @@ namespace ComplexGeometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {F : E × ℂ → ℂ} {a : E} {c : ℂ}
 
-/-- The central disc can be chosen inside any prescribed neighbourhood
+/-- The central disc can be chosen inside any prescribed neighborhood
 together with all nearby parallel discs. -/
 theorem exists_weierstrassDisc (hF : AnalyticAt ℂ F (a,c))
     (hn : analyticOrderAt (fun z ↦ F (a,z)) c ≠ ⊤) {Y : E × ℂ → Prop}

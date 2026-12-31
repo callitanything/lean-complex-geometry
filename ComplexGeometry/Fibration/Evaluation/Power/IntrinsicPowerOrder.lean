@@ -1,14 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 public import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerTest
 public import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerRatio
 import ComplexGeometry.Manifold.Chart.ChartCovers
 
 /-!
-# Evaluation of all powers from connected general fibres
+# Evaluation of all powers from connected general fibers
 
-Surjectivity, openness and the hypotheses on regular fibres follow
+Surjectivity, openness and the hypotheses on regular fibers follow
 from properness and connectedness away from a closed discrete set.
 -/
 
@@ -33,44 +33,44 @@ variable {E F ι κ : Type*} {M B : Type}
   (hconn : ∀ᶠ b in Filter.codiscrete B, IsConnected (p ⁻¹' {b}))
   {L : LineCocycle E M ι} {A : LineCocycle ℂ B κ}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
 
 include e hpr hconn φ h
 
 open scoped Classical in
-theorem orderOf_of_connected_general_fibres :
+theorem orderOf_of_connected_general_fibers :
     orderOf L.picardClass =
-      if ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b) then
+      if ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) then
         commonDenominator Q * orderOf (clearedLine A Q).picardClass
       else 0 := by
   let : SecondCountableTopology E :=
     (ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℂ).symm :
       E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ)).toHomeomorph.secondCountableTopology
   let : SecondCountableTopology M := secondCountable_of_properMap E hpr
-  obtain ⟨ho, hs, hf⟩ := isOpenMap_and_connected_fibres hp hpr hconn
+  obtain ⟨ho, hs, hf⟩ := isOpenMap_and_connected_fibers hp hpr hconn
   have hpre : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}) := fun b _ ↦ (hf b).isPreconnected
   exact orderOf_eq_ite_of_evaluation e hp ho hs hpr hpre φ h
 
-theorem exists_power_evaluation_of_connected_general_fibres :
+theorem exists_power_evaluation_of_connected_general_fibers :
     ∀ k : ℕ, ∃ ψ : (roundedLine A Q k).moduleSheaf ≅
         (holomorphicPushforward hp).obj (L.power k).moduleSheaf,
-      (∀ b, HasFibreRatioAt hp (evaluationHom hp ψ.hom) b (Int.fract ((k : ℚ) * Q b))) ∧
+      (∀ b, HasFiberRatioAt hp (evaluationHom hp ψ.hom) b (Int.fract ((k : ℚ) * Q b))) ∧
       (0 < k → ((∀ x, (evaluationHom hp ψ.hom).val x ≠ 0) ↔
         commonDenominator Q ∣ k ∧
-          ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b))) := by
+          ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b))) := by
   let : SecondCountableTopology E :=
     (ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℂ).symm :
       E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ)).toHomeomorph.secondCountableTopology
   let : SecondCountableTopology M := secondCountable_of_properMap E hpr
-  obtain ⟨ho, hs, hf⟩ := isOpenMap_and_connected_fibres hp hpr hconn
+  obtain ⟨ho, hs, hf⟩ := isOpenMap_and_connected_fibers hp hpr hconn
   have hpre : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}) := fun b _ ↦ (hf b).isPreconnected
   intro k
   let ψ := evaluationPowerImageIso e hp ho hs hpr hpre φ h k
   refine ⟨ψ, ?_, ?_⟩
   · intro b
-    exact hasFibreRatioAt_evaluation_power e hp ho hs hpr hpre φ h k ψ b
+    exact hasFiberRatioAt_evaluation_power e hp ho hs hpr hpre φ h k ψ b
   · intro hk
     exact evaluation_power_nowhere_zero_iff e hp ho hs hpr hpre φ h k ψ hk
 

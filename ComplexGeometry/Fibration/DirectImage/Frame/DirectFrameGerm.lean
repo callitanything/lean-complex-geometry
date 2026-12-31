@@ -7,7 +7,7 @@ import ComplexGeometry.Fibration.DirectImage.ExtendDirectFrame
 # A direct frame from a single nonzero germ
 
 For an open and closed holomorphic map to a curve no condition on
-the dimension of the section space is needed at the centre.
+the dimension of the section space is needed at the center.
 -/
 
 public section
@@ -28,19 +28,19 @@ variable {E F ι : Type*} {M B : Type}
 
 theorem exists_directFrame_of_nonzero_germ (ho : IsOpenMap p) (hcl : IsClosedMap p)
     (hr : ∀ᶠ a in 𝓝[≠] b, ∃ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFibreSectionDimension e hp L a hd = 1)
-    (hU : b ∈ U) (s : L.sectionsOn (fibreTube hp.continuous U))
+      regularFiberSectionDimension e hp L a hd = 1)
+    (hU : b ∈ U) (s : L.sectionsOn (fiberTube hp.continuous U))
     (hs : ∀ V : Opens B, ∀ j : V ≤ U, b ∈ V →
-      L.restrictSections (fibreTube_mono hp.continuous j) s ≠ 0) :
+      L.restrictSections (fiberTube_mono hp.continuous j) s ≠ 0) :
     ∃ V : Opens B, V ≤ U ∧ b ∈ V ∧
-      ∃ t : L.sectionsOn (fibreTube hp.continuous V), IsDirectFrame hp t := by
+      ∃ t : L.sectionsOn (fiberTube hp.continuous V), IsDirectFrame hp t := by
   let : T1Space B := ChartedSpace.t1Space ℂ B
   obtain ⟨c, h0, hc, hm, hn⟩ := exists_finite_order_arc hp ho hcl hU s hs
   obtain ⟨V, hVU, hcV, t, ht⟩ := exists_minimal_arc_order (by simpa [h0] using hU) s hn
   obtain ⟨W, hWV, hbW, hframe⟩ :=
     exists_punctured_frame_of_arc e hp hr hc h0 (by simpa [h0] using hcV) hm ht.1
   refine ⟨W, hWV.trans hVU, hbW,
-    L.restrictSections (fibreTube_mono hp.continuous hWV) t, ?_⟩
+    L.restrictSections (fiberTube_mono hp.continuous hWV) t, ?_⟩
   apply isDirectFrame_of_minimal_arc_order hp ho
     (ht.restrict hWV (by simpa [h0] using hbW) hc.continuousAt) hc h0 hm
   intro Z hZW hbZ

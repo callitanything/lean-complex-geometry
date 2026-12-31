@@ -5,7 +5,7 @@ public import ComplexGeometry.Manifold.Flow.Period.PeriodStationary
 public import ComplexGeometry.Divisor.DefiningSection.Basic
 
 /-!
-# Smoothness of a primitive fibre from a common lattice up to bounded rescaling
+# Smoothness of a primitive fiber from a common lattice up to bounded rescaling
 -/
 
 @[expose] public noncomputable section
@@ -31,7 +31,7 @@ variable [T2Space X]
 /-- It suffices that the period groups of regular orbits contain a
 rescaled fixed lattice. The nonzero scales need only be bounded above.
 No orbit through a critical point is required. -/
-theorem isDefiningSection_primitiveFibre_of_periods {i : κ} {b : B}
+theorem isDefiningSection_primitiveFiber_of_periods {i : κ} {b : B}
     (hi : b ∈ R.domain i) (L : Submodule ℤ ℂ) [DiscreteTopology L] [IsZLattice ℝ L]
     {M : ℝ}
     (hb : ∀ᶠ c in 𝓝 b,
@@ -39,10 +39,10 @@ theorem isDefiningSection_primitiveFibre_of_periods {i : κ} {b : B}
       ∀ x, p x = c → ∃ (γ : ℂ → X) (a : ℂ),
         IsHolomorphicTrajectory (verticalField hp hs R U hU e i) γ ∧ γ 0 = x ∧
           a ≠ 0 ∧ ‖a‖ ≤ M ∧ ∀ v ∈ L, Periodic γ (a * v)) :
-    IsDefiningSection (primitiveFibreSection hp hs b) (p ⁻¹' {b}) := by
-  refine ⟨primitiveFibreSection_zero_iff hp hs b,?_⟩
+    IsDefiningSection (primitiveFiberSection hp hs b) (p ⁻¹' {b}) := by
+  refine ⟨primitiveFiberSection_zero_iff hp hs b,?_⟩
   intro x hx
-  have he := (primitiveFibreSection_zero_iff hp hs b x).mp hx
+  have he := (primitiveFiberSection_zero_iff hp hs b x).mp hx
   subst b
   apply (verticalField_ne_zero_iff hp hs R U hU e hi).mp
   apply (holomorphic_verticalField hp hs R U hU e hi).ne_zero_of_frequent_periods L (M := M)

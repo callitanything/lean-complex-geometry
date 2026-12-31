@@ -37,7 +37,7 @@ variable {E : Type*} {X : Type}
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiniteDimensional ℂ F] (e : E ≃ₗ[ℂ] F × ℂ)
   (hF : ∀ a : RiemannSphere, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     letI := A.chartedSpace
     IsBiellipticSurface F ↥(p ⁻¹' {a}))
 
@@ -54,8 +54,8 @@ theorem exists_bielliptic_reduction_of_frameCover_sphere (hb : bettiNumber X 2 =
           ∃ (W : Opens RiemannSphere) (hbW : b ∈ W), W ≤ O ∧
             (W : Set RiemannSphere) ⊆ (chartAt ℂ b).source ∧ Nonempty (↥W ≃ₜ ℂ) ∧
             (∀ z, p z ∈ W → p z ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z)) ∧
-            ∃ f : C(↥(fibreTube hp.continuous W), T),
-              ∃ D : RootPresentation E (fun x : fibreTube hp.continuous W ↦ curveParameter b (p x.val)),
+            ∃ f : C(↥(fiberTube hp.continuous W), T),
+              ∃ D : RootPresentation E (fun x : fiberTube hp.continuous W ↦ curveParameter b (p x.val)),
               D.IsReduced ∧ D.IsNormalization ∧ ConnectedSpace D.Cover ∧ IsConnected (D.parameter ⁻¹' {0}) ∧
               D.parameter ⁻¹' {0} = D.projection ⁻¹' (tubeProjection hp.continuous W ⁻¹' {⟨b, hbW⟩}) ∧
               (∀ S ∈ analyticComponents E (D.parameter ⁻¹' {0}),
@@ -73,9 +73,9 @@ theorem exists_bielliptic_reduction_of_frameCover_sphere (hb : bettiNumber X 2 =
   have hc : ∀ a, (∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {a}) := by
     intro a hd
-    exact (bielliptic_regularFibre e hp a hd (hF a hd)).1.isPreconnected
+    exact (bielliptic_regularFiber e hp a hd (hF a hd)).1.isPreconnected
   obtain ⟨a, hd⟩ := (dense_regularValues_curve hp).nonempty
-  have ha := (bielliptic_regularFibre e hp a hd (hF a hd)).2.1
+  have ha := (bielliptic_regularFiber e hp a hd (hF a hd)).2.1
   obtain ⟨τ, hτ, hex⟩ := exists_disc_ellipticRoot_sphere hp hsurj hc e a hd ha H hb
   refine ⟨τ, hτ, ?_⟩
   dsimp only at hex ⊢

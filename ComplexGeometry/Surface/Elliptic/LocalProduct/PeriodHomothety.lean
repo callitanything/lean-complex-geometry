@@ -25,12 +25,12 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → B} {f : IsEllipticFibration E p} (D : f.PeriodData)
 
 theorem exists_flowDomain : ∃ i b, b ∈ verticalFlowDomain f.holomorphic D.R D.e i := by
-  obtain ⟨_,b,hb,_⟩ := f.exists_regularFibre
+  obtain ⟨_,b,hb,_⟩ := f.exists_regularFiber
   exact ⟨D.R.indexAt b,b,D.R.mem_domain b,(mem_regularValueOpen _ _ _ _).mpr hb⟩
 
-/-- Fix one regular fibre and a chosen frame there. On a neighbourhood
+/-- Fix one regular fiber and a chosen frame there. On a neighborhood
 of any point, a nonzero holomorphic function rescales this one lattice
-to the whole lattice of each regular fibre in the given local frame. -/
+to the whole lattice of each regular fiber in the given local frame. -/
 theorem exists_period_scale (hχ : structureEulerChar E X = 0) {i b j c : B}
     (hi : b ∈ verticalFlowDomain f.holomorphic D.R D.e i) (hj : c ∈ D.R.domain j) :
     ∃ a : B → ℂ, ∀ᶠ z in 𝓝 c,

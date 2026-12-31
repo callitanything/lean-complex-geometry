@@ -7,10 +7,10 @@ import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Normed.Module.Convex
 
 /-!
-# Simply connected coordinate neighbourhoods
+# Simply connected coordinate neighborhoods
 
 A chart restricted to an open ball in its target gives a simply
-connected neighbourhood of the point.
+connected neighborhood of the point.
 -/
 
 public section

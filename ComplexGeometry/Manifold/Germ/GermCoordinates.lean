@@ -23,7 +23,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace holomorphicGerms
 
-/-- Express a germ in any chart containing its centre. -/
+/-- Express a germ in any chart containing its center. -/
 def inChart (ha : x ∈ (chartAt E a).source) :
     holomorphicGerms E x →ₐ[ℂ] AnalyticGerm ℂ (chartAt E a x) where
   toFun u := ⟨u.val.compTendsto (chartAt E a).symm (by

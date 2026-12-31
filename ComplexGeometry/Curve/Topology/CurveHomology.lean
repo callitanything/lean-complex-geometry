@@ -7,10 +7,10 @@ public import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
 public import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
 
 /-!
-# Connected fibres and degree-one invariants over a curve
+# Connected fibers and degree-one invariants over a curve
 
-The regular fibres need only be preconnected. Properness is used
-for the individual singular fibres, and is unnecessary for the
+The regular fibers need only be preconnected. Properness is used
+for the individual singular fibers, and is unnecessary for the
 surjectivity assertions.
 -/
 
@@ -35,12 +35,12 @@ variable {E : Type*} {M B : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hp hs hconn
 
-/-- All fibres are connected, even at critical values. -/
-theorem isConnected_fibre_curve [T2Space M] (hpr : IsProperMap p) (b : B) :
+/-- All fibers are connected, even at critical values. -/
+theorem isConnected_fiber_curve [T2Space M] (hpr : IsProperMap p) (b : B) :
     IsConnected (p ⁻¹' {b}) := by
   have hd : Dense {b : B | IsPreconnected (p ⁻¹' {b})} :=
     (dense_regularValues_curve hp).mono (fun b hb ↦ hconn b hb)
-  refine ⟨?_, isPreconnected_fibre_of_dense hpr (isOpenMap_of_surjective_to_curve hp hs) hd b⟩
+  refine ⟨?_, isPreconnected_fiber_of_dense hpr (isOpenMap_of_surjective_to_curve hp hs) hd b⟩
   obtain ⟨x, hx⟩ := hs b
   exact ⟨x, hx⟩
 
@@ -49,7 +49,7 @@ theorem surjective_fundamentalGroup_map_curve (x : M) :
   let := ChartedSpace.locallyPathConnectedSpace E M
   have hd : Dense {b : B | IsPreconnected (p ⁻¹' {b})} :=
     (dense_regularValues_curve hp).mono (fun b hb ↦ hconn b hb)
-  exact surjective_fundamentalGroup_map_of_dense_fibres hp.continuous
+  exact surjective_fundamentalGroup_map_of_dense_fibers hp.continuous
     (isOpenMap_of_surjective_to_curve hp hs) hs hd (exists_simplyConnected_open_of_real_model ℂ) x
 
 theorem surjective_firstHomology_map_curve :

@@ -28,12 +28,12 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 theorem dense_verticalRamificationSection :
     Dense {x | (verticalRamificationSection hp hs S).val x ≠ 0} :=
-  dense_weightedSection (L := fun b : S ↦ fibreRamificationLine hp hs b.val)
-    (s := fun b ↦ fibreRamificationSection hp hs b.val) (fun _ ↦ 1)
-    (fun b ↦ (compact_fibreRamificationSection hp hs b.val).dense)
+  dense_weightedSection (L := fun b : S ↦ fiberRamificationLine hp hs b.val)
+    (s := fun b ↦ fiberRamificationSection hp hs b.val) (fun _ ↦ 1)
+    (fun b ↦ (compact_fiberRamificationSection hp hs b.val).dense)
 
 include hS in
-/-- Cancelling the repeated components gives a map to the tangent
+/-- Canceling the repeated components gives a map to the tangent
 bundle. Its product with the ramification section is the contracted
 differential, even at points of the divisor. -/
 theorem exists_relativeTangent_map :

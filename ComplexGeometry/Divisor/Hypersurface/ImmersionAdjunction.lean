@@ -52,7 +52,7 @@ theorem jacobian_coeff {a x : X} (ha : x ∈ (chartAt F a).source)
     normalDeterminant_smul e (injective_chartDifferential hinj ha hm) hv (P.chart_comp ha hm)
       (L.factor_ne_zero (L.mem_domain x) hl),
     chartDifferential_eq ha hm,
-    normalDeterminant_change_fibre e (hinj x) (P.surjective x) (P.comp_eq_zero x)
+    normalDeterminant_change_fiber e (hinj x) (P.surjective x) (P.comp_eq_zero x)
       (preferredToChart ha).symm (preferredToChart hm),det_preferredToChart hm]
   have ht := transition_comp hm (mem_chart_source E (i x)) hm
   rw [transition_self hm] at ht

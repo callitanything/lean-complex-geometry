@@ -56,7 +56,7 @@ theorem connected_germ_bijective_of_branches (x : X) (hx : x ∈ U) :
     obtain ⟨i,hi⟩ := (hbij x hx).surjective g
     exact ⟨s i,hi⟩
 
-/-- A sheaf with a complete system of branches on a connected neighbourhood
+/-- A sheaf with a complete system of branches on a connected neighborhood
 of each point has a covering étale projection. -/
 theorem etale_covering_of_local_branches
     (h : ∀ x : X, ∃ U : Opens X, x ∈ U ∧ IsPreconnected (U : Set X) ∧

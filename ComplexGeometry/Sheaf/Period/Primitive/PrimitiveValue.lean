@@ -30,7 +30,7 @@ variable {z : integralFirstSections p U}
 
 theorem IsIntegralFrame.positive_multiple_eq {n m : ℕ} (hn : 0 < n)
     {s t : integralFirstSections p U} (h : IsIntegralFrame p hp s t)
-    (he : n • s = z) (b : U) {x y : fibreCohomology p b.val ℤ}
+    (he : n • s = z) (b : U) {x y : fiberCohomology p b.val ℤ}
     (hk : IsIntegerBasisPair x y) (hz : m • x = integralFirstValue p hp b.val b.property z) :
     n = m ∧ integralFirstValue p hp b.val b.property s = x := by
   apply (h b).eq_of_positive_multiple hk hn

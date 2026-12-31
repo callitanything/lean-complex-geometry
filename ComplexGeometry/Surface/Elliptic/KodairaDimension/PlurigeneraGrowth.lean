@@ -28,14 +28,14 @@ include hm
 
 theorem kodairaDimension_eq_one_iff_pos :
     kodairaDimension E X = 1 ↔ 0 < ellipticDegree h.holomorphic h.surjective := by
-  obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFiber
   exact kodairaDimension_eq_one_iff_elliptic h.holomorphic e c hd hc hg hm h.surjective
 
-/-- The genus term and all multiple-fibre corrections are retained.
+/-- The genus term and all multiple-fiber corrections are retained.
 The increment over one common denominator is the cleared degree. -/
 theorem eventually_plurigenus_of_pos
     (hp : 0 < ellipticDegree h.holomorphic h.surjective) :
-    let Q := multipleFibreCorrection h.holomorphic h.surjective
+    let Q := multipleFiberCorrection h.holomorphic h.surjective
     let d := 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X
     let N := commonDenominator Q
     ∀ᶠ n : ℕ in atTop, (plurigenus E X n : ℤ) =
@@ -43,7 +43,7 @@ theorem eventually_plurigenus_of_pos
       (plurigenus E X (n + N) : ℤ) = plurigenus E X n + roundedDegree Q d N := by
   obtain ⟨R, _, _, hd, _, hP⟩ := h.exists_canonical_formula hm
   dsimp only at hd hP ⊢
-  let Q := multipleFibreCorrection h.holomorphic h.surjective
+  let Q := multipleFiberCorrection h.holomorphic h.surjective
   let A := R.homLine (canonicalLine ℂ B)
   have hp' : 0 < rationalDegree Q A.degree := by rw [show A.degree = _ from hd]; exact hp
   filter_upwards [eventually_finrank_roundedLine A Q hp',

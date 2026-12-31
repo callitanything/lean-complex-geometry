@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Contraction.Blowup
 public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
 
 /-!
-# The neighbourhood model characterizes exceptional curves
+# The neighborhood model characterizes exceptional curves
 -/
 
 @[expose] public noncomputable section
@@ -45,11 +45,11 @@ variable (D : Contraction e i)
 include D in
 theorem exceptional : IsExceptionalCurveOfFirstKind E i := by
   let := e.symm.toLinearEquiv.finiteDimensional
-  have he : D.blowupEquiv ∘ i = PointBlowup.exceptional e D.centre :=
+  have he : D.blowupEquiv ∘ i = PointBlowup.exceptional e D.center :=
     funext D.blowupEquiv_curve
   have h : IsExceptionalCurveOfFirstKind E (D.blowupEquiv ∘ i) := by
     rw [he]
-    exact isExceptionalCurveOfFirstKind e D.centre
+    exact isExceptionalCurveOfFirstKind e D.center
   exact (D.curve.exceptional_iff_localDiffeomorph D.blowupEquiv.isLocalDiffeomorph
     (finrank_eq_two e) h.toIsEmbeddedRationalCurve).mpr h
 

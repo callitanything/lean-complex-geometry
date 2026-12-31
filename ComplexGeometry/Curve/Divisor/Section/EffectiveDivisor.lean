@@ -8,7 +8,7 @@ public import ComplexGeometry.Curve.Divisor.ZeroDivisor
 
 In its preferred presentation the section can have discontinuous
 pointwise coefficients. In a fixed frame the coefficient is exactly
-the local equation, including at the centre of that frame.
+the local equation, including at the center of that frame.
 -/
 
 @[expose] public noncomputable section

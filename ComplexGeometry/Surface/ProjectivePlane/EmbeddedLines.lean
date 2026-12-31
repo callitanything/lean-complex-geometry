@@ -50,7 +50,7 @@ theorem immersion_pencilLine (b : RiemannSphere) :
     rw [RiemannSphere.chartAt_infinity] at hy ⊢
     induction y using OnePoint.rec with
     | infty =>
-      simp [direction,comp_apply,pencilCentre]
+      simp [direction,comp_apply,pencilCenter]
       rfl
     | coe w =>
       have hw : w ≠ 0 := fun h ↦ (RiemannSphere.mem_atInfinity_source _).mp hy (by rw [h])

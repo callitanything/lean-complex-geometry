@@ -3,13 +3,13 @@ module
 public import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
 public import ComplexGeometry.Fibration.LocalProduct.Ehresmann
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeProper
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # Families arising from one component of a canonical root cover
 
 The map to the base is still a proper holomorphic submersion. Over
-sufficiently small tubes its fibres are connected, for all choices of
+sufficiently small tubes its fibers are connected, for all choices of
 degree, frame and component on that tube.
 -/
 
@@ -35,7 +35,7 @@ variable {p : M → B}
 section Component
 
 variable {U : Opens B}
-  {n : ℕ} {s : canonicalPower E (fibreTube hp.continuous U) n}
+  {n : ℕ} {s : canonicalPower E (fiberTube hp.continuous U) n}
   {hn : 0 < n} {hs : ∀ x, s.val x ≠ 0}
   (a : CanonicalRoot s hn hs)
 
@@ -53,7 +53,7 @@ theorem surjective_mfderiv_componentProjection (x : a.component) :
   exact (surjective_mfderiv_tubeProjection hp (a.componentBase x) (hd (a.componentBase x).val)).comp
     ((a.isLocalDiffeomorph_componentBase x).mfderivToContinuousLinearEquiv (by simp)).surjective
 
-variable [T2Space M] [ConnectedSpace (fibreTube hp.continuous U)]
+variable [T2Space M] [ConnectedSpace (fiberTube hp.continuous U)]
 
 omit [FiniteDimensional ℂ D] [IsManifold 𝓘(ℂ, D) ∞ B] in
 theorem isProperMap_componentProjection (hpr : IsProperMap p) :
@@ -73,8 +73,8 @@ variable [T2Space M] [SigmaCompactSpace M] [T2Space B]
 include hpr hd hc in
 theorem exists_tube_connected_componentProjection {b : B} {W : Opens B} (hb : b ∈ W) :
     ∃ U : Opens B, b ∈ U ∧ U ≤ W ∧ IsConnected (U : Set B) ∧
-      ConnectedSpace (fibreTube hp.continuous U) ∧
-      ∀ {n : ℕ} {s : canonicalPower E (fibreTube hp.continuous U) n}
+      ConnectedSpace (fiberTube hp.continuous U) ∧
+      ∀ {n : ℕ} {s : canonicalPower E (fiberTube hp.continuous U) n}
       {hn : 0 < n} {hs : ∀ x, s.val x ≠ 0} (a : CanonicalRoot s hn hs),
         ∀ c : U, IsConnected ((tubeProjection hp.continuous U ∘ a.componentBase) ⁻¹' {c}) := by
   have hs : Surjective p := by
@@ -86,9 +86,9 @@ theorem exists_tube_connected_componentProjection {b : B} {W : Opens B} (hb : b 
   let : ConnectedSpace V := isConnected_iff_connectedSpace.mp hVc
   let : ConnectedSpace U := φ.toHomeomorph.connectedSpace_iff.mpr inferInstance
   have hUc : IsConnected (U : Set B) := isConnected_iff_connectedSpace.mpr inferInstance
-  let : ConnectedSpace (fibreTube hp.continuous U) := connectedSpace_fibreTube hp.continuous hpr hc hUc
+  let : ConnectedSpace (fiberTube hp.continuous U) := connectedSpace_fiberTube hp.continuous hpr hc hUc
   refine ⟨U, hbU, hUW, hUc, inferInstance, ?_⟩
   intro n s hn hs a c
-  exact isConnected_fibre_of_tube_cover hp.continuous a.isCoveringMap_componentBase e he φ.toHomeomorph hV c
+  exact isConnected_fiber_of_tube_cover hp.continuous a.isCoveringMap_componentBase e he φ.toHomeomorph hV c
 
 end ComplexGeometry

@@ -25,7 +25,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
 
 include hc hg hm
@@ -35,14 +35,14 @@ direct image. It also prescribes the evaluation section. -/
 theorem LineCocycle.elliptic_formula_of_directImage {ι : Type*} {A : LineCocycle ℂ B ι}
     (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf)
     (hs : Surjective p) :
-    ∃ ψ : ((A.pullback hp).tensor (multipleFibreLine hp hs)).Iso (canonicalLine E X),
-      ψ.toHomLine.sectionsEquiv (multipleFibreSection hp hs) = evaluationHom hp φ.hom ∧
-      (∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b
-        (multipleFibreCorrection hp hs b)) ∧
-      ∀ k : ℕ, Nonempty ((roundedLine A (multipleFibreCorrection hp hs) k).moduleSheaf ≅
+    ∃ ψ : ((A.pullback hp).tensor (multipleFiberLine hp hs)).Iso (canonicalLine E X),
+      ψ.toHomLine.sectionsEquiv (multipleFiberSection hp hs) = evaluationHom hp φ.hom ∧
+      (∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b
+        (multipleFiberCorrection hp hs b)) ∧
+      ∀ k : ℕ, Nonempty ((roundedLine A (multipleFiberCorrection hp hs) k).moduleSheaf ≅
         (holomorphicPushforward hp).obj ((canonicalLine E X).power k).moduleSheaf) ∧
         plurigenus E X k =
-          finrank ℂ (roundedLine A (multipleFibreCorrection hp hs) k).sections := by
+          finrank ℂ (roundedLine A (multipleFiberCorrection hp hs) k).sections := by
   obtain ⟨_,C,γ,ξ,he,hQ,hK⟩ := exists_elliptic_canonical_formula hp e c hd hc hg hm
   obtain ⟨ψ,hψ⟩ := exists_tensorIso_of_evaluation hp γ φ he
   refine ⟨ψ,hψ,?_,?_⟩
@@ -53,8 +53,8 @@ theorem LineCocycle.elliptic_formula_of_directImage {ι : Type*} {A : LineCocycl
   · intro k
     obtain ⟨⟨γk⟩,hk⟩ := hK k
     let f : A.Iso C := isoOfModuleIso (φ ≪≫ γ.symm)
-    let g : (roundedLine A (multipleFibreCorrection hp hs) k).Iso
-        (roundedLine C (multipleFibreCorrection hp hs) k) :=
+    let g : (roundedLine A (multipleFiberCorrection hp hs) k).Iso
+        (roundedLine C (multipleFiberCorrection hp hs) k) :=
       (f.power k).tensor (Iso.refl _)
     exact ⟨⟨g.moduleIso ≪≫ γk⟩,hk.trans g.finrank_eq.symm⟩
 

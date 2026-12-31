@@ -22,7 +22,7 @@ variable {E : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ M]
 
 /-- The map is proper, surjective, an isomorphism of underlying spaces
-off the central fibre, and gives the integral closure of each local ring. -/
+off the central fiber, and gives the integral closure of each local ring. -/
 def IsNormalization : Prop :=
   IsProperMap D.toBaseChange ∧ Surjective D.toBaseChange ∧
     (∃ e : {r : D.Cover // D.parameter r ≠ 0} ≃ₜ

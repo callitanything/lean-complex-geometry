@@ -19,7 +19,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] {x : M} {f g : M → ℂ}
 
 variable (E x) in
-/-- Holomorphic germs as a subring of germs for the neighbourhood filter. -/
+/-- Holomorphic germs as a subring of germs for the neighborhood filter. -/
 def holomorphicGerms : Subring (Germ (𝓝 x) ℂ) where
   carrier := {u | ∃ f : M → ℂ, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x ∧ (f : Germ (𝓝 x) ℂ) = u}
   one_mem' := ⟨1,contMDiffAt_const,rfl⟩
@@ -60,7 +60,7 @@ def constants : ℂ →+* holomorphicGerms E x where
 
 instance instAlgebra : Algebra ℂ (holomorphicGerms E x) := (constants E x).toAlgebra
 
-/-- Evaluation of a germ at its centre. -/
+/-- Evaluation of a germ at its center. -/
 def value : holomorphicGerms E x →ₐ[ℂ] ℂ where
   __ := Germ.valueRingHom.comp (holomorphicGerms E x).subtype
   commutes' _ := rfl

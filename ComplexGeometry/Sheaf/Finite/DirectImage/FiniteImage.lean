@@ -10,11 +10,11 @@ import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 import Mathlib.Topology.Separation.Hausdorff
 
 /-!
-# Direct images of epimorphisms under closed maps with finite fibres
+# Direct images of epimorphisms under closed maps with finite fibers
 
-Choose local lifts in disjoint neighbourhoods of the points in the
-fibre. Closedness gives a neighbourhood downstairs whose inverse
-image is contained in their union. The fibre can be empty.
+Choose local lifts in disjoint neighborhoods of the points in the
+fiber. Closedness gives a neighborhood downstairs whose inverse
+image is contained in their union. The fiber can be empty.
 -/
 
 @[expose] public noncomputable section
@@ -42,7 +42,7 @@ private theorem sections_eq_of_empty (H : TopCat.Sheaf AddCommGrpCat.{0} X)
   exact sections_eq_of_bot H s t
 
 /-- A surjection of abelian sheaves remains surjective under this direct image. -/
-theorem epi_pushforward_of_finite_fibres [T2Space X] (hc : IsClosedMap p)
+theorem epi_pushforward_of_finite_fibers [T2Space X] (hc : IsClosedMap p)
     (hf : ∀ y, Set.Finite (p ⁻¹' {y})) (f : F ⟶ G) [Epi f] :
     Epi ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} p).map f) := by
   classical

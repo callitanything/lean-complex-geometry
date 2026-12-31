@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameInvariants
-public import ComplexGeometry.Fibration.ComponentCount.SphereReducibleFibres
+public import ComplexGeometry.Fibration.ComponentCount.SphereReducibleFibers
 
 /-!
-# The unique reducible fibre on the sphere in the presence of an integral frame
+# The unique reducible fiber on the sphere in the presence of an integral frame
 -/
 
 public section
@@ -39,7 +39,7 @@ variable {V : Opens RiemannSphere}
 attribute [local instance] push_leftExact push_additive enough has_ext
 
 include hsurj hd h in
-theorem unique_reducible_fibre_sphere_of_integralFrame
+theorem unique_reducible_fiber_sphere_of_integralFrame
     {S : Set RiemannSphere} (hs : S.Finite) (hn : S.Nonempty) (hi : Sᶜ ⊆ (V : Set RiemannSphere))
     {a : RiemannSphere} (ha : a ∉ S) (hc : IsConnected (p ⁻¹' {a}))
     (hf : firstBettiNumber ↥(p ⁻¹' {a}) = 2) (hb₁ : firstBettiNumber X = 0)
@@ -54,10 +54,10 @@ theorem unique_reducible_fibre_sphere_of_integralFrame
     fun x hx ↦ hd x (hWV hx)
   have hframe := IsIntegralFrame.restrict (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
     hp.continuous.isProperMap h hWV
-  have hdim : Module.finrank ℚ (invariantFibreClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
+  have hdim : Module.finrank ℚ (invariantFiberClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
       (U := W) ⟨a, ha⟩ 1) = 2 :=
-    finrank_invariantFibreClasses_of_integralFrame hp hp.continuous.isProperMap
+    finrank_invariantFiberClasses_of_integralFrame hp hp.continuous.isProperMap
       hsurj (U := W) hdW hframe ⟨a, ha⟩ hf
-  exact unique_reducible_fibre_sphere_of_finrank_eq_two hp hs hn hdW ha hc hb₁ hb₂ hdim
+  exact unique_reducible_fiber_sphere_of_finrank_eq_two hp hs hn hdW ha hc hb₁ hb₂ hdim
 
 end ComplexGeometry

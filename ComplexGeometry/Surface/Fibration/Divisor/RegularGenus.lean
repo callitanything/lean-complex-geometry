@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.FibreGenus
-public import ComplexGeometry.Fibration.Connected.SingleRegularFibre
+public import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
+public import ComplexGeometry.Fibration.Connected.SingleRegularFiber
 
 /-!
-# The regular genus from one connected fibre
+# The regular genus from one connected fiber
 -/
 
 @[expose] public noncomputable section
@@ -26,11 +26,11 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hc : IsConnected (p ⁻¹' {c}))
 
 include hc in
-theorem genus_regularFibre_eq (hb : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
-    (regularFibreAtlas e hp b hb).genus = (regularFibreAtlas e hp c hd).genus := by
+theorem genus_regularFiber_eq (hb : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    (regularFiberAtlas e hp b hb).genus = (regularFiberAtlas e hp c hd).genus := by
   have hall := fun z ↦
-    (isPathConnected_fibre_of_one_regularFibre hp hp.continuous.isProperMap hd hc z).isConnected
+    (isPathConnected_fiber_of_one_regularFiber hp hp.continuous.isProperMap hd hc z).isConnected
   rw [← finrank_divisorStructure_regular hp b e hb]
-  exact finrank_divisorStructure_fibre_eq_genus hp c hall e hd b
+  exact finrank_divisorStructure_fiber_eq_genus hp c hall e hd b
 
 end ComplexGeometry

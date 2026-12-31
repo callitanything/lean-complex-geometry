@@ -25,13 +25,13 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E X]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [ChartedSpace F Y]
   {p : X → Y} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p) (U : Opens Y)
-  {L P : SheafOfModules.{0} (holomorphicStructureSheaf E (fibreTube hp.continuous U))}
-  {a : SheafOfModules.unit (holomorphicStructureSheaf E (fibreTube hp.continuous U)) ⟶ L}
+  {L P : SheafOfModules.{0} (holomorphicStructureSheaf E (fiberTube hp.continuous U))}
+  {a : SheafOfModules.unit (holomorphicStructureSheaf E (fiberTube hp.continuous U)) ⟶ L}
   {b : L ⟶ P} {z : a ≫ b = 0} (h : (ShortComplex.mk a b z).ShortExact)
 
 attribute [local instance] preservesFiniteLimits_holomorphicPushforward HolomorphicOpen.preservesHomology
 
-local notation "T" => fibreTube hp.continuous U
+local notation "T" => fiberTube hp.continuous U
 local notation "H" => HolomorphicOpen.functor E T
 local notation "G" => holomorphicPushforward (contMDiff_tubeProjection hp U)
 
@@ -41,7 +41,7 @@ theorem exists_comparison :
     ∃ (u : L ⟶ (H).obj (middle E X)) (v : P ⟶ (H).obj (quotient E X)),
       a ≫ u = (unitIso E T).inv ≫ (H).map (inclusion E X) ∧ b ≫ v = u ≫ (H).map (projection E X) ∧
       ∀ (V : Opens U) (s : Sec ((G).obj P) V)
-        (r : Sec (quotient E X) (fibreTube hp.continuous (up U V))),
+        (r : Sec (quotient E X) (fiberTube hp.continuous (up U V))),
         action (rightDerivedBoundary h G) V s = action (firstStructureIso hp U).hom V
           (action (boundary hp) (up U V) r) →
         lifts ((G).map ((H).map (projection E X))) (action ((G).map v) V s -

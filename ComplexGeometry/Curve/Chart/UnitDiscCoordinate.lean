@@ -5,7 +5,7 @@ public import ComplexGeometry.Fibration.Curve.OpenCurveParameter
 public import Mathlib.Analysis.Normed.Module.Convex
 
 /-!
-# Centred holomorphic coordinates onto the unit disc
+# Centered holomorphic coordinates onto the unit disc
 -/
 
 @[expose] public noncomputable section

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.RegularFibre
+public import ComplexGeometry.Surface.Inoue.Period.RegularFiber
 
 /-!
 # Periods from local Inoue models over the regular values
@@ -26,7 +26,7 @@ theorem isLocallyUpperFamily_tube_of_inoue_models {π : C(X,B)} {V : Opens B}
     (h : ∀ b ∈ V, HasInoueModelAt E π b) :
     IsLocallyUpperFamily 𝓘(ℂ,E)
       (⟨tubeProjection π.continuous V, continuous_tubeProjection _ _⟩ :
-        C(fibreTube π.continuous V,V)) :=
+        C(fiberTube π.continuous V,V)) :=
   isLocallyUpperFamily_tube_of_patches fun b hb ↦ (h b hb).exists_patch
 
 variable [IsManifold 𝓘(ℂ,E) ∞ X] [FiniteDimensional ℂ E] [ConnectedSpace X]
@@ -37,7 +37,7 @@ variable [IsManifold 𝓘(ℂ,E) ∞ X] [FiniteDimensional ℂ E] [ConnectedSpac
 include hc h
 
 /-- A single character on the entire space detects a cycle in each regular
-fibre. The hypotheses do not prescribe a stratification of the other fibres. -/
+fiber. The hypotheses do not prescribe a stratification of the other fibers. -/
 theorem exists_positive_period_of_inoue_models :
     ∃ M : FirstHomology X →+ ℝ, HasPeriodPotential M ∧ M ≠ 0 ∧
       ∀ b, (∀ x, f x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) f x)) →
@@ -58,7 +58,7 @@ theorem exists_positive_period_of_inoue_models :
   have hd' : IsDiscrete (V : Set B)ᶜ := by
     change IsDiscrete (_ᶜᶜ : Set B)
     rwa [compl_compl]
-  obtain ⟨M,hp,hm,he⟩ := hV.exists_positive_period_of_fibres hf hd' hne
+  obtain ⟨M,hp,hm,he⟩ := hV.exists_positive_period_of_fibers hf hd' hne
   exact ⟨M,hp,hm,fun b hb ↦ he b ((hv b).mpr hb)⟩
 
 theorem firstBettiNumber_pos_of_inoue_models : 0 < firstBettiNumber X := by
@@ -68,7 +68,7 @@ theorem firstBettiNumber_pos_of_inoue_models : 0 < firstBettiNumber X := by
 omit [ConnectedSpace X] in
 theorem surjective_of_inoue_models : Surjective f := by
   have hd : Dense (range f) := (dense_regularValues_curve_of_isClosedMap hf hc).mono
-    fun b hb ↦ (h b hb).isPathConnected_fibre.nonempty
+    fun b hb ↦ (h b hb).isPathConnected_fiber.nonempty
   exact range_eq_univ.mp (hc.isClosed_range.closure_eq.symm.trans hd.closure_eq)
 
 omit h in
@@ -88,11 +88,11 @@ theorem firstBettiNumber_add_one_le_of_inoue_models {Y : Type u}
     firstBettiNumber Y + 1 ≤ firstBettiNumber X := by
   have hs := surjective_firstHomology_map_curve_of_isClosedMap hp
     (surjective_of_inoue_models hp hc h)
-    (fun b hb ↦ (h b hb).isPathConnected_fibre.isConnected.isPreconnected) hc
+    (fun b hb ↦ (h b hb).isPathConnected_fiber.isConnected.isPreconnected) hc
   obtain ⟨L,_,_,hL⟩ := exists_positive_period_of_inoue_models hp hc h
   obtain ⟨b,hb⟩ := (dense_regularValues_curve_of_isClosedMap hp hc).nonempty
   obtain ⟨a,ha⟩ := hL b hb
   exact firstBettiNumber_add_one_le_of_character hs
-    (FirstHomology.map_fibre (⟨p,hp.continuous⟩ : C(X,Y)) (b := b) a) ha.ne'
+    (FirstHomology.map_fiber (⟨p,hp.continuous⟩ : C(X,Y)) (b := b) a) ha.ne'
 
 end ComplexGeometry

@@ -33,15 +33,15 @@ theorem mfderiv_eq_zero_of_one_branch (h : IsCurveNormalization E S i)
     by_contra hn
     have hn' : D ≠ 0 := hn
     have hinj : Injective D := LinearMap.injective_of_ne_zero hn'
-    have hs : Surjective (fibrePullback h.holomorphic x) := by
-      apply (surjective_fibrePullback_iff h.holomorphic x).mpr
+    have hs : Surjective (fiberPullback h.holomorphic x) := by
+      apply (surjective_fiberPullback_iff h.holomorphic x).mpr
       refine ⟨hsub,?_⟩
       intro c hc'
       have he : c = b := congrArg Subtype.val
         (hsub.elim (⟨c,hc'⟩ : ↥(i ⁻¹' {x})) ⟨b,hb⟩)
       subst c
       exact hinj
-    have hss : Subsingleton (h.defect x) := (subsingleton_fibreQuotient_iff h.holomorphic).mpr hs
+    have hss : Subsingleton (h.defect x) := (subsingleton_fiberQuotient_iff h.holomorphic).mpr hs
     have hz : h.delta x = 0 := finrank_zero_iff.mpr hss
     omega
 

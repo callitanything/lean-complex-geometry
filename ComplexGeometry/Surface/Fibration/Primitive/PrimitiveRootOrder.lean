@@ -1,15 +1,15 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Component.OrderFibre
+public import ComplexGeometry.LineBundle.Root.Component.OrderFiber
 public import ComplexGeometry.LineBundle.Root.Presentation.PresentationIso
 public import ComplexGeometry.Fibration.Curve.OpenCurveParameter
 public import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 public import ComplexGeometry.Surface.Residue.Evaluation.TubeComponents
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeProper
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
-# Nonzero sections along the support of a multiple fibre
+# Nonzero sections along the support of a multiple fiber
 -/
 
 @[expose] public noncomputable section
@@ -30,8 +30,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 open CurveDivisor
 namespace LineCocycle.IsCompactDivisor
 
-variable (D : IsCompactDivisor (fibreDivisorSection hp b))
-  [Fintype ↥(divisorComponents (fibreDivisorSection hp b))]
+variable (D : IsCompactDivisor (fiberDivisorSection hp b))
+  [Fintype ↥(divisorComponents (fiberDivisorSection hp b))]
 
 include hpr hc in
 theorem multiplicity_dvd_of_isSectionAlong {k : ℕ} {w : X → ℂ}
@@ -41,24 +41,24 @@ theorem multiplicity_dvd_of_isSectionAlong {k : ℕ} {w : X → ℂ}
     (CurveDivisor.domain (point b) b).isOpen (CurveDivisor.mem_domain _ b)
   have hu : (U : Set B) ⊆ (chartAt ℂ b).source := fun _ hz ↦ (hU hz).1
   let : Infinite U := infinite_curve U
-  let W := fibreTube hp.continuous U
+  let W := fiberTube hp.continuous U
   let q := tubeProjection hp.continuous U
   let : ConnectedSpace W :=
-    connectedSpace_fibreTube hp.continuous hpr hc (isConnected_iff_connectedSpace.mpr inferInstance)
+    connectedSpace_fiberTube hp.continuous hpr hc (isConnected_iff_connectedSpace.mpr inferInstance)
   obtain ⟨t,-,ht⟩ := exists_singleParameter_on hb hu
   have ht' : Topology.IsOpenEmbedding (t : U → ℂ) := by
     rw [show (t : U → ℂ) = _ from funext ht]
     exact isOpenEmbedding_curveParameter hu
   let T := holomorphicPullback (contMDiff_tubeProjection hp U) t
   obtain ⟨e,he⟩ := D.exists_primitiveParameterIso hp b hU ht
-  have hn := D.multiplicity_pos (connected_fibre_support hp b (hc b)).nonempty
+  have hn := D.multiplicity_pos (connected_fiber_support hp b (hc b)).nonempty
   let R : RootPresentation E ((t : U → ℂ) ∘ q) := RootPresentation.ofIso T
     (D.primitiveLine.toOpen W D.primitiveSection) e he hn
   let c : U := ⟨b,hb⟩
   have ht0 : t c = 0 := (ht c).trans (curveParameter_self b)
-  refine R.dvd_of_isSectionAlong_fibre (contMDiff_tubeProjection hp U) c
+  refine R.dvd_of_isSectionAlong_fiber (contMDiff_tubeProjection hp U) c
     (isProperMap_tubeProjection hp.continuous hpr U)
-    (fun z ↦ isConnected_fibre_tubeProjection hp.continuous z (hc z.val)) ht' ht0
+    (fun z ↦ isConnected_fiber_tubeProjection hp.continuous z (hc z.val)) ht' ht0
     (w := w ∘ Subtype.val) ?_ ?_
   · exact (hw.pullback (contMDiff_subtypeVal (U := W))).mono
       (fun _ hx ↦ congrArg Subtype.val (show q _ = c from hx))

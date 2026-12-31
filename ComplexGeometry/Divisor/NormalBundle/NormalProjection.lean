@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Basic
-public import ComplexGeometry.Fibration.RegularFibre.FibreDifferential
+public import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 public import Mathlib.LinearAlgebra.Isomorphisms
 
 /-!
@@ -52,7 +52,7 @@ theorem comp_eq_zero (x : X) : (P.project x).comp (modelDifferential F E i x) = 
   rw [← LinearMap.mem_ker,P.ker]
   exact LinearMap.mem_range_self _ _
 
-/-- Fibrewise identification with the quotient by the tangent space. -/
+/-- Fiberwise identification with the quotient by the tangent space. -/
 def quotientEquiv (x : X) : (E ⧸ (modelDifferential F E i x).range) ≃ₗ[ℂ] ℂ :=
   (Submodule.quotEquivOfEq _ _ (P.ker x).symm).trans
     ((P.project x).quotKerEquivOfSurjective (P.surjective x))

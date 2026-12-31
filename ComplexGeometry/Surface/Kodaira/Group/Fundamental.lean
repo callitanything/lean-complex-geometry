@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Classification.Basic
 public import ComplexGeometry.Surface.EllipticBundle.Group
 public import ComplexGeometry.Surface.Hopf.Deck
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # Fundamental groups of primary and secondary Kodaira surfaces
@@ -56,10 +56,10 @@ theorem IsSecondaryKodairaSurface.fundamentalGroup (h : IsSecondaryKodairaSurfac
   obtain ⟨x, hx⟩ := hs y
   obtain ⟨d, hd, hloc⟩ := exists_finite_local_sheets hp
   have h' : HasLocalSheets E p d := hloc
-  have hc := isCoveringMap_of_constant_card hp.isLocalHomeomorph hd h'.card_fibre
+  have hc := isCoveringMap_of_constant_card hp.isLocalHomeomorph hd h'.card_fiber
   let i := FundamentalGroup.mapOfEq ⟨p, hc.continuous⟩ hx
   have hi : i.range.FiniteIndex := by
-    rw [Subgroup.finiteIndex_iff, index_fundamentalGroup_map hc hx, h'.card_fibre]
+    rw [Subgroup.finiteIndex_iff, index_fundamentalGroup_map hc hx, h'.card_fiber]
     exact hd.ne'
   obtain ⟨_, hn, hnc⟩ := hX.fundamentalGroup x
   exact ⟨virtuallyNilpotent_of_finiteIndex i hi hn, fun _ ↦ hnc

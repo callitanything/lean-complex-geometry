@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.ProjectivePlane.ResolvingPencil
 public import ComplexGeometry.Surface.MinimalModel.Cohomology
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.Fibration.SurfaceFibre.SurfaceBetti
+public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
 public import ComplexGeometry.Surface.ProjectivePlane.Surface
 
 /-!
@@ -35,7 +35,7 @@ theorem characteristic_numbers_of_plane (d : finrank ℂ E = 2) :
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
   let u := (LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ)
     (by simp [finrank_prod,d])).toContinuousLinearEquiv
-  let a := pencilCentre e
+  let a := pencilCenter e
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (PointBlowup u a)
   have hr := isRuledSurface_pointBlowup e u
   have hb := PointBlowup.isPointBlowdown u a

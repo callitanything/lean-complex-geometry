@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.Tube.Period.DiscIntegralPair
 public import ComplexGeometry.Fibration.Tube.Period.Restriction
 public import ComplexGeometry.Fibration.Tube.Period.TubeEdgeMultiple
-public import ComplexGeometry.Fibration.Plane.PlaneNeighbourhood
+public import ComplexGeometry.Fibration.Plane.PlaneNeighborhood
 
 /-!
 # A single integral multiple and a holomorphic cohomology relation on a smaller disc
@@ -56,8 +56,8 @@ theorem exists_disc_period_classes
             n • integralFirstValue (⟨p, hp.continuous⟩ : C(M, B)) hpr a.val ha s ∧
           BaseMap.pullConstant (TopCat.ofHom (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)) ℤ 1 y =
             n • integralFirstValue (⟨p, hp.continuous⟩ : C(M, B)) hpr a.val ha t) ∧
-        τ • integralHolomorphicClass E (fibreTube hp.continuous W) 1 x =
-          integralHolomorphicClass E (fibreTube hp.continuous W) 1 y := by
+        τ • integralHolomorphicClass E (fiberTube hp.continuous W) 1 x =
+          integralHolomorphicClass E (fiberTube hp.continuous W) 1 y := by
   let : ProperSpace E := FiniteDimensional.proper ℂ E
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace E M
   let : ParacompactSpace ↥(Opens.comap (⟨p, hp.continuous⟩ : C(M, B)) U) :=
@@ -65,7 +65,7 @@ theorem exists_disc_period_classes
   obtain ⟨n, hn, x, y, hx, hy, he⟩ :=
     exists_integralPair_period_tube hp hpr hs e hd h b i hc hi hg τ hτ
   obtain ⟨T, hTU, hbT, hT⟩ := exists_tube_period hp b.property τ x y he
-  obtain ⟨W, hbW, hWT, hW⟩ := exists_plane_neighbourhood (T.isOpen.mem_nhds hbT)
+  obtain ⟨W, hbW, hWT, hW⟩ := exists_plane_neighborhood (T.isOpen.mem_nhds hbT)
   have hWU : W ≤ U := hWT.trans hTU
   let : ParacompactSpace ↥(Opens.comap (⟨p, hp.continuous⟩ : C(M, B)) W) :=
     DirectImage.paracompact_open _

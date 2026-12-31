@@ -30,7 +30,7 @@ attribute [local instance] push_leftExact push_additive enough has_ext
 include h
 
 variable (z : integralFirstSections p U)
-  (hG : ∀ b : U, Nonempty (fibreCohomology p b.val ℤ ≃+ (ℤ × ℤ)))
+  (hG : ∀ b : U, Nonempty (fiberCohomology p b.val ℤ ≃+ (ℤ × ℤ)))
   (hz : ∀ b : U, integralFirstValue p hp b.val b.property z ≠ 0)
 
 include hG hz

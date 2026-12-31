@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Cohomology.Connecting.ConnectingComparison
 
 /-!
-# Naturality on a fibre with a change of coefficients
+# Naturality on a fiber with a change of coefficients
 -/
 
 public section

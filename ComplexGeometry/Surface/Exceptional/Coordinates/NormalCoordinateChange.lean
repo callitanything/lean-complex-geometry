@@ -15,7 +15,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -26,10 +26,10 @@ open ProjectiveGrowth
 
 namespace Atlas
 
-variable (T : Atlas P) {p q r : ↥T.centres}
+variable (T : Atlas P) {p q r : ↥T.centers}
 
 theorem analytic_transition (hp : x ∈ closure (T.patch p)) (hq : x ∈ closure (T.patch q)) :
-    AnalyticAt ℂ (T.transition p q) (T.centre q x) :=
+    AnalyticAt ℂ (T.transition p q) (T.center q x) :=
   analyticAt_change_chart (T.regular q x hq).ambient (T.regular p x hp).ambient
 
 theorem analytic_change (C : IsEmbeddedRationalCurve E i) (hp : z ∈ T.affineCover.U p)
@@ -84,6 +84,6 @@ theorem project_move (hp : z ∈ T.affineCover.U p) (hq : z ∈ T.affineCover.U 
 
 end Atlas
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

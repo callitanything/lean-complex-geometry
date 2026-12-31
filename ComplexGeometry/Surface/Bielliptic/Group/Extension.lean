@@ -27,8 +27,8 @@ def displacement : deck (π ∘ d.project) →* Multiplicative (horizontalPeriod
     change ((g * f) • (0 : ℂ × ℂ)).1 = (g • (0 : ℂ × ℂ)).1 + (f • (0 : ℂ × ℂ)).1
     rw [mul_smul, h.fst_smul g, add_comm]))
 
-/-- The vertical translations by periods of the fibre. -/
-def vertical : Multiplicative d.fibre →* deck (π ∘ d.project) where
+/-- The vertical translations by periods of the fiber. -/
+def vertical : Multiplicative d.fiber →* deck (π ∘ d.project) where
   toFun w := ⟨Homeomorph.addLeft (0, w.toAdd.val), by
     funext x
     change (π ∘ d.project) ((0, w.toAdd.val) + x) = (π ∘ d.project) x
@@ -41,7 +41,7 @@ def vertical : Multiplicative d.fibre →* deck (π ∘ d.project) where
       (0, v.toAdd.val) + ((0, w.toAdd.val) + z)
     rw [← add_assoc, Prod.mk_add_mk (a₁ := (0 : ℂ)) (a₂ := (0 : ℂ)), zero_add]))
 
-theorem vertical_smul (w : Multiplicative d.fibre) (x : ℂ × ℂ) :
+theorem vertical_smul (w : Multiplicative d.fiber) (x : ℂ × ℂ) :
     h.vertical w • x = (0, w.toAdd.val) + x := rfl
 
 theorem vertical_injective : Injective h.vertical := by
@@ -67,7 +67,7 @@ theorem ker_displacement : h.displacement.ker = h.vertical.range := by
     have hpair : g • (0 : ℂ × ℂ) = (0, w) := Prod.ext hx rfl
     have hh : (π ∘ d.project) (0, w) = (π ∘ d.project) (0, 0) := by
       rw [← hpair]; exact deck.proj_smul g 0
-    have hw : w ∈ d.fibre := by simpa using (h.vertical_iff 0 w 0).mp hh
+    have hw : w ∈ d.fiber := by simpa using (h.vertical_iff 0 w 0).mp hh
     refine ⟨.ofAdd ⟨w, hw⟩, h.universal.isCancelSMul.right_cancel' _ _ 0 ?_⟩
     rw [h.vertical_smul, add_zero, hpair]
     rfl

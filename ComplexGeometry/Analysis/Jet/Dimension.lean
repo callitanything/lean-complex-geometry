@@ -19,7 +19,7 @@ variable {ι I V : Type*} [Fintype ι] [AddCommGroup V] [Module ℂ V]
   (m : MonomialOrder ι) (L : I → V →ₗ[ℂ] ((ι → ℂ) → ℂ))
   (ha : ∀ i s, AnalyticAt ℂ (L i s) 0) {N : ℕ}
 
-/-- At each centre, it is enough to retain one coefficient for each
+/-- At each center, it is enough to retain one coefficient for each
 initial exponent attained there. -/
 theorem coefficients_injective
     (h : ∀ s, (∀ i, ∀ n ≤ N, jet (L i s) n = 0) → s = 0) :

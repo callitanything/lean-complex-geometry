@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceLineImage
 
 /-!
-# Openness of vanishing on the full fibres of a surface map
+# Openness of vanishing on the full fibers of a surface map
 -/
 
 @[expose] public noncomputable section
@@ -20,7 +20,7 @@ variable {E X B : Type} {ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (K : LineCocycle E X ι)
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
-  (hc : ∀ b, Dense {x | (fibreDivisorSection hp b).val x ≠ 0})
+  (hc : ∀ b, Dense {x | (fiberDivisorSection hp b).val x ≠ 0})
   (hpr : IsProperMap p) (d : Module.finrank ℂ E = 2)
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] in
@@ -33,14 +33,14 @@ theorem subsingleton_moduleStalk_of_isZero {A : SheafOfModules.{0} (holomorphicS
 
 include hc hpr d
 
-theorem isOpen_subsingleton_surfaceFibreLine (q : ℕ) (hq : 0 < q) :
-    IsOpen {b | Subsingleton (moduleCohomology (divisorModule (fibreDivisorSection hp b) K) q)} := by
+theorem isOpen_subsingleton_surfaceFiberLine (q : ℕ) (hq : 0 < q) :
+    IsOpen {b | Subsingleton (moduleCohomology (divisorModule (fiberDivisorSection hp b) K) q)} := by
   simp_rw [← fun b ↦ subsingleton_lineImageStalk_surface_iff hp b K (hc b) hpr d q hq]
   exact isOpen_subsingleton_moduleStalk (K.isCoherent.higherDirectImage hp hpr q).isFiniteType
 
 theorem isZero_lineImage_surface_iff (q : ℕ) (hq : 0 < q) :
     IsZero (higherDirectImage hp K.moduleSheaf q) ↔
-      ∀ b, Subsingleton (moduleCohomology (divisorModule (fibreDivisorSection hp b) K) q) := by
+      ∀ b, Subsingleton (moduleCohomology (divisorModule (fiberDivisorSection hp b) K) q) := by
   simp_rw [← fun b ↦ subsingleton_lineImageStalk_surface_iff hp b K (hc b) hpr d q hq]
   exact ⟨subsingleton_moduleStalk_of_isZero, isZero_of_subsingleton_moduleStalk⟩
 

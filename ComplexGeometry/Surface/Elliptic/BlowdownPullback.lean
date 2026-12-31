@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.RegularFibre
+public import ComplexGeometry.Surface.Elliptic.RegularFiber
 public import ComplexGeometry.Surface.MinimalModel.Cohomology
 public import ComplexGeometry.Divisor.Structure.DivisorEuler
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
 # Elliptic fibrations pulled back along point blowdowns
@@ -25,10 +25,10 @@ variable {E X Y B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   [CompactSpace X] [PreconnectedSpace X]
   {n : ℕ} {π : X → Y} {p : Y → B}
 
-theorem IsBlowdownSequence.arithmeticGenus_fibre_eq (hπ : IsBlowdownSequence E n π)
+theorem IsBlowdownSequence.arithmeticGenus_fiber_eq (hπ : IsBlowdownSequence E n π)
     (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B) (hb : ∃ y, p y ≠ b) :
-    arithmeticGenus (fibreDivisorSection (hp.comp hπ.holomorphic) b) =
-      arithmeticGenus (fibreDivisorSection hp b) := by
+    arithmeticGenus (fiberDivisorSection (hp.comp hπ.holomorphic) b) =
+      arithmeticGenus (fiberDivisorSection hp b) := by
   have := hπ.surjective.compactSpace hπ.holomorphic.continuous
   have : PreconnectedSpace Y := preconnectedSpace_iff_univ.mpr
     (hπ.surjective.range_eq ▸ isPreconnected_range hπ.holomorphic.continuous)
@@ -36,13 +36,13 @@ theorem IsBlowdownSequence.arithmeticGenus_fibre_eq (hπ : IsBlowdownSequence E 
     obtain ⟨y,hy⟩ := hb
     obtain ⟨x,rfl⟩ := hπ.surjective y
     exact ⟨x,hy⟩
-  rw [arithmeticGenus_eq (dense_fibreDivisorSection _ b hx),
-    arithmeticGenus_eq (dense_fibreDivisorSection hp b hb), hπ.structureEulerChar_eq]
+  rw [arithmeticGenus_eq (dense_fiberDivisorSection _ b hx),
+    arithmeticGenus_eq (dense_fiberDivisorSection hp b hb), hπ.structureEulerChar_eq]
   exact congrArg (_ + ·) (hπ.holomorphicEulerChar_eq
     (((CurveDivisor.line (CurveDivisor.point b)).pullback hp).power (-1)))
 
-/-- The fibres over the images of blow-up centres need not be regular.
-One connected regular fibre away from these images suffices. -/
+/-- The fibers over the images of blow-up centers need not be regular.
+One connected regular fiber away from these images suffices. -/
 theorem IsEllipticFibration.comp_blowdownSequence [PreconnectedSpace B] (h : IsEllipticFibration E p)
     (hπ : IsBlowdownSequence E n π) : IsEllipticFibration E (p ∘ π) := by
   have := h.nonempty
@@ -61,13 +61,13 @@ theorem IsEllipticFibration.comp_blowdownSequence [PreconnectedSpace B] (h : IsE
   have hc : IsConnected ((p ∘ π) ⁻¹' {b}) := he.symm ▸
     (h.connected b).image σ (hσ.contMDiffOn.continuousOn.mono hs)
   obtain ⟨e,_⟩ := h.regular_genus
-  apply IsEllipticFibration.of_regularFibre hp hpr e b hd hc
+  apply IsEllipticFibration.of_regularFiber hp hpr e b hd hc
   obtain ⟨c,hc'⟩ := exists_ne b
   obtain ⟨y,rfl⟩ := h.surjective c
   have : PreconnectedSpace Y := preconnectedSpace_iff_univ.mpr
     (hπ.surjective.range_eq ▸ isPreconnected_range hπ.holomorphic.continuous)
-  have hg := (hπ.arithmeticGenus_fibre_eq h.holomorphic b ⟨y,hc'⟩).trans (h.arithmeticGenus_eq_one b)
-  rw [arithmeticGenus_fibre_of_one_regularFibre hp b hpr e b hd hc] at hg
+  have hg := (hπ.arithmeticGenus_fiber_eq h.holomorphic b ⟨y,hc'⟩).trans (h.arithmeticGenus_eq_one b)
+  rw [arithmeticGenus_fiber_of_one_regularFiber hp b hpr e b hd hc] at hg
   exact_mod_cast hg
 
 end ComplexGeometry

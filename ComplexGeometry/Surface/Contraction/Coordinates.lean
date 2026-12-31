@@ -6,7 +6,7 @@ public import ComplexGeometry.Surface.Contraction.CurveContraction
 # Coordinates at the image of the exceptional curve
 
 Both maps descend through proper projections. Their formulas are independent
-of the choice of a representative, even above the centre.
+of the choice of a representative, even above the center.
 -/
 
 @[expose] public noncomputable section
@@ -39,7 +39,7 @@ theorem symm_curve (x : RiemannSphere) : D.localMap.symm (i x) = exceptional e (
   rw [← D.agrees]
   exact D.localMap.left_inv (D.source x)
 
-@[simp] theorem coordinate_centre : D.coordinate D.centre = 0 := by
+@[simp] theorem coordinate_center : D.coordinate D.center = 0 := by
   change (D.localMap.symm (i infinity)).base = 0
   rw [D.symm_curve]
   rfl
@@ -48,7 +48,7 @@ theorem coordinate_project (x : X) :
     D.coordinate (D.project x) = (D.localMap.symm x).base := by
   by_cases hx : x ∈ range i
   · obtain ⟨z,rfl⟩ := hx
-    rw [D.project_curve,D.coordinate_centre,D.symm_curve]
+    rw [D.project_curve,D.coordinate_center,D.symm_curve]
     rfl
   · rw [coordinate,D.rep_project hx]
 
@@ -61,7 +61,7 @@ theorem rep_project_mem (x : X) :
   · rw [D.rep_project hx]
 
 theorem project_localMap_zero {p : PointBlowup e (0 : E)} (hp : p.base = 0) :
-    D.project (D.localMap p) = D.centre := by
+    D.project (D.localMap p) = D.center := by
   obtain ⟨z,rfl⟩ : p ∈ range (exceptional e (0 : E)) := by
     rw [range_exceptional]
     exact hp
@@ -72,7 +72,7 @@ theorem source_zero {p : PointBlowup e (0 : E)} (hp : p.base = 0) :
   rw [← PointReplacement.exceptional_direction hp]
   exact D.source _
 
-@[simp] theorem param_zero : D.param 0 = D.centre := D.project_localMap_zero rfl
+@[simp] theorem param_zero : D.param 0 = D.center := D.project_localMap_zero rfl
 
 theorem param_base (p : PointBlowup e (0 : E)) : D.param p.base = D.project (D.localMap p) := by
   by_cases hp : p.base = 0

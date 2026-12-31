@@ -28,7 +28,7 @@ include f ha
 
 theorem existsUnique_descend_of_pointBlowdown (hπ : IsPointBlowdown E π) :
     ∃! q : Y → B, IsEllipticFibration E q ∧ q ∘ π = p :=
-  f.existsUnique_descend_of_fibres ha hπ.isModificationOffFinite fun _ _ h ↦
+  f.existsUnique_descend_of_fibers ha hπ.isModificationOffFinite fun _ _ h ↦
     f.eq_of_pointBlowdown ha hπ h
 
 /-- The bottom curve is fixed throughout the sequence, including the
@@ -39,7 +39,7 @@ theorem existsUnique_descend_of_blowdownSequence {n : ℕ} (hπ : IsBlowdownSequ
   induction hπ with
   | equiv φ =>
     intro hK hC p f ha
-    exact f.existsUnique_descend_of_fibres ha (.of_equiv φ) fun x y h ↦
+    exact f.existsUnique_descend_of_fibers ha (.of_equiv φ) fun x y h ↦
       congrArg _ (φ.injective h)
   | step hρ hσ ih =>
     intro hK hC p f ha

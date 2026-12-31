@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactFlasqueConnecting
-public import ComplexGeometry.Sheaf.Fibre.DirectImage.FibreGermLift
+public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermLift
 public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
 
 /-!
@@ -38,7 +38,7 @@ theorem exists_tube_lift (hf : TopCat.Sheaf.IsFlasque T.X₂)
         (top_le_tube p (Trace.incl (X := TopCat.of X) (p ⁻¹' {b})) (b := b) (fun x ↦ x.property) hv) s = y := by
   have hcompact : IsCompact (p ⁻¹' {b}) := hp.isCompact_preimage isCompact_singleton
   obtain ⟨W, hW, t, ht⟩ := exists_alongConnecting_of_flasque hcompact hT hf y
-  obtain ⟨V, hv, e, hV⟩ := exists_fibreTube_le p.continuous hp.isClosedMap hW hb
+  obtain ⟨V, hv, e, hV⟩ := exists_fiberTube_le p.continuous hp.isClosedMap hW hb
   refine ⟨V, e, hv, res _ hV t, ?_⟩
   have he := alongConnecting_res (Trace.incl (X := TopCat.of X) (p ⁻¹' {b})) hT
     (top_le_tube p (Trace.incl (X := TopCat.of X) (p ⁻¹' {b})) (fun x ↦ x.property) hv) hV t

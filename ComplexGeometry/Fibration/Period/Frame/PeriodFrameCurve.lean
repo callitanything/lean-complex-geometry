@@ -41,7 +41,7 @@ variable [CompactSpace B] [PreconnectedSpace B] (hsurj : Surjective p)
 include e hd hc hsurj hu
 
 /-- The regular open may omit further points as long as the complement is
-closed and discrete. Only one fibre needs a Betti number calculation. -/
+closed and discrete. Only one fiber needs a Betti number calculation. -/
 theorem exists_constantPeriodFrame_curve (a : U)
     (ha : bettiNumber ↥(p ⁻¹' {a.val}) 1 = 2)
     {z : integralFirstSections (⟨p, hp.continuous⟩ : C(X, B)) U}

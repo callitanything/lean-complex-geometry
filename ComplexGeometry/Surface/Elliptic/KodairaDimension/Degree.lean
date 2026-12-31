@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFibreDenominator
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
 public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
 
 /-!
@@ -27,16 +27,16 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 /-- The rational degree in the canonical bundle formula, computed
 entirely from the fibration. -/
 def ellipticDegree : ℚ :=
-  rationalDegree (multipleFibreCorrection hp hs)
+  rationalDegree (multipleFiberCorrection hp hs)
     (2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X)
 
 omit [ConnectedSpace B] [T2Space X] in
 theorem ellipticDegree_eq_sum :
     ellipticDegree hp hs =
       2 * (curveGenus B : ℚ) - 2 + (structureEulerChar E X : ℚ) +
-        ∑ b ∈ (finite_multipleFibreValues hp hs).toFinset,
-          (1 - (fibreMultiplicity hp hs b : ℚ)⁻¹) := by
-  rw [ellipticDegree,rationalDegree_multipleFibreCorrection]
+        ∑ b ∈ (finite_multipleFiberValues hp hs).toFinset,
+          (1 - (fiberMultiplicity hp hs b : ℚ)⁻¹) := by
+  rw [ellipticDegree,rationalDegree_multipleFiberCorrection]
   push_cast
   rfl
 
@@ -45,7 +45,7 @@ relative minimality or restrictions on its presentation. -/
 theorem ellipticDegree_eq_of_firstImage {κ : Type*} {R : LineCocycle ℂ B κ}
     (ρ : R.moduleSheaf ≅ holomorphicFirstDirectImage hp)
     (hc : ∀ b, IsConnected (p ⁻¹' {b})) (d : finrank ℂ E = 2) :
-    ellipticDegree hp hs = rationalDegree (multipleFibreCorrection hp hs)
+    ellipticDegree hp hs = rationalDegree (multipleFiberCorrection hp hs)
       (R.homLine (canonicalLine ℂ B)).degree := by
   rw [degree_firstImage_hom_canonicalLine hp hp.continuous.isProperMap hc d ρ]
   rfl

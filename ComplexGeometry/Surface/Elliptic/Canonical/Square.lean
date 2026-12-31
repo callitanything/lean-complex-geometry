@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Elliptic.Canonical.PowerPullback
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.Surface.Fibration.Intersection.FibreNumericalClass
+public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 
 /-!
 # Vanishing of the canonical square on a relatively minimal elliptic surface
@@ -30,8 +30,8 @@ theorem intersectionNumber_pullback_eq_zero {ι κ : Type*}
     (A.pullback f.holomorphic).intersectionNumber f.dimension (K.pullback f.holomorphic) = 0 := by
   obtain ⟨_,_,_⟩ := f.base_properties
   let b := Classical.choice f.nonempty
-  have D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
-  have h := D.degree_fibre_zero f.holomorphic b f.dimension K
+  have D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
+  have h := D.degree_fiber_zero f.holomorphic b f.dimension K
   rw [D.degree_eq_intersectionNumber,intersectionNumber_comm,intersectionNumber] at h
   rw [intersectionNumber,eulerClass_pullback_of_degree f.holomorphic b A,map_zsmul,
     LinearMap.smul_apply,h,smul_zero]

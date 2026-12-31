@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
-public import ComplexGeometry.Surface.Ruled.Rational.FibreNumbers
+public import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
 public import ComplexGeometry.Surface.Classification.Table.Negative
 
 /-!
@@ -26,7 +26,7 @@ theorem IsRuledSurface.canonical_rationalFirstChern_ne_zero {g : ℕ}
   obtain ⟨hX,B,_,_,_,_,_,_,_,p,_,hp⟩ := h
   obtain ⟨b⟩ := (inferInstance : Nonempty B)
   intro hz
-  have hk := (hp.sphere_fibre_numbers hX.dimension b).2.2.2
+  have hk := (hp.sphere_fiber_numbers hX.dimension b).2.2.2
   rw [LineCocycle.intersectionNumber_eq_zero_of_rationalFirstChern_eq_zero _ hz] at hk
   norm_num at hk
 

@@ -12,7 +12,7 @@ public import ComplexGeometry.Manifold.Flow.Period.PeriodIsolation
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsEntireFibreFlow
+namespace ComplexGeometry.IsEntireFiberFlow
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X]
@@ -23,7 +23,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → B} {V : X → E} {U : Set B} {F : ℂ → X → X} {b : B}
   {σ : B → X} {t : ℂ}
   (e : E ≃ₗ[ℂ] ℂ × D) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,D) ∞ p)
-  (hF : IsEntireFibreFlow p V U F) (ho : IsOpen U) (hb : b ∈ U)
+  (hF : IsEntireFiberFlow p V U F) (ho : IsOpen U) (hb : b ∈ U)
   (hd : ∀ y, p y ∈ U → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,D) p y))
   (hn : ∀ y, p y ∈ U → V y ≠ 0)
   (hc : ∀ c ∈ U, IsPreconnected (p ⁻¹' {c}))
@@ -52,11 +52,11 @@ theorem exists_local_periodPair [T2Space X] (hpr : IsProperMap p) (hs : b ∈ ra
       LinearIndependent ℝ ![u c,v c] ∧ timePeriods p F c = Submodule.span ℤ {u c,v c} := by
   let : CompactSpace ↥(p ⁻¹' {b}) :=
     isCompact_iff_compactSpace.mp (hpr.isCompact_preimage isCompact_singleton)
-  let A := regularFibreAtlas e hp b (fun y hy ↦ hd y (hy ▸ hb))
+  let A := regularFiberAtlas e hp b (fun y hy ↦ hd y (hy ▸ hb))
   obtain ⟨x,hx⟩ := hs
   obtain ⟨_,_⟩ := hF.timePeriods_lattice hb A (fun y hy ↦ hn y (hy ▸ hb)) (hc b hb) hx
   obtain ⟨P,hP⟩ := exists_periodPair (timePeriods p F b)
   obtain ⟨u,v,_,_,huv⟩ := hF.continue_periodPair e hp ho hb hd hn hc ⟨x,hx⟩ hP.symm
   exact ⟨u,v,huv⟩
 
-end ComplexGeometry.IsEntireFibreFlow
+end ComplexGeometry.IsEntireFiberFlow

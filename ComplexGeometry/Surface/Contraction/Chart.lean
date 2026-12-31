@@ -38,8 +38,8 @@ theorem coordinate_param {v : E} (hv : lift e (0 : E) v ∈ D.localMap.source) :
   rfl
 
 theorem coordinate_eq_zero {y : D.Space} (hy : D.rep y ∈ D.localMap.target) :
-    D.coordinate y = 0 ↔ y = D.centre := by
-  refine ⟨fun h ↦ ?_,fun h ↦ h ▸ D.coordinate_centre⟩
+    D.coordinate y = 0 ↔ y = D.center := by
+  refine ⟨fun h ↦ ?_,fun h ↦ h ▸ D.coordinate_center⟩
   rw [← D.param_coordinate hy,h,D.param_zero]
 
 variable [T2Space X]
@@ -65,7 +65,7 @@ theorem continuousAt_param {v : E} (hv : lift e (0 : E) v ∈ D.localMap.source)
     (D.localMap.contMDiffOn.continuousOn.continuousAt
       (D.localMap.open_source.mem_nhds ((D.lift_base_mem p).mp hv)))
 
-def centreChart : OpenPartialHomeomorph D.Space E where
+def centerChart : OpenPartialHomeomorph D.Space E where
   toFun := D.coordinate
   invFun := D.param
   source := D.rep ⁻¹' D.localMap.target
@@ -86,9 +86,9 @@ def centreChart : OpenPartialHomeomorph D.Space E where
   continuousOn_toFun := fun _ h ↦ (D.continuousAt_coordinate h).continuousWithinAt
   continuousOn_invFun := fun _ h ↦ (D.continuousAt_param h).continuousWithinAt
 
-theorem centre_mem : D.centre ∈ D.centreChart.source := D.target infinity
+theorem center_mem : D.center ∈ D.centerChart.source := D.target infinity
 
-theorem project_mem {x : X} : D.project x ∈ D.centreChart.source ↔ x ∈ D.localMap.target :=
+theorem project_mem {x : X} : D.project x ∈ D.centerChart.source ↔ x ∈ D.localMap.target :=
   D.rep_project_mem x
 
 end Contraction

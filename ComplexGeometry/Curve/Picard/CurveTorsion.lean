@@ -32,7 +32,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
-  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp u b (q b))
+  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp u b (q b))
   {ν : Type*} (A : LineCocycle ℂ B ν)
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   [CompactSpace B]
@@ -59,7 +59,7 @@ theorem isTorsion_clearedLine_of_canonical (ht : (canonicalLine E M).IsTorsion) 
 theorem isTorsion_canonical_iff_clearedLine [ConnectedSpace M] :
     (canonicalLine E M).IsTorsion ↔
       (clearedLine A (ratioDivisor ho hpr.isClosedMap hs h)).IsTorsion ∧
-        ∀ b, HasProportionalFibreAt hp u b (q b) := by
+        ∀ b, HasProportionalFiberAt hp u b (q b) := by
   constructor
   · intro ht
     exact ⟨isTorsion_clearedLine_of_canonical e hp ho hs hpr hconn h A hK ht,

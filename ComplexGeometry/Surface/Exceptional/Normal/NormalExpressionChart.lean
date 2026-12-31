@@ -15,7 +15,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -26,7 +26,7 @@ open ProjectiveGrowth
 
 namespace Atlas.Arcs
 
-variable {T : Atlas P} {p q r : ↥T.centres} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
+variable {T : Atlas P} {p q r : ↥T.centers} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
 
 open PointBlowup
 
@@ -68,13 +68,13 @@ theorem agree (hy : y ∈ tube e ρ) (hp : y.direction ∈ T.patch p) (hq : y.di
     rw [S.expression_finite e p hx,S.expression_finite e q hx]
     exact h.overlap_output (p := p) (q := q) hp hq (small_finite e hx hy)
   | infty =>
-    have he : p = q := Subtype.ext ((T.centre_infinity hp).trans (T.centre_infinity hq).symm)
+    have he : p = q := Subtype.ext ((T.center_infinity hp).trans (T.center_infinity hq).symm)
     rw [he]
 
 end Radius
 
 end Atlas.Arcs
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

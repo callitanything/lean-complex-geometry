@@ -26,20 +26,20 @@ variable {X E B : Type} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace
 
 variable [T1Space B] [IsManifold 𝓘(ℂ) ∞ B]
   (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (U : Opens B)
-  [T1Space X] (hb : b ∈ U) {D : Set (fibreTube hp.continuous U)}
+  [T1Space X] (hb : b ∈ U) {D : Set (fiberTube hp.continuous U)}
   (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D)
   (H : HorizontalBox E p b x)
 
 variable {κ ν : Type*} {K : LineCocycle E X κ} {t : K.sections}
-  {N : LineCocycle E (fibreTube hp.continuous U) ν}
-  (φ : (K.pullback (contMDiff_subtypeVal (U := fibreTube hp.continuous U))).Iso N)
+  {N : LineCocycle E (fiberTube hp.continuous U) ν}
+  (φ : (K.pullback (contMDiff_subtypeVal (U := fiberTube hp.continuous U))).Iso N)
 
 include hb in
 theorem HorizontalBox.exists_order_lt_of_axis
     (hs : H.discOn hp.continuous U (H.chart x).1 ⊆ D)
     (ht : ∀ c : ℂ → X, c 0 = x → IsTransverseArc E (p ⁻¹' {b}) c →
         K.orderAlong t c < ((CurveDivisor.line (CurveDivisor.point b)).pullback hp).orderAlong
-          (fibreDivisorSection hp b) c) :
+          (fiberDivisorSection hp b) c) :
     letI := hD.smooth.embeddedAtlas.chartedSpace
     let j := hD.smooth.embeddedAtlas.contMDiff_val
     ∃ y : D, y.val.val = x ∧
@@ -51,11 +51,11 @@ theorem HorizontalBox.exists_order_lt_of_axis
   obtain ⟨c,hc,he⟩ := H.exists_axis_lift hp.continuous hb hD.smooth.embeddedAtlas hs
   have he₀ : (c 0).val.val = x := he.eq_of_nhds.trans H.axis_zero
   have hf : p (c 0).val.val = b := by
-    rw [he₀,← H.point_centre]
-    exact H.point_fibre H.centre_mem
+    rw [he₀,← H.point_center]
+    exact H.point_fiber H.center_mem
   refine ⟨c 0,he₀,vanishingOrder_lt_of_lift hp U hD.smooth.embeddedAtlas.contMDiff_val hb
     (hD.finite_preimage _) φ hc hf ?_⟩
-  rw [orderAlong_congr t he,orderAlong_congr (fibreDivisorSection hp b) he]
+  rw [orderAlong_congr t he,orderAlong_congr (fiberDivisorSection hp b) he]
   exact ht H.axis H.axis_zero H.axis_transverse
 
 end ComplexGeometry

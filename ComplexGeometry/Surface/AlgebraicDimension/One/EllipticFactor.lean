@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.RegularFibre
+public import ComplexGeometry.Surface.Elliptic.RegularFiber
 public import ComplexGeometry.Fibration.Stein.Factorization
-public import ComplexGeometry.Surface.AlgebraicDimension.One.FibreGenus
+public import ComplexGeometry.Surface.AlgebraicDimension.One.FiberGenus
 public import ComplexGeometry.Surface.AlgebraicDimension.One.FibrationComparison
 
 /-!
@@ -32,7 +32,7 @@ theorem isEllipticFibration_of_algebraicDimension_le_one
     IsEllipticFibration E p := by
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
   exact ⟨hp,hp.continuous.isProperMap,inferInstance,hc,e,
-    fun b ↦ genus_regularFibre_eq_one_of_algebraicDimension_le_one hp b ha hc e⟩
+    fun b ↦ genus_regularFiber_eq_one_of_algebraicDimension_le_one hp b ha hc e⟩
 
 omit [CompactSpace B] in
 include d ha in

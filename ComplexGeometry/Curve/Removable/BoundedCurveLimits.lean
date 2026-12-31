@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Removable.BoundedPuncture
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Filling bounded isolated singularities by punctured limits on a curve

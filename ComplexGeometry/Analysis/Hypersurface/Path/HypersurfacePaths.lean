@@ -97,7 +97,7 @@ private theorem vanishing_paths_induction (d : ℕ) :
     rwa [he, hey] at hxy
 
 /-- Near a point of a complex vector space, each point can be reached
-inside any prescribed neighbourhood by a path on which the same tests
+inside any prescribed neighborhood by a path on which the same tests
 vanish as at its endpoint, except possibly at the initial parameter. -/
 theorem hasVanishingPathsAt {G : ι → E → ℂ} {x : E} (hG : ∀ i, AnalyticAt ℂ (G i) x) :
     HasVanishingPathsAt G x := vanishing_paths_induction _ le_rfl hG

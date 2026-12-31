@@ -16,7 +16,7 @@ namespace ComplexGeometry
 variable {f g : ℂ → ℂ} {x : ℂ}
 
 /-- A germ with a zero of finite order cannot satisfy $f'^2=f^2 g$
-with $g$ continuous at the centre. -/
+with $g$ continuous at the center. -/
 theorem ne_zero_of_deriv_sq_eq_mul (ha : AnalyticAt ℂ f x)
     (hn : analyticOrderAt f x ≠ ⊤) (hg : ContinuousAt g x)
     (he : ∀ᶠ z in 𝓝 x, deriv f z ^ 2 = f z ^ 2 * g z) : f x ≠ 0 := by

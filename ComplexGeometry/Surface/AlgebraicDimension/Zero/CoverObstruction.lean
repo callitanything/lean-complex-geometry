@@ -59,7 +59,7 @@ theorem exists_cover_of_torsion_not_torus
     exists_triple_cover_of_trivial_canonical d haY ho (hb.trans_le hbY) hz
   let : T2Space Z := hZ.hausdorff
   have hc' (x : X) : Nat.card {z : Z // (p ∘ q) z = x} = canonicalOrder E X * 3 :=
-    card_fibre_comp_of_positive ht (by decide : 0 < 3) (hcard x) (fun y _ ↦ h3 y)
+    card_fiber_comp_of_positive ht (by decide : 0 < 3) (hcard x) (fun y _ ↦ h3 y)
   have hloc : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ (p ∘ q) :=
     fun z ↦ (hq z).comp _ _ (hp (q z))
   have hcov := isCoveringMap_of_constant_card hloc.isLocalHomeomorph

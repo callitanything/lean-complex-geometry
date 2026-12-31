@@ -4,7 +4,7 @@ public import ComplexGeometry.Topology.Covering.Components.VerticalPathCriterion
 public import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
 
 /-!
-# Path connectedness of the fibre of a lift to a covering
+# Path connectedness of the fiber of a lift to a covering
 -/
 
 @[expose] public noncomputable section
@@ -19,7 +19,7 @@ variable {X Y B : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSp
 
 /-- The reverse inclusion to the usual lifting criterion gives
 connectedness upstairs when the composite has local products. -/
-theorem isPathConnected_fibre_of_covering_lift (r : C(X,Y)) (q : C(Y,B))
+theorem isPathConnected_fiber_of_covering_lift (r : C(X,Y)) (q : C(Y,B))
     (hq : IsCoveringMap q) (hp : HasLocalProducts (q.comp r)) (x : X)
     (hl : (FundamentalGroup.map q (r x)).range ≤
       (FundamentalGroup.map (q.comp r) x).range) :
@@ -40,7 +40,7 @@ theorem isPathConnected_fibre_of_covering_lift (r : C(X,Y)) (q : C(Y,B))
       (show q (r (ω j)) = q (r x) from hω j).symm) t 0
   exact heq.trans (congrArg r ω.source)
 
-theorem HasLocalProducts.exists_lift_with_pathConnected_fibre [LocallyPathConnectedSpace X]
+theorem HasLocalProducts.exists_lift_with_pathConnected_fiber [LocallyPathConnectedSpace X]
     {p : C(X,B)} (hp : HasLocalProducts p)
     {q : Y → B} (hq : IsCoveringMap q) {x : X} {y : Y} (he : q y = p x)
     (hl : (FundamentalGroup.map p x).range =
@@ -51,7 +51,7 @@ theorem HasLocalProducts.exists_lift_with_pathConnected_fibre [LocallyPathConnec
   let Q : C(Y,B) := ⟨q,hq.continuous⟩
   have heq : p = Q.comp r := ContinuousMap.ext (congrFun hh.symm)
   subst p y
-  refine isPathConnected_fibre_of_covering_lift r Q hq hp x ?_
+  refine isPathConnected_fiber_of_covering_lift r Q hq hp x ?_
   rw [hl]
   intro g hg
   obtain ⟨a,rfl⟩ := hg

@@ -6,7 +6,7 @@ public import Mathlib.Topology.DiscreteSubset
 /-!
 # Regular values near any point of a curve
 
-The codiscrete filter tests a property on a punctured neighbourhood
+The codiscrete filter tests a property on a punctured neighborhood
 of every point. Closedness of the map suffices here.
 -/
 

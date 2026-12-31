@@ -22,7 +22,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   (e : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)
   [FiniteDimensional ℂ E] [T2Space X] {u : E ≃L[ℂ] ℂ × ℂ}
-  (D : PencilResolution u (pencilCentre e) (coordinate e 1) (coordinate e 2))
+  (D : PencilResolution u (pencilCenter e) (coordinate e 1) (coordinate e 2))
 
 omit [FiniteDimensional ℂ E] [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X] in
 theorem differential_affine_snd_ne (i : Fin 3) {x : X} (hx : e x ∈ (affine i).source) :
@@ -39,7 +39,7 @@ theorem differential_affine_snd_ne (i : Fin 3) {x : X} (hx : e x ∈ (affine i).
   exact zero_ne_one ((DFunLike.congr_fun h v).symm.trans he)
 
 omit [FiniteDimensional ℂ E] [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X] in
-theorem coordinate_bracket_ne {x : X} (hx : x ≠ pencilCentre e) :
+theorem coordinate_bracket_ne {x : X} (hx : x ≠ pencilCenter e) :
     sectionBracket (coordinate e 1) (coordinate e 2) x ≠ 0 := by
   by_cases h : (coordinate e 1).val x ≠ 0
   · rw [Ne,sectionBracket_zero_iff _ _ h,show
@@ -54,7 +54,7 @@ theorem coordinate_bracket_ne {x : X} (hx : x ≠ pencilCentre e) :
   exact differential_affine_snd_ne e 2 ((coordinate_ne_zero_iff e _ x).mp h')
 
 /-- Regularity includes the exceptional divisor. -/
-theorem submersion_coordinate_pencil (y : PointBlowup u (pencilCentre e)) :
+theorem submersion_coordinate_pencil (y : PointBlowup u (pencilCenter e)) :
     Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) D.projection y) := by
   change Surjective (modelDifferential E ℂ D.projection y)
   rw [LinearMap.surjective_iff_ne_zero]

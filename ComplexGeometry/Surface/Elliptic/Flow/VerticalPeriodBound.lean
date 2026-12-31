@@ -27,9 +27,9 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [T2Space X]
 
-/-- Above an entire neighbourhood of any value, every nonzero return
-time on a regular fibre is uniformly separated from zero. The central
-fibre can have arbitrary component multiplicities. -/
+/-- Above an entire neighborhood of any value, every nonzero return
+time on a regular fiber is uniformly separated from zero. The central
+fiber can have arbitrary component multiplicities. -/
 theorem exists_vertical_period_bound {i : κ} {b : B} (hi : b ∈ R.domain i) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ c in 𝓝 b,
       (∀ y, p y = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p y)) →

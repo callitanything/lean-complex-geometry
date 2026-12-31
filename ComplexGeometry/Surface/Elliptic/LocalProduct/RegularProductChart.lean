@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.OrbitProductNeighbourhood
+public import ComplexGeometry.Surface.Elliptic.LocalProduct.OrbitProductNeighborhood
 public import ComplexGeometry.Surface.Elliptic.LocalProduct.PeriodHomothety
 
 /-!

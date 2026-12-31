@@ -5,7 +5,7 @@ public import ComplexGeometry.Topology.Cohomology.Rational.CancelRationalPullbac
 public import ComplexGeometry.Fibration.PuncturedDisc.RegularDiscCover
 
 /-!
-# Detecting the pullback of a map on a disc tube by a regular fibre
+# Detecting the pullback of a map on a disc tube by a regular fiber
 -/
 
 public section
@@ -40,11 +40,11 @@ attribute [local instance] push_leftExact push_additive enough has_ext
 
 include hs hc h
 
-theorem bijective_rationalPullback_of_regularFibre
+theorem bijective_rationalPullback_of_regularFiber
     {W : Opens B} (e : ↥W ≃ₜ ℂ) (b : W)
     (hd : ∀ z, p z ∈ W → p z ≠ b.val → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z))
     (hi : IsIrreducibleAnalyticSubset E (p ⁻¹' {b.val}))
-    {Y : Type} [TopologicalSpace Y] (f : C(↥(fibreTube hp.continuous W), Y))
+    {Y : Type} [TopologicalSpace Y] (f : C(↥(fiberTube hp.continuous W), Y))
     (hf : ∀ a : W, a.val ∈ regularValueOpen d hp hpr →
       Bijective (RationalCohomology.pullback
         (f.comp (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)) 1)) :

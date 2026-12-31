@@ -33,7 +33,7 @@ variable {ι : Type*} (H : HolomorphicModule.FrameCover (holomorphicFirstDirectI
 
 include H in
 
-/-- A given class with nonzero restriction to each reduced fibre furnishes
+/-- A given class with nonzero restriction to each reduced fiber furnishes
 a frame as soon as the direct image is locally free of rank one. -/
 theorem isFrame_edge_of_restriction_ne_zero (β : holomorphicCohomology E X 1)
     (hv : ∀ b : B, holomorphicRestriction E (p ⁻¹' {b}) 1 β ≠ 0) :

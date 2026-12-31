@@ -26,7 +26,7 @@ variable {E F ι κ : Type*} {M B : Type}
 variable (f : A.moduleSheaf ⟶ (holomorphicPushforward hp).obj K.moduleSheaf)
 
 def directApp (U : Opens B) (s : A.sectionsOn U) :
-    K.sectionsOn (fibreTube hp.continuous U) :=
+    K.sectionsOn (fiberTube hp.continuous U) :=
   f.val.app (op U) s
 
 theorem directApp_smul (U : Opens B) (g : HolomorphicFunction F U) (s : A.sectionsOn U) :
@@ -38,7 +38,7 @@ theorem directApp_smul (U : Opens B) (g : HolomorphicFunction F U) (s : A.sectio
   exact he
 
 theorem restrict_directApp {U V : Opens B} (i : U ≤ V) (s : A.sectionsOn V) :
-    K.restrictSections (show fibreTube hp.continuous U ≤ fibreTube hp.continuous V
+    K.restrictSections (show fiberTube hp.continuous U ≤ fiberTube hp.continuous V
       from fun _ h ↦ i h) (directApp hp f V s) =
       directApp hp f U (A.restrictSections i s) := by
   have he := ConcreteCategory.congr_hom (f.val.naturality (homOfLE i).op) s
@@ -56,7 +56,7 @@ theorem bijective_directApp_of_iso (e : A.moduleSheaf ≅ (holomorphicPushforwar
       e.inv.val.app (op U) (e.hom.val.app (op U) s) = s := by
     have hh := congrArg (fun f : A.moduleSheaf ⟶ A.moduleSheaf ↦ f.val.app (op U) s) e.hom_inv_id
     exact hh
-  have hright (s : K.sectionsOn (fibreTube hp.continuous U)) :
+  have hright (s : K.sectionsOn (fiberTube hp.continuous U)) :
       e.hom.val.app (op U) (e.inv.val.app (op U) s) = s := by
     have hh := congrArg (fun f : (holomorphicPushforward hp).obj K.moduleSheaf ⟶
       (holomorphicPushforward hp).obj K.moduleSheaf ↦ f.val.app (op U) s) e.inv_hom_id

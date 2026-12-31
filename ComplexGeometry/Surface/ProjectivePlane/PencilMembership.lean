@@ -22,7 +22,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (e : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)
   (i : Fin 2) (c : ℂ)
 
-theorem mem_pencilLine_iff {x : X} (hx : x ≠ pencilCentre e) :
+theorem mem_pencilLine_iff {x : X} (hx : x ≠ pencilCenter e) :
     x ∈ range (pencilLine e i c) ↔
       (coordinate e i.succ).val x ≠ 0 ∧ (affine i.succ (e x)).2 = c := by
   constructor
@@ -40,13 +40,13 @@ theorem mem_pencilLine_iff {x : X} (hx : x ≠ pencilCentre e) :
     change e (pencilLine e i c _) = e x
     rw [image_pencilLine_coe,hh,(affine i.succ).left_inv ((coordinate_ne_zero_iff e _ _).mp hp)]
 
-theorem mem_pencilLine_finite {x : X} (hx : x ≠ pencilCentre e) :
+theorem mem_pencilLine_finite {x : X} (hx : x ≠ pencilCenter e) :
     x ∈ range (pencilLine e 1 c) ↔ (coordinate e 2).val x ≠ 0 ∧
       (coordinate e 1).val x / (coordinate e 2).val x = c := by
   rw [mem_pencilLine_iff e 1 c hx,coordinate_ratio]
   rfl
 
-theorem mem_pencilLine_infinity {x : X} (hx : x ≠ pencilCentre e) :
+theorem mem_pencilLine_infinity {x : X} (hx : x ≠ pencilCenter e) :
     x ∈ range (pencilLine e 0 0) ↔ (coordinate e 2).val x = 0 := by
   rw [mem_pencilLine_iff e 0 0 hx]
   change (coordinate e 1).val x ≠ 0 ∧ (e x).rep 2 / (e x).rep 1 = 0 ↔ _

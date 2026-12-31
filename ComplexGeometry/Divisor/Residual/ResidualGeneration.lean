@@ -8,7 +8,7 @@ public import ComplexGeometry.Curve.Chart.SingleParameter
 # A residual section generates after descent
 
 First clear poles by the given bound. Then remove one whole copy of the
-fibre at a time by division by a simple parameter on the base.
+fiber at a time by division by a simple parameter on the base.
 -/
 
 public section

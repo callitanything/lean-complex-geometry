@@ -41,7 +41,7 @@ theorem canonicalOrder_of_orbit_generator {G : Type*} [Group G] [Finite G]
     Quotient.mk_surjective (orbitProjection_smul G)
     (fun _ _ ↦ (orbitProjection_eq_iff G).mp) g hg, ← orderOf_units, hc']
 
-/-- Existence with explicit fibres, covering degree, deck group and the
+/-- Existence with explicit fibers, covering degree, deck group and the
 order formula for every holomorphic volume form upstairs. -/
 theorem exists_free_cyclic_quotient {f : X → X} (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f)
     {n : ℕ} (hn : 0 < n) (hp : ∀ k : ℕ, ∀ x, f^[k] x = x ↔ n ∣ k) :
@@ -76,7 +76,7 @@ theorem exists_free_cyclic_quotient {f : X → X} (hf : ContMDiff 𝓘(ℂ, E) �
     · rintro ⟨k, hk⟩
       exact ⟨Multiplicative.ofAdd (k : ZMod n), (cyclicIteration_smul_natCast h k x).trans hk⟩
   · intro y
-    exact (card_fibre_orbitProjection G y).trans ((Nat.card_congr
+    exact (card_fiber_orbitProjection G y).trans ((Nat.card_congr
       (Multiplicative.toAdd : G ≃ ZMod n)).trans (Nat.card_zmod n))
   · intro w hw h₀ c hc
     apply canonicalOrder_of_orbit_generator (Multiplicative.ofAdd (1 : ZMod n))

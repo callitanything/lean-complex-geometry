@@ -26,7 +26,7 @@ theorem transform_index (l : Fin 2 → ℤ) (k : ℤ) :
   have hp (m : Fin 2 → ℤ) (n : ℤ) :
       (d.lattice.displacement (d.lattice.period m n)).toAdd = m :=
     d.lattice.index_period _ _
-  simp [transform, ShearLattice.centre, hp, action]
+  simp [transform, ShearLattice.center, hp, action]
 
 theorem base_action (l : Fin 2 → ℤ) :
     d.lattice.base (ShearLattice.cast (d.action l)) =

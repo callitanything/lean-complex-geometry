@@ -65,7 +65,7 @@ theorem lift_biholomorphism (e : X ≃ₘ⟮𝓘(ℂ, E), 𝓘(ℂ, D)⟯ Y) :
     exact hab (e.injective ((hy a).trans (hy b).symm))
   obtain ⟨A, ha, he⟩ := ((hp.holomorphic_iff hq).mp e.contMDiff).resolve_left hn
   refine ⟨A, ha, ha.index_eq_one_iff.mp ?_, he⟩
-  rw [← hp.card_fibre hq ha he (e (p base)), Nat.card_eq_one_iff_unique]
+  rw [← hp.card_fiber hq ha he (e (p base)), Nat.card_eq_one_iff_unique]
   exact ⟨⟨fun x y ↦ Subtype.ext (e.injective (x.property.trans y.property.symm))⟩,
     ⟨p base, rfl⟩⟩
 
