@@ -5012,3 +5012,6 @@ public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwoCurveCover
 
 public import ComplexGeometry.Surface.Classification.Table.BettiEuler
 public import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
+public import ComplexGeometry.Curve.Germ.EvaluatedRank
+public import ComplexGeometry.Sheaf.Module.Curve.GenericParameterKernel
+public import ComplexGeometry.Fibration.BaseChange.RegularSectionJump
