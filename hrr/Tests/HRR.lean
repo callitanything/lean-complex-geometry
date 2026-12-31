@@ -89,6 +89,67 @@ example [ConnectedSpace X] {ι : Type*} (L : LineCocycle E X ι) (hL : L.IsConti
 
 end Threefold
 
+/-! The top Chern number in cases with a separate answer. -/
+section TopChernNumber
+
+open IndexInterop ComplexGeometry ComplexGeometry.ANNSComparison Module TauCeti
+open AtiyahSinger AtiyahSinger.ComplexBundle ANNS.ChapterIII.ComplexGeometry
+open ANNS.ChapterIII.ComplexTangent
+open scoped ContDiff Manifold TauCeti.ComplexManifold
+
+-- The first Chern class of the tangent bundle of the Riemann sphere has integral two.
+open scoped RiemannSphere in
+example (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) :
+    evenIntegral ℂ RiemannSphere e (tangentChern ℂ RiemannSphere e 1) = 2 := by
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, ℂ)) RiemannSphere
+  rw [topChernNumber_eq_eulerChar ℂ RiemannSphere e]
+  have h : TauCeti.eulerChar RiemannSphere = 2 :=
+    (eulerChar_onePoint (V := ℂ)).trans (by rw [Complex.finrank_real_complex]; norm_num)
+  rw [h]
+  norm_num
+
+variable (E X : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X]
+
+-- The second Chern class of a K3 surface has integral 24.
+example [ConnectedSpace X] (h : IsK3Surface E X) (e : E ≃L[ℂ] (Fin 2 → ℂ)) :
+    evenIntegral E X e (tangentChern E X e 2) = 24 := by
+  rw [topChernNumber_eq_eulerChar E X e, h.eulerChar_eq_twentyFour]
+  norm_num
+
+-- A Chern number other than the top one does not depend on the coordinates.
+example (e e' : E ≃L[ℂ] (Fin 3 → ℂ)) :
+    evenIntegral E X e (tangentChern E X e 1 ^ 3) =
+      evenIntegral E X e' (tangentChern E X e' 1 ^ 3) := by
+  rw [evenIntegral_eq_of_coordinates E X e e', tangentChern_eq_of_coordinates E X e e']
+
+-- A Chern number of a locally free sheaf does not depend on the coordinates.
+example (N : SheafOfModules.{0} (holomorphicStructureSheaf E X)) {r : ℕ}
+    (hf : HolomorphicModule.HasLocalFrames N r) (e e' : E ≃L[ℂ] (Fin 3 → ℂ)) :
+    evenIntegral E X e (sheafChern E X e N hf 1 * sheafChern E X e N hf 2) =
+      evenIntegral E X e' (sheafChern E X e' N hf 1 * sheafChern E X e' N hf 2) := by
+  rw [evenIntegral_eq_of_coordinates E X e e', sheafChern_eq_of_coordinates E X N hf e e' 1,
+    sheafChern_eq_of_coordinates E X N hf e e' 2]
+
+-- In dimension zero the integral counts the points, so several components are allowed.
+example [DiscreteTopology X] [Finite X] (e : E ≃L[ℂ] (Fin 0 → ℂ)) :
+    evenIntegral E X e (tangentChern E X e 0) = Nat.card X := by
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
+  rw [topChernNumber_eq_eulerChar E X e, eulerChar_of_discreteTopology]
+  norm_num
+
+-- On a surface the theorem behind the Noether formula concerns the same integral and class.
+attribute [local instance] holTangentNorm holTangentNormedSpace in
+example (e : E ≃L[ℂ] (Fin 2 → ℂ)) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
+    evenIntegral E X e (tangentChern E X e 2) = (TauCeti.eulerChar X : ℚ) := by
+  refine Eq.trans ?_ (surface_euler_eq_second_chern E X e).symm
+  unfold evenIntegral tangentChern evenChern
+  simp only [LinearMap.comp_apply, singularEvenCohomologyComponent_of]
+  rfl
+
+end TopChernNumber
+
 /-!
 # Trust boundary of the compiled library
 
@@ -678,3 +739,20 @@ run_cmd do
 #print axioms IndexInterop.threefold_riemannRoch_twistedTangent
 #print axioms IndexInterop.lineChern_eq_zero
 #print axioms IndexInterop.sheafChern_one_line
+#print axioms IndexInterop.complexCohomologyEulerClass_pullback
+#print axioms IndexInterop.complexCohomologyEulerClass_eq_pullback_of_iso
+#print axioms IndexInterop.evenChern_top
+#print axioms IndexInterop.orientationSign_sq
+#print axioms IndexInterop.realOrientationCycle_eq_sign
+#print axioms IndexInterop.realOrientationClass_eq_sign
+#print axioms IndexInterop.chart_orientationSign
+#print axioms IndexInterop.rationalization_complexEulerClass
+#print axioms IndexInterop.integral_eq_orientationSign
+#print axioms IndexInterop.evenIntegral_eq_pairing_of_model
+#print axioms IndexInterop.evenIntegral_eq_of_coordinates
+#print axioms IndexInterop.tangentChern_eq_of_coordinates
+#print axioms IndexInterop.topChernNumber_eq_eulerChar
+#print axioms IndexInterop.topChernNumber_eq_sum_bettiNumber
+#print axioms IndexInterop.orientationSign_curve
+#print axioms IndexInterop.orientationSign_surface
+#print axioms IndexInterop.sheafChern_eq_of_coordinates

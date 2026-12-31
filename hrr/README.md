@@ -39,7 +39,7 @@ The [characteristic number](ComplexGeometryHRR/SheafCharacteristicNumber.lean) u
 
 ### Threefolds
 
-On a compact complex threefold [`threefold_riemannRoch_sheaf`](ComplexGeometryHRR/ThreefoldRiemannRoch.lean) expresses the Euler characteristic of a locally free sheaf by Chern numbers. There are separate formulas for the [structure sheaf](ComplexGeometryHRR/ChernNumber.lean), a [line bundle](ComplexGeometryHRR/ThreefoldLine.lean) and the [twisted tangent sheaf](ComplexGeometryHRR/ThreefoldTangent.lean). Supply linear coordinates `e : E ≃L[ℂ] (Fin 3 → ℂ)` on the model space. The [guide](../MainTheorems.md#hirzebruchriemannroch-and-noethers-formula) states the formulas and what is known about the choice of `e`.
+On a compact complex threefold [`threefold_riemannRoch_sheaf`](ComplexGeometryHRR/ThreefoldRiemannRoch.lean) expresses the Euler characteristic of a locally free sheaf by Chern numbers. There are separate formulas for the [structure sheaf](ComplexGeometryHRR/ChernNumber.lean), a [line bundle](ComplexGeometryHRR/ThreefoldLine.lean) and the [twisted tangent sheaf](ComplexGeometryHRR/ThreefoldTangent.lean). Supply linear coordinates `e : E ≃L[ℂ] (Fin 3 → ℂ)` on the model space. The [guide](../MainTheorems.md#hirzebruchriemannroch-and-noethers-formula) states the formulas. The integral and the Chern classes in them do not depend on the choice of `e`.
 
 ~~~lean
 import ComplexGeometryHRR
@@ -51,6 +51,19 @@ import ComplexGeometryHRR
 ~~~
 
 Products are taken in the ring `SingularEvenCohomology ℚ X`, and `evenIntegral E X e` integrates the component of top degree.
+
+### The top Chern number
+
+[`topChernNumber_eq_eulerChar`](ComplexGeometryHRR/TopChernNumber.lean) states $\int_X c_n(T_X)=e(X)$ on a compact complex manifold of any dimension $n$. The index library and TauCeti orient $\mathbb C^n$ in the same way but choose generators of local homology that differ by a sign [`orientationSign`](ComplexGeometryHRR/OrientationSign.lean). In complex dimension $n\geq 1$ it is `orientationSign (2 * n - 1)`. Its [values](ComplexGeometryHRR/OrientationSignValues.lean) are $-1$ for $n=1$ and $1$ for $n=2$. It is not computed for $n\geq 3$. The Euler classes and the fundamental classes both change by it, so it cancels.
+
+~~~lean
+import ComplexGeometryHRR
+
+#check IndexInterop.topChernNumber_eq_eulerChar
+#check IndexInterop.evenIntegral_eq_of_coordinates
+#check IndexInterop.tangentChern_eq_of_coordinates
+#check IndexInterop.sheafChern_eq_of_coordinates
+~~~
 
 ### The index theorem alone
 

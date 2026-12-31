@@ -3,7 +3,6 @@ module
 public import ComplexGeometryHRR.ActualBundleHRR
 public import ComplexGeometryHRR.BundleChern
 public import ComplexGeometryHRR.ChernNumber
-public import ComplexGeometryHRR.ToddFirstClass
 public import ComplexGeometryHRR.ToddSeries
 
 @[expose] public section
@@ -17,9 +16,10 @@ the Chern classes of the bundle and of the holomorphic tangent bundle. For a bun
 
 `24 χ = ∫ 4(c₁³ - 3c₁c₂ + 3c₃) + 6t₁(c₁² - 2c₂) + 2(t₁² + t₂)c₁ + s t₁t₂`.
 
-The classes are computed in coordinates `e` of the model space. The formula shows that the
-total does not depend on `e`. Independence of each class and of each Chern number is
-not proved here.
+The classes are computed in coordinates `e` of the model space. The integral, the
+classes `t_i` and the classes `c_i` of a sheaf do not depend on `e`, by
+`evenIntegral_eq_of_coordinates`, `tangentChern_eq_of_coordinates` and
+`sheafChern_eq_of_coordinates`.
 -/
 
 noncomputable section
@@ -54,28 +54,6 @@ variable {s : ℕ} {V : X → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module �
   (P : HolBundle.Presentation (coordinateAtlas E X e) V s)
   (hP : changeBase E X e N ≅ P.sheaf)
 local notation "HT" => (TangentSpace 𝓘(ℂ, H n) : X → Type)
-
-/-- The Todd classes of weight zero, one and two of the tangent bundle, with denominators
-cleared. -/
-theorem tangentTodd_low :
-    tangentTodd E X e 0 = 1 ∧ 2 * tangentTodd E X e 1 = tangentChern E X e 1 ∧
-      12 * tangentTodd E X e 2 = tangentChern E X e 1 ^ 2 + tangentChern E X e 2 := by
-  let b := pure E X e
-  let := b.charted
-  let := b.complex 1
-  let := modelTopology (H n) HT
-  let := isFiniteRank_model (H n) HT
-  let g := tangentHermitian b (Tangent.Hermitian.choose b)
-  refine ⟨?_, ?_, ?_⟩
-  · refine (congrArg (singularEvenCohomologyOf ℚ X 0) (toddClassComponent_zero HT g)).trans ?_
-    exact singularEvenCohomologyOf_one ℚ X
-  · have h := congrArg (singularEvenCohomologyOf ℚ X 1) (two_smul_todd_one HT g)
-    rw [map_nsmul, nsmul_eq_mul, Nat.cast_ofNat] at h
-    exact h
-  · have h := congrArg (singularEvenCohomologyOf ℚ X 2) (twelve_smul_todd_two HT g)
-    rw [map_nsmul, nsmul_eq_mul, Nat.cast_ofNat, map_add] at h
-    refine h.trans (congrArg (· + tangentChern E X e 2) ?_)
-    refine (singularEvenCohomologyOf_cup ℚ X 1 1 _ _).trans (pow_two _).symm
 
 /-- The classes of the tangent bundle in the formulas are those of the holomorphic bundle. -/
 theorem bundleChern_tangent (k : ℕ) :
@@ -153,7 +131,7 @@ theorem threefold_riemannRoch_rankOne {V : X → Type} [∀ x, AddCommGroup (V x
 
 /-- The Chern classes of a locally free sheaf are those of the bundle recovered from its local
 frames in the coordinates `e`. By `sheafChern_eq_bundleChern` they do not depend on the local
-frames. Independence of `e` is not proved here. -/
+frames. Nor do they depend on `e`, by `sheafChern_eq_of_coordinates`. -/
 def sheafChern (k : ℕ) : SingularEvenCohomology ℚ X := bundleChern (framedBundle E X e N hf).data k
 
 include hP in

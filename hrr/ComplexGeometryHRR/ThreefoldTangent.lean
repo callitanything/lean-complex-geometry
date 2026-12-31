@@ -71,8 +71,8 @@ theorem hasLocalFrames_twistedTangent : HolomorphicModule.HasLocalFrames
 variable [T2Space X] [CompactSpace X]
 
 /-- **Riemann–Roch for the twisted tangent sheaf of a threefold**, with the denominator cleared.
-The left side does not involve the coordinates `e`, so the value of the integral does not depend
-on them. That each Chern number is independent of `e` is not proved here. The manifold need not
+The Chern numbers do not depend on the coordinates `e`, by `evenIntegral_eq_of_coordinates` and
+`tangentChern_eq_of_coordinates`. The manifold need not
 be connected. If it is, `lineChern` is the class of the exponential sequence, by
 `lineChern_eq_firstChernLift`. -/
 theorem threefold_riemannRoch_twistedTangent (e : E ≃L[ℂ] (Fin 3 → ℂ)) :

@@ -8,6 +8,9 @@ public import ComplexGeometryHRR.SurfaceOrientationComparison
 public import ComplexGeometryHRR.ThreefoldRiemannRoch
 public import ComplexGeometryHRR.ThreefoldLine
 public import ComplexGeometryHRR.ThreefoldTangent
+public import ComplexGeometryHRR.TopChernNumber
+public import ComplexGeometryHRR.OrientationSignValues
+public import ComplexGeometryHRR.SheafChernCoordinates
 
 /-!
 # Numerical Riemann–Roch for compact complex manifolds
@@ -17,6 +20,8 @@ public import ComplexGeometryHRR.ThreefoldTangent
   coordinates with consecutive real and imaginary parts.
 * `ComplexGeometry.noether_formula` expresses the surface formula using the canonical
   self-intersection and the topological Euler characteristic.
+* `IndexInterop.topChernNumber_eq_eulerChar` identifies the integral of the top Chern class of the
+  tangent bundle with the topological Euler characteristic in every dimension.
 * `ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour` and
   `ComplexGeometry.IsEnriquesSurface.eulerChar_eq_twelve` give two applications.
 * On threefolds `IndexInterop.threefold_riemannRoch_structure`, `threefold_riemannRoch_sheaf`,

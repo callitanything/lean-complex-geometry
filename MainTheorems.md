@@ -307,7 +307,15 @@ $$
 
 See [`threefold_riemannRoch_line`](hrr/ComplexGeometryHRR/ThreefoldLine.lean) and [`threefold_riemannRoch_twistedTangent`](hrr/ComplexGeometryHRR/ThreefoldTangent.lean). The formulas are in the namespace `IndexInterop`. Here $\ell$ is the rational image of minus the [Euler class](ComplexGeometry/LineBundle/Euler/LineEulerClass.lean) of $L$. On a connected threefold it is the class of the exponential sequence, by `lineChern_eq_firstChernLift`. This comparison is not proved for disconnected threefolds. The [tangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/TangentSheaf.lean) is the dual of the sheaf of holomorphic one-forms, and [`tangentSheafIso`](hrr/ComplexGeometryHRR/TangentSheafIso.lean) identifies it with the sheaf of sections of the holomorphic tangent bundle.
 
-These statements use a choice of linear coordinates on the model space, for the classes $t_i$, for the classes $c_i$ of $\mathcal F$ and for the integral. The class $\ell$ does not use it. The left sides do not involve this choice, so neither does the value of each integral as a whole. It is not proved that the classes $t_i$ and $c_i$, or single Chern numbers such as $\int_X t_1^3$, are independent of the coordinates.
+The statements are written in linear coordinates on the model space, and nothing in them depends on this choice. This is [`evenIntegral_eq_of_coordinates`](hrr/ComplexGeometryHRR/IntegralComparison.lean) for the integral, [`tangentChern_eq_of_coordinates`](hrr/ComplexGeometryHRR/TopChernNumber.lean) for the classes $t_i$ and [`sheafChern_eq_of_coordinates`](hrr/ComplexGeometryHRR/SheafChernCoordinates.lean) for the classes $c_i$ of $\mathcal F$. The class $\ell$ is defined without coordinates. Hence each Chern number, such as $\int_X t_1^3$, is an invariant of $X$ and $\mathcal F$.
+
+On a compact complex manifold $X$ of any dimension $n$, connected or not, [`topChernNumber_eq_eulerChar`](hrr/ComplexGeometryHRR/TopChernNumber.lean) proves
+
+$$
+\int_X c_n(T_X)=e(X)=\sum_{i=0}^{2n}(-1)^i b_i(X).
+$$
+
+The second equality is `topChernNumber_eq_sum_bettiNumber`. The proof identifies the [top Chern class](hrr/ComplexGeometryHRR/TopChernEuler.lean) of a complex vector bundle of constant rank on a compact Hausdorff space with the Euler class of its underlying oriented real bundle, in rational cohomology.
 
 For a compact complex surface, [`noether_formula`](hrr/ComplexGeometryHRR/NoetherFormula.lean) gives
 

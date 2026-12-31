@@ -12009,6 +12009,14 @@ example (d : finrank ℂ E = 2) :
       (canonicalLine E X).holomorphicEulerChar :=
   HolomorphicDeRham.eulerChar_eq X d
 
+-- In dimension zero the Euler characteristic of the structure sheaf is the number of points.
+example {F Y : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [Subsingleton F] [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold 𝓘(ℂ, F) ∞ Y]
+    [T2Space Y] [CompactSpace Y] [DiscreteTopology Y] [Finite Y] :
+    structureEulerChar F Y = Nat.card Y := by
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, F)) Y
+  rw [← HolomorphicDeRham.eulerChar_eq_structure_of_subsingleton F Y, eulerChar_of_discreteTopology]
+
 end
 
 section

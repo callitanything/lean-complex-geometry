@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.StructureTodd
 public import ComplexGeometryHRR.ThreefoldTodd
+public import ComplexGeometryHRR.ToddFirstClass
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ local notation "W" => EuclideanSpace ℝ (Fin (n * 2))
 local notation "HT" => (TangentSpace 𝓘(ℂ, H n) : X → Type)
 
 /-- The integral over a compact complex manifold of the component of top degree of an even
-class. -/
+class. It does not depend on `e`, by `evenIntegral_eq_of_coordinates`. -/
 def evenIntegral : SingularEvenCohomology ℚ X →ₗ[ℚ] ℚ :=
   let b := pure E X e
   letI := DolbeaultRealAtlas.charted b
@@ -55,7 +56,7 @@ def tangentTodd (k : ℕ) : SingularEvenCohomology ℚ X :=
 
 /-- The rational Chern class of weight `k` of the holomorphic tangent bundle, in the coordinates
 `e` and with a chosen Hermitian metric. The class does not depend on the metric, by
-`globalChernClass_metric_independent`. -/
+`globalChernClass_metric_independent`, nor on `e`, by `tangentChern_eq_of_coordinates`. -/
 def tangentChern (k : ℕ) : SingularEvenCohomology ℚ X :=
   let b := pure E X e
   letI := b.charted
@@ -63,6 +64,40 @@ def tangentChern (k : ℕ) : SingularEvenCohomology ℚ X :=
   letI := modelTopology (H n) HT
   letI := isFiniteRank_model (H n) HT
   evenChern HT (tangentHermitian b (Tangent.Hermitian.choose b)) k
+
+/-- The Chern class of weight zero of the tangent bundle is one. -/
+theorem tangentChern_zero : tangentChern E X e 0 = 1 := by
+  let b := pure E X e
+  let := b.charted
+  let := b.complex 1
+  let := modelTopology (H n) HT
+  let := isFiniteRank_model (H n) HT
+  refine (congrArg (fun c ↦ singularEvenCohomologyOf ℚ X 0
+    (singularCohomologyRationalization X 0 c)) (globalChernClass_zero HT _)).trans ?_
+  rw [singularCohomologyRationalization_one]
+  exact singularEvenCohomologyOf_one ℚ X
+
+/-- The Todd classes of weight zero, one and two of the tangent bundle, with denominators
+cleared. -/
+theorem tangentTodd_low :
+    tangentTodd E X e 0 = 1 ∧ 2 * tangentTodd E X e 1 = tangentChern E X e 1 ∧
+      12 * tangentTodd E X e 2 = tangentChern E X e 1 ^ 2 + tangentChern E X e 2 := by
+  let b := pure E X e
+  let := b.charted
+  let := b.complex 1
+  let := modelTopology (H n) HT
+  let := isFiniteRank_model (H n) HT
+  let g := tangentHermitian b (Tangent.Hermitian.choose b)
+  refine ⟨?_, ?_, ?_⟩
+  · refine (congrArg (singularEvenCohomologyOf ℚ X 0) (toddClassComponent_zero HT g)).trans ?_
+    exact singularEvenCohomologyOf_one ℚ X
+  · have h := congrArg (singularEvenCohomologyOf ℚ X 1) (two_smul_todd_one HT g)
+    rw [map_nsmul, nsmul_eq_mul, Nat.cast_ofNat] at h
+    exact h
+  · have h := congrArg (singularEvenCohomologyOf ℚ X 2) (twelve_smul_todd_two HT g)
+    rw [map_nsmul, nsmul_eq_mul, Nat.cast_ofNat, map_add] at h
+    refine h.trans (congrArg (· + tangentChern E X e 2) ?_)
+    refine (singularEvenCohomologyOf_cup ℚ X 1 1 _ _).trans (pow_two _).symm
 
 /-- The Todd class of weight three of the tangent bundle is `c₁c₂ / 24`. -/
 theorem twentyFour_mul_tangentTodd_three :
