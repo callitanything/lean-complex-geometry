@@ -36,11 +36,13 @@ theorem realInner_toFundamental (x : M) (v w : E) :
   rw [Lefschetz.realInner, ← map_smul e, form_toFundamental, fundamentalForm_apply, g.inner_I]
 
 /-- The pointwise inner product of the vendored theory, in the preferred chart. -/
-theorem point_eq_metricGram (u v : (trivialData E M e).Form ⊤ p q) (x : M) :
-    Hodge.point (g.toFundamental e) (constantMetric E M e)
-        ((trivialData E M e).asMixed ⊤ p q u) ((trivialData E M e).asMixed ⊤ p q v) x =
-      metricGram ((g.toFundamental e).val x) (Form.point u (pointDisplay e x) x 0)
-        (Form.point v (pointDisplay e x) x 0) := by
+theorem mixed_point_eq_metricGram (u v : (trivialData E M e).MixedForm ⊤) (x : M) :
+    Hodge.point (g.toFundamental e) (constantMetric E M e) u v x =
+      metricGram ((g.toFundamental e).val x)
+        (evaluate (n := n) (pointDisplay e x).domain (e (chartAt E x x))
+          (u.val ⟨pointDisplay e x, le_top⟩ 0))
+        (evaluate (n := n) (pointDisplay e x).domain (e (chartAt E x x))
+          (v.val ⟨pointDisplay e x, le_top⟩ 0)) := by
   have hx := mem_pointDisplay e (mem_chart_source E x)
   refine (Hodge.point_chart (g.toFundamental e) (constantMetric E M e) _ _
     ⟨pointDisplay e x, le_top⟩ hx).trans ?_
@@ -59,12 +61,21 @@ theorem point_eq_metricGram (u v : (trivialData E M e).Form ⊤ p q) (x : M) :
     rw [hb]
     change (Pi.single 0 1 : H 1) 0 * conj ((Pi.single 0 1 : H 1) 0) = 1
     simp
-  have hv (v : (trivialData E M e).Form ⊤ p q) : Hodge.values ((trivialData E M e).asMixed ⊤ p q v)
-      ⟨a, le_top⟩ z 0 = Form.point v a x 0 := (Form.point_eq v a le_top hx 0).symm
   change fiber ((a.baseMetric (g.toFundamental e)).m z.val) (evalM z 1 ((constantMetric E M e).M a))
     _ _ = _
   rw [fiber, Fin.sum_univ_one, Fin.sum_univ_one, hh, one_mul, hm]
-  exact congrArg₂ _ (hv u) (hv v)
+  rfl
+
+/-- The same formula for forms of type `(p, q)`. -/
+theorem point_eq_metricGram (u v : (trivialData E M e).Form ⊤ p q) (x : M) :
+    Hodge.point (g.toFundamental e) (constantMetric E M e)
+        ((trivialData E M e).asMixed ⊤ p q u) ((trivialData E M e).asMixed ⊤ p q v) x =
+      metricGram ((g.toFundamental e).val x) (Form.point u (pointDisplay e x) x 0)
+        (Form.point v (pointDisplay e x) x 0) := by
+  have hx := mem_pointDisplay e (mem_chart_source E x)
+  rw [mixed_point_eq_metricGram, Form.point_eq u (pointDisplay e x) le_top hx,
+    Form.point_eq v (pointDisplay e x) le_top hx]
+  rfl
 
 /-- **The pointwise inner product.** For any orthonormal basis `b` of the tangent space at `x`, the
 inner product of two forms at `x` is `∑ φ(b_J) conj ψ(b_J)` over the increasing tuples `J`. -/
