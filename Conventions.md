@@ -6,7 +6,7 @@ This page lists the conventions of the library that differ from one of the follo
 - **H**: D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005.
 - **B**: W. Barth, K. Hulek, C. Peters and A. Van de Ven, *Compact Complex Surfaces*, second edition, Springer, 2004.
 
-Where the page says nothing, we found no difference from these books in the statements listed in the [guide to the main theorems](MainTheorems.md). Corrections are welcome in an issue.
+The page lists the differences we found. The comparison is not complete, and a statement that is not listed here has not necessarily been compared with these books. Corrections are welcome in an issue.
 
 ## Line bundles and transition functions
 
