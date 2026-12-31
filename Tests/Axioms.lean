@@ -16751,3 +16751,14 @@ run_cmd do
 #print axioms ComplexGeometry.Singular.complexDeRhamHom_product
 #print axioms ComplexGeometry.Singular.complexDeRhamPullback_product
 #print axioms ComplexGeometry.Singular.complexDeRhamHom_pullback
+#print axioms ComplexGeometry.FormComparison.formEquiv
+#print axioms ComplexGeometry.FormComparison.toSmoothForm_dbar
+#print axioms ComplexGeometry.FormComparison.del_toSmoothForm
+#print axioms ComplexGeometry.FormComparison.sum_typeProjection
+#print axioms ComplexGeometry.FormComparison.mextDerivₗ_eq_del_add_delBar
+#print axioms ComplexGeometry.FormComparison.realize_mul
+#print axioms ComplexGeometry.FormComparison.value_mul
+#print axioms ComplexGeometry.FormComparison.del_del
+#print axioms ComplexGeometry.FormComparison.delBar_delBar
+#print axioms ComplexGeometry.FormComparison.del_delBar_add_delBar_del
+#print axioms ComplexGeometry.FormComparison.isOfType_wedgeWith
