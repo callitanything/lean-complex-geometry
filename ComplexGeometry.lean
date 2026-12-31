@@ -5048,3 +5048,15 @@ public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPullback
 public import ComplexGeometry.Sheaf.HolomorphicForm.Exterior
 public import ComplexGeometry.Sheaf.HolomorphicForm.Differential
 public import ComplexGeometry.Sheaf.HolomorphicForm.DeRhamComparison
+public import ComplexGeometry.Sheaf.Module.Tensor.Ringed
+public import ComplexGeometry.Sheaf.Module.Tensor.Basic
+public import ComplexGeometry.Sheaf.Module.Tensor.Maps
+public import ComplexGeometry.Sheaf.Module.Tensor.Frame
+public import ComplexGeometry.Sheaf.HolomorphicForm.Coefficients
+public import ComplexGeometry.Sheaf.Comparison.ANNS.TensorBaseChange
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.BundleFunction
+public import ComplexGeometry.Sheaf.Module.Coordinates.FrameTuple
+public import ComplexGeometry.LineBundle.Sheaf.LocalFrames
+public import ComplexGeometry.LineBundle.Tensor.ModuleTensor
+public import ComplexGeometry.Sheaf.HolomorphicForm.CanonicalCoefficients

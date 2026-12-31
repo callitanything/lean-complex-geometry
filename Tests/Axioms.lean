@@ -16583,3 +16583,32 @@ run_cmd do
 #print axioms ComplexGeometry.HolomorphicForm.compatible_derivativeMap
 #print axioms ComplexGeometry.HolomorphicForm.zeroIso_derivativeMap
 #print axioms ComplexGeometry.HolomorphicForm.oneIso_derivativeMap_topIso
+
+#print axioms ComplexGeometry.HolomorphicModule.SectionBilinear.lift_sectionTensor
+#print axioms ComplexGeometry.HolomorphicModule.moduleTensor_hom_ext
+#print axioms ComplexGeometry.moduleTensorIso
+#print axioms ComplexGeometry.moduleTensorMap_sectionTensor
+#print axioms ComplexGeometry.moduleTensorUnit_sectionTensor
+#print axioms ComplexGeometry.unitModuleTensor_sectionTensor
+#print axioms ComplexGeometry.moduleTensorComm_natural
+#print axioms ComplexGeometry.moduleTensorUnit_natural
+#print axioms ComplexGeometry.HolomorphicModule.bijective_frameTensor
+#print axioms ComplexGeometry.HolomorphicForm.coefficientFrameEquiv_apply
+#print axioms ComplexGeometry.HolomorphicForm.coefficientMap_comp
+#print axioms ComplexGeometry.HolomorphicForm.coefficientZeroIso_formTensor
+#print axioms ComplexGeometry.HolomorphicForm.coefficientZeroIso_natural
+
+#print axioms ComplexGeometry.ANNSComparison.baseChangeTensorIso
+#print axioms ComplexGeometry.ANNSComparison.baseChangeTensorIso_inv_sectionTensor
+#print axioms ComplexGeometry.ANNSComparison.bundleFormCoefficients_formTensor
+#print axioms ComplexGeometry.ANNSComparison.bundleDolbeaultEquiv
+#print axioms ComplexGeometry.ANNSComparison.finiteDimensional_coefficientSheaf_cohomology
+#print axioms ComplexGeometry.ANNSComparison.subsingleton_coefficientSheaf_cohomology
+#print axioms ComplexGeometry.ANNSComparison.existsUnique_bundleHarmonic
+#print axioms ComplexGeometry.ANNSComparison.bundleFormCoefficients_zero
+#print axioms ComplexGeometry.ANNSComparison.bundleDolbeaultEquiv_zero
+#print axioms ComplexGeometry.LineCocycle.hasLocalFrames
+#print axioms ComplexGeometry.LineCocycle.tensorModuleIso
+#print axioms ComplexGeometry.LineCocycle.tensorModuleIso_sectionTensor
+#print axioms ComplexGeometry.HolomorphicForm.coefficientTopIso_formTensor
+#print axioms ComplexGeometry.HolomorphicForm.coefficientLineIso_formTensor

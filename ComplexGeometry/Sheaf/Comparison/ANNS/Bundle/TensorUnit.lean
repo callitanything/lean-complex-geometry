@@ -1,6 +1,6 @@
 module
 
-public import ANNS.ChapterIII.HolomorphicOmega
+public import ANNS.ChapterII.RankDescentTensorSection
 
 /-!
 # The unit of the tensor product on sections
