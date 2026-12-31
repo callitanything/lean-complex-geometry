@@ -5130,3 +5130,12 @@ public import ComplexGeometry.Curve.Orientation.LogDifferential
 public import ComplexGeometry.Curve.Orientation.PointForm
 public import ComplexGeometry.Curve.Orientation.PointPeriod
 public import ComplexGeometry.Curve.Orientation.Period
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ChainFunctional
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ShufflePair
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.FlatForm
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ShuffleIntegral
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.SmoothSimplex
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ProductCochain
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.Comparison
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.Complex
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ClassProduct

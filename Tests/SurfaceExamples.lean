@@ -15677,4 +15677,59 @@ example (b : RiemannSphere) :
 
 end CurveOrientationTests
 
+section DeRhamCupTests
+
+open Singular CategoryTheory TauCeti IsManifold
+open scoped Manifold ContDiff MonoidalCategory
+
+-- Two forms of degree one on a manifold that is not compact.
+example (φ ψ : closedForms 𝓘(ℝ,ℂ) ℂ 1) :
+    deRhamHom 𝓘(ℝ,ℂ) ℂ 2 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 2
+        ⟨SmoothForm.wedge φ.val ψ.val, SmoothForm.wedge_mem_closedForms φ.property ψ.property⟩) =
+      (TopCat.of ℂ).singularCup ℝ (λ_ (ModuleCat.of ℝ ℝ)).inv (λ_ (ModuleCat.of ℝ ℝ)).hom
+        1 1 2 rfl (deRhamHom 𝓘(ℝ,ℂ) ℂ 1 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 1 φ))
+          (deRhamHom 𝓘(ℝ,ℂ) ℂ 1 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 1 ψ)) :=
+  deRhamHom_wedge φ ψ
+
+-- Complex-valued forms.
+example (φ ψ : complexClosedForms ℂ ℂ 1) :
+    complexDeRhamHom ℂ ℂ 2 (Submodule.Quotient.mk (complexClosedWedge φ ψ)) =
+      complexCup ℂ 1 1 (complexDeRhamHom ℂ ℂ 1 (Submodule.Quotient.mk φ))
+        (complexDeRhamHom ℂ ℂ 1 (Submodule.Quotient.mk ψ)) :=
+  complexDeRhamHom_wedge φ ψ
+
+-- The sign. The product of two forms of degree one has the product of the two integrals on the
+-- triangulated square, and not its negative.
+example {φ ψ : FlatForm 1 1} (hφ : ContDiffOn ℝ 1 φ (fullSimplex 1))
+    (hψ : ContDiffOn ℝ 1 ψ (fullSimplex 1)) :
+    shuffleValue (𝟙 (ModuleCat.of ℝ ℝ ⊗ ModuleCat.of ℝ ℝ)) rfl rfl φ ψ
+        (SSet.stdSimplex.objEquiv.symm (𝟙 _)) (SSet.stdSimplex.objEquiv.symm (𝟙 _)) =
+      (flatIntegral φ * flatIntegral ψ) • 𝟙 (ModuleCat.of ℝ ℝ ⊗ ModuleCat.of ℝ ℝ) :=
+  shuffleValue_eq _ 2 rfl hφ hψ
+
+-- The pullback of a product by a smooth map between different manifolds, in all degrees.
+example {k l : ℕ} (φ : complexClosedForms ℂ ℂ k) (ψ : complexClosedForms ℂ ℂ l) {f : ℝ → ℂ}
+    (hf : ContMDiff 𝓘(ℝ,ℝ) 𝓘(ℝ,ℂ) ∞ f) :
+    complexDeRhamPullback hf (k + l) (Submodule.Quotient.mk (complexClosedWedge φ ψ)) =
+      Submodule.Quotient.mk (complexClosedWedge (complexClosedPullback hf k φ)
+        (complexClosedPullback hf l ψ)) := by
+  rw [← complexDeRhamProduct_mk, ← complexDeRhamProduct_mk, complexDeRhamPullback_product]
+  rfl
+
+-- The product of two classes of degree one.
+example (φ ψ : closedForms 𝓘(ℝ,ℂ) ℂ 1) :
+    deRhamProduct 𝓘(ℝ,ℂ) ℂ 1 1 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 1 φ)
+        (deRhamCohomology.mk 𝓘(ℝ,ℂ) 1 ψ) =
+      deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 ⟨SmoothForm.wedge φ.val ψ.val,
+        SmoothForm.wedge_mem_closedForms φ.property ψ.property⟩ :=
+  deRhamProduct_mk φ ψ
+
+example {f : ℝ → ℂ} (hf : ContMDiff 𝓘(ℝ,ℝ) 𝓘(ℝ,ℂ) ∞ f) (a : ComplexDeRham ℂ ℂ 1) :
+    complexDeRhamHom ℝ ℝ 1 (complexDeRhamPullback hf 1 a) =
+      TopCat.singularCohomologyMap (TopCat.ofHom ⟨f, hf.continuous⟩) 1
+        (complexDeRhamHom ℂ ℂ 1 a) :=
+  complexDeRhamHom_pullback hf 1 a
+
+end DeRhamCupTests
+
 end ComplexGeometry.Tests

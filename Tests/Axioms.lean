@@ -16743,3 +16743,11 @@ run_cmd do
 #print axioms ComplexGeometry.HolomorphicModule.HasLocalFrames.moduleTensor
 #print axioms ComplexGeometry.SheafScalars.Compatible.eulerChar_eq
 #print axioms ComplexGeometry.HolomorphicDeRham.eulerChar_eq_structure_of_subsingleton
+#print axioms ComplexGeometry.Singular.shuffleValue_eq
+#print axioms ComplexGeometry.Singular.deRhamHom_wedge
+#print axioms ComplexGeometry.Singular.complexDeRhamHom_wedge
+#print axioms ComplexGeometry.Singular.deRhamHom_product
+#print axioms ComplexGeometry.Singular.deRhamProduct_map
+#print axioms ComplexGeometry.Singular.complexDeRhamHom_product
+#print axioms ComplexGeometry.Singular.complexDeRhamPullback_product
+#print axioms ComplexGeometry.Singular.complexDeRhamHom_pullback
