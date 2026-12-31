@@ -269,6 +269,14 @@ $$
 
 for every $k\geq 0$. The manifold need not be compact, connected or oriented. [`complexDeRhamPeriodEquiv`](ComplexGeometry/Manifold/OneForm/Cohomology/ComplexPeriods.lean) is the complex-linear version for forms with complex values. For a smooth map $f$, the period of $f^*a$ on $c$ is [the period of $a$ on $f_*c$](ComplexGeometry/Manifold/OneForm/Cohomology/DeRhamPullback.lean).
 
+On a compact connected Riemann surface $C$, let $[C]$ be the [fundamental class](ComplexGeometry/Topology/Orientation/Curve/CurveFundamentalClass.lean). For every closed real two-form $\sigma$, its [period](ComplexGeometry/Curve/Orientation/Period.lean) on $[C]$ is the integral for the complex orientation:
+
+$$
+\langle[\sigma],[C]\rangle=\int_C\sigma.
+$$
+
+Hence the period is positive if $\sigma(v,iv)\geq 0$ for all tangent vectors $v$ and the value is positive for one of them. For a holomorphic line bundle $L$ the [first Chern class](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean) satisfies $\langle c_1(L),[C]\rangle=\deg L$.
+
 On a complex manifold, the exterior derivative gives the [holomorphic de Rham complex](ComplexGeometry/Sheaf/HolomorphicForm/Differential.lean) $\mathcal O_X\to\Omega_X^1\to\Omega_X^2\to\cdots$. On a surface, evaluating two-forms on a basis of the model space [identifies its maps](ComplexGeometry/Sheaf/HolomorphicForm/DeRhamComparison.lean) with those of the sequence used above for Euler numbers. Exactness of the complex in general degree is not included.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula

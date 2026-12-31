@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Topology.Orientation.Curve.CurveFundamentalClass
 public import ComplexGeometry.Topology.Orientation.Curve.RadialBoundary
 public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 
@@ -36,6 +37,14 @@ theorem chartBoundary_complexFundamentalClass :
         (complexFundamentalClass B)) = -positiveTurn := by
   rw [localize_complexFundamentalClass, complexHomologicalOrientation_apply]
   exact chartBoundary_localOrientation _ _
+
+/-- The local boundary of the fundamental class of a curve is counterclockwise. -/
+theorem chartBoundary_curveFundamentalClass :
+    (chartBoundary (chartAt ℂ b) (mem_chart_source ℂ b)).hom
+      ((TopPair.ofSubset (X := TopCat.of B) {b}ᶜ).singularHomologyπ integerCoefficients.{0} 2
+        (curveFundamentalClass B)) = positiveTurn := by
+  rw [curveFundamentalClass]
+  erw [map_neg, map_neg, chartBoundary_complexFundamentalClass, neg_neg]
 
 /-- Localize the fundamental class, take any representative by excision
 and apply the angular coordinate to its ordinary relative boundary. -/

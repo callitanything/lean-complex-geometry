@@ -64,44 +64,61 @@ variable {X n}
 theorem realValues_apply (a : RealCohomology X n) (c : IntegralHomology X n) :
     realValues X n a c = ((TopCat.of X).singularKronecker ℝ n a).hom (realHomologyMap X n c) := rfl
 
+/-- Real singular chains. -/
+abbrev realChains (X : Type) [TopologicalSpace X] : ChainComplex (ModuleCat.{0} ℝ) ℕ :=
+  (singularSet X).chainComplex (𝟙_ (ModuleCat.{0} ℝ))
+
+/-- Real singular cochains on real chains. -/
+abbrev realCochains (X : Type) [TopologicalSpace X] : CochainComplex (ModuleCat.{0} ℝ) ℕ :=
+  (realChains X).linearYonedaObj ℝ (𝟙_ (ModuleCat.{0} ℝ))
+
+/-- An integral chain with real coefficients. -/
+def realChain (X : Type) [TopologicalSpace X] (n : ℕ) (x : (chains X).X n) :
+    (realChains X).X n :=
+  ((TopCat.of X).restrictScalarsChainMap (Int.castRingHom ℝ) realUnit).f n x
+
+/-- The value of the class of a cocycle on the class of an integral cycle. -/
+theorem realValues_homologyπ (φ : (realCochains X).cycles n) (z : (chains X).cycles n) :
+    realValues X n ((realCochains X).homologyπ n φ) ((chains X).homologyπ n z) =
+      ((realCochains X).iCycles n φ).hom (realChain X n ((chains X).iCycles n z)) := by
+  let ρ := (TopCat.of X).restrictScalarsChainMap (Int.castRingHom ℝ) realUnit
+  have h₂ := ConcreteCategory.congr_hom ((TopCat.of X).homologyπ_restrictScalarsHomologyMap
+    (Int.castRingHom ℝ) realUnit n) z
+  let w := (((realChains X).sc n).mapCyclesIso
+    (ModuleCat.restrictScalars (Int.castRingHom ℝ))).hom (cyclesMap ρ n z)
+  have hw : (realChains X).iCycles n w = ρ.f n ((chains X).iCycles n z) := by
+    have h₃ := ConcreteCategory.congr_hom (ShortComplex.mapCyclesIso_hom_iCycles
+      ((realChains X).sc n) (ModuleCat.restrictScalars (Int.castRingHom ℝ))) (cyclesMap ρ n z)
+    exact h₃.trans (ConcreteCategory.congr_hom (cyclesMap_i ρ n) z)
+  have k₂ := TauCeti.ChainComplex.kronecker_homologyπ_homologyπ (k := ℝ)
+    (X := realChains X) (Y := 𝟙_ (ModuleCat.{0} ℝ)) n φ w
+  change ((TopCat.of X).singularKronecker ℝ n ((realCochains X).homologyπ n φ)).hom
+    (realHomologyMap X n ((chains X).homologyπ n z)) = _
+  rw [TopCat.singularKronecker_def]
+  refine ((congrArg _ h₂).trans k₂).trans ?_
+  exact congrArg ((realCochains X).iCycles n φ).hom hw
+
 set_option maxHeartbeats 1000000 in
 /-- Restriction of cochains is adjoint to extension of the coefficients of chains. -/
 theorem kronecker_realRestriction (a : RealCohomology X n) (c : IntegralHomology X n) :
     ((TopCat.of X).singularKronecker ℤ n ((TopCat.of X).restrictScalarsCohomologyMap
       (Int.castRingHom ℝ) realUnit n a)).hom c = realValues X n a c := by
   let D := (TopCat.of X).singularCochainComplex (𝟙_ (ModuleCat.{0} ℝ)) ℝ (𝟙_ (ModuleCat.{0} ℝ))
-  let ρ := (TopCat.of X).restrictScalarsChainMap (Int.castRingHom ℝ) realUnit
   obtain ⟨φ,rfl⟩ := HomologicalComplex.moduleCat_homologyπ_surjective D n a
   obtain ⟨z,rfl⟩ := HomologicalComplex.moduleCat_homologyπ_surjective (chains X) n c
   have h₁ := ConcreteCategory.congr_hom ((TopCat.of X).map_homologyπ_restrictScalarsCohomologyMap
     (Int.castRingHom ℝ) realUnit n) φ
-  have h₂ := ConcreteCategory.congr_hom ((TopCat.of X).homologyπ_restrictScalarsHomologyMap
-    (Int.castRingHom ℝ) realUnit n) z
-  let w := ((((singularSet X).chainComplex (𝟙_ (ModuleCat.{0} ℝ))).sc n).mapCyclesIso
-    (ModuleCat.restrictScalars (Int.castRingHom ℝ))).hom (cyclesMap ρ n z)
-  have hw : ((singularSet X).chainComplex (𝟙_ (ModuleCat.{0} ℝ))).iCycles n w =
-      ρ.f n ((chains X).iCycles n z) := by
-    have h₃ := ConcreteCategory.congr_hom (ShortComplex.mapCyclesIso_hom_iCycles
-      (((singularSet X).chainComplex (𝟙_ (ModuleCat.{0} ℝ))).sc n)
-      (ModuleCat.restrictScalars (Int.castRingHom ℝ))) (cyclesMap ρ n z)
-    exact h₃.trans (ConcreteCategory.congr_hom (cyclesMap_i ρ n) z)
   have hl := (TopCat.of X).iCycles_cyclesMap_restrictScalarsCochainMap (Int.castRingHom ℝ) realUnit n φ
   have k₁ := TauCeti.ChainComplex.kronecker_homologyπ_homologyπ (k := ℤ) (X := chains X)
     (Y := (ModuleCat.restrictScalars (Int.castRingHom ℝ)).obj (𝟙_ (ModuleCat.{0} ℝ))) n
     (cyclesMap ((TopCat.of X).restrictScalarsCochainMap (Int.castRingHom ℝ) realUnit) n
       (((D.sc n).mapCyclesIso (ModuleCat.restrictScalars (Int.castRingHom ℝ))).inv φ)) z
-  have k₂ := TauCeti.ChainComplex.kronecker_homologyπ_homologyπ (k := ℝ)
-    (X := (singularSet X).chainComplex (𝟙_ (ModuleCat.{0} ℝ))) (Y := 𝟙_ (ModuleCat.{0} ℝ)) n φ w
-  rw [TopCat.singularKronecker_def]
-  change _ = ((TopCat.of X).singularKronecker ℝ n (D.homologyπ n φ)).hom
-    (realHomologyMap X n ((chains X).homologyπ n z))
+  refine Eq.trans ?_ (realValues_homologyπ φ z).symm
   rw [TopCat.singularKronecker_def]
   refine (congrArg (fun a ↦ (TauCeti.ChainComplex.kronecker ℤ (chains X) _ n a).hom
     ((chains X).homologyπ n z)) h₁).trans (k₁.trans ?_)
-  refine Eq.trans ?_ ((congrArg _ h₂).trans k₂).symm
-  refine (congrArg (fun g : (chains X).X n ⟶ (ModuleCat.restrictScalars (Int.castRingHom ℝ)).obj
-    (𝟙_ (ModuleCat.{0} ℝ)) ↦ g.hom ((chains X).iCycles n z)) hl).trans ?_
-  exact congrArg (D.iCycles n φ).hom hw.symm
+  exact congrArg (fun g : (chains X).X n ⟶ (ModuleCat.restrictScalars (Int.castRingHom ℝ)).obj
+    (𝟙_ (ModuleCat.{0} ℝ)) ↦ g.hom ((chains X).iCycles n z)) hl
 
 theorem evalSingular_realCochainEquiv (a : RealCohomology X n) (c : IntegralHomology X n) :
     evalSingular X ℝ n (realCochainEquiv X n a) c = realValues X n a c := by

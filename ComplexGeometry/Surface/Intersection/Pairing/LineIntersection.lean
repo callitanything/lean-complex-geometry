@@ -23,7 +23,8 @@ variable {E X : Type} {ι κ τ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ
   [IsManifold 𝓘(ℂ,E) ∞ X] [CompactSpace X] (hd : finrank ℂ E = 2)
   (L : LineCocycle E X ι) (K : LineCocycle E X κ) (P : LineCocycle E X τ)
 
-/-- Intersection number with the complex orientation. -/
+/-- Intersection number with the complex orientation. On a connected surface the first
+Chern classes give the same number, by `intersectionNumber_eq_chern`. -/
 def intersectionNumber : ℤ := surfaceIntersectionForm X hd L.eulerClass K.eulerClass
 
 theorem intersectionNumber_comm :

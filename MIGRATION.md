@@ -110,6 +110,10 @@ without a sign. `serreDualityEquiv` and the equalities of dimensions did not cha
 | `serrePairing_eq_trace` and `pairingDol_eq_formTrace`, with `topForm _ (contract h w.val v.val)` | The same names, with `ANNSComparison.FormSheaf.wedgeCycle (Partners.evaluation _) v w h`. In `pairingDol_eq_formTrace` the left side is now the pairing of `(Partners.evaluation _).flip` |
 | `SerreDuality.contract h w v` | `ANNSComparison.FormSheaf.wedge (Partners.evaluation B.data) v w h`, equal to `(-1) ^ q` times the old form |
 
+## Use the named fundamental class of a curve
+
+`curveFundamentalClass B` is a new name for `-complexFundamentalClass B`. No existing declaration changed its value, and statements that use `curveClass` need no edit. A proof that unfolds `curveClass` now meets `curveFundamentalClass B`. Rewrite with `curveFundamentalClass_eq_neg` to recover the negation. The theorem `chernPeriods_curveFundamentalClass` states the degree formula for it. The [conventions](Conventions.md#chern-classes-and-fundamental-classes) say which classes have the opposite sign.
+
 ## Use American spelling in names
 
 The names of declarations, namespaces, modules and files now use `Fiber`, `Center` and `Neighborhood`. They used `Fibre`, `Centre` and `Neighbourhood` before. Lowercase forms and derived forms such as `centred` change in the same way. For example, `kodaira_fibre_classification` is now `kodaira_fiber_classification`, and the module `ComplexGeometry.Curve.Point.Fibre` is now `ComplexGeometry.Curve.Point.Fiber`. The statements did not change, and the old names were not kept.

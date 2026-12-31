@@ -5117,3 +5117,13 @@ public import ComplexGeometry.Curve.Residue.Trace.Connecting
 public import ComplexGeometry.Curve.Residue.Trace.MittagLeffler
 public import ComplexGeometry.Curve.Residue.Trace.Residue
 public import ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass
+public import ComplexGeometry.Topology.Cohomology.Real.RealChain
+public import ComplexGeometry.Topology.Homology.MayerVietoris.Evaluation
+public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamConnecting
+public import ComplexGeometry.Manifold.OneForm.Cohomology.LogPeriods
+public import ComplexGeometry.Topology.Orientation.Curve.CurveFundamentalClass
+public import ComplexGeometry.Curve.Orientation.RealOrientation
+public import ComplexGeometry.Curve.Orientation.LogDifferential
+public import ComplexGeometry.Curve.Orientation.PointForm
+public import ComplexGeometry.Curve.Orientation.PointPeriod
+public import ComplexGeometry.Curve.Orientation.Period

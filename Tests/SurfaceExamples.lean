@@ -15614,4 +15614,52 @@ example (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) (χ : ℝ → ℝ) (hs : ContDiff �
 
 end SphereDensityTests
 
+section CurveOrientationTests
+
+open TauCeti RiemannSphere CurveOrientation Singular
+open scoped Manifold ContDiff ComplexGeometry.RiemannSphere TauCeti.ComplexManifold
+
+-- The first Chern class of the line of degree one has integral one.
+example : hyperplane.chernPeriods (curveFundamentalClass RiemannSphere) = 1 := by
+  rw [LineCocycle.chernPeriods_curveFundamentalClass, degree_hyperplane]
+
+-- On the class of the TauCeti library the same number changes its sign.
+example : hyperplane.chernPeriods (complexFundamentalClass RiemannSphere) = -1 := by
+  rw [LineCocycle.chernPeriods_complexFundamentalClass, degree_hyperplane]
+
+-- One form has integral one for the complex orientation and period one on the fundamental class.
+example : ∃ σ : closedForms 𝓘(ℝ,ℂ) RiemannSphere 2,
+    integralTopForm (realOrientation RiemannSphere) σ.val.val = 1 ∧
+    deRhamPeriodEquiv ℂ RiemannSphere 2 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ)
+      (curveFundamentalClass RiemannSphere) = 1 := by
+  obtain ⟨c⟩ := nonempty_coordinateRadius (Classical.arbitrary RiemannSphere)
+  exact ⟨c.pointForm, c.integral_pointForm,
+    (deRhamPeriod_curveFundamentalClass _).trans c.integral_pointForm⟩
+
+-- The orientation used for the integral is that of the basis `1, i`.
+example (x : RiemannSphere) :
+    (realOrientation RiemannSphere).orientationAt x = Complex.orientation :=
+  orientationAt_realOrientation x
+
+-- A form that is nonnegative on all pairs `v, iv` and positive on one of them has negative
+-- period on the class of the TauCeti library.
+example (σ : closedForms 𝓘(ℝ,ℂ) RiemannSphere 2)
+    (h : ∀ x (v : ℂ), 0 ≤ σ.val.val x ![v, Complex.I * v])
+    (hp : ∃ x, ∃ v : ℂ, 0 < σ.val.val x ![v, Complex.I * v]) :
+    deRhamPeriodEquiv ℂ RiemannSphere 2 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ)
+      (complexFundamentalClass RiemannSphere : IntegralHomology RiemannSphere 2) < 0 := by
+  have ht := deRhamPeriod_curveFundamentalClass_pos σ h hp
+  have he := map_neg (deRhamPeriodEquiv ℂ RiemannSphere 2 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ))
+    (complexFundamentalClass RiemannSphere : IntegralHomology RiemannSphere 2)
+  exact neg_pos.mp (ht.trans_eq he)
+
+-- The boundary of the fundamental class near a point is a counterclockwise turn.
+example (b : RiemannSphere) :
+    (chartBoundary (chartAt ℂ b) (mem_chart_source ℂ b)).hom
+      ((TopPair.ofSubset (X := TopCat.of RiemannSphere) {b}ᶜ).singularHomologyπ
+        integerCoefficients.{0} 2 (curveFundamentalClass RiemannSphere)) = positiveTurn :=
+  chartBoundary_curveFundamentalClass b
+
+end CurveOrientationTests
+
 end ComplexGeometry.Tests

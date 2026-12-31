@@ -1,6 +1,6 @@
 # Conventions and their relation to the textbooks
 
-This page lists the conventions of the library that differ from one of the following books, or on which the books differ among themselves. It was last updated on 2026-12-31.
+This page lists the conventions of the library that differ from one of the following books, or on which the books differ among themselves. It was last updated on 2027-01-01.
 
 - **D**: J.-P. Demailly, *Complex analytic and differential geometry*, version of 21 June 2012.
 - **H**: D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005.
@@ -16,14 +16,20 @@ The page lists the differences we found. The comparison is not complete, and a s
 
 ## Chern classes and fundamental classes
 
-The library has two integral classes of a line bundle $L$ and two fundamental classes of a compact connected curve. They agree with the books only in the pairs below.
+The first Chern class $c_1(L)$ is [`LineCocycle.firstChern`](ComplexGeometry/LineBundle/Chern/Basic.lean), and the fundamental class $[C]$ of a compact curve is [`curveFundamentalClass`](ComplexGeometry/Topology/Orientation/Curve/CurveFundamentalClass.lean). On a compact connected curve the signs are fixed by two theorems.
 
-| Class of $L$ | Fundamental class | Value |
+- The period of a closed two-form on $[C]$ is its integral for the complex orientation ([`deRhamPeriod_curveFundamentalClass`](ComplexGeometry/Curve/Orientation/Period.lean)). In particular, a form that is positive on the pairs $v,iv$ has positive period.
+- $\langle c_1(L),[C]\rangle=\deg L$ ([`chernPeriods_curveFundamentalClass`](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean)). The value for $\mathcal O(1)$ on $\mathbb P^1$ is $1$.
+
+[`curveClass`](ComplexGeometry/Curve/Degree/CurveChernPeriod.lean) is the image of $[C]$ under a holomorphic map from $C$.
+
+| Convention of the library | In the books | Translation |
 |---|---|---|
-| [`LineCocycle.firstChern`](ComplexGeometry/LineBundle/Chern/Basic.lean), the image of $L$ under the connecting map of the exponential sequence with $f\mapsto e^{2\pi i f}$, as in D V (9.2), H 2.2.13 and B I.6.1 | [`curveClass`](ComplexGeometry/Curve/Degree/CurveChernPeriod.lean), with counterclockwise local boundary | $\deg L$ (`chernPeriods_curveClass`) |
-| [`LineCocycle.eulerClass`](ComplexGeometry/LineBundle/Euler/LineEulerClass.lean), the Euler class of the underlying oriented real plane bundle | `complexFundamentalClass`, from the included TauCeti sources | $\deg L$ (`eulerNumber_eq_degree`) |
+| `LineCocycle.firstChern` is the image of $L$ under the connecting map of the exponential sequence with $f\mapsto e^{2\pi i f}$ | The same definition in D V (9.2), H 2.2.13 and B I.6.1. H defines $c_1$ by curvature in 4.4.8, and in 4.4.12 finds the opposite sign for the connecting map | None. The value $1$ for $\mathcal O(1)$ on $\mathbb P^1$ is also the normalization in H, Remarks 4.4.9 iv), p. 199 |
+| [`LineCocycle.eulerClass`](ComplexGeometry/LineBundle/Euler/LineEulerClass.lean), the Euler class of the underlying oriented real plane bundle in the included TauCeti sources | $c_1(L)$ | On a connected, locally compact Hausdorff manifold with countable basis it is $-c_1(L)$ ([`firstChernLift_eq_neg_eulerClass_of_connected`](ComplexGeometry/LineBundle/Euler/UniversalChernSign.lean)) |
+| `TauCeti.complexFundamentalClass`, from the same sources | $[C]$ | It is $-[C]$ (`curveFundamentalClass_eq_neg`). Its local boundary is clockwise |
 
-The two classes of $L$ are negatives of each other in integral cohomology ([`firstChernLift_eq_neg_eulerClass_of_connected`](ComplexGeometry/LineBundle/Euler/UniversalChernSign.lean)), and `curveClass` is the image of the negative of `complexFundamentalClass`. In the mixed pairs the value is $-\deg L$ ([`chernPeriods_complexFundamentalClass`](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean)). Products of two classes of the same kind, such as intersection numbers on a surface, do not depend on the choice.
+`eulerClass` evaluated on `complexFundamentalClass` also gives $\deg L$ ([`eulerNumber_eq_degree`](ComplexGeometry/Curve/Euler/CurveEulerDegree.lean)). If only one of the two classes is replaced, the value is $-\deg L$, for example for `firstChern` on `complexFundamentalClass` ([`chernPeriods_complexFundamentalClass`](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean)). Products of two classes of the same kind, such as intersection numbers on a surface, do not depend on the choice.
 
 The curvature form [`Weight.form`](ComplexGeometry/LineBundle/Curvature/Form.lean) of a metric $e^{u}\lvert\cdot\rvert$ is $-2i\partial\bar\partial u$. It carries no factor $\tfrac1{2\pi}$, whereas D V (9.5) and H use $\tfrac{i}{2\pi}$ times the curvature for the first Chern class.
 

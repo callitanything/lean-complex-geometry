@@ -21,7 +21,12 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 attribute [local instance low] VectorBundleCore.moduleFiberRestrictScalars
 attribute [local instance] VectorBundleCore.scalarTowerFiberRestrictScalars
 
-/-- The Euler class for the complex orientation of the underlying real plane bundle. -/
+/-- The Euler class for the complex orientation of the underlying real plane bundle, with
+the conventions of the TauCeti library. On a connected, locally compact Hausdorff manifold
+with countable basis it is the negative of the first Chern class `firstChern`, by
+`firstChernLift_eq_neg_eulerClass_of_connected`.
+On a compact connected curve its value on `TauCeti.complexFundamentalClass` is the degree, by
+`eulerNumber_eq_degree`. That class is the negative of `curveFundamentalClass`. -/
 def eulerClass :
     (TopCat.of M).singularCohomology Singular.integerCoefficients.{0} ℤ
       Singular.integerCoefficients.{0} 2 :=

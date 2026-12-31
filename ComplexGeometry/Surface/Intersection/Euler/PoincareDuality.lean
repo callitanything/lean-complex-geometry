@@ -7,8 +7,8 @@ public import ComplexGeometry.Curve.Degree.CurveChernPeriod
 /-!
 # The integral dual of a smooth divisor on a compact complex surface
 
-The Euler convention goes with the orientation from local homology.
-The exponential sequence convention goes with counterclockwise boundaries.
+The dual of `eulerClass` is the image of `TauCeti.complexFundamentalClass`.
+The dual of `firstChernLift` is `curveClass`, the image of `curveFundamentalClass`.
 Both identities hold in integral homology including its torsion subgroup.
 -/
 

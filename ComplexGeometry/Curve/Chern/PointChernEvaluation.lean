@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.Orientation.Curve.CurveBoundary
+public import ComplexGeometry.Topology.Orientation.Curve.CurveFundamentalClass
 public import ComplexGeometry.Topology.Excision.ExcisionLift
 public import ComplexGeometry.Curve.Chern.PointLogEvaluation
 public import ComplexGeometry.Topology.Winding.Exponential
@@ -62,10 +63,16 @@ theorem chernPeriods_complexFundamentalClass :
   unfold chernPeriods at h ⊢
   rwa [L.centeredIso.firstChern_eq, L.centeredIso.degree_eq, neg_one_mul] at h
 
-/-- Evaluation on the class whose local boundary is counterclockwise. -/
+/-- Evaluation on the negative of TauCeti's fundamental class. The class is
+`curveFundamentalClass B`. -/
 theorem chernPeriods_neg_complexFundamentalClass :
     L.chernPeriods (-complexFundamentalClass B) = L.degree := by
   erw [map_neg, chernPeriods_complexFundamentalClass, neg_neg]
+
+/-- The first Chern class evaluates to the degree on the fundamental class of the curve. -/
+theorem chernPeriods_curveFundamentalClass :
+    L.chernPeriods (curveFundamentalClass B) = L.degree :=
+  L.chernPeriods_neg_complexFundamentalClass
 
 end LineCocycle
 
