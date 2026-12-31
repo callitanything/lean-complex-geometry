@@ -13280,4 +13280,1444 @@ example (hshape : IrreducibleFibreShape E S .II) :
 
 end DefectOneParameterTests
 
+section ZeroBettiCurveTests
+
+open Function Filter Set IsManifold Module
+open scoped ContDiff Manifold Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  (d : finrank ℂ E = 2) (hb : bettiNumber X 2 = 0)
+  {S T : Set X} (hS : IsAnalyticHypersurface E S) (hT : IsAnalyticHypersurface E T)
+  (hiS : IsIrreducibleAnalyticSubset E S) (hiT : IsIrreducibleAnalyticSubset E T)
+
+example : Disjoint S T ∨ S = T := by
+  by_cases h : S = T
+  · exact .inr h
+  · exact .inl (hS.disjoint_of_irreducible_bettiNumber_eq_zero d hb hT hiS hiT h)
+
+example : IsSmoothHypersurface ℂ E S ∨
+    ∃ x, IsOrdinaryCuspAt E S x ∨ IsOrdinaryDoublePointAt E S x := by
+  obtain ⟨Y,_,_,_,_,_,_,ν,hν,hcase⟩ :=
+    hS.exists_normalization_local_models_of_bettiNumber_eq_zero d hb hiS
+  rcases hcase with ⟨hs,_⟩ | ⟨_,x,⟨_,_,_,hc⟩,_⟩
+  · exact .inl hs
+  · rcases hc with ⟨_,hc⟩ | ⟨_,hn⟩
+    · exact .inr ⟨x,.inl hc⟩
+    · exact .inr ⟨x,.inr hn⟩
+
+example (h : IsClassVII E X) :
+    finrank ℂ (holomorphicCohomology E X 1) = 1 ∧ structureEulerChar E X = 0 :=
+  ⟨h.irregularity_and_euler.1,h.irregularity_and_euler.2.2⟩
+
+end ZeroBettiCurveTests
+
+section TorsionRestrictionTests
+
+open Function Set IsManifold Module LineCocycle
+open scoped ContDiff Manifold Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  {ι κ : Type*} {F : LineCocycle E X ι} {T : LineCocycle E X κ} {s : F.sections}
+
+example (hVII : IsClassVII E X) (d : finrank ℂ E = 2) (hb : bettiNumber X 2 = 0)
+    (ha : algebraicDimension E X = 0) (hs : s ≠ 0) (hc : T.firstChern = 0)
+    (ho : orderOf T.picardClass = 3)
+    (hT : 0 < finrank ℂ (moduleCohomology (divisorModule s T) 0)) :
+    finrank ℂ (moduleCohomology (divisorModule s (T.power (-1))) 0) = 0 := by
+  by_contra h
+  exact LineCocycle.not_both_torsion_restrictions d hb ha hVII.irregularity_and_euler.2.2
+    hs hc ho ⟨hT, Nat.pos_of_ne_zero h⟩
+
+end TorsionRestrictionTests
+
+section ClassVIICurveSmoothTests
+
+open Function Set IsManifold Module
+open scoped ContDiff Manifold Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B]
+  {S : Set X} {ν : B → X}
+
+example (hν : IsCurveNormalization E S ν) (hS : IsAnalyticHypersurface E S)
+    (hi : IsIrreducibleAnalyticSubset E S) (hVII : IsClassVII E X)
+    (ha : algebraicDimension E X = 0) (hb : bettiNumber X 2 = 0) :
+    curveGenus B ≠ 0 := hν.genus_ne_zero_of_classVII hS hi hVII ha hb
+
+example (hS : IsAnalyticHypersurface E S) (hi : IsIrreducibleAnalyticSubset E S)
+    (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0)
+    (hb : bettiNumber X 2 = 0) : IsSmoothHypersurface ℂ E S :=
+  hS.smooth_of_classVII hi hVII ha hb
+
+example (hS : IsAnalyticHypersurface E S) (hi : IsIrreducibleAnalyticSubset E S)
+    (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0)
+    (hb : bettiNumber X 2 = 0) :
+    ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : ChartedSpace ℂ Y)
+      (_ : IsManifold 𝓘(ℂ) ∞ Y) (_ : T2Space Y) (_ : CompactSpace Y)
+      (_ : ConnectedSpace Y) (ν : Y → X), IsCurveNormalization E S ν ∧
+      IsSmoothHypersurface ℂ E S ∧ curveGenus Y = 1 :=
+  hS.exists_smooth_genus_one_normalization_of_classVII hi hVII ha hb
+
+end ClassVIICurveSmoothTests
+
+section ClassVIIEllipticTests
+
+open Function Set IsManifold Module
+open scoped ContDiff Manifold Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
+
+example (hVII : IsClassVII E X) (f : IsEllipticFibration E p)
+    (hm : IsRelativelyMinimal E p) :
+    (multipleFibreList f.holomorphic f.surjective).length ≤ 3 := by
+  rcases hVII.elliptic_multipleFibre_cases f hm with h | ⟨k,_,h⟩ | h | h | h
+  · omega
+  all_goals have hh := h.length_eq; simp at hh; omega
+
+example (hVII : IsClassVII E X) (f : IsEllipticFibration E p)
+    (hm : IsRelativelyMinimal E p) (b : B) :
+    curveGenus B = 0 ∧ IsSmoothHypersurface ℂ E (p ⁻¹' {b}) :=
+  ⟨(hVII.elliptic_base_and_smooth_fibres f hm).1,
+    (hVII.elliptic_base_and_smooth_fibres f hm).2 b⟩
+
+end ClassVIIEllipticTests
+
+section ClassVIICurveRestrictionTests
+
+open Function Set IsManifold Module LineCocycle
+open scoped ContDiff Manifold Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  {ι : Type*} {F : LineCocycle E X ι} {s : F.sections} {S : Set X}
+
+example (hr : F.IsReducedSection s S) (hi : IsIrreducibleAnalyticSubset E S)
+    (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0) (hb : bettiNumber X 2 = 0) :
+    Injective (LineCocycle.divisorCohomologyMap s 1) :=
+  (hr.restriction_and_adjoint_of_classVII hi hVII ha hb).1
+
+example (hr : F.IsReducedSection s S) (hi : IsIrreducibleAnalyticSubset E S)
+    (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0) (hb : bettiNumber X 2 = 0) :
+    Subsingleton (((F.power (-1)).homLine (canonicalLine E X)).sections) :=
+  (hr.restriction_and_adjoint_of_classVII hi hVII ha hb).2.2
+
+end ClassVIICurveRestrictionTests
+
+section ClassVIICurveCountTests
+
+open Function Set IsManifold Module LineCocycle
+open scoped ContDiff Manifold Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X] {S T : Set X}
+
+example (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0) (hb : bettiNumber X 2 = 0) :
+    {S : Set X | IsAnalyticHypersurface E S ∧ IsIrreducibleAnalyticSubset E S}.encard ≤ 2 :=
+  hVII.irreducible_curves_encard_le_two ha hb
+
+example (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0) (hb : bettiNumber X 2 = 0)
+    (hS : IsAnalyticHypersurface E S) (hiS : IsIrreducibleAnalyticSubset E S)
+    (hT : IsAnalyticHypersurface E T) (hiT : IsIrreducibleAnalyticSubset E T) (hne : S ≠ T) :
+    ((canonicalLine E X).tensor (hS.reducedLine.tensor hT.reducedLine)).IsTrivial :=
+  hVII.anticanonical_of_two_irreducible_curves ha hb hS hiS hT hiT hne
+
+end ClassVIICurveCountTests
+
+section ClassVIICommonTransitionTests
+
+open TopologicalSpace CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology ANNS.LineClass
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] {U : X → Opens X}
+
+example (hU : ∀ x, x ∈ U x) (hu : iSup U = ⊤)
+    (z : A (GX (TopCat.of X) ℤ) U 1) (hz : d (GX (TopCat.of X) ℤ) U 1 z = 0)
+    (c : ℂ) : ∃ L : LineCocycle E X X, L.domain = U ∧
+      ∀ i j (x : (meet (X := TopCat.of X) U ![i,j] : Opens X)) (s : X → ℂ),
+        L.coeff s j x = Complex.exp ((-c * (integralCechTransition z i j x : ℂ)) * period) *
+          L.coeff s i x := by
+  obtain ⟨L,_,hdom,_,hfactor⟩ := exists_line_of_scaled_integral_cocycle (E := E) hU hu z hz c
+  refine ⟨L,hdom,?_⟩
+  intro i j x s
+  have hi : x.val ∈ L.domain i := by rw [hdom]; exact x.property 0
+  have hj : x.val ∈ L.domain j := by rw [hdom]; exact x.property 1
+  rw [L.coeff_change s hi hj, hfactor i j x]
+
+example (c : ℂ) : Complex.exp ((-c * (3 : ℂ)) * period) =
+    (Complex.exp ((-c * period) / (2 : ℂ))) ^ (6 : ℤ) := by
+  simpa using signed_exp_transition_root 2 (by decide) c 3
+
+section TwoPicardClasses
+
+variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+
+example (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0) (a b : PicardGroup E X) :
+    ∃ (m : ℕ), 0 < m ∧ ∃ (V : X → Opens X) (L₁ L₂ : LineCocycle E X X),
+      L₁.domain = V ∧ L₂.domain = V ∧ L₁.picardClass = a ^ m ∧ L₂.picardClass = b ^ m := by
+  obtain ⟨_,V,_,_,_,_,m,hm,_,_,h⟩ := hVII.exists_common_root_transition_models hb
+  obtain ⟨_,_,L₁,_,_,h₁,hV₁,_,_⟩ := h a
+  obtain ⟨_,_,L₂,_,_,h₂,hV₂,_,_⟩ := h b
+  exact ⟨m,hm,V,L₁,L₂,hV₁,hV₂,h₁,h₂⟩
+
+end TwoPicardClasses
+
+end ClassVIICommonTransitionTests
+
+section ClassVIITwoFlatFramesTests
+
+open Function Set IsManifold Module TopologicalSpace
+open scoped ContDiff Manifold Topology
+open CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X] {ι : Type*}
+  {L L₁ L₂ : LineCocycle E X ι} {U : X → Opens X}
+  {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+
+example (D : IntegralFlatFrames L U z m) (s : L.sections) (i j : X)
+    (y : (D.cover i ⊓ D.cover j : Opens X)) :
+    D.coefficient s j (Opens.inclusion inf_le_right y) =
+      frameTransition L D.frame i j y * D.coefficient s i (Opens.inclusion inf_le_left y) :=
+  D.coefficient_change s i j y
+
+example (D : IntegralFlatFrames L U z m) (s : L.sections) (i : X) (y : D.cover i) :
+    D.coefficient s i y = 0 ↔ s.val y.val = 0 := D.coefficient_eq_zero_iff s i y
+
+example (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0) :
+    ∃ (U : X → Opens X) (z : A (GX (TopCat.of X) ℤ) U 1) (m : ℕ), 0 < m ∧
+      ∃ (D₁ : IntegralFlatFrames L₁ U z m) (D₂ : IntegralFlatFrames L₂ U z m),
+        D₁.cover = D₂.cover := by
+  obtain ⟨_,U,_,_,z,_,m,hm,_,_,h⟩ := hVII.exists_two_common_flat_frames (ι := ι) hb
+  obtain ⟨_,_,D₁,D₂,he,_,_⟩ := h L₁ L₂
+  exact ⟨U,z,m,hm,D₁,D₂,he⟩
+
+end ClassVIITwoFlatFramesTests
+
+section FlatMultiplierNormTests
+
+open Function Set IsManifold Module TopologicalSpace
+open scoped ContDiff Manifold Topology
+open CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [PreconnectedSpace X] {ι κ : Type*}
+  {L : LineCocycle E X ι} {K : LineCocycle E X κ} {U : X → Opens X}
+  {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+
+example (D : IntegralFlatFrames L U z m) (Q : IntegralFlatFrames K U z m)
+    (hcover : D.cover = Q.cover) (hm : 0 < m)
+    (s : L.sections) (t : K.sections) (hs : s ≠ 0) (ht : t ≠ 0)
+    (y w : X) (hy : s.val y = 0) (hw : t.val w = 0) :
+    (‖D.multiplier‖ < 1 ∧ ‖Q.multiplier‖ < 1) ∨
+      (1 < ‖D.multiplier‖ ∧ 1 < ‖Q.multiplier‖) :=
+  D.norm_multipliers_same_side Q hcover hm s t hs ht y w hy hw
+
+end FlatMultiplierNormTests
+
+section FlatJacobianTests
+
+open Function Set IsManifold Module TopologicalSpace
+open scoped ContDiff Manifold Topology
+open CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {ι κ : Type*} {L : LineCocycle E X ι} {K : LineCocycle E X κ}
+  {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+  (D : IntegralFlatFrames L U z m) (Q : IntegralFlatFrames K U z m)
+  (hcover : D.cover = Q.cover) (k : Basis (Fin 2) ℂ E) (s : L.sections) (t : K.sections)
+
+example (i : X) (x : D.cover i) :
+    (D.globalWedge Q hcover k s t).val x.val = (D.localWedge Q hcover k s t i).val x :=
+  D.globalWedge_apply Q hcover k s t i x
+
+example (i : X) (x : D.cover i)
+    (h : (D.globalWedge Q hcover k s t).val x.val ≠ 0) :
+    IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ, Fin 2 → ℂ) ∞ (D.localCoordinates Q hcover s t i) x :=
+  D.localCoordinates_isLocalDiffeomorphAt Q hcover k s t i x h
+
+example (i : X) (x : D.cover i) (h : ∀ y, s.val y ≠ 0 ∨ t.val y ≠ 0) :
+    D.localCoordinates Q hcover s t i x ≠ 0 := D.localCoordinates_ne_zero Q hcover s t i x h
+
+end FlatJacobianTests
+
+section ClassVIIActualWedgeTests
+
+open Function Set IsManifold Module TopologicalSpace
+open scoped ContDiff Manifold Topology
+open CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X] {S T : Set X}
+  (hS : IsAnalyticHypersurface E S) (hT : IsAnalyticHypersurface E T)
+  (hiS : IsIrreducibleAnalyticSubset E S) (hiT : IsIrreducibleAnalyticSubset E T)
+  (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0) (hb : bettiNumber X 2 = 0)
+  (hne : S ≠ T) {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+  (D : IntegralFlatFrames hS.reducedLine U z m) (Q : IntegralFlatFrames hT.reducedLine U z m)
+  (hcover : D.cover = Q.cover) (k : Basis (Fin 2) ℂ E)
+
+example (hm : 0 < m) (hu : iSup U = ⊤)
+    (hz : d (GX (TopCat.of X) ℤ) U 1 z = 0)
+    (hperiod : integralHolomorphicClass E X 1 (kappa (GX (TopCat.of X) ℤ) 1 hu (cl z hz)) ≠ 0) :
+    D.globalWedge Q hcover k hS.reducedSection hT.reducedSection ≠ 0 :=
+  IsClassVII.two_curve_globalWedge_ne_zero hS hT hiS hiT hVII ha hb hne D Q hcover k hm hu hz hperiod
+
+end ClassVIIActualWedgeTests
+
+section FlatPairCoverTests
+
+open Function Set TopologicalSpace
+open scoped Manifold
+open CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] {ι κ : Type*}
+  {L : LineCocycle E X ι} {K : LineCocycle E X κ}
+  {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+  (D : IntegralFlatFrames L U z m) (Q : IntegralFlatFrames K U z m)
+  (hcover : D.cover = Q.cover)
+
+example : IsCoveringMap ((D.pairCocycle Q hcover).projection
+    (F := IntegralFlatFrames.PairMultiplierGroup D Q)) :=
+  D.pairCocycle_isCoveringMap Q hcover
+
+example (i j : X) {x : X} (hi : x ∈ D.cover i) (hj : x ∈ D.cover j) :
+    (D.pairCocycle Q hcover).transition i j x =
+      WithTopology.toTopology ⊥ (D.pairedFrameTransition Q hcover i j ⟨x, hi, hj⟩) :=
+  D.pairCocycle_transition Q hcover i j hi hj
+
+example (s : L.sections) (t : K.sections) (i j : X)
+    (y : (D.cover i ⊓ D.cover j : Opens X))
+    (h : commonPowerMultipliers (Units.mk0 D.multiplier D.multiplier_ne_zero)
+      (Units.mk0 Q.multiplier Q.multiplier_ne_zero) m) :
+    let Q' := Q.refine D.cover (fun i ↦ le_of_eq (congrFun hcover i)) D.mem
+    let g := D.pairedFrameTransition Q hcover i j y
+    ((((h * g).val.1 : ℂ) * D.coefficient s i (Opens.inclusion inf_le_left y)),
+      (((h * g).val.2 : ℂ) * Q'.coefficient t i (Opens.inclusion inf_le_left y))) =
+    (((h.val.1 : ℂ) * D.coefficient s j (Opens.inclusion inf_le_right y)),
+      ((h.val.2 : ℂ) * Q'.coefficient t j (Opens.inclusion inf_le_right y))) :=
+  D.pairedFrameTransition_glue Q hcover s t i j y h
+
+end FlatPairCoverTests
+
+section FlatPairDevelopingTests
+
+open Function Set TopologicalSpace IsManifold Module
+open scoped ContDiff Manifold Topology
+open CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {ι κ : Type*} {L : LineCocycle E X ι} {K : LineCocycle E X κ}
+  {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+  (D : IntegralFlatFrames L U z m) (Q : IntegralFlatFrames K U z m)
+  (hcover : D.cover = Q.cover) (s : L.sections) (t : K.sections)
+
+example (i : X) (x : D.cover i) (h : IntegralFlatFrames.PairMultiplierGroup D Q) :
+    D.developingMap Q hcover s t ((D.pairCocycle Q hcover).chartLift i (x,h)) =
+      D.developingChart Q hcover s t i x h :=
+  D.developingMap_chart Q hcover s t i x h
+
+example (hdisj : ∀ x, s.val x ≠ 0 ∨ t.val x ≠ 0) (k : Basis (Fin 2) ℂ E)
+    (hw : ∀ x, (D.globalWedge Q hcover k s t).val x ≠ 0) :
+    IsLocalHomeomorph (D.puncturedDevelopingMap Q hcover s t hdisj) :=
+  D.puncturedDevelopingMap_isLocalHomeomorph Q hcover s t hdisj k hw
+
+end FlatPairDevelopingTests
+
+section FlatPairProperTests
+
+open Function Set TopologicalSpace IsManifold Module
+open scoped ContDiff Manifold Topology
+open CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [CompactSpace X] [T2Space X]
+  {ι κ : Type*} {L : LineCocycle E X ι} {K : LineCocycle E X κ}
+  {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+  (D : IntegralFlatFrames L U z m) (Q : IntegralFlatFrames K U z m)
+  (hcover : D.cover = Q.cover) (s : L.sections) (t : K.sections)
+
+example (hdisj : ∀ x, s.val x ≠ 0 ∨ t.val x ≠ 0) (hm : 0 < m)
+    (hside : (‖D.multiplier‖ < 1 ∧ ‖Q.multiplier‖ < 1) ∨
+      (1 < ‖D.multiplier‖ ∧ 1 < ‖Q.multiplier‖))
+    (k : Basis (Fin 2) ℂ E) (hw : ∀ x, (D.globalWedge Q hcover k s t).val x ≠ 0) :
+    IsCoveringMap (D.puncturedDevelopingMap Q hcover s t hdisj) :=
+  D.puncturedDevelopingMap_isCoveringMap Q hcover s t hdisj hm hside k hw
+
+example {r : ℝ} (hr : 0 < r) (a : ℝ) : Continuous (weightedPairHeight r a) :=
+  weightedPairHeight_continuous hr a
+
+end FlatPairProperTests
+
+section ClassVIITwoCurveCoverTests
+
+open Function Set TopologicalSpace IsManifold Module
+open scoped ContDiff Manifold Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X] {S T : Set X}
+  (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0) (hb : bettiNumber X 2 = 0)
+  (hS : IsAnalyticHypersurface E S) (hiS : IsIrreducibleAnalyticSubset E S)
+  (hT : IsAnalyticHypersurface E T) (hiT : IsIrreducibleAnalyticSubset E T) (hne : S ≠ T)
+
+example :
+    letI : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
+    HasPuncturedCover E X :=
+  hVII.hasPuncturedCover_of_two_irreducible_curves ha hb hS hiS hT hiT hne
+
+end ClassVIITwoCurveCoverTests
+
+section LightweightTorsionNumbersTests
+
+open Function Set TopologicalSpace IsManifold Module TauCeti
+open scoped ContDiff Manifold Topology ENat TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] [ConnectedSpace X]
+
+example (h : IsK3Surface E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 24 ↔ bettiNumber X 2 = 22 :=
+  h.eulerChar_eq_twentyFour_iff
+
+example (h : IsEnriquesSurface E X) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 12 ↔ bettiNumber X 2 = 10 :=
+  h.eulerChar_eq_twelve_iff
+
+example {ι : Type*} (A : LineCocycle E X ι) (m : ℤ) :
+    finrank ℂ ((A.power m).homLine A).sections = finrank ℂ (A.power (1 - m)).sections :=
+  LineCocycle.finrank_homLine_power_self A m
+
+end LightweightTorsionNumbersTests
+
+section SphereFibreRealPeriodTests
+
+open Function Set TopologicalSpace IsManifold
+open CategoryTheory ANNS.AlgebraicTopology ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison ANNS.ChapterII.OrderedCech.TopologicalComparison
+open scoped Topology RiemannSphere
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [ConnectedSpace X] [CompactSpace X] {p : X → RiemannSphere}
+  (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hsurj : Surjective p)
+  (hc : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) →
+    IsPreconnected (p ⁻¹' {b}))
+
+example (v : Hs (GX (TopCat.of X) ℤ) 1) (hv : integralHolomorphicClass E X 1 v ≠ 0)
+    (b : RiemannSphere) :
+    BaseMap.pullConstant (Trace.incl (X := TopCat.of X) (p ⁻¹' {b})) ℝ 1
+      (Sheaf.H.map (coefficient (TopCat.of X) (Int.castRingHom ℝ).toAddMonoidHom.toIntLinearMap) 1 v) ≠ 0 :=
+  integralPeriod_realRestriction_ne_zero_sphere hp hsurj hc v hv b
+
+end SphereFibreRealPeriodTests
+
+section GenusZeroFibreRealPeriodTests
+
+open Function Set TopologicalSpace IsManifold
+open CategoryTheory ANNS.AlgebraicTopology ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison ANNS.ChapterII.OrderedCech.TopologicalComparison
+open scoped Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [ConnectedSpace X] [CompactSpace X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [ConnectedSpace B] [CompactSpace B] {p : X → B}
+  (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hc : ∀ b, IsPreconnected (p ⁻¹' {b})) (hg : curveGenus B = 0)
+
+example (v : Hs (GX (TopCat.of X) ℤ) 1) (hv : integralHolomorphicClass E X 1 v ≠ 0)
+    (b : B) :
+    BaseMap.pullConstant (Trace.incl (X := TopCat.of X) (p ⁻¹' {b})) ℝ 1
+      (Sheaf.H.map (coefficient (TopCat.of X) (Int.castRingHom ℝ).toAddMonoidHom.toIntLinearMap) 1 v) ≠ 0 :=
+  genusZero_integralPeriod_realRestriction_ne_zero hp hs hc hg v hv b
+
+end GenusZeroFibreRealPeriodTests
+
+section TwoFibreCoverTests
+
+open Function Filter Set TopologicalSpace IsManifold Module Topology
+open scoped ContDiff Manifold Topology
+open CategoryTheory Opposite ANNS.ChapterII.OrderedCech
+open ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open ComplexGeometry.LineCocycle
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [ConnectedSpace B] [CompactSpace B] {ι κ : Type*}
+  {L : LineCocycle E X ι} {K : LineCocycle E X κ}
+  {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+  (D : IntegralFlatFrames L U z m) (Q : IntegralFlatFrames K U z m)
+  (hcover : D.cover = Q.cover) (k : Basis (Fin 2) ℂ E)
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hc : ∀ b, IsPreconnected (p ⁻¹' {b})) (hg : curveGenus B = 0)
+  (a b : B) (hab : a ≠ b) (s : L.sections) (t : K.sections)
+  (hsa : ∀ x, s.val x = 0 ↔ p x = a) (htb : ∀ x, t.val x = 0 ↔ p x = b)
+  (hsm : IsSmoothHypersurface ℂ E (p ⁻¹' {a})) (htrans : IsTransverseSection s)
+  (htriv : ((canonicalLine E X).tensor (L.tensor K)).IsTrivial)
+
+include D Q hcover hp hs hc hg hab hsa htb hsm htrans htriv in
+example (hm : 0 < m) (hu : iSup U = ⊤)
+    (hz : d (GX (TopCat.of X) ℤ) U 1 z = 0)
+    (hperiod : integralHolomorphicClass E X 1 (kappa (GX (TopCat.of X) ℤ) 1 hu (cl z hz)) ≠ 0) :
+    letI : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [finrank_eq_card_basis k]; simp)
+    HasPuncturedCover E X := by
+  exact D.hasPuncturedCover_of_two_fibre_sections Q hcover k hp hs hc hg a b hab s t hsa htb hsm htrans htriv hm hu hz hperiod
+
+end TwoFibreCoverTests
+
+section WeightedPicardTests
+
+open ComplexGeometry.LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] {ι : Fin 2 → Type*}
+  (L : ∀ j, LineCocycle E X (ι j)) (m : Fin 2 → ℕ)
+
+example : (weightedTensor L m).picardClass =
+    (L 0).picardClass ^ m 0 * (L 1).picardClass ^ m 1 := by
+  simpa [Fin.prod_univ_two] using picardClass_weightedTensor L m
+
+end WeightedPicardTests
+
+section TwoPrimitiveFibresTests
+
+open Function Set TopologicalSpace IsManifold
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [ConnectedSpace B] [CompactSpace B] [Nontrivial B]
+  {p : X → B} (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p)
+  (hg : curveGenus B = 0) (hχ : structureEulerChar E X = 0)
+  (a b : B) (hab : a ≠ b)
+  (hsub : multipleFibreValues f.holomorphic f.surjective ⊆ {a,b})
+
+example : ((canonicalLine E X).tensor ((primitiveFibreLine f.holomorphic f.surjective a).tensor
+      (primitiveFibreLine f.holomorphic f.surjective b))).IsTrivial :=
+  f.twoPrimitiveFibres_anticanonical hm hg hχ a b hab hsub
+
+end TwoPrimitiveFibresTests
+
+section ClassVIIEllipticTwoMultipleCoverTests
+
+open Function Set TopologicalSpace IsManifold
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [ConnectedSpace B] [CompactSpace B] [Nontrivial B]
+  {p : X → B} (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0)
+  (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p)
+  (hcard : (multipleFibreList f.holomorphic f.surjective).length ≤ 2)
+
+example :
+    letI : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
+    HasPuncturedCover E X :=
+  hVII.hasPuncturedCover_of_elliptic_two_multiples hb f hm hcard
+
+end ClassVIIEllipticTwoMultipleCoverTests
+
+section HolomorphicLiftGermTests
+
+open TopologicalSpace CategoryTheory Opposite
+open scoped Topology
+
+example (x : ℂ) : ∃ y : HolomorphicLiftSpace ℂ (id : ℂ → ℂ) id,
+    holomorphicLiftBase ℂ id id y = x ∧ holomorphicLiftValue ℂ id id y = x := by
+  let U : Opens ℂ := ⊤
+  let s := holomorphicLiftSection ℂ (id : ℂ → ℂ) id U Subtype.val contMDiff_subtypeVal
+    (fun _ ↦ rfl)
+  let y := holomorphicLiftGerm ℂ (id : ℂ → ℂ) id U x (Opens.mem_top x) s
+  refine ⟨y, rfl, ?_⟩
+  exact holomorphicLiftValue_germ (id : ℂ → ℂ) id U x (Opens.mem_top x) s
+
+end HolomorphicLiftGermTests
+
+section CoveringGermBranchTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter Polynomial IsManifold
+open scoped Topology
+
+variable {X : TopCat} (F : TopCat.Sheaf (Type) X) {ι : Type}
+  (U : Opens X) (hU : IsPreconnected (U : Set X))
+  (s : ι → F.presheaf.obj (op U))
+  (hbij : ∀ x (hx : x ∈ U), Bijective (fun i ↦ F.presheaf.germ U x hx (s i)))
+
+example (x : X) (hx : x ∈ U) : Bijective (F.presheaf.germ U x hx) :=
+  connected_germ_bijective_of_branches F U hU s hbij x hx
+
+example : ∃ ζ : ℂ, ζ ^ 2 = 1 ∧ (fun y : ℂ ↦ -y) =ᶠ[𝓝 (0 : ℂ)] (fun y ↦ ζ * y) := by
+  apply eventuallyEq_root_mul_of_pow_eq (x := (0 : ℂ)) (m := 2) (by decide)
+    (contMDiffAt_id.neg) contMDiffAt_id
+  exact Eventually.of_forall (fun y ↦ by ring)
+
+end CoveringGermBranchTests
+
+section PrimitiveFibrePowerTests
+
+open Function Filter Set TopologicalSpace IsManifold
+open scoped Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [PreconnectedSpace X] [TopologicalSpace B] [ChartedSpace ℂ B]
+  [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B] {p : X → B}
+  (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p) (b : B)
+  {x : X} (hx : p x = b)
+
+example : ∃ g : X → ℂ, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x ∧ g x = 0 ∧
+      (¬ ∀ᶠ y in 𝓝 x, g y = 0) ∧ ∀ᶠ y in 𝓝 x,
+        curveParameter b (p y) = g y ^ fibreMultiplicity hp hs b :=
+  primitiveFibre_local_power hp hs b hx
+
+end PrimitiveFibrePowerTests
+
+section FibreLiftPowerBranchesTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  {p : X → B} {q : D → B} {b : B} (A : FibrePowerCharts q b) (U : Opens X) (m : ℕ)
+  (H : FibreLiftPowerData E p A U m)
+
+example (x : U) : Bijective (H.branchGerm x) := H.branchGerm_bijective x
+
+end FibreLiftPowerBranchesTests
+
+section MatchedFibreCoverTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [PreconnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity hp hs b)
+
+include hp hs hq hqclosed hqsurj hf hmatch in
+/-- A curve map with matching local multiplicities gives a covering by germs of local lifts. -/
+example :
+    IsCoveringMap (holomorphicLiftBase E p q) ∧ Surjective (holomorphicLiftBase E p q) := by
+  exact holomorphicLiftBase_covering_of_matchedMultiplicity hp hs hq hqclosed hqsurj hf hmatch
+
+end MatchedFibreCoverTests
+
+section HolomorphicLiftValueTests
+
+open IsManifold
+open scoped ContDiff Manifold Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] (p : X → B) (q : D → B)
+  (hπ : IsCoveringMap (holomorphicLiftBase E p q))
+
+example :
+    letI : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
+    letI : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) :=
+      isManifold_liftAtlas hπ.isLocalHomeomorph
+    ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (holomorphicLiftValue E p q) :=
+  holomorphicLiftValue_contMDiff_of_cover p q hπ
+
+end HolomorphicLiftValueTests
+
+section PrimitiveRegularFibrePowerTests
+
+open Function Filter Set TopologicalSpace IsManifold
+open scoped Topology
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [PreconnectedSpace X] [TopologicalSpace B] [ChartedSpace ℂ B]
+  [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B] {p : X → B}
+  (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p) (b : B)
+  {x : X} (hx : p x = b) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+  (hc : IsConnected (p ⁻¹' {b}))
+  (hr : hypersurfaceRegularLocus E (p ⁻¹' {b}) = p ⁻¹' {b})
+
+example : ∃ g : X → ℂ, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x ∧ g x = 0 ∧
+    Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) g x) ∧ (¬ ∀ᶠ y in 𝓝 x, g y = 0) ∧
+    ∀ᶠ y in 𝓝 x, curveParameter b (p y) = g y ^ fibreMultiplicity hp hs b :=
+  primitiveFibre_local_regular_power hp hs b hx e hc hr
+
+end PrimitiveRegularFibrePowerTests
+
+section PrescribedPowerDataTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [PreconnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity hp hs b)
+  (x : X) (g : X → ℂ) (hg : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x)
+  (hpow : ∀ᶠ y in 𝓝 x, curveParameter (p x) (p y) = g y ^ fibreMultiplicity hp hs (p x))
+
+example : ∃ (U : Opens X), x ∈ U ∧ IsPreconnected (U : Set X) ∧
+    ∃ (b : B) (m : ℕ) (A : FibrePowerCharts q b) (H : FibreLiftPowerData E p A U m),
+      ∀ y : U, H.coordinate y = g y.val :=
+  exists_powerData_of_local_power hp hs hq hqclosed hf hmatch x g hg hpow
+
+
+example : ∃ (U : Opens X), x ∈ U ∧ IsPreconnected (U : Set X) ∧
+    ∃ (A : FibrePowerCharts q (p x))
+      (H : FibreLiftPowerData E p A U (fibreMultiplicity hp hs (p x))),
+      ∀ y : U, H.coordinate y = g y.val :=
+  exists_powerData_of_local_power_at hp hs hq hqclosed hf hmatch x g hg hpow
+
+end PrescribedPowerDataTests
+
+section MatchedLiftSubmersionTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [PreconnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity hp hs b)
+  (hπ : IsCoveringMap (holomorphicLiftBase E p q))
+  (e : E ≃ₗ[ℂ] ℂ × ℂ) (hc : ∀ b, IsConnected (p ⁻¹' {b}))
+  (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
+
+
+include hp hs hq hqclosed hf hmatch e hc hsm in
+example :
+    letI : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
+    letI : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) :=
+      isManifold_liftAtlas hπ.isLocalHomeomorph
+    ∀ y, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) (holomorphicLiftValue E p q) y) :=
+  holomorphicLiftValue_submersive_of_smoothFibres hp hs hq hqclosed hf hmatch hπ e hc hsm
+
+end MatchedLiftSubmersionTests
+
+section MatchedRegularFibreTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [PreconnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity hp hs b)
+
+
+include hq hqclosed hf hmatch in
+example (x : X) (hm : fibreMultiplicity hp hs (p x) = 1) (i : ↥(q ⁻¹' {p x})) :
+    ∃! y : HolomorphicLiftSpace E p q,
+      holomorphicLiftBase E p q y = x ∧ holomorphicLiftValue E p q y = i.val :=
+  existsUnique_lift_point_of_multiplicity_one hp hs hq hqclosed hf hmatch x hm i
+
+end MatchedRegularFibreTests
+
+section LiftFibreHomeomorphTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [PreconnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity hp hs b)
+
+
+include hp hs hq hqclosed hqsurj hf hmatch in
+example (b : B) (hm : fibreMultiplicity hp hs b = 1) (d : D) (hqd : q d = b) :
+    ∃ e : ↥(holomorphicLiftValue E p q ⁻¹' {d}) ≃ₜ ↥(p ⁻¹' {b}),
+      ∀ y, (e y).val = holomorphicLiftBase E p q y.val :=
+  liftValue_fibre_homeomorph hp hs hq hqclosed hqsurj hf hmatch b hm d hqd
+
+end LiftFibreHomeomorphTests
+
+section MatchedLiftConnectedTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [PreconnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D] [PreconnectedSpace D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity hp hs b)
+  (e : E ≃ₗ[ℂ] ℂ × ℂ) (hc : ∀ b, IsConnected (p ⁻¹' {b}))
+  (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
+  (hreg : ∃ b, ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+
+
+include hp hs hq hqclosed hqsurj hf hmatch e hc hsm hreg in
+example :
+    let hπ := (holomorphicLiftBase_covering_of_matchedMultiplicity hp hs hq hqclosed hqsurj hf hmatch).1
+    letI : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
+    letI : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) := isManifold_liftAtlas hπ.isLocalHomeomorph
+    (∀ d, IsConnected (holomorphicLiftValue E p q ⁻¹' {d})) ∧ ConnectedSpace (HolomorphicLiftSpace E p q) :=
+  holomorphicLiftValue_connected hp hs hq hqclosed hqsurj hf hmatch e hc hsm hreg
+
+end MatchedLiftConnectedTests
+
+section MatchedLiftEllipticTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D] [CompactSpace D] [ConnectedSpace D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (f : IsEllipticFibration E p)
+  (ha : algebraicDimension E X ≤ 1)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity f.holomorphic f.surjective b)
+  (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
+
+
+include f ha hq hqclosed hqsurj hf hmatch hsm in
+example :
+    let hπ := (holomorphicLiftBase_covering_of_matchedMultiplicity f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch).1
+    letI : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
+    letI : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) := isManifold_liftAtlas hπ.isLocalHomeomorph
+    IsEllipticFibration E (holomorphicLiftValue E p q) :=
+  matchedLift_isEllipticFibration f ha hq hqclosed hqsurj hf hmatch hsm
+
+include f ha hq hqclosed hqsurj hf hmatch hsm in
+example :
+    let hπ := (holomorphicLiftBase_covering_of_matchedMultiplicity f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch).1
+    letI : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
+    letI : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) := isManifold_liftAtlas hπ.isLocalHomeomorph
+    letI : T2Space (HolomorphicLiftSpace E p q) := t2Space_of_coveringMap hπ
+    letI : CompactSpace (HolomorphicLiftSpace E p q) := compactSpace_holomorphicLiftSpace f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch
+    letI : ConnectedSpace (HolomorphicLiftSpace E p q) := matchedLift_connectedSpace f hq hqclosed hqsurj hf hmatch hsm
+    letI : Nontrivial D := hqsurj.nontrivial
+    let F := matchedLift_isEllipticFibration f ha hq hqclosed hqsurj hf hmatch hsm
+    multipleFibreValues F.holomorphic F.surjective = ∅ :=
+  matchedLift_multipleFibreValues_eq_empty f ha hq hqclosed hqsurj hf hmatch hsm
+
+end MatchedLiftEllipticTests
+
+section MatchedLiftClassVIITests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D] [CompactSpace D] [ConnectedSpace D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (f : IsEllipticFibration E p)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity f.holomorphic f.surjective b)
+  (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
+  (hVII : IsClassVII E X) (ha : algebraicDimension E X = 1) (hb : bettiNumber X 2 = 0)
+
+
+omit [CompactSpace D] in
+include f hq hqclosed hqsurj hf hmatch hsm hVII ha hb in
+example :
+    let hπ := (holomorphicLiftBase_covering_of_matchedMultiplicity f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch).1
+    letI : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
+    letI : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) := isManifold_liftAtlas hπ.isLocalHomeomorph
+    letI : T2Space (HolomorphicLiftSpace E p q) := t2Space_of_coveringMap hπ
+    letI : CompactSpace (HolomorphicLiftSpace E p q) := compactSpace_holomorphicLiftSpace f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch
+    letI : ConnectedSpace (HolomorphicLiftSpace E p q) := matchedLift_connectedSpace f hq hqclosed hqsurj hf hmatch hsm
+    IsClassVII E (HolomorphicLiftSpace E p q) ∧ algebraicDimension E (HolomorphicLiftSpace E p q) = 1 ∧
+      bettiNumber (HolomorphicLiftSpace E p q) 2 = 0 :=
+  matchedLift_classVII f hq hqclosed hqsurj hf hmatch hsm hVII ha hb
+
+end MatchedLiftClassVIITests
+
+section MatchedLiftPuncturedTests
+
+open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold
+open Module TauCeti.RiemannSurface
+open scoped Topology
+
+variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D] [T2Space D] [CompactSpace D] [ConnectedSpace D]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [Nontrivial B]
+  {p : X → B} {q : D → B} (f : IsEllipticFibration E p)
+  (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
+  (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
+  (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
+    localMultiplicity q i.val = fibreMultiplicity f.holomorphic f.surjective b)
+  (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
+  (hVII : IsClassVII E X) (ha : algebraicDimension E X = 1) (hb : bettiNumber X 2 = 0)
+
+
+include f hq hqclosed hqsurj hf hmatch hsm hVII ha hb in
+example :
+    letI : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
+    HasPuncturedCover E X :=
+  hasPuncturedCover_of_matchedLift f hq hqclosed hqsurj hf hmatch hsm hVII ha hb
+
+end MatchedLiftPuncturedTests
+
+section SphereFractionTests
+
+open Function Filter IsManifold
+open scoped Topology RiemannSphere
+
+variable (f g : ℂ → ℂ)
+  (hf : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ f) (hg : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ g)
+  (hn : ∀ z, f z ≠ 0 ∨ g z ≠ 0)
+  (hinf : ∃ h : ℂ → RiemannSphere, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ h 0 ∧
+    ∀ᶠ (w : ℂ) in 𝓝 (0 : ℂ), sphereFractionMap f g (RiemannSphere.reciprocal ↑w) = h w)
+
+include hf hg hn hinf in
+example : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (sphereFractionMap f g) :=
+  contMDiff_sphereFractionMap f g hf hg hn hinf
+
+end SphereFractionTests
+
+section DihedralSphereMapTests
+
+open Filter IsManifold
+open ComplexGeometry.RiemannSphere
+open scoped Topology RiemannSphere
+
+example : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (dihedralSphereMap 5) :=
+  contMDiff_dihedralSphereMap 5 (by decide)
+
+example : dihedralSphereMap 5 infinity = ↑(1 : ℂ) := dihedralSphereMap_infinity 5
+
+example : ∀ᶠ (w : ℂ) in 𝓝 (0 : ℂ),
+    dihedralSphereMap 5 (reciprocal ↑w) = dihedralSphereMap 5 ↑w :=
+  dihedralSphereMap_reciprocal_eventually 5 (by decide)
+
+example : Function.Surjective (dihedralSphereMap 5) :=
+  dihedralSphereMap_surjective 5 (by decide)
+
+example (y : RiemannSphere) : (dihedralSphereMap 5 ⁻¹' {y}).Finite :=
+  dihedralSphereMap_finite_fiber 5 (by decide) y
+
+end DihedralSphereMapTests
+
+section SphereLocalMultiplicityTests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+example (q : RiemannSphere → RiemannSphere) (z : ℂ) (h : q ↑z = infinity) :
+    localMultiplicity q ↑z = analyticOrderNatAt (fun w : ℂ ↦ atInfinity (q ↑w)) z :=
+  localMultiplicity_sphere_finite_infinity q z h
+
+example (q : RiemannSphere → RiemannSphere) (v : ℂ) (h : q infinity = ↑v) :
+    localMultiplicity q infinity =
+      analyticOrderNatAt (fun w : ℂ ↦ affine (q (reciprocal ↑w)) - v) 0 :=
+  localMultiplicity_sphere_infinity_finite q v h
+
+end SphereLocalMultiplicityTests
+
+section DihedralOriginTests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+example : localMultiplicity (dihedralSphereMap 2) ↑(0 : ℂ) = 2 :=
+  dihedralSphereMap_localMultiplicity_zero 2 (by decide)
+
+example : localMultiplicity (dihedralSphereMap 5) infinity = 5 :=
+  dihedralSphereMap_localMultiplicity_infinity 5 (by decide)
+
+end DihedralOriginTests
+
+section DihedralRootsTests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+example : localMultiplicity (dihedralSphereMap 3) ↑(-1 : ℂ) = 2 :=
+  dihedralSphereMap_localMultiplicity_of_pow_eq_neg_one 3 (by decide) (-1) (by norm_num)
+
+example (n : ℕ) (hn : 0 < n) : localMultiplicity (dihedralSphereMap n) ↑(1 : ℂ) = 2 :=
+  dihedralSphereMap_localMultiplicity_of_pow_eq_one n hn 1 (by simp)
+
+example (f g : ℂ → ℂ) (a : ℂ) (hf : AnalyticAt ℂ f a) (hg : AnalyticAt ℂ g a)
+    (hf0 : f a = 0) (hfd : deriv f a ≠ 0) (hg0 : g a ≠ 0) :
+    localMultiplicity (sphereFractionMap (fun z ↦ (f z)^2) (fun z ↦ (g z)^3)) ↑a = 2 :=
+  sphereFractionMap_localMultiplicity_zero_of_simple f g a 2 3 (by decide) hf hg hf0 hfd hg0
+
+end DihedralRootsTests
+
+section DihedralRamificationTests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+example : localMultiplicity (dihedralSphereMap 2) ↑(2 : ℂ) = 1 :=
+  dihedralSphereMap_localMultiplicity_regular 2 (by decide) 2 (by norm_num) (by norm_num) (by norm_num)
+
+example (n : ℕ) (hn : 0 < n) (x : RiemannSphere)
+    (h : dihedralSphereMap n x = ↑(1 : ℂ)) :
+    localMultiplicity (dihedralSphereMap n) x = n :=
+  by simpa [h] using dihedralSphereMap_localMultiplicity_all n hn x
+
+example (n : ℕ) (hn : 0 < n) (x : RiemannSphere)
+    (h : dihedralSphereMap n x = infinity) :
+    localMultiplicity (dihedralSphereMap n) x = 2 :=
+  by simpa [h] using dihedralSphereMap_localMultiplicity_all n hn x
+
+end DihedralRamificationTests
+
+section Spherical233Tests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+example : localMultiplicity spherical233Map ↑(0 : ℂ) = 3 := by
+  have h := spherical233_localMultiplicity_finite 0
+  rw [spherical233Map_zero] at h
+  simpa using h
+
+example : localMultiplicity spherical233Map infinity = 3 :=
+  spherical233Map_localMultiplicity_infinity
+
+example : Function.Surjective spherical233Map := spherical233Map_surjective
+
+example (x : RiemannSphere) (h : spherical233Map x = ↑(0 : ℂ)) :
+    localMultiplicity spherical233Map x = 2 :=
+  by simpa [h] using spherical233_localMultiplicity_all x
+
+end Spherical233Tests
+
+section Spherical234Tests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+example : localMultiplicity spherical234Map ↑(0 : ℂ) = 4 := by
+  have h := spherical234_localMultiplicity_finite 0
+  rw [spherical234Map_zero] at h
+  simpa using h
+
+example : localMultiplicity spherical234Map infinity = 4 :=
+  spherical234Map_localMultiplicity_infinity
+
+example : Function.Surjective spherical234Map := spherical234Map_surjective
+
+example (x : RiemannSphere) (h : spherical234Map x = infinity) :
+    localMultiplicity spherical234Map x = 3 :=
+  by simpa [h] using spherical234_localMultiplicity_all x
+
+end Spherical234Tests
+
+section Spherical235Tests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+example : localMultiplicity spherical235Map ↑(0 : ℂ) = 5 := by
+  have h := spherical235_localMultiplicity_finite 0
+  rw [spherical235Map_zero] at h
+  simpa using h
+
+example : localMultiplicity spherical235Map infinity = 5 :=
+  spherical235Map_localMultiplicity_infinity
+
+example : Function.Surjective spherical235Map := spherical235Map_surjective
+
+example (x : RiemannSphere) (h : spherical235Map x = infinity) :
+    localMultiplicity spherical235Map x = 3 :=
+  by simpa [h] using spherical235_localMultiplicity_all x
+
+end Spherical235Tests
+
+section MultiplicityCompositionTests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+example (e : RiemannSphere ≃ₘ⟮𝓘(ℂ),𝓘(ℂ)⟯ RiemannSphere) :
+    localMultiplicity (e ∘ spherical235Map) infinity = 5 := by
+  rw [localMultiplicity_post_diffeomorph spherical235Map e infinity (contMDiff_spherical235Map infinity)]
+  exact spherical235Map_localMultiplicity_infinity
+
+end MultiplicityCompositionTests
+
+section ThreePointNormalizationTests
+
+open ComplexGeometry.RiemannSphere
+open scoped RiemannSphere
+
+example : ∃ e : RiemannSphere ≃ₘ⟮𝓘(ℂ),𝓘(ℂ)⟯ RiemannSphere,
+    e ↑(0 : ℂ) = ↑(0 : ℂ) ∧ e infinity = infinity ∧ e ↑(1 : ℂ) = ↑(1 : ℂ) := by
+  have hg : curveGenus RiemannSphere = 0 :=
+    (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
+  exact exists_sphere_diffeomorph_three_points hg ↑(0 : ℂ) infinity ↑(1 : ℂ)
+    (by simp) (by simp) (by simp)
+
+end ThreePointNormalizationTests
+
+section SphericalThreeValuesTests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere Classical
+
+example : ∃ q : RiemannSphere → RiemannSphere, Function.Surjective q ∧
+    ∀ x, localMultiplicity q x =
+      if q x = ↑(0 : ℂ) then 2 else if q x = infinity then 3
+      else if q x = ↑(1 : ℂ) then 5 else 1 := by
+  have hg : curveGenus RiemannSphere = 0 :=
+    (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
+  obtain ⟨q,_,_,hs,_,hm⟩ := exists_threeValueMap_of_spherical_orders hg
+    ↑(0 : ℂ) infinity ↑(1 : ℂ) (by simp) (by simp) (by simp) 3 5
+    (Or.inr ⟨rfl,Or.inr (Or.inr rfl)⟩)
+  exact ⟨q,hs,hm⟩
+
+example : ∃ q : RiemannSphere → RiemannSphere, Function.Surjective q ∧
+    ∀ x, localMultiplicity q x =
+      if q x = ↑(0 : ℂ) then 2 else if q x = infinity then 2
+      else if q x = ↑(1 : ℂ) then 2 else 1 := by
+  have hg : curveGenus RiemannSphere = 0 :=
+    (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
+  obtain ⟨q,_,_,hs,_,hm⟩ := exists_threeValueMap_of_spherical_orders hg
+    ↑(0 : ℂ) infinity ↑(1 : ℂ) (by simp) (by simp) (by simp) 2 2
+    (Or.inl ⟨rfl,by decide⟩)
+  exact ⟨q,hs,hm⟩
+
+end SphericalThreeValuesTests
+
+section MatchedSphericalMapTests
+
+open ComplexGeometry.RiemannSphere TauCeti.RiemannSurface
+open scoped RiemannSphere
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
+  {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [CompactSpace X] [PreconnectedSpace X] (hs : Function.Surjective p)
+
+example (hg : curveGenus B = 0) (hperm : (multipleFibreList hp hs).Perm [2,2,2]) :
+    ∃ q : RiemannSphere → B, Function.Surjective q ∧
+      ∀ x, localMultiplicity q x = fibreMultiplicity hp hs (q x) := by
+  obtain ⟨q,_,_,hq,_,hm⟩ := exists_matched_spherical_three_map hp hs hg 2 2 hperm
+    (Or.inl ⟨rfl,by decide⟩)
+  exact ⟨q,hq,hm⟩
+
+end MatchedSphericalMapTests
+
+section ClassVIIAlgebraicOnePuncturedTests
+
+open Module
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+
+example (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0)
+    (ha : algebraicDimension E X = 1) :
+    letI : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
+    HasPuncturedCover E X :=
+  hVII.hasPuncturedCover_of_algebraicDimension_one hb ha
+
+end ClassVIIAlgebraicOnePuncturedTests
+
+
+section OneCurveNormalTorsionTests
+
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  {ι κ : Type} {F : LineCocycle E X ι} {T : LineCocycle E X κ}
+  {s : F.sections} {S : Set X}
+
+example (d : finrank ℂ E = 2) (hb : bettiNumber X 2 = 0)
+    (hχ : structureEulerChar E X = 0) (hs : s ≠ 0) (hr : F.IsReducedSection s S)
+    (hS : IsAnalyticHypersurface E S) (hi : IsIrreducibleAnalyticSubset E S)
+    (hsm : IsSmoothHypersurface ℂ E S)
+    (hunique : ∀ Z : Set X, IsAnalyticHypersurface E Z →
+      IsIrreducibleAnalyticSubset E Z → Z = S)
+    (Y : CompactNormalization E S) (htinf : ¬ IsOfFinOrder T.picardClass)
+    (hc : T.firstChern = 0) (ht : (T.pullback Y.holomorphic).IsTrivial) :
+    (F.pullback Y.holomorphic).IsTorsion :=
+  hr.normal_isTorsion_of_infinite_order d hb hχ hs hS hi hsm hunique Y htinf hc ht
+
+end OneCurveNormalTorsionTests
+
+
+section ClassVIIUniqueCurveNormalTests
+
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X] {S : Set X}
+
+example (hS : IsAnalyticHypersurface E S) (hi : IsIrreducibleAnalyticSubset E S)
+    (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0)
+    (hb : bettiNumber X 2 = 0)
+    (hunique : ∀ Z : Set X, IsAnalyticHypersurface E Z →
+      IsIrreducibleAnalyticSubset E Z → Z = S) :
+    ∃ Y : CompactNormalization E S, (hS.reducedLine.pullback Y.holomorphic).IsTorsion :=
+  hS.exists_normal_torsion_of_classVII hi hVII ha hb hunique
+
+end ClassVIIUniqueCurveNormalTests
+
+
+section ClassVIIMinimalNormalPowerTests
+
+open Module LineCocycle
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  {ι : Type*} {F : LineCocycle E X ι} {s : F.sections} {S : Set X}
+
+example (hVII : IsClassVII E X) (ha : algebraicDimension E X = 0)
+    (hb : bettiNumber X 2 = 0) (hs : s ≠ 0) (hr : F.IsReducedSection s S)
+    (hsm : IsSmoothHypersurface ℂ E S) (hS : S.Nonempty) (Y : CompactNormalization E S)
+    (htor : (F.pullback Y.holomorphic).IsTorsion)
+    (u : (trivial E X).cohomology 1) (hu : u ≠ 0) :
+    ∃ n : ℕ, 0 < n ∧ powerSectionCohomologyMap F s n 1 u = 0 ∧
+      powerSectionCohomologyMap F s (n - 1) 1 u ≠ 0 :=
+  hr.exists_minimal_power_killing hVII ha hb hs hsm hS Y htor u hu
+
+end ClassVIIMinimalNormalPowerTests
+
+
+section ClassVIINormalCechFrameTests
+
+open Function TopologicalSpace IsManifold CategoryTheory LineCocycle
+open ANNS.ChapterII.OrderedCech ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open scoped Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {ι : Type*} {F : LineCocycle E X ι} {s : F.sections} {S : Set X}
+
+example (dim : finrank ℂ E = 2) (hr : F.IsReducedSection s S)
+    (hsm : IsSmoothHypersurface ℂ E S) (Y : CompactNormalization E S)
+    (htor : (F.pullback Y.holomorphic).IsTorsion)
+    (m : ℕ) (U : X → Opens X) (hU : ∀ x, x ∈ U x) (hu : iSup U = ⊤)
+    (z : A (GX (TopCat.of X) ℤ) U 1)
+    (hz : ANNS.ChapterII.OrderedCech.Comparison.d (GX (TopCat.of X) ℤ) U 1 z = 0)
+    (c : A (additiveSheaf ((F.power (m + 1 : ℕ)).moduleSheaf)) U 0)
+    (hc : ANNS.ChapterII.OrderedCech.Comparison.d
+      (additiveSheaf ((F.power (m + 1 : ℕ)).moduleSheaf)) U 0 c =
+      cm U (F.integralPowerSheafMap s (m + 1)) 1 z)
+    (hprev : powerSectionCohomologyMap F s m 1
+      ((moduleCohomologyEquiv 1 (trivialModuleIso E X)).symm
+        (integralHolomorphicClass E X 1 (kappa (GX (TopCat.of X) ℤ) 1 hu (cl z hz)))) ≠ 0) :
+    ((F.power (m + 1 : ℕ)).pullback Y.holomorphic).IsTrivial := by
+  obtain ⟨t,ht,_⟩ := hr.exists_normal_frame_of_first_cech_primitive dim hsm Y htor m U hU hu z hz c hc hprev
+  exact ⟨t,ht⟩
+
+end ClassVIINormalCechFrameTests
+
+
+section ClassVIICechLocalPairTests
+
+open Function TopologicalSpace IsManifold CategoryTheory LineCocycle
+open ANNS.ChapterII.OrderedCech ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open scoped Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] {ι : Type*}
+  {F : LineCocycle E X ι} {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+  (D : IntegralFlatFrames F U z m) (s : F.sections)
+  (c : A (additiveSheaf ((F.power (1 : ℕ)).moduleSheaf)) U 0)
+  (hc : ANNS.ChapterII.OrderedCech.Comparison.d
+    (additiveSheaf ((F.power (1 : ℕ)).moduleSheaf)) U 0 c =
+      cm U (F.integralPowerSheafMap s 1) 1 z)
+
+example (i j : X) (y : (D.cover i ⊓ D.cover j : Opens X)) :
+    D.primitiveCoefficient 1 c j (Opens.inclusion inf_le_right y) =
+      frameTransition F D.frame i j y *
+        (D.primitiveCoefficient 1 c i (Opens.inclusion inf_le_left y) +
+          (refinedIntegralTransition U D.cover D.refines z i j y : ℂ) *
+            D.coefficient s i (Opens.inclusion inf_le_left y)) := by
+  simpa only [pow_one] using D.primitiveCoefficient_change s 1 c hc i j y
+
+end ClassVIICechLocalPairTests
+
+section ClassVIICechJacobianTests
+
+open Function TopologicalSpace IsManifold LineCocycle
+open scoped Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+
+example (k : Basis (Fin 2) ℂ E) {f g : X → ℂ} {x : X}
+    (hf : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x)
+    (hg : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x) (a : ℂ) :
+    planeWedge k (modelDifferential E ℂ f x)
+        (modelDifferential E ℂ (fun y ↦ g y + a * f y ^ 2) x) =
+      planeWedge k (modelDifferential E ℂ f x) (modelDifferential E ℂ g x) :=
+  planeWedge_shear k hf hg a 2
+
+variable [CompactSpace X] [ConnectedSpace X] {ι : Type*} {K : LineCocycle E X ι} {S : Set X}
+
+example (u : K.sections) (hunique : ∀ Z : Set X, IsAnalyticHypersurface E Z →
+      IsIrreducibleAnalyticSubset E Z → Z = S)
+    (x : X) (hx : x ∈ S) (hu : u.val x ≠ 0) (y : X) : u.val y ≠ 0 :=
+  section_nowhere_zero_of_unique_curve u hunique ⟨x,hx,hu⟩ y
+
+end ClassVIICechJacobianTests
+
+section ClassVIICechShearTests
+
+open scoped Topology
+
+example (a b : ℂˣ) (m : ℕ) (hm : 0 < m) (ha : ‖(a : ℂ)‖ ≠ 1) :
+    let _ := commonMultiplierShearAction a b m 1 hm (by decide) ha
+    ProperlyDiscontinuousSMul (commonPowerMultipliers a b m) PuncturedComplexPair :=
+  commonMultiplierShear_proper a b m 1 hm (by decide) ha
+
+example : (shearComplexPair (1 : ℂˣ) 1 2 (by decide)
+    ⟨(1,0), by simp⟩).val = ((1 : ℂ),1) := by
+  simp [shearComplexPair]
+
+end ClassVIICechShearTests
+
+section ClassVIICechDevelopingTests
+
+open Function TopologicalSpace IsManifold CategoryTheory LineCocycle
+open ANNS.ChapterII.OrderedCech ANNS.ChapterII.OrderedCech.Comparison
+open ANNS.ChapterII.OrderedCech.TopologicalComparison ANNS.AlgebraicTopology
+open scoped Topology
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [CompactSpace X] [T2Space X] {ι : Type*}
+  {F : LineCocycle E X ι} {U : X → Opens X} {z : A (GX (TopCat.of X) ℤ) U 1} {m : ℕ}
+  (D : IntegralFlatFrames F U z m) (s : F.sections) (n : ℕ) (hn : 0 < n)
+  (c : A (additiveSheaf ((F.power n).moduleSheaf)) U 0)
+  (hdisj : ∀ (i : X) (x : D.cover i), D.coefficient s i x ≠ 0 ∨ D.primitiveCoefficient n c i x ≠ 0)
+  (hm : 0 < m) (ha : ‖D.multiplier‖ ≠ 1)
+  (hc : ANNS.ChapterII.OrderedCech.Comparison.d (additiveSheaf ((F.power n).moduleSheaf)) U 0 c =
+    cm U (F.integralPowerSheafMap s n) 1 z)
+
+example (k : Basis (Fin 2) ℂ E) (hw : ∀ x, (D.primitiveGlobalWedge k s n c hc).val x ≠ 0) :
+    IsCoveringMap (D.shearDevelopingMap s n hn c hdisj hm ha hc) :=
+  D.shearDevelopingMap_isCoveringMap s n hn c hdisj hm ha hc k hw
+
+end ClassVIICechDevelopingTests
+
+section ClassVIICurveCoverTests
+
+open Function TopologicalSpace IsManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] {S : Set X}
+
+example (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0)
+    (hS : IsAnalyticHypersurface E S) (hne : S.Nonempty) :
+    let _ : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
+    HasPuncturedCover E X :=
+  hVII.hasPuncturedCover_of_curve hb hS hne
+
+end ClassVIICurveCoverTests
+
 end ComplexGeometry.Tests

@@ -6,11 +6,11 @@ You can contribute a proof, a missing hypothesis, a reference to an existing for
 
 Check the [main theorems](MainTheorems.md) for existing proofs and the [open issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. Development can be ahead of the public snapshot. Before starting a proof, comment on the relevant issue with the part you plan to tackle.
 
-The library proves the [ten-class theorem for compact complex surfaces](MainTheorems.md#ten-classes-of-compact-complex-surfaces). Showing that every minimal class VII surface with vanishing second Betti number is a [Hopf or Inoue surface](https://github.com/callitanything/lean-complex-geometry/issues/18) is a separate step. To help improve existing proofs, see the [review of the surface classification API](https://github.com/callitanything/lean-complex-geometry/issues/22).
+The library proves the [ten-class theorem for compact complex surfaces](MainTheorems.md#ten-classes-of-compact-complex-surfaces). A class VII surface with $b_2=0$ that contains a curve [is a Hopf surface](MainTheorems.md#hopf-surfaces). The [case without curves](https://github.com/callitanything/lean-complex-geometry/issues/18) remains open in Lean. To help improve existing proofs, see the [review of the surface classification API](https://github.com/callitanything/lean-complex-geometry/issues/22).
 
 Parent issues track larger goals. These two sub-issues show how to pick a task that fits in one pull request.
 
-- For a linear algebra problem, [compare the Dolbeault symbol in coordinates with the exterior powers of the eigenspace of type $(0,1)$](https://github.com/callitanything/lean-complex-geometry/issues/15). Exactness in the coordinate model is available.
+- For a linear algebra problem, [compare the Dolbeault symbol in coordinates](https://github.com/callitanything/lean-complex-geometry/issues/15) with the exterior powers of the eigenspace of type $(0,1)$. Exactness in the coordinate model is available.
 - For a problem on the Riemann sphere, [compare the residue trace with integration](https://github.com/callitanything/lean-complex-geometry/issues/14). The issue specifies the cocycle convention and the sign to check.
 
 For a new theorem, give the mathematical statement, hypotheses, a precise reference and a proposed Lean statement or module. Mention any definitions that other proofs would need to share. A single useful lemma makes a good first pull request. Small documentation corrections can go straight to a pull request.

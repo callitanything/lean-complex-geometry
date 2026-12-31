@@ -2,8 +2,8 @@ module
 
 public import ComplexGeometryHRR.SurfaceStructureEuler
 public import ComplexGeometry.Surface.Period.Trace.Periods
-public import ComplexGeometry.Surface.Classification.KodairaZero.HodgeNumbers
-public import ComplexGeometry.Surface.Classification.Table.VanishingIntersection
+public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
 public import ComplexGeometry.Surface.MinimalModel.Torsion
 
 @[expose] public section

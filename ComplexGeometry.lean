@@ -1272,6 +1272,7 @@ public import ComplexGeometry.Divisor.Weight.WeightedOrder
 public import ComplexGeometry.Divisor.Weight.WeightedPower
 public import ComplexGeometry.Divisor.Weight.WeightedQuotient
 public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import ComplexGeometry.Divisor.Weight.WeightedPicard
 public import ComplexGeometry.Divisor.Weight.WeightedValues
 public import ComplexGeometry.Curve.Divisor.WeilComparison
 public import ComplexGeometry.Divisor.Weight.WholeFibre
@@ -1497,6 +1498,7 @@ public import ComplexGeometry.Manifold.Modification.FibreVanishing
 public import ComplexGeometry.Fibration.Tube.Filling.FilledFrame
 public import ComplexGeometry.Fibration.Tube.Filling.FilledProjection
 public import ComplexGeometry.Manifold.Germ.FiniteAnalyticChoice
+public import ComplexGeometry.Manifold.Germ.PowerBranches
 public import ComplexGeometry.Manifold.Modification.FiniteCentreCanonical
 public import ComplexGeometry.Manifold.Modification.FiniteCentreModification
 public import ComplexGeometry.Manifold.Covering.FiniteCover
@@ -1580,6 +1582,48 @@ public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 public import ComplexGeometry.Surface.Intersection.Equation.LengthOne
 public import ComplexGeometry.Fibration.RegularFibre.LevelChart
 public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
+public import ComplexGeometry.Manifold.Covering.Lift.LiftValueHolomorphic
+public import ComplexGeometry.Topology.Covering.SheafBranches
+public import ComplexGeometry.Fibration.BaseChange.PowerChartBranches
+public import ComplexGeometry.Fibration.BaseChange.MatchedFibreCover
+public import ComplexGeometry.Fibration.BaseChange.PowerBranchRegular
+public import ComplexGeometry.Manifold.Covering.Lift.LiftValueSubmersion
+public import ComplexGeometry.Manifold.Open.OpenExtension
+public import ComplexGeometry.Fibration.BaseChange.MatchedLiftSubmersion
+public import ComplexGeometry.Fibration.BaseChange.PowerGermFibre
+public import ComplexGeometry.Fibration.BaseChange.MatchedRegularFibre
+public import ComplexGeometry.Topology.Covering.Components.FiniteCoverCompact
+public import ComplexGeometry.Fibration.BaseChange.LiftFiniteFibres
+public import ComplexGeometry.Fibration.BaseChange.MatchedLiftCompact
+public import ComplexGeometry.Fibration.BaseChange.LiftFibreHomeomorph
+public import ComplexGeometry.Fibration.BaseChange.MatchedLiftConnected
+public import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLift
+public import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVIICover
+public import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLiftClassVII
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCoverDescent
+public import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLiftPunctured
+public import ComplexGeometry.Curve.Sphere.Branched.SphereFraction
+public import ComplexGeometry.Curve.Sphere.Branched.DihedralMap
+public import ComplexGeometry.Curve.Sphere.Branched.DihedralFinite
+public import ComplexGeometry.Curve.Sphere.Branched.DihedralOrigin
+public import ComplexGeometry.Curve.Sphere.Branched.SimpleZeroOrder
+public import ComplexGeometry.Curve.Sphere.Branched.DihedralRoots
+public import ComplexGeometry.Curve.Sphere.Branched.DihedralRamification
+public import ComplexGeometry.Curve.Sphere.Branched.SphericalLocalModel
+public import ComplexGeometry.Curve.Sphere.Branched.SphericalInfinity
+public import ComplexGeometry.Curve.Sphere.Branched.Spherical233
+public import ComplexGeometry.Curve.Sphere.Branched.Spherical234
+public import ComplexGeometry.Curve.Sphere.Branched.Spherical235
+public import ComplexGeometry.Curve.Map.MultiplicityComposition
+public import ComplexGeometry.Manifold.Derivative.BijectiveLocal
+public import ComplexGeometry.Curve.Sphere.ThreePointNormalization
+public import ComplexGeometry.Curve.Sphere.Branched.ThreeValueTransport
+public import ComplexGeometry.Curve.Sphere.Branched.SphericalThreeValues
+public import ComplexGeometry.Surface.Elliptic.Multiple.ThreeValues
+public import ComplexGeometry.Surface.Elliptic.Multiple.MatchedSphericalMap
+public import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVIIPunctured
+public import ComplexGeometry.Curve.Sphere.LocalMultiplicity
 public import ComplexGeometry.AnalyticSet.Period.LinePeriod
 public import ComplexGeometry.Manifold.Derivative.LinearDeterminant
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
@@ -2303,6 +2347,9 @@ public import ComplexGeometry.Fibration.Sphere.Period.IntegralFrame
 public import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
 public import ComplexGeometry.Fibration.Sphere.Period.IntegralLift
 public import ComplexGeometry.Fibration.Sphere.Period.IntegralSection
+public import ComplexGeometry.Fibration.Sphere.Period.RealRestriction
+public import ComplexGeometry.Fibration.Curve.GenusZeroRealPeriod
+public import ComplexGeometry.Fibration.Curve.TwoFibreCover
 public import ComplexGeometry.Fibration.Sphere.Edge.IrregularityOne
 public import ComplexGeometry.Fibration.Sphere.Rational.ParallelEdge
 public import ComplexGeometry.Fibration.Sphere.Rational.ParallelUnique
@@ -2593,6 +2640,8 @@ public import ComplexGeometry.Surface.Elliptic.Canonical.Evaluation
 public import ComplexGeometry.Surface.AlgebraicDimension.One.FactorDescent
 public import ComplexGeometry.Surface.Elliptic.Basic
 public import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
+public import ComplexGeometry.Surface.Elliptic.Canonical.TwoPrimitiveFibres
+public import ComplexGeometry.Surface.Elliptic.Classification.TwoMultipleCover
 public import ComplexGeometry.Surface.Elliptic.Canonical.FibreCoefficient
 public import ComplexGeometry.Surface.Elliptic.Canonical.FibreRatio
 public import ComplexGeometry.Surface.Elliptic.Fibres
@@ -2684,6 +2733,8 @@ public import ComplexGeometry.Surface.Fibration.BaseChange.FibreLineKernel
 public import ComplexGeometry.Surface.Fibration.BaseChange.FibreLineRestriction
 public import ComplexGeometry.Surface.Fibration.BaseChange.FibreLineVanishing
 public import ComplexGeometry.Surface.Elliptic.Period.FibreMultiplicity
+public import ComplexGeometry.Surface.Elliptic.Period.LocalFibrePower
+public import ComplexGeometry.Surface.Elliptic.Period.LocalRegularFibrePower
 public import ComplexGeometry.Surface.Residue.Evaluation.FibreNondivision
 public import ComplexGeometry.Surface.Fibration.Divisor.FibreNormalOrder
 public import ComplexGeometry.Surface.Fibration.Divisor.FibreNormalSections
@@ -3687,6 +3738,36 @@ public import ComplexGeometry.LineBundle.Meromorphic.TorsionDifference
 public import ComplexGeometry.Divisor.Restriction.PeriodObstruction
 public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionObstruction
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.NormalRestriction
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveEffective
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.NormalPeriod
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveNormal
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCohomology
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveBoundary
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurvePowerMap
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveMinimalPower
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveSuccMap
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCech
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechGlue
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechDivision
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechFactor
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechNonzero
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechFrame
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveLocalPair
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedge
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedgeCurve
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedgeDivisor
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveShearTransition
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveShearDeveloping
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveShearHolomorphic
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCover
+public import ComplexGeometry.Surface.AlgebraicDimension.ClassVIICurveCover
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveTorsion
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCurve
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCover
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.RootComponents
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.RootNeighbour
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveSmooth
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EffectiveCanonical
 public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
 public import ComplexGeometry.Algebra.AbelianGroup.IntegralCharacterSystem
@@ -4889,3 +4970,45 @@ public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFibreType
 public import ComplexGeometry.Surface.Elliptic.Component.SmallFibreType
 
 public import ComplexGeometry.Surface.Elliptic.FibreClassification
+
+public import ComplexGeometry.Surface.Normalization.Branch.GenusOneModels
+public import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+public import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiModels
+public import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldNegative
+public import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVII
+
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveRestriction
+
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveCount
+
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTransitionRoots
+
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTwoFrames
+
+public import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
+
+public import ComplexGeometry.LineBundle.Section.Power.FlatJacobian
+
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwoCurveWedge
+
+public import ComplexGeometry.LineBundle.Section.Power.PairMultiplierCover
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.ProperCover
+public import ComplexGeometry.LineBundle.Section.Power.DevelopingMap
+
+public import ComplexGeometry.LineBundle.Section.Power.MultiplierDegree
+public import ComplexGeometry.LineBundle.Section.Power.MultiplierAction
+public import ComplexGeometry.LineBundle.Section.Power.DevelopingProper
+public import ComplexGeometry.Topology.GroupAction.Proper.FiniteDisplacement
+public import ComplexGeometry.Topology.PuncturedSpace.WeightedHeight
+public import ComplexGeometry.Topology.Covering.ProperDeveloping
+
+public import ComplexGeometry.LineBundle.Section.Power.HolomorphicCover
+public import ComplexGeometry.LineBundle.Section.Power.PuncturedCover
+public import ComplexGeometry.Topology.Covering.Components.SimplyConnectedBase
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwoCurveCover
+
+public import ComplexGeometry.Surface.Classification.Table.BettiEuler
+public import ComplexGeometry.LineBundle.Tensor.PowerHomDimension

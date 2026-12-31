@@ -1,8 +1,8 @@
 # Main theorems in complex geometry
 
-This guide selects results from the [library](README.md). All manifolds here are finite-dimensional, complex and Hausdorff. A curve is smooth unless it is described as a divisor. The linked Lean declarations are in the `ComplexGeometry` namespace.
+This guide selects results from the [library](README.md). All manifolds here are finite-dimensional, complex and Hausdorff. Unless otherwise specified, a curve is smooth. The linked Lean declarations are in the `ComplexGeometry` namespace.
 
-- **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
+- **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibres](#kodaira-fibre-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
 - **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [Serre duality](#serre-duality-for-line-bundles-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula)
@@ -28,9 +28,17 @@ The [numerical tests](ComplexGeometry/Surface/Classification/Table/Numbers.lean)
 
 For any minimal model $M$, [`MinimalModel.hasClass_iff_matches`](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) equates [membership](ComplexGeometry/Surface/Classification/Table/Membership.lean) with the conditions in the table. The [two Kodaira types](ComplexGeometry/Surface/Classification/Table/KodairaSurfaces.lean) share a row. The table gives the invariants needed to recognize the class. It omits the other numerical columns of Table 10.
 
-[Rationality](ComplexGeometry/Surface/Classification/Table/Negative.lean) is witnessed by a common smooth modification of the model and the projective plane. A holomorphic $\mathbb P^1$-bundle over a genus-zero curve falls in the rational row. See the [construction of the common modification](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) in the algebraic dimension two case. The ruled row requires positive base genus. The [transition maps](ComplexGeometry/Curve/Sphere/Automorphism/Transition.lean) locally have holomorphic fractional linear representatives. The class VII row leaves the finer classification open.
+[Rationality](ComplexGeometry/Surface/Classification/Table/Negative.lean) is witnessed by a common smooth modification of the model and the projective plane. A holomorphic $\mathbb P^1$-bundle over a genus-zero curve falls in the rational row. See the [construction of the common modification](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) in the algebraic dimension two case. The ruled row requires positive base genus. The [transition maps](ComplexGeometry/Curve/Sphere/Automorphism/Transition.lean) locally have holomorphic fractional linear representatives.
 
 The proof treats algebraic dimensions [zero](ComplexGeometry/Surface/AlgebraicDimension/Zero/Classification.lean), [one](#compact-complex-surfaces-of-algebraic-dimension-one) and [two](ComplexGeometry/Surface/AlgebraicDimension/Two/KodairaDimension.lean) separately. In algebraic dimension zero the minimal model is of class VII, a K3 surface or a complex torus.
+
+## Hopf surfaces
+
+Let $X$ be a compact connected complex surface of [class VII](ComplexGeometry/Surface/Classification/Basic.lean), so $\kappa(X)=-\infty$ and $b_1(X)=1$. If $b_2(X)=0$ and $X$ contains a compact analytic curve, then $X$ is a Hopf surface.
+
+[`IsClassVII.hasPuncturedCover_of_curve`](ComplexGeometry/Surface/AlgebraicDimension/ClassVIICurveCover.lean) takes any nonempty [analytic hypersurface](ComplexGeometry/AnalyticSet/Hypersurface/Basic.lean). It may be singular or reducible. The conclusion [`HasPuncturedCover`](ComplexGeometry/Manifold/PuncturedSpace/PuncturedProjection.lean) gives a surjective, locally biholomorphic covering map from $\mathbb C^2\setminus\lbrace 0\rbrace$ to $X$.
+
+Algebraic dimension two would give a line bundle with positive self-intersection, impossible when $b_2=0$. In [algebraic dimension one](ComplexGeometry/Surface/AlgebraicDimension/One/ClassVIIPunctured.lean), the proof uses the elliptic fibration and its multiple fibres. In algebraic dimension zero, [two distinct irreducible curves](ComplexGeometry/Surface/AlgebraicDimension/Zero/TwoCurveCover.lean) give local equations for both coordinates of the covering construction. With [only one irreducible curve](ComplexGeometry/Surface/AlgebraicDimension/Zero/OneCurveCover.lean), the proof obtains the second coordinate by solving a Čech coboundary equation.
 
 ## Euler numbers of compact complex surfaces
 
@@ -71,7 +79,7 @@ The [six alternatives](ComplexGeometry/Surface/AlgebraicDimension/One/MinimalMod
 | $\kappa(X)=0$, $b_1(X)=3$ | Primary Kodaira |
 | $\kappa(X)=0$, $b_1(X)=4$ | Complex torus |
 
-For a minimal $X$, see [`IsMinimalSurface.recognition_of_algebraicDimension_one`](ComplexGeometry/Surface/AlgebraicDimension/One/Recognition.lean). The class VII case stops at that class.
+For a minimal $X$, see [`IsMinimalSurface.recognition_of_algebraicDimension_one`](ComplexGeometry/Surface/AlgebraicDimension/One/Recognition.lean). In algebraic dimension one, a class VII surface with $b_2=0$ [is a Hopf surface](ComplexGeometry/Surface/AlgebraicDimension/One/ClassVIIPunctured.lean).
 
 ## Growth of plurigenera on compact complex manifolds
 

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Branch.OrdinaryCusp
+public import ComplexGeometry.Surface.Normalization.Branch.GenusOneModels
 public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFibre
 
 /-! # Local models of irreducible elliptic fibres -/
@@ -31,19 +31,12 @@ theorem sole_component_normalization_local_models
       (∀ y, y ∈ (p ⁻¹' {b}) \ hypersurfaceRegularLocus E (p ⁻¹' {b}) → y = x) ∧
       (Nat.card ↥(ν ⁻¹' {x}) = 1 ∧ IsOrdinaryCuspAt E (p ⁻¹' {b}) x ∨
        Nat.card ↥(ν ⁻¹' {x}) = 2 ∧ IsOrdinaryDoublePointAt E (p ⁻¹' {b}) x)) := by
-  rcases f.sole_component_normalization_alternatives b i hν with hs | ⟨hg,x,⟨hx,hd,hu,hc⟩,huniq⟩
-  · exact .inl hs
-  · right
-    have ha : IsAnalyticHypersurface E (p ⁻¹' {b}) := by
-      let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
-      rw [← fibreDivisor_support f.holomorphic b]
-      exact D.hypersurface
-    refine ⟨hg,x,⟨hx,hd,hu,?_⟩,?_⟩
-    · rcases hc with h1 | h2
-      · exact .inl ⟨h1,hν.cusp_of_one_branch_delta_one f.dimension ha x hd h1⟩
-      · exact .inr h2
-    · intro y hy
-      exact hu y hy.1
+  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  have he := f.sole_component_eq_fibre b i
+  have hr : (D.component i).reducedLine.IsReducedSection
+      (D.component i).reducedSection (p ⁻¹' {b}) :=
+    he ▸ (D.component i).isReduced_reducedSection
+  exact hν.genus_one_local_models f.dimension hr (f.sole_component_arithmetic_genus_one b i)
 
 /-- A one-component elliptic fibre admits a connected normalization with
 smooth, nodal, or cuspidal reduced support. -/
