@@ -15780,4 +15780,44 @@ example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 end SmoothFormTests
 
+section HermitianMetricTests
+
+open TauCeti TauCeti.SmoothAlmostComplexStructure FormComparison
+open scoped TauCeti.ComplexManifold
+
+-- For every metric, a form of type `(p, 1)` is a harmonic form plus `∂̄ψ` plus `∂̄*χ`.
+example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M] [T2Space M]
+    {n p : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (g : HermitianMetric E M) (φ : typedForms E M p 1) :
+    ∃ η ∈ g.harmonicForms e p 1, ∃ (ψ : typedForms E M p 0) (χ : typedForms E M p 2),
+      φ = η + (HermitianMetric.typedDelBar E M p 0 ψ + g.delBarAdjoint e χ) := by
+  have h : φ ∈ g.harmonicForms e p 1 ⊔ (HermitianMetric.delBarRange E M p 1 ⊔
+      g.delBarAdjointRange e p 1) := by
+    rw [(g.delBar_decomposition e p 1).2.1.sup_eq_top]
+    exact Submodule.mem_top
+  obtain ⟨η, hη, ζ, hζ, rfl⟩ := Submodule.mem_sup.mp h
+  obtain ⟨_, ⟨ψ, rfl⟩, _, ⟨χ, rfl⟩, rfl⟩ := Submodule.mem_sup.mp hζ
+  exact ⟨η, hη, ψ, χ, rfl⟩
+
+open ANNS.ChapterIII.Bidegree ANNS.ChapterIII.Bidegree.Frame ANNS.ChapterIII.Bidegree.FiberHodge in
+-- On `ℂ²` with the standard matrix, `(ΛL - LΛ) α = α` for one-forms.
+example (α : Alt 2 1) : realize 1
+    (lower (Lefschetz.standard 2) (wedgeOp (Lefschetz.standard 2) (encode α)) -
+      wedgeOp (Lefschetz.standard 2) (lower (Lefschetz.standard 2) (encode α))) = α :=
+  Lefschetz.realize_commutator_standard α
+
+open ANNS.ChapterIII.Bidegree.FiberHodge in
+-- On `ℂ²` with the standard matrix, `ΛL(1) = 2`.
+example : lower (Lefschetz.standard 2) (wedgeOp (Lefschetz.standard 2) 1) = (2 : ℂ) • 1 :=
+  Lefschetz.lower_wedge_one
+
+open ANNS.ChapterIII ANNS.ChapterIII.Bidegree ANNS.ChapterIII.Bidegree.Frame in
+-- The standard fundamental form on `ℂ` is `dx ∧ dy`, with value one on `(1, i)`.
+example : realize 2 (ppForm ANNS.ChapterIII.OneOne.singleRow (Lefschetz.standard 1))
+    ![fun _ ↦ 1, fun _ ↦ Complex.I] = 1 := by
+  rw [Lefschetz.standard_form]
+  simp
+
+end HermitianMetricTests
+
 end ComplexGeometry.Tests

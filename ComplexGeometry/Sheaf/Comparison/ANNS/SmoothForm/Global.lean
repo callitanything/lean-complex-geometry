@@ -346,6 +346,10 @@ def typedForms : Submodule ℂ (TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (p + q)) w
   smul_mem' c φ h := TauCeti.SmoothForm.isOfType_iff.mpr ⟨rfl, by
     rw [map_smul, (TauCeti.SmoothForm.isOfType_iff.mp h).2, smul_comm]⟩
 
+omit [FiniteDimensional ℂ E] in
+-- Instance search does not find this group structure through the definition of smooth forms.
+instance : AddCommGroup (typedForms E M p q) := Submodule.addCommGroup (typedForms E M p q)
+
 variable (p q) in
 /-- **Forms in coordinate displays and smooth forms.** The forms of type `(p, q)` with values in the
 trivial line bundle are the smooth complex-valued forms of type `(p, q)`. -/
