@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -332,6 +332,30 @@ K_X^2+e(X)=12\chi(X,\mathcal O_X).
 $$
 
 Here $K_X^2$ is the self-intersection of the canonical bundle and $e(X)$ is the topological Euler characteristic. For connected surfaces the [applications](hrr/ComplexGeometryHRR/SurfaceTorsionRows.lean) give $(e,b_2)=(24,22)$ for K3 surfaces and $(12,10)$ for Enriques surfaces.
+
+### Chern forms of a connection
+
+Let $E$ be a smooth complex vector bundle of rank $r$ on a compact smooth manifold $M$, and let $\nabla$ be a smooth complex linear connection on $E$, given as a `CovariantDerivative` of Mathlib. In a frame write $\Gamma$ for the connection matrix and $\Omega=d\Gamma+\Gamma\wedge\Gamma$ for the curvature. There are closed forms $c_k(\nabla)$ on $M$, defined by [`connectionChernForm`](hrr/ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean), with
+
+$$
+\det\Bigl(1+\frac{i}{2\pi}\Omega\Bigr)=\sum_k c_k(\nabla)
+$$
+
+in every frame, by [`det_curvature_eq_connectionChernForm`](hrr/ComplexGeometryHRR/ChernWeil/DeterminantForm.lean). In particular $c_1(\nabla)=\frac{i}{2\pi}\operatorname{tr}\Omega$ by `connectionChernForm_one`. For every $k\geq 1$, [`deRhamSingular_connectionChernForm`](hrr/ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) proves
+
+$$
+[c_k(\nabla)]=c_k(E)
+$$
+
+in singular cohomology with complex coefficients, where $c_k(E)$ is the image of the integral Chern class. Hence the class does not depend on $\nabla$, and by `period_connectionChernForm` the periods of $c_k(\nabla)$ on integral cycles are the integers $\langle c_k(E),z\rangle$. For $k=0$ the form is the constant $1$. The manifold need not be connected or oriented.
+
+For a holomorphic line bundle $L$ with a metric $e^{u}\lvert\cdot\rvert$, given by a `Weight`, the Chern connection [`lineChernConnection`](hrr/ComplexGeometryHRR/ChernWeil/LineConnection.lean) is $d+2\partial u$ in each frame. `curvature_lineChernConnection` identifies $i\Omega$ with the [curvature form](ComplexGeometry/LineBundle/Curvature/Closedness.lean) $\omega=-2i\partial\bar\partial u$ of the metric, and `connectionChernForm_lineChernConnection` gives $c_1(\nabla)=\frac{1}{2\pi}\omega$. On a compact connected complex manifold [`period_weight_form`](hrr/ComplexGeometryHRR/ChernWeil/LineClass.lean) proves
+
+$$
+\int_z\omega=2\pi\,\langle c_1(L),z\rangle
+$$
+
+for every integral two-cycle $z$, where $c_1(L)$ is the class of the exponential sequence. More generally, `deRhamSingular_connectionChernForm_line` in the same file shows that the first Chern form of every smooth complex linear connection on $L$ represents the topological first Chern class `indexChern L`, also if the manifold is not connected. These statements are in the optional package and in the namespace `IndexInterop.ChernWeil`.
 
 ### Serre duality on compact complex manifolds
 

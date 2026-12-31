@@ -31,7 +31,9 @@ The first Chern class $c_1(L)$ is [`LineCocycle.firstChern`](ComplexGeometry/Lin
 
 `eulerClass` evaluated on `complexFundamentalClass` also gives $\deg L$ ([`eulerNumber_eq_degree`](ComplexGeometry/Curve/Euler/CurveEulerDegree.lean)). If only one of the two classes is replaced, the value is $-\deg L$, for example for `firstChern` on `complexFundamentalClass` ([`chernPeriods_complexFundamentalClass`](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean)). Products of two classes of the same kind, such as intersection numbers on a surface, do not depend on the choice.
 
-The curvature form [`Weight.form`](ComplexGeometry/LineBundle/Curvature/Form.lean) of a metric $e^{u}\lvert\cdot\rvert$ is $-2i\partial\bar\partial u$. It carries no factor $\tfrac1{2\pi}$, whereas D V (9.5) and H use $\tfrac{i}{2\pi}$ times the curvature for the first Chern class.
+The curvature form [`Weight.form`](ComplexGeometry/LineBundle/Curvature/Closedness.lean) of a metric $e^{u}\lvert\cdot\rvert$ is $-2i\partial\bar\partial u$. It carries no factor $\tfrac1{2\pi}$, whereas D V (9.5) and H use $\tfrac{i}{2\pi}$ times the curvature for the first Chern class.
+
+A connection on a complex vector bundle is $d+\Gamma$ in a frame, its curvature is $\Omega=d\Gamma+\Gamma\wedge\Gamma$, and its Chern forms are the homogeneous parts of $\det(1+\tfrac{i}{2\pi}\Omega)$ ([`connectionChernForm`](hrr/ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean), in the optional package). The first one is $\tfrac{i}{2\pi}\operatorname{tr}\Omega$, as in H, Examples 4.4.8 i), p. 196. For the Chern connection of the metric above, $i\Omega$ is `Weight.form` and the first Chern form is $\tfrac1{2\pi}$ times it ([`connectionChernForm_lineChernConnection`](hrr/ComplexGeometryHRR/ChernWeil/LineConnection.lean)). On a compact connected complex manifold its periods are those of $c_1(L)$, with the sign of `LineCocycle.firstChern` ([`period_weight_form`](hrr/ComplexGeometryHRR/ChernWeil/LineClass.lean)).
 
 ## Differential forms and metrics
 

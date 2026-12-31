@@ -173,6 +173,55 @@ run_cmd do
             throwError "{decl} from {mod} depends on unexpected axiom {dep}"
       IO.println s!"checked-module {mod} {data.constNames.size}"
 
+section ChernWeil
+
+open IndexInterop.ChernWeil AtiyahSinger AtiyahSinger.ComplexBundle Bundle ComplexGeometry
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+attribute [local instance] vectorBundle_real_of_complex contMDiffVectorBundle_real_of_complex
+
+/-- The comparison applies to the smooth complex bundles of the index theorem. -/
+example {n r : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M] [CompactSpace M]
+    (E : M → Type) [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) E)]
+    [FiberBundle (EuclideanSpace ℂ (Fin r)) E] [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+    [IsSmoothComplexBundle (n := n) (r := r) E]
+    (cov : CovariantDerivative 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℂ (Fin r)) E)
+    [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
+    (hc : IsComplexLinearConnectionOn (n := n) (r := r) E cov)
+    (h : letI := modelTopology (EuclideanSpace ℂ (Fin r)) E; ContinuousHermitianMetric E)
+    {k : ℕ} (hk : k ≠ 0) :
+    deRhamSingular (EuclideanSpace ℝ (Fin n)) M (2 * k) (Submodule.Quotient.mk
+      (connectionChernForm cov (fun σ x hσ ↦ hc σ x hσ (Set.mem_univ x)) k)) =
+        complexClass (chernClass r E h k) :=
+  deRhamSingular_connectionChernForm cov _ h hk
+
+/-- A holomorphic line bundle on a compact manifold has a connection whose first Chern form is the
+curvature form of a metric divided by `2π`. -/
+example {E M ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M] [CompactSpace M]
+    (L : LineCocycle E M ι) : ∃ a : SurfaceAnalysis.Curvature.Weight L,
+      (connectionChernForm (lineChernConnection a) (isComplexLinear_lineChernConnection a) 1).val =
+        (2 * Real.pi : ℂ)⁻¹ • TauCeti.SmoothForm.mapCoeff Complex.ofRealCLM a.form :=
+  let ⟨a⟩ := SurfaceAnalysis.Curvature.weight_exists L
+  ⟨a, connectionChernForm_lineChernConnection a⟩
+
+open scoped RiemannSphere in
+/-- On the Riemann sphere the curvature form of every metric on the hyperplane line has integral
+`2π`. -/
+example (a : SurfaceAnalysis.Curvature.Weight RiemannSphere.hyperplane) :
+    deRhamPeriodEquiv ℂ RiemannSphere 2 (TauCeti.deRhamCohomology.mk 𝓘(ℝ, ℂ) 2 ⟨a.form, a.closed⟩)
+      (curveFundamentalClass RiemannSphere) = 2 * Real.pi := by
+  obtain ⟨z, hz⟩ := HomologicalComplex.moduleCat_homologyπ_surjective
+    (Singular.chains RiemannSphere) 2 (curveFundamentalClass RiemannSphere)
+  have h := period_weight_form a z
+  rw [show cycleClass z = curveFundamentalClass RiemannSphere from hz,
+    LineCocycle.chernPeriods_curveFundamentalClass, RiemannSphere.degree_hyperplane] at h
+  simpa using h
+
+end ChernWeil
+
 #print axioms IndexInterop.absolute_transport
 #print axioms IndexInterop.absolute_forget
 #print axioms IndexInterop.framed_coefficient_eq_actual
@@ -756,3 +805,20 @@ run_cmd do
 #print axioms IndexInterop.orientationSign_curve
 #print axioms IndexInterop.orientationSign_surface
 #print axioms IndexInterop.sheafChern_eq_of_coordinates
+#print axioms IndexInterop.ChernWeil.firstTraceClass_eq
+#print axioms IndexInterop.ChernWeil.universal_firstTraceClass
+#print axioms IndexInterop.ChernWeil.newton_chern_powerClass
+#print axioms IndexInterop.ChernWeil.exists_smoothSummand
+#print axioms IndexInterop.ChernWeil.isParallel_ambientConnection
+#print axioms IndexInterop.ChernWeil.pullback_trace_ambientConnection
+#print axioms IndexInterop.ChernWeil.existsUnique_isPowerForm
+#print axioms IndexInterop.ChernWeil.connectionChernForm_one
+#print axioms IndexInterop.ChernWeil.deRhamSingular_connectionChernForm
+#print axioms IndexInterop.ChernWeil.period_connectionChernForm
+#print axioms IndexInterop.ChernWeil.succ_mul_detCoeff
+#print axioms IndexInterop.ChernWeil.det_curvature_eq_connectionChernForm
+#print axioms IndexInterop.ChernWeil.lineChernConnection
+#print axioms IndexInterop.ChernWeil.curvature_lineChernConnection
+#print axioms IndexInterop.ChernWeil.connectionChernForm_lineChernConnection
+#print axioms IndexInterop.ChernWeil.deRhamSingular_connectionChernForm_line
+#print axioms IndexInterop.ChernWeil.period_weight_form
