@@ -1,11 +1,11 @@
 # Main theorems in complex geometry
 
-This guide selects results from the [library](README.md). All manifolds here are finite-dimensional, complex and Hausdorff. Unless otherwise specified, a curve is smooth. The linked Lean declarations are in the `ComplexGeometry` namespace.
+This guide selects results from the [library](README.md). Unless otherwise specified, manifolds are finite-dimensional, complex and Hausdorff. Unless otherwise specified, a curve is smooth. The linked Lean declarations are in the `ComplexGeometry` namespace.
 
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibres](#kodaira-fibre-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [Serre duality](#serre-duality-for-line-bundles-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Serre duality](#serre-duality-for-line-bundles-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula)
 
 ## Ten classes of compact complex surfaces
 
@@ -242,6 +242,26 @@ $$
 $$
 
 See [`ANNSComparison.dolbeault_index_eq_eulerChar`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) and the [alternating sum formula](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Euler.lean). No Kähler hypothesis is required.
+
+For scalar forms of all types, let $\Omega_X^p$ be the [sheaf of holomorphic $p$-forms](ComplexGeometry/Sheaf/HolomorphicForm/Basic.lean). [`ANNSComparison.scalarDolbeaultEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Form/Dolbeault.lean) gives
+
+$$
+H^{p,q}_{\bar\partial}(X) \simeq H^q(X,\Omega_X^p)
+$$
+
+for all $p,q\geq 0$. The spaces are finite-dimensional and vanish if $p\gt n$ or $q\gt n$. Each class has a unique harmonic representative for chosen Hermitian metrics on $X$ and on the trivial line bundle.
+
+### De Rham cohomology and periods
+
+Let $M$ be a Hausdorff, σ-compact smooth manifold with a finite-dimensional real model space. Integration over smooth singular chains gives [`deRhamPeriodEquiv`](ComplexGeometry/Manifold/OneForm/Cohomology/DeRhamPeriods.lean), a real-linear isomorphism
+
+$$
+H^k_{\mathrm{dR}}(M,\mathbb R) \simeq \mathrm{Hom}(H_k(M,\mathbb Z),\mathbb R)
+$$
+
+for every $k\geq 0$. The manifold need not be compact, connected or oriented. [`complexDeRhamPeriodEquiv`](ComplexGeometry/Manifold/OneForm/Cohomology/ComplexPeriods.lean) is the complex-linear version for forms with complex values. For a smooth map $f$, the period of $f^*a$ on $c$ is [the period of $a$ on $f_*c$](ComplexGeometry/Manifold/OneForm/Cohomology/DeRhamPullback.lean).
+
+On a complex manifold, the exterior derivative gives the [holomorphic de Rham complex](ComplexGeometry/Sheaf/HolomorphicForm/Differential.lean) $\mathcal O_X\to\Omega_X^1\to\Omega_X^2\to\cdots$. On a surface, evaluating two-forms on a basis of the model space [identifies its maps](ComplexGeometry/Sheaf/HolomorphicForm/DeRhamComparison.lean) with those of the sequence used above for Euler numbers. Exactness of the complex in general degree is not included.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 

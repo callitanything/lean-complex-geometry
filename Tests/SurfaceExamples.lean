@@ -14889,15 +14889,8 @@ example [FiniteDimensional ℂ E] (e : Basis (Fin 2) ℂ E) :
 -- The coordinate differential of that sequence is the exterior derivative
 -- evaluated on the basis, with the same sign.
 example (e : Basis (Fin 2) ℂ E) {α : E → E →L[ℂ] ℂ} {x : E} (h : DifferentiableAt ℂ α x) :
-    HolomorphicDeRham.exterior e α x = extDeriv (fun y ↦ covectorEquiv E (α y)) x e := by
-  have hd : DifferentiableAt ℂ (fun y ↦ covectorEquiv E (α y)) x :=
-    (covectorEquiv E).differentiableAt.comp x h
-  have he (a b : E) : fderiv ℂ (fun y ↦ α y a) x b = fderiv ℂ α x b a := by
-    rw [fderiv_clm_apply h (differentiableAt_const a)]
-    simp
-  rw [extDeriv_apply hd,Fin.sum_univ_two]
-  simp only [Fin.val_zero,Fin.val_one,pow_zero,pow_one,one_smul,neg_smul,← sub_eq_add_neg]
-  exact (congrArg₂ (· - ·) (he (e 1) (e 0)) (he (e 0) (e 1))).symm
+    HolomorphicDeRham.exterior e α x = extDeriv (fun y ↦ covectorEquiv E (α y)) x e :=
+  (extDeriv_covector e h).symm
 
 end HolomorphicFormTests
 
@@ -14952,6 +14945,87 @@ example (g : Fundamental.Metric (pure E X e))
       scalarDolbeaultEquiv E X e p q (Hodge.harmonicToClass g h p q v) = u :=
   existsUnique_scalarHarmonic E X e p q g h u
 
+-- The coefficients at p = 0 are the functions themselves.
+open Opposite in
+example (U : Opens X) (f : HolomorphicFunction E U) (y : U) :
+    (show Fin 1 → ℂ from (HolBundle.Line.trivial (coordinateAtlas E X e)).data.predicate.ev
+      ((functionLineIso E X e).hom.val.app (op U) f) y) 0 = f y :=
+  functionLineIso_value E X e U f y 0
+
+-- At p = 0 the comparison is the one by functions on the trivial line.
+example (v : Dolbeault.Dol (HolBundle.Line.trivial (coordinateAtlas E X e)).data 0 q) :
+    scalarDolbeaultEquiv E X e 0 q v = moduleCohomologyMap q (HolomorphicForm.zeroIso E X).hom
+      (encodedEquiv E X e _ (SheafOfModules.unit (holomorphicStructureSheaf E X))
+        (HolBundle.Line.trivial (coordinateAtlas E X e)).data.functionEncoding
+        (functionLineIso E X e) q v) :=
+  scalarDolbeaultEquiv_zero E X e q v
+
+-- In top degree the comparison is the canonical one, on the basis of e.
+example (v : Dolbeault.Dol (HolBundle.Line.trivial (coordinateAtlas E X e)).data n q) :
+    moduleCohomologyMap q (HolomorphicForm.topIso X (coordinateBasis e)).hom
+      (scalarDolbeaultEquiv E X e n q v) = canonicalDolbeaultEquiv E X e q v :=
+  scalarDolbeaultEquiv_top E X e q v
+
 end ScalarDolbeaultTests
+
+section ComplexDeRhamTests
+
+open TauCeti IsManifold
+
+variable {E F X Y : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ,E) ∞ X] [T2Space X] [SigmaCompactSpace X]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold 𝓘(ℝ,F) ∞ Y] [T2Space Y] [SigmaCompactSpace Y]
+  (k : ℕ)
+
+-- The real part of a complex period is the real period of the real part.
+example (φ : complexClosedForms E X k) (c : IntegralHomology X k) :
+    (complexDeRhamPeriodEquiv E X k (Submodule.Quotient.mk φ) c).re =
+      deRhamPeriodEquiv E X k (deRhamCohomology.mk 𝓘(ℝ,E) k (complexClosedCoeff Complex.reCLM φ)) c := by
+  rw [complexDeRhamPeriodEquiv_apply,complexDeRhamParts_mk]
+  simp
+
+-- The imaginary part comes from the second component.
+example (φ : complexClosedForms E X k) (c : IntegralHomology X k) :
+    (complexDeRhamPeriodEquiv E X k (Submodule.Quotient.mk φ) c).im =
+      deRhamPeriodEquiv E X k (deRhamCohomology.mk 𝓘(ℝ,E) k (complexClosedCoeff Complex.imCLM φ)) c := by
+  rw [complexDeRhamPeriodEquiv_apply,complexDeRhamParts_mk]
+  simp
+
+-- All complex values on integral homology occur, without compactness.
+example (f : IntegralHomology X k →+ ℂ) :
+    ∃! a : ComplexDeRham E X k, complexDeRhamPeriodEquiv E X k a = f :=
+  (complexDeRhamPeriodEquiv E X k).bijective.existsUnique f
+
+-- Periods of a pullback are evaluated on the image class.
+example {f : Y → X} (hf : ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,E) ∞ f) (a : deRhamCohomology 𝓘(ℝ,E) X k)
+    (c : IntegralHomology Y k) :
+    deRhamPeriodEquiv F Y k (deRhamCohomology.map f hf k a) c =
+      deRhamPeriodEquiv E X k a (IntegralHomology.map ⟨f,hf.continuous⟩ k c) :=
+  deRhamPeriodEquiv_pullback hf k a c
+
+end ComplexDeRhamTests
+
+section HolomorphicComplexTests
+
+open CategoryTheory TopologicalSpace IsManifold HolomorphicForm
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] (p : ℕ)
+
+example : derivativeMap E X p ≫ derivativeMap E X (p + 1) = 0 := derivativeMap_comp E X p
+
+example : (holomorphicDeRhamComplex E X).d p (p + 1) = derivativeMap E X p :=
+  holomorphicDeRhamComplex_d E X p
+
+-- The surface sequence is the general one, with coefficient one.
+example [FiniteDimensional ℂ E] (e : Basis (Fin 2) ℂ E) :
+    additiveSheafMap (zeroIso E X).hom ≫ derivativeMap E X 0 =
+        HolomorphicDeRham.d₀ E X ≫ additiveSheafMap (oneIso E X).hom ∧
+      additiveSheafMap (oneIso E X).hom ≫ derivativeMap E X 1 ≫ additiveSheafMap (topIso X e).hom =
+        HolomorphicDeRham.d₁ X e :=
+  ⟨zeroIso_derivativeMap E X,oneIso_derivativeMap_topIso X e⟩
+
+end HolomorphicComplexTests
 
 end ComplexGeometry.Tests

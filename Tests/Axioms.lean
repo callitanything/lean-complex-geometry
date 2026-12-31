@@ -16562,3 +16562,24 @@ run_cmd do
 #print axioms ComplexGeometry.ANNSComparison.encodedSheafMap_function
 #print axioms ComplexGeometry.ANNSComparison.formDolbeaultEquiv_function
 #print axioms ComplexGeometry.ANNSComparison.formHarmonicEquiv_function
+
+#print axioms ComplexGeometry.ANNSComparison.omegaTrivial_inv_value
+#print axioms ComplexGeometry.ANNSComparison.omegaTrivial_inv_zero
+#print axioms ComplexGeometry.ANNSComparison.functionLineIso_value
+#print axioms ComplexGeometry.ANNSComparison.scalarDolbeaultEquiv_zero
+#print axioms ComplexGeometry.ANNSComparison.omegaIso_topIso
+#print axioms ComplexGeometry.ANNSComparison.scalarDolbeaultEquiv_top
+#print axioms ComplexGeometry.Singular.realHomologyMap_natural
+#print axioms ComplexGeometry.complexDeRhamParts
+#print axioms ComplexGeometry.complexDeRhamPeriodEquiv
+#print axioms ComplexGeometry.complexDeRhamPeriodEquiv_apply
+#print axioms ComplexGeometry.complexDeRhamParts_pullback
+#print axioms ComplexGeometry.deRhamPeriodEquiv_pullback
+#print axioms ComplexGeometry.complexDeRhamPeriodEquiv_pullback
+#print axioms ComplexGeometry.HolomorphicForm.extDeriv_inChart
+#print axioms ComplexGeometry.HolomorphicForm.differential_differential
+#print axioms ComplexGeometry.HolomorphicForm.derivativeMap_comp
+#print axioms ComplexGeometry.HolomorphicForm.holomorphicDeRhamComplex_d
+#print axioms ComplexGeometry.HolomorphicForm.compatible_derivativeMap
+#print axioms ComplexGeometry.HolomorphicForm.zeroIso_derivativeMap
+#print axioms ComplexGeometry.HolomorphicForm.oneIso_derivativeMap_topIso
