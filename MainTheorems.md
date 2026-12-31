@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -286,6 +286,18 @@ $$
 Hence the period is positive if $\sigma(v,iv)\geq 0$ for all tangent vectors $v$ and the value is positive for one of them. For a holomorphic line bundle $L$ the [first Chern class](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean) satisfies $\langle c_1(L),[C]\rangle=\deg L$.
 
 On a complex manifold, the exterior derivative gives the [holomorphic de Rham complex](ComplexGeometry/Sheaf/HolomorphicForm/Differential.lean) $\mathcal O_X\to\Omega_X^1\to\Omega_X^2\to\cdots$. On a surface, evaluating two-forms on a basis of the model space [identifies its maps](ComplexGeometry/Sheaf/HolomorphicForm/DeRhamComparison.lean) with those of the sequence used above for Euler numbers. Exactness of the complex in general degree is not included.
+
+### Smooth forms of type (p,q)
+
+Let $X$ be a complex manifold with a finite-dimensional model space. No separation or compactness assumption is needed here. A smooth complex-valued $k$-form is the sum of its components of type $(p,q)$ with $p+q=k$ ([`sum_typeProjection`](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/TypeDecomposition.lean)). Write $\varphi^{p,q}$ for these components. Let $\partial\varphi$ be the sum over $p+q=k$ of the $(p+1,q)$-components of $d\varphi^{p,q}$, and $\bar\partial\varphi$ the sum of the $(p,q+1)$-components. Then [`mextDerivₗ_eq_del_add_delBar`](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Differential.lean) proves
+
+$$
+d=\partial+\bar\partial.
+$$
+
+It follows that $\partial^2=0$, $\bar\partial^2=0$ and $\partial\bar\partial+\bar\partial\partial=0$. The wedge product of forms of types $(p,q)$ and $(p',q')$ has [type $(p+p',q+q')$](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Wedge.lean).
+
+The Dolbeault theorems above and the Serre duality theorems below describe forms by their coordinates in charts. [`formEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Global.lean) identifies the forms of type $(p,q)$ with values in the trivial line bundle, in that description, with the smooth forms of type $(p,q)$ on $X$. The identification [commutes with $\bar\partial$](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Differential.lean). At each point, the product of the coordinates of two forms corresponds to [the wedge product of their values](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Wedge.lean).
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 

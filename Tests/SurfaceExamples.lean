@@ -15732,4 +15732,52 @@ example {f : ℝ → ℂ} (hf : ContMDiff 𝓘(ℝ,ℝ) 𝓘(ℝ,ℂ) ∞ f) (a 
 
 end DeRhamCupTests
 
+section SmoothFormTests
+
+open TauCeti TauCeti.SmoothAlmostComplexStructure FormComparison
+open scoped TauCeti.ComplexManifold
+
+open ANNS.ChapterIII ANNS.ChapterIII.Bidegree ANNS.ChapterIII.Bidegree.Frame in
+private theorem realize_letter (s : Side) (u : ComplexTangent.H 1)
+    (v : Fin 1 → ComplexTangent.H 1) :
+    realize 1 (gen s u) v = evalOne (v 0) (letter s u) := by
+  have h : gen s u = ExteriorAlgebra.ιMulti ℂ 1 ![letter s u] := by
+    simp [gen, ExteriorAlgebra.ιMulti_apply]
+  rw [h, realize_apply, evaluate_det, Matrix.det_fin_one]
+  rfl
+
+open ANNS.ChapterIII ANNS.ChapterIII.Bidegree ANNS.ChapterIII.Bidegree.Frame in
+-- On the complex line, `(dz ∧ dz̄)(v, w) = v w̄ - w v̄`, as a wedge product of `dz` and `dz̄`.
+example (v w : ComplexTangent.H 1) :
+    complexWedge (realize 1 (gen .hol (OneOne.e 0))) (realize 1 (gen .anti (OneOne.e 0))) ![v, w] =
+      v 0 * star (w 0) - w 0 * star (v 0) := by
+  rw [ContinuousAlternatingMap.pairedWedge_apply_one_one]
+  simp [realize_letter, Frame.hol, Frame.anti, OneOne.e]
+
+-- `d = ∂ + ∂̄` for one-forms in dimension two, where integrability matters.
+example (φ : SmoothForm 𝓘(ℝ,ℂ × ℂ) (ℂ × ℂ) ℂ 1) : mextDerivₗ 𝓘(ℝ,ℂ × ℂ) 1 φ =
+    (ofComplexManifold (ℂ × ℂ) (ℂ × ℂ)).del φ + (ofComplexManifold (ℂ × ℂ) (ℂ × ℂ)).delBar φ :=
+  mextDerivₗ_eq_del_add_delBar φ
+
+-- The wedge product of two `(0,1)`-forms has type `(0,2)`.
+example {φ ψ : SmoothForm 𝓘(ℝ,ℂ × ℂ) (ℂ × ℂ) ℂ 1}
+    (hφ : φ.IsOfType (ofComplexManifold (ℂ × ℂ) (ℂ × ℂ)) 0 1)
+    (hψ : ψ.IsOfType (ofComplexManifold (ℂ × ℂ) (ℂ × ℂ)) 0 1) :
+    (SmoothForm.wedgeWith (ContinuousLinearMap.mul ℝ ℂ) φ ψ).IsOfType
+      (ofComplexManifold (ℂ × ℂ) (ℂ × ℂ)) 0 2 :=
+  isOfType_wedgeWith hφ hψ
+
+-- Every `∂̄`-closed smooth form of type `(p, q)` is given by a closed form in coordinate displays.
+example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] {n p q : ℕ}
+    (e : E ≃L[ℂ] (Fin n → ℂ)) (φ : typedForms E M p q)
+    (hφ : (ofComplexManifold E M).delBar φ.val = 0) :
+    (trivialData E M e).dbar ⊤ p q ((formEquiv e p q).symm φ) = 0 := by
+  apply (formEquiv e p (q + 1)).injective
+  refine Subtype.ext ((formEquiv_dbar e _).trans ?_)
+  rw [LinearEquiv.apply_symm_apply, hφ]
+  exact (congrArg Subtype.val (LinearEquiv.map_zero (formEquiv e p (q + 1)))).symm
+
+end SmoothFormTests
+
 end ComplexGeometry.Tests
