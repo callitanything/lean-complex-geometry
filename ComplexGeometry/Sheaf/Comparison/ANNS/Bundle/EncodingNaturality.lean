@@ -14,7 +14,7 @@ the coefficients with the same forms give the same map on classes.
 
 open scoped ContDiff Manifold
 open ANNS.ChapterIII.ComplexGeometry ComplexGeometry TopologicalSpace IsManifold CategoryTheory
-open HolBundle.Presentation ANNS.ChapterII
+open HolBundle.Presentation ANNS.ChapterII AnalyticGeometry.CartanSerre
 
 namespace ComplexGeometry.ANNSComparison
 
@@ -83,5 +83,22 @@ theorem encodedEquiv_congr {F : HolBundle.Object (coordinateAtlas E M e) s}
   apply LinearEquiv.ext
   intro v
   rw [encodedEquiv_apply,encodedEquiv_apply,he]
+
+/-- Changing the coefficients after the comparison of forms gives the comparison
+for the composite identification. -/
+theorem throughIso_serreComparison {S : Serre.Coefficients (coordinateAtlas E M e)}
+    {W : SheafOfModules.{0} (holomorphicStructureSheaf E M)} {s t p : ℕ}
+    {B : HolBundle.Object (coordinateAtlas E M e) s}
+    {F : HolBundle.Object (coordinateAtlas E M e) t} (C : B.data.Encoding F.data p)
+    (i : S ≅ F.sheaf) (k : S ≅ changeBase E M e W) (q : ℕ) (v : Dolbeault.Dol B.data p q) :
+    let _ := scalarModule S (coordinateAtlas E M e).object.scalar q
+    throughIso E M e _ _ k q (Serre.comparison (pure E M e) C i q v) =
+      encodedEquiv E M e B W C (k.symm ≪≫ i) q v := by
+  let _ := scalarModule S (coordinateAtlas E M e).object.scalar q
+  let _ := scalarModule F.sheaf (coordinateAtlas E M e).object.scalar q
+  let x := Dolbeault.sheafComparison (pure E M e) C q v
+  exact congrArg (SerreDuality.groupComparison E M e W q)
+    (ConcreteCategory.congr_hom
+      ((Underlying.D (coordinateAtlas E M e).scalarSheaf q).map_comp i.inv k.hom) x).symm
 
 end ComplexGeometry.ANNSComparison

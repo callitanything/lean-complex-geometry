@@ -5062,3 +5062,17 @@ public import ComplexGeometry.LineBundle.Tensor.ModuleTensor
 public import ComplexGeometry.Sheaf.HolomorphicForm.CanonicalCoefficients
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Representative
 public import ComplexGeometry.Manifold.OneForm.Cohomology.OrientedBetti
+public import ComplexGeometry.Sheaf.Module.Hom.Basic
+public import ComplexGeometry.Sheaf.Module.Hom.Maps
+public import ComplexGeometry.Sheaf.Module.Hom.Frame
+public import ComplexGeometry.Sheaf.Comparison.ANNS.HomBaseChange
+public import ComplexGeometry.LineBundle.Morphism.ModuleHom
+public import ComplexGeometry.Sheaf.Duality.Bundle
+public import ComplexGeometry.Sheaf.Duality.LineBundle
+public import ComplexGeometry.Curve.Sphere.Residue.Cutoff
+public import ComplexGeometry.Curve.Sphere.LineBundle.DifferentialFrame
+public import ComplexGeometry.Curve.Sphere.Residue.LogClass
+public import ComplexGeometry.Sheaf.Duality.Pairing
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseForm
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
+public import ComplexGeometry.Sheaf.Duality.Trace

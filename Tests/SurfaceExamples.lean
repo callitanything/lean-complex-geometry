@@ -15156,4 +15156,137 @@ example (h : finrank ℂ E < p ∨ finrank ℂ E < q) :
 
 end BundleFormTests
 
+section ModuleHomTests
+
+open CategoryTheory TopologicalSpace IsManifold Opposite HolomorphicModule
+
+variable {E : Type*} {X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X]
+  {N P : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {U : Opens X}
+
+-- The product p ⊗ u sends a section a to u(a) p.
+example (p : onOpen P U) (u : onOpen (moduleDual N) U) (a : onOpen N U) :
+    (moduleHomEval N P).val.app (op U)
+      (sectionTensor a ((tensorDualToHom N P).val.app (op U) (sectionTensor p u))) =
+        dualAt u le_rfl a • p := by
+  rw [tensorDualToHom_sectionTensor]
+  refine (moduleHomEval_sectionTensor a (rankOneHom p u)).trans ?_
+  rw [homAt_rankOneHom,restrict_self]
+
+-- The form with index zero reads the first coefficient, not the second.
+example {s : Fin 2 → onOpen N U} (hs : IsFreeTuple s) (f g : HolomorphicFunction E U) :
+    dualAt (dualFrame hs 0) le_rfl (f • s 0 + g • s 1) = f := by
+  rw [dualAt_dualFrame]
+  have h := hs.coeff_sum le_rfl ![f,g]
+  rw [Fin.sum_univ_two,restrict_self,restrict_self] at h
+  exact congrFun h 0
+
+end ModuleHomTests
+
+section BundleDualityTests
+
+open TopologicalSpace IsManifold HolomorphicModule SerreDuality
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] [CompactSpace X]
+  {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {r : ℕ}
+
+-- Dimensions in complementary degrees, for a bundle of any rank.
+example (hf : HasLocalFrames N r) (h : finrank ℂ E = 3) :
+    finrank ℂ (moduleCohomology N 1) =
+      finrank ℂ (moduleCohomology (moduleTensor (canonicalLine E X).moduleSheaf (moduleDual N)) 2) :=
+  finrank_serreDuality E X hf h.symm
+
+-- The dual of a bundle of rank r is a bundle of rank r.
+example (hf : HasLocalFrames N r) : HasLocalFrames (moduleDual N) r := hf.moduleDual
+
+-- For lines the general duality is the earlier one, with constant one.
+example {ι : Type*} (L : LineCocycle E X ι) {n q l : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (h : q + l = n)
+    (x : L.cohomology q) (y : moduleCohomology (dualCoefficients E X L.moduleSheaf) l) :
+    serreDualityEquiv E X e L.moduleSheaf L.hasLocalFrames h x y =
+      L.serreCohomologyEquiv e h x (moduleCohomologyEquiv l (dualLineIso E X L) y) :=
+  serreDualityEquiv_line E X e L h x y
+
+end BundleDualityTests
+
+section DualityPairingTests
+
+open TopologicalSpace IsManifold HolomorphicModule SerreDuality
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] [CompactSpace X]
+  {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {r n q l : ℕ}
+
+-- A class which pairs to zero with every class of the complementary degree is zero.
+example (e : E ≃L[ℂ] (Fin n → ℂ)) (hf : HasLocalFrames N r) (h : q + l = n)
+    (x : moduleCohomology N q) (hx : ∀ y, serrePairing E X e N hf h x y = 0) : x = 0 :=
+  (isPerfPair_serrePairing E X e N hf h).bijective_left.injective
+    (LinearMap.ext fun y ↦ (hx y).trans (by simp))
+
+-- The same in the other variable.
+example (e : E ≃L[ℂ] (Fin n → ℂ)) (hf : HasLocalFrames N r) (h : q + l = n)
+    (y : moduleCohomology (dualCoefficients E X N) l)
+    (hy : ∀ x, serrePairing E X e N hf h x y = 0) : y = 0 :=
+  (isPerfPair_serrePairing E X e N hf h).bijective_right.injective
+    (LinearMap.ext fun x ↦ (hy x).trans (by simp))
+
+end DualityPairingTests
+
+section SphereResidueTests
+
+open RiemannSphere LineCocycle
+
+-- The trace takes every value on multiples of the logarithmic class.
+example (a : ℂ) : serreTrace RiemannSphere (a • sphereLogClass) = a := by
+  rw [map_smul,serreTrace_sphereLogClass,smul_eq_mul,mul_one]
+
+-- A concrete cutoff satisfies the hypotheses, and the integral is `2πi`.
+example : (∫ z : ℂ, (-2 * Complex.I) *
+    Complex.ofReal (deriv (fun t ↦ Real.smoothTransition (2 - 3 * t)) (‖z‖ ^ 2))) =
+      2 * Complex.ofReal Real.pi * Complex.I := by
+  have h := sphere_integral_eq_residue_trace (fun t ↦ Real.smoothTransition (2 - 3 * t))
+    (Real.smoothTransition.contDiff.comp (contDiff_const.sub (contDiff_const.mul contDiff_id)))
+    (by
+      filter_upwards [Iio_mem_nhds (show (0 : ℝ) < 1 / 3 by norm_num)] with t ht
+      rw [Set.mem_Iio] at ht
+      exact Real.smoothTransition.one_of_one_le (by linarith))
+    (fun t ht ↦ Real.smoothTransition.zero_of_nonpos (by linarith)) 1
+  simpa only [one_smul,serreTrace_sphereLogClass,mul_one] using h
+
+-- The logarithmic class is a nonzero class.
+example : sphereLogClass ≠ 0 := by
+  intro h
+  have := serreTrace_sphereLogClass
+  rw [h,map_zero] at this
+  exact zero_ne_one this
+
+end SphereResidueTests
+
+section DualityTraceTests
+
+open TopologicalSpace IsManifold HolomorphicModule SerreDuality ANNSComparison
+open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry HolBundle HolBundle.Presentation
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] [CompactSpace X]
+  {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {r n q l : ℕ}
+
+-- The trace is not zero as soon as some bundle has a nonzero class.
+example (e : E ≃L[ℂ] (Fin n → ℂ)) (hf : HasLocalFrames N r) (h : q + l = n)
+    (x : moduleCohomology N q) (hx : x ≠ 0) : canonicalTrace E X e ≠ 0 := by
+  intro ht
+  apply hx
+  apply (isPerfPair_serrePairing E X e N hf h).bijective_left.injective
+  rw [map_zero]
+  ext y
+  obtain ⟨v',rfl⟩ := (dolbeaultEquiv E X e N hf q).surjective x
+  obtain ⟨w',rfl⟩ := (dualDolbeaultEquiv E X e N hf l).surjective y
+  obtain ⟨v,rfl⟩ := Submodule.Quotient.mk_surjective _ v'
+  obtain ⟨w,rfl⟩ := Submodule.Quotient.mk_surjective _ w'
+  refine (serrePairing_eq_trace E X e N hf h v w).trans ?_
+  rw [ht]
+  rfl
+
+end DualityTraceTests
+
 end ComplexGeometry.Tests

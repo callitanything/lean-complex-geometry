@@ -34,7 +34,7 @@ variable {E : Type*} {X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (E X) in
 /-- The space with its holomorphic functions, as a ringed space. It only
-serves the construction below. -/
+serves the constructions of `moduleTensor` and `moduleHom`. -/
 def holomorphicRingedSpace : RingedSpace.{0} where
   carrier := TopCat.of X
   presheaf := (smoothSheafCommRing 𝓘(ℂ,E) 𝓘(ℂ) X ℂ).obj
