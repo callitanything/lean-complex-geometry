@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibres](#kodaira-fibre-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Serre duality](#serre-duality-for-line-bundles-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula)
 
 ## Ten classes of compact complex surfaces
 
@@ -290,17 +290,31 @@ $$
 
 Here $K_X^2$ is the self-intersection of the canonical bundle and $e(X)$ is the topological Euler characteristic. For connected surfaces the [applications](hrr/ComplexGeometryHRR/SurfaceTorsionRows.lean) give $(e,b_2)=(24,22)$ for K3 surfaces and $(12,10)$ for Enriques surfaces.
 
-### Serre duality for line bundles on compact complex manifolds
+### Serre duality on compact complex manifolds
 
-Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$ and $L$ a holomorphic line bundle. For $q+\ell=n$ there is a complex linear isomorphism
+Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$ and $\mathcal F$ an $\mathcal O_X$-module with [local frames of fixed finite rank](ComplexGeometry/Sheaf/Module/Rank/LocalFrames.lean). Write $\mathcal F^\vee=\mathcal{H}om(\mathcal F,\mathcal O_X)$. For $q+\ell=n$ there is a complex linear isomorphism
 
 $$
-H^q(X,L) \simeq H^\ell(X,\mathcal{H}om(L,K_X))^\vee.
+H^q(X,\mathcal F) \simeq H^\ell(X,K_X\otimes\mathcal F^\vee)^\vee.
 $$
 
-In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$. For $q\gt n$, $H^q(X,L)=0$.
+See [`SerreDuality.serreDualityEquiv`](ComplexGeometry/Sheaf/Duality/Bundle.lean). It uses a choice of linear coordinates on the model space. The equality of dimensions `finrank_serreDuality` in the same file does not mention this choice.
 
-[`LineCocycle.serreCohomologyEquiv` and `topCohomologyEquiv`](ComplexGeometry/LineBundle/Cohomology/SerreDuality.lean) use a choice of linear coordinates on the model space. The same file gives the dimension formulas and vanishing without that choice in their statements. The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. Agreement with the residue pairing on curves is a separate question.
+The corresponding pairing [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is perfect in both variables. Let $E$ be the holomorphic vector bundle [constructed from the local frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) of $\mathcal F$. If closed forms $v$ of type $(0,q)$ with values in $E$ and $w$ of type $(n,\ell)$ with values in $E^\vee$ represent the two classes, then `serrePairing_integral` gives its value as $\int_X w\wedge v$, where the values are paired by evaluation.
+
+Integration of forms of type $(n,n)$ also defines a linear map [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) from $H^n(X,K_X)$ to $\mathbb C$. Its values do not depend on the Hermitian metric used to compute them (`canonicalTrace_dolbeault`). The map is defined with the chosen linear coordinates. For $v$ and $w$ as above, `serrePairing_eq_trace` shows that the pairing is the trace of the class of $w\wedge v$, contracted by evaluation. This is a product of differential forms.
+
+For a holomorphic line bundle $L$, [`LineCocycle.serreCohomologyEquiv`](ComplexGeometry/LineBundle/Cohomology/SerreDuality.lean) gives
+
+$$
+H^q(X,L) \simeq H^\ell(X,\mathcal{H}om(L,K_X))^\vee,
+$$
+
+and [the two isomorphisms agree](ComplexGeometry/Sheaf/Duality/LineBundle.lean) after identifying $K_X\otimes L^\vee$ with $\mathcal{H}om(L,K_X)$. In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$ (`topCohomologyEquiv`). For $q\gt n$, $H^q(X,L)=0$.
+
+The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. The library does not yet prove how the isomorphism, the pairing and the trace change with the chosen coordinates. It also does not compare the product of forms with the cup product on sheaf cohomology followed by the evaluation $(K_X\otimes\mathcal F^\vee)\otimes\mathcal F\to K_X$, or determine the constant, for given coordinates, relating the trace to the residue trace on connected curves.
+
+On the Riemann sphere, the class of $dz/z$ at zero in $H^1(\mathbb P^1,K_{\mathbb P^1})$ has residue trace one. For a smooth function $\chi$ equal to one near zero and to zero on $[1,\infty)$, set $\rho=\chi(|z|^2)$. Then [`sphere_integral_eq_residue_trace`](ComplexGeometry/Curve/Sphere/Residue/LogClass.lean) shows that the integral of the density $-2i\chi'(|z|^2)$ of $-\bar\partial\rho\wedge dz/z$ is $2\pi i$ times this trace. That this form represents the class in Dolbeault cohomology is not proved.
 
 ## Holomorphic elliptic bundles over elliptic curves
 
