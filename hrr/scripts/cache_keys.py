@@ -53,16 +53,7 @@ def keys(files):
     for path in sorted(project_inputs(files) | {"lakefile.toml"}):
         project.update(path.encode() + b"\0")
         project.update(sha256(files[path]).digest())
-    result = {"key": port + project.hexdigest(), "port": port, "prefix": prefix}
-
-    # One migration from the index-only package, with the same pins, port and index options.
-    target = digest(sorted((*CONFIG, "lakefile.toml", SOURCE)))
-    if (target == "8f159ba88c5d8b2ce1b74ce06100d1120f58c645ec29fcbad937df42d0d5a0b2"
-            and files["hrr/lean-toolchain"] == files["lean-toolchain"]):
-        result["previous"] = (
-            "index-63575395908c34529169e8b18fc9e25163da6a66ef22da98ffda98bd19a40279-"
-            "3b1806039f307598937a62f03e2ab2b11e845c43a6f35b721e6a0f580697dd4a")
-    return result
+    return {"key": port + project.hexdigest(), "port": port, "prefix": prefix}
 
 
 if __name__ == "__main__":

@@ -109,10 +109,10 @@ jobs:
         with: &restore-optional
           path: hrr/.lake/build
           key: ${{ steps.optional.outputs.key }}
+          # An exact index-only fallback can take precedence over both HRR prefixes.
           restore-keys: |
             ${{ steps.optional.outputs.port }}
             ${{ steps.optional.outputs.prefix }}
-            ${{ steps.optional.outputs.previous }}
       - name: Check the restored index and Riemann–Roch
         id: reuse
         if: steps.binary.outputs.cache-matched-key != ''

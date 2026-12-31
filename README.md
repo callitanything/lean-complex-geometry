@@ -74,9 +74,15 @@ For the [optional package](hrr/README.md#use-the-theorem), use `complex_geometry
 
 The optional `--replay` runs a single checker process over the core library. It can use substantially more memory than a regular build. An earlier run was stopped under memory pressure after the checker reached about 17 GiB of resident memory. A successful regular build does not imply that replay has run.
 
+## Use of AI
+
+The maintainer used GPT-6.3 Astra as the main AI assistant for the initial Lean implementation, with additional help from Claude Opus 5.6 and Claude Fable 5.2.
+
+Lean checks proofs against their formal statements. Whether the definitions, hypotheses and conclusions capture the intended mathematics requires separate review.
+
 ## Contributing
 
-We welcome proofs, mathematical references, examples and corrections. See the [contribution guide](CONTRIBUTING.md) and [open issues](https://github.com/callitanything/lean-complex-geometry/issues). For a substantial proof, please discuss the statement and the first lemma before starting.
+You can help [improve existing proofs](https://github.com/callitanything/lean-complex-geometry/issues/22) by simplifying arguments, removing unnecessary hypotheses or speeding up checks. Before starting a new theorem, please discuss the statement and the first lemma. See the [contribution guide](CONTRIBUTING.md).
 
 ## Licensing
 
