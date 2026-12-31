@@ -7,7 +7,7 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 /-!
 # Persistence of zeros on a distinguished line
 
-The projection of the zero set contains a neighbourhood of the parameter
+The projection of the zero set contains a neighborhood of the parameter
 origin if the central slice has a zero of finite order there. The other
 zeros need not be simple and no continuous choice of a root is made.
 -/

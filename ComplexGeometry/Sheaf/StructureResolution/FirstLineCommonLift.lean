@@ -25,13 +25,13 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E X]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [ChartedSpace F Y]
   {p : X → Y} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p) (U : Opens Y)
-  {L P : SheafOfModules.{0} (holomorphicStructureSheaf E (fibreTube hp.continuous U))}
-  {a : SheafOfModules.unit (holomorphicStructureSheaf E (fibreTube hp.continuous U)) ⟶ L}
+  {L P : SheafOfModules.{0} (holomorphicStructureSheaf E (fiberTube hp.continuous U))}
+  {a : SheafOfModules.unit (holomorphicStructureSheaf E (fiberTube hp.continuous U)) ⟶ L}
   {b : L ⟶ P} {z : a ≫ b = 0} (h : (ShortComplex.mk a b z).ShortExact)
 
 attribute [local instance] preservesFiniteLimits_holomorphicPushforward HolomorphicOpen.preservesHomology
 
-local notation "T" => fibreTube hp.continuous U
+local notation "T" => fiberTube hp.continuous U
 local notation "H" => HolomorphicOpen.functor E T
 local notation "G" => holomorphicPushforward (contMDiff_tubeProjection hp U)
 local notation "q" => contMDiff_tubeProjection hp U
@@ -43,10 +43,10 @@ theorem exists_common_lift {ι : Type*} {R : LineCocycle F Y ι}
     (ρ : R.moduleSheaf ≅ holomorphicFirstDirectImage hp) {W : Opens U}
     (he : Epi ((resF W _).map (rightDerivedBoundary h G))) {y : U} (hy : y ∈ W)
     {B : Opens Y} (hb : y.val ∈ B) (r : R.sectionsOn B)
-    (t : Sec (quotient E X) (fibreTube hp.continuous B))
+    (t : Sec (quotient E X) (fiberTube hp.continuous B))
     (ht : action (boundary hp) B t = action ρ.hom B r) :
     ∃ (V : Opens U) (i : up U V ≤ B), V ≤ W ∧ y ∈ V ∧
-      ∃ s : Sec P (fibreTube (q).continuous V),
+      ∃ s : Sec P (fiberTube (q).continuous V),
         action (rightDerivedBoundary h G) V s =
           action (firstLineIso hp ρ U).hom V (R.restrictSections i r) ∧
         IsLift a b s (sectionFamily (quotient E X) t) := by

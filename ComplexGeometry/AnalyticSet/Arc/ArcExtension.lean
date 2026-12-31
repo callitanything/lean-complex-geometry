@@ -8,7 +8,7 @@ import ComplexGeometry.Manifold.Chart.ChartFunctions
 # Removable singularities detected along a single arc
 
 A function is given on a punctured open in a complex curve. A
-continuous limit along a map covering all punctured neighbourhoods
+continuous limit along a map covering all punctured neighborhoods
 suffices to extend the function holomorphically.
 -/
 

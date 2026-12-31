@@ -38,10 +38,10 @@ theorem contDiffOn_transition (j k : Option X) :
     cases k with
     | none =>
       apply contMDiffAt_id.congr_of_eventuallyEq
-      filter_upwards [D.centreChart.open_target.mem_nhds hz.1] with v hv
+      filter_upwards [D.centerChart.open_target.mem_nhds hz.1] with v hv
       exact D.coordinate_param hv
     | some x =>
-      have ht : D.param z ≠ D.centre := hz.2.1
+      have ht : D.param z ≠ D.center := hz.2.1
       have hs : (D.rep ∘ D.param) z ∈ (chartAt E x).source := hz.2.2
       exact (contMDiffAt_of_mem_maximalAtlas (chart_mem_maximalAtlas x) hs).comp
         (f := D.rep ∘ D.param) z (D.contMDiffAt_rep_param hz.1 ht)
@@ -71,11 +71,11 @@ theorem holomorphic : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ D.project := by
   rw [contMDiffAt_iff_target]
   refine ⟨D.continuous.continuousAt,?_⟩
   change ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ (chartAt E (D.project x) ∘ D.project) x
-  by_cases hx : D.project x = D.centre
-  · rw [hx,D.chartAt_centre]
-    exact D.contMDiffAt_coordinate_project (D.project_mem.mp (hx.symm ▸ D.centre_mem))
+  by_cases hx : D.project x = D.center
+  · rw [hx,D.chartAt_center]
+    exact D.contMDiffAt_coordinate_project (D.project_mem.mp (hx.symm ▸ D.center_mem))
   · rw [D.chartAt_outside hx]
-    have hs : x ∉ range i := mt D.project_eq_centre.mpr hx
+    have hs : x ∉ range i := mt D.project_eq_center.mpr hx
     have ht : (D.rep ∘ D.project) x ∈ (chartAt E (D.rep (D.project x))).source :=
       mem_chart_source E _
     exact (contMDiffAt_of_mem_maximalAtlas (chart_mem_maximalAtlas _) ht).comp

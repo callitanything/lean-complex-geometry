@@ -18,7 +18,7 @@ namespace ComplexGeometry
 open scoped Manifold ContDiff ENat TauCeti.ComplexManifold
 open Module TauCeti TopologicalSpace RationalCohomology
 
-namespace FibreSquare
+namespace FiberSquare
 
 variable {E X B C F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -36,7 +36,7 @@ theorem positive_after_base_change (h : IsSurfaceOfGeneralType E X)
     (hc : ∀ b, IsPreconnected (p ⁻¹' {b}))
     (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
     (hq : IsLocalDiffeomorph 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hC : 0 < curveGenus C)
-    (T : FibreMotion p u F) (hv : IsCoveringMap v) (hvs : Surjective v)
+    (T : FiberMotion p u F) (hv : IsCoveringMap v) (hvs : Surjective v)
     (hg : Continuous g) (hg₀ : g 0 = 0) (he : ∀ z, q (v z) = u (g z))
     (hr : ∀ z, v z = v 0 → ∀ r : u (g z) = u 0, pullback (T.atReturn (g z) r) 1 =
       pullback (T.atReturn 0 rfl) 1)
@@ -54,7 +54,7 @@ theorem positive_after_base_change (h : IsSurfaceOfGeneralType E X)
   obtain ⟨hb,hd'⟩ := base_submersion hp hd hq ht'
   let : CompactSpace ↥(base p q ⁻¹' {v 0}) :=
     isCompact_iff_compactSpace.mp (isClosed_singleton.preimage (base p q).continuous).isCompact
-  let e := fibreAt p ((he 0).trans (congrArg u hg₀))
+  let e := fiberAt p ((he 0).trans (congrArg u hg₀))
   obtain ⟨β,hβ⟩ := exists_ne (0 : RationalCohomology ↥(p ⁻¹' {u 0}) 1)
   let α := homeomorphPullback e 1 β
   have hα : α ≠ 0 := (map_ne_zero_iff _ (homeomorphPullback e 1).injective).mpr hβ
@@ -65,6 +65,6 @@ theorem positive_after_base_change (h : IsSurfaceOfGeneralType E X)
     (preconnected_base hc q) hd' hC ht' ⟨v 0,trivial⟩ α hi hα hx
   exact hneg.not_gt (SurfaceIndex.positive_of_irregularity M.minimal hM hr')
 
-end FibreSquare
+end FiberSquare
 
 end ComplexGeometry

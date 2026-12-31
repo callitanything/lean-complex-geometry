@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.RegularFibreFlow
+public import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
 
 /-!
 # Change of time under a rescaling of the velocity
@@ -37,9 +37,9 @@ variable [T2Space X] {B D : Type*} [TopologicalSpace B] [NormedAddCommGroup D]
   [NormedSpace ℂ D] [ChartedSpace D B] {p : X → B}
   {W : X → E} {F G : ℂ → X → X} {U T : Set B} {b : B}
 
-theorem IsEntireFibreFlow.scale (hF : IsEntireFibreFlow p V U F)
-    (hG : IsEntireFibreFlow p W T G) (hb : b ∈ U) (hb' : b ∈ T) {c : ℂ}
-    (h : ∀ x, p x = b → HasFibreTimeCoordinate D p V x)
+theorem IsEntireFiberFlow.scale (hF : IsEntireFiberFlow p V U F)
+    (hG : IsEntireFiberFlow p W T G) (hb : b ∈ U) (hb' : b ∈ T) {c : ℂ}
+    (h : ∀ x, p x = b → HasFiberTimeCoordinate D p V x)
     (hs : ∀ x, p x = b → c • W x = V x) {x : X} (hx : p x = b) (t : ℂ) :
     F t x = G (c * t) x := by
   have hu : p x ∈ U := hx ▸ hb

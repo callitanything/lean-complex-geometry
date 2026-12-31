@@ -7,7 +7,7 @@ import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
 # Detecting holomorphic germs on a single arc
 
 Two nonzero germs stay nonzero along a common complex line in local
-coordinates. Neither germ has to be nonvanishing at the centre.
+coordinates. Neither germ has to be nonvanishing at the center.
 -/
 
 public section

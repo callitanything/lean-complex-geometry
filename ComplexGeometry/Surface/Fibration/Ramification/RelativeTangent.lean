@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace B] [ConnectedSpace B] (d : finrank ℂ E = 2)
 
 /-- When the chosen set contains the critical values, the repeated parts
-of the fibres correct the determinant of the smooth vertical tangent. -/
+of the fibers correct the determinant of the smooth vertical tangent. -/
 abbrev relativeTangentLine :=
   ((canonicalLine E X).homLine ((canonicalLine ℂ B).pullback hp)).tensor
     (verticalRamificationLine hp hs S)
@@ -36,8 +36,8 @@ theorem intersectionNumber_pullback_curve_eq_zero {ι κ : Type*}
     (A : LineCocycle ℂ B ι) (H : LineCocycle ℂ B κ) :
     (A.pullback hp).intersectionNumber d (H.pullback hp) = 0 := by
   let b := Classical.choice (inferInstance : Nonempty B)
-  let D := IsCompactDivisor.of_surjective_fibre hp b hs
-  have h := D.degree_fibre_zero hp b d H
+  let D := IsCompactDivisor.of_surjective_fiber hp b hs
+  have h := D.degree_fiber_zero hp b d H
   rw [IsCompactDivisor.degree_eq_intersectionNumber, intersectionNumber_comm] at h
   rw [intersectionNumber_pullback_of_degree hp b, h, mul_zero]
 

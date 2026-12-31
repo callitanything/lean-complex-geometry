@@ -24,7 +24,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p) (e : E ≃ₗ[ℂ] ℂ × ℂ)
   [T2Space B] [PreconnectedSpace X] [ConnectedSpace B] [CompactSpace B] [Nontrivial B]
   (c : B) (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
 
 include hpr hc hg
 
@@ -34,7 +34,7 @@ theorem elliptic_structure_duality :
     Nonempty ((canonicalLine E X).sections ≃ₗ[ℂ] Dual ℂ (holomorphicCohomology E X 2)) := by
   obtain ⟨R,⟨ρ⟩,⟨φ⟩⟩ := exists_elliptic_image_duality hp hpr e c hd hc hg
   have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
-  have ha (b : B) := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc b).isConnected
+  have ha (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   let l : holomorphicCohomology E X 2 ≃ₗ[ℂ] R.cohomology 1 :=
     (holomorphicSecondDirectImageEquiv hp hpr ha d).trans (moduleCohomologyEquiv 1 ρ.symm)
   exact ⟨((directSectionsEquiv hp φ).symm.trans R.serreDuality).trans l.dualMap⟩

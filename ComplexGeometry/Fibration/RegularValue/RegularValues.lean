@@ -2,13 +2,13 @@ module
 
 public import ComplexGeometry.Manifold.Submersion.SubmersionSection
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeProper
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # The open set of regular values of a proper holomorphic map
 
 Critical points are closed, and properness makes their image closed.
-The unrestricted map may have singular fibres.
+The unrestricted map may have singular fibers.
 -/
 
 @[expose] public noncomputable section
@@ -57,7 +57,7 @@ theorem mem_regularValueOpen (b : B) :
   rfl
 
 theorem surjective_mfderiv_regularProjection
-    (x : fibreTube hp.continuous (regularValueOpen e hp hpr)) :
+    (x : fiberTube hp.continuous (regularValueOpen e hp hpr)) :
     Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, D)
       (tubeProjection hp.continuous (regularValueOpen e hp hpr)) x) := by
   exact surjective_mfderiv_tubeProjection hp x

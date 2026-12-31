@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Bielliptic.Reduction
 public import ComplexGeometry.Fibration.Sphere.Rank.RankBound
 
 /-!
-# Bi-elliptic reduction from a bound on the irregularity of one regular fibre
+# Bi-elliptic reduction from a bound on the irregularity of one regular fiber
 -/
 
 public section
@@ -34,12 +34,12 @@ variable {E : Type*} {X : Type}
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiniteDimensional ℂ F] (e : E ≃ₗ[ℂ] F × ℂ)
   (hF : ∀ a : RiemannSphere, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     letI := A.chartedSpace
     IsBiellipticSurface F ↥(p ⁻¹' {a}))
 
 variable (a : RiemannSphere) (hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
-  (hq : let A := regularFibreAtlas e hp a hd
+  (hq : let A := regularFiberAtlas e hp a hd
         letI := A.chartedSpace
         Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {a}) 1) ≤ 1)
 
@@ -54,8 +54,8 @@ theorem exists_bielliptic_reduction_of_irregularity_sphere (hb : bettiNumber X 2
           ∃ (W : Opens RiemannSphere) (hbW : b ∈ W), W ≤ O ∧
             (W : Set RiemannSphere) ⊆ (chartAt ℂ b).source ∧ Nonempty (↥W ≃ₜ ℂ) ∧
             (∀ z, p z ∈ W → p z ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z)) ∧
-            ∃ f : C(↥(fibreTube hp.continuous W), T),
-              ∃ D : RootPresentation E (fun x : fibreTube hp.continuous W ↦ curveParameter b (p x.val)),
+            ∃ f : C(↥(fiberTube hp.continuous W), T),
+              ∃ D : RootPresentation E (fun x : fiberTube hp.continuous W ↦ curveParameter b (p x.val)),
               D.IsReduced ∧ D.IsNormalization ∧ ConnectedSpace D.Cover ∧ IsConnected (D.parameter ⁻¹' {0}) ∧
               D.parameter ⁻¹' {0} = D.projection ⁻¹' (tubeProjection hp.continuous W ⁻¹' {⟨b, hbW⟩}) ∧
               (∀ S ∈ analyticComponents E (D.parameter ⁻¹' {0}),
@@ -72,7 +72,7 @@ theorem exists_bielliptic_reduction_of_irregularity_sphere (hb : bettiNumber X 2
   have hc : ∀ c, (∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {c}) := by
     intro c hreg
-    exact (bielliptic_regularFibre e hp c hreg (hF c hreg)).1.isPreconnected
+    exact (bielliptic_regularFiber e hp c hreg (hF c hreg)).1.isPreconnected
   obtain ⟨H⟩ := nonempty_frameCover_holomorphicFirstDirectImage_sphere hp hsurj hc e a hd hb hq
   exact exists_bielliptic_reduction_of_frameCover_sphere hp hsurj e hF H hb
 

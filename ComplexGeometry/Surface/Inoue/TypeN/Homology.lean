@@ -35,16 +35,16 @@ theorem relations_le : d.relations ≤ LinearMap.ker d.periodAb := by
   apply Submodule.span_le.mpr
   rintro x (rfl|rfl|⟨i, rfl⟩)
   · change d.abLevel (d.lattice.period 0 d.r) = 1
-    rw [← d.lattice.centre_zpow, show d.r = d.lattice.r from rfl,
+    rw [← d.lattice.center_zpow, show d.r = d.lattice.r from rfl,
       ← d.lattice.commutator_generators, map_commutatorElement]
     exact commutatorElement_eq_one_iff_commute.mpr (Commute.all _ _)
   · change d.periodAb (0, d.N.det - 1) = 0
     rw [show ((0, d.N.det - 1) : Coordinates) =
         (0, d.N.det) - (0, 1) by simp, map_sub, sub_eq_zero]
-    change d.abLevel (d.lattice.period 0 d.N.det) = d.abLevel d.lattice.centre
-    rw [← d.lattice.centre_zpow]
-    exact (d.extension.ab_eq_of_step (x := d.lattice.centre)
-      (y := d.lattice.centre ^ d.N.det) d.step_centre).symm
+    change d.abLevel (d.lattice.period 0 d.N.det) = d.abLevel d.lattice.center
+    rw [← d.lattice.center_zpow]
+    exact (d.extension.ab_eq_of_step (x := d.lattice.center)
+      (y := d.lattice.center ^ d.N.det) d.step_center).symm
   change (d.N i - axis i 1, d.p i) ∈ LinearMap.ker d.periodAb
   rw [LinearMap.mem_ker, show ((d.N i - axis i 1, d.p i) : Coordinates) =
     (d.N i, d.p i) - (axis i 1, 0) by simp, map_sub, sub_eq_zero]

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Analysis.PlaneCurve.VerticalCentre
+public import ComplexGeometry.Analysis.PlaneCurve.VerticalCenter
 
 /-!
 # Transformation of vertical derivatives under a point blow-up

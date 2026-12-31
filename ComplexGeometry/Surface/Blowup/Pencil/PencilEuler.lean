@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Blowup.Pencil.PencilIndexSum
 public import ComplexGeometry.Surface.Fibration.VerticalField.SphereField
 public import ComplexGeometry.Surface.Blowup.Pencil.PencilCanonical
-public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibres
+public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
 
 /-!
 # Sum the indices on the resolved anticanonical pencil
@@ -46,7 +46,7 @@ theorem eulerChar_eq_twelve_of_ramification (hK : Nonempty ((canonicalLine E M).
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (PointBlowup e a)
     eulerChar (PointBlowup e a) = 12 := by
   obtain ⟨I⟩ := D.verticalCanonicalIso hK
-  obtain ⟨_,b,hd,_,_⟩ := (D.elliptic hu hp hk).exists_regularFibre
+  obtain ⟨_,b,hd,_,_⟩ := (D.elliptic hu hp hk).exists_regularFiber
   obtain ⟨V,hV,hZ,hL⟩ :=
     exists_sphere_field_with_vertical_germs D.holomorphic I.hom e.toLinearEquiv hd I.ne_zero
   exact D.eulerChar_eq_twelve_of_vertical_germs hu hp hs hn ha hv k i he

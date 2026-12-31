@@ -7,7 +7,7 @@ import ComplexGeometry.LineBundle.Presentation
 # Identifying the remaining line with the line of evaluation multipliers
 
 In terms of the preferred frames this isomorphism acts as the identity.
-Only the factors along neighbourhoods of the diagonal are compared.
+Only the factors along neighborhoods of the diagonal are compared.
 -/
 
 public section
@@ -27,7 +27,7 @@ variable {E ι κ : Type*} {M B : Type}
   {L : LineCocycle E M ι} {A : LineCocycle ℂ B κ}
   (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
 
 theorem exists_iso_floorRemainderLine (k : ℕ) :
     ∃ θ : (floorRemainderLine ho hc hs h k).Iso

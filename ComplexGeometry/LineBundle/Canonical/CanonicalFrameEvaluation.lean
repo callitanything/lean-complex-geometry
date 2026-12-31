@@ -28,16 +28,16 @@ variable {ι : Type*} {E X B : Type}
   {U : Opens B} {s : A.sectionsOn U} (hs : ∀ y, s.val y ≠ 0)
 
 def canonicalFrameEvaluation :
-    (((A.pullback hp).homLine (canonicalLine E X)).restrict (fibreTube hp.continuous U)).Iso
-      (canonicalLine E (fibreTube hp.continuous U)) :=
+    (((A.pullback hp).homLine (canonicalLine E X)).restrict (fiberTube hp.continuous U)).Iso
+      (canonicalLine E (fiberTube hp.continuous U)) :=
   (evaluationFrameIso hp hs (canonicalLine E X)).trans
     (jacobianIso (isLocalDiffeomorph_subtypeVal (𝕜 := ℂ) (E := E) _))
 
 theorem canonicalFrameEvaluation_apply :
     (canonicalFrameEvaluation hp hs).sectionsEquiv
       (((A.pullback hp).homLine (canonicalLine E X)).toOpen
-        (fibreTube hp.continuous U) (evaluationHom hp f)) =
-      canonicalOpenEquiv E (fibreTube hp.continuous U) (directApp hp f U s) := by
+        (fiberTube hp.continuous U) (evaluationHom hp f)) =
+      canonicalOpenEquiv E (fiberTube hp.continuous U) (directApp hp f U s) := by
   rw [← jacobianIso_subtypeVal_sectionsEquiv,← evaluationFrameIso_sectionsEquiv hp f hs]
   refine Subtype.ext (funext fun z ↦ ?_)
   simp only [canonicalFrameEvaluation,Iso.sectionsEquiv_apply,Iso.trans_hom_apply,mul_assoc]

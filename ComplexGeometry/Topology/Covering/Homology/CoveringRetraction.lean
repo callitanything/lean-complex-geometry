@@ -5,11 +5,11 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Algebra.Module.Basic
 
 /-!
-# Restricting a connected cover to a fibre
+# Restricting a connected cover to a fiber
 
 The inverse image of a strong deformation retract is connected in a connected
 cover. A product with a convex parameter space gives such a retraction to
-any one fibre, without choosing a trivialization of the cover.
+any one fiber, without choosing a trivialization of the cover.
 -/
 
 public section
@@ -62,9 +62,9 @@ theorem isConnected_preimage_of_strongDeformationRetract [ConnectedSpace X]
   rw [← heq]
   exact isConnected_range r.continuous
 
-/-- The fibre over each parameter is connected after passing to a connected cover
+/-- The fiber over each parameter is connected after passing to a connected cover
 of the total space. Only the product on the base of the cover is required. -/
-theorem isConnected_fibre_of_covering_of_product [ConnectedSpace X]
+theorem isConnected_fiber_of_covering_of_product [ConnectedSpace X]
     (hp : IsCoveringMap p) {F V : Type*} [TopologicalSpace F]
     [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousAdd V] [ContinuousSMul ℝ V]
     {s : Set V} (hs : Convex ℝ s)

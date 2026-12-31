@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.CentreDivisor
+public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
 
 /-!
 # Degrees along a curve lifted to a point blow-up
@@ -25,10 +25,10 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hn : ∃ y, f y ≠ a)
   {ι : Type*} {L : LineCocycle E X ι} (s : L.sections) (hs : L.multiplicityAt s a ≠ ⊤)
 
-theorem centreDivisor_degree :
-    CurveDivisor.degree (centreDivisor e a hf hn) =
+theorem centerDivisor_degree :
+    CurveDivisor.degree (centerDivisor e a hf hn) =
       (exceptionalLine e a).degreeOnCurve (contMDiff_curveLift e a hf hn) :=
-  degree_zeroDivisor (centreSection_ne_zero e a hf hn)
+  degree_zeroDivisor (centerSection_ne_zero e a hf hn)
 
 theorem degreeOnCurve_curveLift (L : LineCocycle E X ι) :
     (L.pullback (contMDiff_blowdown e a)).degreeOnCurve (contMDiff_curveLift e a hf hn) =
@@ -42,16 +42,16 @@ theorem degreeOnCurve_curveLift (L : LineCocycle E X ι) :
 theorem degreeOnCurve_strictTransformLine :
     (strictTransformLine e a s).degreeOnCurve (contMDiff_curveLift e a hf hn) =
       L.degreeOnCurve hf - (L.multiplicityAt s a).toNat *
-        CurveDivisor.degree (centreDivisor e a hf hn) := by
+        CurveDivisor.degree (centerDivisor e a hf hn) := by
   rw [strictTransformLine,transformLine,degreeOnCurve_homLine,degreeOnCurve_power,
-    degreeOnCurve_curveLift, centreDivisor_degree]
+    degreeOnCurve_curveLift, centerDivisor_degree]
 
 theorem degreeOnCurve_canonicalLine :
     (canonicalLine E (PointBlowup e a)).degreeOnCurve (contMDiff_curveLift e a hf hn) =
-      (canonicalLine E X).degreeOnCurve hf + CurveDivisor.degree (centreDivisor e a hf hn) := by
+      (canonicalLine E X).degreeOnCurve hf + CurveDivisor.degree (centerDivisor e a hf hn) := by
   have he := ((canonicalIso e a).pullback (contMDiff_curveLift e a hf hn)).degree_eq
   change (canonicalLine E (PointBlowup e a) |>.pullback (contMDiff_curveLift e a hf hn)).degree = _
-  rw [← he,← degreeOnCurve, degreeOnCurve_tensor,degreeOnCurve_curveLift,centreDivisor_degree]
+  rw [← he,← degreeOnCurve, degreeOnCurve_tensor,degreeOnCurve_curveLift,centerDivisor_degree]
 
 end PointBlowup
 

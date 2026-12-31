@@ -7,7 +7,7 @@ public import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
 # Lifting a universal covering through a connected cover
 
 The lift reaches all points of the intermediate space by path lifting.
-The deck group of the composite identifies points in a fibre of the
+The deck group of the composite identifies points in a fiber of the
 lift by the uniqueness of lifts through the intermediate cover.
 -/
 

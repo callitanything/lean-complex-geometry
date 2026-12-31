@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Meromorphic.Pullback
 public import ComplexGeometry.Curve.LinearSeries.SeparatingPair
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
 # A lower bound on algebraic dimension from a surjection onto a compact curve

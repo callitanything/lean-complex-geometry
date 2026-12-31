@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.FiniteCentreModification
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
 public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
-# Regular singleton fibres of a modification with finite centre
+# Regular singleton fibers of a modification with finite center
 -/
 
 @[expose] public noncomputable section

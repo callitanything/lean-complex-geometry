@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.DirectImage.Local.SyzygyEvaluation
 
 /-!
-# Values of the first higher direct image along maps into fibres
+# Values of the first higher direct image along maps into fibers
 -/
 
 @[expose] public noncomputable section
@@ -29,7 +29,7 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   {G : TopCat.Sheaf AddCommGrpCat.{0} Z} (a : under M ⟶ (BaseMap.push i).obj G)
   {D V : Opens Y}
 
-/-- Evaluate a germ of the first higher direct image along a map into the fibre. -/
+/-- Evaluate a germ of the first higher direct image along a map into the fiber. -/
 def evaluation : GermEvaluation (((direct σ).rightDerived 1).obj M) b (G.H 1) where
   app := fun {D} h ↦ ((resolutionEvaluation σ J i hi a).app h).comp
     (action (Cech.iso σ J 1).hom D).toAddMonoidHom
@@ -49,7 +49,7 @@ theorem evaluation_edge (x : (under M).H 1) :
   rw [edge_toResolution]
   exact resolutionEvaluation_edgeClass σ J i hi a x
 
-/-- The same comparison holds on every neighbourhood of the chosen point. -/
+/-- The same comparison holds on every neighborhood of the chosen point. -/
 theorem evaluation_edge_res (h : b ∈ D) (x : (under M).H 1) :
     (evaluation σ J i hi a).app h (rst _ le_top (edge σ J x)) =
       BaseMap.pullSheaf i a 1 x := by

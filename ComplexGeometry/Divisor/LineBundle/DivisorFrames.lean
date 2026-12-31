@@ -47,8 +47,8 @@ theorem IsDivisorGenerator.eval_ne_zero_iff (h : IsDivisorGenerator s e)
     rw [h.eval_self,he,zero_mul] at hh
     exact one_ne_zero hh
 
-/-- One family of generators for each centre. Such a family is required
-to come from a section near its centre, and may be arbitrary elsewhere. -/
+/-- One family of generators for each center. Such a family is required
+to come from a section near its center, and may be arbitrary elsewhere. -/
 structure DivisorFrames (s : L.sections) (A : SheafOfModules.{0} (holomorphicStructureSheaf E M)) where
   frame : M → ∀ y, moduleStalk A y
   generator : ∀ i y, IsDivisorGenerator s (frame i y)

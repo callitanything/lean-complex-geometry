@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
 public import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
 
 /-!
-# A fibre avoiding the zero set has whole-fibre order zero
+# A fiber avoiding the zero set has whole-fiber order zero
 -/
 
 public section
@@ -46,7 +46,7 @@ theorem hasVerticalOrderAt_zero_of_frame (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) 
     exact hx (hu x hpx)
   have hchart : (U : Set B) ⊆ (chartAt ℂ b).source := fun _ hx ↦ hx.1
   obtain ⟨t, ht, htval⟩ := exists_singleParameter_on hbU hchart
-  refine ⟨U, hbU, hchart, t, ht, htval, L.toOpen (fibreTube hp.continuous U) u, ?_, ?_⟩
+  refine ⟨U, hbU, hchart, t, ht, htval, L.toOpen (fiberTube hp.continuous U) u, ?_, ?_⟩
   · simp
   · apply isResidual_of_frame
     · intro x hx
@@ -54,7 +54,7 @@ theorem hasVerticalOrderAt_zero_of_frame (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) 
       have hx0 : u.val x.val = 0 := hx
       exact hnot ⟨x.val, (show x.val ∈ Z from by simpa [Z] using hx0), rfl⟩
     · obtain ⟨x, hx⟩ := hb
-      have hxu : x ∈ fibreTube hp.continuous U := by
+      have hxu : x ∈ fiberTube hp.continuous U := by
         change p x ∈ U
         rw [hx]
         exact hbU

@@ -27,11 +27,11 @@ variable {E ι κ : Type*} {M B : Type}
   {p : M → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {L : LineCocycle E M ι} {A : LineCocycle ℂ B κ}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (q b))
+  {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (q b))
 
 include h in
 theorem exists_section_of_trivial_directImage (ht : A.IsTrivial) :
-    ∃ s : L.sections, (∀ b, HasFibreRatioAt hp s b (q b)) ∧
+    ∃ s : L.sections, (∀ b, HasFiberRatioAt hp s b (q b)) ∧
       ∀ x, s.val x ≠ 0 ↔ (evaluationHom hp φ.hom).val x ≠ 0 := by
   have hA : (A.pullback hp).picardClass = 1 := by
     rw [← PicardGroup.pullback_picardClass hp, (picardClass_eq_one_iff _).mpr ht, map_one]

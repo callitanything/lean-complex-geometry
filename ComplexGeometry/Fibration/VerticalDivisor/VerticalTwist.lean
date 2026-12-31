@@ -41,7 +41,7 @@ def verticalTwistMap :
 
 include e hs hpr hconn in
 theorem bijective_verticalTwistMap_on (U : Opens B) :
-    Bijective ((verticalTwistMap hp ho hD h A).mapOn (fibreTube hp.continuous U)) := by
+    Bijective ((verticalTwistMap hp ho hD h A).mapOn (fiberTube hp.continuous U)) := by
   have ha := bijective_mapOn_of_vertical_order e hp ho hs hpr hconn hD h
     (verticalMap_spec hp ho hD h)
   exact (verticalMap hp ho hD h).bijective_mapOn_tensorLeft_pullback hp A ha U
@@ -56,9 +56,9 @@ def verticalTwistDirectImageIso :
 
 theorem verticalTwistDirectImageIso_hom_app (U : Opens B)
     (f : (A.tensor (CurveDivisor.line D)).sectionsOn U) :
-    (show ((A.pullback hp).tensor L).sectionsOn (fibreTube hp.continuous U) from
+    (show ((A.pullback hp).tensor L).sectionsOn (fiberTube hp.continuous U) from
       (verticalTwistDirectImageIso e hp ho hs hpr hconn hD h A).hom.val.app (op U) f) =
-      (verticalTwistMap hp ho hD h A).mapOn (fibreTube hp.continuous U)
+      (verticalTwistMap hp ho hD h A).mapOn (fiberTube hp.continuous U)
         ((A.tensor (CurveDivisor.line D)).pullbackOn hp U f) := by
   change ((verticalTwistMap hp ho hD h A).pushforwardIso hp _).hom.val.app (op U)
     (((A.tensor (CurveDivisor.line D)).curvePullbackDirectImageIso e hp ho hs hpr hconn).hom.val.app (op U) f) = _

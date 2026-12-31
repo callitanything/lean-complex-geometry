@@ -2,10 +2,10 @@ module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientLift
 public import ComplexGeometry.Curve.Topology.CurveHomology
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 
 /-!
-# Coefficient sections for maps onto curves with connected regular fibres
+# Coefficient sections for maps onto curves with connected regular fibers
 -/
 
 public section
@@ -45,12 +45,12 @@ theorem LocallyFromCoefficients.existsUnique_section_curve
   let : ProperSpace E := FiniteDimensional.proper ℂ E
   let : SecondCountableTopology X := ChartedSpace.secondCountable_of_sigmaCompact E X
   have hz (b : B) : IsAnalyticHypersurface E (p ⁻¹' {b}) := by
-    apply isAnalyticHypersurface_fibre hp
+    apply isAnalyticHypersurface_fiber hp
     obtain ⟨a, ha⟩ := exists_ne b
     obtain ⟨y, hy⟩ := hs a
     exact ⟨y, hy ▸ ha⟩
   have hconn (b : B) : IsPreconnected (p ⁻¹' {b}) :=
-    (isConnected_fibre_curve hp hs hc hp.continuous.isProperMap b).isPreconnected
+    (isConnected_fiber_curve hp hs hc hp.continuous.isProperMap b).isPreconnected
   exact h.existsUnique_section hp.continuous.isProperMap J hz hconn hi hr
 
 end ComplexGeometry

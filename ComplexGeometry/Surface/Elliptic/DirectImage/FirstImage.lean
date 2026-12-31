@@ -30,10 +30,10 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 open Module LineCocycle HolomorphicModule
 
 include hpr hc in
-/-- One connected regular fibre of genus one suffices to express
+/-- One connected regular fiber of genus one suffices to express
 the cohomology dimensions in terms of the first image line, and to
 compute the degree of its dual tensored with the base canonical line. -/
-theorem exists_elliptic_firstImage_invariants (hg : (regularFibreAtlas e hp c hd).genus = 1) :
+theorem exists_elliptic_firstImage_invariants (hg : (regularFiberAtlas e hp c hd).genus = 1) :
     ∃ R : LineCocycle ℂ B B, Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage hp) ∧
       finrank ℂ (holomorphicCohomology E X 1) = curveGenus B + finrank ℂ R.sections ∧
       finrank ℂ (holomorphicCohomology E X 2) = finrank ℂ (R.cohomology 1) ∧
@@ -42,7 +42,7 @@ theorem exists_elliptic_firstImage_invariants (hg : (regularFibreAtlas e hp c hd
         2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X := by
   obtain ⟨R,⟨φ⟩⟩ := exists_firstImageLine_of_genus_one hp hpr e c hd hc hg
   have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
-  have ha (b : B) := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc b).isConnected
+  have ha (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   have hs : Surjective p := fun b ↦ (ha b).nonempty
   exact ⟨R,⟨φ⟩,
     finrank_holomorphicCohomology_one_of_line hp hpr hs (fun b _ ↦ (ha b).isPreconnected) φ,

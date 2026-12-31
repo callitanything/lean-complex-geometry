@@ -8,7 +8,7 @@ public import ComplexGeometry.Fibration.Sphere.Canonical.RoundedLine
 # The canonical formula over the Riemann sphere
 
 The proper map supplies all data. At rational degree zero the remaining
-section is an actual pluricanonical form. Its fibre ratios vanish and
+section is an actual pluricanonical form. Its fiber ratios vanish and
 its zero locus decides whether the canonical class has finite order.
 -/
 
@@ -36,11 +36,11 @@ variable {E F : Type*} {M : Type}
 include hpr hS hconn
 
 theorem exists_canonical_formula
-    (ht : ∀ b, ∀ hb : b ∉ S, (regularFibreAtlas e hp b (hd b hb)).order = 1) :
+    (ht : ∀ b, ∀ hb : b ∉ S, (regularFiberAtlas e hp b (hd b hb)).order = 1) :
     ∃ (A : LineCocycle ℂ RiemannSphere RiemannSphere) (φ : A.moduleSheaf ≅
         (holomorphicPushforward hp).obj (canonicalLine E M).moduleSheaf)
       (Q : Function.locallyFinsupp RiemannSphere ℚ),
-        (∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
+        (∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
         (∀ b, 0 ≤ Q b ∧ Q b < 1) ∧ (∀ b ∉ S, Q b = 0) ∧
         (∀ k : ℕ, plurigenus E M k = (roundedDegree Q A.degree k + 1).toNat) ∧
         (kodairaDimension E M =
@@ -48,13 +48,13 @@ theorem exists_canonical_formula
           else if 0 < rationalDegree Q A.degree then 1 else 0) ∧
         (canonicalOrder E M =
           if rationalDegree Q A.degree = 0 ∧
-            ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b) then
+            ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) then
               commonDenominator Q else 0) ∧
         (rationalDegree Q A.degree = 0 →
           (∀ k : ℕ, plurigenus E M k = if commonDenominator Q ∣ k then 1 else 0) ∧
           ∃ r : ((canonicalLine E M).power (commonDenominator Q)).sections,
-            r ≠ 0 ∧ (∀ b, HasFibreRatioAt hp r b 0) ∧
-            ((∀ x, r.val x ≠ 0) ↔ ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b))) := by
+            r ≠ 0 ∧ (∀ b, HasFiberRatioAt hp r b 0) ∧
+            ((∀ x, r.val x ≠ 0) ↔ ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b))) := by
   obtain ⟨A, φ, Q, hQ, hbound, hzero, hdim, hkod, horder, ψ, hψ, hψne⟩ :=
     exists_canonical_order_formula e hp hpr hS hd hconn ht
   have htriv : (clearedLine A Q).IsTrivial ↔ rationalDegree Q A.degree = 0 :=

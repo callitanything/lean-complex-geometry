@@ -53,7 +53,7 @@ theorem mapDomain_intersectionCycle_strict_total :
   rw [mapDomain_blowdown_of_ne e a _ hx,intersectionCycle_apply,intersectionCycle_apply]
   exact congrArg (Nat.cast : ℕ → ℤ) (localIntersection_strict_total e a ha (p := lift e a x) hx)
 
-/-- Two strict transforms leave an extra term at the centre. -/
+/-- Two strict transforms leave an extra term at the center. -/
 theorem intersectionCycle_strict_strict :
     intersectionCycle hf =
       (intersectionCycle (finite_commonZeros_strict_strict e a ha hb hf)).mapDomain (blowdown e a) +

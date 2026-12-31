@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Map.FibrePowerCharts
+public import ComplexGeometry.Curve.Map.FiberPowerCharts
 public import ComplexGeometry.Curve.Germ.CurveDivisibility
 public import ComplexGeometry.Curve.Germ.VanishingOrder
 
 /-!
-# The finite fibre ideal in a curve coordinate
+# The finite fiber ideal in a curve coordinate
 -/
 
 @[expose] public noncomputable section
@@ -31,7 +31,7 @@ theorem curveOrderAt_parameter_comp (hq : ContinuousAt q x)
   have : Nonempty B := ⟨q x⟩
   have hn : curveOrderAt (curveParameter (q x) ∘ q) x ≠ ⊤ := by
     intro h
-    apply not_eventuallyConst_of_finite_fibre x hf
+    apply not_eventuallyConst_of_finite_fiber x hf
     have he : q =ᶠ[𝓝 x] fun _ ↦ q x := by
       filter_upwards [curveOrderAt_eq_top.mp h, hq.eventually
         ((chartAt ℂ (q x)).open_source.mem_nhds (mem_chart_source ℂ (q x)))] with y hy hy'

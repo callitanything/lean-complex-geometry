@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Intersection.RankOne.Fibration
 public import ComplexGeometry.Surface.Intersection.Adjoint.HalfIntegral
 
 /-!
-# Rational fibres or numerical rank one
+# Rational fibers or numerical rank one
 -/
 
 @[expose] public noncomputable section
@@ -30,15 +30,15 @@ variable {ι μ : Type*} {L : LineCocycle E M ι} {H : LineCocycle E M μ}
     ((canonicalLine E M).intersectionNumber d H) ^ 2)
 
 include hm in
-theorem rational_fibres_or_rank_one (hn : ¬ (canonicalLine E M).IsNefOnCurves d) :
+theorem rational_fibers_or_rank_one (hn : ¬ (canonicalLine E M).IsNefOnCurves d) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
       (p : M → B) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
         (hs : Surjective p), IsProperMap p ∧ (∀ b, IsConnected (p ⁻¹' {b})) ∧
         (∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) ∧
         ∀ b, (canonicalLine E M).intersectionNumber d ((line (point b)).pullback hp) = -2 ∧
-          arithmeticGenus (fibreDivisorSection hp b) = 0 ∧
-          fibreMultiplicity hp hs b = 1 ∧
+          arithmeticGenus (fiberDivisorSection hp b) = 0 ∧
+          fiberMultiplicity hp hs b = 1 ∧
           ∃ f : RiemannSphere → M, IsEmbeddedRationalCurve E f ∧
             range f = p ⁻¹' {b} ∧ HasNormalDegree E f 0) ∨
     (0 < canonicalSquare M d ∧
@@ -48,7 +48,7 @@ theorem rational_fibres_or_rank_one (hn : ¬ (canonicalLine E M).IsNefOnCurves d
     (∀ A B : LineCocycle E M M,
       canonicalSquare M d * A.intersectionNumber d B =
         (canonicalLine E M).intersectionNumber d A * (canonicalLine E M).intersectionNumber d B)) := by
-  rcases rational_fibres_or_rank_one_or_excess hm hn with hgood | hprop | ⟨J,hbad⟩
+  rcases rational_fibers_or_rank_one_or_excess hm hn with hgood | hprop | ⟨J,hbad⟩
   · exact Or.inl hgood
   · exact Or.inr hprop
   exact (hbad.ne' ((image_numbers d M).2.2 M J)).elim

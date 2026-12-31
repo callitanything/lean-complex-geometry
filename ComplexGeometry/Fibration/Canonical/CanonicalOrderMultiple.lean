@@ -2,10 +2,10 @@ module
 
 public import ComplexGeometry.Fibration.Evaluation.Power.IntrinsicPowerOrder
 public import ComplexGeometry.Fibration.Canonical.RegularOrderDivides
-public import ComplexGeometry.Fibration.Canonical.CanonicalFibrePeriod
+public import ComplexGeometry.Fibration.Canonical.CanonicalFiberPeriod
 
 /-!
-# Canonical order for general fibres of constant finite canonical order
+# Canonical order for general fibers of constant finite canonical order
 
 At rational degree zero, the formula compares the first degree with
 a nonzero pluricanonical section and the order of the canonical line
@@ -36,12 +36,12 @@ variable {E F : Type*} {M B : Type}
 
 include hpr hS hconn
 
-theorem exists_canonicalOrder_of_fibreOrder {d : ℕ} (hdpos : 0 < d)
-    (ht : ∀ b, ∀ hb : b ∉ S, (regularFibreAtlas e hp b (hd b hb)).order = d) :
+theorem exists_canonicalOrder_of_fiberOrder {d : ℕ} (hdpos : 0 < d)
+    (ht : ∀ b, ∀ hb : b ∉ S, (regularFiberAtlas e hp b (hd b hb)).order = d) :
     ∃ (A : LineCocycle ℂ B B) (φ : A.moduleSheaf ≅
         (holomorphicPushforward hp).obj ((canonicalLine E M).power d).moduleSheaf)
       (Q : Function.locallyFinsupp B ℚ),
-        (∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
+        (∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
         (∀ b, 0 ≤ Q b ∧ Q b < 1) ∧ (∀ b ∉ S, Q b = 0) ∧
         (∀ m : ℕ, plurigenus E M m =
           if d ∣ m then Module.finrank ℂ (roundedLine A Q (m / d)).sections else 0) ∧
@@ -52,7 +52,7 @@ theorem exists_canonicalOrder_of_fibreOrder {d : ℕ} (hdpos : 0 < d)
           else if 0 < rationalDegree Q A.degree then 1
           else if (clearedLine A Q).IsTorsion then 0 else ⊥) ∧
         canonicalOrder E M =
-          if ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b) then
+          if ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) then
             d * (commonDenominator Q * orderOf (clearedLine A Q).picardClass)
           else 0 := by
   have hcod : Sᶜ ∈ Filter.codiscrete B := compl_mem_codiscrete_iff.mpr ⟨hS.isClosed, hS.isDiscrete⟩
@@ -60,13 +60,13 @@ theorem exists_canonicalOrder_of_fibreOrder {d : ℕ} (hdpos : 0 < d)
     filter_upwards [hcod] with b hb
     exact hconn b hb
   obtain ⟨A, φ, Q, hQ, hbound, hzero, hdim, hperiod, hkod⟩ :=
-    exists_plurigenus_of_fibreOrder e hp hpr hS hd hconn hdpos ht
+    exists_plurigenus_of_fiberOrder e hp hpr hS hd hconn hdpos ht
   have hnonempty : (Sᶜ).Nonempty := (dense_of_mem_codiscrete_curve hcod).nonempty
   obtain ⟨b, hb⟩ := hnonempty
   have hdiv : d ∣ canonicalOrder E M := by
-    have hh := regularFibreOrder_dvd_canonicalOrder e hp b (hd b hb)
+    have hh := regularFiberOrder_dvd_canonicalOrder e hp b (hd b hb)
     simpa only [ht b hb] using hh
-  have hpow := orderOf_of_connected_general_fibres e hp hpr hgeneric φ hQ
+  have hpow := orderOf_of_connected_general_fibers e hp hpr hgeneric φ hQ
   refine ⟨A, φ, Q, hQ, hbound, hzero, hdim, ?_, hkod, ?_⟩
   · intro hz
     exact (hperiod hz).1

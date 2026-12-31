@@ -4,10 +4,10 @@ public import ComplexGeometry.Fibration.Tube.Filling.Injectivity
 public import ComplexGeometry.Fibration.IntegralFrame.DiscIntegralFrame
 
 /-!
-# Rational cohomology of a disc tube with irreducible central fibre
+# Rational cohomology of a disc tube with irreducible central fiber
 
 A frame on an open set of regular values containing the punctured disc
-suffices. If that open set includes the centre the result applies there too.
+suffices. If that open set includes the center the result applies there too.
 -/
 
 public section

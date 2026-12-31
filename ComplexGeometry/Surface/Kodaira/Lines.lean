@@ -8,7 +8,7 @@ public import ComplexGeometry.Algebra.Lattice.Complex.Overlattice
 # Elliptic curves from the vertical lines of the affine universal cover
 
 The vertical period lattice can grow over a point with stabilizer in
-the base action. It stays commensurable with the original fibre lattice.
+the base action. It stays commensurable with the original fiber lattice.
 -/
 
 public section
@@ -31,10 +31,10 @@ theorem line_period (b w v : ℂ) (he : π (p (b, w)) = π (p (b, v))) :
     he.symm
   obtain ⟨A, ha, _, hr⟩ := h.plane_deck hp g
   rw [ha] at hg
-  simp only [AffineFibreMap.apply, Prod.mk.injEq, hr, one_mul] at hg
+  simp only [AffineFiberMap.apply, Prod.mk.injEq, hr, one_mul] at hg
   refine ⟨g, fun z ↦ ?_⟩
   rw [ha]
-  simp only [AffineFibreMap.apply, hg.1, hr, one_mul, Prod.mk.injEq, true_and]
+  simp only [AffineFiberMap.apply, hg.1, hr, one_mul, Prod.mk.injEq, true_and]
   linear_combination hg.2
 
 theorem line_eq_iff (b w v : ℂ) : π (p (b, w)) = π (p (b, v)) ↔
@@ -55,7 +55,7 @@ theorem line_lattice (b : ℂ) :
     ∃ _ : DiscreteTopology L, IsZLattice ℝ L := by
   obtain ⟨n, hn, H⟩ := exists_pow_deckPostcomp h.finiteCovering.1 h.finiteCovering.2
     hp.quotient.continuous
-  apply isZLattice_of_bounded_denominators d.fibre _ _ hn
+  apply isZLattice_of_bounded_denominators d.fiber _ _ hn
   · intro v hv
     have he : π (p (b, v)) = π (p (b, 0)) := by
       simpa using (mem_translationPeriods.mp hv) 0

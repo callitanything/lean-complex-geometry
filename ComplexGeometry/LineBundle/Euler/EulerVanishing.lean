@@ -8,7 +8,7 @@ public import ComplexGeometry.Manifold.Topology.ComplexDuality
 
 In a compact complex manifold with vanishing second Betti number, any
 compact hypersurface immersion with continuously trivial normal bundle
-has zero tangent Euler class. This applies to each regular fibre over
+has zero tangent Euler class. This applies to each regular fiber over
 a curve, whether or not it is connected.
 -/
 
@@ -42,19 +42,19 @@ variable {B : Type*} [TopologicalSpace B] [T1Space B]
   (e : E ≃ₗ[ℂ] F × ℂ) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
   (b : B) (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
 
-theorem regularFibre_tangentEuler_eq_zero_of_bettiNumber_eq_zero
+theorem regularFiber_tangentEuler_eq_zero_of_bettiNumber_eq_zero
     (hb : bettiNumber M 2 = 0) :
-    let A := regularFibreAtlas e hp b hy
+    let A := regularFiberAtlas e hp b hy
     letI := A.chartedSpace
     letI := A.isManifold
     complexEulerClass F (TangentSpace 𝓘(ℂ,F) : ↥(p ⁻¹' {b}) → Type) hF = 0 := by
-  let A := regularFibreAtlas e hp b hy
+  let A := regularFiberAtlas e hp b hy
   let := A.chartedSpace
   let := A.isManifold
   let : CompactSpace ↥(p ⁻¹' {b}) := isCompact_iff_compactSpace.mp
     (isClosed_singleton.preimage hp.continuous).isCompact
   have hD : finrank ℂ E = r + 2 := by rw [e.finrank_eq, finrank_prod, hF, finrank_self]
-  refine (regularFibre_tangentEuler_eq_pullback hF hD e hp b hy).trans ?_
+  refine (regularFiber_tangentEuler_eq_pullback hF hD e hp b hy).trans ?_
   exact complex_top_pullback_eq_zero_of_bettiNumber_eq_zero hD hF
     (s := r) (r := r + 1) (by omega) hb _ _
 

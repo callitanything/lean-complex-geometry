@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-! # Proper local homeomorphisms are coverings -/
 

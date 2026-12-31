@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Tube.Comparison.TubeRegularRestriction
 public import ComplexGeometry.Fibration.Tube.Detection.TubeDetectionDense
 
 /-!
-# Even a singular fibre detects rational constant-sheaf cohomology on a small tube
+# Even a singular fiber detects rational constant-sheaf cohomology on a small tube
 -/
 
 public section
@@ -33,8 +33,8 @@ variable [ConnectedSpace M] [SecondCountableTopology M] [Nontrivial B]
 
 include hpr hs e hd hc
 
-/-- This statement concerns sheaf cohomology on the actual fibre.
-Local contractibility of the singular fibre is unnecessary. -/
+/-- This statement concerns sheaf cohomology on the actual fiber.
+Local contractibility of the singular fiber is unnecessary. -/
 theorem injective_pullConstant_tube_curve :
     Injective (BaseMap.pullConstant (TopCat.ofHom (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)) ℚ 1) := by
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace E M

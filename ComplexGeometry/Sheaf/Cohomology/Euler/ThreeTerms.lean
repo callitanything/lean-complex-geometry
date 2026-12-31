@@ -42,7 +42,7 @@ theorem moduleIndex01_add_finrank_two (hS : S.ShortExact)
   omega
 
 /-- Exactness bounds the first cohomology of the quotient by the
-neighbouring two terms, without any vanishing assumption. -/
+neighboring two terms, without any vanishing assumption. -/
 theorem finrank_quotient_one_le (hS : S.ShortExact)
     [FiniteDimensional ℂ (moduleCohomology S.X₂ 1)]
     [FiniteDimensional ℂ (moduleCohomology S.X₃ 1)]

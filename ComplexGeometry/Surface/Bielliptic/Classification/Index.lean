@@ -16,7 +16,7 @@ namespace ComplexGeometry.BiellipticData
 variable {n m : ℕ} (d : BiellipticData n m)
 
 /-- The vertical lattice modulo all commutator periods. -/
-abbrev Coinvariants := d.fibre ⧸ d.derivedPeriods
+abbrev Coinvariants := d.fiber ⧸ d.derivedPeriods
 
 theorem card_mul_order : m * Nat.card d.Coinvariants = rotationIndex n := by
   rw [Coinvariants, ← AddSubgroup.index_eq_card, d.derived_index]
@@ -24,7 +24,7 @@ theorem card_mul_order : m * Nat.card d.Coinvariants = rotationIndex n := by
     have ht := d.admissible
     unfold BiellipticType at ht
     omega
-  have hh := index_mul_lattice d.fibre d.difference
+  have hh := index_mul_lattice d.fiber d.difference
     (sub_ne_zero.mpr (d.primitive.ne_one d.nontrivial)) d.difference_val
   rw [norm_sq_rotation_sub_one d.primitive hn] at hh
   exact_mod_cast hh

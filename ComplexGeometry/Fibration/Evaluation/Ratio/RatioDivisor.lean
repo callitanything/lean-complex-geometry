@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Floor.FloorDivisor
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FibreRatioUnique
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 
 /-!
-# A locally finite rational divisor from fibre ratios
+# A locally finite rational divisor from fiber ratios
 
 The ratios themselves have locally finite support. Local finiteness
 of each individual rounded divisor would not suffice to show this.
@@ -23,10 +23,10 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p}
   {q : B → ℚ} (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  (h : ∀ b, HasFibreRatioAt hp u b (q b)) (k : ℕ)
+  (h : ∀ b, HasFiberRatioAt hp u b (q b)) (k : ℕ)
 
 include ho hc hs h in
-theorem eventually_fibreRatio_eq_zero (b : B) :
+theorem eventually_fiberRatio_eq_zero (b : B) :
     ∀ᶠ c in 𝓝[≠] b, q c = 0 := by
   filter_upwards [((h b).order ho hc hs 1).eventually_ne_zero] with c hc'
   have hc'' : ∀ x, p x = c → u.val x ≠ 0 := by
@@ -40,7 +40,7 @@ def ratioDivisor : Function.locallyFinsupp B ℚ where
   toFun := q
   supportWithinDomain' := subset_univ _
   supportLocallyFiniteWithinDomain' := by
-    have hn := eventually_fibreRatio_eq_zero ho hc hs h
+    have hn := eventually_fiberRatio_eq_zero ho hc hs h
     intro b _
     have hh := eventually_nhdsWithin_iff.mp (hn b)
     refine ⟨{c | c ≠ b → q c = 0}, hh, ?_⟩

@@ -38,7 +38,7 @@ theorem exists_integralPeriods_of_sections :
     ∃ P : IntegralPeriods p hp U, ∀ {V : Opens B} (e : V ≤ U) (t : integralFirstSections p V),
       P.period e t = φ e t := by
   classical
-  let value : ∀ b : U, fibreCohomology p b.val ℤ →+ ℂ :=
+  let value : ∀ b : U, fiberCohomology p b.val ℤ →+ ℂ :=
     fun b ↦ Classical.choose (existsUnique_periodValue (hp := hp) φ hφ b)
   have hv {V : Opens B} (b : U) (e : V ≤ U) (hb : b.val ∈ V) (t : integralFirstSections p V) :
       value b (integralFirstValue p hp b.val hb t) = φ e t ⟨b.val, hb⟩ :=

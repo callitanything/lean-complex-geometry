@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.VerticalField.WeightedField
-public import ComplexGeometry.Manifold.VectorField.TransverseFibre
+public import ComplexGeometry.Manifold.VectorField.TransverseFiber
 
 /-!
 # A global tangent field with the prescribed vertical germs
@@ -38,7 +38,7 @@ theorem exists_field_with_vertical_germs {b : B}
       ∀ y, modelDifferential E ℂ p y = 0 →
         ∃ (i : κ) (c : X → ℂ), p y ∈ R.domain i ∧ U.val y ≠ 0 ∧ ContinuousAt c y ∧
           c y ≠ 0 ∧ ∀ᶠ z in 𝓝 y, (V z : E) = c z • verticalVector hp R U e i z := by
-  obtain ⟨W,hW,hw,hw',hz⟩ := exists_transverse_field_of_regular_fibre hp e hr
+  obtain ⟨W,hW,hw,hw',hz⟩ := exists_transverse_field_of_regular_fiber hp e hr
   let A := weightedVerticalField hp R U e s
   refine ⟨fun x ↦ (A + W) x, continuous_tangent_iff_chartVelocity.mpr
     (fun x ↦ continuousAt_chartVelocity_add

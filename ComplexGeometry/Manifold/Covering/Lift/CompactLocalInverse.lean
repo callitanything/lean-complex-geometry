@@ -9,7 +9,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 # Extending a local diffeomorphism around a compact set
 
 A map injective on a compact set and locally biholomorphic there
-induces a biholomorphism of neighbourhoods of that set and its image.
+induces a biholomorphism of neighborhoods of that set and its image.
 -/
 
 @[expose] public noncomputable section

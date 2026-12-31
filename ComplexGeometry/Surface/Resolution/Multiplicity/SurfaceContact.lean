@@ -20,12 +20,12 @@ variable {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ,E) ∞ X] [FiniteDimensional ℂ E]
   {L : LineCocycle E X ι} {s : L.sections} {x : X} {m k : ℕ}
 
-/-- A witness to finite contact for an equation centred in the
+/-- A witness to finite contact for an equation centered in the
 vertical direction of order `m+1`. The order `k` is measured on the
 horizontal axis for a lower vertical derivative. -/
 def HasContactOrderAt (s : L.sections) (x : X) (m k : ℕ) : Prop :=
   ∃ (φ : ℂ × ℂ → X) (F : ℂ × ℂ → ℂ) (j : ℕ), φ 0 = x ∧
-    IsPlaneEquation s φ F 0 ∧ IsVerticallyCentred F m ∧ j < m ∧ verticalContact F j = k
+    IsPlaneEquation s φ F 0 ∧ IsVerticallyCentered F m ∧ j < m ∧ verticalContact F j = k
 
 variable (e : E ≃L[ℂ] ℂ × ℂ)
 
@@ -35,7 +35,7 @@ theorem exists_contactOrderAt (hn : ¬ HasSmoothSupportAt s x)
     ∃ k, HasContactOrderAt s x m k := by
   have ht : L.multiplicityAt s x ≠ ⊤ := by simp [hm]
   obtain ⟨φ,F,hx,hφ,hv⟩ := PointBlowup.exists_vertical_order_eq_multiplicity e x s ht
-  obtain ⟨ψ,G,hψ,hg,hc⟩ := hφ.exists_centred (hv.trans hm)
+  obtain ⟨ψ,G,hψ,hg,hc⟩ := hφ.exists_centered (hv.trans hm)
   have hw := hψ.trans hx
   obtain ⟨j,hj,hk⟩ := hg.exists_contact_of_not_smooth hc (by rwa [hw])
   exact ⟨_,ψ,G,j,hw,hg,hc,hj,(ENat.natCast_toNat hk).symm⟩

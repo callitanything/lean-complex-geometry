@@ -1,12 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Transport.FibreMotion
-public import ComplexGeometry.Topology.FibreBundle.Restriction.TubeInvariants
-public import ComplexGeometry.Topology.FibreBundle.Transport.LiftComparison
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+public import ComplexGeometry.Topology.FiberBundle.Transport.LiftComparison
 public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
-# Fibrewise invariants from identifications on the covering plane
+# Fiberwise invariants from identifications on the covering plane
 -/
 
 @[expose] public noncomputable section
@@ -19,16 +19,16 @@ namespace ComplexGeometry
 open TopologicalSpace unitInterval RationalCohomology
 
 variable {X B F : Type} [TopologicalSpace X] [TopologicalSpace B] [TopologicalSpace F]
-  [T2Space X] {p : C(X,B)} {u : ℂ → B} (T : FibreMotion p u F)
+  [T2Space X] {p : C(X,B)} {u : ℂ → B} (T : FiberMotion p u F)
 
 include T in
 /-- Test all loop transports by lifting them to paths in the plane. -/
-theorem FibreMotion.mem_invariant_of_returns (hu : IsCoveringMap u)
+theorem FiberMotion.mem_invariant_of_returns (hu : IsCoveringMap u)
     [CompactSpace ↥(p ⁻¹' {u 0})]
     (hr : ∀ z (h : u z = u 0), pullback (T.atReturn z h) 1 = pullback (T.atReturn 0 rfl) 1)
     (α : RationalCohomology ↥(p ⁻¹' {u 0}) 1) :
-    α ∈ invariantFibreClasses p (⟨u 0,trivial⟩ : ↥(⊤ : Opens B)) 1 := by
-  rw [mem_invariantFibreClasses_iff]
+    α ∈ invariantFiberClasses p (⟨u 0,trivial⟩ : ↥(⊤ : Opens B)) 1 := by
+  rw [mem_invariantFiberClasses_iff]
   intro γ S
   let δ : Path (u 0) (u 0) := γ.map continuous_subtypeVal
   obtain ⟨l,hl,h₀⟩ := hu.exists_path_lifts ⟨δ,δ.continuous⟩ 0 δ.source

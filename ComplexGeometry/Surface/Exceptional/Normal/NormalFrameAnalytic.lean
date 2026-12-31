@@ -15,7 +15,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 theorem analytic_apply {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     [NormedAddCommGroup W] [NormedSpace ℂ W] {z : ℂ} {L : ℂ → V →L[ℂ] W} {v : ℂ → V}
@@ -60,6 +60,6 @@ theorem analytic_project {f : ℂ → E} (hf : AnalyticAt ℂ f z) :
 
 end Frame.Good
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

@@ -7,7 +7,7 @@ public import ComplexGeometry.Fibration.Canonical.CanonicalCurveDimension
 # Canonical order and evaluation at the common denominator
 
 The hypotheses concern the given map, including the triviality of the
-canonical class on the indicated regular fibres. After clearing
+canonical class on the indicated regular fibers. After clearing
 denominators the ratio vanishes everywhere. Proportionality determines
 whether the evaluation map is nowhere zero.
 -/
@@ -37,11 +37,11 @@ variable {E F : Type*} {M B : Type}
 include hpr hS hconn
 
 theorem exists_canonical_order_formula
-    (ht : ∀ b, ∀ hb : b ∉ S, (regularFibreAtlas e hp b (hd b hb)).order = 1) :
+    (ht : ∀ b, ∀ hb : b ∉ S, (regularFiberAtlas e hp b (hd b hb)).order = 1) :
     ∃ (A : LineCocycle ℂ B B) (φ : A.moduleSheaf ≅
         (holomorphicPushforward hp).obj (canonicalLine E M).moduleSheaf)
       (Q : Function.locallyFinsupp B ℚ),
-        (∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
+        (∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
         (∀ b, 0 ≤ Q b ∧ Q b < 1) ∧ (∀ b ∉ S, Q b = 0) ∧
         (∀ k : ℕ, plurigenus E M k = Module.finrank ℂ (roundedLine A Q k).sections) ∧
         (kodairaDimension E M =
@@ -49,23 +49,23 @@ theorem exists_canonical_order_formula
           else if 0 < rationalDegree Q A.degree then 1
           else if (clearedLine A Q).IsTorsion then 0 else ⊥) ∧
         (canonicalOrder E M =
-          if ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b) then
+          if ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) then
             commonDenominator Q * orderOf (clearedLine A Q).picardClass
           else 0) ∧
         ∃ ψ : (clearedLine A Q).moduleSheaf ≅ (holomorphicPushforward hp).obj
             ((canonicalLine E M).power (commonDenominator Q)).moduleSheaf,
-          (∀ b, HasFibreRatioAt hp (evaluationHom hp ψ.hom) b 0) ∧
+          (∀ b, HasFiberRatioAt hp (evaluationHom hp ψ.hom) b 0) ∧
           ((∀ x, (evaluationHom hp ψ.hom).val x ≠ 0) ↔
-            ∀ b, HasProportionalFibreAt hp (evaluationHom hp φ.hom) b (Q b)) := by
+            ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b)) := by
   obtain ⟨A, φ, Q, hQ, hbound, hzero, hdim, hperiod, hkod⟩ :=
     exists_canonical_kodaira_formula e hp hpr hS hd hconn ht
   have hgeneral : ∀ᶠ b in Filter.codiscrete B, IsConnected (p ⁻¹' {b}) := by
     have hn : Sᶜ ∈ Filter.codiscrete B := compl_mem_codiscrete_iff.mpr ⟨hS.isClosed, hS.isDiscrete⟩
     filter_upwards [hn] with b hb
     exact hconn b hb
-  have hord := orderOf_of_connected_general_fibres e hp hpr hgeneral φ hQ
+  have hord := orderOf_of_connected_general_fibers e hp hpr hgeneral φ hQ
   obtain ⟨ψ, hψ, hψne⟩ :=
-    exists_power_evaluation_of_connected_general_fibres e hp hpr hgeneral φ hQ (commonDenominator Q)
+    exists_power_evaluation_of_connected_general_fibers e hp hpr hgeneral φ hQ (commonDenominator Q)
   refine ⟨A, φ, Q, hQ, hbound, hzero, hdim, hkod, ?_, ψ, ?_, ?_⟩
   · simpa only [orderOf_canonicalLine] using hord
   · intro b

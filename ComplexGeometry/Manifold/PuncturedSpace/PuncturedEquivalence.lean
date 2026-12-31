@@ -92,7 +92,7 @@ theorem exists_diffeomorph_of_punctured_deck_conjugacy
     change F (g j • v).val = puncturedDeckExtension hq hd (k j) (F v.val)
     rw [← puncturedDeckExtension_apply hp hd]
     exact congrFun (he j) _
-  apply exists_diffeomorph_of_same_fibres hp hs
+  apply exists_diffeomorph_of_same_fibers hp hs
     (fun z ↦ (f.isLocalDiffeomorph z).comp _ _ (hq _)) (hs'.comp f.surjective)
   intro x y
   rw [comp_apply, comp_apply, (isQuotientCoveringMap_deck hc hs).apply_eq_iff_mem_orbit,

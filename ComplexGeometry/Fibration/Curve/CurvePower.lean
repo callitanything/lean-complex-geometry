@@ -7,7 +7,7 @@ public import ComplexGeometry.Fibration.Curve.CurveDescent
 # Testing powers of functions pulled back from a curve
 
 A holomorphic power identity up to a holomorphic unit forces
-divisibility of the order downstairs, also over a singular fibre.
+divisibility of the order downstairs, also over a singular fiber.
 -/
 
 public section

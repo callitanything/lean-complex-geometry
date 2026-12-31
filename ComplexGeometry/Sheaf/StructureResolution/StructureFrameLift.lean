@@ -32,7 +32,7 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 presentation of the structure module. -/
 theorem exists_frame_lift (y : Y) :
     ∃ V : Opens Y, y ∈ V ∧ ∃ r : R.sectionsOn V, (∀ z, r.val z ≠ 0) ∧
-      ∃ t : Sec (quotient E X) (fibreTube hp.continuous V),
+      ∃ t : Sec (quotient E X) (fiberTube hp.continuous V),
         action (boundary hp) V t = action ρ.hom V r := by
   let D := R.domain (R.indexAt y)
   let r := R.localFrame (le_refl D)

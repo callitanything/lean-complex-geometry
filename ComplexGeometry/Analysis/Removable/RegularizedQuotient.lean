@@ -15,7 +15,7 @@ namespace ComplexGeometry
 
 variable {a : ℂ} {r d : ℂ → ℂ}
 
-/-- Clear a possible simple pole. The value at the centre covers both
+/-- Clear a possible simple pole. The value at the center covers both
 a simple zero and a nonvanishing denominator. -/
 theorem exists_regularized_quotient (hr : AnalyticAt ℂ r a) (hd : AnalyticAt ℂ d a)
     (hz : d a = 0 → deriv d a ≠ 0) :

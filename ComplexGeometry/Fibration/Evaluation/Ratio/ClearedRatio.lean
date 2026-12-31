@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
 public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
 
 /-!
-# Testing whether a multiple clears all fibre ratios
+# Testing whether a multiple clears all fiber ratios
 -/
 
 public section
@@ -20,7 +20,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p}
   [T1Space B] {q : B → ℚ} (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  (h : ∀ b, HasFibreRatioAt hp u b (q b)) (k : ℕ)
+  (h : ∀ b, HasFiberRatioAt hp u b (q b)) (k : ℕ)
 
 open CurveDivisor
 

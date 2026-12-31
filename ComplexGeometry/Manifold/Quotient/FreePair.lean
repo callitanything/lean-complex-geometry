@@ -70,7 +70,7 @@ theorem exists_free_pair_quotient {f g : X → X}
     · rintro ⟨k, l, hh⟩
       exact ⟨Multiplicative.ofAdd ((k : ZMod n), (l : ZMod m)), (hact k l x).trans hh⟩
   · intro y
-    rw [card_fibre_orbitProjection G y, Nat.card_congr (Multiplicative.toAdd : G ≃ ZMod n × ZMod m),
+    rw [card_fiber_orbitProjection G y, Nat.card_congr (Multiplicative.toAdd : G ≃ ZMod n × ZMod m),
       Nat.card_prod, Nat.card_zmod, Nat.card_zmod]
   · intro w hw h₀ c hcf hcg
     let a : G := Multiplicative.ofAdd ((1 : ZMod n), (0 : ZMod m))

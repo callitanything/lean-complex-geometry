@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
 
 /-!
-# Uniqueness of the whole-fibre order
+# Uniqueness of the whole-fiber order
 
 Compare two residual factorizations on a smaller tube.
 -/
@@ -49,8 +49,8 @@ theorem HasVerticalOrderAt.unique {m n : ℕ} (h : HasVerticalOrderAt hp u b m)
     (h' : HasVerticalOrderAt hp u b n) (ho : IsOpenMap p) : m = n := by
   obtain ⟨U, hbU, hchart, t, ht, htval, w, hw, hres⟩ := h
   obtain ⟨V, hbV, hVU, t', ht', htval', w', hw', hres'⟩ := h'.exists_on ho hbU
-  let A := fibreTube hp.continuous U
-  let C := fibreTube hp.continuous V
+  let A := fiberTube hp.continuous U
+  let C := fiberTube hp.continuous V
   have i : C ≤ A := fun x hx ↦ hVU hx
   have he : holomorphicPullback (contMDiff_tubeProjection hp V) t' =
       holomorphicPullback (contMDiff_inclusion i)

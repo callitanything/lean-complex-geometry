@@ -60,7 +60,7 @@ theorem BiellipticType.nonempty {n m : ℕ} (h : BiellipticType n m) :
   let : DiscreteTopology F := hdisc
   let : IsZLattice ℝ F := hfull
   exact ⟨{ base := squareLattice
-           fibre := F
+           fiber := F
            b := 1 / n
            u := Complex.I / m
            v := v

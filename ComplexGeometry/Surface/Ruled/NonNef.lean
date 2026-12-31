@@ -30,7 +30,7 @@ theorem rational_bundle_or_rank_one_or_excess (hm : IsMinimalSurface E M)
     (hn : ¬ (canonicalLine E M).IsNefOnCurves d) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : M → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : M → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     (0 < canonicalSquare M d ∧
     (∀ ⦃S : Set M⦄ (C : IsAnalyticHypersurface E S),
       IsIrreducibleAnalyticSubset E S →
@@ -40,10 +40,10 @@ theorem rational_bundle_or_rank_one_or_excess (hm : IsMinimalSurface E M)
         (canonicalLine E M).intersectionNumber d A * (canonicalLine E M).intersectionNumber d B)) ∨
       ∃ J : LineCocycle E M M, finrank ℂ (J.homLine (canonicalLine E M)).sections <
       finrank ℂ (J.cohomology 2) := by
-  rcases rational_fibres_or_rank_one_or_excess hm hn with
+  rcases rational_fibers_or_rank_one_or_excess hm hn with
     ⟨B,t,c,m,h,k,v,n,p,hp,_,hpr,_,hd,hf⟩ | he
   · refine Or.inl ⟨B,t,c,m,h,k,v,n,p,
-      isHolomorphicFibreBundle_of_rational_fibres hp hpr hd ?_ d⟩
+      isHolomorphicFiberBundle_of_rational_fibers hp hpr hd ?_ d⟩
     intro b
     obtain ⟨_,_,_,i,hi,hr,_⟩ := hf b
     exact ⟨i,hi,hr⟩

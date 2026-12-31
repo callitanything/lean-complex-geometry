@@ -4,7 +4,7 @@ public import ComplexGeometry.Curve.Germ.CurveGermLength
 public import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
 public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
 public import ComplexGeometry.Curve.Germ.VanishingOrder
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 public import ComplexGeometry.Curve.Germ.CurveDivisibility
 
 /-!

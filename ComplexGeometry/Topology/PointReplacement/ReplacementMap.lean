@@ -35,7 +35,7 @@ theorem preimage_singleton_of_ne {b : X} (hb : b ≠ a) :
 variable (hU : IsOpen U) (hd : ∀ x ∈ U, x ≠ a → ContinuousAt d x)
 
 include hU in
-theorem isConnected_fibre [ConnectedSpace Y] (b : X) :
+theorem isConnected_fiber [ConnectedSpace Y] (b : X) :
     IsConnected ((base : PointReplacement a U d → X) ⁻¹' {b}) := by
   by_cases h : b = a
   · rw [h, ← range_exceptional]
@@ -70,6 +70,6 @@ theorem connectedSpace [ConnectedSpace X] [CompactSpace Y] [ConnectedSpace Y] :
     ConnectedSpace (PointReplacement a U d) := by
   apply connectedSpace_iff_univ.mpr
   simpa using isConnected_preimage_of_closedMap (isProperMap_base hU hd).isClosedMap
-    isConnected_univ fun b _ ↦ isConnected_fibre hU b
+    isConnected_univ fun b _ ↦ isConnected_fiber hU b
 
 end ComplexGeometry.PointReplacement

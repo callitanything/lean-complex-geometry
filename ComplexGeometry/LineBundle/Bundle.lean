@@ -44,7 +44,7 @@ instance bundleCoreIsContMDiff : L.bundleCore.IsContMDiff 𝓘(ℂ, E) ∞ where
     intro i j
     exact (L.regular i j).smul (contMDiffOn_const (c := ContinuousLinearMap.id ℂ ℂ))
 
-/-- The stored value at a point is the fibre coordinate in its preferred frame. -/
+/-- The stored value at a point is the fiber coordinate in its preferred frame. -/
 def sectionsEquiv :
     L.sections ≃ₗ[ℂ] ContMDiffSection 𝓘(ℂ, E) ℂ ∞ L.bundleCore.Fiber where
   toFun s := ⟨fun x ↦ s.val x, by

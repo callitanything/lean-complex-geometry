@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.CompactNeighbourhood
+public import ComplexGeometry.Sheaf.Constant.Restriction.CompactNeighborhood
 public import ComplexGeometry.Algebra.LinearMap.IntegralProjection
 public import ComplexGeometry.Sheaf.Constant.Restriction.IntegralRelation
 
 /-!
-# A nonzero integral period vanishing on a neighbourhood
+# A nonzero integral period vanishing on a neighborhood
 -/
 
 @[expose] public noncomputable section
@@ -28,7 +28,7 @@ variable [CompactSpace X] [T2Space X]
 
 include a u in
 /-- Clear denominators after using the vanishing of a real relation on
-the compact subset. The conclusion concerns an actual neighbourhood. -/
+the compact subset. The conclusion concerns an actual neighborhood. -/
 theorem exists_integralHolomorphicClass_zeroOn
     (hu : LinearIndependent ℝ fun i ↦ integralHolomorphicClass E X 1 (u i))
     {Z : Set X} (hZ : IsCompact Z) {i : I} (hi : a i ≠ 0)

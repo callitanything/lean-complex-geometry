@@ -33,7 +33,7 @@ variable {C : Type} [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(�
 include ha h hk hp hs hz hq hg
 
 /-- The line on the base can depend on the exponent. No condition is
-imposed on the singular fibres. -/
+imposed on the singular fibers. -/
 theorem degree_zero_twist_or_excess {m : ℕ} (hm : 2 ≤ m) :
     (∃ (P : LineCocycle ℂ C (C × C)), P.degree = 0 ∧
       ∃ s : ((P.pullback hp).tensor ((canonicalLine E X).power m)).sections, s ≠ 0) ∨

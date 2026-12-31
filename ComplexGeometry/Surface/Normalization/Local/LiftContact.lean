@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.CentreDivisor
+public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
 
 /-!
 # The contact formula on all branches of a parametrized curve
@@ -31,7 +31,7 @@ theorem vanishingOrder_strictTransform (b : B) :
         ((strictTransformLine e a s).pullbackSections (contMDiff_curveLift e a hf hn)
           (strictTransform e a s hs)) b +
       L.multiplicityAt s a *
-        (centreLine e a hf hn).vanishingOrder (centreSection e a hf hn) b := by
+        (centerLine e a hf hn).vanishingOrder (centerSection e a hf hn) b := by
   obtain ⟨c,h0,hc,he⟩ := exists_curveParameter_inverse b
   have hr := ramificationIndexAt_eq_one_of_leftInverse hc
     (show ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ (curveParameter b) (c 0) by

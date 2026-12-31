@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Section.RegularSectionEquiv
 public import ComplexGeometry.Fibration.ComponentCount.SphereComponentCount
 
 /-!
-# Counting fibre components using the space of rational sections
+# Counting fiber components using the space of rational sections
 -/
 
 public section
@@ -43,10 +43,10 @@ theorem card_analyticComponents_eq_add_rationalFirstSections_sphere :
   have hreg : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x) := by
     intro x hx
     exact hd x (hx ▸ ha)
-  have hsurj : Surjective p := surjective_of_nonempty_regularFibre hp hpr hreg hc.nonempty
+  have hsurj : Surjective p := surjective_of_nonempty_regularFiber hp hpr hreg hc.nonempty
   have hd' : ∀ x, p x ∈ U → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x) := hd
   have hdim := finrank_rationalFirstSections hp hpr hsurj hd' a'
   rw [hdim]
-  exact card_analyticComponents_fibres_sphere hp hs hn hd ha hc hb₁ hb₂
+  exact card_analyticComponents_fibers_sphere hp hs hn hd ha hc hb₁ hb₂
 
 end ComplexGeometry

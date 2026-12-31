@@ -2,7 +2,7 @@ module
 public import ComplexGeometry.Surface.Elliptic.Multiple.ThreeValues
 public import ComplexGeometry.Curve.Sphere.Branched.SphericalThreeValues
 
-/-! # Matching a spherical map to three multiple fibres -/
+/-! # Matching a spherical map to three multiple fibers -/
 
 public noncomputable section
 open Function Filter Set TopologicalSpace IsManifold
@@ -18,13 +18,13 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
   [CompactSpace X] [PreconnectedSpace X] (hs : Surjective p)
 
-/-- The spherical map has exactly the fibre multiplicities at every image point. -/
+/-- The spherical map has exactly the fiber multiplicities at every image point. -/
 theorem exists_matched_spherical_three_map (hg : curveGenus B = 0) (k j : ℕ)
-    (hperm : (multipleFibreList hp hs).Perm [2,k,j])
+    (hperm : (multipleFiberList hp hs).Perm [2,k,j])
     (hkj : (k = 2 ∧ 2 ≤ j) ∨ (k = 3 ∧ (j = 3 ∨ j = 4 ∨ j = 5))) :
     ∃ q : RiemannSphere → B, ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q ∧ IsClosedMap q ∧
       Surjective q ∧ (∀ y, (q ⁻¹' {y}).Finite) ∧
-      ∀ x, localMultiplicity q x = fibreMultiplicity hp hs (q x) := by
+      ∀ x, localMultiplicity q x = fiberMultiplicity hp hs (q x) := by
   obtain ⟨a,b,c,hab,hac,hbc,hm⟩ := exists_three_multiple_values_of_perm hp hs 2 k j hperm
   obtain ⟨q,hq,hclosed,hqs,hqf,horder⟩ :=
     exists_threeValueMap_of_spherical_orders hg a b c hab hac hbc k j hkj

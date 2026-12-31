@@ -29,7 +29,7 @@ theorem isClosedEmbedding_exceptional : Topology.IsClosedEmbedding (exceptional 
 
 theorem injective_mfderiv_exceptional (q : RiemannSphere) :
     Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ, E) (exceptional e a) q) := by
-  have hr := contMDiffAt_direction_on e a (p := exceptional e a q) (mem_centredChart_source e a)
+  have hr := contMDiffAt_direction_on e a (p := exceptional e a q) (mem_centeredChart_source e a)
   have h := mfderiv_comp q (hr.mdifferentiableAt (by simp))
     ((contMDiff_exceptional e a q).mdifferentiableAt (by simp))
   change mfderiv 𝓘(ℂ) 𝓘(ℂ) id q = _ at h

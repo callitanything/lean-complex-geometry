@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralParallel
-public import ComplexGeometry.Topology.FibreBundle.Parallel.ParallelSubtube
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelSubtube
 
 /-!
 # Extension over a larger tube with prescribed values of an integral section
@@ -40,7 +40,7 @@ theorem existsUnique_rationalClass_of_integralSection
     ∃! α : RationalCohomology ↥(p ⁻¹' (V : Set B)) 1, ∀ b : W,
       RationalCohomology.pullback (inclusionInTube p (U := V) ⟨b.val, j b.property⟩) 1 α =
         rationalizedIntegralValue p hp hF ⟨b.val, i b.property⟩ s := by
-  let c : parallelFibreClasses p U 1 :=
+  let c : parallelFiberClasses p U 1 :=
     ⟨fun b ↦ rationalizedIntegralValue p hp hF b s, rationalizedIntegralValue_parallel p hp hF s⟩
   exact existsUnique_restriction_of_bijective_pullback j h a hs (restrictParallel p i 1 c)
 

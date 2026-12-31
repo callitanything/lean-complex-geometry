@@ -45,12 +45,12 @@ theorem HasInoueModel.exists_upperFamilyCover {π : X → B} (h : HasInoueModel 
 local instance (U : Opens B) : LocallyCompactSpace U :=
   U.isOpen.isOpenEmbedding_subtypeVal.locallyCompactSpace
 
-/-- A model on the full inverse image of a neighbourhood of one parameter. -/
+/-- A model on the full inverse image of a neighborhood of one parameter. -/
 def HasInoueModelAt (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y] (π : C(Y,B)) (b : B) : Prop :=
   ∃ U : Opens B, b ∈ U ∧ HasInoueModel E (UpperPatch.projection π U)
 
-/-- Every parameter has a neighbourhood on which the whole family
+/-- Every parameter has a neighborhood on which the whole family
 admits one of the two models. The choices can vary on overlaps. -/
 def HasLocalInoueModels (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y] (π : C(Y,B)) : Prop :=

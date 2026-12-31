@@ -43,7 +43,7 @@ theorem value_ne_zero (r : CanonicalRoot s hn hs) : r.value ≠ 0 := by
   intro h
   exact hs r.base (r.equation.symm.trans (by rw [h, zero_pow hn.ne']))
 
-/-- The fibre coordinate in a fixed trivialization. -/
+/-- The fiber coordinate in a fixed trivialization. -/
 def coord (p : M) (r : CanonicalRoot s hn hs) : ℂ :=
   transition E r.base p r.base * r.value
 
@@ -95,7 +95,7 @@ theorem surjective_base : Surjective (base (s := s) (hn := hn) (hs := hs)) := by
   obtain ⟨v, hv⟩ := IsAlgClosed.exists_pow_nat_eq (s.val y) hn
   exact ⟨⟨y, v, hv⟩, rfl⟩
 
-theorem card_fibre (y : M) : Nat.card {r : CanonicalRoot s hn hs // r.base = y} = n := by
+theorem card_fiber (y : M) : Nat.card {r : CanonicalRoot s hn hs // r.base = y} = n := by
   obtain ⟨r, rfl⟩ := surjective_base (hn := hn) (hs := hs) y
   let f : rootsOfUnity n ℂ → {t : CanonicalRoot s hn hs // t.base = r.base} :=
     fun ζ ↦ ⟨ζ • r, rfl⟩

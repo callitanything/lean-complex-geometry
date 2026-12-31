@@ -7,8 +7,8 @@ public import Mathlib.Topology.Order
 /-!
 # Collapsing a nonempty subset to a point
 
-Represent each singleton fibre by its unique point. The distinguished
-fibre is represented by one fixed member. Use the quotient topology.
+Represent each singleton fiber by its unique point. The distinguished
+fiber is represented by one fixed member. Use the quotient topology.
 -/
 
 @[expose] public noncomputable section
@@ -26,15 +26,15 @@ namespace PointCollapse
 
 variable {X : Type*} {S : Set X} (a : S)
 
-def centre : PointCollapse a := ⟨a,fun _ ↦ rfl⟩
+def center : PointCollapse a := ⟨a,fun _ ↦ rfl⟩
 
 open scoped Classical in
 def project (x : X) : PointCollapse a :=
-  if h : x ∈ S then centre a else ⟨x,fun hx ↦ (h hx).elim⟩
+  if h : x ∈ S then center a else ⟨x,fun hx ↦ (h hx).elim⟩
 
-@[simp] theorem rep_centre : (centre a).rep = a := rfl
+@[simp] theorem rep_center : (center a).rep = a := rfl
 
-theorem project_of_mem {x : X} (hx : x ∈ S) : project a x = centre a := by
+theorem project_of_mem {x : X} (hx : x ∈ S) : project a x = center a := by
   simp [project,hx]
 
 theorem rep_project {x : X} (hx : x ∉ S) : (project a x).rep = x := by
@@ -48,28 +48,28 @@ theorem rep_project {x : X} (hx : x ∉ S) : (project a x).rep = x := by
 
 theorem surjective_project : Surjective (project a) := fun y ↦ ⟨y.rep,project_rep a y⟩
 
-@[simp] theorem project_eq_centre {x : X} : project a x = centre a ↔ x ∈ S := by
+@[simp] theorem project_eq_center {x : X} : project a x = center a ↔ x ∈ S := by
   refine ⟨fun h ↦ ?_,project_of_mem a⟩
   by_contra hx
   have he : x = a.val := (rep_project a hx).symm.trans (congrArg rep h)
   exact hx (he.symm ▸ a.property)
 
-@[simp] theorem rep_mem {y : PointCollapse a} : y.rep ∈ S ↔ y = centre a := by
-  rw [← project_eq_centre a,project_rep]
+@[simp] theorem rep_mem {y : PointCollapse a} : y.rep ∈ S ↔ y = center a := by
+  rw [← project_eq_center a,project_rep]
 
 theorem project_eq_project {x y : X} :
     project a x = project a y ↔ x = y ∨ x ∈ S ∧ y ∈ S := by
   constructor
   · intro h
     by_cases hx : x ∈ S
-    · exact .inr ⟨hx,(project_eq_centre a).mp (h.symm.trans (project_of_mem a hx))⟩
-    have hy : y ∉ S := fun hy ↦ hx ((project_eq_centre a).mp (h.trans (project_of_mem a hy)))
+    · exact .inr ⟨hx,(project_eq_center a).mp (h.symm.trans (project_of_mem a hx))⟩
+    have hy : y ∉ S := fun hy ↦ hx ((project_eq_center a).mp (h.trans (project_of_mem a hy)))
     exact .inl ((rep_project a hx).symm.trans ((congrArg rep h).trans (rep_project a hy)))
   · rintro (rfl|⟨hx,hy⟩)
     · rfl
     · rw [project_of_mem a hx,project_of_mem a hy]
 
-theorem fibre_ne_centre {y : PointCollapse a} (hy : y ≠ centre a) :
+theorem fiber_ne_center {y : PointCollapse a} (hy : y ≠ center a) :
     project a ⁻¹' {y} = {y.rep} := by
   ext x
   change project a x = y ↔ x = y.rep
@@ -80,9 +80,9 @@ theorem fibre_ne_centre {y : PointCollapse a} (hy : y ≠ centre a) :
   · rintro rfl
     exact project_rep a _
 
-theorem fibre_centre : project a ⁻¹' {centre a} = S := by
+theorem fiber_center : project a ⁻¹' {center a} = S := by
   ext x
-  exact project_eq_centre a
+  exact project_eq_center a
 
 variable [TopologicalSpace X]
 

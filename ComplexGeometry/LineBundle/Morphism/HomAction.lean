@@ -19,7 +19,7 @@ variable {E M ι κ ν : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace Hom
 
-/-- Fibrewise identity, also for an atlas with varying preferred frames. -/
+/-- Fiberwise identity, also for an atlas with varying preferred frames. -/
 def identity (L : LineCocycle E M ι) : L.Hom L :=
   ⟨fun _ ↦ 1, by
     apply (L.mem_hom_iff_sectionsOn L).mpr
@@ -67,7 +67,7 @@ theorem mapSections_apply (a : L.Hom K) (s : L.sections) (x : M) :
     (a.mapSections s).val x = a.val x * s.val x := by
   rfl
 
-/-- The same multiplier in all fibres of the pullback. -/
+/-- The same multiplier in all fibers of the pullback. -/
 def pullback (a : L.Hom K) {F X : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     [TopologicalSpace X] [ChartedSpace F X] {f : X → M}
     (hf : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, E) ∞ f) :

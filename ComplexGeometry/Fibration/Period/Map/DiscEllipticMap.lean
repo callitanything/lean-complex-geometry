@@ -2,10 +2,10 @@ module
 
 public import ComplexGeometry.Fibration.Period.Map.TubeMapPullback
 public import ComplexGeometry.Fibration.Period.Map.TubePeriodMap
-public import ComplexGeometry.Fibration.Curve.SurjectiveFibres
+public import ComplexGeometry.Fibration.Curve.SurjectiveFibers
 
 /-!
-# From period classes to a holomorphic surjection on every fibre of a disc tube
+# From period classes to a holomorphic surjection on every fiber of a disc tube
 -/
 
 public section
@@ -50,11 +50,11 @@ theorem exists_ellipticMap_of_discClasses {τ : ℂ} (hτ : 0 < τ.im)
         n • integralFirstValue (⟨p, hp.continuous⟩ : C(M, B)) hpr a.val ha s ∧
       BaseMap.pullConstant (TopCat.ofHom (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)) ℤ 1 y =
         n • integralFirstValue (⟨p, hp.continuous⟩ : C(M, B)) hpr a.val ha t)
-    (hxy : τ • integralHolomorphicClass E (fibreTube hp.continuous W) 1 x =
-      integralHolomorphicClass E (fibreTube hp.continuous W) 1 y) :
+    (hxy : τ • integralHolomorphicClass E (fiberTube hp.continuous W) 1 x =
+      integralHolomorphicClass E (fiberTube hp.continuous W) 1 y) :
     let V := regularValueOpen d hp hpr
     let T := AddAction.orbitRel.Quotient (normalizedPeriodPair hτ).lattice ℂ
-    ∃ f : C(↥(fibreTube hp.continuous W), T), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f ∧
+    ∃ f : C(↥(fiberTube hp.continuous W), T), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f ∧
       Bijective (RationalCohomology.pullback f 1) ∧
       (∀ a : W, Surjective (f.comp (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a))) ∧
       ∀ a : W, a.val ∈ V → Bijective (RationalCohomology.pullback
@@ -64,13 +64,13 @@ theorem exists_ellipticMap_of_discClasses {τ : ℂ} (hτ : 0 < τ.im)
     intro z hz
     exact (mem_regularValueOpen d hp hpr (p z)).mp hz z rfl
   obtain ⟨f, hf, hb⟩ := exists_ellipticMap_of_tubeClasses hp hpr hs hreg h hτ hn x y hres hxy
-  refine ⟨f, hf, bijective_rationalPullback_of_regularFibre hp hpr hs hc d h e b hd hi f hb, ?_, hb⟩
+  refine ⟨f, hf, bijective_rationalPullback_of_regularFiber hp hpr hs hc d h e b hd hi f hb, ?_, hb⟩
   have hy : 0 < Module.finrank ℚ
       (RationalCohomology (AddAction.orbitRel.Quotient (normalizedPeriodPair hτ).lattice ℂ) 1) := by
     rw [finrank_rationalCohomology_ellipticCurve]
     decide
   intro a
-  exact surjective_fibres_of_injective_rationalPullback hp hpr hs d f hf hy hc
+  exact surjective_fibers_of_injective_rationalPullback hp hpr hs d f hf hy hc
     (fun c hc ↦ (hb c hc).injective) a
 
 end ComplexGeometry

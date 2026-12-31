@@ -55,7 +55,7 @@ theorem contMDiffAt_sectionDifferential_along (a : X) (v : E) :
     ((chartAt E (i a)).open_source.mem_nhds (mem_chart_source E (i a)))] with x hx hx'
   change normalChart _ _ _ _ _ _ =
     chartDifferential E ℂ (L.coeff s.val j) (i a) (i x) v
-  rw [chartDifferential_along_fibre (coeff_zero_along s hzero j) hx',
+  rw [chartDifferential_along_fiber (coeff_zero_along s hzero j) hx',
     sectionDifferential_change s (hzero x) hx]
   rfl
 

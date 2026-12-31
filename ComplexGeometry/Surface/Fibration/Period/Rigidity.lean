@@ -34,18 +34,18 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
 include hc hu he in
 /-- For a continuous marking over the complex plane the subspace of
 relations is independent of the parameter. The markings need not
-respect the complex structures on the fibres. -/
-theorem fibrePeriodRelations_eq (t s : ℂ) :
-    fibrePeriodRelations hp hpr a (u t) (fun y _ ↦ hd y) (e t) x =
-    fibrePeriodRelations hp hpr a (u s) (fun y _ ↦ hd y) (e s) x := by
+respect the complex structures on the fibers. -/
+theorem fiberPeriodRelations_eq (t s : ℂ) :
+    fiberPeriodRelations hp hpr a (u t) (fun y _ ↦ hd y) (e t) x =
+    fiberPeriodRelations hp hpr a (u s) (fun y _ ↦ hd y) (e s) x := by
   let Y (z : ℂ) := ↥(p ⁻¹' {u z})
-  let A (z : ℂ) := regularFibreAtlas a hp (u z) (fun y _ ↦ hd y)
+  let A (z : ℂ) := regularFiberAtlas a hp (u z) (fun y _ ↦ hd y)
   let : ∀ z, ChartedSpace ℂ (Y z) := fun z ↦ (A z).chartedSpace
   let : ∀ z, IsManifold 𝓘(ℂ) ∞ (Y z) := fun z ↦ (A z).isManifold
   let : ∀ z, CompactSpace (Y z) := fun z ↦ isCompact_iff_compactSpace.mp
     (hpr.isCompact_preimage isCompact_singleton)
   let : ∀ z, ConnectedSpace (Y z) := fun z ↦ isConnected_iff_connectedSpace.mp (hc (u z))
-  exact (hasEquations_fibrePeriodRelations hp hpr a hd hc hu e he x).eq_of_marked_curves
+  exact (hasEquations_fiberPeriodRelations hp hpr a hd hc hu e he x).eq_of_marked_curves
     (Y := Y) (fun z ↦ (e z).symm) x.linearIndependent (fun _ _ h ↦ h) t s
 
 end ComplexGeometry

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Covering.Quotient
 /-!
 # Base change of a covering by a free group action
 
-No connectedness of the fibre product is required.
+No connectedness of the fiber product is required.
 -/
 
 @[expose] public section
@@ -19,7 +19,7 @@ namespace ComplexGeometry
 variable {T X Y G : Type*} [TopologicalSpace T] [TopologicalSpace X]
   [TopologicalSpace Y] [Group G] [MulAction G T] {p : T → X}
 
-/-- The action on the first coordinate of the fibre product. -/
+/-- The action on the first coordinate of the fiber product. -/
 @[implicit_reducible]
 def pullbackCoverAction (hp : IsQuotientCoveringMap p G) (f : Y → X) :
     MulAction G {z : T × Y // p z.1 = f z.2} where

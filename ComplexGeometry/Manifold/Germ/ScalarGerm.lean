@@ -4,7 +4,7 @@ public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
 public import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
-# Germs of holomorphic scalars on open neighbourhoods
+# Germs of holomorphic scalars on open neighborhoods
 -/
 
 @[expose] public noncomputable section

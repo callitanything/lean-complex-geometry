@@ -26,8 +26,8 @@ theorem fundamentalGroup_map_comp {A B C : Type*} [TopologicalSpace A]
 
 variable {X : Type*} [TopologicalSpace X] {U : Opens X} {L : FirstHomology U →+ R}
 
-/-- The image of a holomorphic disc off its centre lies in the open set.
-Its centre may meet any part of the analytic boundary. -/
+/-- The image of a holomorphic disc off its center lies in the open set.
+Its center may meet any part of the analytic boundary. -/
 def ZeroOnFillingDiscs (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [ChartedSpace E X] {U : Opens X} (L : FirstHomology U →+ R) : Prop :=
   ∀ (g : ℂ → X), ContMDiffOn 𝓘(ℂ) 𝓘(ℂ,E) ∞ g (ball 0 1) → g 0 ∉ U →

@@ -26,7 +26,7 @@ variable {E F : Type*} {X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 namespace meromorphicFunctions
 
 /-- Pull back global meromorphic functions by a holomorphic surjection.
-Only common local quotients are used at exceptional fibres. -/
+Only common local quotients are used at exceptional fibers. -/
 def pullback : meromorphicFunctions F Y →ₐ[ℂ] meromorphicFunctions E X where
   toFun f := (existsUnique_isPullback hp hs f).exists.choose
   map_zero' := by

@@ -1,7 +1,7 @@
 """Check all local Lean modules against the pinned environment.
 
 Run from any directory with Python 3.11 or later. Only --cache explicitly requests
-Mathlib's binary cache. Lake may initialise packages on the first invocation.
+Mathlib's binary cache. Lake may initialize packages on the first invocation.
 """
 
 import argparse

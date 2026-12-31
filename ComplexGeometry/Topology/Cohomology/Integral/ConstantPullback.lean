@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Topology.Betti.FirstBettiZero
 public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductConstant
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
 public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!

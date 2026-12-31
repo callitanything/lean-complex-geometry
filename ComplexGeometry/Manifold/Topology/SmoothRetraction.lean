@@ -6,7 +6,7 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 public import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 
 /-!
-# A neighbourhood of a complex submanifold retracting to its parametrization
+# A neighborhood of a complex submanifold retracting to its parametrization
 -/
 
 public section

@@ -15,7 +15,7 @@ open scoped Topology unitInterval
 
 namespace ComplexGeometry
 
-/-- At a fibre consisting of just one point, every choice of roots in
+/-- At a fiber consisting of just one point, every choice of roots in
 the disc is continuous, even if branches split immediately away from it. -/
 theorem continuousAt_of_unique_root {A : Type*} [TopologicalSpace A]
     {F : A × ℂ → ℂ} {a : A} {c : ℂ} {r : ℝ} {g : A → ℂ}

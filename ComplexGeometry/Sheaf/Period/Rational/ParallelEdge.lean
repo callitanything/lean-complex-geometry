@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
 public import ComplexGeometry.Fibration.Parallel.ParallelRealization
 
 /-!
-# One section realizing a parallel family on every fibre over the open set
+# One section realizing a parallel family on every fiber over the open set
 -/
 
 public section
@@ -28,9 +28,9 @@ variable {E : Type*} {X B : Type}
 include hp hd hs D hb₁ hb₂
 
 /-- A single global section of the first higher direct image has the prescribed
-values on the regular fibres. -/
-theorem exists_section_parallelFibreClasses (hdis : IsDiscrete (U : Set B)ᶜ)
-    (c : parallelFibreClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1) :
+values on the regular fibers. -/
+theorem exists_section_parallelFiberClasses (hdis : IsDiscrete (U : Set B)ᶜ)
+    (c : parallelFiberClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1) :
     ∃ s : moduleCohomology (holomorphicFirstDirectImage hp) 0,
       ∀ (b : U),
         letI : CompactSpace ↥(p ⁻¹' {b.val}) :=
@@ -41,7 +41,7 @@ theorem exists_section_parallelFibreClasses (hdis : IsDiscrete (U : Set B)ᶜ)
           holomorphicFirstValue hp hi (b := b.val) (fun z ↦ z.property) s =
             rationalToHolomorphic F ↥(p ⁻¹' {b.val}) 1 (c.val b) := by
   obtain ⟨α, y, hα, hy⟩ :=
-    exists_realization_parallelFibreClasses hp hd hs D hb₁ hb₂ hdis c
+    exists_realization_parallelFiberClasses hp hd hs D hb₁ hb₂ hdis c
   refine ⟨holomorphicFirstEdge hp y, ?_⟩
   intro b F _ _ _ hi
   exact (holomorphicFirstValue_edge hp hi (fun z ↦ z.property) y).trans (hy b hi)

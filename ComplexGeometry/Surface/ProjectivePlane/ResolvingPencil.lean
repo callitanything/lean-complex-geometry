@@ -25,14 +25,14 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] [ConnectedSpace X]
 
 theorem exists_pointBlowup_ruling (u : E ≃L[ℂ] ℂ × ℂ) :
-    ∃ p : PointBlowup u (pencilCentre e) → RiemannSphere,
-      IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p ∧
-      Bijective (p ∘ exceptional u (pencilCentre e)) := by
+    ∃ p : PointBlowup u (pencilCenter e) → RiemannSphere,
+      IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p ∧
+      Bijective (p ∘ exceptional u (pencilCenter e)) := by
   obtain ⟨D⟩ := nonempty_coordinate_pencil e u
   exact ⟨D.projection,ruling_of_coordinate_pencil e D,D.exceptional_degree_one.1⟩
 
 theorem isRuledSurface_pointBlowup (u : E ≃L[ℂ] ℂ × ℂ) :
-    IsRuledSurface E (PointBlowup u (pencilCentre e)) 0 := by
+    IsRuledSurface E (PointBlowup u (pencilCenter e)) 0 := by
   obtain ⟨p,hp,_⟩ := exists_pointBlowup_ruling e u
   exact ⟨⟨inferInstance,inferInstance,inferInstance,inferInstance,finrank_eq_two u⟩,
     RiemannSphere,_,_,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,p,

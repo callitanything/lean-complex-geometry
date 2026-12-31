@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFibreList
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldDegree
 
 /-!
-# Numerical degrees from the geometric list of multiple fibres
+# Numerical degrees from the geometric list of multiple fibers
 -/
 
 @[expose] public noncomputable section
@@ -26,14 +26,14 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 local notation "W" => 2 * (curveGenus B : ℤ) + structureEulerChar E X
 local notation "D" => 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X
-local notation "Q" => multipleFibreCorrection hp hs
-local notation "ms" => multipleFibreList hp hs
+local notation "Q" => multipleFiberCorrection hp hs
+local notation "ms" => multipleFiberList hp hs
 
 /-- Specialization of the numerical degree to the actual multiple
-fibres. The equality with a natural number is an explicit hypothesis. -/
+fibers. The equality with a natural number is an explicit hypothesis. -/
 theorem ellipticDegree_eq_orbifoldDegree {b : ℕ} (h : (b : ℤ) = W) :
     ellipticDegree hp hs = orbifoldDegree b ms := by
-  rw [ellipticDegree_eq_sum,orbifoldDegree,sum_map_multipleFibreList]
+  rw [ellipticDegree_eq_sum,orbifoldDegree,sum_map_multipleFiberList]
   simp only [one_div]
   congr 1
   have he := congrArg (Int.cast (R := ℚ)) h
@@ -43,9 +43,9 @@ theorem ellipticDegree_eq_orbifoldDegree {b : ℕ} (h : (b : ℤ) = W) :
 
 theorem roundedDegree_eq_roundedOrbifoldDegree {b : ℕ} (h : (b : ℤ) = W) (k : ℕ) :
     roundedDegree Q D k = roundedOrbifoldDegree b ms k := by
-  rw [roundedDegree,roundedOrbifoldDegree,multipleFibreCorrection_toFinset,
-    sum_map_multipleFibreList,h]
-  simp only [one_div,multipleFibreCorrection_apply]
+  rw [roundedDegree,roundedOrbifoldDegree,multipleFiberCorrection_toFinset,
+    sum_map_multipleFiberList,h]
+  simp only [one_div,multipleFiberCorrection_apply]
   congr 2
   ring
 

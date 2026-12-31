@@ -44,7 +44,7 @@ def residualEquivOn (U : Opens B) :
         (holomorphicStructureSheaf ℂ B).obj.obj (op U)]
         ((holomorphicPushforward hp).obj L.moduleSheaf).val.obj (op U) from
     { toFun := fun g ↦ holomorphicPullback (contMDiff_tubeProjection hp U) g •
-        L.toOpen (fibreTube hp.continuous U) u
+        L.toOpen (fiberTube hp.continuous U) u
       map_add' := by
         intro g k
         change HolomorphicFunction ℂ U at g k
@@ -76,10 +76,10 @@ def residualDirectImageIso :
       ))
 
 theorem residualDirectImageIso_hom_app (U : Opens B) (g : HolomorphicFunction ℂ U) :
-    (show L.sectionsOn (fibreTube hp.continuous U) from
+    (show L.sectionsOn (fiberTube hp.continuous U) from
       (residualDirectImageIso e hp ho hs hpr hconn ht h).hom.val.app (op U) g) =
       holomorphicPullback (contMDiff_tubeProjection hp U) g •
-        L.toOpen (fibreTube hp.continuous U) u := by
+        L.toOpen (fiberTube hp.continuous U) u := by
   change (((SheafOfModules.forget _).map
     (residualDirectImageIso e hp ho hs hpr hconn ht h).hom).app (op U) g) = _
   simp only [residualDirectImageIso, Functor.preimageIso_hom, Functor.map_preimage]

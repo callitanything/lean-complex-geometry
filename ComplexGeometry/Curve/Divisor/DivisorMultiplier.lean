@@ -7,7 +7,7 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 # Meromorphic multipliers of maps of divisor lines
 
 The preferred frames compute the multiplier on the punctured
-neighbourhood of every point. The zero map is included with infinite
+neighborhood of every point. The zero map is included with infinite
 order. No compactness is required.
 -/
 

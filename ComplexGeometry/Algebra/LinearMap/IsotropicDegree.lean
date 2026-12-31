@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Algebra.LinearMap.IntegralLattice
 
 /-!
-# A vector of pairing one with a fibre class
+# A vector of pairing one with a fiber class
 -/
 
 public section

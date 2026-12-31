@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.DirectImage.RankOne.NormalizedImage
 public import ComplexGeometry.Fibration.VerticalDivisor.UniqueDirectImage
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FibreRatioUnique
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 
 /-!
 # Uniqueness of normalized vertical decompositions of a line
@@ -33,11 +33,11 @@ variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {A : LineCocycle ℂ B ι} {K : LineCocycle E M κ}
   {ν : Type*} {L : LineCocycle E M ν} {u : L.sections}
   (φ : ((A.pullback hp).tensor L).Iso K)
-  {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp u b (q b))
+  {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp u b (q b))
   (hq : ∀ b, q b < 1)
   {μ σ : Type*} {C : LineCocycle ℂ B μ} {N : LineCocycle E M σ} {v : N.sections}
   (ψ : ((C.pullback hp).tensor N).Iso K)
-  {r : B → ℚ} (g : ∀ b, HasFibreRatioAt hp v b (r b)) (hr : ∀ b, r b < 1)
+  {r : B → ℚ} (g : ∀ b, HasFiberRatioAt hp v b (r b)) (hr : ∀ b, r b < 1)
 
 include e ho hs hpr hconn φ h hq ψ g hr
 

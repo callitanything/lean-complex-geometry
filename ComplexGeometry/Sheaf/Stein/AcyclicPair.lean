@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Stein.CousinRestriction
-public import ComplexGeometry.Sheaf.DirectImage.Vanishing.FibreExactness
+public import ComplexGeometry.Sheaf.DirectImage.Vanishing.FiberExactness
 
 /-!
-# Fibre neighbourhoods covered by two acyclic opens
+# Fiber neighborhoods covered by two acyclic opens
 -/
 
 @[expose] public noncomputable section

@@ -16,7 +16,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F]
@@ -64,6 +64,6 @@ theorem affine_analytic [CompleteSpace F] {z : ℂ} {f : RiemannSphere → F}
   simpa [comp_def] using (analyticAt_symm_chart_iff (↑z : RiemannSphere)
     (mem_chart_source ℂ (↑z : RiemannSphere))).mpr hf
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

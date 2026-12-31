@@ -33,7 +33,7 @@ variable {E : Type*} {X : Type}
 include hsurj hc hb₁ hb₂
 
 /-- Every rational section on the regular open set has a unique realization
-on the total space, characterized by its restrictions to all these fibres.
+on the total space, characterized by its restrictions to all these fibers.
 The assignment is linear over the rationals. -/
 theorem existsUnique_rationalLift_sphere :
     ∃! L : rationalFirstSections (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
@@ -43,7 +43,7 @@ theorem existsUnique_rationalLift_sphere :
       letI := ChartedSpace.secondCountable_of_sigmaCompact E X
       let c := rationalValues hp (⟨Sᶜ, hs.isClosed.isOpen_compl⟩ : Opens RiemannSphere) γ
       ∀ (b : RiemannSphere) (hb : b ∉ S),
-        let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+        let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
         letI := A.chartedSpace
         letI : CompactSpace ↥(p ⁻¹' {b}) :=
           isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
@@ -61,7 +61,7 @@ theorem existsUnique_rationalLift_sphere :
   · intro γ
     dsimp only
     intro b hb
-    let C := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+    let C := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
     let : ChartedSpace F ↥(p ⁻¹' {b}) := C.chartedSpace
     have hv := hA.1 γ b hb
     rw [← holomorphicFirstValue_edge hp C.contMDiff_val (fun z ↦ z.property)]
@@ -75,7 +75,7 @@ theorem existsUnique_rationalLift_sphere :
       intro γ
       dsimp only
       intro b hb
-      let C := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+      let C := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
       let : ChartedSpace F ↥(p ⁻¹' {b}) := C.chartedSpace
       change holomorphicFirstValue hp C.contMDiff_val (fun z ↦ z.property)
         (holomorphicFirstEdge hp (Q γ)) = _

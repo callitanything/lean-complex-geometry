@@ -37,11 +37,11 @@ theorem first_canonical_power_zero_or_excess {m : ℕ} (hm : 2 ≤ m) :
       ∃ J : LineCocycle E X X, finrank ℂ (J.homLine (canonicalLine E X)).sections <
       finrank ℂ (J.cohomology 2) := by
   obtain ⟨b⟩ : Nonempty C := inferInstance
-  have hf := canonical_intersection_fibre_pos_of_nef_of_bot ha h hk hp hs b
+  have hf := canonical_intersection_fiber_pos_of_nef_of_bot ha h hk hp hs b
   let K := canonicalLine E X
   let J := K.power m
   have hu : finrank ℂ (J.homLine K).sections = 0 := by
-    apply (isNefOnCurves_fibre hp hs b d).finrank_zero_of_neg
+    apply (isNefOnCurves_fiber hp hs b d).finrank_zero_of_neg
     rw [intersectionNumber_homLine_right,show J = K.power m from rfl,
       intersectionNumber_power_right,intersectionNumber_comm d _ K]
     exact sub_neg.mpr (by simpa only [one_mul] using

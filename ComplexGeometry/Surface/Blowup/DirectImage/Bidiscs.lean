@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Blowup.Chart.Overlap
 public import ComplexGeometry.Sheaf.Stein.CoordinateBidisc
 
 /-!
-# Pairs of coordinate bidiscs in any neighbourhood of the exceptional fibre
+# Pairs of coordinate bidiscs in any neighborhood of the exceptional fiber
 -/
 
 @[expose] public noncomputable section
@@ -31,8 +31,8 @@ theorem exceptional_subset_bidiscPair (hr : 0 < r) (hR : 1 < R) :
       coordinateBidisc (coord e a true) r R : Opens (PointBlowup e a)) := by
   intro p hp
   change p.base = a at hp
-  have hx : p.base ∈ (centredChart e a).source := by rw [hp]; exact mem_centredChart_source e a
-  have hz : centredChart e a p.base = 0 := by rw [hp,centredChart_self]
+  have hx : p.base ∈ (centeredChart e a).source := by rw [hp]; exact mem_centeredChart_source e a
+  have hz : centeredChart e a p.base = 0 := by rw [hp,centeredChart_self]
   have hd (q : RiemannSphere) : ∃ c, q ∈ (angle c).source ∧ ‖angle c q‖ < R := by
     induction q using OnePoint.rec with
     | infty =>
@@ -52,7 +52,7 @@ theorem exceptional_subset_bidiscPair (hr : 0 < r) (hR : 1 < R) :
   obtain ⟨c,hc,hz'⟩ := hd p.direction
   have hm : p ∈ coordinateBidisc (coord e a c) r R := by
     refine ⟨⟨hx,hc⟩,mem_bidisc.mpr ⟨?_,hz'⟩⟩
-    change ‖axis c (centredChart e a p.base)‖ < r
+    change ‖axis c (centeredChart e a p.base)‖ < r
     rw [hz]
     cases c <;> simpa [axis] using hr
   cases c
@@ -68,10 +68,10 @@ theorem exists_bidiscPair {W : Opens (PointBlowup e a)}
   have hz (c) : ({0} : Set ℂ) ×ˢ closedBall (0 : ℂ) R ⊆ T c := by
     rintro ⟨x,z⟩ ⟨hx,_⟩
     have ht : (x,z) ∈ (coord e a c).target := by
-      change model c (x,z) ∈ (centredChart e a).target
+      change model c (x,z) ∈ (centeredChart e a).target
       rw [(model_eq_zero c _).mpr hx]
-      exact zero_mem_centredChart_target e a
-    exact ⟨ht,hW ((coord_symm_eq_centre e a c ht).mpr hx)⟩
+      exact zero_mem_centeredChart_target e a
+    exact ⟨ht,hW ((coord_symm_eq_center e a c ht).mpr hx)⟩
   obtain ⟨U,V,hU,_,hu,hv,h⟩ := generalized_tube_lemma isCompact_singleton
     (isCompact_closedBall (0 : ℂ) R) ((ho false).inter (ho true)) (subset_inter (hz false) (hz true))
   obtain ⟨r,hr,hu'⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds (hu (mem_singleton (0 : ℂ))))

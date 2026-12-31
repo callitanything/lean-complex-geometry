@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Curve.Branch.BranchDirections
 
 /-!
-# Fibres of a normalization with equal-value extension on a surface
+# Fibers of a normalization with equal-value extension on a surface
 -/
 
 @[expose] public noncomputable section
@@ -29,7 +29,7 @@ variable (h : IsCurveNormalization E S i) (d : finrank ℂ E = 2)
 include d he
 
 omit [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X] in
-theorem fibre_eq_pair_of_ne {b c : B} (hc : i b = i c) (hn : b ≠ c) :
+theorem fiber_eq_pair_of_ne {b c : B} (hc : i b = i c) (hn : b ≠ c) :
     i ⁻¹' {i b} = {b,c} := by
   have hl := (he (i b)).card_le h.holomorphic
   rw [Nat.card_coe_set_eq,d] at hl
@@ -55,14 +55,14 @@ theorem existsUnique_partner {b : B} (hn : ¬ IsHolomorphicSliceAt ℂ ℂ E S (
   obtain ⟨c,hc,hcb⟩ := hn
   refine ⟨c,⟨hc,hcb⟩,fun a ha ↦ ?_⟩
   have hmem : a ∈ i ⁻¹' {i b} := ha.1
-  rw [h.fibre_eq_pair_of_ne d he hc.symm hcb.symm] at hmem
+  rw [h.fiber_eq_pair_of_ne d he hc.symm hcb.symm] at hmem
   exact (mem_insert_iff.mp hmem).resolve_left ha.2
 
 theorem exists_pair_of_singular (hx : x ∈ S) (hn : ¬ IsHolomorphicSliceAt ℂ ℂ E S x) :
     ∃ b c, b ≠ c ∧ i ⁻¹' {x} = {b,c} := by
   obtain ⟨b,rfl⟩ := h.exists_point hx
   obtain ⟨c,⟨hc,hcb⟩,_⟩ := h.existsUnique_partner d he hn
-  exact ⟨b,c,hcb.symm,h.fibre_eq_pair_of_ne d he hc.symm hcb.symm⟩
+  exact ⟨b,c,hcb.symm,h.fiber_eq_pair_of_ne d he hc.symm hcb.symm⟩
 
 end IsCurveNormalization
 

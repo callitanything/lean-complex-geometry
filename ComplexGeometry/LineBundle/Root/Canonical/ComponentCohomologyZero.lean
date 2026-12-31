@@ -37,7 +37,7 @@ theorem componentTwistedCohomology_zero (x : (L.pullback (isLocalDiffeomorph_com
   change moduleCohomologyZero _ (moduleCohomologyMap 0
     ((componentTwistedDirectImageIso a L).hom ≫ biproduct.π _ i)
       (finiteDirectImageEquiv (isLocalDiffeomorph_componentBase a).contMDiff
-        (isProperMap_componentBase a).isClosedMap (finite_fibre_componentBase a)
+        (isProperMap_componentBase a).isClosedMap (finite_fiber_componentBase a)
         (L.pullback (isLocalDiffeomorph_componentBase a).contMDiff).moduleSheaf 0 x)) = _
   rw [moduleCohomologyZero_naturality, finiteDirectImageEquiv_zero]
   unfold componentTwistedDirectImageIso

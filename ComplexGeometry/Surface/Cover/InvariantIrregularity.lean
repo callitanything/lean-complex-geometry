@@ -32,12 +32,12 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
   (h : IsSurfaceOfGeneralType E X)
 
 include hp hs hc hd hg hr h in
-/-- One invariant class on one fibre of any connected finite unramified cover
+/-- One invariant class on one fiber of any connected finite unramified cover
 with a submersion to a curve of positive genus suffices for this reduction. -/
 theorem IsSurfaceOfGeneralType.model_of_cover_invariant
     (a : ↥(⊤ : Opens B))
     (α : RationalCohomology ↥(p ⁻¹' {a.val}) 1)
-    (hf : α ∈ invariantFibreClasses (⟨p,hp.continuous⟩ : C(Y,B)) a 1) (hn : α ≠ 0) :
+    (hf : α ∈ invariantFiberClasses (⟨p,hp.continuous⟩ : C(Y,B)) a 1) (hn : α ≠ 0) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     eulerChar X ≤ 0 → ∃ (M : MinimalModel E Y), IsSurfaceOfGeneralType E M.Space ∧
       2 ≤ finrank ℂ (holomorphicCohomology E M.Space 1) ∧

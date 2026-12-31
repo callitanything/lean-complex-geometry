@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Normalization.Branch.BranchSum
 
 /-!
-# The branch multiplicity away from and above exceptional centres
+# The branch multiplicity away from and above exceptional centers
 -/
 
 @[expose] public noncomputable section

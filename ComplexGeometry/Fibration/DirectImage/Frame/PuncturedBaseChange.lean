@@ -5,7 +5,7 @@ public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
-# The power base change away from the central fibre
+# The power base change away from the central fiber
 -/
 
 public section

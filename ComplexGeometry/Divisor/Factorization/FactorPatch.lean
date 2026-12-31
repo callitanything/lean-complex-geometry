@@ -7,7 +7,7 @@ import ComplexGeometry.AnalyticSet.Equation.LocalFactorization
 /-!
 # One patch of a simultaneous factorization
 
-The weights are determined at a centre on the zero set of the scalar
+The weights are determined at a center on the zero set of the scalar
 function. The section is read in a fixed frame throughout the patch.
 -/
 
@@ -21,7 +21,7 @@ namespace ComplexGeometry.LineCocycle
 variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] {L : LineCocycle E M ι}
 
-/-- One holomorphic presentation and transverse arcs near its centre. -/
+/-- One holomorphic presentation and transverse arcs near its center. -/
 structure FactorPatch (T : M → ℂ) (s : L.sections) where
   center : M
   zero : T center = 0

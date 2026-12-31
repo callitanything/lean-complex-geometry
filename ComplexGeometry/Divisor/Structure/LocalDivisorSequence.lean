@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Divisor.Equation.LocalContraction
 public import ComplexGeometry.Sheaf.Module.Frame.FrameScalar
 public import ComplexGeometry.Divisor.Restriction.DivisorTraceSequence
-public import ComplexGeometry.Sheaf.Fibre.Structure.ExactLocalEquation
+public import ComplexGeometry.Sheaf.Fiber.Structure.ExactLocalEquation
 
 /-!
 # The exact divisor sequence in a trivialization along the support

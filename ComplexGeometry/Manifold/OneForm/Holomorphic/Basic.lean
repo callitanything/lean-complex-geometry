@@ -49,7 +49,7 @@ theorem chartCovector_eq_zero_iff (α : X → E →L[ℂ] ℂ) (ha : x ∈ (char
 
 variable (E X) in
 /-- Global holomorphic one-forms. Regularity is tested in a fixed frame
-near each centre. No closedness condition is imposed. -/
+near each center. No closedness condition is imposed. -/
 def holomorphicOneForms : Submodule ℂ (X → E →L[ℂ] ℂ) where
   carrier := {α | ∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E →L[ℂ] ℂ) ∞ (chartCovector α x) x}
   zero_mem' := by

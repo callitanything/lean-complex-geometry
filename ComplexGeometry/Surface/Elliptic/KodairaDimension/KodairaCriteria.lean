@@ -23,7 +23,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
 
   (hs : Surjective p)
@@ -34,7 +34,7 @@ include hc hg hm
 is equivalent to torsion of the canonical line. -/
 theorem kodairaDimension_eq_zero_iff_elliptic :
     kodairaDimension E X = 0 ↔ (canonicalLine E X).IsTorsion := by
-  have hs' : Surjective p := surjective_of_nonempty_regularFibre hp hp.continuous.isProperMap hd hc.nonempty
+  have hs' : Surjective p := surjective_of_nonempty_regularFiber hp hp.continuous.isProperMap hd hc.nonempty
   rw [isTorsion_canonicalLine_iff]
   constructor
   · intro h

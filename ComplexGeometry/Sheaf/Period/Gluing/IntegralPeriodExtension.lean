@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriodRestriction
 public import ComplexGeometry.Sheaf.Module.Rank.FrameDense
 
 /-!
-# Extending a constant relation between integral periods across the missing fibres
+# Extending a constant relation between integral periods across the missing fibers
 -/
 
 public section

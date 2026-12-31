@@ -33,7 +33,7 @@ theorem epi_pullbackUnit (he : Topology.IsClosedEmbedding i)
     Epi (K.pullbackUnit hi) := by
   apply Oka.Transfer.epi_of_lifts
   intro U s x hx
-  change (K.pullback hi).sectionsOn (fibreTube hi.continuous U) at s
+  change (K.pullback hi).sectionsOn (fiberTube hi.continuous U) at s
   rcases em (x ∈ range i) with ⟨b,rfl⟩|hn
   · obtain ⟨V,h,hxV,t,ht⟩ := K.exists_extension_pullbackOn hi he.isEmbedding (hd b) hx s
     refine ⟨V,h,hxV,t,?_⟩

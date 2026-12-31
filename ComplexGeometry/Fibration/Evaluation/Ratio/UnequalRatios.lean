@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.ProportionalFibre
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
 
 /-!
-# A fibre where the component ratios disagree
+# A fiber where the component ratios disagree
 
 The witnesses lie on a common tube, and one realizes the minimum.
 -/
@@ -23,15 +23,15 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {b : B} {q : ℚ}
 
 omit [IsManifold 𝓘(ℂ) ∞ B] in
-theorem HasFibreRatioAt.exists_unequal_ratios
-    (h : HasFibreRatioAt hp u b q) (hn : ¬ HasProportionalFibreAt hp u b q) :
+theorem HasFiberRatioAt.exists_unequal_ratios
+    (h : HasFiberRatioAt hp u b q) (hn : ¬ HasProportionalFiberAt hp u b q) :
   ∃ (U : Opens B), b ∈ U ∧ (U : Set B) ⊆ (chartAt ℂ b).source ∧
     ∃ (t : HolomorphicFunction ℂ U), (∀ z : U, t z = curveParameter b z.val) ∧
       ∃ (J : Type) (_ : Fintype J) (_ : Nonempty J) (κ : J → Type)
-        (A : ∀ j, LineCocycle E (fibreTube hp.continuous U) (κ j))
+        (A : ∀ j, LineCocycle E (fiberTube hp.continuous U) (κ j))
         (s : ∀ j, (A j).sections) (m a : J → ℕ),
         Presents A s m (scalarSection (holomorphicPullback (contMDiff_tubeProjection hp U) t)) ∧
-        Presents A s a (L.toOpen (fibreTube hp.continuous U) u) ∧
+        Presents A s a (L.toOpen (fiberTube hp.continuous U) u) ∧
         HasTransverseArcs A s ∧ (∀ j, 0 < m j) ∧
         ∃ i j, i ≠ j ∧ (a i : ℚ) / m i = q ∧ q < (a j : ℚ) / m j := by
   classical

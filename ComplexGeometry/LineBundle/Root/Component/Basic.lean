@@ -92,11 +92,11 @@ theorem surjective_componentBase : Surjective (componentBase a) := by
   let : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
   exact componentProjection_surjective isCoveringMap_base a
 
-theorem card_fibre_componentBase (y : M) :
+theorem card_fiber_componentBase (y : M) :
     Nat.card {x : component a // componentBase a x = y} = Nat.card (componentGroup a) := by
   let := ChartedSpace.locallyPathConnectedSpace E M
   let : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
-  exact componentProjection_card_fibre base_smul (fun x y h ↦ existsUnique_smul h)
+  exact componentProjection_card_fiber base_smul (fun x y h ↦ existsUnique_smul h)
     isCoveringMap_base a y
 
 theorem isCoveringMap_componentBase : IsCoveringMap (componentBase a) := by

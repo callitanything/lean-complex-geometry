@@ -25,7 +25,7 @@ variable (d : ℕ) {H : ℕ → ModuleCat.{0} ℚ}
   (push : ∀ p : ℕ, H (p + 2 * d) →ₗ[ℚ] singularCohomology ℚ X p)
   (ch : ∀ t : ℕ, H (2 * t)) (b : ∀ k : ℕ, singularCohomology ℚ X (2 * k))
 
-/-- Fibre integration of a character of weight d + j. -/
+/-- Fiber integration of a character of weight d + j. -/
 def characterAfterIntegration (j : ℕ) : singularCohomology ℚ X (2 * j) :=
   push (2 * j)
     ((eqToIso (by congr 1; omega) : H (2 * (d + j)) ≅ H (2 * j + 2 * d)).hom (ch (d + j)))
@@ -46,7 +46,7 @@ private theorem even_weight_term {p t k i j : ℕ} (hp : p = 2 * i) (ht : t = d 
     (singularCohomologyCup ℚ X (2 * i) (2 * j) (characterAfterIntegration d push ch i)
       (b j))).symm
 
-/-- The fibre integration and the second factor retain their order in every summand. -/
+/-- The fiber integration and the second factor retain their order in every summand. -/
 theorem even_base_convolution :
     (∑ k : Fin (2 * d / 2 + 1),
       (eqToIso (by congr 1; omega) :

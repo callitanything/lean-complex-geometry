@@ -52,7 +52,7 @@ theorem epi_boundary : Epi (boundary hp) := by
 
 theorem lift {V : Opens Y} {y : Y} (hy : y ∈ V) (r : Sec (holomorphicFirstDirectImage hp) V) :
     ∃ (U : Opens Y) (i : U ≤ V), y ∈ U ∧
-      ∃ t : Sec (quotient E X) (fibreTube hp.continuous U),
+      ∃ t : Sec (quotient E X) (fiberTube hp.continuous U),
         action (boundary hp) U t = rst (holomorphicFirstDirectImage hp) i r :=
   epi_lifts (boundary hp) (epi_boundary hp) V r y hy
 

@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Contraction.Outside
-public import ComplexGeometry.Manifold.Modification.FiniteCentreCanonical
+public import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
 
 /-!
-# Contraction and blow-up as modifications with finite centre
+# Contraction and blow-up as modifications with finite center
 -/
 
 @[expose] public noncomputable section
@@ -36,9 +36,9 @@ namespace Contraction
 variable (D : Contraction e i)
 
 theorem isModificationOffFinite : IsModificationOffFinite E D.project :=
-  ⟨D.holomorphic,D.proper,D.surjective,{D.centre},D.rep,finite_singleton _,
+  ⟨D.holomorphic,D.proper,D.surjective,{D.center},D.rep,finite_singleton _,
    D.isLocalDiffeomorphOn_rep,fun y _ ↦ D.project_rep y,
-   fun _ h ↦ D.rep_project (mt D.project_eq_centre.mpr h),D.dense_image_rep⟩
+   fun _ h ↦ D.rep_project (mt D.project_eq_center.mpr h),D.dense_image_rep⟩
 
 variable [FiniteDimensional ℂ E]
 

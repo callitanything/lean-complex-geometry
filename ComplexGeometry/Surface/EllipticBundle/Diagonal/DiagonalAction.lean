@@ -9,7 +9,7 @@ public import Mathlib.Topology.Covering.Quotient
 
 A nonidentity power with a trivial displacement on the first coordinate
 modulo the projected lattice would have a fixed point on the torus.
-This determines the fibre relation on every vertical line.
+This determines the fiber relation on every vertical line.
 -/
 
 public section

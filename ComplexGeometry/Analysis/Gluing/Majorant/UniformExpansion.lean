@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Analytic.ChangeOrigin
 public import Mathlib.Analysis.Complex.Basic
 
 /-!
-# Uniform bounds after moving the centre of expansion
+# Uniform bounds after moving the center of expansion
 
 The sum over all choices of the variables used for the translation
 majorizes each translated coefficient on a smaller ball.

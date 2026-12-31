@@ -6,11 +6,11 @@ public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
 
 /-!
-# Multiplicity along a whole fibre
+# Multiplicity along a whole fiber
 
 A local witness consists of a power of the pulled back curve
-parameter times a section supported over the centre and having no
-further whole fibre factor.
+parameter times a section supported over the center and having no
+further whole fiber factor.
 -/
 
 @[expose] public noncomputable section
@@ -33,17 +33,17 @@ theorem dense_parameter_on_tube (ho : IsOpenMap p) {U : Opens B}
     {b : U} {t : HolomorphicFunction ℂ U} (ht : IsSingleParameter t b) :
     Dense {x | holomorphicPullback (contMDiff_tubeProjection hp U) t x ≠ 0} := by
   have hq : IsOpenMap (tubeProjection hp.continuous U) := by
-    exact (ho.comp (fibreTube hp.continuous U).isOpen.isOpenMap_subtypeVal).subtype_mk _
+    exact (ho.comp (fiberTube hp.continuous U).isOpen.isOpenMap_subtypeVal).subtype_mk _
   exact ht.dense.preimage hq
 
-/-- Order along the entire fibre, computed on some neighbourhood of the centre. -/
+/-- Order along the entire fiber, computed on some neighborhood of the center. -/
 def HasVerticalOrderAt (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p) (u : L.sections)
     (b : B) (r : ℕ) : Prop :=
   ∃ (U : Opens B) (hb : b ∈ U), (U : Set B) ⊆ (chartAt ℂ b).source ∧
     ∃ (t : HolomorphicFunction ℂ U), IsSingleParameter t ⟨b, hb⟩ ∧
       (∀ z : U, t z = curveParameter b z.val) ∧
-      ∃ w : L.sectionsOn (fibreTube hp.continuous U),
-        L.toOpen (fibreTube hp.continuous U) u =
+      ∃ w : L.sectionsOn (fiberTube hp.continuous U),
+        L.toOpen (fiberTube hp.continuous U) u =
           (holomorphicPullback (contMDiff_tubeProjection hp U) t ^ r) • w ∧
         IsResidual (holomorphicPullback (contMDiff_tubeProjection hp U) t) w
 
@@ -53,8 +53,8 @@ theorem HasVerticalOrderAt.exists_on (h : HasVerticalOrderAt hp u b r)
     ∃ (U : Opens B) (hb : b ∈ U), U ≤ W ∧
       ∃ (t : HolomorphicFunction ℂ U), IsSingleParameter t ⟨b, hb⟩ ∧
         (∀ z : U, t z = curveParameter b z.val) ∧
-        ∃ w : L.sectionsOn (fibreTube hp.continuous U),
-          L.toOpen (fibreTube hp.continuous U) u =
+        ∃ w : L.sectionsOn (fiberTube hp.continuous U),
+          L.toOpen (fiberTube hp.continuous U) u =
             (holomorphicPullback (contMDiff_tubeProjection hp U) t ^ r) • w ∧
           IsResidual (holomorphicPullback (contMDiff_tubeProjection hp U) t) w := by
   obtain ⟨U, hbU, hchart, t, ht, htval, w, hw, hres⟩ := h
@@ -65,8 +65,8 @@ theorem HasVerticalOrderAt.exists_on (h : HasVerticalOrderAt hp u b r)
   obtain ⟨t', ht', htval'⟩ := exists_singleParameter_on hbV (by
     intro x hx
     exact hchart (hVU hx))
-  let A := fibreTube hp.continuous U
-  let C := fibreTube hp.continuous V
+  let A := fiberTube hp.continuous U
+  let C := fiberTube hp.continuous V
   have i : C ≤ A := fun x hx ↦ hVU hx
   have he : holomorphicPullback (contMDiff_tubeProjection hp V) t' =
       holomorphicPullback (contMDiff_inclusion i)

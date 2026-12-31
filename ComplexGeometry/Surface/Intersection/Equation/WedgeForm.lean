@@ -20,10 +20,10 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
 variable {k : Basis (Fin 2) ℂ E} {x : M} {m : ℕ} {f : M → ℂ}
 
-/-- In local coordinates centred at the point the two minors of the differential
+/-- In local coordinates centered at the point the two minors of the differential
 against the coordinate differentials generate the pair consisting of a
 one-variable germ of order `m` and the second coordinate. The triangular
-change of generators is continuous and invertible at the centre. -/
+change of generators is continuous and invertible at the center. -/
 def HasWedgeForm (k : Basis (Fin 2) ℂ E) (f : M → ℂ) (x : M) (m : ℕ) : Prop :=
   ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x ∧
   ∃ (z w : M → ℂ) (g : ℂ → ℂ) (A B C : M → ℂ),

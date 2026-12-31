@@ -48,7 +48,7 @@ theorem IsAnalyticSubset.image_of_properOn (h : IsAnalyticSubset E S)
   let := V.isOpen.locallyCompactSpace
   have hv : IsSigmaCompact (V : Set N) := isSigmaCompact_iff_sigmaCompactSpace.mpr inferInstance
   let D : Opens M := ⟨_, V.isOpen.preimage hf.continuous⟩
-  obtain ⟨U,i,hU,hu⟩ := exists_secondCountable_neighbourhood E
+  obtain ⟨U,i,hU,hu⟩ := exists_secondCountable_neighborhood E
     (isSigmaCompact_inter_preimage hp hv).isLindelof (U := D) inter_subset_right
   have hi : MapsTo f U V := i
   let g : U → V := hi.restrict f U V

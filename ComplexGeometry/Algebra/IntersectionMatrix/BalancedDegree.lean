@@ -15,7 +15,7 @@ variable {V : Type*} [Fintype V] (G : SimpleGraph V) (w : V → ℕ)
   (hbal : ∀ v, 2 * w v = ∑ u, if G.Adj v u then w u else 0)
 
 include hbal in
-theorem balance_sum_neighbours (v : V) :
+theorem balance_sum_neighbors (v : V) :
     2 * w v = ∑ u ∈ G.neighborFinset v, w u := by
   classical
   rw [hbal v, ← Finset.sum_filter]
@@ -27,14 +27,14 @@ include hbal in
 /-- Every vertex of a positive balanced graph has degree at most four. -/
 theorem degree_le_four (hpos : ∀ v, 0 < w v) (v : V) : G.degree v ≤ 4 := by
   classical
-  have hs := balance_sum_neighbours G w hbal v
+  have hs := balance_sum_neighbors G w hbal v
   have hl : G.degree v * w v ≤ 2 * (∑ u ∈ G.neighborFinset v, w u) := by
     calc
       _ = ∑ _ ∈ G.neighborFinset v, w v := by simp [Finset.sum_const]
       _ ≤ ∑ u ∈ G.neighborFinset v, 2 * w u := by
         apply Finset.sum_le_sum
         intro u hu
-        exact neighbour_weight_le_twice G w hbal ((G.mem_neighborFinset v u).mp hu).symm
+        exact neighbor_weight_le_twice G w hbal ((G.mem_neighborFinset v u).mp hu).symm
       _ = _ := by rw [Finset.mul_sum]
   apply Nat.le_of_mul_le_mul_right _ (hpos v)
   calc
@@ -48,27 +48,27 @@ theorem max_weight_degree_bounds (hpos : ∀ v, 0 < w v) (v : V)
   classical
   refine ⟨?_, degree_le_four G w hbal hpos v⟩
   apply Nat.le_of_mul_le_mul_right _ (hpos v)
-  rw [balance_sum_neighbours G w hbal v]
+  rw [balance_sum_neighbors G w hbal v]
   calc
     _ ≤ ∑ _ ∈ G.neighborFinset v, w v := Finset.sum_le_sum (fun u _ ↦ hmax u)
     _ = _ := by simp [Finset.sum_const]
 
 include hbal in
-/-- A vertex of degree four is twice as heavy as each neighbour, and its neighbours are leaves. -/
-theorem degree_four_neighbours_are_leaves (hpos : ∀ v, 0 < w v) (v : V)
+/-- A vertex of degree four is twice as heavy as each neighbor, and its neighbors are leaves. -/
+theorem degree_four_neighbors_are_leaves (hpos : ∀ v, 0 < w v) (v : V)
     (hdegree : G.degree v = 4) {u : V} (hu : G.Adj v u) :
     w v = 2 * w u ∧ ∀ t, G.Adj u t → t = v := by
   classical
-  have hs := balance_sum_neighbours G w hbal v
+  have hs := balance_sum_neighbors G w hbal v
   have hle (t : V) (ht : t ∈ G.neighborFinset v) : w v ≤ 2 * w t :=
-    neighbour_weight_le_twice G w hbal ((G.mem_neighborFinset v t).mp ht).symm
+    neighbor_weight_le_twice G w hbal ((G.mem_neighborFinset v t).mp ht).symm
   have heq : (∑ _ ∈ G.neighborFinset v, w v) =
       ∑ t ∈ G.neighborFinset v, 2 * w t := by
     rw [← Finset.mul_sum, ← hs]
     simp [Finset.sum_const, hdegree, ← Nat.mul_assoc]
   have he : w v = 2 * w u :=
     (Finset.sum_eq_sum_iff_of_le hle).mp heq u ((G.mem_neighborFinset v u).mpr hu)
-  exact ⟨he, (twice_eq_neighbour_iff_leaf G w hbal hpos hu.symm).mp he.symm⟩
+  exact ⟨he, (twice_eq_neighbor_iff_leaf G w hbal hpos hu.symm).mp he.symm⟩
 
 include hbal in
 /-- A connected positive balanced graph with a vertex of degree four is a star. -/
@@ -82,6 +82,6 @@ theorem degree_four_graph_is_star (hpos : ∀ v, 0 < w v) (hc : G.Connected)
   | tail hpath hedge ih =>
     rcases ih with h | h
     · exact .inr (h ▸ hedge)
-    · exact .inl ((degree_four_neighbours_are_leaves G w hbal hpos v hdegree h).2 _ hedge)
+    · exact .inl ((degree_four_neighbors_are_leaves G w hbal hpos v hdegree h).2 _ hedge)
 
 end ComplexGeometry.IntersectionMatrix

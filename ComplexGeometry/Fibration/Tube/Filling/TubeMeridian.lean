@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Filling.FibreMeridian
+public import ComplexGeometry.Fibration.Tube.Filling.FiberMeridian
 public import ComplexGeometry.AnalyticSet.Component.IrreducibleOpen
 public import ComplexGeometry.Fibration.Plane.PlaneTube
 
 /-!
-# A meridian of an irreducible central fibre in a disc tube
+# A meridian of an irreducible central fiber in a disc tube
 -/
 
 public section
@@ -31,23 +31,23 @@ theorem exists_tubeMeridian_ker_of_irreducible
     let V := Opens.comap (ContinuousMap.subtypeVal (U : Set B)) W
     let q := tubeProjection hp.continuous U
     let hq := continuous_tubeProjection hp.continuous U
-    ∃ u ∈ componentMeridians E (q ⁻¹' {b}) (fibreTube hq V) (q ⁻¹' {b}),
+    ∃ u ∈ componentMeridians E (q ⁻¹' {b}) (fiberTube hq V) (q ⁻¹' {b}),
       LinearMap.ker (RationalHomology.map
-        (⟨Subtype.val, continuous_subtypeVal⟩ : C(fibreTube hq V, fibreTube hp.continuous U)) 1) =
-        Submodule.span ℚ {IntegralHomology.toRational (fibreTube hq V) 1 u} ∧
-      RationalHomology.map ((⟨q, hq⟩ : C(fibreTube hp.continuous U, ↥U)).restrictPreimage V) 1
-        (IntegralHomology.toRational (fibreTube hq V) 1 u) ≠ 0 := by
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(fiberTube hq V, fiberTube hp.continuous U)) 1) =
+        Submodule.span ℚ {IntegralHomology.toRational (fiberTube hq V) 1 u} ∧
+      RationalHomology.map ((⟨q, hq⟩ : C(fiberTube hp.continuous U, ↥U)).restrictPreimage V) 1
+        (IntegralHomology.toRational (fiberTube hq V) 1 u) ≠ 0 := by
   let : ConnectedSpace U := e.connectedSpace_iff.mpr inferInstance
   let : ParacompactSpace U := e.paracompactSpace_iff.mpr inferInstance
   let : ContractibleSpace U := e.contractibleSpace_iff.mpr inferInstance
   have hU : IsConnected (U : Set B) := isConnected_iff_connectedSpace.mpr inferInstance
   have hf (y : B) (hy : y ∈ U) : IsConnected (p ⁻¹' {y}) := ⟨hs y, hc y hy⟩
-  let : ConnectedSpace (fibreTube hp.continuous U) :=
+  let : ConnectedSpace (fiberTube hp.continuous U) :=
     isConnected_iff_connectedSpace.mp (isConnected_preimage_of_closedMap hpr.isClosedMap hU hf)
   let V := Opens.comap (ContinuousMap.subtypeVal (U : Set B)) W
   let q := tubeProjection hp.continuous U
   have hq := contMDiff_tubeProjection hp U
-  have hbsub : p ⁻¹' {b.val} ⊆ fibreTube hp.continuous U := by
+  have hbsub : p ⁻¹' {b.val} ⊆ fiberTube hp.continuous U := by
     intro x hx
     change p x ∈ U
     have he : p x = b.val := hx
@@ -66,7 +66,7 @@ theorem exists_tubeMeridian_ker_of_irreducible
     simp only [y.property, true_and]
     exact ⟨fun h he ↦ h (congrArg Subtype.val he), fun h he ↦ h (Subtype.ext he)⟩
   let a' : V := ⟨⟨a.val, (hw a.val).mp a.property |>.1⟩, a.property⟩
-  exact exists_fibreMeridian_ker_of_irreducible hq
+  exact exists_fiberMeridian_ker_of_irreducible hq
     (isProperMap_tubeProjection hp.continuous hpr U)
     (surjective_tubeProjection hp.continuous hs U) b hv a' hirr
 

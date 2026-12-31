@@ -29,12 +29,12 @@ variable (D : Contraction e i)
 variable [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X]
 
 
-theorem contMDiffAt_rep {y : D.Space} (hy : y ≠ D.centre) :
+theorem contMDiffAt_rep {y : D.Space} (hy : y ≠ D.center) :
     ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ D.rep y := by
   rw [contMDiffAt_iff_source]
   let u := chartAt E (D.rep y)
   have hx : D.rep y ∉ range i := fun h ↦ hy ((D.project_rep y).symm.trans
-    (D.project_eq_centre.mpr h))
+    (D.project_eq_center.mpr h))
   have hu : u (D.rep y) ∈ u.target := u.map_source (mem_chart_source E _)
   have hv : u.symm (u (D.rep y)) ∉ range i := by
     rwa [u.left_inv (mem_chart_source E _)]
@@ -57,17 +57,17 @@ theorem isLocalDiffeomorphAt_project {x : X} (hx : x ∉ range i) :
   D.outsideDiffeomorph.symm.isLocalDiffeomorphAt _ _ _ hx
 
 theorem isLocalDiffeomorphOn_rep :
-    IsLocalDiffeomorphOn 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ D.rep {D.centre}ᶜ :=
+    IsLocalDiffeomorphOn 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ D.rep {D.center}ᶜ :=
   fun x ↦ D.outsideDiffeomorph.isLocalDiffeomorphAt _ _ _ x.property
 
 omit [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X] in
-theorem image_rep : D.rep '' {D.centre}ᶜ = (range i)ᶜ := by
+theorem image_rep : D.rep '' {D.center}ᶜ = (range i)ᶜ := by
   ext x
-  refine ⟨?_,fun h ↦ ⟨D.project x, mt D.project_eq_centre.mp h, D.rep_project h⟩⟩
+  refine ⟨?_,fun h ↦ ⟨D.project x, mt D.project_eq_center.mp h, D.rep_project h⟩⟩
   rintro ⟨y,hy,rfl⟩ h
-  exact hy ((D.project_rep y).symm.trans (D.project_eq_centre.mpr h))
+  exact hy ((D.project_rep y).symm.trans (D.project_eq_center.mpr h))
 
-theorem dense_image_rep : Dense (D.rep '' {D.centre}ᶜ) := by
+theorem dense_image_rep : Dense (D.rep '' {D.center}ᶜ) := by
   let := e.symm.toLinearEquiv.finiteDimensional
   rw [D.image_rep]
   have ht := (D.curve.isSmoothHypersurface (finrank_eq_two e)).isDefiningSection e.toLinearEquiv

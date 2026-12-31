@@ -7,7 +7,7 @@ public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
 /-!
 # Exchanging the first two point blow-downs
 
-Either the two candidate first steps have the same fibres, or both can be
+Either the two candidate first steps have the same fibers, or both can be
 followed by one further step with the same composite from the original
 surface. In the second case the common target is the contraction of the
 image of the other curve.

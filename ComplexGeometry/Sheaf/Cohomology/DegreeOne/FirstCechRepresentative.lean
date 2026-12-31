@@ -3,7 +3,7 @@ module
 public import ANNS.ChapterII.CechFirstGlobal
 
 /-!
-# Centred ordered Čech representatives of first sheaf cohomology
+# Centered ordered Čech representatives of first sheaf cohomology
 -/
 
 public section

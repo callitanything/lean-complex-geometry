@@ -32,7 +32,7 @@ theorem finrank_cohomology_of_genus_zero :
     finrank ℂ (holomorphicCohomology E X 1) = (1 - structureEulerChar E X).toNat ∧
     finrank ℂ (holomorphicCohomology E X 2) = (structureEulerChar E X - 1).toNat := by
   obtain ⟨_,_,_⟩ := f.base_properties
-  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFiber
   obtain ⟨R,_,h₁,h₂,hχ,_⟩ := exists_elliptic_firstImage_invariants
     f.holomorphic f.proper e c hd hc hg
   have hrr := R.riemannRoch
@@ -43,7 +43,7 @@ theorem finrank_cohomology_of_genus_zero :
 theorem plurigenus_one_of_genus_zero :
     plurigenus E X 1 = (structureEulerChar E X - 1).toNat := by
   obtain ⟨_,_,_⟩ := f.base_properties
-  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFiber
   exact (plurigenus_one_eq_finrank_second_of_elliptic f.holomorphic f.proper e c hd hc hg).trans
     (f.finrank_cohomology_of_genus_zero hb).2
 

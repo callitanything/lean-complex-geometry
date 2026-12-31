@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.DirectImage.SmoothTrivialPullback
 public import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
-# Detecting line bundles on a section and the fibres of a proper submersion
+# Detecting line bundles on a section and the fibers of a proper submersion
 -/
 
 public section
@@ -28,11 +28,11 @@ variable {E F ι : Type*} {M B : Type}
   {i : B → M} (hi : ContMDiff 𝓘(ℂ) 𝓘(ℂ, E) ∞ i) (hs : p ∘ i = id)
 
 include hpr hc hs in
-theorem isTrivial_of_section_and_fibres
-    (ht : ∀ b, L.IsTrivialOnRegularFibre e hp b (fun x _ ↦ hd x))
+theorem isTrivial_of_section_and_fibers
+    (ht : ∀ b, L.IsTrivialOnRegularFiber e hp b (fun x _ ↦ hd x))
     (hiL : (L.pullback hi).IsTrivial) :
     L.IsTrivial := by
-  obtain ⟨A, ⟨φ⟩⟩ := exists_iso_pullback_of_trivialOnFibres e hp hpr hd hc ht
+  obtain ⟨A, ⟨φ⟩⟩ := exists_iso_pullback_of_trivialOnFibers e hp hpr hd hc ht
   have hA : A.picardClass = 1 := by
     have h := congrArg (PicardGroup.pullback hi) φ.picardClass_eq
     rw [PicardGroup.pullback_picardClass hi L, (picardClass_eq_one_iff _).mpr hiL] at h

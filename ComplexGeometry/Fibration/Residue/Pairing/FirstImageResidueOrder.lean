@@ -37,7 +37,7 @@ namespace IsDefiningSection
 
 theorem exists_principalPartsTrace_ne_zero_iff (b : B) :
     (∃ (U : Opens B) (hb : b ∈ U)
-      (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)),
+      (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
         (show (canonicalLine ℂ B).sectionsOn U from
           (principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0) ↔
     ∃ x, (p ∘ j) x = b ∧
@@ -48,10 +48,10 @@ theorem exists_principalPartsTrace_ne_zero_iff (b : B) :
     (hpr.isClosedMap.comp he.isClosedMap) hf η
 
 /-- A local test using the full pullback of the base point on
-the horizontal curve, allowing nilpotents in this finite fibre. -/
+the horizontal curve, allowing nilpotents in this finite fiber. -/
 theorem exists_principalPartsTrace_ne_zero_iff_not_divisible (b : B) :
     (∃ (U : Opens B) (hb : b ∈ U)
-      (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)),
+      (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
         (show (canonicalLine ℂ B).sectionsOn U from
           (principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0) ↔
     ∃ x, (p ∘ j) x = b ∧

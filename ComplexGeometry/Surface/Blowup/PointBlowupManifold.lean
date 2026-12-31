@@ -42,10 +42,10 @@ theorem contMDiff_blowdown : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ (blowdown e
   exact (contMDiffAt_base_patch e a (j := patchIndex e a p)
     ((chartAt E p).map_source (mem_chart_source E p))).contMDiffWithinAt
 
-theorem contMDiffAt_direction_on {p : PointBlowup e a} (hp : p.base ∈ (centredChart e a).source) :
+theorem contMDiffAt_direction_on {p : PointBlowup e a} (hp : p.base ∈ (centeredChart e a).source) :
     ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ) ∞ PointReplacement.direction p := by
   rw [contMDiffAt_iff_source]
-  have hh : ((chartAt E p).symm (chartAt E p p)).base ∈ (centredChart e a).source := by
+  have hh : ((chartAt E p).symm (chartAt E p p)).base ∈ (centeredChart e a).source := by
     rwa [(chartAt E p).left_inv (mem_chart_source E p)]
   exact (contMDiffAt_direction_patch e a (j := patchIndex e a p)
     ((chartAt E p).map_source (mem_chart_source E p)) hh).contMDiffWithinAt
@@ -56,14 +56,14 @@ variable {F Y : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 theorem contMDiffAt_iff :
     ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, E) ∞ f y ↔
       ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, E) ∞ (blowdown e a ∘ f) y ∧
-      ((f y).base ∈ (centredChart e a).source →
+      ((f y).base ∈ (centeredChart e a).source →
         ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ) ∞ (PointReplacement.direction ∘ f) y) := by
   constructor
   · exact fun hf ↦ ⟨(contMDiff_blowdown e a (f y)).comp y hf,
       fun h ↦ (contMDiffAt_direction_on e a h).comp y hf⟩
   · rintro ⟨hb, hd⟩
     rw [contMDiffAt_iff_target]
-    exact ⟨PointReplacement.continuousAt_of_base (centredChart e a).open_source hb.continuousAt
+    exact ⟨PointReplacement.continuousAt_of_base (centeredChart e a).open_source hb.continuousAt
       (fun h ↦ (hd h).continuousAt), contMDiffAt_patch_comp e a (j := patchIndex e a (f y))
         (mem_patch e a (f y)) hb hd⟩
 

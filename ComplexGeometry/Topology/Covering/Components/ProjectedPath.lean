@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.Connected.DenseFibres
+public import ComplexGeometry.Topology.Map.Connected.DenseFibers
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Connected.LocallyPathConnected
 
@@ -62,7 +62,7 @@ theorem exists_projected_path_in_of_connected_preimage [LocallyPathConnectedSpac
     rintro z ⟨t, rfl⟩
     exact j.somePath_mem t
 
-/-- A dense set of preconnected fibres suffices for an open surjection. -/
+/-- A dense set of preconnected fibers suffices for an open surjection. -/
 theorem exists_projected_path_in [LocallyPathConnectedSpace X] (hp : Continuous p)
     (ho : IsOpenMap p) (hs : Surjective p)
     (hd : Dense {b : B | IsPreconnected (p ⁻¹' {b})})
@@ -70,6 +70,6 @@ theorem exists_projected_path_in [LocallyPathConnectedSpace X] (hp : Continuous 
     {x y : X} (γ : Path (p x) (p y)) (hγ : range γ ⊆ U) :
     ∃ δ : Path x y, range δ ⊆ p ⁻¹' U ∧ (δ.map hp).Homotopic γ :=
   exists_projected_path_in_of_connected_preimage hp hu hc
-    (isConnected_preimage_of_dense_fibres hp ho hs hd hu hc.isPathConnected.isConnected) γ hγ
+    (isConnected_preimage_of_dense_fibers hp ho hs hd hu hc.isPathConnected.isConnected) γ hγ
 
 end ComplexGeometry

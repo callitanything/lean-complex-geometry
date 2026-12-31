@@ -5,7 +5,7 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
-# A normalized simple principal part for a multiple fibre
+# A normalized simple principal part for a multiple fiber
 -/
 
 @[expose] public noncomputable section
@@ -72,7 +72,7 @@ theorem powerResidue_mul_zero_of_le (hm : 0 < m) (hF : AnalyticAt ℂ F 0)
   rw [powerResidue_zero, (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero
     (hF.mul hG)).mp hh (m - 1) (by omega), zero_div]
 
-/-- The radical of the pairing at the central fibre is the ideal `(z^m)`.
+/-- The radical of the pairing at the central fiber is the ideal `(z^m)`.
 The order on the right includes the identically zero germ. -/
 theorem exists_powerResidue_ne_zero_iff (hm : 0 < m) (hF : AnalyticAt ℂ F 0) :
     (∃ G : ℂ → ℂ, AnalyticAt ℂ G 0 ∧ powerResidue m (F * G) 0 ≠ 0) ↔

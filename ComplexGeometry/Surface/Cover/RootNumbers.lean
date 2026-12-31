@@ -32,7 +32,7 @@ theorem noether_eq_iff_of_mem (hd : L.picardClass ∈ PicardGroup.riemannRochSub
     canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
         12 * structureEulerChar E (L.Root s hn hs) ↔
       canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
-  noether_eq_iff_of_localDiffeomorph d d isLocalDiffeomorph_base hn card_fibre
+  noether_eq_iff_of_localDiffeomorph d d isLocalDiffeomorph_base hn card_fiber
     (structureEulerChar_eq_mul_of_mem d hd)
 
 /-- This applies to any exponent trivializing the line, including a
@@ -55,7 +55,7 @@ theorem noether_eq_iff_of_firstChern_eq_zero (hL : L.firstChern = 0) :
     canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
         12 * structureEulerChar E (L.Root s hn hs) ↔
       canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
-  noether_eq_iff_of_localDiffeomorph d d isLocalDiffeomorph_base hn card_fibre
+  noether_eq_iff_of_localDiffeomorph d d isLocalDiffeomorph_base hn card_fiber
     (structureEulerChar_eq_mul hL)
 
 end ComplexGeometry.LineCocycle.Root

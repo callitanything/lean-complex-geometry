@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
 
 /-!
-# Propagation of nonvanishing to singular fibres of a proper map
+# Propagation of nonvanishing to singular fibers of a proper map
 -/
 
 public section

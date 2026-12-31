@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Intersection.Equation.CommonTangent
 public import ComplexGeometry.Surface.Elliptic.Component.LocalConfiguration
 public import ComplexGeometry.Surface.Normalization.SmoothNormalization
 
-/-! # A triple point of an elliptic fibre in local coordinates -/
+/-! # A triple point of an elliptic fiber in local coordinates -/
 
 @[expose] public noncomputable section
 
@@ -22,10 +22,10 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [CompactSpace X] [PreconnectedSpace X] [T2Space X]
   {p : X → B} (f : IsEllipticFibration E p) (b : B)
 
-/-- Three components of a relatively minimal elliptic fibre through one
+/-- Three components of a relatively minimal elliptic fiber through one
 point have local support equal to three distinct lines. -/
 theorem triple_components_normal_form (hm : IsRelativelyMinimal E p)
-    (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i j k : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)))
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
     (hcover : ∀ a, a = i ∨ a = j ∨ a = k) (x : X)
     (hxi : x ∈ i.val) (hxj : x ∈ j.val) (hxk : x ∈ k.val) :
@@ -33,7 +33,7 @@ theorem triple_components_normal_form (hm : IsRelativelyMinimal E p)
       ∀ᶠ y in 𝓝 x, y ∈ p ⁻¹' {b} ↔
         (q y).1 = 0 ∨ (q y).2 = 0 ∨ (q y).2 = (q y).1 := by
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let si := (D.component i).reducedSection
   let sj := (D.component j).reducedSection
   let sk := (D.component k).reducedSection
@@ -85,7 +85,7 @@ theorem triple_components_normal_form (hm : IsRelativelyMinimal E p)
   obtain ⟨q,hq,hq0,hqi,hqj,hqk⟩ := exists_section_branch_coordinates e hz hz0 hw hw0 hi
     haxis hs hsk (isolatedCommonZeroAt_of_finite x hf) htrans
   have hcover' (y : X) : y ∈ p ⁻¹' {b} ↔ y ∈ i.val ∨ y ∈ j.val ∨ y ∈ k.val := by
-    rw [← fibreDivisor_support f.holomorphic b, ← D.hypersurface.iUnion_components]
+    rw [← fiberDivisor_support f.holomorphic b, ← D.hypersurface.iUnion_components]
     simp only [mem_iUnion]
     constructor
     · rintro ⟨a',ha'⟩
@@ -110,16 +110,16 @@ theorem triple_components_normal_form (hm : IsRelativelyMinimal E p)
   rw [hizero,hjzero,hkzero,hqi',hqj',hqk',hik1,pow_one]
   tauto
 
-/-- When two components of a relatively minimal elliptic fibre meet in one
+/-- When two components of a relatively minimal elliptic fiber meet in one
 point, the reduced support has a quadratic tangency at that point. -/
 theorem two_components_tangent_normal_form (hm : IsRelativelyMinimal E p)
-    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hij : i ≠ j)
     (hcover : ∀ a, a = i ∨ a = j) (x : X) (hpoint : i.val ∩ j.val = {x}) :
     ∃ q : X → ℂ × ℂ, IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ q x ∧ q x = 0 ∧
       ∀ᶠ y in 𝓝 x, y ∈ p ⁻¹' {b} ↔
         (q y).2 = 0 ∨ (q y).2 = (q y).1 ^ 2 := by
   classical
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let si := (D.component i).reducedSection
   let sj := (D.component j).reducedSection
   let Li := (D.component i).reducedLine
@@ -168,7 +168,7 @@ theorem two_components_tangent_normal_form (hm : IsRelativelyMinimal E p)
   obtain ⟨q,hq,hq0,hqi,_,hqj⟩ := exists_section_branch_coordinates e hz hz0 hw hw0 hi
     haxis hs hsj (isolatedCommonZeroAt_of_finite x hf) htrans
   have hcover' (y : X) : y ∈ p ⁻¹' {b} ↔ y ∈ i.val ∨ y ∈ j.val := by
-    rw [← fibreDivisor_support f.holomorphic b, ← D.hypersurface.iUnion_components]
+    rw [← fiberDivisor_support f.holomorphic b, ← D.hypersurface.iUnion_components]
     simp only [mem_iUnion]
     constructor
     · rintro ⟨a',ha'⟩
@@ -187,9 +187,9 @@ theorem two_components_tangent_normal_form (hm : IsRelativelyMinimal E p)
     ((D.component j).isReduced_reducedSection.eq_zero_iff y).symm
   rw [hizero,hjzero,hqi',hqj',hlen.1]
 
-/-- A two-component fibre has either a quadratic tangency or two nodes. -/
+/-- A two-component fiber has either a quadratic tangency or two nodes. -/
 theorem two_components_normal_form_or_nodes (hm : IsRelativelyMinimal E p)
-    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hij : i ≠ j)
     (hcover : ∀ a, a = i ∨ a = j) :
     (∃ (x : X) (q : X → ℂ × ℂ), i.val ∩ j.val = {x} ∧
       IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ q x ∧ q x = 0 ∧
@@ -202,10 +202,10 @@ theorem two_components_normal_form_or_nodes (hm : IsRelativelyMinimal E p)
     exact .inl ⟨x,q,hset,hq,hq0,hform⟩
   · exact .inr ⟨x,y,hxy,hset,hx,hy⟩
 
-/-- A three-component fibre has either three distinct nodes or one point
+/-- A three-component fiber has either three distinct nodes or one point
 where its support has the local form of three distinct lines. -/
 theorem three_components_normal_form_or_nodes (hm : IsRelativelyMinimal E p)
-    (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i j k : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)))
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
     (hcover : ∀ a, a = i ∨ a = j ∨ a = k) :
     (∃ (x : X) (q : X → ℂ × ℂ), i.val ∩ j.val = {x} ∧ i.val ∩ k.val = {x} ∧ j.val ∩ k.val = {x} ∧

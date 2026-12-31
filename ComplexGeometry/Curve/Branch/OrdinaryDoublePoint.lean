@@ -40,7 +40,7 @@ theorem node_of_two_branches {b c : B} (hb : i b = x) (hc : i c = x) (hn : b ≠
     IsOrdinaryDoublePointAt E S x := by
   obtain ⟨f,hf⟩ := (he x).exists_branch_coordinate h.holomorphic hb hc hn
   obtain ⟨g,hg⟩ := (he x).exists_branch_coordinate h.holomorphic hc hb hn.symm
-  have hp := h.fibre_eq_pair_of_ne d he (hb.trans hc.symm) hn
+  have hp := h.fiber_eq_pair_of_ne d he (hb.trans hc.symm) hn
   rw [hb] at hp
   refine ⟨fun y ↦ (f y,g y),hf.localDiffeomorph h.holomorphic hg d,
     Prod.ext hf.2.2.2.1 hg.2.2.2.1,?_⟩

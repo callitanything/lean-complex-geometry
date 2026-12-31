@@ -55,8 +55,8 @@ theorem isLocallyFree : (cotangent E X).IsLocallyFree :=
 
 variable {X}
 
-theorem finrank_moduleFibre (x : X) :
-    finrank ℂ (moduleFibre (cotangent E X) x) = finrank ℂ E :=
-  (hasLocalFrames E X).finrank_moduleFibre x
+theorem finrank_moduleFiber (x : X) :
+    finrank ℂ (moduleFiber (cotangent E X) x) = finrank ℂ E :=
+  (hasLocalFrames E X).finrank_moduleFiber x
 
 end ComplexGeometry.HolomorphicDeRham

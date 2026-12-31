@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
-import ComplexGeometry.Fibration.Evaluation.Ratio.FibreRatioUnique
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 import Mathlib.Tactic.FieldSimp
 
 /-!
-# Fibre ratios of the section left after removing full fibres
+# Fiber ratios of the section left after removing full fibers
 
 The ratio is the fractional part of the original ratio times the
 exponent. A nowhere vanishing remainder forces the exponent to clear
@@ -27,10 +27,10 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p}
   [T1Space B] {q : B → ℚ} (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  (h : ∀ b, HasFibreRatioAt hp u b (q b)) (k : ℕ)
+  (h : ∀ b, HasFiberRatioAt hp u b (q b)) (k : ℕ)
 
-theorem hasFibreRatioAt_floorRemainder (b : B) :
-    HasFibreRatioAt hp (floorRemainder ho hc hs h k) b
+theorem hasFiberRatioAt_floorRemainder (b : B) :
+    HasFiberRatioAt hp (floorRemainder ho hc hs h k) b
       ((k : ℚ) * q b - ((floorDivisor ho hc hs h k b).toNat : ℚ)) := by
   rcases h b with ⟨hq, hf⟩ | ⟨U, hb, hU, t, ht, J, hJ, hne, κ, A, s, m, a,
     hT, hu, ha, hm, hq⟩
@@ -75,14 +75,14 @@ theorem hasFibreRatioAt_floorRemainder (b : B) :
 theorem floorRemainder_nowhere_zero_iff_dvd [CompactSpace B] (hk : 0 < k) :
     (∀ x, (floorRemainder ho hc hs h k).val x ≠ 0) ↔
       commonDenominator (ratioDivisor ho hc hs h) ∣ k ∧
-        ∀ b, HasProportionalFibreAt hp u b (q b) := by
+        ∀ b, HasProportionalFiberAt hp u b (q b) := by
   constructor
   · intro hn
     have hclear : ∀ b, ((floorDivisor ho hc hs h k b).toNat : ℚ) = (k : ℚ) * q b := by
       intro b
-      have hz : HasFibreRatioAt hp (floorRemainder ho hc hs h k) b 0 :=
+      have hz : HasFiberRatioAt hp (floorRemainder ho hc hs h k) b 0 :=
         Or.inl ⟨rfl, fun x hx ↦ hn x⟩
-      have he := (hasFibreRatioAt_floorRemainder ho hc hs h k b).unique hz ho hc hs
+      have he := (hasFiberRatioAt_floorRemainder ho hc hs h k b).unique hz ho hc hs
       linarith
     have hd := (floorDivisor_toNat_eq_iff_commonDenominator ho hc hs h k).mp hclear
     refine ⟨hd, ?_⟩

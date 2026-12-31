@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Curve.Normalization.Defect.FibreQuotient
+public import ComplexGeometry.Curve.Normalization.Defect.FiberQuotient
 public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
 public import ComplexGeometry.Sheaf.Coherent.Grauert
 import Oka.CoherentMaps
@@ -41,11 +41,11 @@ end LineCocycle
 namespace holomorphicGerms
 
 include hp in
-theorem finiteDimensional_fibreQuotient_of_finite [SecondCountableTopology M]
+theorem finiteDimensional_fiberQuotient_of_finite [SecondCountableTopology M]
     (hf : ∀ y, (i ⁻¹' {y}).Finite) {S : Set M} (hs : S.Finite)
     (ho : ∀ y ∉ S, Subsingleton ↥(i ⁻¹' {y}) ∧
       ∀ b, i b = y → Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) i b)) (x : M) :
-    FiniteDimensional ℂ (fibreQuotient hi x) := by
+    FiniteDimensional ℂ (fiberQuotient hi x) := by
   let K := LineCocycle.trivial E M
   have := (K.isCoherent_pullbackQuotient hi hp).finiteDimensional_moduleStalk_of_finite
     hs (fun y hy ↦ (K.subsingleton_pullbackQuotient_stalk_iff hi hp.isClosedMap (hf y)).mpr

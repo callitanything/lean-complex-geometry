@@ -23,7 +23,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
 
   (hs : Surjective p)
@@ -48,9 +48,9 @@ theorem kodairaDimension_of_elliptic_genus_zero (hb : curveGenus B = 0) :
 open scoped Classical in
 theorem plurigenus_of_elliptic_genus_zero_of_degree_zero
     (hb : curveGenus B = 0) (hz : ellipticDegree hp hs = 0) (k : ℕ) :
-    plurigenus E X k = if ∀ b, fibreMultiplicity hp hs b ∣ k then 1 else 0 := by
+    plurigenus E X k = if ∀ b, fiberMultiplicity hp hs b ∣ k then 1 else 0 := by
   rw [plurigenus_of_ellipticDegree_zero hp e c hd hc hg hm hs hz,
     canonicalOrder_of_elliptic_genus_zero hp e c hd hc hg hm hs hb hz]
-  simp only [commonDenominator_multipleFibreCorrection_dvd_iff]
+  simp only [commonDenominator_multipleFiberCorrection_dvd_iff]
 
 end ComplexGeometry

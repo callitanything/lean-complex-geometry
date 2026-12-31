@@ -1,15 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Section.Chart.FibreFamily
+public import ComplexGeometry.Fibration.Section.Chart.FiberFamily
 public import ComplexGeometry.LineBundle.Section.Restriction
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Building a section on the inverse image of an open set
 
 Joint analyticity in the ambient coordinates makes the coefficients
 holomorphic on the tube. The point of normalization gives a nonzero
-value on every fibre of this tube.
+value on every fiber of this tube.
 -/
 
 public section
@@ -17,7 +17,7 @@ public section
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.LineCocycle.FibrePatch
+namespace ComplexGeometry.LineCocycle.FiberPatch
 
 variable {E F M B κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F]
@@ -25,23 +25,23 @@ variable {E F M B κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace B] [ChartedSpace ℂ B]
   {p : M → B} {b c : B} {L : LineCocycle E M κ}
 
-variable {ι : Type*} {Q : ι → FibrePatch F p b L}
+variable {ι : Type*} {Q : ι → FiberPatch F p b L}
   [FiniteDimensional ℂ F] {t : ℂ}
 
-/-- Work in the parameter chart centred at b. -/
+/-- Work in the parameter chart centered at b. -/
 theorem exists_tube_section_of_family (hp : Continuous p)
     {i : ι} {w : F} (hw : w ∈ interior (Q i).K) (u : ℂ → ι → F → ℂ)
     (hu : ∀ᶠ s in 𝓝 (chartAt ℂ b b), CoversAt Q s ∧
       (equations Q).SectionAt s (u s) ∧ u s i w = 1 ∧
       ∀ j, ∀ y ∈ interior (Q j).K, AnalyticAt ℂ (fun z : F × ℂ ↦ u z.2 j z.1) (y, s)) :
-    ∃ U : Opens B, b ∈ U ∧ ∃ v : L.sectionsOn (fibreTube hp U),
+    ∃ U : Opens B, b ∈ U ∧ ∃ v : L.sectionsOn (fiberTube hp U),
       ∀ c : U, ∃ x, tubeProjection hp U x = c ∧ v.val x ≠ 0 := by
   let ψ := chartAt ℂ b
   have hb := mem_chart_source ℂ b
   obtain ⟨W, hW, hWo, hbW⟩ := mem_nhds_iff.mp
     (inter_mem (ψ.open_source.mem_nhds hb) ((ψ.continuousAt hb).eventually hu))
   let U : Opens B := ⟨W, hWo⟩
-  let T := fibreTube hp U
+  let T := fiberTube hp U
   let a : T → ℂ := fun x ↦ ψ (p x.val)
   have hr (x : T) : p x.val = ψ.symm (a x) := (ψ.left_inv (hW x.property).1).symm
   have hc (x : T) : CoversAt Q (a x) := (hW x.property).2.1
@@ -82,4 +82,4 @@ theorem exists_tube_section_of_family (hp : Continuous p)
     hcoef.trans (hW c.property).2.2.2.1
   exact mt ((L.restrict T).coeff_eq_zero_iff s.val hx.1.2).mpr (ho.trans_ne one_ne_zero)
 
-end ComplexGeometry.LineCocycle.FibrePatch
+end ComplexGeometry.LineCocycle.FiberPatch

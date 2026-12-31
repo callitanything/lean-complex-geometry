@@ -18,7 +18,7 @@ open holomorphicGerms MeromorphicFunction
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℂ,E) ∞ Y]
 
-/-- For each centre, check the cross product with the chosen fraction at each
+/-- For each center, check the cross product with the chosen fraction at each
 nearby point as an equality of germs at the latter point. -/
 theorem exists_of_local_cross {a b : Y → Y → ℂ}
     (ha : ∀ y, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ (a y) y)

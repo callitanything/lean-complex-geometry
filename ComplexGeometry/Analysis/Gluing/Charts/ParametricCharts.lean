@@ -5,7 +5,7 @@ public import ComplexGeometry.Analysis.Gluing.Normal.NormalLimit
 /-!
 # Holomorphic gluing equations depending on one parameter
 
-Each compact set lies in a chart of the fibre. The transition from
+Each compact set lies in a chart of the fiber. The transition from
 chart i to chart j is defined only where the second coordinate lies
 in the interior of the jth compact set. Points on a boundary therefore
 have a comparison with points at which normal convergence is available.
@@ -43,7 +43,7 @@ def Covers (t : ℂ) : Prop :=
 def error (t : ℂ) (f : ι → F → ℂ) (i j : ι) (x : F) : ℂ :=
   f i x - P.factor i j (x, t) * f j (P.coord i j (x, t))
 
-/-- A holomorphic section represented on neighbourhoods of the compact sets. -/
+/-- A holomorphic section represented on neighborhoods of the compact sets. -/
 def SectionAt (t : ℂ) (f : ι → F → ℂ) : Prop :=
   (∀ i, AnalyticOnNhd ℂ (f i) (P.K i)) ∧
   ∀ i j, ∀ x ∈ P.K i, (x, t) ∈ P.overlap i j → P.error t f i j x = 0

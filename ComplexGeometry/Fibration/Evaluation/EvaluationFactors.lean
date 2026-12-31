@@ -33,7 +33,7 @@ variable {E F ι : Type*} {M B : Type}
       IsPreconnected (p ⁻¹' {b}))
   {κ : Type*} {A : LineCocycle ℂ B κ}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
 
 include e hconn in
 theorem isTrivial_power_iff_factors (k : ℕ) :

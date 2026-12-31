@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
 
 /-!
-# All local inverses at a fibre enumerate each nearby fibre
+# All local inverses at a fiber enumerate each nearby fiber
 -/
 
 public section

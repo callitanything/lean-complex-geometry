@@ -47,9 +47,9 @@ theorem horizontalPeriods_eq : horizontalPeriods t.proj = B := by
     rfl
 
 omit [T2Space X] [IsZLattice ℝ F] in
-theorem fibrePeriods_eq : fibrePeriods t.proj = F := by
+theorem fiberPeriods_eq : fiberPeriods t.proj = F := by
   ext v
-  rw [mem_fibrePeriods_iff]
+  rw [mem_fiberPeriods_iff]
   simp [t.vertical_eq_iff]
 
 end EllipticCoordinates
@@ -85,14 +85,14 @@ theorem lift_horizontalPeriods [DiscreteTopology (horizontalPeriods (π ∘ q))]
   intro x
   rw [← deckPostcomp_smul q π k, hk, horizontal_pow (h.horizontal g), hg]
 
-theorem lift_fibrePeriods [DiscreteTopology (fibrePeriods (π ∘ q))]
-    [IsZLattice ℝ (fibrePeriods (π ∘ q))] :
-    ∃ _ : DiscreteTopology (fibrePeriods q), IsZLattice ℝ (fibrePeriods q) := by
-  apply isZLattice_of_contains_multiples (fibrePeriods (π ∘ q))
+theorem lift_fiberPeriods [DiscreteTopology (fiberPeriods (π ∘ q))]
+    [IsZLattice ℝ (fiberPeriods (π ∘ q))] :
+    ∃ _ : DiscreteTopology (fiberPeriods q), IsZLattice ℝ (fiberPeriods q) := by
+  apply isZLattice_of_contains_multiples (fiberPeriods (π ∘ q))
   · intro v hv
-    exact mem_fibrePeriods_iff.mpr (fun z w ↦ congrArg π (mem_fibrePeriods_iff.mp hv z w))
+    exact mem_fiberPeriods_iff.mpr (fun z w ↦ congrArg π (mem_fiberPeriods_iff.mp hv z w))
   intro v hv
-  have hv' := mem_fibrePeriods_iff.mp hv 0 0
+  have hv' := mem_fiberPeriods_iff.mp hv 0 0
   rw [zero_add] at hv'
   obtain ⟨g, hg, _⟩ := existsUnique_smul_of_quotient hp 0 (0, v) hv'.symm
   obtain ⟨n, hn, H⟩ := exists_pow_deckPostcomp hπ hfin hq.continuous

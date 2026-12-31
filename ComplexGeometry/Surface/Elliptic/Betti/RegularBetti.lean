@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Elliptic.Basic
 public import ComplexGeometry.Curve.Topology.CurveBetti
 
 /-!
-# First Betti number of a regular elliptic fibre
+# First Betti number of a regular elliptic fiber
 -/
 
 @[expose] public noncomputable section
@@ -22,11 +22,11 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include f
 
-theorem firstBettiNumber_regularFibre {a : B}
+theorem firstBettiNumber_regularFiber {a : B}
     (hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
     firstBettiNumber ↥(p ⁻¹' {a}) = 2 := by
   obtain ⟨e,hg⟩ := f.regular_genus
-  let A := regularFibreAtlas e f.holomorphic a hd
+  let A := regularFiberAtlas e f.holomorphic a hd
   let := A.chartedSpace
   let := A.isManifold
   let := isCompact_iff_compactSpace.mp (f.proper.isCompact_preimage (isCompact_singleton (x := a)))

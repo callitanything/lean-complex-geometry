@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 No continuity is assumed of the original potential. Subtracting the
 weighted average of its values on local lifts makes its restrictions
-smooth, while preserving all differences on a fibre of the covering.
+smooth, while preserving all differences on a fiber of the covering.
 -/
 
 @[expose] public noncomputable section

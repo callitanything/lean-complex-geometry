@@ -8,7 +8,7 @@ public import ComplexGeometry.Curve.Germ.MatrixRank
 # The rank of a matrix of germs after evaluation at nearby points
 
 A minor that is nonzero as a germ has a nonzero value at every point of
-a punctured neighbourhood. At the centre itself the rank may drop.
+a punctured neighborhood. At the center itself the rank may drop.
 -/
 
 @[expose] public noncomputable section

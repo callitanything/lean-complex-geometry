@@ -39,7 +39,7 @@ def IsHolomorphicVectorFieldAt (V : X → E) (x : X) : Prop :=
 variable {V : X → E} {D : Set X} {a x : X} {F G : X → E}
 
 /-- If two continuous functions agree with the chart descriptions of
-a field on a dense set, they transform correctly even at the centre. -/
+a field on a dense set, they transform correctly even at the center. -/
 theorem chartVelocity_extension_change (hD : Dense D) (ha : x ∈ (chartAt E a).source)
     (hf : ContinuousAt F x) (hg : ContinuousAt G x)
     (hF : ∀ᶠ y in 𝓝 x, y ∈ D → F y = chartVelocity V x y)

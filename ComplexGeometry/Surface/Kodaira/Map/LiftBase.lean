@@ -22,14 +22,14 @@ variable {d e : KodairaData} {n : ℕ} {f : ℂ × ℂ → ℂ × ℂ}
 include h hd hn hf in
 theorem affine_base :
     ∃ a : ℂ, ∀ x, (f x).1 = a * x.1 + (f 0).1 := by
-  have hv (v : ℂ) (hv : v ∈ d.fibre) (z w : ℂ) :
+  have hv (v : ℂ) (hv : v ∈ d.fiber) (z w : ℂ) :
       (f (z, w + n • v)).1 - (f (z, w)).1 ∈ e.base := by
     obtain ⟨k, hk⟩ := h (d.vertical ⟨v, hv⟩)
     have he := hk (z, w)
     rw [pow_vertical_smul, smul_apply] at he
     rw [he, add_sub_cancel_left]
     exact k.u.property
-  obtain ⟨r, hr, _⟩ := exists_vertical_slope d.fibre e.base hf.fst hn hv
+  obtain ⟨r, hr, _⟩ := exists_vertical_slope d.fiber e.base hf.fst hn hv
   let p := fun z : ℂ ↦ (f (z, 0)).1
   have hp : Differentiable ℂ p :=
     hf.fst.comp (differentiable_id.prodMk (differentiable_const _))

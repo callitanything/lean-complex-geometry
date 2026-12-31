@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Period.Discriminant.Polynomial
 public import ComplexGeometry.Surface.Elliptic.Discriminant.PeriodSumSection
 
 /-!
-# The discriminant section with its value on every regular fibre
+# The discriminant section with its value on every regular fiber
 -/
 
 @[expose] public noncomputable section
@@ -25,7 +25,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
   (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
   [T2Space X] {F : κ → ℂ → X → X}
-  (hF : ∀ i, IsEntireFibreFlow p (verticalField hp hs R U hU e i)
+  (hF : ∀ i, IsEntireFiberFlow p (verticalField hp hs R U hU e i)
     (verticalFlowDomain hp R e i) (F i))
   (hc : ∀ c, IsConnected (p ⁻¹' {c}))
 

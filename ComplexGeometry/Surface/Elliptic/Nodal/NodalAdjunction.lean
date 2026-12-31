@@ -52,7 +52,7 @@ theorem nodalAdjunction_derivatives {b c : B} (hc : i c = i b) (hn : c ≠ b) :
   obtain ⟨f,hf⟩ := (he (i b)).exists_branch_coordinate h.holomorphic rfl hc hn.symm
   obtain ⟨g,hg⟩ := (he (i b)).exists_branch_coordinate h.holomorphic hc rfl hn
   have hm := hf.product_zero h.holomorphic hg h.proper.isClosedMap
-    (h.fibre_eq_pair_of_ne d he hc.symm hn.symm)
+    (h.fiber_eq_pair_of_ne d he hc.symm hn.symm)
   rw [h.range_eq] at hm
   obtain ⟨u,hu,hfg⟩ := (hr _ _ (L.mem_domain (i b))).divides (f * g)
     (hf.2.2.1.mul hg.2.2.1) hm

@@ -6,7 +6,7 @@ public import CompactSections
 /-!
 # Finiteness of the geometric genus
 
-The top exterior forms give a complex line in each fibre. We apply finite dimensionality of
+The top exterior forms give a complex line in each fiber. We apply finite dimensionality of
 holomorphic sections over a compact base to this actual bundle of alternating forms.
 -/
 

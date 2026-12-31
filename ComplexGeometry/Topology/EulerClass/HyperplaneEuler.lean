@@ -31,7 +31,7 @@ variable {B : Type u} [TopologicalSpace B]
 
 namespace PuncturedDual
 
-/-- The hyperplane in the original fibre killed by a nonzero covector. -/
+/-- The hyperplane in the original fiber killed by a nonzero covector. -/
 def hyperplane (z : PuncturedDual F E) : Submodule ℂ (((proj F E) *ᵖ E) z) :=
   (eval F E z).ker
 

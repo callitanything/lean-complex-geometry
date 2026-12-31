@@ -18,7 +18,7 @@ variable {U V X Y G H : Type*} [TopologicalSpace U] [TopologicalSpace V]
 
 /-- Normality of the image subgroup is unnecessary. Infinite cardinalities
 on either side are recorded by zero. -/
-theorem card_fibre_of_equivariant_lift (hp : IsQuotientCoveringMap p G)
+theorem card_fiber_of_equivariant_lift (hp : IsQuotientCoveringMap p G)
     (hq : IsQuotientCoveringMap q H) (e : U ≃ V) (φ : G →* H)
     (he : ∀ (g : G) (x : U), e (g • x) = φ g • e x) (hf : q ∘ e = f ∘ p) (y : Y) :
     Nat.card {x // f x = y} = φ.range.index := by

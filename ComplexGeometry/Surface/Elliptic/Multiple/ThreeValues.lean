@@ -1,8 +1,8 @@
 module
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFibreList
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
 import Mathlib.Data.List.Perm.Basic
 
-/-! # Three multiple-fibre values and their ordered multiplicities -/
+/-! # Three multiple-fiber values and their ordered multiplicities -/
 
 public noncomputable section
 open Function Filter Set TopologicalSpace IsManifold
@@ -40,16 +40,16 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 open scoped Classical in
 /-- A three-entry multiplicity list determines three distinct values and all remaining multiplicities. -/
 theorem exists_three_multiple_values_of_perm (u v w : ℕ)
-    (hperm : (multipleFibreList hp hs).Perm [u,v,w]) :
+    (hperm : (multipleFiberList hp hs).Perm [u,v,w]) :
     ∃ a b c : B, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
-      ∀ y, fibreMultiplicity hp hs y =
+      ∀ y, fiberMultiplicity hp hs y =
         if y = a then u else if y = b then v else if y = c then w else 1 := by
-  let L : List B := (finite_multipleFibreValues hp hs).toFinset.toList
+  let L : List B := (finite_multipleFiberValues hp hs).toFinset.toList
   have hN : L.Nodup := Finset.nodup_toList _
-  have hP : (L.map (fibreMultiplicity hp hs)).Perm [u,v,w] := hperm
+  have hP : (L.map (fiberMultiplicity hp hs)).Perm [u,v,w] := hperm
   obtain ⟨a,b,c,hab,hac,hbc,hlist,ha,hb,hc⟩ :=
-    exists_distinct_preimages_of_three_perm (fibreMultiplicity hp hs) L u v w hN hP
-  have hcover : ∀ x ∈ multipleFibreValues hp hs, x = a ∨ x = b ∨ x = c := by
+    exists_distinct_preimages_of_three_perm (fiberMultiplicity hp hs) L u v w hN hP
+  have hcover : ∀ x ∈ multipleFiberValues hp hs, x = a ∨ x = b ∨ x = c := by
     intro x hx
     have hxL : x ∈ L := by simpa [L] using hx
     have hh := hlist.mem_iff.mp hxL
@@ -65,14 +65,14 @@ theorem exists_three_multiple_values_of_perm (u v w : ℕ)
   by_cases hyC : y = c
   · subst y
     simp [hac.symm,hbc.symm,hc]
-  have hnot : y ∉ multipleFibreValues hp hs := by
+  have hnot : y ∉ multipleFiberValues hp hs := by
     intro hy
     rcases hcover y hy with h | h | h
     · exact hyA h
     · exact hyB h
     · exact hyC h
-  have hle : ¬ 1 < fibreMultiplicity hp hs y := hnot
-  have hpos := fibreMultiplicity_pos hp hs y
-  have heq : fibreMultiplicity hp hs y = 1 := by omega
+  have hle : ¬ 1 < fiberMultiplicity hp hs y := hnot
+  have hpos := fiberMultiplicity_pos hp hs y
+  have heq : fiberMultiplicity hp hs y = 1 := by omega
   simp [hyA,hyB,hyC,heq]
 end ComplexGeometry

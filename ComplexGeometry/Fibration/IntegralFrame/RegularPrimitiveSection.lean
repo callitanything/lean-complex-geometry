@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveIntegralLift
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralRegularFibre
+public import ComplexGeometry.Fibration.IntegralFrame.IntegralRegularFiber
 public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
 public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameLift
 
@@ -36,7 +36,7 @@ variable {E D F : Type*} {X B : Type}
 
 include e hs hd
 
-/-- It is enough to know the first Betti number on one fibre. -/
+/-- It is enough to know the first Betti number on one fiber. -/
 theorem exists_primitive_integral_section_of_regular (a : U)
     (ha : bettiNumber ↥(p ⁻¹' {a.val}) 1 = 2)
     {z : integralFirstSections (⟨p, hp.continuous⟩ : C(X, B)) U} (hz : z ≠ 0) :
@@ -50,6 +50,6 @@ theorem exists_primitive_integral_section_of_regular (a : U)
     intro x hx
     exact hd x (hx ▸ a.property)
   have he := nonempty_integralFirstEquiv_of_regular e hp hpr a.val hreg ha
-  exact exists_primitive_integral_section_of_fibre ⟨p, hp.continuous⟩ hpr hprod a he hz
+  exact exists_primitive_integral_section_of_fiber ⟨p, hp.continuous⟩ hpr hprod a he hz
 
 end ComplexGeometry

@@ -4,7 +4,7 @@ public import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
 public import Mathlib.RingTheory.Localization.NumDen
 
 /-!
-# Reduced representatives of a meromorphic function on a neighbourhood
+# Reduced representatives of a meromorphic function on a neighborhood
 -/
 
 @[expose] public noncomputable section
@@ -26,7 +26,7 @@ variable {u v : ∀ y : M, meromorphicGerms E y}
 
 variable (E) in
 /-- The numerator and denominator have no common nonunit factor at the
-centre. Both values may vanish there. -/
+center. Both values may vanish there. -/
 structure ReducedAt (u : ∀ y : M, meromorphicGerms E y) (f g : M → ℂ) (x : M) : Prop where
   first : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x
   second : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x
@@ -59,7 +59,7 @@ theorem exists_reducedAt (u : ∀ y : M, meromorphicGerms E y) (x : M) :
   · rw [hnum, hden]
     exact num_den_reduced R (u x)
 
-/-- A single reduced pair works throughout a neighbourhood. -/
+/-- A single reduced pair works throughout a neighborhood. -/
 theorem exists_reduced_representatives (F : meromorphicFunctions E M) (x : M) :
     ∃ f g : M → ℂ, ∀ᶠ y in 𝓝 x, ReducedAt E F.val f g y := by
   obtain ⟨f, g, h⟩ := exists_reducedAt F.val x

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFibre.RegularVanishing
+public import ComplexGeometry.Fibration.RegularFiber.RegularVanishing
 public import ComplexGeometry.Manifold.Open.OpenInclusion
 public import ComplexGeometry.Manifold.Germ.AnalyticChart
 

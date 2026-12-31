@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Blowup.Transform.PartialTransform
 public import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
 
 /-!
-# Cancelling the smaller exceptional multiplicity of a pair of sections
+# Canceling the smaller exceptional multiplicity of a pair of sections
 -/
 
 @[expose] public noncomputable section

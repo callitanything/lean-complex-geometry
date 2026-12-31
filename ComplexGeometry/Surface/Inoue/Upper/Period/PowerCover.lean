@@ -66,7 +66,7 @@ theorem exists_power_cover {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ
     rw [show π ∘ orbitProjection e.group = _ from he]
     exact hd
   intro y
-  rw [card_fibre_quotient_covering hc, Nat.card_congr f.toEquiv,
+  rw [card_fiber_quotient_covering hc, Nat.card_congr f.toEquiv,
     Nat.card_congr (Multiplicative.toAdd : Multiplicative (ZMod n) ≃ ZMod n),
     Nat.card_eq_fintype_card, ZMod.card]
 

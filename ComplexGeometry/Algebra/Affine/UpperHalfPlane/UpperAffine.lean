@@ -1,12 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.FibreMap
+public import ComplexGeometry.Algebra.Affine.FiberMap
 
 /-!
 # Triangular affine transformations preserving the upper half-plane
 
 The real dilation and horizontal translation are recorded separately from
-the complex slope and translation in the fibre.
+the complex slope and translation in the fiber.
 -/
 
 @[expose] public noncomputable section
@@ -26,7 +26,7 @@ namespace UpperAffine
 
 variable (g h : UpperAffine)
 
-def affine : AffineFibreMap := ⟨g.a, g.b, g.r, g.s, g.t⟩
+def affine : AffineFiberMap := ⟨g.a, g.b, g.r, g.s, g.t⟩
 
 def shift (b : ℝ) (s t : ℂ) : UpperAffine := ⟨1, b, 1, s, t, one_pos, one_ne_zero⟩
 
@@ -81,10 +81,10 @@ theorem det_ne : det g ≠ 0 := mul_ne_zero g.a_ne g.unit
 theorem det_shift (b : ℝ) (s t : ℂ) : det (shift b s t) = 1 := by simp [det, shift]
 
 theorem affine_mul (x : ℂ × ℂ) : (g * h).affine.apply x = g.affine.apply (h.affine.apply x) := by
-  apply Prod.ext <;> simp [affine, AffineFibreMap.apply] <;> ring
+  apply Prod.ext <;> simp [affine, AffineFiberMap.apply] <;> ring
 
 theorem affine_im (x : ℂ × ℂ) : (g.affine.apply x).1.im = g.a * x.1.im := by
-  simp [affine, AffineFibreMap.apply]
+  simp [affine, AffineFiberMap.apply]
 
 end UpperAffine
 

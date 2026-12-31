@@ -15,7 +15,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 open PointBlowup
 
@@ -37,7 +37,7 @@ def ray (x : RiemannSphere) (t : ℂ) : PointBlowup e (0 : E) :=
 
 theorem ray_base (x : RiemannSphere) (t : ℂ) :
     (ray e x t).base = e.symm (model (index x) (t,angle (index x) x)) := by
-  rw [ray,base_coordInv,centredChart_symm_apply]
+  rw [ray,base_coordInv,centeredChart_symm_apply]
   change _ + (0 : E) = _
   rw [add_zero]
 
@@ -64,6 +64,6 @@ theorem ray_snd (t : ℂ) : (e (ray e infinity t).base).2 = t := by
   rw [ray_base,e.apply_symm_apply]
   rfl
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

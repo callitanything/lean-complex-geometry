@@ -29,7 +29,7 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 attribute [local instance] preservesFiniteLimits_holomorphicPushforward preservesHomology
 
 local notation "OX" => SheafOfModules.unit (holomorphicStructureSheaf E X)
-local notation "T" => fibreTube hp.continuous U
+local notation "T" => fiberTube hp.continuous U
 local notation "OT" => SheafOfModules.unit (holomorphicStructureSheaf E T)
 local notation "q" => contMDiff_tubeProjection hp U
 

@@ -64,8 +64,8 @@ theorem connectedSpace_of_minimal_cover
       apply Subtype.ext
       apply Subtype.ext
       exact congrArg (fun z : {z : X // π z = y} ↦ z.val) hab
-    have hcardW : Nat.card {z : W // ψ z = y} = n := hsheet'.card_fibre y
-    have hcardX : Nat.card {z : X // π z = y} = m := hsheetX'.card_fibre y
+    have hcardW : Nat.card {z : W // ψ z = y} = n := hsheet'.card_fiber y
+    have hcardX : Nat.card {z : X // π z = y} = m := hsheetX'.card_fiber y
     have hfiniteX : Finite {z : X // π z = y} :=
       (Nat.card_pos_iff.mp (hcardX ▸ hmpos)).2
     let : Finite {z : X // π z = y} := hfiniteX
@@ -73,7 +73,7 @@ theorem connectedSpace_of_minimal_cover
       rw [← hcardW, ← hcardX]
       exact Nat.card_le_card_of_injective inc hi
     have hdvd : canonicalOrder E Y ∣ n := by
-      have hv := canonicalOrder_dvd_mul_card_fibre hψ y
+      have hv := canonicalOrder_dvd_mul_card_fiber hψ y
       simpa [hWorder, hcardW] using hv
     have hnm : n = m := by
       have horder : canonicalOrder E Y ≤ n := Nat.le_of_dvd hnpos hdvd

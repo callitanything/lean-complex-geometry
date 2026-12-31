@@ -8,9 +8,9 @@ import TauCeti.Topology.ContinuousOn.PuncturedNhds
 /-!
 # Maps of lines on cohomology in meromorphic coordinates
 
-Equality on punctured neighbourhoods is sufficient. Normalization on
+Equality on punctured neighborhoods is sufficient. Normalization on
 the support of a divisor need not preserve the preferred coordinates
-at the centre.
+at the center.
 -/
 
 public section

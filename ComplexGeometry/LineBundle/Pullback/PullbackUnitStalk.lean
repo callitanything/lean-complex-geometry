@@ -36,12 +36,12 @@ theorem RepresentsCoeff.directStalkComponent {v : moduleStalk K.moduleSheaf (i b
       (ComplexGeometry.directStalkComponent hi (K.pullback hi).moduleSheaf (rfl : i b = i b)
         (moduleStalkMap (i b) (K.pullbackUnit hi) v)) (f ∘ i) := by
   obtain ⟨U,hb,s,rfl,hs⟩ := h
-  refine ⟨fibreTube hi.continuous U,show b ∈ fibreTube hi.continuous U from hb,
+  refine ⟨fiberTube hi.continuous U,show b ∈ fiberTube hi.continuous U from hb,
     K.pullbackOn hi U s,?_,fun a ↦ ?_⟩
   · refine Eq.trans ?_ (congrArg (ComplexGeometry.directStalkComponent hi (K.pullback hi).moduleSheaf
       (rfl : i b = i b)) (moduleStalkMap_germ (K.pullbackUnit hi) hb s).symm)
     exact (congrArg (moduleGerm (K.pullback hi).moduleSheaf
-      (show b ∈ fibreTube hi.continuous U from hb)) (K.pullbackUnit_app hi s)).symm.trans
+      (show b ∈ fiberTube hi.continuous U from hb)) (K.pullbackUnit_app hi s)).symm.trans
       (directStalkComponent_germ hi (K.pullback hi).moduleSheaf (rfl : i b = i b) hb
         ((K.pullbackUnit hi).val.app (op U) s)).symm
   · exact hs ⟨i a.val,a.property⟩

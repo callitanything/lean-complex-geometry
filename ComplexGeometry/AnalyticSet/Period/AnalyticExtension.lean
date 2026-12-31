@@ -23,7 +23,7 @@ variable {X E F : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpac
   [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [NormedAddCommGroup F]
   [NormedSpace ℂ F] [CompleteSpace F] {U : Opens X} {L : FirstHomology U →+ R}
 
-/-- Test discs that are straight in a single chart. The centre is
+/-- Test discs that are straight in a single chart. The center is
 outside the open set, and the rest of the disc lies in the open set. -/
 @[expose] def ZeroOnChartDiscs (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [ChartedSpace E X] {U : Opens X} (L : FirstHomology U →+ R) : Prop :=

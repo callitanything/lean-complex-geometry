@@ -11,7 +11,7 @@ public import ComplexGeometry.Fibration.Section.LocalSectionParameter
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsEntireFibreFlow
+namespace ComplexGeometry.IsEntireFiberFlow
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X]
@@ -22,7 +22,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : X → B} {V : X → E} {U : Set B} {F : ℂ → X → X} {b : B}
   {σ : B → X} {t : ℂ}
   (e : E ≃ₗ[ℂ] ℂ × D) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,D) ∞ p)
-  (hF : IsEntireFibreFlow p V U F) (ho : IsOpen U) (hb : b ∈ U)
+  (hF : IsEntireFiberFlow p V U F) (ho : IsOpen U) (hb : b ∈ U)
   (hd : ∀ y, p y ∈ U → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,D) p y))
   (hn : ∀ y, p y ∈ U → V y ≠ 0)
   (hc : ∀ c ∈ U, IsPreconnected (p ⁻¹' {c}))
@@ -46,7 +46,7 @@ theorem exists_period_graph (hs : b ∈ range p) (ht : t ∈ timePeriods p F b) 
     ((orbit_coordinate_properties hF ho hb hσ' t).mono fun _ hy ↦ hy.2) hσ' he
   refine ⟨g,hg,?_,?_⟩
   · filter_upwards [ho.eventually_mem hb,hm,hσ'] with c hcu hmc hpc
-    have ha := regularFibreAtlas e hp c (fun y hy ↦ hd y (hy ▸ hcu))
+    have ha := regularFiberAtlas e hp c (fun y hy ↦ hd y (hy ▸ hcu))
     exact ⟨hmc.1,(hF.mem_timePeriods_iff hcu ha (fun y hy ↦ hn y (hy ▸ hcu))
       (hc c hcu) hpc.2).mpr hmc.2⟩
   · have h₂ : Tendsto Prod.snd (𝓝 (t,p x)) (𝓝 (p x)) := continuousAt_snd
@@ -60,4 +60,4 @@ theorem exists_period_continuation (hs : b ∈ range p) (ht : t ∈ timePeriods 
   obtain ⟨g,hg,hm,_⟩ := hF.exists_period_graph e hp ho hb hd hn hc hs ht
   exact ⟨g,hg,hm.self_of_nhds.1,hm.mono fun _ h ↦ h.2⟩
 
-end ComplexGeometry.IsEntireFibreFlow
+end ComplexGeometry.IsEntireFiberFlow

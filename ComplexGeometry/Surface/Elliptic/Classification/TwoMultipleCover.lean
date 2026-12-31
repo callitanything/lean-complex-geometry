@@ -1,13 +1,13 @@
 module
-public import ComplexGeometry.Surface.Elliptic.Canonical.TwoPrimitiveFibres
-public import ComplexGeometry.Fibration.Curve.TwoFibreCover
+public import ComplexGeometry.Surface.Elliptic.Canonical.TwoPrimitiveFibers
+public import ComplexGeometry.Fibration.Curve.TwoFiberCover
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTwoFrames
 public import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVII
 public import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
 public import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
 public import ComplexGeometry.Divisor.DefiningSection.Transport
 
-/-! # A punctured covering for at most two multiple fibres -/
+/-! # A punctured covering for at most two multiple fibers -/
 
 public noncomputable section
 open Function Filter Set TopologicalSpace IsManifold Module
@@ -57,20 +57,20 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
   [T2Space B] [ConnectedSpace B] [CompactSpace B] [Nontrivial B]
   {p : X → B} (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0)
   (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p)
-  (hcard : (multipleFibreList f.holomorphic f.surjective).length ≤ 2)
+  (hcard : (multipleFiberList f.holomorphic f.surjective).length ≤ 2)
 
 include hb hm hcard in
 /-- A class VII surface with second Betti number zero has a punctured covering
-if it admits a relatively minimal elliptic fibration with at most two multiple fibres. -/
+if it admits a relatively minimal elliptic fibration with at most two multiple fibers. -/
 theorem IsClassVII.hasPuncturedCover_of_elliptic_two_multiples :
     letI : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
     HasPuncturedCover E X := by
   let : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
-  let hS := finite_multipleFibreValues f.holomorphic f.surjective
-  have hsize : hS.toFinset.card ≤ 2 := by simpa [length_multipleFibreList] using hcard
+  let hS := finite_multipleFiberValues f.holomorphic f.surjective
+  have hsize : hS.toFinset.card ≤ 2 := by simpa [length_multipleFiberList] using hcard
   obtain ⟨a,b,hab,hsub⟩ := finite_set_sub_two_points _ hS hsize
-  have hg := (hVII.elliptic_base_and_smooth_fibres f hm).1
-  have hsm := (hVII.elliptic_base_and_smooth_fibres f hm).2 a
+  have hg := (hVII.elliptic_base_and_smooth_fibers f hm).1
+  have hsm := (hVII.elliptic_base_and_smooth_fibers f hm).2 a
   let e : E ≃ₗ[ℂ] ℂ × ℂ := LinearEquiv.ofFinrankEq _ _ (by simp [finrank_prod, hVII.1.dimension])
   have hr : hypersurfaceRegularLocus E (p ⁻¹' {a}) = p ⁻¹' {a} := by
     ext x
@@ -79,18 +79,18 @@ theorem IsClassVII.hasPuncturedCover_of_elliptic_two_multiples :
       exact hx.1
     · intro hx
       exact (hsm.slice x hx).mem_hypersurfaceRegularLocus e hx
-  let L := primitiveFibreLine f.holomorphic f.surjective a
-  let K := primitiveFibreLine f.holomorphic f.surjective b
-  let s := L.centeredIso.symm.sectionsEquiv (primitiveFibreSection f.holomorphic f.surjective a)
-  let t := K.centeredIso.symm.sectionsEquiv (primitiveFibreSection f.holomorphic f.surjective b)
+  let L := primitiveFiberLine f.holomorphic f.surjective a
+  let K := primitiveFiberLine f.holomorphic f.surjective b
+  let s := L.centeredIso.symm.sectionsEquiv (primitiveFiberSection f.holomorphic f.surjective a)
+  let t := K.centeredIso.symm.sectionsEquiv (primitiveFiberSection f.holomorphic f.surjective b)
   have hsa (x : X) : s.val x = 0 ↔ p x = a :=
-    (L.centeredIso.symm.sectionsEquiv_zero_iff _ x).trans (primitiveFibreSection_zero_iff _ _ _ _)
+    (L.centeredIso.symm.sectionsEquiv_zero_iff _ x).trans (primitiveFiberSection_zero_iff _ _ _ _)
   have htb (x : X) : t.val x = 0 ↔ p x = b :=
-    (K.centeredIso.symm.sectionsEquiv_zero_iff _ x).trans (primitiveFibreSection_zero_iff _ _ _ _)
-  have hdef := isDefiningSection_primitiveFibre_of_regularLocus f.holomorphic f.surjective a
+    (K.centeredIso.symm.sectionsEquiv_zero_iff _ x).trans (primitiveFiberSection_zero_iff _ _ _ _)
+  have hdef := isDefiningSection_primitiveFiber_of_regularLocus f.holomorphic f.surjective a
     (f.connected a) hr e
   have htrans : IsTransverseSection s := (hdef.map_iso L.centeredIso.symm).transverse
-  have htriv0 := f.twoPrimitiveFibres_anticanonical hm hg hVII.irregularity_and_euler.2.2 a b hab hsub
+  have htriv0 := f.twoPrimitiveFibers_anticanonical hm hg hVII.irregularity_and_euler.2.2 a b hab hsub
   have htriv : ((canonicalLine E X).tensor (L.centered.tensor K.centered)).IsTrivial := by
     apply (picardClass_eq_one_iff _).mp
     rw [picardClass_tensor, picardClass_tensor, L.centeredIso.picardClass_eq, K.centeredIso.picardClass_eq]
@@ -102,6 +102,6 @@ theorem IsClassVII.hasPuncturedCover_of_elliptic_two_multiples :
   have hp : integralHolomorphicClass E X 1 (kappa (GX (TopCat.of X) ℤ) 1 hu (cl z hz)) ≠ 0 := by
     rw [hrep]
     exact hperiod
-  exact D.hasPuncturedCover_of_two_fibre_sections Q hcover k f.holomorphic f.surjective
+  exact D.hasPuncturedCover_of_two_fiber_sections Q hcover k f.holomorphic f.surjective
     (fun c ↦ (f.connected c).isPreconnected) hg a b hab s t hsa htb hsm htrans htriv hpos hu hz hp
 end ComplexGeometry

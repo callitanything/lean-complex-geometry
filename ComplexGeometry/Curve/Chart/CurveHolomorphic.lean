@@ -6,7 +6,7 @@ public import ComplexGeometry.Curve.Removable.Countable
 /-!
 # Testing holomorphic functions by composition with an open surjection
 
-No properness or connectedness of fibres is required for reflection
+No properness or connectedness of fibers is required for reflection
 of holomorphicity. The function downstairs is already specified.
 -/
 

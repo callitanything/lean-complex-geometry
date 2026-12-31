@@ -40,8 +40,8 @@ def generators : Set UpperAffine :=
 
 theorem group_eq : d.extension.group = Subgroup.closure d.generators := by
   have hstep : d.step ∈ Subgroup.closure d.generators := Subgroup.subset_closure (Or.inl rfl)
-  have hc : d.lattice.centre.val ∈ Subgroup.closure d.generators :=
-    Subgroup.subset_closure (Or.inr (Or.inl d.centre_eq))
+  have hc : d.lattice.center.val ∈ Subgroup.closure d.generators :=
+    Subgroup.subset_closure (Or.inr (Or.inl d.center_eq))
   have hg (i : Fin 2) : (d.lattice.generator i).val ∈ Subgroup.closure d.generators :=
     Subgroup.subset_closure (Or.inr (Or.inr ⟨i, (d.generator_eq i).symm⟩))
   apply le_antisymm
@@ -55,8 +55,8 @@ theorem group_eq : d.extension.group = Subgroup.closure d.generators := by
   apply (Subgroup.closure_le _).mpr
   rintro g (rfl|rfl|⟨i, rfl⟩)
   · exact d.extension.step_mem
-  · rw [← d.centre_eq]
-    exact d.extension.le_group d.lattice.centre.property
+  · rw [← d.center_eq]
+    exact d.extension.le_group d.lattice.center.property
   change shift (d.u i) (d.v i) (d.c i) ∈ d.extension.group
   rw [← d.generator_eq]
   exact d.extension.le_group (d.lattice.generator i).property

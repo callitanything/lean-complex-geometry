@@ -15,14 +15,14 @@ namespace ComplexGeometry
 
 open Module
 
-theorem finite_preimage_of_card_fibre {M Y : Type*} {p : Y → M} {S : Set M} (h : S.Finite)
+theorem finite_preimage_of_card_fiber {M Y : Type*} {p : Y → M} {S : Set M} (h : S.Finite)
     {n : ℕ} (hn : 0 < n) (hc : ∀ x, Nat.card {y : Y // p y = x} = n) :
     (p ⁻¹' S).Finite := by
   apply (h.biUnion (fun x _ ↦ show (p ⁻¹' {x}).Finite from
     finite_coe_iff.mp (Nat.finite_of_card_ne_zero ((hc x).trans_ne hn.ne')))).subset
   exact fun y hy ↦ mem_biUnion hy (show y ∈ p ⁻¹' {p y} from rfl)
 
-theorem sum_preimage_of_card_fibre {M Y : Type*} {p : Y → M} {S : Set M} (h : S.Finite)
+theorem sum_preimage_of_card_fiber {M Y : Type*} {p : Y → M} {S : Set M} (h : S.Finite)
     {n : ℕ} (hn : 0 < n) (hc : ∀ x, Nat.card {y : Y // p y = x} = n)
     (hf : (p ⁻¹' S).Finite) (f : M → ℤ) :
     ∑ y ∈ hf.toFinset, f (p y) = (n : ℤ) * ∑ x ∈ h.toFinset, f x := by

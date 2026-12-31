@@ -8,7 +8,7 @@ public import ComplexGeometry.Surface.EllipticBundle.Order
 The lifted map is holomorphic in sheared coordinates. Its horizontal
 component is holomorphic on each vertical line. If that component
 factors through the base, the induced map on the base and the restrictions
-to all lifted fibres are holomorphic.
+to all lifted fibers are holomorphic.
 -/
 
 public section

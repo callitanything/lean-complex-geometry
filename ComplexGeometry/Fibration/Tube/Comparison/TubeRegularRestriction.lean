@@ -1,12 +1,12 @@
 module
 
 public import ComplexGeometry.Fibration.Tube.Filling.TubeRestriction
-public import ComplexGeometry.Fibration.LocalProduct.RegularFibreContractible
+public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantRationalPullback
 public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
 
 /-!
-# Restriction of constant-sheaf cohomology to a regular fibre of a disc tube
+# Restriction of constant-sheaf cohomology to a regular fiber of a disc tube
 -/
 
 public section
@@ -41,16 +41,16 @@ theorem injective_pullConstant_regular_tube :
     Injective (BaseMap.pullConstant (TopCat.ofHom (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a)) ℚ 1) := by
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace E M
   let : StronglyLocallyContractibleSpace M := stronglyLocallyContractible_of_real_model E M
-  let : ParacompactSpace (fibreTube hp.continuous U) := DirectImage.paracompact_open _
+  let : ParacompactSpace (fiberTube hp.continuous U) := DirectImage.paracompact_open _
   let : CompactSpace ↥(p ⁻¹' {a.val}) :=
     isCompact_iff_compactSpace.mp (hpr.isCompact_preimage isCompact_singleton)
   let : ParacompactSpace ↥(p ⁻¹' {a.val}) := inferInstance
-  let q : C(↥(p ⁻¹' {a.val}), fibreTube hp.continuous U) :=
+  let q : C(↥(p ⁻¹' {a.val}), fiberTube hp.continuous U) :=
     inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a
   have hq : Injective (RationalCohomology.pullback q 1) :=
     injective_rationalPullback_tube_curve hp hpr hs e b hd a ha hc
-  exact injective_pullConstant_of_rationalPullback (X := fibreTube hp.continuous U)
+  exact injective_pullConstant_of_rationalPullback (X := fiberTube hp.continuous U)
     (Y := ↥(p ⁻¹' {a.val})) (DirectImage.locallyContractible_open _)
-    (locallyContractible_regularFibre hp a.val (hs a.val) ha) q hq
+    (locallyContractible_regularFiber hp a.val (hs a.val) ha) q hq
 
 end ComplexGeometry

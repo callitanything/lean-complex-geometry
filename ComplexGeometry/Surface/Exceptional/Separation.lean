@@ -43,7 +43,7 @@ open Classical in
 theorem disjoint_curveLift_iff (h : ¬ range f ⊆ S) :
     Disjoint (strictTransformSet e a S) (range (curveLift e a hf hn)) ↔
       D.intersectionWith hf e.toLinearEquiv =
-        if a ∈ S then CurveDivisor.degree (centreDivisor e a hf hn) else 0 := by
+        if a ∈ S then CurveDivisor.degree (centerDivisor e a hf hn) else 0 := by
   rw [← (smooth_strictTransform e a D).intersectionWith_eq_zero_iff e.toLinearEquiv
       (contMDiff_curveLift e a hf hn) (not_subset_strictTransformSet e a hf hn D h),
     intersectionWith_curveLift e a hf hn D,sub_eq_zero]
@@ -53,7 +53,7 @@ theorem disjoint_strictTransformSet_iff (h : ¬ range f ⊆ S) (ha : a ∈ S ∩
     Disjoint (strictTransformSet e a S) (strictTransformSet e a (range f)) ↔
       D.intersectionWith hf e.toLinearEquiv = 1 := by
   rw [← range_curveLift e a hf hn,disjoint_curveLift_iff e a hf hn D h,ite_eq_left ha.1,
-    centreDivisor_degree_of_embedding e a hf hn he hd,ite_eq_left ha.2]
+    centerDivisor_degree_of_embedding e a hf hn he hd,ite_eq_left ha.2]
 
 end PointBlowup
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
-# Period lattices for a quotient fibred by elliptic curves
+# Period lattices for a quotient fibered by elliptic curves
 -/
 
 @[expose] public noncomputable section

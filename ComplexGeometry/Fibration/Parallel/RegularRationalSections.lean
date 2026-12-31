@@ -36,7 +36,7 @@ variable [SecondCountableTopology X]
 higher direct image. -/
 def rationalValues (U : Opens B) :
     rationalFirstSections (⟨p, hp.continuous⟩ : C(X, B)) U →+
-      parallelFibreClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1 :=
+      parallelFiberClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1 :=
   letI := FiniteDimensional.proper ℂ E
   letI := ChartedSpace.locallyCompactSpace E X
   letI := stronglyLocallyContractible_of_real_model E X

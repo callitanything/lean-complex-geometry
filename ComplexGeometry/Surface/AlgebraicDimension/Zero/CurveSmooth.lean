@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.RootNeighbour
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.RootNeighbor
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCover
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCurve
 public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong

@@ -35,7 +35,7 @@ theorem commonPowerMultipliers_properlyDiscontinuous (a b : ℂˣ) {m : ℕ} (hm
   have ha1 : ‖(a : ℂ)‖ ≠ 1 := by rcases hside with h | h <;> linarith [h.1]
   obtain ⟨r,hr,hbr⟩ := exists_positive_common_weight ha hb hside
   apply properlyDiscontinuousSMul_of_finite_integer_displacement
-    (commonMultiplierDegree a b m) (finite_commonMultiplierDegree_fibre a b hm)
+    (commonMultiplierDegree a b m) (finite_commonMultiplierDegree_fiber a b hm)
     (fun p ↦ weightedPairHeight r ‖(a : ℂ)‖ p.2 - weightedPairHeight r ‖(a : ℂ)‖ p.1)
   · exact ((weightedPairHeight_continuous hr _).comp continuous_snd).sub
       ((weightedPairHeight_continuous hr _).comp continuous_fst)

@@ -5,7 +5,7 @@ public import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
 public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
 
 /-!
-# A smooth fibre support prevents a discriminant zero
+# A smooth fiber support prevents a discriminant zero
 -/
 
 @[expose] public noncomputable section
@@ -24,7 +24,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
   {p : X → B} {f : IsEllipticFibration E p} (D : f.PeriodData)
 
-/-- The comparison uses injectivity on neighbouring fibres only. The central
+/-- The comparison uses injectivity on neighboring fibers only. The central
 support may carry any positive geometric multiplicity. -/
 theorem discriminant_ne_zero_of_regularLocus (b : B)
     (hr : hypersurfaceRegularLocus E (p ⁻¹' {b}) = p ⁻¹' {b}) :
@@ -41,7 +41,7 @@ theorem discriminant_ne_zero_of_regularLocus (b : B)
     (show b ∈ _ from ⟨⟨hi,mem_chart_source ℂ b⟩,hbV⟩)
   have hu : (U : Set B) ⊆ (chartAt ℂ b).source := fun _ hz ↦ (hsub hz).1.2
   have hU : IsConnected (U : Set B) := isConnected_iff_connectedSpace.mpr inferInstance
-  have hs := irreducible_fibre_of_regularLocus f.holomorphic f.surjective b (f.connected b) hr
+  have hs := irreducible_fiber_of_regularLocus f.holomorphic f.surjective b (f.connected b) hr
   obtain ⟨A,hA,-⟩ := exists_rootPresentation_tube f.holomorphic f.proper f.connected
     (⟨b,hb⟩ : U) hU hu hs
   exact D.discriminant_ne_zero_of_root_tube (i := i) hb hU hu (fun _ hz ↦ (hsub hz).1.1)

@@ -44,7 +44,7 @@ theorem rational_bundle_of_double_cover_or_excess
     (hb : (bettiNumber Y 2).toNat < 8) (m : MinimalModel E Y) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : m.Space → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : m.Space → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     (∃ J : LineCocycle E M M, finrank ℂ (J.homLine (canonicalLine E M)).sections <
       finrank ℂ (J.cohomology 2)) ∨
       ∃ J : LineCocycle E m.Space m.Space, finrank ℂ (J.homLine (canonicalLine E m.Space)).sections <

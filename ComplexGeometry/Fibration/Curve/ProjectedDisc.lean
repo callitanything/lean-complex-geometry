@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Arc.SectionFillingDisc
-public import ComplexGeometry.Fibration.VerticalDivisor.FibreDivisorSection
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
-# A disc meeting the central fibre of a surjection to a curve
+# A disc meeting the central fiber of a surjection to a curve
 -/
 
 public section
@@ -26,21 +26,21 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hs : Surjective p) (a : V)
 
 include hv hs a in
-theorem exists_disc_through_fibre :
+theorem exists_disc_through_fiber :
     ∃ d : ℂ → M, p (d 0) = b ∧ ContMDiffOn 𝓘(ℂ) 𝓘(ℂ, E) ∞ d (ball 0 1) ∧
-      ∃ j : C(UpperDisc.disc, fibreTube hp.continuous V), ∀ z, (j z).val = d z.val := by
+      ∃ j : C(UpperDisc.disc, fiberTube hp.continuous V), ∀ z, (j z).val = d z.val := by
   obtain ⟨x, hx⟩ := hs b
   obtain ⟨y, hy⟩ := hs a.val
   have ha : p y ≠ b := hy ▸ (hv a.val).mp a.property
-  have hn : fibreDivisorSection hp b ≠ 0 := by
+  have hn : fiberDivisorSection hp b ≠ 0 := by
     intro he
     apply ha
-    apply (fibreDivisorSection_zero_iff hp b y).mp
+    apply (fiberDivisorSection_zero_iff hp b y).mp
     simp [he]
   obtain ⟨d, hd0, hd, j, hj⟩ :=
-    LineCocycle.exists_filling_disk_of_section (x := x) (V := fibreTube hp.continuous V) hn (by
+    LineCocycle.exists_filling_disk_of_section (x := x) (V := fiberTube hp.continuous V) hn (by
       intro z hz
-      exact (hv (p z)).mpr (fun h ↦ hz ((fibreDivisorSection_zero_iff hp b z).mpr h)))
+      exact (hv (p z)).mpr (fun h ↦ hz ((fiberDivisorSection_zero_iff hp b z).mpr h)))
   exact ⟨d, hd0 ▸ hx, hd, j, hj⟩
 
 end ComplexGeometry

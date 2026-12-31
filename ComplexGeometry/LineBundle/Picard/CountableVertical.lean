@@ -29,13 +29,13 @@ variable {E F : Type*} {M ι : Type}
   (hconn : ∀ b ∉ S, IsConnected (p ⁻¹' {b}))
 
 include hp hpr hs hconn in
-theorem countable_picardClasses_trivialOnRegularFibres {I : Type*}
+theorem countable_picardClasses_trivialOnRegularFibers {I : Type*}
     (L : I → LineCocycle E M ι)
-    (ht : ∀ i b, ∀ hb : b ∉ S, (L i).IsTrivialOnRegularFibre e hp b (hd b hb)) :
+    (ht : ∀ i b, ∀ hb : b ∉ S, (L i).IsTrivialOnRegularFiber e hp b (hd b hb)) :
     (Set.range fun i ↦ (L i).picardClass).Countable := by
   have hn : Sᶜ.Nonempty := hs.infinite_compl.nonempty
   let U : Opens RiemannSphere := ⟨Sᶜ, hs.isClosed.isOpen_compl⟩
-  have hU : (fibreTube hp.continuous U : Set M).Nonempty := by
+  have hU : (fiberTube hp.continuous U : Set M).Nonempty := by
     obtain ⟨b, hb⟩ := hn
     obtain ⟨x, hx⟩ := (hconn b hb).nonempty
     refine ⟨x, ?_⟩
@@ -44,7 +44,7 @@ theorem countable_picardClasses_trivialOnRegularFibres {I : Type*}
     simpa [hxb] using hb
   have hdisc : IsDiscrete (U : Set RiemannSphere)ᶜ := by simpa [U] using hs.isDiscrete
   have hZ : IsAnalyticHypersurface E (p ⁻¹' S) := by
-    simpa [U] using isAnalyticHypersurface_fibreTube hp hdisc hU
+    simpa [U] using isAnalyticHypersurface_fiberTube hp hdisc hU
   have hk : IsCompact (p ⁻¹' S) := hpr.isCompact_preimage hs.isCompact
   have htcount := hZ.countable_effectiveOn hk
   apply (RiemannSphere.countable_pullback_mul hp htcount).mono

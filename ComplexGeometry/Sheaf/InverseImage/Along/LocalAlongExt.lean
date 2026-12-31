@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.InverseImage.Along.SectionAlong
 
 /-!
-# Testing maps from the inverse image on a neighbourhood
+# Testing maps from the inverse image on a neighborhood
 -/
 
 public section

@@ -46,7 +46,7 @@ theorem quotient : IsQuotientCoveringMap p d.Shift where
     rintro g ⟨_, ⟨y, hy, rfl⟩, hgy⟩
     exact IsCancelSMul.right_cancel' g 1 y ((hinj hgy hy (h.proj_smul g y)).trans (one_smul _ _).symm)
 
-theorem vertical_eq_iff (z w v : ℂ) : p (z, w) = p (z, v) ↔ w - v ∈ d.fibre := by
+theorem vertical_eq_iff (z w v : ℂ) : p (z, w) = p (z, v) ↔ w - v ∈ d.fiber := by
   rw [eq_comm, h.orbits]
   constructor
   · rintro ⟨g, he⟩
@@ -55,12 +55,12 @@ theorem vertical_eq_iff (z w v : ℂ) : p (z, w) = p (z, v) ↔ w - v ∈ d.fibr
     have hm := g.mem
     rw [hu] at hm
     rw [← hv, add_sub_cancel_left]
-    exact (d.fibre.sub_mem_iff_left d.q_zero).mp hm
+    exact (d.fiber.sub_mem_iff_left d.q_zero).mp hm
   intro hv
-  exact ⟨⟨0, w - v, d.fibre.sub_mem hv d.q_zero⟩, by simp [smul_apply]⟩
+  exact ⟨⟨0, w - v, d.fiber.sub_mem hv d.q_zero⟩, by simp [smul_apply]⟩
 
 theorem bundle : HasEllipticBundle E Y := by
-  apply hasEllipticBundle_of_periods d.base d.fibre h.localDiffeomorph h.surjective
+  apply hasEllipticBundle_of_periods d.base d.fiber h.localDiffeomorph h.surjective
     _ _ h.vertical_eq_iff
   · intro x y he
     obtain ⟨g, rfl⟩ := (h.orbits y x).mp he.symm

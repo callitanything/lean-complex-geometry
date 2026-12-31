@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Divisor.Weight.WholeFibre
+public import ComplexGeometry.Divisor.Weight.WholeFiber
 
 /-!
 # Zeros of a section presented by components

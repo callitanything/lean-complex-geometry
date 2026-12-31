@@ -19,7 +19,7 @@ open scoped RiemannSphere
 def spherical233T (z : ℂ) : ℂ := (z^3)^2 - 20*z^3 - 8
 /-- The denominator factor of the spherical map. -/
 def spherical233H (z : ℂ) : ℂ := z*(z^3+8)
-/-- The factor controlling the fibre over one. -/
+/-- The factor controlling the fiber over one. -/
 def spherical233F (z : ℂ) : ℂ := z^3-1
 
 /-- The explicit numerator factor. -/
@@ -173,7 +173,7 @@ theorem spherical233Map_surjective : Surjective spherical233Map := by
   have hq : (q : RiemannSphere → RiemannSphere) = spherical233Map := FiniteHolomorphicMap.coe_ofMDifferentiable _ _
   simpa only [hq] using q.surjective
 
-/-- Every fibre of the spherical map is finite. -/
+/-- Every fiber of the spherical map is finite. -/
 theorem spherical233Map_finite_fiber (y : RiemannSphere) : (spherical233Map ⁻¹' {y}).Finite := by
   let q := FiniteHolomorphicMap.ofMDifferentiable
     (contMDiff_spherical233Map.mdifferentiable (by simp)) spherical233Map_nonconstant

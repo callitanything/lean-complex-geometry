@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Function.SquareMaximum
 
 /-!
-# The corrected square on a connected open neighbourhood
+# The corrected square on a connected open neighborhood
 -/
 
 @[expose] public noncomputable section

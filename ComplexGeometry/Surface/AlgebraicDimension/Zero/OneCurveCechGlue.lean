@@ -46,7 +46,7 @@ theorem IsReducedSection.exists_glued_normal_primitive
   have hg : g ∈ (K.pullback Y.holomorphic).sections := by
     apply (K.pullback Y.holomorphic).mem_sections_of_locally
     intro y
-    let V := fibreTube Y.holomorphic.continuous (U (Y.map y))
+    let V := fiberTube Y.holomorphic.continuous (U (Y.map y))
     have hy : y ∈ V := hU (Y.map y)
     refine ⟨V,hy,?_⟩
     have he : g ∘ (Subtype.val : V → Y.Source) =

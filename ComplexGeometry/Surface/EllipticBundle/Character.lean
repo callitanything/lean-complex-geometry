@@ -4,10 +4,10 @@ public import ComplexGeometry.Surface.EllipticBundle.Deck
 public import ComplexGeometry.Torus.EllipticCurve.Lift
 
 /-!
-# The linear character of the fibre action
+# The linear character of the fiber action
 
 An element of the fundamental group translates the base and on every
-lifted fibre has the same linear coefficient, a twelfth root of unity.
+lifted fiber has the same linear coefficient, a twelfth root of unity.
 This character measures the conjugation action on vertical periods.
 -/
 
@@ -37,7 +37,7 @@ variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B F : Submodule ℤ ℂ} [DiscreteTopology B] [DiscreteTopology F]
   {f : Y → EllipticQuotient B} (t : EllipticCoordinates E B F f)
 
-/-- Difference at one and zero on a lifted fibre. -/
+/-- Difference at one and zero on a lifted fiber. -/
 def slope (g : deck t.proj) (z : ℂ) :=
   (g • (z, (1 : ℂ))).2 - (g • (z, (0 : ℂ))).2
 
@@ -92,7 +92,7 @@ theorem slope_mul (g h : deck t.proj) : t.slope (g * h) 0 = t.slope g 0 * t.slop
   rw [add_sub_add_right_eq_sub, ← mul_sub]
   rfl
 
-/-- Linear character of the action on the elliptic fibre. -/
+/-- Linear character of the action on the elliptic fiber. -/
 def linearCharacter : deck t.proj →* ℂˣ where
   toFun g := (rootsOfUnity.mkOfPowEq _ (t.slope_pow g 0)).val
   map_one' := Units.ext (by

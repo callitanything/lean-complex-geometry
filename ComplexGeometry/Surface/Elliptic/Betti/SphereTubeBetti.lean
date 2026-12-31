@@ -40,11 +40,11 @@ theorem firstBettiNumber_punctured_sphere_tube
   let : CompactSpace ↥(p ⁻¹' {a.val}) := isCompact_iff_compactSpace.mp
     (f.proper.isCompact_preimage isCompact_singleton)
   let : PathConnectedSpace ↥(p ⁻¹' {a.val}) := isPathConnected_iff_pathConnectedSpace.mp
-    (isPathConnected_fibre_of_one_regularFibre f.holomorphic f.proper hreg (f.connected a.val) _)
+    (isPathConnected_fiber_of_one_regularFiber f.holomorphic f.proper hreg (f.connected a.val) _)
   have h := (hasLocalProducts_tube f.holomorphic f.proper f.surjective (U := U) hd).firstBettiNumber_tube D hx
   have hb : firstBettiNumber U = ((Nat.card S - 1 : ℕ) : ℕ∞) :=
     firstBettiNumber_punctured_sphere hs hn
-  rw [hb,f.finrank_invariantFibreClasses_of_euler_zero ha hχ hd a,← ENat.natCast_add] at h
+  rw [hb,f.finrank_invariantFiberClasses_of_euler_zero ha hχ hd a,← ENat.natCast_add] at h
   exact h
 
 end ComplexGeometry.IsEllipticFibration

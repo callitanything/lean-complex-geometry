@@ -41,7 +41,7 @@ theorem exists_local_fraction (d : 2 ≤ finrank ℂ E)
     intro hz
     obtain ⟨V,hV,ho,hyV⟩ := mem_nhds_iff.mp (inter_mem hu hz)
     let W : Opens Y := ⟨V,ho⟩
-    let T := fibreTube hp.holomorphic.continuous W
+    let T := fiberTube hp.holomorphic.continuous W
     apply hv W (fun _ h ↦ (hV h).1) hyV
     have hD : Dense ((Subtype.val : T → X) ⁻¹' {x | t.val x ≠ 0}) :=
       ht.preimage T.isOpen.isOpenEmbedding_subtypeVal.isOpenMap

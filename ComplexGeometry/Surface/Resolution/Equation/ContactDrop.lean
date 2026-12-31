@@ -48,7 +48,7 @@ theorem exists_lt_contactOrderAt (hm : L.multiplicityAt s a = ↑(m+1 : ℕ))
   obtain ⟨rfl,rfl⟩ := persistent_slope hc hf hg.analytic hz hv hu
   have ht : IsPlaneTransformAt F G (m+1) 0 := ⟨hg.analytic,hu⟩
   obtain ⟨l,hl,ho⟩ := ht.exists_lt_contact hf.analytic (by omega) hk
-  exact ⟨l,hl,ψ,G,j,hb,hg,ht.isVerticallyCentred hf hv,hj,ho⟩
+  exact ⟨l,hl,ψ,G,j,hb,hg,ht.isVerticallyCentered hf hv,hj,ho⟩
 
 theorem smoothSupportAt_strictTransform_of_ne (hp : blowdown e a p ≠ a)
     (h : HasSmoothSupportAt s (blowdown e a p)) :

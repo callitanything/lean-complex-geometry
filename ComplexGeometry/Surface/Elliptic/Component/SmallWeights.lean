@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFibre
+public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFiber
 public import ComplexGeometry.Surface.Fibration.Primitive.IrreduciblePrimitive
 public import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
 
-/-! # Multiplicities for small elliptic fibres -/
+/-! # Multiplicities for small elliptic fibers -/
 
 @[expose] public noncomputable section
 open Function Filter Set TopologicalSpace IsManifold
@@ -20,37 +20,37 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 omit [CompactSpace X] [T2Space X] in
 /-- The sole component has primitive weight one and its actual weight is the
-positive fibre multiplicity. -/
+positive fiber multiplicity. -/
 theorem sole_component_weights
-    [Subsingleton ↥(divisorComponents (fibreDivisorSection f.holomorphic b))] :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    [Subsingleton ↥(divisorComponents (fiberDivisorSection f.holomorphic b))] :
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     let := D.finite.fintype
     0 < D.multiplicity ∧ ∀ i, D.primitiveWeight i = 1 ∧ D.weight i = D.multiplicity := by
   dsimp only
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
   obtain ⟨x,hx⟩ := f.surjective b
-  have hz : (fibreDivisorSection f.holomorphic b).val x = 0 := by
-    have : x ∈ {y | (fibreDivisorSection f.holomorphic b).val y = 0} := by
-      rw [fibreDivisor_support]; exact hx
+  have hz : (fiberDivisorSection f.holomorphic b).val x = 0 := by
+    have : x ∈ {y | (fiberDivisorSection f.holomorphic b).val y = 0} := by
+      rw [fiberDivisor_support]; exact hx
     exact this
   refine ⟨D.multiplicity_pos ⟨x,hz⟩,?_⟩
   intro i
-  have hi : IsIrreducibleAnalyticSubset E {y | (fibreDivisorSection f.holomorphic b).val y = 0} := by
-    rw [fibreDivisor_support f.holomorphic b, ← f.sole_component_eq_fibre b i]
+  have hi : IsIrreducibleAnalyticSubset E {y | (fiberDivisorSection f.holomorphic b).val y = 0} := by
+    rw [fiberDivisor_support f.holomorphic b, ← f.sole_component_eq_fiber b i]
     exact i.property.1.1
   have hw := D.primitiveWeight_eq_one_of_irreducible hi i
   exact ⟨hw, by simpa [hw] using (D.multiplicity_mul_primitiveWeight i).symm⟩
 
 /-- Two components have equal positive multiplicity and primitive weight one. -/
 theorem two_components_weights (hm : IsRelativelyMinimal E p)
-    (i j : ↥(divisorComponents (fibreDivisorSection f.holomorphic b))) (hij : i ≠ j)
+    (i j : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hij : i ≠ j)
     (hcover : ∀ a, a = i ∨ a = j) :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     let := D.finite.fintype
     0 < D.multiplicity ∧ ∀ a, D.primitiveWeight a = 1 ∧ D.weight a = D.multiplicity := by
   dsimp only
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
   have htwo := f.two_components_intersection_eq_two b hm i j hij hcover
   obtain ⟨_,hi,hj⟩ := f.component_intersection_eq_two b hm i j hij htwo
@@ -63,14 +63,14 @@ theorem two_components_weights (hm : IsRelativelyMinimal E p)
 
 /-- Three components have equal positive multiplicity and primitive weight one. -/
 theorem three_components_weights (hm : IsRelativelyMinimal E p)
-    (i j k : ↥(divisorComponents (fibreDivisorSection f.holomorphic b)))
+    (i j k : ↥(divisorComponents (fiberDivisorSection f.holomorphic b)))
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
     (hcover : ∀ a, a = i ∨ a = j ∨ a = k) :
-    let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
     let := D.finite.fintype
     0 < D.multiplicity ∧ ∀ a, D.primitiveWeight a = 1 ∧ D.weight a = D.multiplicity := by
   dsimp only
-  let D := isCompactDivisor_of_connected_fibres f.holomorphic b f.proper f.connected
+  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
   let := D.finite.fintype
   have hw := (f.three_components_form_triangle b hm i j k hij hik hjk hcover).1
   have hp : 0 < D.multiplicity := by rw [← hw i]; exact D.weight_pos i

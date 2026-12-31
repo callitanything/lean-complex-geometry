@@ -91,7 +91,7 @@ theorem IsClassVII.exists_third_root_cover (hVII : IsClassVII E X)
   have h := classVII_cover_of_euler_zero hVII ha hb
     (LineCocycle.Root.isCoveringMap_base (s := s) (hn := h3) (hs := hs))
     (LineCocycle.Root.isLocalDiffeomorph_base (s := s) (hn := h3) (hs := hs))
-    h3 (LineCocycle.Root.card_fibre (s := s) (hn := h3) (hs := hs)) hχ
+    h3 (LineCocycle.Root.card_fiber (s := s) (hn := h3) (hs := hs)) hχ
   exact ⟨T,s,hs,hc,ho,inferInstance,h.1,h.2.1,h.2.2,
     LineCocycle.Root.isTrivial_pullback⟩
 

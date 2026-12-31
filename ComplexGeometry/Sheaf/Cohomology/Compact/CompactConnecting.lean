@@ -43,7 +43,7 @@ theorem along_inclusion (F : AbSheaf X) (h : Z ⊆ (D : Set X)) :
   rfl
 
 /-- A class which becomes zero on the compact subset is already a
-boundary on an open neighbourhood of that subset. -/
+boundary on an open neighborhood of that subset. -/
 theorem alongConnecting_eq_zero_iff [Trace.PointSeparated Z] (hZ : IsCompact Z)
     (h : Z ⊆ (D : Set X)) (s : S T.X₃.obj D) :
     alongConnecting (Trace.incl Z) hT (D := D) (Trace.top_le_tr h) s = 0 ↔

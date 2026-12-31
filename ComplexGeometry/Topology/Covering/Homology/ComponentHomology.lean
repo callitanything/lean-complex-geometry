@@ -7,7 +7,7 @@ public import ComplexGeometry.Topology.Covering.Homology.HomologyCover
 # First homology and the stabilizer of a component of a finite cover
 
 Work on a connected component even if the original space of the cover
-is disconnected. A simply transitive action on each fibre restricts to
+is disconnected. A simply transitive action on each fiber restricts to
 a quotient covering for the stabilizer.
 -/
 

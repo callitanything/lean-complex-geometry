@@ -67,7 +67,7 @@ theorem exists_prod_equiv_of_ne_zero [FiniteDimensional ℂ E] {v : E} (hv : v �
     change (0 : E) + z • v = _
     exact zero_add _⟩
 
-/-- A nonzero analytic germ vanishing at the centre admits a vertical
+/-- A nonzero analytic germ vanishing at the center admits a vertical
 coordinate with an isolated zero on the central line. -/
 theorem exists_isolated_direction [FiniteDimensional ℂ E] (ha : AnalyticAt ℂ f x)
     (hx : f x = 0) (hn : ¬ f =ᶠ[𝓝 x] 0) :

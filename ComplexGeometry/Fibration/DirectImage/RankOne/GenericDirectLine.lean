@@ -4,9 +4,9 @@ public import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedDirectFrame
 public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
 
 /-!
-# Rank-one direct images including all singular fibres
+# Rank-one direct images including all singular fibers
 
-The hypothesis on the dimension can be checked on regular fibres
+The hypothesis on the dimension can be checked on regular fibers
 only, or outside a specified closed discrete exceptional set.
 -/
 
@@ -33,7 +33,7 @@ variable [T2Space M] [T2Space B] [PreconnectedSpace M] [Nontrivial B]
 theorem exists_directImageLine_off_discrete (hpr : IsProperMap p)
     {S : Set B} (hc : IsClosed S) (hS : IsDiscrete S)
     (hd : ∀ b ∉ S, ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
-    (hr : ∀ b, ∀ hb : b ∉ S, regularFibreSectionDimension e hp L b (hd b hb) = 1) :
+    (hr : ∀ b, ∀ hb : b ∉ S, regularFiberSectionDimension e hp L b (hd b hb) = 1) :
     ∃ A : LineCocycle ℂ B B, Nonempty
       (A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf) := by
   apply exists_directImageLine_of_generic_rank_one e hp hpr
@@ -43,7 +43,7 @@ theorem exists_directImageLine_off_discrete (hpr : IsProperMap p)
 
 theorem exists_directImageLine_of_regular_rank_one (hpr : IsProperMap p)
     (hr : ∀ b, ∀ hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFibreSectionDimension e hp L b hd = 1) :
+      regularFiberSectionDimension e hp L b hd = 1) :
     ∃ A : LineCocycle ℂ B B, Nonempty
       (A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf) := by
   apply exists_directImageLine_of_generic_rank_one e hp hpr

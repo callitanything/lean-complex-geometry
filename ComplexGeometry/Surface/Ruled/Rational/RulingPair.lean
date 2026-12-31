@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.FibreNumbers
+public import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
 public import ComplexGeometry.Curve.RiemannRoch.SectionBounds
 
 /-!
@@ -26,26 +26,26 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 
 omit [FiniteDimensional ℂ E] [CompactSpace X] [ConnectedSpace X] [T2Space X]
     [IsManifold 𝓘(ℂ,E) ∞ X] in
-theorem exists_fibre_pair_of_genus_zero (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+theorem exists_fiber_pair_of_genus_zero (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
     (hg : curveGenus B = 0) (b : B) :
     ∃ w : ((line (point b)).pullback hp).sections,
-      ∀ x, (fibreDivisorSection hp b).val x ≠ 0 ∨ w.val x ≠ 0 := by
+      ∀ x, (fiberDivisorSection hp b).val x ≠ 0 ∨ w.val x ≠ 0 := by
   obtain ⟨c,hc⟩ := exists_ne b
   have he : (line (point c)).picardClass = (line (point b)).picardClass :=
     (picardClass_eq_iff_degree_eq_of_genus_zero hg).mpr
       ((isPointSection c).degree_eq_one.trans (isPointSection b).degree_eq_one.symm)
   obtain ⟨e⟩ := (picardClass_eq_iff _ _).mp he
-  refine ⟨(e.pullback hp).sectionsEquiv (fibreDivisorSection hp c),fun x ↦ ?_⟩
+  refine ⟨(e.pullback hp).sectionsEquiv (fiberDivisorSection hp c),fun x ↦ ?_⟩
   rw [Iso.sectionsEquiv_apply]
   by_cases hx : p x = b
   · exact .inr (mul_ne_zero ((e.pullback hp).ne_zero _)
-      (fun hz ↦ hc (((fibreDivisorSection_zero_iff hp c x).mp hz).symm.trans hx)))
-  exact .inl (fun hz ↦ hx ((fibreDivisorSection_zero_iff hp b x).mp hz))
+      (fun hz ↦ hc (((fiberDivisorSection_zero_iff hp c x).mp hz).symm.trans hx)))
+  exact .inl (fun hz ↦ hx ((fiberDivisorSection_zero_iff hp b x).mp hz))
 
 /-- The comparison concerns lines on the original surface only. No
 splitting theorem for vector bundles on the base is needed. -/
-theorem IsHolomorphicFibreBundle.exists_twisted_pair_of_genus_zero
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p)
+theorem IsHolomorphicFiberBundle.exists_twisted_pair_of_genus_zero
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p)
     (d : finrank ℂ E = 2) (ha : algebraicDimension E X = 2) (hg : curveGenus B = 0)
     (hne : ¬ ∃ J : LineCocycle E X X, finrank ℂ (J.homLine (canonicalLine E X)).sections <
       finrank ℂ (J.cohomology 2)) :
@@ -55,9 +55,9 @@ theorem IsHolomorphicFibreBundle.exists_twisted_pair_of_genus_zero
         F.intersectionNumber d A = 1 ∧ Dense {x | s.val x ≠ 0} ∧
         Dense {x | t.val x ≠ 0} ∧ (commonZeros s t).Finite := by
   obtain ⟨b⟩ := (inferInstance : Nonempty B)
-  obtain ⟨w,hw⟩ := exists_fibre_pair_of_genus_zero h.1 hg b
-  obtain ⟨hr,hi,hf,hk⟩ := h.sphere_fibre_numbers d b
-  exact ⟨_,fibreDivisorSection h.1 b,w,hw,hf,
-    hr.exists_twisted_pair_of_isotropic hi (isNefOnCurves_fibre h.1 h.2.1 b d) ha hf hk hne⟩
+  obtain ⟨w,hw⟩ := exists_fiber_pair_of_genus_zero h.1 hg b
+  obtain ⟨hr,hi,hf,hk⟩ := h.sphere_fiber_numbers d b
+  exact ⟨_,fiberDivisorSection h.1 b,w,hw,hf,
+    hr.exists_twisted_pair_of_isotropic hi (isNefOnCurves_fiber h.1 h.2.1 b d) ha hf hk hne⟩
 
 end ComplexGeometry

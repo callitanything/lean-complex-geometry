@@ -29,7 +29,7 @@ def pullbackUnit : K.moduleSheaf ⟶ (holomorphicPushforward hi).obj (K.pullback
   directMap hi (Hom.identity (K.pullback hi))
 
 theorem pullbackUnit_app {U : Opens M} (t : K.sectionsOn U) :
-    (show (K.pullback hi).sectionsOn (fibreTube hi.continuous U) from
+    (show (K.pullback hi).sectionsOn (fiberTube hi.continuous U) from
       (K.pullbackUnit hi).val.app (op U) t) = K.pullbackOn hi U t := by
   apply Subtype.ext
   funext x
@@ -37,7 +37,7 @@ theorem pullbackUnit_app {U : Opens M} (t : K.sectionsOn U) :
 
 theorem pullbackUnit_eq_zero_iff {U : Opens M} (t : K.sectionsOn U) :
     (K.pullbackUnit hi).val.app (op U) t = 0 ↔ ∀ x : U, x.val ∈ range i → t.val x = 0 := by
-  change (show (K.pullback hi).sectionsOn (fibreTube hi.continuous U) from
+  change (show (K.pullback hi).sectionsOn (fiberTube hi.continuous U) from
     (K.pullbackUnit hi).val.app (op U) t) = 0 ↔ _
   rw [pullbackUnit_app]
   constructor

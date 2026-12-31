@@ -6,7 +6,7 @@ public import ComplexGeometry.Surface.Adjunction.SequenceGenus
 public import ComplexGeometry.Divisor.Hypersurface.Cohomology
 
 /-!
-# The delta sum and the multiplicities at the successive centres
+# The delta sum and the multiplicities at the successive centers
 -/
 
 @[expose] public noncomputable section
@@ -45,7 +45,7 @@ theorem arithmeticGenus_eq_add_delta :
   subst Z
   exact R.isCurveNormalization.arithmeticGenus_eq R.dimension hr
 
-/-- Count every centre in the resolution, including infinitely near points. -/
+/-- Count every center in the resolution, including infinitely near points. -/
 theorem twice_totalDelta_eq :
     2 * R.isCurveNormalization.totalDelta =
       (R.multiplicities.map fun (m : ℕ) ↦ (m : ℤ) * (m - 1)).sum := by

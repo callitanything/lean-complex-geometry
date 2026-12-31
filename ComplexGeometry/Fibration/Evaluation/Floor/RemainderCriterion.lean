@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderFibre
+public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderFiber
 public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedRatio
 
 /-!
-# All fibres after clearing the denominators
+# All fibers after clearing the denominators
 
 This does not require the canonical class or any hypothesis on
 the genus of the base.
@@ -23,13 +23,13 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p}
   [T1Space B] {q : B → ℚ} (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  (h : ∀ b, HasFibreRatioAt hp u b (q b)) (k : ℕ)
+  (h : ∀ b, HasFiberRatioAt hp u b (q b)) (k : ℕ)
 
 open CurveDivisor
 
 theorem floorRemainder_nowhere_zero_iff (hk : 0 < k) (hd : ∀ b, (q b).den ∣ k) :
     (∀ x, (floorRemainder ho hc hs h k).val x ≠ 0) ↔
-      ∀ b, HasProportionalFibreAt hp u b (q b) := by
+      ∀ b, HasProportionalFiberAt hp u b (q b) := by
   constructor
   · intro hn b
     apply (floorRemainder_ne_zero_iff_proportional ho hc hs h k hk
@@ -42,7 +42,7 @@ theorem floorRemainder_nowhere_zero_iff (hk : 0 < k) (hd : ∀ b, (q b).den ∣ 
 
 theorem floorRemainder_commonDenominator_iff [CompactSpace B] :
     (∀ x, (floorRemainder ho hc hs h (commonDenominator (ratioDivisor ho hc hs h))).val x ≠ 0) ↔
-      ∀ b, HasProportionalFibreAt hp u b (q b) := by
+      ∀ b, HasProportionalFiberAt hp u b (q b) := by
   apply floorRemainder_nowhere_zero_iff ho hc hs h _ (commonDenominator_pos _)
   intro b
   apply (floorDivisor_toNat_eq_iff ho hc hs h _ b).mp

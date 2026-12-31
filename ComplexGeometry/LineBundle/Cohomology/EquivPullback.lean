@@ -30,7 +30,7 @@ theorem isIso_pullbackUnit_of_equiv : IsIso (L.pullbackUnit φ.contMDiff) := by
   · intro a b h
     apply Subtype.ext
     funext y
-    let z : fibreTube φ.continuous U := ⟨φ.symm y,by
+    let z : fiberTube φ.continuous U := ⟨φ.symm y,by
       change φ (φ.symm y) ∈ U
       rw [φ.apply_symm_apply]
       exact y.property⟩
@@ -38,15 +38,15 @@ theorem isIso_pullbackUnit_of_equiv : IsIso (L.pullbackUnit φ.contMDiff) := by
     simpa only [pullbackOn_apply,hz] using congrFun (congrArg Subtype.val h) z
   · intro t
     let f : X → ℂ :=
-      Function.extend (Subtype.val : fibreTube φ.continuous U → X) t.val (fun _ ↦ 0)
-    have hft : f ∘ (Subtype.val : fibreTube φ.continuous U → X) = t.val :=
+      Function.extend (Subtype.val : fiberTube φ.continuous U → X) t.val (fun _ ↦ 0)
+    have hft : f ∘ (Subtype.val : fiberTube φ.continuous U → X) = t.val :=
       funext (Subtype.val_injective.extend_apply t.val (fun _ ↦ 0))
     have hf := (mem_sectionsOn_iff_coeff (L.pullback φ.contMDiff)).mp (hft ▸ t.property)
     have ht : (f ∘ φ.symm) ∘ (Subtype.val : U → Y) ∈ L.sectionsOn U := by
       apply L.mem_sectionsOn_iff_coeff.mpr
       intro i
       have hh : MapsTo φ.symm ((U : Set Y) ∩ L.domain i)
-          (↑(fibreTube φ.continuous U) ∩ ↑((L.pullback φ.contMDiff).domain i)) := by
+          (↑(fiberTube φ.continuous U) ∩ ↑((L.pullback φ.contMDiff).domain i)) := by
         intro y hy
         change φ (φ.symm y) ∈ (U : Set Y) ∩ L.domain i
         rwa [φ.apply_symm_apply]

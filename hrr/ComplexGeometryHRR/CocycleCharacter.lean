@@ -41,7 +41,7 @@ theorem line_character_first :
     (singularCohomologyRationalization X 2 (firstChernClass L r)) 1).trans (pow_one _)
 
 section Cocycle
-attribute [local instance] normOnFibre scalarsOnFibre
+attribute [local instance] normOnFiber scalarsOnFiber
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [ChartedSpace E X] (K : LineCocycle E X ι)
 local instance : TopologicalSpace (TotalSpace Unit K.bundleCore.Fiber) :=

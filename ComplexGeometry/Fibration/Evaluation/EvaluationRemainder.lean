@@ -30,7 +30,7 @@ variable {E ι κ : Type*} {M B : Type}
   {L : LineCocycle E M ι} {A : LineCocycle ℂ B κ}
   (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
 
 theorem power_picardClass_eq_pullback_mul_remainder (k : ℕ) :
     (L.power k).picardClass =

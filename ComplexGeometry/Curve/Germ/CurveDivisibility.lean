@@ -8,7 +8,7 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 # Divisibility of holomorphic germs on a smooth complex curve
 
 All quotients below are witnessed by holomorphic functions on a
-neighbourhood. A denominator is allowed to have a zero at the point.
+neighborhood. A denominator is allowed to have a zero at the point.
 -/
 
 public section

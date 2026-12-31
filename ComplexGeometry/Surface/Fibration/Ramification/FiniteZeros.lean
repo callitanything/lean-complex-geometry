@@ -40,7 +40,7 @@ theorem exists_relativeTangent_finite_zeros :
   obtain ⟨V,hV,hn,he⟩ := exists_relativeTangent_map hp hs S e hS
   have hz (x : X) (hx : V x = 0) : p x ∈ S ∧ x ∉ hypersurfaceRegularLocus E (p ⁻¹' {p x}) :=
     not_imp.mp fun h ↦ hn x h hx
-  refine ⟨V,hV,(finite_singular_fibre_supports hp hs S d).subset (fun x ↦ hz x),?_,hz⟩
+  refine ⟨V,hV,(finite_singular_fiber_supports hp hs S d).subset (fun x ↦ hz x),?_,hz⟩
   intro x
   change Surjective (modelDifferential E ℂ p x) ↔ _
   rw [LinearMap.surjective_iff_ne_zero, ← (surfaceVector e).map_ne_zero_iff,

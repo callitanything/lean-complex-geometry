@@ -22,7 +22,7 @@ variable {B : Type} {ι : Type*} [TopologicalSpace B] [ChartedSpace ℂ B]
   (L : LineCocycle ℂ B ι)
 
 /-- The Euler number computed using the same complex orientation
-convention on the base and on the fibres. -/
+convention on the base and on the fibers. -/
 def eulerNumber : ℤ :=
   ((complexHomologicalOrientation B).evalFundamentalClass Complex.finrank_real_complex
     Singular.integerCoefficients.{0} (ContinuousMap.id B) L.eulerClass).down

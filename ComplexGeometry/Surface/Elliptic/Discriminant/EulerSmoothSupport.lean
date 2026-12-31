@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Discriminant.SmoothSupportDiscriminant
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothFibreEquality
+public import ComplexGeometry.Surface.Elliptic.Equality.SmoothFiberEquality
 
 /-!
 # The equality case of the holomorphic Euler characteristic bound
@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 include f hm
 
 /-- Equality is detected by smoothness of the supports. No restriction on the
-common multiplicities of the fibres enters this criterion. -/
+common multiplicities of the fibers enters this criterion. -/
 theorem euler_eq_zero_iff_regularLocus :
     structureEulerChar E X = 0 ↔
       ∀ b, hypersurfaceRegularLocus E (p ⁻¹' {b}) = p ⁻¹' {b} := by
@@ -47,9 +47,9 @@ theorem euler_pos_iff_singular_support :
   rw [lt_iff_le_and_ne, and_iff_right (f.structureEulerChar_nonneg hm), ne_comm,
     Ne, f.euler_eq_zero_iff_smooth_supports hm,not_forall]
 
-theorem euler_eq_zero_iff_primitiveFibre [CompactSpace B] [ConnectedSpace B] [Nontrivial B] :
+theorem euler_eq_zero_iff_primitiveFiber [CompactSpace B] [ConnectedSpace B] [Nontrivial B] :
     structureEulerChar E X = 0 ↔ ∀ b,
-      IsDefiningSection (primitiveFibreSection f.holomorphic f.surjective b) (p ⁻¹' {b}) := by
+      IsDefiningSection (primitiveFiberSection f.holomorphic f.surjective b) (p ⁻¹' {b}) := by
   refine ⟨f.isDefiningSection_of_euler_eq_zero hm,fun h ↦ ?_⟩
   obtain ⟨e,-⟩ := f.regular_genus
   exact (f.euler_eq_zero_iff_smooth_supports hm).mpr fun b ↦ (h b).isSmoothHypersurface e

@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.RegularFibre
+public import ComplexGeometry.Surface.Elliptic.RegularFiber
 public import ComplexGeometry.Surface.Elliptic.Canonical.BundleFormula
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.SectionPeriod
 
 /-!
-# Applying the canonical bundle formula without auxiliary fibre data
+# Applying the canonical bundle formula without auxiliary fiber data
 -/
 
 @[expose] public noncomputable section
@@ -38,10 +38,10 @@ theorem exists_canonical_formula :
       let A := R.homLine (canonicalLine ℂ B)
       A.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
       Nonempty (((A.pullback h.holomorphic).tensor
-        (multipleFibreLine h.holomorphic h.surjective)).Iso (canonicalLine E X)) ∧
+        (multipleFiberLine h.holomorphic h.surjective)).Iso (canonicalLine E X)) ∧
       ∀ k : ℕ, plurigenus E X k =
-        finrank ℂ (roundedLine A (multipleFibreCorrection h.holomorphic h.surjective) k).sections := by
-  obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFibre
+        finrank ℂ (roundedLine A (multipleFiberCorrection h.holomorphic h.surjective) k).sections := by
+  obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFiber
   obtain ⟨_,R,hR,hχ,hdeg,_,ψ,_,_,hP⟩ :=
     exists_elliptic_dual_formula h.holomorphic e c hd hc hg hm
   exact ⟨R,hR,hχ,hdeg,⟨ψ⟩,fun k ↦ (hP k).2⟩
@@ -51,7 +51,7 @@ theorem kodairaDimension_eq :
       if ellipticDegree h.holomorphic h.surjective < 0 then ⊥
       else if 0 < ellipticDegree h.holomorphic h.surjective then 1
       else if canonicalOrder E X ≠ 0 then 0 else ⊥ := by
-  obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFiber
   exact kodairaDimension_of_elliptic h.holomorphic e c hd hc hg hm h.surjective
 
 end IsEllipticFibration

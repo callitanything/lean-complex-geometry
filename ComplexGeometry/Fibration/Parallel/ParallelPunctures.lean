@@ -2,8 +2,8 @@ module
 
 public import ComplexGeometry.Fibration.Plane.PuncturePaths
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Topology.FibreBundle.Invariant.InvariantRestriction
-public import ComplexGeometry.Topology.FibreBundle.Parallel.ParallelRestriction
+public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantRestriction
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelRestriction
 
 /-!
 # Parallel cohomology classes across extra punctures of a curve
@@ -42,7 +42,7 @@ theorem bijective_restrictParallel_of_discrete_compl (hn : (V : Set B).Nonempty)
   let K := hasLocalProducts_tube hp hpr hs (fun x hx ↦ hd x (hle hx))
   have hk (a : U) : IsCompact (p₀ ⁻¹' {a.val}) :=
     hpr.isCompact_preimage isCompact_singleton
-  have he := H.invariantFibreClasses_eq_of_paths hle a
+  have he := H.invariantFiberClasses_eq_of_paths hle a
     (fun γ ↦ exists_path_in_open_of_discrete_compl hle hv a a γ) n
   exact bijective_restrictParallel H K hk hle a he
 

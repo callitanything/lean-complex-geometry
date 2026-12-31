@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Elliptic.Flow.VerticalField
 public import ComplexGeometry.Manifold.VectorField.VelocityDifferential
 
 /-!
-# Tangency and transition of the normalized field, including at multiple fibres
+# Tangency and transition of the normalized field, including at multiple fibers
 -/
 
 @[expose] public noncomputable section

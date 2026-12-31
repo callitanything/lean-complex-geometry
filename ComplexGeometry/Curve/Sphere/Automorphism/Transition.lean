@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.FibreBundle.Transition
+public import ComplexGeometry.Manifold.FiberBundle.Transition
 public import ComplexGeometry.Curve.Sphere.Automorphism.Family
 
 /-!
@@ -23,7 +23,7 @@ variable {E D M B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable (s : HolomorphicBundleChart E D ℂ RiemannSphere p U)
   (t : HolomorphicBundleChart E D ℂ RiemannSphere p U')
 
-/-- On a neighbourhood of every base point in the overlap, the
+/-- On a neighborhood of every base point in the overlap, the
 transition from $s$ to $t$ has one holomorphic matrix representative. -/
 theorem exists_fractionalLinear_change (hb₀ : b₀ ∈ U ∩ U') :
     ∃ V : Set B, IsOpen V ∧ b₀ ∈ V ∧ V ⊆ U ∩ U' ∧

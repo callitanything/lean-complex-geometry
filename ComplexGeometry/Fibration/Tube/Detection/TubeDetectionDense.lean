@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
 
 /-!
-# Propagation of single-fibre detection across a dense set
+# Propagation of single-fiber detection across a dense set
 -/
 
 public section

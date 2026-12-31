@@ -23,7 +23,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {b c : B} {f g : X → ℂ}
 
 variable (x b c f) in
-/-- A function on the surface that is the centred coordinate on the first
+/-- A function on the surface that is the centered coordinate on the first
 branch and zero on the second. -/
 def IsBranchCoordinate (_hi : ContMDiff 𝓘(ℂ) 𝓘(ℂ,E) ∞ i) : Prop :=
   i b = x ∧ i c = x ∧ ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x ∧ f x = 0 ∧

@@ -30,7 +30,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
-  {q : RiemannSphere → ℚ} (h : ∀ b, HasFibreRatioAt hp u b (q b))
+  {q : RiemannSphere → ℚ} (h : ∀ b, HasFiberRatioAt hp u b (q b))
   {ν : Type*} (A : LineCocycle ℂ RiemannSphere ν)
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   {d : ℤ} (hA : A.picardClass = hyperplane.picardClass ^ d)

@@ -23,7 +23,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p) (e : E ≃ₗ[ℂ] ℂ × ℂ)
   [T2Space B] [PreconnectedSpace X] [ConnectedSpace B] [CompactSpace B] [Nontrivial B]
   (c : B) (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
 
 include hpr hc hg
 
@@ -36,7 +36,7 @@ theorem elliptic_image_nonvanishing {ι κ : Type*}
     Nontrivial ((A.pullback hp).cohomology 2) ∧
       Nontrivial (((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X)) := by
   have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
-  have ha (b : B) := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc b).isConnected
+  have ha (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   exact (canonicalImageIso_iff_two_twists hp ρ hpr ha d φ).mp
     (elliptic_residue_iso hp hpr e c hd hc hg φ ρ)
 
@@ -49,7 +49,7 @@ theorem LineCocycle.elliptic_pullback_duality {ι : Type*} (L : LineCocycle ℂ 
   obtain ⟨R,⟨ρ⟩⟩ := exists_firstImageLine_of_genus_one hp hpr e c hd hc hg
   obtain ⟨f⟩ := elliptic_residue_iso hp hpr e c hd hc hg φ ρ
   have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
-  have ha (b : B) := (isPathConnected_fibre_of_one_regularFibre hp hpr hd hc b).isConnected
+  have ha (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   exact ⟨L.pullbackDualityOfIso hp ρ hpr ha d φ f⟩
 
 end ComplexGeometry

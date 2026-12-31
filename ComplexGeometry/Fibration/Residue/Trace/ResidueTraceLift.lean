@@ -34,11 +34,11 @@ variable (hpr : IsProperMap p) (hjj : Injective j) (hs : ∀ x, s.val x = 0 → 
 include hpr hjj hs
 
 /-- It suffices to lift the numerator separately over each
-regular fibre outside a closed discrete set. -/
+regular fiber outside a closed discrete set. -/
 theorem residueTrace_eq_zero_of_regular_lifts (v : (L.pullback hj).sections)
     (hlift : ∀ᶠ t in Filter.codiscrete B,
       ∀ hd : ∀ x, p x = t → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x),
-      let A := regularFibreAtlas e hp t hd
+      let A := regularFiberAtlas e hp t hd
       letI := A.chartedSpace
       letI := A.isManifold
       ∃ u : (L.pullback A.contMDiff_val).sections,
@@ -54,7 +54,7 @@ theorem residueTrace_eq_zero_of_regular_lifts (v : (L.pullback hj).sections)
   let T := (hf t).toFinset
   have hT : ∀ y, y ∈ T ↔ (p ∘ j) y = t := fun y ↦ (hf t).mem_toFinset
   rw [residueTrace_apply, differentialTrace_apply _ _ _ _ ht T hT]
-  exact sum_residues_regularFibre e hp s hj hz hdj hds η v t
+  exact sum_residues_regularFiber e hp s hj hz hdj hds η v t
     (hpr.isCompact_preimage isCompact_singleton) hd T hT hjj.injOn (fun x _ ↦ hs x)
     (fun y hy ↦ ht y ((hT y).mp hy)) (hu hd)
 
@@ -62,7 +62,7 @@ theorem residueTrace_pullback (u : L.sections) :
     residueTrace e hp s hj hz hdj hds hcl hf η (L.pullbackSections hj u) = 0 := by
   apply residueTrace_eq_zero_of_regular_lifts e hp s hj hz hdj hds hcl hf hpr hjj hs η
   filter_upwards with t hd
-  let A := regularFibreAtlas e hp t hd
+  let A := regularFiberAtlas e hp t hd
   let := A.chartedSpace
   let := A.isManifold
   refine ⟨L.pullbackSections A.contMDiff_val u, fun x y hxy ↦ ?_⟩

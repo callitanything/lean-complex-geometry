@@ -35,10 +35,10 @@ include d h hr hz
 
 /-- Prescribe the germs at every branch up to the restriction of one ambient
 germ at each point of the image. -/
-theorem exists_section_mod_fibrePullback
+theorem exists_section_mod_fiberPullback
     (u : ∀ x : X, ∀ y : ↥(i ⁻¹' {x}), holomorphicGerms ℂ y.val) :
     ∃ t : (K.pullback h.holomorphic).sections, ∀ x, ∃ a : holomorphicGerms E x,
-      ∀ y : ↥(i ⁻¹' {x}), sectionGerm t y.val - u x y = fibrePullback h.holomorphic x a y := by
+      ∀ y : ↥(i ⁻¹' {x}), sectionGerm t y.val - u x y = fiberPullback h.holomorphic x a y := by
   have ha := hr.isAnalyticHypersurface
   have hr' : L.IsReducedSection s (range i) := h.range_eq.symm ▸ hr
   have he := hr'.shortExact_pullbackSequence h.holomorphic K h.proper.isClosedMap h.finite

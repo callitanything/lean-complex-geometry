@@ -18,7 +18,7 @@ universe u
 
 namespace LineCocycle
 
-/-- The successive centres must lie above the prescribed set, at
+/-- The successive centers must lie above the prescribed set, at
 points where the current support is not smooth. In particular repeated
 smooth components by themselves never force a blow-up. -/
 inductive HasSmoothStrictTransformOn {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]

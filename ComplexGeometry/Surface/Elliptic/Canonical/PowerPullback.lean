@@ -26,18 +26,18 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include f hm
 
-/-- Take the common denominator of the geometric fibre corrections.
+/-- Take the common denominator of the geometric fiber corrections.
 Evaluation is invertible at every point in this degree. -/
 theorem exists_canonical_power_pullback :
     ∃ (n : ℕ) (ι : Type) (A : LineCocycle ℂ B ι), 0 < n ∧
       Nonempty ((A.pullback f.holomorphic).Iso ((canonicalLine E X).power n)) := by
   obtain ⟨_,_,_⟩ := f.base_properties
-  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg⟩ := f.exists_regularFiber
   obtain ⟨R,⟨ρ⟩,_⟩ := f.exists_canonical_formula hm
-  let Q := multipleFibreCorrection f.holomorphic f.surjective
+  let Q := multipleFiberCorrection f.holomorphic f.surjective
   let n := CurveDivisor.commonDenominator Q
   have hn : 0 < n := CurveDivisor.commonDenominator_pos Q
-  have hv := (commonDenominator_multipleFibreCorrection_dvd_iff
+  have hv := (commonDenominator_multipleFiberCorrection_dvd_iff
     f.holomorphic f.surjective n).mp dvd_rfl
   obtain ⟨ψ,_,he⟩ := exists_elliptic_power_evaluation f.holomorphic e c hd hc hg hm
     f.surjective ρ n

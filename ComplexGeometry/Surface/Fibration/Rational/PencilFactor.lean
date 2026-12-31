@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.Stein.Factorization
 public import ComplexGeometry.LineBundle.Meromorphic.PencilMember
 
 /-!
-# Factoring a free pencil through a submersion with rational fibres
+# Factoring a free pencil through a submersion with rational fibers
 -/
 
 @[expose] public noncomputable section
@@ -30,7 +30,7 @@ variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace 
   (ht : t ≠ 0) (hi : ∀ c : ℂ, s ≠ c • t)
 
 include hm hn ht hi in
-/-- The first map has connected fibres and the second recovers the
+/-- The first map has connected fibers and the second recovers the
 original pencil, whose members need not be connected. -/
 theorem exists_rational_factor_of_negative_pencil :
     ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
@@ -43,8 +43,8 @@ theorem exists_rational_factor_of_negative_pencil :
         (hs : Surjective p), IsProperMap p ∧ (∀ b, IsConnected (p ⁻¹' {b})) ∧
         (∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) ∧
         ∀ b, (canonicalLine E M).intersectionNumber d ((line (point b)).pullback hp) = -2 ∧
-          arithmeticGenus (fibreDivisorSection hp b) = 0 ∧
-          fibreMultiplicity hp hs b = 1 ∧
+          arithmeticGenus (fiberDivisorSection hp b) = 0 ∧
+          fiberMultiplicity hp hs b = 1 ∧
           ∃ f : RiemannSphere → M, IsEmbeddedRationalCurve E f ∧
             range f = p ⁻¹' {b} ∧ HasNormalDegree E f 0 := by
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
@@ -53,7 +53,7 @@ theorem exists_rational_factor_of_negative_pencil :
     exists_stein_factorization_curve (contMDiff_pencilMap s t h)
       (contMDiff_pencilMap s t h).continuous.isProperMap (surjective_pencilMap s t h ht hi) e
   let hB := hs.compactSpace hp.continuous
-  have hh (b : B) := regular_fibre_of_negative_degree hp hs hc d b (hm.isRelativelyMinimal p)
+  have hh (b : B) := regular_fiber_of_negative_degree hp hs hc d b (hm.isRelativelyMinimal p)
     (intersectionNumber_pencil_factor_neg s t h hp hr he d hn b)
   refine ⟨B,c₁,c₂,c₃,hT,hB,hC,hN,p,r,hr,he,hsr,hrr,hfin,?_,hp,hs,hpr,hc,
     fun x ↦ (hh (p x)).2.2.2.1 x rfl,?_⟩

@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Fibration.Irregular.EllipticComponent
 public import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
-public import ComplexGeometry.Surface.Intersection.PencilFibre
+public import ComplexGeometry.Surface.Intersection.PencilFiber
 public import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusSubmersion
 public import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
 
@@ -30,7 +30,7 @@ variable {C : Type} [TopologicalSpace C] [ChartedSpace ℂ C]
 
 include hm hk hp hc
 
-/-- Positive canonical fibre degree would give a horizontal elliptic curve.
+/-- Positive canonical fiber degree would give a horizontal elliptic curve.
 At degree zero the fibration itself is elliptic. -/
 theorem IsMinimalSurface.curveGenus_le_one_of_kodairaDimension_zero :
     curveGenus C ≤ 1 := by
@@ -43,7 +43,7 @@ theorem IsMinimalSurface.curveGenus_le_one_of_kodairaDimension_zero :
     hm.canonicalSquare_eq_zero_of_kodairaDimension_lt_two hn (by simp [hk])
   obtain ⟨m, hm', u, hu⟩ := kodairaDimension_ne_bot_iff_exists_section.mp hn
   have hf (b : C) : K.intersectionNumber d ((line (point b)).pullback hp) = 0 := by
-    let D := isCompactDivisor_of_connected_fibres hp b hp.continuous.isProperMap hc
+    let D := isCompactDivisor_of_connected_fibers hp b hp.continuous.isProperMap hc
     have hi := h.intersection_nonneg D.dense
     by_contra he
     have hp' : 0 < ((line (point b)).pullback hp).intersectionNumber d (K.power m) := by
@@ -58,10 +58,10 @@ theorem IsMinimalSurface.curveGenus_le_one_of_kodairaDimension_zero :
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod, d])
   have f : IsEllipticFibration E p := by
     refine ⟨hp, hp.continuous.isProperMap, inferInstance, hc, e, fun b hd ↦ ?_⟩
-    let D := isCompactDivisor_of_connected_fibres hp b hp.continuous.isProperMap hc
-    have ha := D.fibre_arithmeticGenus hp b d
+    let D := isCompactDivisor_of_connected_fibers hp b hp.continuous.isProperMap hc
+    have ha := D.fiber_arithmeticGenus hp b d
     rw [D.degree_eq_intersectionNumber, hf,
-      arithmeticGenus_fibre_of_one_regularFibre hp b hp.continuous.isProperMap e b hd (hc b)] at ha
+      arithmeticGenus_fiber_of_one_regularFiber hp b hp.continuous.isProperMap e b hd (hc b)] at ha
     omega
   exact hg.ne (f.genus_one_and_submersion_of_ne_one (hm.isRelativelyMinimal p)
     (by omega) (by simp [hk])).1.symm

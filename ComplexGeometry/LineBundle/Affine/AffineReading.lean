@@ -2,10 +2,10 @@ module
 
 public import ComplexGeometry.Manifold.Immersion.AffineSlice
 public import ComplexGeometry.Analysis.Gluing.Charts.AffineChartLimit
-public import ComplexGeometry.Fibration.Section.Chart.FibreSolutions
+public import ComplexGeometry.Fibration.Section.Chart.FiberSolutions
 
 /-!
-# Reading an affine section in a finite cover of a regular fibre
+# Reading an affine section in a finite cover of a regular fiber
 
 Use the patches of the line given by the slope. The extra term on
 an overlap is the displacement of the same change of lift.
@@ -18,20 +18,20 @@ open scoped Manifold ContDiff Topology
 
 namespace ComplexGeometry.CoverBranches
 
-open LineCocycle LineCocycle.FibrePatch
+open LineCocycle LineCocycle.FiberPatch
 
 variable {T M B E F G ι : Type*} [TopologicalSpace T] [TopologicalSpace M]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E M]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace B] [ChartedSpace ℂ B] [Group G] [MulAction G T]
   {p : T → M} {π : M → B} {b : B} {t : ℂ} {D : CoverBranches p G}
-  {ρ : G →* RealUpperAffine} {Q : ι → LineCocycle.FibrePatch F π b (D.line E ρ)}
+  {ρ : G →* RealUpperAffine} {Q : ι → LineCocycle.FiberPatch F π b (D.line E ρ)}
 
-def offsets (D : CoverBranches p G) (Q : ι → FibrePatch F π b (D.line E ρ))
+def offsets (D : CoverBranches p G) (Q : ι → FiberPatch F π b (D.line E ρ))
     (σ : G →* RealUpperAffine) (i j : ι) (z : F × ℂ) :=
   D.offset σ (Q j).frame (Q i).frame ((Q i).chart.coord.invFun z)
 
-def readings (D : CoverBranches p G) (Q : ι → FibrePatch F π b (D.line E ρ))
+def readings (D : CoverBranches p G) (Q : ι → FiberPatch F π b (D.line E ρ))
     (f : T → ℂ) (t : ℂ) (i : ι) (w : F) :=
   f (D.lift (Q i).frame ((Q i).chart.coord.invFun (w,t)))
 

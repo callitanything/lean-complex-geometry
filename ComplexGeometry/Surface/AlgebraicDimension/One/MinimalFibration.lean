@@ -38,9 +38,9 @@ theorem IsMinimalSurface.exists_elliptic_formula_of_algebraicDimension_one
         let A := R.homLine (canonicalLine ℂ B)
         A.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
         Nonempty (((A.pullback h.holomorphic).tensor
-          (multipleFibreLine h.holomorphic h.surjective)).Iso (canonicalLine E X)) ∧
+          (multipleFiberLine h.holomorphic h.surjective)).Iso (canonicalLine E X)) ∧
         ∀ k : ℕ, plurigenus E X k =
-          finrank ℂ (roundedLine A (multipleFibreCorrection h.holomorphic h.surjective) k).sections := by
+          finrank ℂ (roundedLine A (multipleFiberCorrection h.holomorphic h.surjective) k).sections := by
   obtain ⟨B,t,c,m,hT,hK,hC,hn,p,h⟩ :=
     exists_ellipticFibration_of_algebraicDimension_one hm.dimension ha
   have hr := hm.isRelativelyMinimal p

@@ -2,11 +2,11 @@ module
 
 public import ComplexGeometry.Fibration.IntegralFrame.RegularIntegralFrame
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Topology.FibreBundle.Parallel.ParallelSurjection
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelSurjection
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalDualMap
 
 /-!
-# An integral frame gives surjectivity onto the cohomology of a regular fibre
+# An integral frame gives surjectivity onto the cohomology of a regular fiber
 -/
 
 public section
@@ -47,8 +47,8 @@ theorem surjective_rationalPullback_of_integralFrame :
     Surjective (RationalCohomology.pullback (inclusionInTube (⟨p, hp.continuous⟩ : C(X, B)) a) 1) := by
   let : CompactSpace ↥(p ⁻¹' {a.val}) :=
     isCompact_iff_compactSpace.mp (hpr.isCompact_preimage isCompact_singleton)
-  exact surjective_rationalPullback_of_evaluateFibre a (hasLocalProducts_tube hp hpr hs hd) D'
-    (surjective_evaluateFibre_of_integralFrame hp hpr hs hd h a)
+  exact surjective_rationalPullback_of_evaluateFiber a (hasLocalProducts_tube hp hpr hs hd) D'
+    (surjective_evaluateFiber_of_integralFrame hp hpr hs hd h a)
 
 theorem injective_rationalHomology_of_integralFrame :
     Injective (RationalHomology.map (inclusionInTube (⟨p, hp.continuous⟩ : C(X, B)) a) 1) := by

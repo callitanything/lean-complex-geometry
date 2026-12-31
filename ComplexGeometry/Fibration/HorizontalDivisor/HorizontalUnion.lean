@@ -33,10 +33,10 @@ variable [T2Space X] [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
 
 include e hd hb in
 theorem exists_curve_of_disjoint (hU : ∀ i, U ≤ (H i).baseOpen hp.continuous) (n : ℕ) :
-    ∃ D : Set (fibreTube hp.continuous U), IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D ∧
+    ∃ D : Set (fiberTube hp.continuous U), IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D ∧
       D ⊆ Subtype.val ⁻¹' (⋃ i, (H i).patch) ∧
       ∀ i, (H i).discOn hp.continuous U ((H i).chart (a i)).1 ⊆ D ∧
-        ∃ f : Fin n → fibreTube hp.continuous U, Injective f ∧
+        ∃ f : Fin n → fiberTube hp.continuous U, Injective f ∧
           ∀ r, p (f r).val = b ∧ (f r).val ∈ (H i).patch ∧ f r ∈ D := by
   choose A hA hsub hcen hf using fun i ↦ (H i).exists_curve hp e U hb (hU i) n
   refine ⟨⋃ i, A i, IsSmoothHorizontalCurve.iUnion_of_disjoint hA

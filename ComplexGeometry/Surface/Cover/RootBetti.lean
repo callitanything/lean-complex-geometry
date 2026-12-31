@@ -63,6 +63,6 @@ theorem LineCocycle.Root.secondBetti_le_four_of_rank_one_or_excess
   have hb := ((rank_one_congruence_or_excess ha h).resolve_right he).1
   have ht := (irregularity_of_rank_one_or_excess (s := s) (hn := hn) (hs := hs) ha h).resolve_right he
   norm_num at ht
-  exact secondBetti_bound_of_double_irregularity d isCoveringMap_base card_fibre hb hq ht
+  exact secondBetti_bound_of_double_irregularity d isCoveringMap_base card_fiber hb hq ht
 
 end ComplexGeometry

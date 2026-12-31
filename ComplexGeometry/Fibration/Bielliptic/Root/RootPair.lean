@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.Fibre.TubePair
+public import ComplexGeometry.Fibration.Bielliptic.Fiber.TubePair
 public import ComplexGeometry.Fibration.BaseChange.Parameter.RootPair
 public import ComplexGeometry.Curve.Chart.OpenParameterChart
 
@@ -24,7 +24,7 @@ variable {E F : Type*} {X B : Type}
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   (e : E ≃ₗ[ℂ] F × ℂ) {p : X → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {U : Opens B} {K : Submodule ℤ ℂ} [DiscreteTopology K] [IsZLattice ℝ K]
-  {f : fibreTube hp.continuous U → EllipticQuotient K}
+  {f : fiberTube hp.continuous U → EllipticQuotient K}
   (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f)
 
 include hf in
@@ -33,11 +33,11 @@ theorem RootPresentation.surjective_mfderiv_biellipticPair (b : B)
     (hd : ∀ x, p x ∈ U → p x ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
     (hF : ∀ a : U, a.val ≠ b → ∀ h : ∀ x, p x = a.val →
           Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      let A := regularFibreAtlas e hp a.val h
+      let A := regularFiberAtlas e hp a.val h
       letI := A.chartedSpace
       IsBiellipticSurface F ↥(p ⁻¹' {a.val}))
-    (hs : ∀ a : U, a.val ≠ b → Surjective (f ∘ fibreToTube hp a))
-    (D : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b (p x.val)))
+    (hs : ∀ a : U, a.val ≠ b → Surjective (f ∘ fiberToTube hp a))
+    (D : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b (p x.val)))
     (r : D.Cover) (hr : D.parameter r ≠ 0) :
     Surjective (mfderiv 𝓘(ℂ, E) (𝓘(ℂ).prod 𝓘(ℂ))
       (fun y ↦ (f (D.projection y), D.parameter y)) r) := by

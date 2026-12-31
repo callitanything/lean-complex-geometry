@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.Sphere.Period.ConstantSphereValue
 public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveCoefficientSection
 
 /-!
-# A nonzero locally integral class is nonzero on every reduced fibre
+# A nonzero locally integral class is nonzero on every reduced fiber
 -/
 
 public section
@@ -71,11 +71,11 @@ theorem LocallyFromCoefficients.existsUnique_integralSection_sphere
       obtain ⟨c, hc⟩ := exists_ne a
       obtain ⟨y, hy⟩ := hsurj c
       exact ⟨y, hy ▸ hc⟩
-    have hZ := isAnalyticHypersurface_fibre hp hne
+    have hZ := isAnalyticHypersurface_fiber hp hne
     let : CompactSpace ↥(p ⁻¹' {a}) := isCompact_iff_compactSpace.mp
       (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
     let : ConnectedSpace ↥(p ⁻¹' {a}) := isConnected_iff_connectedSpace.mp
-      (isConnected_fibre_curve hp hsurj hc hp.continuous.isProperMap a)
+      (isConnected_fiber_curve hp hsurj hc hp.continuous.isProperMap a)
     apply hval a
     apply (hZ.injective_H_one (Int.castRingHom ℂ).toAddMonoidHom hi hr)
     simpa only [map_zero] using (hγ a).symm.trans hz

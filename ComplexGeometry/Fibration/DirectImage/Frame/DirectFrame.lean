@@ -25,20 +25,20 @@ variable {M B : Type} {E D ι κ : Type*}
   {A : LineCocycle D B ι} {K : LineCocycle E M κ} {U V : Opens B}
 
 /-- The image of one free generator on every subopen. -/
-def IsDirectFrame (s : K.sectionsOn (fibreTube hp.continuous U)) : Prop :=
+def IsDirectFrame (s : K.sectionsOn (fiberTube hp.continuous U)) : Prop :=
   ∀ ⦃V : Opens B⦄ (i : V ≤ U),
     Bijective (fun g : HolomorphicFunction D V ↦
       holomorphicPullback (contMDiff_tubeProjection hp V) g •
-        K.restrictSections (fibreTube_mono hp.continuous i) s)
+        K.restrictSections (fiberTube_mono hp.continuous i) s)
 
-theorem isDirectFrame_iff_isFrame (s : K.sectionsOn (fibreTube hp.continuous U)) :
+theorem isDirectFrame_iff_isFrame (s : K.sectionsOn (fiberTube hp.continuous U)) :
     IsDirectFrame hp s ↔
       HolomorphicModule.IsFrame ((holomorphicPushforward hp).obj K.moduleSheaf) (U := U) s :=
   Iff.rfl
 
 theorem IsDirectFrame.restrict {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, D) ∞ p}
-    {s : K.sectionsOn (fibreTube hp.continuous U)} (h : IsDirectFrame hp s) (i : V ≤ U) :
-    IsDirectFrame hp (K.restrictSections (fibreTube_mono hp.continuous i) s) :=
+    {s : K.sectionsOn (fiberTube hp.continuous U)} (h : IsDirectFrame hp s) (i : V ≤ U) :
+    IsDirectFrame hp (K.restrictSections (fiberTube_mono hp.continuous i) s) :=
   ((isDirectFrame_iff_isFrame hp s).mp h).restrict i
 
 theorem isDirectFrame_directApp
@@ -61,7 +61,7 @@ variable (K)
 tube generators, unique up to multiplication by units. -/
 theorem exists_directImageLine_iff :
     (∃ A : LineCocycle D B B, Nonempty (A.moduleSheaf ≅ (holomorphicPushforward hp).obj K.moduleSheaf)) ↔
-      ∀ b : B, ∃ (U : Opens B), b ∈ U ∧ ∃ s : K.sectionsOn (fibreTube hp.continuous U),
+      ∀ b : B, ∃ (U : Opens B), b ∈ U ∧ ∃ s : K.sectionsOn (fiberTube hp.continuous U),
         IsDirectFrame hp s := by
   constructor
   · rintro ⟨A, ⟨φ⟩⟩ b

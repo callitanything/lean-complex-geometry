@@ -31,7 +31,7 @@ horizontal curve. The section lives on an open of the original base. -/
 structure LocalResiduePairing where
   U : Opens B
   W : Opens U
-  D : Set (fibreTube hp.continuous U)
+  D : Set (fiberTube hp.continuous U)
   horizontal : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D
   s : A.sectionsOn U
   frame : ∀ y, s.val y ≠ 0
@@ -41,6 +41,6 @@ structure LocalResiduePairing where
   pairing : IsFirstPairing hp ρ s (horizontal.boundary (contMDiff_tubeProjection hp U) e)
     (horizontal.trace (contMDiff_tubeProjection hp U) e
       (isProperMap_tubeProjection hp.continuous hpr U)
-      (canonicalOpenEquiv E (fibreTube hp.continuous U) (directApp hp φ.hom U s))) u
+      (canonicalOpenEquiv E (fiberTube hp.continuous U) (directApp hp φ.hom U s))) u
 
 end ComplexGeometry

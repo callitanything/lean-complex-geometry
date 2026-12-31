@@ -5,11 +5,11 @@ public import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.Connected.Clopen
 
 /-!
-# Connected fibres across a closed exceptional set
+# Connected fibers across a closed exceptional set
 
 The map need not be open. Assume its inverse image of the good set is
 dense in the source and the good set has connected trace in the target.
-This allows exceptional fibres of larger dimension.
+This allows exceptional fibers of larger dimension.
 -/
 
 public section
@@ -65,7 +65,7 @@ theorem isPreconnected_of_arbitrarily_small_connected [T2Space X] {K : Set X}
     ⟨a,hkD haK,hv ⟨haK,(hs haK).resolve_left ha'⟩⟩
   exact disjoint_left.mp hUV hz hz'
 
-theorem isConnected_fibre_of_trace [T2Space X] (hp : IsProperMap p) (hs : Surjective p)
+theorem isConnected_fiber_of_trace [T2Space X] (hp : IsProperMap p) (hs : Surjective p)
     (hu : HasConnectedTrace U) (hd : Dense (p ⁻¹' U))
     (hc : ∀ b ∈ U, IsPreconnected (p ⁻¹' {b})) (b : B) : IsConnected (p ⁻¹' {b}) := by
   have hn (y : B) : (p ⁻¹' {y}).Nonempty := hs y

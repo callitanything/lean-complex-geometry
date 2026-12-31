@@ -62,7 +62,7 @@ theorem injective_mfderiv_of_pointSection (h : IsPointSection (F.pullbackSection
   rw [mfderiv_comp b (hf.mdifferentiableAt (by simp)) ((hp b).mdifferentiableAt (by simp))] at hi
   exact fun _ _ h ↦ hi (congrArg (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) f (p b)) h)
 
-theorem unique_fibre_of_pointSection (h : IsPointSection (F.pullbackSections hp hz u) b)
+theorem unique_fiber_of_pointSection (h : IsPointSection (F.pullbackSections hp hz u) b)
     (y : Y) (hy : p y = p b) : y = b := by
   by_contra hn
   have ht := (F.pullbackSections_ne_zero_iff hp hz u y).mp (h.away _ hn)

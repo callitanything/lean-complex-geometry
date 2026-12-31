@@ -48,7 +48,7 @@ private theorem separate {P : I → MvPolynomial ι ℂ} {c : I → ℂ} {s : Fi
     have hlt := (hmax i hi).lt_of_ne fun eq ↦ hne (ha hi hk (m.toSyn.injective eq))
     rw [coeff_C_mul, m.coeff_eq_zero_of_lt hlt, mul_zero]
 
-/-- The relation need only hold on some neighbourhood of the origin. -/
+/-- The relation need only hold on some neighborhood of the origin. -/
 theorem no_local_relation {s : Finset I} {F : I → (ι → ℂ) → ℂ}
     {A : I → ι →₀ ℕ} {c : I → ℂ} (hs : s.Nonempty)
     (h : ∀ i ∈ s, HasInitial m (F i) (A i)) (ha : InjOn A s)

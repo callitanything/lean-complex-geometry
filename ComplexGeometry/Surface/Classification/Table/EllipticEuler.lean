@@ -27,7 +27,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include f
 
-/-- Multiple fibres are allowed in this comparison. -/
+/-- Multiple fibers are allowed in this comparison. -/
 theorem eulerChar_nonneg_and_eq_zero_iff (hm : IsRelativelyMinimal E p) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     0 ≤ eulerChar X ∧ (eulerChar X = 0 ↔ structureEulerChar E X = 0) := by

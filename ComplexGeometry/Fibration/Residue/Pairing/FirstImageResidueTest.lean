@@ -39,7 +39,7 @@ include φ in
 theorem isIso_firstImageResidue_iff :
     IsIso (firstImageResidue hj hs e he hd hp hpr hf η hgen) ↔
     ∀ b : B, ∃ (U : Opens B) (hb : b ∈ U)
-      (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)),
+      (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
         (show (canonicalLine ℂ B).sectionsOn U from
           (principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0 := by
   rw [isIso_iff_exists_ne_zero_app φ (principalPartsBoundary hj hs e he hd hp),
@@ -49,7 +49,7 @@ theorem isIso_firstImageResidue_iff :
 include hgen φ in
 theorem existsUnique_firstImageResidue
     (ht : ∀ b : B, ∃ (U : Opens B) (hb : b ∈ U)
-      (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)),
+      (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
         (show (canonicalLine ℂ B).sectionsOn U from
           (principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0) :
     ∃! ψ : holomorphicFirstDirectImage hp ≅ (canonicalLine ℂ B).moduleSheaf,

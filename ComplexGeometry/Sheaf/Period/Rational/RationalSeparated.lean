@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalParallel
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductCohomology
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.ProductBasis
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!
-# Detection of local sections by their values on regular fibres
+# Detection of local sections by their values on regular fibers
 -/
 
 public section
@@ -63,14 +63,14 @@ theorem eq_zero_of_rationalValue_eq_zero (h : HasProductBasis p U)
     rw [Opens.mem_iSup]
     exact ⟨⟨x, hx⟩, ha ⟨x, hx⟩⟩
 
-theorem injective_rationalFibreValues (h : HasProductBasis p U) :
-    Function.Injective (rationalFibreValues p J U) := by
+theorem injective_rationalFiberValues (h : HasProductBasis p U) :
+    Function.Injective (rationalFiberValues p J U) := by
   intro s t hst
   apply sub_eq_zero.mp
   apply eq_zero_of_rationalValue_eq_zero p J h
   intro a
   rw [sub_eq_add_neg, rationalValue_add]
-  have hh := congrArg (fun q : parallelFibreClasses p U 1 ↦ q.val a) hst
+  have hh := congrArg (fun q : parallelFiberClasses p U 1 ↦ q.val a) hst
   change rationalValue p J a s = rationalValue p J a t at hh
   have hn : rationalValue p J a (-t) = -rationalValue p J a t := by
     have hz := rationalValue_add p J a t (-t)

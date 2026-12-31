@@ -61,7 +61,7 @@ theorem bracket_zero_of_cubic_quartic (hu : H.intersectionNumber d H = 1)
     intro h
     have hx : x ∈ commonZeros s t := ⟨not_not.mp h₁,h⟩
     rw [ha,mem_singleton_iff] at hx
-    exact weightedJacobian_ne_at_centre hu hp hs hn ha hv k (hx ▸ h₀)
+    exact weightedJacobian_ne_at_center hu hp hs hn ha hv k (hx ▸ h₀)
   have h₃ : (weightedJacobian k t s u).val x = 0 := by
     rw [weightedJacobian_swap]
     exact (congrArg Neg.neg h₀).trans neg_zero

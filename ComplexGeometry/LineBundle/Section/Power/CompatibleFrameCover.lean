@@ -16,7 +16,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (e : (L.power m).Iso K) (U : X → Opens X) (hU : ∀ i, i ∈ U i) (hdom : K.domain = U)
 
 include hm hU in
-/-- Refine a centred model cover so that each model frame has a root in the original line. -/
+/-- Refine a centered model cover so that each model frame has a root in the original line. -/
 theorem exists_power_compatible_frame_cover :
     ∃ (V : X → Opens X) (_ : ∀ i, i ∈ V i) (hVU : ∀ i, V i ≤ U i)
       (t : ∀ i, L.sectionsOn (V i)),

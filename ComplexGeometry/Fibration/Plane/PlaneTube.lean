@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.PlaneFibre
+public import ComplexGeometry.Fibration.Plane.PlaneFiber
 public import ComplexGeometry.Topology.Map.Connected.ProperTrace
 
 /-!
@@ -31,15 +31,15 @@ theorem surjective_rationalHomology_inclusionInTube
   have hU : IsConnected (U : Set B) := isConnected_iff_connectedSpace.mpr inferInstance
   have hf (y : B) (hy : y ∈ U) : IsConnected (p ⁻¹' {y}) :=
     ⟨hs y, hc y hy⟩
-  let : ConnectedSpace (fibreTube hp.continuous U) :=
+  let : ConnectedSpace (fiberTube hp.continuous U) :=
     isConnected_iff_connectedSpace.mp
       (isConnected_preimage_of_closedMap hpr.isClosedMap hU hf)
   let q := tubeProjection hp.continuous U
   have hq := contMDiff_tubeProjection hp U
   have hqc : IsPreconnected (q ⁻¹' {a}) :=
-    (isConnected_fibre_tubeProjection hp.continuous a (hf a a.property)).isPreconnected
+    (isConnected_fiber_tubeProjection hp.continuous a (hf a a.property)).isPreconnected
   apply (surjective_inclusionInTube_iff (⟨p, hp.continuous⟩ : C(M, B)) a).mpr
-  exact surjective_rationalHomology_fibre_plane hq b e
+  exact surjective_rationalHomology_fiber_plane hq b e
     (isProperMap_tubeProjection hp.continuous hpr U)
     (surjective_tubeProjection hp.continuous hs U)
     (fun x hx ↦ surjective_mfderiv_tubeProjection hp x

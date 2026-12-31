@@ -25,7 +25,7 @@ include f
 
 /-- The geometric input to the Euler number comparison. The intersection
 term and the isolated zeros vanish together exactly when the holomorphic
-Euler characteristic vanishes. Multiple fibres are allowed. -/
+Euler characteristic vanishes. Multiple fibers are allowed. -/
 theorem exists_vertical_euler_test (hm : IsRelativelyMinimal E p) :
     ∃ (ι : Type) (L : LineCocycle E X ι) (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y),
       (∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
@@ -46,7 +46,7 @@ theorem exists_vertical_euler_test (hm : IsRelativelyMinimal E p) :
   intro hz
   have hn (x : X) : (verticalExcessSection f.holomorphic f.surjective S).val x • V x ≠ 0 := by
     rw [he x]
-    have ht := (f.euler_eq_zero_iff_primitiveFibre hm).mp hz (p x)
+    have ht := (f.euler_eq_zero_iff_primitiveFiber hm).mp hz (p x)
     exact (verticalField_ne_zero_iff f.holomorphic f.surjective D.R D.U D.correction
       D.e (x := x) (D.R.mem_domain (p x))).mpr (ht.transverse x ((ht.zero_iff x).mpr rfl))
   refine ⟨(f.vertical_pairing_eq_zero_iff S D.R hm).mpr ?_,?_⟩

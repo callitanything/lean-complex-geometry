@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
-public import ComplexGeometry.Divisor.Weight.WholeFibre
+public import ComplexGeometry.Divisor.Weight.WholeFiber
 
 /-!
 # Reading multiplicities from the isomorphism class of a section

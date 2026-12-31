@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [PreconnectedSpace B] (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
   (hc : IsConnected (p ⁻¹' {c}))
-  (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hg : (regularFiberAtlas e hp c hd).genus = 1)
 
 open LineCocycle HolomorphicModule
 
@@ -43,21 +43,21 @@ theorem exists_elliptic_local_residue :
     ∃ x ∈ hypersurfaceRegularLocus E (p ⁻¹' {b}), x ∉ Z ∧
       ∃ V : Opens B, b ∈ V ∧ IsConnected (V : Set B) ∧ V ≤ A.domain (A.indexAt b) ∧
       ∀ (U : Opens B) (hb : b ∈ U), IsConnected (U : Set B) → U ≤ V →
-        ∃ (D : Set (fibreTube hp.continuous U))
+        ∃ (D : Set (fiberTube hp.continuous U))
           (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧ x ∈ Subtype.val '' D ∧
           ∀ s : A.sectionsOn U, (∀ y, s.val y ≠ 0) →
           let f := contMDiff_tubeProjection hp U
           let g := isProperMap_tubeProjection hp.continuous hpr U
-          let T := fibreTube hp.continuous U
+          let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T (directApp hp φ.hom U s)
           ∃ W : Opens U, (⟨b,hb⟩ : U) ∈ W ∧ Epi ((resF W _).map (hD.boundary f e)) ∧
             ∃! ψ : Oka.Stein.Open.restrict W (holomorphicFirstDirectImage f) ≅
                 Oka.Stein.Open.restrict W (canonicalLine ℂ U).moduleSheaf,
               (resF W _).map (hD.boundary f e) ≫ ψ.hom = (resF W _).map (hD.trace f e g ηU) := by
   obtain ⟨y,hy⟩ := exists_ne b
-  obtain ⟨u,hu⟩ := surjective_of_nonempty_regularFibre hp hpr hd hc.nonempty y
-  have ht := dense_fibreDivisorSection hp b ⟨u,hu.trans_ne hy⟩
+  obtain ⟨u,hu⟩ := surjective_of_nonempty_regularFiber hp hpr hd hc.nonempty y
+  have ht := dense_fiberDivisorSection hp b ⟨u,hu.trans_ne hy⟩
   obtain ⟨x,hx,hz',V,hb,hV,h⟩ := exists_evaluation_trace_surjections hp ht hpr e hz hf φ
   obtain ⟨V',hb',i,hi⟩ := exists_simplyConnected_open V.isOpen hb
   have hconn : IsConnected (V' : Set B) := isConnected_iff_connectedSpace.mpr inferInstance

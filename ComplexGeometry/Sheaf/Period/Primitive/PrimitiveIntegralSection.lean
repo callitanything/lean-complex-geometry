@@ -30,7 +30,7 @@ attribute [local instance] push_leftExact push_additive enough has_ext
 include h
 
 variable (z : integralFirstSections p U)
-  (hG : ∀ b : U, Nonempty (fibreCohomology p b.val ℤ ≃+ (ℤ × ℤ)))
+  (hG : ∀ b : U, Nonempty (fiberCohomology p b.val ℤ ≃+ (ℤ × ℤ)))
   (hz : ∀ b : U, integralFirstValue p hp b.val b.property z ≠ 0)
 
 include hG hz
@@ -40,7 +40,7 @@ theorem exists_primitive_integral_section [ConnectedSpace ↥U] :
       n • s = z ∧ IsPrimitiveIntegralSection p hp s := by
   classical
   obtain ⟨n, hn, hvals⟩ := exists_constant_integral_multiplicity p hp h z hG hz
-  let Q (b : U) (x : fibreCohomology p b.val ℤ) : Prop :=
+  let Q (b : U) (x : fiberCohomology p b.val ℤ) : Prop :=
     (∃ y, IsIntegerBasisPair x y) ∧
       n • x = integralFirstValue p hp b.val b.property z
   have hu : ∀ b x y, Q b x → Q b y → x = y := by

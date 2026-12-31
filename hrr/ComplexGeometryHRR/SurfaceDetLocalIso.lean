@@ -16,7 +16,7 @@ open ANNS.ChapterIII.ComplexGeometry ANNS.ChapterIII.ComplexTangent
 open ANNS.ChapterIII.ComplexGeometry.HolBundle ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation
 open TopologicalSpace IsManifold
 open scoped ContDiff Manifold Matrix TensorProduct Bundle Topology
-attribute [local instance] holTangentNorm holTangentNormedSpace normOnFibre scalarsOnFibre tensorTopology isFiniteRank_tensor isFiniteRank_pullback
+attribute [local instance] holTangentNorm holTangentNormedSpace normOnFiber scalarsOnFiber tensorTopology isFiniteRank_tensor isFiniteRank_pullback
 variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 variable (X : Type) [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
 variable (e : E ≃L[ℂ] (Fin 2 → ℂ))

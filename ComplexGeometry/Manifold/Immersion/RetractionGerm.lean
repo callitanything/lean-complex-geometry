@@ -5,7 +5,7 @@ public import ComplexGeometry.Topology.Cohomology.Linear.RetractClass
 public import ComplexGeometry.Curve.Germ.CurveRetraction
 
 /-!
-# A neighbourhood retraction with a holomorphic germ at a chosen point
+# A neighborhood retraction with a holomorphic germ at a chosen point
 -/
 
 public section

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.DirectImage.FibreGerm
+public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGerm
 
 /-!
 # The stalk of a finite direct image
@@ -26,8 +26,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable (hc : IsClosedMap p)
 
 include hc in
-private theorem small_fibreTube {D : Opens M} (hD : ∀ x : ↥(p ⁻¹' {y}), x.val ∈ D) :
-    ∃ V : Opens N, y ∈ V ∧ fibreTube hp.continuous V ≤ D := by
+private theorem small_fiberTube {D : Opens M} (hD : ∀ x : ↥(p ⁻¹' {y}), x.val ∈ D) :
+    ∃ V : Opens N, y ∈ V ∧ fiberTube hp.continuous V ≤ D := by
   refine ⟨⟨(p '' (D : Set M)ᶜ)ᶜ,(hc _ D.isOpen.isClosed_compl).isOpen_compl⟩,?_,?_⟩
   · rintro ⟨z,hz,h⟩
     exact hz (hD ⟨z,h⟩)
@@ -40,23 +40,23 @@ theorem injective_directStalkMap (y : N) : Injective (directStalkMap hp A y) := 
   apply (injective_iff_map_eq_zero _).mpr
   intro v hv
   obtain ⟨D,_,hd,s,rfl⟩ := exists_moduleGerm v (show y ∈ (⊤ : Opens N) from trivial)
-  let t : A.val.obj (op (fibreTube hp.continuous D)) := s
-  have hx (x : ↥(p ⁻¹' {y})) : x.val ∈ fibreTube hp.continuous D :=
+  let t : A.val.obj (op (fiberTube hp.continuous D)) := s
+  have hx (x : ↥(p ⁻¹' {y})) : x.val ∈ fiberTube hp.continuous D :=
     show p x.val ∈ D from (show p x.val = y from x.property).symm ▸ hd
   have hz (x : ↥(p ⁻¹' {y})) : moduleGerm A (hx x) t = 0 :=
     (directStalkComponent_germ hp A (show p x.val = y from x.property) hd t).symm.trans
       (congrFun hv x)
   choose W hw i he using fun x ↦ moduleGerm_eq_zero (hz x)
-  obtain ⟨V,hv,hV⟩ := small_fibreTube hp hc (D := ⨆ x, W x) (fun x ↦ (le_iSup W x) (hw x))
+  obtain ⟨V,hv,hV⟩ := small_fiberTube hp hc (D := ⨆ x, W x) (fun x ↦ (le_iSup W x) (hw x))
   have k : V ⊓ D ≤ D := inf_le_right
   have h : y ∈ V ⊓ D := ⟨hv,hd⟩
   rw [← moduleGerm_res (A := (holomorphicPushforward hp).obj A) k h s]
   suffices ht : rst ((holomorphicPushforward hp).obj A) k s = 0 by rw [ht,map_zero]
-  let l : fibreTube hp.continuous (V ⊓ D) ≤ fibreTube hp.continuous D := fun _ hu ↦ hu.2
+  let l : fiberTube hp.continuous (V ⊓ D) ≤ fiberTube hp.continuous D := fun _ hu ↦ hu.2
   change rst A l t = 0
   apply eq_of_moduleGerm_eq
   intro z hz'
-  obtain ⟨x,hx'⟩ := Opens.mem_iSup.mp (hV (show z ∈ fibreTube hp.continuous V from hz'.1))
+  obtain ⟨x,hx'⟩ := Opens.mem_iSup.mp (hV (show z ∈ fiberTube hp.continuous V from hz'.1))
   rw [moduleGerm_res,← moduleGerm_res (A := A) (i x) hx' t,he,map_zero,map_zero]
 
 variable [T2Space M]
@@ -75,7 +75,7 @@ theorem surjective_directStalkMap (hf : (p ⁻¹' {y}).Finite) :
   obtain ⟨t,ht⟩ := glue A j (fun _ h ↦ Opens.mem_iSup.mp h)
     (fun x z a ha hb ↦ Subtype.ext (hs.elim_set x.property z.property a ha.2 hb.2))
     (fun x ↦ rst A (i x) (s x))
-  obtain ⟨V,hv,hV⟩ := small_fibreTube hp hc (D := iSup W) (fun x ↦ j x (hw x))
+  obtain ⟨V,hv,hV⟩ := small_fiberTube hp hc (D := iSup W) (fun x ↦ j x (hw x))
   refine ⟨moduleGerm ((holomorphicPushforward hp).obj A) hv (rst A hV t), ?_⟩
   funext x
   exact (directStalkComponent_germ hp A (show p x.val = y from x.property) hv (rst A hV t)).trans
@@ -84,7 +84,7 @@ theorem surjective_directStalkMap (hf : (p ⁻¹' {y}).Finite) :
         ((congrArg (moduleGerm A (hw x)) (ht x)).trans
           ((moduleGerm_res (A := A) (i x) (hw x) (s x)).trans (he x)))))
 
-/-- Only the fibre at the point in question needs to be finite. -/
+/-- Only the fiber at the point in question needs to be finite. -/
 def directStalkEquiv (hf : (p ⁻¹' {y}).Finite) :
     moduleStalk ((holomorphicPushforward hp).obj A) y ≃ₗ[ℂ]
       (∀ x : ↥(p ⁻¹' {y}), moduleStalk A x.val) :=

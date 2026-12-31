@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.Reduced.ReducedValueFrame
+public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedValueFrame
 public import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
 public import ComplexGeometry.LineBundle.Sheaf.FrameCover
 

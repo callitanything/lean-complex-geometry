@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Exact.ProductIntegralHomology
-public import ComplexGeometry.Fibration.Tube.Disc.RestrictedFibrePath
-public import ComplexGeometry.Fibration.Tube.Disc.RestrictedFibreFinite
+public import ComplexGeometry.Topology.FiberBundle.Exact.ProductIntegralHomology
+public import ComplexGeometry.Fibration.Tube.Disc.RestrictedFiberPath
+public import ComplexGeometry.Fibration.Tube.Disc.RestrictedFiberFinite
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
 
 /-!
@@ -30,7 +30,7 @@ variable {E D : Type*} {X B : Type}
 include hpr hs hd hc in
 set_option backward.isDefEq.respectTransparency false in
 theorem moduleFinite_firstHomology_regularTube [Module.Finite ℤ (FirstHomology U)] :
-    Module.Finite ℤ (FirstHomology (fibreTube hp.continuous U)) := by
+    Module.Finite ℤ (FirstHomology (fiberTube hp.continuous U)) := by
   have ha : ∀ x, p x = a.val → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, D) p x) := by
     intro x hx
     apply hd x
@@ -39,10 +39,10 @@ theorem moduleFinite_firstHomology_regularTube [Module.Finite ℤ (FirstHomology
   let q := (⟨p, hp.continuous⟩ : C(X, B)).restrictPreimage U
   let : PathConnectedSpace ↥(q ⁻¹' {a}) := by
     change PathConnectedSpace ↥(tubeProjection hp.continuous U ⁻¹' {a})
-    exact pathConnectedSpace_restrictedFibre hp a (hs a.val) ha hc
+    exact pathConnectedSpace_restrictedFiber hp a (hs a.val) ha hc
   let : Module.Finite ℤ (FirstHomology ↥(q ⁻¹' {a})) := by
     change Module.Finite ℤ (FirstHomology ↥(tubeProjection hp.continuous U ⁻¹' {a}))
-    exact moduleFinite_firstHomology_restrictedFibre hp hpr a (hs a.val) ha
+    exact moduleFinite_firstHomology_restrictedFiber hp hpr a (hs a.val) ha
   exact (hasLocalProducts_tube hp hpr hs hd).moduleFinite_firstHomology a
 
 end ComplexGeometry

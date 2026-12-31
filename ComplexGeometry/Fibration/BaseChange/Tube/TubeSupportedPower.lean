@@ -28,18 +28,18 @@ theorem RootPresentation.mem_trivialDegrees_of_tube_section {U : Opens B}
     (b : U) (hU : IsConnected (U : Set B))
     (hu : (U : Set B) ⊆ (chartAt ℂ b.val).source)
     (hi : IsIrreducibleAnalyticSubset E (p ⁻¹' {b.val}))
-    (D : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b.val (p x.val)))
+    (D : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b.val (p x.val)))
     (hr : D.IsReduced) {m : ℤ}
-    (u : ((canonicalLine E X).power m).sectionsOn (fibreTube hp.continuous U))
+    (u : ((canonicalLine E X).power m).sectionsOn (fiberTube hp.continuous U))
     (hs : ∀ y, p y.val ≠ b.val → u.val y ≠ 0) :
     m ∈ trivialDegrees E D.Cover := by
-  let : ConnectedSpace (fibreTube hp.continuous U) :=
-    connectedSpace_fibreTube hp.continuous hpr hc hU
+  let : ConnectedSpace (fiberTube hp.continuous U) :=
+    connectedSpace_fiberTube hp.continuous hpr hc hU
   let : Nonempty U := ⟨b⟩
   let : Infinite U := infinite_curve U
   let : Nontrivial U := inferInstance
   let q := tubeProjection hp.continuous U
-  have hzero : (fun x : fibreTube hp.continuous U ↦ curveParameter b.val (p x.val)) ⁻¹' {0} =
+  have hzero : (fun x : fiberTube hp.continuous U ↦ curveParameter b.val (p x.val)) ⁻¹' {0} =
       q ⁻¹' {b} := by
     ext x
     simp only [mem_preimage, mem_singleton_iff]
@@ -49,7 +49,7 @@ theorem RootPresentation.mem_trivialDegrees_of_tube_section {U : Opens B}
   have hn : ∃ x, q x ≠ b := by
     obtain ⟨a, ha⟩ := exists_ne b
     obtain ⟨x, hx⟩ := (hc a.val).nonempty
-    let x' : fibreTube hp.continuous U := ⟨x, by
+    let x' : fiberTube hp.continuous U := ⟨x, by
       change p x ∈ U
       rw [show p x = a.val from hx]
       exact a.property⟩
@@ -59,21 +59,21 @@ theorem RootPresentation.mem_trivialDegrees_of_tube_section {U : Opens B}
     apply Subtype.ext
     exact hx.symm.trans (congrArg Subtype.val he)
   have hZ : IsAnalyticHypersurface E
-      ((fun x : fibreTube hp.continuous U ↦ curveParameter b.val (p x.val)) ⁻¹' {0}) := by
+      ((fun x : fiberTube hp.continuous U ↦ curveParameter b.val (p x.val)) ⁻¹' {0}) := by
     rw [hzero]
-    exact isAnalyticHypersurface_fibre (contMDiff_tubeProjection hp U) hn
+    exact isAnalyticHypersurface_fiber (contMDiff_tubeProjection hp U) hn
   have hi' : IsIrreducibleAnalyticSubset E
-      ((fun x : fibreTube hp.continuous U ↦ curveParameter b.val (p x.val)) ⁻¹' {0}) := by
+      ((fun x : fiberTube hp.continuous U ↦ curveParameter b.val (p x.val)) ⁻¹' {0}) := by
     rw [hzero]
     exact hi.tubeProjection b hp.continuous
-  let v : ((canonicalLine E (fibreTube hp.continuous U)).power m).sections :=
+  let v : ((canonicalLine E (fiberTube hp.continuous U)).power m).sections :=
     ⟨u.val, by
       rw [canonicalLine_sections]
-      exact (canonicalLine_sectionsOn E X m (fibreTube hp.continuous U)) ▸ u.property⟩
+      exact (canonicalLine_sectionsOn E X m (fiberTube hp.continuous U)) ▸ u.property⟩
   have hv : v ≠ 0 := by
     obtain ⟨x, hx⟩ := hn
     intro h
-    have hval := congrArg (fun s : ((canonicalLine E (fibreTube hp.continuous U)).power m).sections ↦ s.val x) h
+    have hval := congrArg (fun s : ((canonicalLine E (fiberTube hp.continuous U)).power m).sections ↦ s.val x) h
     apply hs x
     · intro he
       apply hx

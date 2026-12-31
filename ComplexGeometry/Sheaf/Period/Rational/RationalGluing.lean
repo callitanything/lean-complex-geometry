@@ -28,8 +28,8 @@ variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
 
 attribute [local instance] push_leftExact push_additive enough has_ext
 
-theorem surjective_rationalFibreValues (h : HasProductBasis p U) :
-    Function.Surjective (rationalFibreValues p J U) := by
+theorem surjective_rationalFiberValues (h : HasProductBasis p U) :
+    Function.Surjective (rationalFiberValues p J U) := by
   classical
   intro c
   choose W e hb s hs using fun b : U ↦ exists_local_section_parallel p J h c b
@@ -40,7 +40,7 @@ theorem surjective_rationalFibreValues (h : HasProductBasis p U) :
   have hcompat : ∀ i j, res _ (inf_le_left : W i ⊓ W j ≤ W i) (s i) =
       res _ (inf_le_right : W i ⊓ W j ≤ W j) (s j) := by
     intro i j
-    apply injective_rationalFibreValues p J (h.mono (inf_le_left.trans (e i)))
+    apply injective_rationalFiberValues p J (h.mono (inf_le_left.trans (e i)))
     apply Subtype.ext
     funext a
     change rationalValue p J a (res _ inf_le_left (s i)) =
@@ -59,16 +59,16 @@ theorem surjective_rationalFibreValues (h : HasProductBasis p U) :
   exact hh.symm.trans (hs a ⟨a.val, hb a⟩)
 
 /-- Sections of the first derived direct image of the constant rational
-sheaf are precisely the parallel degree-one classes on the fibres. -/
-def rationalFibreEquiv (h : HasProductBasis p U) :
-    S (constantImage p ℚ 1).obj U ≃+ parallelFibreClasses p U 1 :=
-  AddEquiv.ofBijective (rationalFibreValues p J U)
-    ⟨injective_rationalFibreValues p J h, surjective_rationalFibreValues p J h⟩
+sheaf are precisely the parallel degree-one classes on the fibers. -/
+def rationalFiberEquiv (h : HasProductBasis p U) :
+    S (constantImage p ℚ 1).obj U ≃+ parallelFiberClasses p U 1 :=
+  AddEquiv.ofBijective (rationalFiberValues p J U)
+    ⟨injective_rationalFiberValues p J h, surjective_rationalFiberValues p J h⟩
 
-theorem rationalFibreEquiv_res (hU : HasProductBasis p U) (hV : HasProductBasis p V)
+theorem rationalFiberEquiv_res (hU : HasProductBasis p U) (hV : HasProductBasis p V)
     (e : V ≤ U) (s : S (constantImage p ℚ 1).obj U) (a : V) :
-    (rationalFibreEquiv p J hV (res _ e s)).val a =
-      (rationalFibreEquiv p J hU s).val ⟨a.val, e a.property⟩ := by
+    (rationalFiberEquiv p J hV (res _ e s)).val a =
+      (rationalFiberEquiv p J hU s).val ⟨a.val, e a.property⟩ := by
   exact rationalValue_res p J s e a
 
 end DirectImage

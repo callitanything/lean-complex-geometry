@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Residue.Horizontal.MarkedHorizontalVanishi
 public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalPrincipalParts
 
 /-!
-# Principal parts generating the first direct image near a prescribed fibre
+# Principal parts generating the first direct image near a prescribed fiber
 -/
 
 @[expose] public noncomputable section
@@ -24,7 +24,7 @@ variable {X E B : Type} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace
 
 variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
   (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
-  (hc : Dense {x | (fibreDivisorSection hp b).val x ≠ 0})
+  (hc : Dense {x | (fiberDivisorSection hp b).val x ≠ 0})
   [T2Space X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   (hpr : IsProperMap p)
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (hr : x ∈ hypersurfaceRegularLocus E (p ⁻¹' {b}))
@@ -32,16 +32,16 @@ variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
 
 include hc hpr hr hz hf hx in
 /-- A transverse horizontal curve through the mark, away from a closed
-set meeting the fibre finitely, with local generation at every nearby stalk.
-The vanishing concerns the full Cartier fibre, with all multiplicities. -/
+set meeting the fiber finitely, with local generation at every nearby stalk.
+The vanishing concerns the full Cartier fiber, with all multiplicities. -/
 theorem exists_marked_principalParts :
     ∃ (H : HorizontalBox E p b x) (V : Opens B), b ∈ V ∧
       ∀ (U : Opens B) (hb : b ∈ U), U ≤ V →
-        ∃ (D : Set (fibreTube hp.continuous U))
+        ∃ (D : Set (fiberTube hp.continuous U))
           (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧ H.discOn hp.continuous U (H.chart x).1 ⊆ D ∧
           Subsingleton (moduleCohomology (divisorModule
-            (fibreDivisorSection (contMDiff_tubeProjection hp U) ⟨b,hb⟩) (hD.smooth.line e)) 1) ∧
+            (fiberDivisorSection (contMDiff_tubeProjection hp U) ⟨b,hb⟩) (hD.smooth.line e)) 1) ∧
           ∀ᶠ y in 𝓝 (⟨b,hb⟩ : U),
             Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U) e)) := by
   obtain ⟨H,V,hV,h⟩ := exists_marked_horizontal_vanishing.{0} hp hc hpr e hr hz hf hx
@@ -49,6 +49,6 @@ theorem exists_marked_principalParts :
   obtain ⟨D,hD,hs,ht,hv⟩ := h U hb hU
   have h₀ := hv (hD.smooth.isDefiningSection e)
   exact ⟨D,hD,hs,ht,h₀,hD.eventually_surjective_boundary (contMDiff_tubeProjection hp U) e
-    (isProperMap_tubeProjection hp.continuous hpr U) (dense_fibreDivisor_onTube hp hc hb) h₀⟩
+    (isProperMap_tubeProjection hp.continuous hpr U) (dense_fiberDivisor_onTube hp hc hb) h₀⟩
 
 end ComplexGeometry

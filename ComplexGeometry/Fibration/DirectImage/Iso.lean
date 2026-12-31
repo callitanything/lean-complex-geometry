@@ -28,7 +28,7 @@ variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
       IsPreconnected (p ⁻¹' {b}))
   {A : LineCocycle ℂ B ι} {K : LineCocycle E M κ}
   (a : (A.pullback hp).Hom K)
-  (ha : ∀ U : Opens B, Bijective (a.mapOn (fibreTube hp.continuous U)))
+  (ha : ∀ U : Opens B, Bijective (a.mapOn (fiberTube hp.continuous U)))
 
 def directIsoOfTubes : A.moduleSheaf ≅ (holomorphicPushforward hp).obj K.moduleSheaf :=
   A.curvePullbackDirectImageIso e hp ho hs hpr hconn ≪≫ a.pushforwardIso hp ha

@@ -31,12 +31,12 @@ theorem forms_comp_apply (j : J) (x : X) (w : E) :
   have hπ : ∀ᶠ y in 𝓝 x,
       translationProjection L ((A.lift (q x) ∘ q) y) = D.periodMap y := by
     filter_upwards [((A.domain (q x)).isOpen.preimage hq.continuous).mem_nhds
-      (show x ∈ q ⁻¹' A.domain (q x) from A.centre _)] with y hy
+      (show x ∈ q ⁻¹' A.domain (q x) from A.center _)] with y hy
     exact (A.periodMap_eq (x := q y) hy).symm.trans (congrFun he y)
-  rw [D.differential_coord ((A.continuousAt_lift (A.centre _)).comp (hq x).continuousAt) hπ j,
-    A.differential _ j _ (A.centre _)]
+  rw [D.differential_coord ((A.continuousAt_lift (A.center _)).comp (hq x).continuousAt) hπ j,
+    A.differential _ j _ (A.center _)]
   exact DFunLike.congr_fun (mfderiv_comp x
-    ((A.holomorphic _ j _ (A.centre _)).mdifferentiableAt (by simp))
+    ((A.holomorphic _ j _ (A.center _)).mdifferentiableAt (by simp))
     ((hq x).mdifferentiableAt (by simp))) w
 
 private def evaluate (x : X) (w : E) : holomorphicOneForms E X →ₗ[ℂ] ℂ where

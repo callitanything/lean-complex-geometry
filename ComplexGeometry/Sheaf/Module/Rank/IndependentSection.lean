@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U V : Opens X} {x : X}
 
 /-- A section whose germ has zero annihilator generates a free cyclic
-submodule throughout some neighbourhood. -/
+submodule throughout some neighborhood. -/
 theorem independent_single_near (hc : IsCoherent N) (hx : x ∈ U) (s : onOpen N U)
     (h : ∀ u : holomorphicGerms E x, u • moduleGerm N hx s = 0 → u = 0) :
     ∃ (W : Opens X) (k : W ≤ U), x ∈ W ∧ Independent (fun _ : Unit ↦ restrict N k s) := by

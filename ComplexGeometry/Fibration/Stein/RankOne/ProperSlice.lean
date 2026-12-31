@@ -12,7 +12,7 @@ public import ComplexGeometry.Topology.Map.Compact.TubeOnRange
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.FibreComponentSpace.ScalarSlice
+namespace ComplexGeometry.FiberComponentSpace.ScalarSlice
 
 open Module Topology
 
@@ -77,4 +77,4 @@ theorem exists_proper_slice (x : D.domain) :
     rw [he]
     exact hK.inter_right ((hL.image continuous_subtypeVal).isClosed.preimage D.holomorphic.continuous)
 
-end ComplexGeometry.FibreComponentSpace.ScalarSlice
+end ComplexGeometry.FiberComponentSpace.ScalarSlice

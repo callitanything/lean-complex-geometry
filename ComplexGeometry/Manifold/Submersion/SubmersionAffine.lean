@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.UpperHalfPlane.RealAffineParameters
 public import ComplexGeometry.Manifold.Submersion.SubmersionChart
-import ComplexGeometry.Fibration.Section.Chart.FibreTransitions
+import ComplexGeometry.Fibration.Section.Chart.FiberTransitions
 
 /-!
 # Real affine transitions on a submersion
@@ -25,7 +25,7 @@ namespace SubmersionChart
 
 variable (C : SubmersionChart F E D π b)
 
-/-- The vertical neighbourhood filter under the inverse chart. -/
+/-- The vertical neighborhood filter under the inverse chart. -/
 theorem map_vertical (hx : x ∈ C.source) :
     map (fun z ↦ C.coord.invFun (z,(C.coord x).2)) (𝓝 (C.coord x).1) = 𝓝[π ⁻¹' {π x}] x := by
   let e := C.coord.toOpenPartialHomeomorph
@@ -79,10 +79,10 @@ theorem RealUpperAffine.transition_of_submersion (e : E ≃ₗ[ℂ] F × D)
   have hi : C.coord.invFun (C.coord x) = x := d.left_inv hm
   have hc := C.coord.contMDiffOn_invFun.contMDiffAt (C.coord.open_target.mem_nhds ht)
   have af : AnalyticAt ℂ (f ∘ C.coord.invFun) (C.coord x) :=
-    LineCocycle.FibrePatch.analyticAt_model ((show ContMDiffAt _ _ _ f (C.coord.invFun (C.coord x))
+    LineCocycle.FiberPatch.analyticAt_model ((show ContMDiffAt _ _ _ f (C.coord.invFun (C.coord x))
       from hi.symm ▸ hf).comp _ hc)
   have ag : AnalyticAt ℂ (g ∘ C.coord.invFun) (C.coord x) :=
-    LineCocycle.FibrePatch.analyticAt_model ((show ContMDiffAt _ _ _ g (C.coord.invFun (C.coord x))
+    LineCocycle.FiberPatch.analyticAt_model ((show ContMDiffAt _ _ _ g (C.coord.invFun (C.coord x))
       from hi.symm ▸ hg).comp _ hc)
   rw [← C.map_vertical hx,eventually_map] at hn
   have hh : ∀ᶠ z in 𝓝 (C.coord x), z ∈ d.target ∧ d.symm z ∈ C.source ∧

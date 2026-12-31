@@ -42,7 +42,7 @@ theorem rational_bundle_of_rank_one_or_excess
     (m : MinimalModel E (L.Root s hn hs)) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : m.Space → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : m.Space → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     (∃ J : LineCocycle E M M, finrank ℂ (J.homLine (canonicalLine E M)).sections <
       finrank ℂ (J.cohomology 2)) ∨
       ∃ J : LineCocycle E m.Space m.Space, finrank ℂ (J.homLine (canonicalLine E m.Space)).sections <
@@ -50,7 +50,7 @@ theorem rational_bundle_of_rank_one_or_excess
   rcases secondBetti_le_four_of_rank_one_or_excess
       (s := s) (hn := hn) (hs := hs) ha hq h with hb | he
   · exact rational_bundle_of_double_cover_or_excess ha (kodairaDimension_eq_bot_of_rank_one h)
-      h isLocalDiffeomorph_base card_fibre (lt_of_le_of_lt hb (by decide)) m
+      h isLocalDiffeomorph_base card_fiber (lt_of_le_of_lt hb (by decide)) m
   exact Or.inr (Or.inl he)
 
 end ComplexGeometry.LineCocycle.Root

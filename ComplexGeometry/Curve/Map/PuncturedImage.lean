@@ -6,8 +6,8 @@ import Mathlib.Analysis.Complex.OpenMapping
 /-!
 # The punctured image of a nonconstant holomorphic arc in a curve
 
-At a ramification point the image filter of punctured neighbourhoods
-still equals the full filter of punctured neighbourhoods downstairs.
+At a ramification point the image filter of punctured neighborhoods
+still equals the full filter of punctured neighborhoods downstairs.
 -/
 
 public section

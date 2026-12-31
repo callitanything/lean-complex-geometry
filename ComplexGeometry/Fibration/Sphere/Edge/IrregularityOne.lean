@@ -5,7 +5,7 @@ public import ComplexGeometry.Fibration.Sphere.Edge.EdgeFrame
 public import ComplexGeometry.Fibration.Sphere.Edge.PicardParameter
 
 /-!
-# One regular fibre of irregularity at most one
+# One regular fiber of irregularity at most one
 -/
 
 public section
@@ -38,15 +38,15 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiniteDimensional ℂ F] (e : E ≃ₗ[ℂ] F × ℂ)
   (b : RiemannSphere) (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
   (hb : bettiNumber X 2 = 0)
-  (hdim : let A := regularFibreAtlas e hp b hd
+  (hdim : let A := regularFiberAtlas e hp b hd
       letI := A.chartedSpace
       Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {b}) 1) ≤ 1)
 
 include hb hdim
 
-/-- A regular fibre of irregularity at most one forces a global frame.
+/-- A regular fiber of irregularity at most one forces a global frame.
 No hypothesis on the first Betti number is required. -/
-theorem exists_integralEdgeFrame_of_fibre_sphere (a : RiemannSphere) :
+theorem exists_integralEdgeFrame_of_fiber_sphere (a : RiemannSphere) :
     ∃ (n : ℕ) (_ : 0 < n) (β : holomorphicCohomology E X 1)
       (γ : integralFirstSections (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) ⊤),
       β ≠ 0 ∧ PicardGroup.exponentialClass β =
@@ -65,10 +65,10 @@ theorem exists_integralEdgeFrame_of_fibre_sphere (a : RiemannSphere) :
     finrank_holomorphicCohomology_one_of_frame_edge_sphere hp hsurj hc hframe,
     fun L ↦ chernClass_eq_zero_iff_of_frame_edge_sphere hp hsurj hc hframe L⟩
 
-theorem finrank_holomorphicCohomology_one_of_fibre_sphere :
+theorem finrank_holomorphicCohomology_one_of_fiber_sphere :
     Module.finrank ℂ (holomorphicCohomology E X 1) = 1 := by
   obtain ⟨n, hn, β, γ, hβ, hexp, hγ, hframe, hv, hrank, hchern⟩ :=
-    exists_integralEdgeFrame_of_fibre_sphere hp hsurj hc e b hd hb hdim b
+    exists_integralEdgeFrame_of_fiber_sphere hp hsurj hc e b hd hb hdim b
   exact hrank
 
 end ComplexGeometry

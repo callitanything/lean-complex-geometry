@@ -35,12 +35,12 @@ include hsurj hc hb₁ hb₂
 
 /-- Choose auxiliary punctures separately and compare the sections on
 their common domain. The given exceptional set may be empty. -/
-theorem existsUnique_section_parallelFibreClasses_sphere
-    (c : parallelFibreClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
+theorem existsUnique_section_parallelFiberClasses_sphere
+    (c : parallelFiberClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
       ⟨Sᶜ, hs.isClosed.isOpen_compl⟩ 1) :
     ∃! s : moduleCohomology (holomorphicFirstDirectImage hp) 0,
       ∀ (b : RiemannSphere) (hb : b ∉ S),
-        let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
+        let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ hb))
         letI := A.chartedSpace
         letI : CompactSpace ↥(p ⁻¹' {b}) :=
           isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
@@ -60,7 +60,7 @@ theorem existsUnique_section_parallelFibreClasses_sphere
       Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x) := hd x (not_mem_insert.mp hx).2
   let ca (a : RiemannSphere) := restrictParallel p₀ (hle a) 1 c
   choose s hval using fun a : RiemannSphere ↦
-    exists_section_parallelFibreClasses_sphere hp (hs.insert a) ⟨a, mem_insert a S⟩
+    exists_section_parallelFiberClasses_sphere hp (hs.insert a) ⟨a, mem_insert a S⟩
       (hdr a) hsurj hb₁ hb₂ e (ca a)
   have hall (a d : RiemannSphere) : s a = s d := by
     apply holomorphicFirstValue_ext_sphere hp ((hs.insert a).insert d)
@@ -70,7 +70,7 @@ theorem existsUnique_section_parallelFibreClasses_sphere
     have hbd : b ∉ insert d S := by
       have hh := not_mem_insert.mp hb
       exact not_mem_insert.mpr ⟨hh.1, (not_mem_insert.mp hh.2).2⟩
-    let A := regularFibreAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ (not_mem_insert.mp hba).2))
+    let A := regularFiberAtlas e hp b (fun x hx ↦ hd x (hx.symm ▸ (not_mem_insert.mp hba).2))
     let : ChartedSpace F ↥(p ⁻¹' {b}) := A.chartedSpace
     exact (hval a b hba).trans (hval d b hbd).symm
   let a₀ : RiemannSphere := Classical.choice inferInstance

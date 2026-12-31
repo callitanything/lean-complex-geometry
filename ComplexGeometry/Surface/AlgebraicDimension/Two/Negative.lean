@@ -33,7 +33,7 @@ class, even when it comes from the rational pencil argument. -/
 theorem IsMinimalSurface.ruled_or_plane_of_algebraicDimension_two_or_obstruction :
     ((∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : X → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : X → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
     Nonempty (X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)) ∨
       (∃ A : LineCocycle E X (Fin 2 → X), 0 < A.intersectionNumber hm.dimension A ∧
         firstBettiNumber X < ((2 * finrank ℂ (holomorphicCohomology E X 1) : ℕ) : ℕ∞)) ∨

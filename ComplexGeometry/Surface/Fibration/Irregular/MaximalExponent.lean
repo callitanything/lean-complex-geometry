@@ -61,7 +61,7 @@ theorem second_excess_of_effective_shift :
       unfold F
       omega) ha'
   obtain ⟨S', D', Y', hkr', hrr', hg'', hsm', he'⟩ := hmax
-  have hnf := isNefOnCurves_fibre hp hs b d
+  have hnf := isNefOnCurves_fiber hp hs b d
   by_contra hex
   obtain ⟨n, hn, v, hv⟩ := (exists_shift_power_or_excess ha hq hnf
     D'.isReduced_reducedSection Y' hsm' hg'' hz hf hkr' hrr' hfl hkl (ho _ hkr') hll

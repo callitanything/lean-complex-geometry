@@ -19,7 +19,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {x : X} (hx : x ∈ V) (hv : v.val ⟨x,hx⟩ ≠ 0)
 
 include hm hx hv in
-/-- A nonvanishing frame of a power model has a root on an ambient neighbourhood. -/
+/-- A nonvanishing frame of a power model has a root on an ambient neighborhood. -/
 theorem exists_ambient_frame_root_of_power_iso :
     ∃ (W : Opens X) (_ : x ∈ W) (hWV : W ≤ V) (t : L.sectionsOn W),
       ∀ y : W, t.val y ≠ 0 ∧ e.hom.val y.val * t.val y ^ m = v.val (Opens.inclusion hWV y) := by

@@ -18,7 +18,7 @@ namespace ComplexGeometry
 
 variable {E Y : Type*} [NormedAddCommGroup E]
 
-/-- All translations preserving the fibres of a map. -/
+/-- All translations preserving the fibers of a map. -/
 def translationPeriods (p : E → Y) : Submodule ℤ E where
   carrier := {v | Periodic p v}
   zero_mem' := by intro x; rw [add_zero]

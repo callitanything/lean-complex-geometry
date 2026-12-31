@@ -29,7 +29,7 @@ variable {E : Type*} {X : Type}
 include hsurj hc
 
 /-- The first higher direct image is locally free, even over the critical values.
-No Betti number hypothesis or choice of a fibre model is needed. -/
+No Betti number hypothesis or choice of a fiber model is needed. -/
 theorem isLocallyFree_holomorphicFirstDirectImage_sphere :
     (holomorphicFirstDirectImage hp).IsLocallyFree := by
   apply HolomorphicModule.isLocallyFree_of_hasNoPointSections

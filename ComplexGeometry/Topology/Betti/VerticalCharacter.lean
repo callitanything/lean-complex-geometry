@@ -5,7 +5,7 @@ public import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
-# A homology character nonzero on a fibre contributes to the first Betti number
+# A homology character nonzero on a fiber contributes to the first Betti number
 -/
 
 public section
@@ -26,7 +26,7 @@ theorem FirstHomology.map_const (b : B) (a : FirstHomology X) :
   change FirstHomology.map (g.comp f) a = 0
   rw [FirstHomology.map_comp, Subsingleton.elim (FirstHomology.map f a) 0, map_zero]
 
-theorem FirstHomology.map_fibre (p : C(X,B)) {b : B} (a : FirstHomology (p ⁻¹' {b})) :
+theorem FirstHomology.map_fiber (p : C(X,B)) {b : B} (a : FirstHomology (p ⁻¹' {b})) :
     FirstHomology.map p (FirstHomology.map
       (⟨Subtype.val, continuous_subtypeVal⟩ : C(p ⁻¹' {b}, X)) a) = 0 := by
   let i : C(p ⁻¹' {b}, X) := ⟨Subtype.val, continuous_subtypeVal⟩

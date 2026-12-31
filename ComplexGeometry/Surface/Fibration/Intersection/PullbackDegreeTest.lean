@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.PositiveTest
-public import ComplexGeometry.Surface.Fibration.Intersection.FibrePowers
+public import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
 
 /-!
 # The curve test for a line from the base and the sign of its degree

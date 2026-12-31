@@ -5,7 +5,7 @@ public import ComplexGeometry.Topology.Cohomology.Rational.InjectiveRationalPull
 public import ComplexGeometry.Curve.Topology.CurveHomology
 
 /-!
-# A rational first cohomology class on a disc tube is determined by one regular fibre
+# A rational first cohomology class on a disc tube is determined by one regular fiber
 -/
 
 public section
@@ -40,6 +40,6 @@ theorem injective_rationalPullback_tube_curve :
     Injective (RationalCohomology.pullback (inclusionInTube (⟨p, hp.continuous⟩ : C(M, B)) a) 1) := by
   apply injective_rationalPullback_inclusionInTube hp hpr hs e b hd a ha
   intro y _
-  exact (isConnected_fibre_curve hp hs hc hpr y).isPreconnected
+  exact (isConnected_fiber_curve hp hs hc hpr y).isPreconnected
 
 end ComplexGeometry

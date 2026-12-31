@@ -30,24 +30,24 @@ variable (h : IsEllipticFibration E p) (ha : algebraicDimension E X ≤ 1)
 
 include h ha
 
-/-- An irreducible curve meeting a fibre is contained in that fibre. -/
+/-- An irreducible curve meeting a fiber is contained in that fiber. -/
 theorem vertical_of_algebraicDimension_le_one {S : Set X}
     (hS : IsAnalyticHypersurface E S) (hi : IsIrreducibleAnalyticSubset E S)
     {x : X} (hx : x ∈ S) : S ⊆ p ⁻¹' {p x} := by
   have hp := h.holomorphic
-  have D := isCompactDivisor_of_connected_fibres hp (p x) h.proper h.connected
+  have D := isCompactDivisor_of_connected_fibers hp (p x) h.proper h.connected
   have hr := hS.isReduced_reducedSection
   by_contra hn
   have hf := D.finite_commonZeros_of_irreducible h.dimension hr hi (by
     intro hz
-    exact hn fun y hy ↦ (fibreDivisorSection_zero_iff hp (p x) y).mp (hz hy))
-  have he := degree_fibre_eq_zero_of_algebraicDimension_le_one hp (p x) ha h.connected
+    exact hn fun y hy ↦ (fiberDivisorSection_zero_iff hp (p x) y).mp (hz hy))
+  have he := degree_fiber_eq_zero_of_algebraicDimension_le_one hp (p x) ha h.connected
     h.dimension hS.reducedLine
   rw [D.degree_eq_intersectionNumber,intersectionNumber_comm] at he
   have hzero := (intersectionNumber_eq_zero_iff h.dimension D.dense hf).mp he
   exact Set.notMem_empty x (hzero ▸
-    (show x ∈ commonZeros (fibreDivisorSection hp (p x)) hS.reducedSection from
-      ⟨(fibreDivisorSection_zero_iff hp (p x) x).mpr rfl,(hr.eq_zero_iff x).mpr hx⟩))
+    (show x ∈ commonZeros (fiberDivisorSection hp (p x)) hS.reducedSection from
+      ⟨(fiberDivisorSection_zero_iff hp (p x) x).mpr rfl,(hr.eq_zero_iff x).mpr hx⟩))
 
 open RiemannSphere
 open scoped RiemannSphere

@@ -45,7 +45,7 @@ theorem patchIndex_away {p : PointBlowup e a} (hp : p.base ≠ a) :
 theorem mem_patch (p : PointBlowup e a) : p ∈ (patch e a (patchIndex e a p)).source := by
   by_cases h : p.base = a
   · rw [patchIndex, ite_eq_left h]
-    exact ⟨h.symm ▸ mem_centredChart_source e a, mem_angle p.direction⟩
+    exact ⟨h.symm ▸ mem_centeredChart_source e a, mem_angle p.direction⟩
   · rw [patchIndex_away e a h]
     exact ⟨h,mem_chart_source E p.base⟩
 

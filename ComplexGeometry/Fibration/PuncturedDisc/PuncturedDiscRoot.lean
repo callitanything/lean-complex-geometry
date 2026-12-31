@@ -5,7 +5,7 @@ public import ComplexGeometry.Analysis.HalfPlane.PuncturedDiscPower
 public import ComplexGeometry.Topology.Covering.Lift.ConnectedCoveringLift
 
 /-!
-# A continuous root with a path connected fibre over a punctured disc
+# A continuous root with a path connected fiber over a punctured disc
 -/
 
 @[expose] public noncomputable section
@@ -34,8 +34,8 @@ theorem exists_root_of_local_products (hp : IsProperMap f) (ho : IsOpenMap f)
   have he : (FundamentalGroup.map f x).range =
       (FundamentalGroup.mapOfEq ⟨power hn,(covering_power hn).continuous⟩ hy).range := by
     rw [IsCyclic.subgroup_eq_iff_index_eq, index_fundamentalGroup_map (covering_power hn) hy,
-      card_fibre_power]
-  obtain ⟨r,_,hh,hr⟩ := hl.exists_lift_with_pathConnected_fibre (covering_power hn) hy he
+      card_fiber_power]
+  obtain ⟨r,_,hh,hr⟩ := hl.exists_lift_with_pathConnected_fiber (covering_power hn) hy he
   refine ⟨n,hn,r,hh,?_,y,hr⟩
   exact surjective_lift_of_proper_open r.continuous (covering_power hn)
     (by rw [hh]; exact hp) (by rw [hh]; exact ho)

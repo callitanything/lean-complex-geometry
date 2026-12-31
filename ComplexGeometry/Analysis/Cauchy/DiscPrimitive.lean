@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.HasPrimitives
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
-# The primitive on a disc normalized at its centre
+# The primitive on a disc normalized at its center
 -/
 
 @[expose] public noncomputable section
@@ -30,7 +30,7 @@ theorem mem_ball_on_complex_segment {z : ℂ} (hz : z ∈ ball a r) {t : ℝ}
     Real.norm_eq_abs,abs_of_nonneg ht.1]
   exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) ht.2) (mem_ball_iff_norm.mp hz)
 
-@[simp] theorem discPrimitive_centre (a : ℂ) (f : ℂ × D → ℂ) (b : D) :
+@[simp] theorem discPrimitive_center (a : ℂ) (f : ℂ × D → ℂ) (b : D) :
     discPrimitive a f (a,b) = 0 := by simp [discPrimitive]
 
 theorem discPrimitive_eq_of_hasDerivAt {b : D} {g : ℂ → ℂ}

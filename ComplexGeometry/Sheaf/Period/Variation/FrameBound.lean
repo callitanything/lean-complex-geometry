@@ -1,12 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.Rank.FirstRankBound
+public import ComplexGeometry.Sheaf.Fiber.Rank.FirstRankBound
 public import ComplexGeometry.Curve.Period.RealImage
 public import ComplexGeometry.Manifold.Topology.CompactHomology
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
 
 /-!
-# The number of frame coordinates at a connected regular fibre
+# The number of frame coordinates at a connected regular fiber
 -/
 
 @[expose] public noncomputable section
@@ -36,7 +36,7 @@ theorem twice_card_frame_le_marking (hc : IsConnected (p ⁻¹' {b}))
     (x : Basis I ℚ (RationalCohomology F 1)) :
     2 * Fintype.card J ≤ Fintype.card I := by
   let Y := ↥(p ⁻¹' {b})
-  let A := regularFibreAtlas a hp b hd
+  let A := regularFiberAtlas a hp b hd
   let := A.chartedSpace
   let := A.isManifold
   let : CompactSpace Y := isCompact_iff_compactSpace.mp
@@ -49,6 +49,6 @@ theorem twice_card_frame_le_marking (hc : IsConnected (p ⁻¹' {b}))
   rw [firstBettiNumber_eq_two_mul_curveGenus,
     curveGenus_eq_finrank_holomorphicCohomology] at h
   exact (Nat.mul_le_mul_left 2
-    (card_le_finrank_regularFibre hp b a hd hn hpr hb hs)).trans_eq (ENat.natCast_inj.mp h)
+    (card_le_finrank_regularFiber hp b a hd hn hpr hb hs)).trans_eq (ENat.natCast_inj.mp h)
 
 end ComplexGeometry

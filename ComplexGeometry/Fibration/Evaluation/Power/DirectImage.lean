@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedFibreOrder
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedFiberOrder
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
 public import ComplexGeometry.Fibration.Evaluation.EvaluationPlurigenus
 
@@ -33,20 +33,20 @@ variable {E F ι : Type*} {M B : Type}
       IsPreconnected (p ⁻¹' {b}))
   {κ : Type*} {A : LineCocycle ℂ B κ}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
-  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b))
+  {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
   (k : ℕ)
 
 def evaluationPowerImageIso :
     (roundedLine A Q k).moduleSheaf ≅ (holomorphicPushforward hp).obj (L.power k).moduleSheaf :=
   verticalTwistDirectImageIso e hp ho hs hpr hconn
-    (roundedDivisor_nonneg_of_fibreRatio h k)
+    (roundedDivisor_nonneg_of_fiberRatio h k)
     (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k) ≪≫
     (holomorphicPushforward hp).mapIso (((A.pullback hp).tensorHomIso L).ofTensorPower k).moduleIso
 
 def evaluationPowerEquiv :
     (roundedLine A Q k).sections ≃ₗ[ℂ] (L.power k).sections :=
   (verticalTwistEquiv e hp ho hs hpr hconn
-    (roundedDivisor_nonneg_of_fibreRatio h k)
+    (roundedDivisor_nonneg_of_fiberRatio h k)
     (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k)).trans
     (((A.pullback hp).tensorHomIso L).ofTensorPower k).sectionsEquivComplex
 
@@ -56,25 +56,25 @@ theorem evaluationPowerEquiv_apply (f : (roundedLine A Q k).sections)
       f.val (p x) * (evaluationHom hp φ.hom).val x ^ k := by
   change (((A.pullback hp).tensorHomIso L).ofTensorPower k).hom.val x *
     (verticalTwistEquiv e hp ho hs hpr hconn
-      (roundedDivisor_nonneg_of_fibreRatio h k)
+      (roundedDivisor_nonneg_of_fiberRatio h k)
       (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k) f).val x = _
   rw [Iso.ofTensorPower_apply, tensorHomIso_apply, one_zpow, one_mul]
   exact verticalTwistEquiv_apply _ _ _ _ _ _ _ _ _ f hx
 
 theorem evaluationPowerImageIso_hom_toOpen (U : Opens B) (f : (roundedLine A Q k).sections) :
-    (show (L.power k).sectionsOn (fibreTube hp.continuous U) from
+    (show (L.power k).sectionsOn (fiberTube hp.continuous U) from
       (evaluationPowerImageIso e hp ho hs hpr hconn φ h k).hom.val.app (op U)
         ((roundedLine A Q k).toOpen U f)) =
-      (L.power k).toOpen (fibreTube hp.continuous U)
+      (L.power k).toOpen (fiberTube hp.continuous U)
         (evaluationPowerEquiv e hp ho hs hpr hconn φ h k f) := by
   change (((A.pullback hp).tensorHomIso L).ofTensorPower k).hom.moduleMap.val.app
-    (op (fibreTube hp.continuous U))
+    (op (fiberTube hp.continuous U))
     ((verticalTwistDirectImageIso e hp ho hs hpr hconn
-      (roundedDivisor_nonneg_of_fibreRatio h k)
+      (roundedDivisor_nonneg_of_fiberRatio h k)
       (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k)).hom.val.app (op U)
         ((roundedLine A Q k).toOpen U f)) = _
   have hh := verticalTwistDirectImageIso_hom_app e hp ho hs hpr hconn
-    (roundedDivisor_nonneg_of_fibreRatio h k)
+    (roundedDivisor_nonneg_of_fiberRatio h k)
     (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k) U
     ((roundedLine A Q k).toOpen U f)
   apply Subtype.ext
@@ -82,9 +82,9 @@ theorem evaluationPowerImageIso_hom_toOpen (U : Opens B) (f : (roundedLine A Q k
   have hhx := congrFun (congrArg Subtype.val hh) x
   change (((A.pullback hp).tensorHomIso L).ofTensorPower k).hom.val x.val *
     (show ((A.power k).pullback hp |>.tensor ((A.pullback hp).homLine L |>.power k)).sectionsOn
-        (fibreTube hp.continuous U) from
+        (fiberTube hp.continuous U) from
       (verticalTwistDirectImageIso e hp ho hs hpr hconn
-        (roundedDivisor_nonneg_of_fibreRatio h k)
+        (roundedDivisor_nonneg_of_fiberRatio h k)
         (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k)).hom.val.app (op U)
         ((roundedLine A Q k).toOpen U f)).val x = _
   rw [hhx]

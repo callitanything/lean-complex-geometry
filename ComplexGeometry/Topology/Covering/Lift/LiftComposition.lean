@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Transport.LiftComparison
+public import ComplexGeometry.Topology.FiberBundle.Transport.LiftComparison
 
 /-!
-# Compatibility of fibre transport with paths and concatenation
+# Compatibility of fiber transport with paths and concatenation
 -/
 
 public section
@@ -18,11 +18,11 @@ open unitInterval
 variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
   {p : C(X, B)} {a b c : B} {γ : Path a b}
 
-namespace FibrePathLift
+namespace FiberPathLift
 
 variable [T2Space X] [CompactSpace ↥(p ⁻¹' {a})]
 
-theorem last_refl (T : FibrePathLift p (Path.refl a)) :
+theorem last_refl (T : FiberPathLift p (Path.refl a)) :
     T.last.Homotopic (ContinuousMap.id _) := by
   let H : C(I × ↥(p ⁻¹' {a}), X) :=
     ⟨fun z ↦ z.2.val, continuous_subtypeVal.comp continuous_snd⟩
@@ -31,9 +31,9 @@ theorem last_refl (T : FibrePathLift p (Path.refl a)) :
   simpa using h
 
 /-- Concatenating two paths composes the endpoint maps up to homotopy.
-Only the initial fibre is required to be compact. -/
-theorem last_trans {δ : Path b c} (T : FibrePathLift p γ) (S : FibrePathLift p δ)
-    (R : FibrePathLift p (γ.trans δ)) :
+Only the initial fiber is required to be compact. -/
+theorem last_trans {δ : Path b c} (T : FiberPathLift p γ) (S : FiberPathLift p δ)
+    (R : FiberPathLift p (γ.trans δ)) :
     R.last.Homotopic (S.last.comp T.last) := by
   let H₁ : (ContinuousMap.subtypeVal (p ⁻¹' {a})).Homotopy
       ((ContinuousMap.subtypeVal (p ⁻¹' {b})).comp T.last) :=
@@ -51,6 +51,6 @@ theorem last_trans {δ : Path b c} (T : FibrePathLift p γ) (S : FibrePathLift p
     hp (fun _ ↦ H.map_zero_left _) (fun _ ↦ H.map_one_left _)
   simpa using hh
 
-end FibrePathLift
+end FiberPathLift
 
 end ComplexGeometry

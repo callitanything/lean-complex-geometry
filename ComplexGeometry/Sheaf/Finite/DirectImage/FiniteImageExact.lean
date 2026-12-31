@@ -25,7 +25,7 @@ theorem preservesFiniteColimits_pushforward [T2Space X] (hc : IsClosedMap p)
     (hf : ∀ y, Set.Finite (p ⁻¹' {y})) :
     PreservesFiniteColimits (TopCat.Sheaf.pushforward AddCommGrpCat.{0} p) := by
   let P := TopCat.Sheaf.pushforward AddCommGrpCat.{0} p
-  let : Functor.PreservesEpimorphisms P := ⟨fun f ↦ epi_pushforward_of_finite_fibres p hc hf f⟩
+  let : Functor.PreservesEpimorphisms P := ⟨fun f ↦ epi_pushforward_of_finite_fibers p hc hf f⟩
   let : PreservesBinaryBiproducts P := preservesBinaryBiproducts_of_preservesBinaryProducts P
   apply +allowSynthFailures Functor.preservesFiniteColimits_of_preservesHomology
   · exact Functor.preservesHomology_of_preservesEpis_and_kernels P

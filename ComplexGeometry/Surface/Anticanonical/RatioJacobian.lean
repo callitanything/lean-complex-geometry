@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Anticanonical.RatioLength
-public import ComplexGeometry.Surface.Intersection.Equation.CentredJacobian
+public import ComplexGeometry.Surface.Intersection.Equation.CenteredJacobian
 
 /-!
 # The Jacobian of the pair of ratios
@@ -40,7 +40,7 @@ theorem jacobian_parameters_with_square (hu : H.intersectionNumber d H = 1)
   let e : E ≃L[ℂ] ℂ × ℂ := ContinuousLinearEquiv.ofFinrankEq (by simp [finrank_prod,d])
   have hf := H.contMDiffAt_div t s hx
   have hg := (H.power 2).contMDiffAt_div u (H.powSection s 2) (x := x) (pow_ne_zero 2 hx)
-  apply holomorphicGerms.jacobian_parameters_of_centred_length k e hf hg
+  apply holomorphicGerms.jacobian_parameters_of_centered_length k e hf hg
     (hf.sub contMDiffAt_const) (hg.sub contMDiffAt_const) _ hz
   exact finrank_ratio_pair_le_two hu hp ha hn hv _ _ hx _ _
 

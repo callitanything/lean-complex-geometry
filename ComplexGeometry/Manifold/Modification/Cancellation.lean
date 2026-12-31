@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.FiniteCentreModification
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
 
 /-!
 # Cancellation of a modification against a continuous open map

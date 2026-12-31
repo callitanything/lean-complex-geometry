@@ -17,7 +17,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -27,9 +27,9 @@ variable [FiniteDimensional ℂ E] {P : NormalProjection E i (hyperplane.power (
 open ProjectiveGrowth
 
 structure Atlas (P : NormalProjection E i (hyperplane.power (-1))) where
-  centres : Finset RiemannSphere
-  frame : ∀ a : ↥centres, Frame P a.val
-  patch : ↥centres → Set RiemannSphere
+  centers : Finset RiemannSphere
+  frame : ∀ a : ↥centers, Frame P a.val
+  patch : ↥centers → Set RiemannSphere
   isOpen : ∀ a, IsOpen (patch a)
   cover : ∀ x, ∃ a, x ∈ patch a
   regular : ∀ a, ∀ x ∈ closure (patch a), (frame a).Good x
@@ -58,13 +58,13 @@ namespace Atlas
 
 variable (T : Atlas P)
 
-theorem good {a : ↥T.centres} (hx : x ∈ T.patch a) : (T.frame a).Good x :=
+theorem good {a : ↥T.centers} (hx : x ∈ T.patch a) : (T.frame a).Good x :=
   T.regular a x (subset_closure hx)
 
-theorem size_le {a : ↥T.centres} (hx : x ∈ T.patch a) : (T.frame a).size x ≤ T.bound :=
+theorem size_le {a : ↥T.centers} (hx : x ∈ T.patch a) : (T.frame a).size x ≤ T.bound :=
   T.controls a x (subset_closure hx)
 
-theorem outer_eq {a : ↥T.centres} (hx : (↑z : RiemannSphere) ∈ T.patch a)
+theorem outer_eq {a : ↥T.centers} (hx : (↑z : RiemannSphere) ∈ T.patch a)
     (hz : T.bound < ‖z‖) : a.val = infinity := by
   have hb : weight (chartAt ℂ a.val (↑z : RiemannSphere)) ≤ T.bound :=
     (le_max_left _ _).trans (T.size_le hx)
@@ -75,7 +75,7 @@ theorem outer_eq {a : ↥T.centres} (hx : (↑z : RiemannSphere) ∈ T.patch a)
     rw [chartAt_coe,affine_coe] at hb
     exact (hz.not_ge ((norm_le_weight z).trans hb)).elim
 
-def affineCover : Cover ↥T.centres where
+def affineCover : Cover ↥T.centers where
   U a := OnePoint.some ⁻¹' T.patch a
   isOpen a := (T.isOpen a).preimage OnePoint.continuous_coe
   cover z := T.cover ↑z
@@ -87,6 +87,6 @@ def affineCover : Cover ↥T.centres where
 
 end Atlas
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

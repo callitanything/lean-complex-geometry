@@ -2,13 +2,13 @@ module
 
 public import ComplexGeometry.Fibration.DirectImage.Frame.DirectGenerator
 public import ComplexGeometry.Fibration.DirectImage.Map
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FibreRatio
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFibreOrder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFiberOrder
 
 /-!
-# An evaluation section has order zero along the whole fibre
+# An evaluation section has order zero along the whole fiber
 
-The multiplier may vanish on components. A whole fibre factor would
+The multiplier may vanish on components. A whole fiber factor would
 also make the image of a local generator divisible by a base parameter.
 -/
 
@@ -41,7 +41,7 @@ theorem verticalOrder_eq_zero_of_isIso_directMap {n : ℕ}
   have hnot := not_divides_directApp hp (asIso (directMap hp a)) s t hs ht0
   apply hnot
   apply scalarSection_divides_iff.mpr
-  let V := fibreTube hp.continuous U
+  let V := fiberTube hp.continuous U
   let T := holomorphicPullback (contMDiff_tubeProjection hp U) t
   let w' : ((A.pullback hp).restrict V).Hom (K.restrict V) := w
   refine ⟨(T ^ n) • w'.mapSections (A.pullbackOn hp U s), ?_⟩
@@ -54,8 +54,8 @@ theorem verticalOrder_eq_zero_of_isIso_directMap {n : ℕ}
   rw [hwx, pow_succ]
   ring
 
-theorem fibreRatio_lt_one_of_isIso_directMap (hc : IsClosedMap p)
-    (hs : Surjective p) {q : ℚ} (hq : HasFibreRatioAt hp a b q) : q < 1 := by
+theorem fiberRatio_lt_one_of_isIso_directMap (hc : IsClosedMap p)
+    (hs : Surjective p) {q : ℚ} (hq : HasFiberRatioAt hp a b q) : q < 1 := by
   have hh : ⌊q⌋₊ = 0 := verticalOrder_eq_zero_of_isIso_directMap hp ha ho
     (hq.order_one ho hc hs)
   by_contra hq1

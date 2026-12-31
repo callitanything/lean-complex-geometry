@@ -8,7 +8,7 @@ public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 
 The group of deck transformations projects onto the base lattice by
 the first displacement. Its kernel is exactly the group of translations
-by the fibre lattice.
+by the fiber lattice.
 -/
 
 @[expose] public noncomputable section
@@ -83,7 +83,7 @@ theorem displacement_surjective : Surjective t.displacement := by
   have hb : f (t.proj 0) = translationProjection B u.toAdd.val := by
     rw [t.base]
     exact ((translationProjection_eq_iff B).mpr (by simp)).symm
-  obtain ⟨w, hw⟩ := t.exists_fibre_preimage hb
+  obtain ⟨w, hw⟩ := t.exists_fiber_preimage hb
   obtain ⟨g, hg, _⟩ := existsUnique_smul_of_quotient t.quotient _ _ hw.symm
   exact ⟨g, Multiplicative.ext (Subtype.ext (congrArg Prod.fst hg))⟩
 

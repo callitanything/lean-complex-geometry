@@ -7,7 +7,7 @@ public import ComplexGeometry.Manifold.Chart.ChartCovers
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
-# The structure sheaf on the base of a proper map with connected regular fibres
+# The structure sheaf on the base of a proper map with connected regular fibers
 -/
 
 public section

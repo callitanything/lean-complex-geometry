@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Period.Map.DiscEllipticMap
 public import ComplexGeometry.Fibration.Sphere.Period.PeriodClasses
 
 /-!
-# One elliptic curve for all irreducible fibres over the sphere
+# One elliptic curve for all irreducible fibers over the sphere
 -/
 
 public section
@@ -52,7 +52,7 @@ theorem exists_disc_ellipticMap_sphere (hb : bettiNumber X 2 = 0) :
         ∀ O : Opens RiemannSphere, b ∈ O →
           ∃ W : Opens RiemannSphere, b ∈ W ∧ W ≤ O ∧ Nonempty (↥W ≃ₜ ℂ) ∧
             (∀ z, p z ∈ W → p z ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z)) ∧
-            ∃ f : C(↥(fibreTube hp.continuous W), T), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f ∧
+            ∃ f : C(↥(fiberTube hp.continuous W), T), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ f ∧
               Bijective (RationalCohomology.pullback f 1) ∧
               (∀ a : W, Surjective (f.comp (inclusionInTube (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) a))) ∧
               ∀ a : W, a.val ∈ V → Bijective (RationalCohomology.pullback

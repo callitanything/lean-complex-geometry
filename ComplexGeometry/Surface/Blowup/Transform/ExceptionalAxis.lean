@@ -35,7 +35,7 @@ omit [FiniteDimensional ℂ E] in
 theorem isRegularEquationAt_axis (c : Bool) {p : PointBlowup e a}
     (hp : p ∈ (coord e a c).source) :
     IsRegularEquationAt E (range (exceptional e a))
-      ((axis c ∘ centredChart e a) ∘ blowdown e a) p := by
+      ((axis c ∘ centeredChart e a) ∘ blowdown e a) p := by
   let ℓ := ContinuousLinearMap.fst ℂ ℂ ℂ
   let C := coord e a c
   have hC := isLocalDiffeomorphAt_coord e a c hp
@@ -43,7 +43,7 @@ theorem isRegularEquationAt_axis (c : Bool) {p : PointBlowup e a}
   change IsRegularEquationAt E _ (ℓ ∘ C) p
   refine ⟨(hℓ _).comp p hC.contMDiffAt,?_,fun _ ↦ ?_⟩
   · filter_upwards [C.open_source.mem_nhds hp] with q hq
-    have he := coord_symm_eq_centre e a c (C.map_source hq)
+    have he := coord_symm_eq_center e a c (C.map_source hq)
     rw [(coord e a c).left_inv hq] at he
     rw [range_exceptional]
     exact he.symm

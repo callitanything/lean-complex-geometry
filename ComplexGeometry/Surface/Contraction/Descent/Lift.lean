@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Contraction.Model
 
 /-!
-# Lifting the contraction to the blow-up of its centre
+# Lifting the contraction to the blow-up of its center
 -/
 
 @[expose] public noncomputable section
@@ -27,10 +27,10 @@ variable (D : Contraction e i)
 variable [T2Space X]
 
 open scoped Classical in
-def toBlowup (x : X) : PointBlowup e D.centre where
+def toBlowup (x : X) : PointBlowup e D.center where
   base := D.project x
   direction := if x ∈ D.localMap.target then (D.localMap.symm x).direction
-    else slope (centredChart e D.centre (D.project x))
+    else slope (centeredChart e D.center (D.project x))
   outside := by
     intro hx
     split
@@ -39,10 +39,10 @@ def toBlowup (x : X) : PointBlowup e D.centre where
         rw [← D.coordinate_project]
         exact mt (D.coordinate_eq_zero ((D.rep_project_mem x).mpr hm)).mp hx
       rw [(D.localMap.symm x).outside hn,Function.comp_apply,Function.comp_apply,
-        planeCentredChart,D.centredChart_apply,D.coordinate_project]
+        planeCenteredChart,D.centeredChart_apply,D.coordinate_project]
     · rfl
 
-@[simp] theorem blowdown_toBlowup (x : X) : blowdown e D.centre (D.toBlowup x) = D.project x := rfl
+@[simp] theorem blowdown_toBlowup (x : X) : blowdown e D.center (D.toBlowup x) = D.project x := rfl
 
 theorem direction_toBlowup {x : X} (hx : x ∈ D.localMap.target) :
     (D.toBlowup x).direction = (D.localMap.symm x).direction := by
@@ -53,7 +53,7 @@ theorem modelPoint_toBlowup {x : X} (hx : x ∈ D.localMap.target) :
   PointReplacement.ext (D.coordinate_project x) (D.direction_toBlowup hx)
 
 @[simp] theorem toBlowup_curve (z : RiemannSphere) :
-    D.toBlowup (i z) = exceptional e D.centre z := by
+    D.toBlowup (i z) = exceptional e D.center z := by
   apply PointReplacement.ext (D.project_curve z)
   rw [D.direction_toBlowup (D.target z),D.symm_curve]
   rfl
@@ -65,7 +65,7 @@ theorem holomorphic_toBlowup : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ D.toBlowup 
   rw [PointBlowup.contMDiffAt_iff]
   refine ⟨D.holomorphic x,?_⟩
   intro hx
-  have hm : x ∈ D.localMap.target := D.project_mem.mp (D.centredChart_source.le hx)
+  have hm : x ∈ D.localMap.target := D.project_mem.mp (D.centeredChart_source.le hx)
   have h₁ : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ D.localMap.symm x :=
     D.localMap.symm.contMDiffOn.contMDiffAt (D.localMap.open_target.mem_nhds hm)
   have h₂ := contMDiffAt_direction_on e (0 : E) (p := D.localMap.symm x) (mem_univ _)

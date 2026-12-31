@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
 public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 
 /-!
 # Removing one component of an effective divisor

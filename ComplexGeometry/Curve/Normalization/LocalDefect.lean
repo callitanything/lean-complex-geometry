@@ -26,7 +26,7 @@ namespace IsCurveNormalization
 variable (h : IsCurveNormalization E S i)
 
 /-- The vector space of functions on the branches modulo functions from the surface. -/
-abbrev defect (x : X) := fibreQuotient h.holomorphic x
+abbrev defect (x : X) := fiberQuotient h.holomorphic x
 
 /-- The delta invariant, used below only after proving finite dimensionality. -/
 def delta (x : X) : ℕ := finrank ℂ (h.defect x)
@@ -45,11 +45,11 @@ theorem unique_immersion (hs : x ∈ S → IsHolomorphicSliceAt ℂ ℂ E S x) :
 
 theorem card_le_delta_add_one [FiniteDimensional ℂ (h.defect x)] :
     Nat.card ↥(i ⁻¹' {x}) ≤ h.delta x + 1 :=
-  card_le_finrank_fibreQuotient_add_one h.holomorphic (h.finite x)
+  card_le_finrank_fiberQuotient_add_one h.holomorphic (h.finite x)
 
 theorem card_eq_delta_add_one_iff (hx : x ∈ S) [FiniteDimensional ℂ (h.defect x)] :
     Nat.card ↥(i ⁻¹' {x}) = h.delta x + 1 ↔ ExtendsEqualValues h.holomorphic x :=
-  card_eq_finrank_fibreQuotient_add_one_iff h.holomorphic (h.finite x) (h.exists_point hx)
+  card_eq_finrank_fiberQuotient_add_one_iff h.holomorphic (h.finite x) (h.exists_point hx)
 
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   [IsManifold 𝓘(ℂ) ∞ B] [T2Space X] (d : finrank ℂ E = 2)
@@ -57,8 +57,8 @@ variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
 include d in
 theorem subsingleton_defect_iff (x : X) :
     Subsingleton (h.defect x) ↔ (x ∈ S → IsHolomorphicSliceAt ℂ ℂ E S x) := by
-  change Subsingleton (fibreQuotient h.holomorphic x) ↔ _
-  rw [subsingleton_fibreQuotient_iff,surjective_fibrePullback_iff]
+  change Subsingleton (fiberQuotient h.holomorphic x) ↔ _
+  rw [subsingleton_fiberQuotient_iff,surjective_fiberPullback_iff]
   refine ⟨?_,h.unique_immersion⟩
   rintro ⟨hu,hd⟩ hx
   obtain ⟨b,rfl⟩ := h.exists_point hx

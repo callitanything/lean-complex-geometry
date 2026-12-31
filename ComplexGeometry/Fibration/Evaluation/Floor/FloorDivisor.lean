@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FibreRatio
-public import ComplexGeometry.Fibration.VerticalDivisor.WholeFibreOrder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.VerticalDivisor.WholeFiberOrder
 
 /-!
 # The effective divisor of rounded multiplicities on the base
@@ -20,7 +20,7 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p}
   {q : B → ℚ} (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  (h : ∀ b, HasFibreRatioAt hp u b (q b)) (k : ℕ)
+  (h : ∀ b, HasFiberRatioAt hp u b (q b)) (k : ℕ)
 
 def floorDivisor : Function.locallyFinsupp B ℤ :=
   verticalDivisor hs (fun b ↦ (h b).order ho hc hs k)

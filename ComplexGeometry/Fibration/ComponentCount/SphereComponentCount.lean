@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.Plane.PuncturedSphere
 public import ComplexGeometry.Curve.Sphere.Basic
 
 /-!
-# Counting the components of the fibres over a finite set on the sphere
+# Counting the components of the fibers over a finite set on the sphere
 -/
 
 public section
@@ -30,12 +30,12 @@ variable {E : Type*} {X : Type}
 
 include hp hs hn hd ha hc hb₁ hb₂
 
-/-- The number of irreducible components of the omitted fibres, counted on their
+/-- The number of irreducible components of the omitted fibers, counted on their
 support, is the puncture contribution plus the dimension of the invariant
-cohomology of any remaining fibre. -/
-theorem card_analyticComponents_fibres_sphere :
+cohomology of any remaining fiber. -/
+theorem card_analyticComponents_fibers_sphere :
     Nat.card (analyticComponents E (p ⁻¹' S)) = Nat.card S - 1 +
-      Module.finrank ℚ (invariantFibreClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
+      Module.finrank ℚ (invariantFiberClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere))
         (U := ⟨Sᶜ, hs.isClosed.isOpen_compl⟩) ⟨a, ha⟩ 1) := by
   let U : Opens RiemannSphere := ⟨Sᶜ, hs.isClosed.isOpen_compl⟩
   let a' : U := ⟨a, ha⟩
@@ -52,7 +52,7 @@ theorem card_analyticComponents_fibres_sphere :
   rw [hb, ← ENat.natCast_add] at hh
   have hh' : (Nat.card (analyticComponents E (p ⁻¹' S)) : ℕ∞) =
       ((Nat.card S - 1 + Module.finrank ℚ
-        (invariantFibreClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) a' 1) : ℕ) : ℕ∞) := by
+        (invariantFiberClasses (⟨p, hp.continuous⟩ : C(X, RiemannSphere)) a' 1) : ℕ) : ℕ∞) := by
     simpa [U] using hh
   exact_mod_cast hh'
 

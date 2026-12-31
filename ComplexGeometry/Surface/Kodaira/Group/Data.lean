@@ -7,7 +7,7 @@ public import ComplexGeometry.Manifold.Quotient.FreeQuotient
 /-!
 # Affine period groups for principal elliptic bundles
 
-The vertical displacement at the origin is specified modulo the fibre
+The vertical displacement at the origin is specified modulo the fiber
 lattice. The offsets need not be additive, even modulo that lattice.
 -/
 
@@ -22,42 +22,42 @@ namespace ComplexGeometry
 The coefficient may vanish, including the torus case. -/
 structure KodairaData where
   base : Submodule ℤ ℂ
-  fibre : Submodule ℤ ℂ
+  fiber : Submodule ℤ ℂ
   [baseDiscrete : DiscreteTopology base]
-  [fibreDiscrete : DiscreteTopology fibre]
+  [fiberDiscrete : DiscreteTopology fiber]
   [baseFull : IsZLattice ℝ base]
-  [fibreFull : IsZLattice ℝ fibre]
+  [fiberFull : IsZLattice ℝ fiber]
   c : ℂ
   q : base → ℂ
-  integral : ∀ u v : base, c * star (u : ℂ) * (v : ℂ) + q u + q v - q (u + v) ∈ fibre
+  integral : ∀ u v : base, c * star (u : ℂ) * (v : ℂ) + q u + q v - q (u + v) ∈ fiber
 
-attribute [instance] KodairaData.baseDiscrete KodairaData.fibreDiscrete
-  KodairaData.baseFull KodairaData.fibreFull
+attribute [instance] KodairaData.baseDiscrete KodairaData.fiberDiscrete
+  KodairaData.baseFull KodairaData.fiberFull
 
 namespace KodairaData
 
 variable (d : KodairaData)
 
-theorem q_zero : d.q 0 ∈ d.fibre := by simpa using d.integral 0 0
+theorem q_zero : d.q 0 ∈ d.fiber := by simpa using d.integral 0 0
 
 /-- A lift of a horizontal period, with an allowed vertical displacement. -/
 @[ext] structure Shift where
   u : d.base
   v : ℂ
-  mem : v - d.q u ∈ d.fibre
+  mem : v - d.q u ∈ d.fiber
 
-instance instOneShift : One d.Shift := ⟨⟨0, 0, by simpa using d.fibre.neg_mem d.q_zero⟩⟩
+instance instOneShift : One d.Shift := ⟨⟨0, 0, by simpa using d.fiber.neg_mem d.q_zero⟩⟩
 
 instance instMulShift : Mul d.Shift where
   mul g h := ⟨g.u + h.u, g.v + h.v + d.c * star (g.u : ℂ) * (h.u : ℂ), by
-    convert d.fibre.add_mem (d.fibre.add_mem g.mem h.mem) (d.integral g.u h.u) using 1
+    convert d.fiber.add_mem (d.fiber.add_mem g.mem h.mem) (d.integral g.u h.u) using 1
     ring⟩
 
 instance instInvShift : Inv d.Shift where
   inv g := ⟨-g.u, -g.v + d.c * star (g.u : ℂ) * (g.u : ℂ), by
     have h := d.integral g.u (-g.u)
     rw [add_neg_cancel, Submodule.coe_neg] at h
-    convert d.fibre.neg_mem (d.fibre.add_mem (d.fibre.add_mem g.mem h) d.q_zero) using 1
+    convert d.fiber.neg_mem (d.fiber.add_mem (d.fiber.add_mem g.mem h) d.q_zero) using 1
     ring⟩
 
 @[simp] theorem one_u : (1 : d.Shift).u = 0 := rfl

@@ -32,7 +32,7 @@ theorem ne_smul_swap (hs : s ≠ 0) (hn : ∀ c : ℂ, t ≠ c • s) : ∀ c : 
   have he : c ≠ 0 := fun h ↦ hs (by rw [hc,h,zero_smul])
   exact hn c⁻¹ (by rw [hc,inv_smul_smul₀ he])
 
-theorem weightedJacobian_ne_at_centre (hu : H.intersectionNumber d H = 1)
+theorem weightedJacobian_ne_at_center (hu : H.intersectionNumber d H = 1)
     (hp : ∀ ⦃S : Set M⦄ (C : IsAnalyticHypersurface E S),
       IsIrreducibleAnalyticSubset E S → 0 < H.intersectionNumber d C.reducedLine)
     (hs : s ≠ 0) (hn : ∀ c : ℂ, t ≠ c • s)
@@ -62,7 +62,7 @@ theorem isDefiningSection_weightedJacobian (hu : H.intersectionNumber d H = 1)
     have hx' : x ∈ commonZeros s t := ⟨not_not.mp h₁,h⟩
     rw [ha,mem_singleton_iff] at hx'
     subst x
-    exact weightedJacobian_ne_at_centre hu hp hs hn ha hv k hx
+    exact weightedJacobian_ne_at_center hu hp hs hn ha hv k hx
   have hz : (weightedJacobian k t s u).val x = 0 := by
     rw [weightedJacobian_swap]
     exact (congrArg Neg.neg hx).trans neg_zero

@@ -2,12 +2,12 @@ module
 
 public import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
 public import ComplexGeometry.Divisor.Factorization.SinglePresentation
-public import ComplexGeometry.Fibration.Canonical.ProportionalFibre
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
 
 /-!
 # Reading a ratio directly from a frame and a regular point
 
-Only one regular point on this fibre is used. The explicit transverse
+Only one regular point on this fiber is used. The explicit transverse
 arc provides the missing local test for the one-component presentation.
 -/
 
@@ -29,16 +29,16 @@ variable {B M E F : Type*}
   {ι : Type*} {L : LineCocycle E M ι} {u : L.sections}
 
 include e in
-theorem hasProportionalFibreAt_of_frame_power
+theorem hasProportionalFiberAt_of_frame_power
     (hb : b ∈ U) (hU : (U : Set B) ⊆ (chartAt ℂ b).source) (hx : p x = b)
     (hd : Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
     {t : HolomorphicFunction ℂ U} (ht : ∀ z : U, t z = curveParameter b z.val)
-    {w : L.sectionsOn (fibreTube hp.continuous U)} (hw : ∀ y, w.val y ≠ 0) (n : ℕ)
-    (hu : L.toOpen (fibreTube hp.continuous U) u =
+    {w : L.sectionsOn (fiberTube hp.continuous U)} (hw : ∀ y, w.val y ≠ 0) (n : ℕ)
+    (hu : L.toOpen (fiberTube hp.continuous U) u =
       (holomorphicPullback (contMDiff_tubeProjection hp U) t ^ n) • w) :
-    HasProportionalFibreAt hp u b (n : ℚ) := by
+    HasProportionalFiberAt hp u b (n : ℚ) := by
   obtain ⟨c, hc0, hc, hparam⟩ := exists_transverse_parameter_arc e hp hb hx hd
-  let V := fibreTube hp.continuous U
+  let V := fiberTube hp.continuous U
   let T : HolomorphicFunction E V := holomorphicPullback (contMDiff_tubeProjection hp U) t
   have hTc : ∀ᶠ z in 𝓝 (0 : ℂ), T (c z) = z := by
     filter_upwards [hparam] with z hz

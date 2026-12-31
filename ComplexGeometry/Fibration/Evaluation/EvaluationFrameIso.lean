@@ -28,19 +28,19 @@ variable {E F ι κ : Type*} {X B : Type}
 
 /-- Trivialize the source of the evaluation map by a base frame. -/
 def evaluationFrameIso (K : LineCocycle E X κ) :
-    (((A.pullback hp).homLine K).restrict (fibreTube hp.continuous U)).Iso
-      (K.restrict (fibreTube hp.continuous U)) :=
-  evaluationAtFrameIso (L := (A.pullback hp).restrict (fibreTube hp.continuous U))
-    (K.restrict (fibreTube hp.continuous U)) (s := A.pullbackOn hp U s)
+    (((A.pullback hp).homLine K).restrict (fiberTube hp.continuous U)).Iso
+      (K.restrict (fiberTube hp.continuous U)) :=
+  evaluationAtFrameIso (L := (A.pullback hp).restrict (fiberTube hp.continuous U))
+    (K.restrict (fiberTube hp.continuous U)) (s := A.pullbackOn hp U s)
     (fun y ↦ hs (tubeProjection hp.continuous U y))
 
-theorem evaluationFrameIso_apply (x : fibreTube hp.continuous U) :
+theorem evaluationFrameIso_apply (x : fiberTube hp.continuous U) :
     (evaluationFrameIso hp hs K).hom.val x = s.val (tubeProjection hp.continuous U x) :=
   evaluationAtFrameIso_apply _ _ x
 
 theorem evaluationFrameIso_sectionsEquiv :
     (evaluationFrameIso hp hs K).sectionsEquiv
-      (((A.pullback hp).homLine K).toOpen (fibreTube hp.continuous U) (evaluationHom hp f)) =
+      (((A.pullback hp).homLine K).toOpen (fiberTube hp.continuous U) (evaluationHom hp f)) =
       directApp hp f U s := by
   refine Subtype.ext (funext fun x ↦ ?_)
   rw [Iso.sectionsEquiv_apply,evaluationFrameIso_apply,directApp_apply,mul_comm]

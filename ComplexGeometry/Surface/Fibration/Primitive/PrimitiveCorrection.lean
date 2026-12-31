@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFibreProduct
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberProduct
 
 /-!
-# The fibrewise factorization needed to compare a differential with evaluation
+# The fiberwise factorization needed to compare a differential with evaluation
 -/
 
 @[expose] public noncomputable section
@@ -23,13 +23,13 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable {κ : Type*} {A : LineCocycle E X κ}
 
-/-- Along every fibre the section has precisely the primitive equation
+/-- Along every fiber the section has precisely the primitive equation
 to the geometric multiplicity minus one, up to a unit. -/
 def IsPrimitiveCorrection (u : A.sections) : Prop :=
-  ∀ b : B, ∃ f : ((primitiveFibreLine hp hs b).power
-      (↑(fibreMultiplicity hp hs b - 1 : ℕ))).Hom A,
-    f.mapSections ((primitiveFibreLine hp hs b).powSection (primitiveFibreSection hp hs b)
-      (fibreMultiplicity hp hs b - 1)) = u ∧ ∀ x, p x = b → f.val x ≠ 0
+  ∀ b : B, ∃ f : ((primitiveFiberLine hp hs b).power
+      (↑(fiberMultiplicity hp hs b - 1 : ℕ))).Hom A,
+    f.mapSections ((primitiveFiberLine hp hs b).powSection (primitiveFiberSection hp hs b)
+      (fiberMultiplicity hp hs b - 1)) = u ∧ ∀ x, p x = b → f.val x ≠ 0
 
 variable {hp hs} {u : A.sections} (h : IsPrimitiveCorrection hp hs u)
 
@@ -37,9 +37,9 @@ include h
 
 theorem IsPrimitiveCorrection.ne_zero_of_regular (e : E ≃ₗ[ℂ] ℂ × ℂ) {y : X}
     (hd : ∀ x, p x = p y → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) : u.val y ≠ 0 := by
-  apply nonzero_off_multipleFibreValues hp hs h y
-  change ¬ 1 < fibreMultiplicity hp hs (p y)
-  rw [fibreMultiplicity_regular hp hs e _ hd]
+  apply nonzero_off_multipleFiberValues hp hs h y
+  change ¬ 1 < fiberMultiplicity hp hs (p y)
+  rw [fiberMultiplicity_regular hp hs e _ hd]
   exact lt_irrefl _
 
 theorem IsPrimitiveCorrection.map {ι : Type*} {K : LineCocycle E X ι} (φ : A.Iso K) :

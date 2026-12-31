@@ -40,14 +40,14 @@ theorem isCoverPeriod : IsCoverPeriod hp.covering logHeight hp.logPeriod :=
 theorem logPeriod_eq (hq : IsUpperFamilyCover C π q) : hp.logPeriod = hq.logPeriod :=
   hp.periods_eq hq hp.isCoverPeriod hq.isCoverPeriod
 
-theorem logPeriod_positive_on_fibre (b : B) :
+theorem logPeriod_positive_on_fiber (b : B) :
     ∃ a : FirstHomology (π ⁻¹' {b}), 0 < hp.logPeriod (FirstHomology.map
       (⟨Subtype.val, continuous_subtypeVal⟩ : C(π ⁻¹' {b}, X)) a) :=
-  hp.period_positive_on_fibre hp.isCoverPeriod b
+  hp.period_positive_on_fiber hp.isCoverPeriod b
 
 theorem logPeriod_ne_zero : hp.logPeriod ≠ 0 := by
   obtain ⟨b⟩ := (inferInstance : Nonempty B)
-  obtain ⟨a, ha⟩ := hp.logPeriod_positive_on_fibre b
+  obtain ⟨a, ha⟩ := hp.logPeriod_positive_on_fiber b
   intro h
   rw [h, AddMonoidHom.zero_apply] at ha
   exact lt_irrefl _ ha

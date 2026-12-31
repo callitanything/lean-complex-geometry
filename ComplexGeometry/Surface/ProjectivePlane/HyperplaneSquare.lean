@@ -31,16 +31,16 @@ theorem hyperplane_square (d : finrank ℂ E = 2) :
   have hf : (commonZeros (coordinate e 1) (coordinate e 2)).Finite := by
     rw [hz]
     exact finite_singleton _
-  have hx := (coordinate_common_iff e (pencilCentre e)).mpr rfl
+  have hx := (coordinate_common_iff e (pencilCenter e)).mpr rfl
   have hi := (localIntersection_eq_one_iff u hx.1 hx.2).mpr (injective_coordinate_pair e)
-  have hc : hf.toFinset = {pencilCentre e} := by ext; simp [hz]
+  have hc : hf.toFinset = {pencilCenter e} := by ext; simp [hz]
   rw [intersectionNumber_eq_sum_commonZeros d
     ((hyperplane.pullback e.contMDiff).dense_nonzero (coordinate_ne_zero e 1)) hf,
     hc,Finset.sum_singleton,hi,Nat.cast_one]
 
 /-- One blowup resolves the ratio of the last two coordinates. -/
 theorem nonempty_coordinate_pencil (u : E ≃L[ℂ] ℂ × ℂ) :
-    Nonempty (PointBlowup.PencilResolution u (pencilCentre e)
+    Nonempty (PointBlowup.PencilResolution u (pencilCenter e)
       (coordinate e 1) (coordinate e 2)) :=
   PointBlowup.nonempty_pencilResolution u _ _ _ (hyperplane_square e _)
     (commonZeros_coordinate e) (injective_coordinate_pair e)

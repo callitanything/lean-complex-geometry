@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Curve.ProjectedDisc
-public import ComplexGeometry.Topology.FibreBundle.Restriction.MeridianProjection
+public import ComplexGeometry.Topology.FiberBundle.Restriction.MeridianProjection
 public import ComplexGeometry.LineBundle.Continuous.ContractibleBase
 public import ComplexGeometry.AnalyticSet.Meridian.Local.DetectingMeridian
 public import ComplexGeometry.AnalyticSet.Meridian.Kernel.MeridianClasses
@@ -30,11 +30,11 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hv hs a in
 theorem exists_fillingMeridian_ne_zero :
-    ∃ z ∈ fillingMeridians E (fibreTube hp.continuous V),
+    ∃ z ∈ fillingMeridians E (fiberTube hp.continuous V),
       RationalHomology.map ((⟨p, hp.continuous⟩ : C(M, B)).restrictPreimage V) 1
-        (IntegralHomology.toRational (fibreTube hp.continuous V) 1 z) ≠ 0 := by
-  obtain ⟨d, hd0, hd, j, hj⟩ := exists_disc_through_fibre hp b hv hs a
-  let q : C(fibreTube hp.continuous V, V) :=
+        (IntegralHomology.toRational (fiberTube hp.continuous V) 1 z) ≠ 0 := by
+  obtain ⟨d, hd0, hd, j, hj⟩ := exists_disc_through_fiber hp b hv hs a
+  let q : C(fiberTube hp.continuous V, V) :=
     (⟨p, hp.continuous⟩ : C(M, B)).restrictPreimage V
   let k : C(UpperDisc.disc, V) := q.comp j
   let L := CurveDivisor.line (CurveDivisor.point b)

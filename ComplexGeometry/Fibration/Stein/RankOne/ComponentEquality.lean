@@ -11,7 +11,7 @@ public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.FibreComponentSpace.ScalarSlice
+namespace ComplexGeometry.FiberComponentSpace.ScalarSlice
 
 open Module Topology
 
@@ -40,7 +40,7 @@ theorem project_eq_iff_slice (y z : W) :
   · intro h
     let j : W → D.domain := Set.inclusion i
     have hj : Continuous j := continuous_subtypeVal.subtype_mk _
-    have hc := (isConnected_fibre_project q (project q z)).isPreconnected
+    have hc := (isConnected_fiber_project q (project q z)).isPreconnected
     apply (project_eq_iff p).mpr
     refine (hc.image Subtype.val continuous_subtypeVal.continuousOn).subset_connectedComponentIn
       ⟨z,rfl,rfl⟩ ?_ ⟨y,h,rfl⟩
@@ -53,4 +53,4 @@ theorem project_eq_iff_slice (y z : W) :
     rw [← he,← he]
     exact congrArg Subtype.val (congrArg (base q) (show project q t = project q z from ht))
 
-end ComplexGeometry.FibreComponentSpace.ScalarSlice
+end ComplexGeometry.FiberComponentSpace.ScalarSlice

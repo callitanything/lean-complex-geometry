@@ -50,7 +50,7 @@ theorem localIndex (o : HomologicalOrientation E E n) (hE : finrank ℝ E = n)
   have hind := localIndex_fixed o hE hA.1 hu hu₀ hd hg hg₀ hm hFP
   refine Eq.trans (o.localIndex_eq_of_norm_sub_lt o hE (f := F) (g := f) (x := x) ?_).symm hind
   obtain ⟨R, hR, hi, -⟩ := exists_disc_count hg hg₀ hm
-  obtain ⟨U, hU, hj, -⟩ := exists_coordinate_neighbourhood hu hu₀ hd
+  obtain ⟨U, hU, hj, -⟩ := exists_coordinate_neighborhood hu hu₀ hd
   have hfst : ∀ᶠ t in 𝓝 x, (u t).1 ∈ ball 0 R :=
     hu.continuousAt.fst.eventually (by simp only [hu₀]; exact ball_mem_nhds (0 : ℂ) hR)
   rw [eventually_nhdsWithin_iff]

@@ -5,7 +5,7 @@ public import ComplexGeometry.Curve.Germ.VanishingOrder
 /-!
 # Orders, ratios and morphisms of lines
 
-In a common neighbourhood the denominator of a regular ratio is a
+In a common neighborhood the denominator of a regular ratio is a
 unit. The map on sections is computed in fixed source and target frames.
 -/
 

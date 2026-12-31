@@ -68,14 +68,14 @@ theorem fst_smul (g : deck (π ∘ d.project)) (x : ℂ × ℂ) :
   simp [hg, transform, add_assoc]
 
 theorem vertical_iff (z w w' : ℂ) :
-    (π ∘ d.project) (z, w) = (π ∘ d.project) (z, w') ↔ w - w' ∈ d.fibre := by
+    (π ∘ d.project) (z, w) = (π ∘ d.project) (z, w') ↔ w - w' ∈ d.fiber := by
   constructor
   · intro he
     obtain ⟨k, l, hk⟩ := (h.orbits (z, w) (z, w')).mp he
     simp only [transform, lattice, Submodule.mem_prod, Prod.fst_sub, Prod.snd_sub,
       add_assoc, add_sub_cancel_left, d.independent] at hk
-    have hu := (d.fibre_faithful k l).mpr hk.1 w
-    simpa using d.fibre.sub_mem hk.2 hu
+    have hu := (d.fiber_faithful k l).mpr hk.1 w
+    simpa using d.fiber.sub_mem hk.2 hu
   · intro he
     apply congrArg π
     apply (translationProjection_eq_iff d.lattice).mpr

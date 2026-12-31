@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.ComponentCentres
+public import ComplexGeometry.Surface.Residue.Horizontal.ComponentCenters
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBoxExistence
 
 /-!
-# Pairwise disjoint boxes assigned to the components of a fibre
+# Pairwise disjoint boxes assigned to the components of a fiber
 -/
 
 @[expose] public noncomputable section
@@ -34,7 +34,7 @@ theorem exists_component_boxes (hp : Continuous p) (d : Module.finrank ℂ E = 2
       ∀ i, (H i).patch ⊆ Zᶜ ∧ (H i).patch ∩ p ⁻¹' {b} ⊆ i.val := by
   let I := ↥(analyticComponents E (p ⁻¹' {b}))
   let : Finite I := (h.finite_analyticComponents hk).to_subtype
-  obtain ⟨a,ha,hi,hm⟩ := h.exists_marked_centres d hr hf hx
+  obtain ⟨a,ha,hi,hm⟩ := h.exists_marked_centers d hr hf hx
   obtain ⟨W,hw,hd⟩ := (finite_range a).t2_separation
   have ex (i : I) : ∃ H : HorizontalBox E p b (a i),
       H.patch ⊆ W (a i) ∧ H.patch ⊆ Zᶜ ∧ H.patch ∩ p ⁻¹' {b} ⊆ i.val := by

@@ -28,7 +28,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {s : I → L.sections} (hi : LinearIndependent ℂ s)
   {H : LineCocycle ℂ B ν} {t : ((H.pullback hp).tensor L).sections}
   {w : I → (A.tensor H).sections} {a : A.sections}
-  (h : ∀ b, ∀ u : L.sections, DividesSection (fibreDivisorSection hp b) u → u = 0)
+  (h : ∀ b, ∀ u : L.sections, DividesSection (fiberDivisorSection hp b) u → u = 0)
 
 include hs hi h in
 theorem exists_smaller_relation (he : relationMap hp A s t (w,a) = 0)
@@ -62,7 +62,7 @@ theorem exists_smaller_relation (he : relationMap hp A s t (w,a) = 0)
   · obtain ⟨z,hz⟩ := exists_ne b
     obtain ⟨x,rfl⟩ := hs z
     apply (((A'.tensor H).pullback hp).tensor L).eq_of_dense
-      (dense_fibreDivisorSection hp b ⟨x,hz⟩)
+      (dense_fiberDivisorSection hp b ⟨x,hz⟩)
     intro y hy
     have hu : u.val (p y) ≠ 0 := hy
     have he' := (relationMap_eq_zero_iff hp A s t w a).mp he y

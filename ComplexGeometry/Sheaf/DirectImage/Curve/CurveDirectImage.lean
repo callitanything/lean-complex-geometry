@@ -63,11 +63,11 @@ def curveDirectImageIso :
       ))
 
 theorem curveDirectImageIso_hom_app (U : Opens B) (g : HolomorphicFunction ℂ U)
-    (x : fibreTube hp.continuous U) :
-    (show HolomorphicFunction E (fibreTube hp.continuous U) from
+    (x : fiberTube hp.continuous U) :
+    (show HolomorphicFunction E (fiberTube hp.continuous U) from
       (curveDirectImageIso e hp ho hs hpr hconn).hom.val.app (op U) g) x =
         g (tubeProjection hp.continuous U x) := by
-  change (show HolomorphicFunction E (fibreTube hp.continuous U) from
+  change (show HolomorphicFunction E (fiberTube hp.continuous U) from
     (((SheafOfModules.forget _).map (curveDirectImageIso e hp ho hs hpr hconn).hom).app (op U) g)) x = _
   simp only [curveDirectImageIso, Functor.preimageIso_hom, Functor.map_preimage]
   rfl

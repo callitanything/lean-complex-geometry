@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.Fibre
+public import ComplexGeometry.Surface.Fibration.Ramification.Fiber
 public import ComplexGeometry.Surface.Fibration.Intersection.WeightedRadical
 public import ComplexGeometry.Surface.Intersection.NefOnCurves
 
 /-!
-# When a fibre contributes no numerical correction
+# When a fiber contributes no numerical correction
 -/
 
 @[expose] public noncomputable section
@@ -27,40 +27,40 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hK
 
-theorem fibreRamification_nonneg (b : B) :
-    0 ≤ K.intersectionNumber d (fibreRamificationLine hp hs b) -
-      (fibreRamificationLine hp hs b).intersectionNumber d (fibreRamificationLine hp hs b) :=
-  sub_nonneg.mpr ((fibreRamification_square_nonpos hp hs b d).trans
-    (hK.intersection_nonneg (compact_fibreRamificationSection hp hs b).dense))
+theorem fiberRamification_nonneg (b : B) :
+    0 ≤ K.intersectionNumber d (fiberRamificationLine hp hs b) -
+      (fiberRamificationLine hp hs b).intersectionNumber d (fiberRamificationLine hp hs b) :=
+  sub_nonneg.mpr ((fiberRamification_square_nonpos hp hs b d).trans
+    (hK.intersection_nonneg (compact_fiberRamificationSection hp hs b).dense))
 
-/-- A connected fibre of nonzero degree contributes zero exactly
-when the fibre is reduced. The condition includes multiple fibres. -/
-theorem fibreRamification_eq_zero_iff (b : B) (hc : IsConnected (p ⁻¹' {b}))
+/-- A connected fiber of nonzero degree contributes zero exactly
+when the fiber is reduced. The condition includes multiple fibers. -/
+theorem fiberRamification_eq_zero_iff (b : B) (hc : IsConnected (p ⁻¹' {b}))
     (hk : K.intersectionNumber d ((line (point b)).pullback hp) ≠ 0) :
-    K.intersectionNumber d (fibreRamificationLine hp hs b) -
-      (fibreRamificationLine hp hs b).intersectionNumber d (fibreRamificationLine hp hs b) = 0 ↔
-        ∀ x, (fibreRamificationSection hp hs b).val x ≠ 0 := by
-  let D := IsCompactDivisor.of_surjective_fibre hp b hs
+    K.intersectionNumber d (fiberRamificationLine hp hs b) -
+      (fiberRamificationLine hp hs b).intersectionNumber d (fiberRamificationLine hp hs b) = 0 ↔
+        ∀ x, (fiberRamificationSection hp hs b).val x ≠ 0 := by
+  let D := IsCompactDivisor.of_surjective_fiber hp b hs
   let := D.finite.fintype
   constructor
   · intro h
-    have hp₀ := hK.intersection_nonneg (compact_fibreRamificationSection hp hs b).dense
-    have hs₀ := fibreRamification_square_nonpos hp hs b d
+    have hp₀ := hK.intersection_nonneg (compact_fiberRamificationSection hp hs b).dense
+    have hs₀ := fiberRamification_square_nonpos hp hs b d
     have he : D.ramificationWeight = 0 := by
       apply D.weighted_eq_zero_of_two_degrees d
-        (IsCompactDivisor.connected_fibre_support hp b hc)
-        (D.component_degree_fibre hp b d) K
+        (IsCompactDivisor.connected_fiber_support hp b hc)
+        (D.component_degree_fiber hp b d) K
       · rwa [IsCompactDivisor.degree_eq_intersectionNumber]
       · rw [IsCompactDivisor.degree_eq_intersectionNumber]
-        change (fibreRamificationLine hp hs b).intersectionNumber d (fibreRamificationLine hp hs b) = 0
+        change (fiberRamificationLine hp hs b).intersectionNumber d (fiberRamificationLine hp hs b) = 0
         omega
       · rw [IsCompactDivisor.degree_eq_intersectionNumber]
-        change K.intersectionNumber d (fibreRamificationLine hp hs b) = 0
+        change K.intersectionNumber d (fiberRamificationLine hp hs b) = 0
         omega
     exact fun x hx ↦ (D.exists_zero_weighted_iff D.ramificationWeight).mp ⟨x,hx⟩ he
   · intro h
-    have ht : (fibreRamificationLine hp hs b).IsTrivial :=
-      ⟨fibreRamificationSection hp hs b,h⟩
+    have ht : (fiberRamificationLine hp hs b).IsTrivial :=
+      ⟨fiberRamificationSection hp hs b,h⟩
     simp [intersectionNumber,ht.eulerClass_eq_zero]
 
 end ComplexGeometry

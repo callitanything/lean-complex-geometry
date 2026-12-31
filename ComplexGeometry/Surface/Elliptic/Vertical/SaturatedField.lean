@@ -65,7 +65,7 @@ theorem exists_saturated_field :
       refine ⟨W,hW,hx,?_⟩
       filter_upwards [he] with y hy
       exact fun ht ↦ hy (D.correction.ne_zero_of_regular D.e ((hr (p y)).mp ht)))
-  refine ⟨V,hV,(finite_singular_fibre_supports f.holomorphic f.surjective S f.dimension).subset
+  refine ⟨V,hV,(finite_singular_fiber_supports f.holomorphic f.surjective S f.dimension).subset
     ?_,he⟩
   intro x hx
   have h : ¬ (p x ∈ S → x ∈ hypersurfaceRegularLocus E (p ⁻¹' {p x})) :=

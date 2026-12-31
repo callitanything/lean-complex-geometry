@@ -36,7 +36,7 @@ variable {ι : Type} {L : LineCocycle E T ι} {s : L.sections}
   {j : D → T} (hj : ContMDiff 𝓘(ℂ) 𝓘(ℂ,E) ∞ j) (hs : IsDefiningSection s (range j))
   (he : Topology.IsClosedEmbedding j)
   (hd : ∀ y, Function.Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) j y))
-  (t : (L.pullback hj).sectionsOn (fibreTube hj.continuous V))
+  (t : (L.pullback hj).sectionsOn (fiberTube hj.continuous V))
 
 include hs he hd in
 /-- Sum over the points of the divisor above a curve, allowing any formula

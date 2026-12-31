@@ -32,7 +32,7 @@ theorem position_smul (g : d.extension.level) (x : InouePlane) :
   obtain ⟨l, rfl⟩ := d.levelEquiv.surjective g
   rw [d.levelEquiv.symm_apply_apply]
   change position (d.translation l • x) = _
-  simp [position, val_smul, translation, shift, affine, AffineFibreMap.apply]
+  simp [position, val_smul, translation, shift, affine, AffineFiberMap.apply]
   rfl
 
 instance free : IsCancelSMul d.extension.level InouePlane := by

@@ -5,7 +5,7 @@ public import ComplexGeometry.Fibration.Tube.Disc.FiniteDiscHomology
 public import ComplexGeometry.Fibration.Tube.Period.TubeClassMultiple
 
 /-!
-# Simultaneous integral realizations on a disc with irreducible central fibre
+# Simultaneous integral realizations on a disc with irreducible central fiber
 -/
 
 public section
@@ -54,11 +54,11 @@ theorem exists_integralTubeClasses_of_integralFrame
   let : ProperSpace E := FiniteDimensional.proper ℂ E
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace E M
   let : StronglyLocallyContractibleSpace M := stronglyLocallyContractible_of_real_model E M
-  let : ParacompactSpace (fibreTube hp.continuous U) := DirectImage.paracompact_open _
-  let : Module.Finite ℤ (FirstHomology (fibreTube hp.continuous U)) :=
+  let : ParacompactSpace (fiberTube hp.continuous U) := DirectImage.paracompact_open _
+  let : Module.Finite ℤ (FirstHomology (fiberTube hp.continuous U)) :=
     moduleFinite_firstHomology_disc hp hpr hs e b (fun x hx hne ↦ hd x (i _ hx hne)) hc
   let hF : ∀ a : V, LocallyContractibleSpace ↥(p ⁻¹' {a.val}) := fun a ↦
-    locallyContractible_regularFibre hp a.val (hs a.val) (fun x hx ↦ hd x (hx.symm ▸ a.property))
+    locallyContractible_regularFiber hp a.val (hs a.val) (fun x hx ↦ hd x (hx.symm ▸ a.property))
   choose α hα using fun j ↦
     (existsUnique_rationalClass_tube_of_integralFrame hp hpr hs e hd h b i hc hi (z j)).exists
   exact exists_integralTubeClasses_of_rational ⟨p, hp.continuous⟩ hpr

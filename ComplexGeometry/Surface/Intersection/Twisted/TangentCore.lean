@@ -21,7 +21,7 @@ variable {X ι : Type} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(
   (L : LineCocycle E X ι)
 open Bundle TopologicalSpace
 
-/-- Fibre coordinates for linear maps from a line to the tangent bundle. -/
+/-- Fiber coordinates for linear maps from a line to the tangent bundle. -/
 @[expose] def vectorCore : VectorBundleCore ℂ X E X where
   baseSet x := (chartAt E x).source ∩ L.domain (L.indexAt x)
   isOpen_baseSet x := (chartAt E x).open_source.inter (L.domain _).isOpen
@@ -49,7 +49,7 @@ open Bundle TopologicalSpace
 
 variable (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y)
 
-/-- Holomorphicity in the chart and the line frame at the centre. -/
+/-- Holomorphicity in the chart and the line frame at the center. -/
 @[expose] def HolomorphicField : Prop :=
   ∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
     (fun y ↦ L.factor (L.indexAt x) (L.indexAt y) y •

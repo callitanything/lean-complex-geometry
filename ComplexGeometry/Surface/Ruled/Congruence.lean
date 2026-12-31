@@ -41,7 +41,7 @@ theorem MinimalModel.rational_bundle_of_congruence_or_excess {d : Module.finrank
     (hb : (bettiNumber M 2).toNat < 8) :
     (∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
-      (p : m.Space → B), IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) ∨
+      (p : m.Space → B), IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) ∨
       ∃ J : LineCocycle E m.Space m.Space, Module.finrank ℂ (J.homLine (canonicalLine E m.Space)).sections <
       Module.finrank ℂ (J.cohomology 2) := by
   have ha' : algebraicDimension E m.Space = 2 := m.algebraicDimension_eq.symm.trans ha

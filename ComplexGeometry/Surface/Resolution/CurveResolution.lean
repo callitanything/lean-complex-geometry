@@ -39,7 +39,7 @@ structure CurveResolution (s : L.sections) where
   multiplicities : List ℕ
   projection : Space → X
   sequence : IsStrictTransformSequence s strict multiplicities projection
-  centres : ∀ m ∈ multiplicities, 2 ≤ m
+  centers : ∀ m ∈ multiplicities, 2 ≤ m
   smooth : IsSmoothHypersurface ℂ E {y | strict.val y = 0}
   outside : ∀ y, HasSmoothSupportAt s (projection y) →
     IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ projection y ∧

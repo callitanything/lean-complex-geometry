@@ -28,7 +28,7 @@ theorem orderAlong_mapSections_ne_top (u : L.Hom K) (s : L.sections)
   exact ⟨fun h ↦ ht (by rw [h,top_add]),fun h ↦ ht (by rw [h,add_top])⟩
 
 /-- Dividing a section of finite order on every arc by a factor that
-vanishes at one of the centres strictly decreases the total order. -/
+vanishes at one of the centers strictly decreases the total order. -/
 theorem sum_orderAlong_quotient_lt (u : L.Hom K) (s : L.sections)
     (hc : ∀ a, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ (c a) 0)
     (ht : ∀ a, K.orderAlong (u.mapSections s) (c a) ≠ ⊤)

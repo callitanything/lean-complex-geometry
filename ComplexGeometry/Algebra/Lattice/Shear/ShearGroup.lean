@@ -22,16 +22,16 @@ namespace ComplexGeometry
 /-- Two period lattices and an additive family of slopes with integral cross terms. -/
 structure ShearPeriods where
   base : Submodule ℤ ℂ
-  fibre : Submodule ℤ ℂ
+  fiber : Submodule ℤ ℂ
   [baseDiscrete : DiscreteTopology base]
-  [fibreDiscrete : DiscreteTopology fibre]
+  [fiberDiscrete : DiscreteTopology fiber]
   [baseFull : IsZLattice ℝ base]
-  [fibreFull : IsZLattice ℝ fibre]
+  [fiberFull : IsZLattice ℝ fiber]
   slope : ℂ →L[ℝ] ℂ
-  integral : ∀ u ∈ base, ∀ v ∈ base, slope u * v ∈ fibre
+  integral : ∀ u ∈ base, ∀ v ∈ base, slope u * v ∈ fiber
 
-attribute [instance] ShearPeriods.baseDiscrete ShearPeriods.fibreDiscrete
-  ShearPeriods.baseFull ShearPeriods.fibreFull
+attribute [instance] ShearPeriods.baseDiscrete ShearPeriods.fiberDiscrete
+  ShearPeriods.baseFull ShearPeriods.fiberFull
 
 namespace ShearPeriods
 
@@ -40,9 +40,9 @@ variable (d : ShearPeriods)
 /-- A shear followed by translations in both coordinates. -/
 @[ext] structure Shift where
   u : d.base
-  v : d.fibre
+  v : d.fiber
 
-def cross (a b : d.base) : d.fibre :=
+def cross (a b : d.base) : d.fiber :=
   ⟨d.slope a * b, d.integral _ a.property _ b.property⟩
 
 instance instOneShift : One d.Shift := ⟨⟨0, 0⟩⟩
@@ -69,12 +69,12 @@ instance instGroupShift : Group d.Shift where
 instance instMulActionShift : MulAction d.Shift (ℂ × ℂ) where
   smul g x := (x.1 + g.u, x.2 + (d.slope g.u * x.1 + g.v))
   one_smul x := by
-    change (x.1 + ((0 : d.base) : ℂ), x.2 + (d.slope (0 : d.base) * x.1 + (0 : d.fibre))) = x
+    change (x.1 + ((0 : d.base) : ℂ), x.2 + (d.slope (0 : d.base) * x.1 + (0 : d.fiber))) = x
     simp
   mul_smul g h x := by
     change (x.1 + ((g.u + h.u : d.base) : ℂ),
       x.2 + (d.slope (g.u + h.u : d.base) * x.1 +
-      ((g.v + h.v + d.cross g.u h.u : d.fibre) : ℂ))) =
+      ((g.v + h.v + d.cross g.u h.u : d.fiber) : ℂ))) =
       (x.1 + h.u + g.u, x.2 + (d.slope h.u * x.1 + h.v) +
         (d.slope g.u * (x.1 + h.u) + g.v))
     apply Prod.ext <;> simp [cross] <;> ring
@@ -114,7 +114,7 @@ theorem not_commutative (u v : d.base) (h : d.slope u * v ≠ d.slope v * u) :
   let g : d.Shift := ⟨u, 0⟩
   let k : d.Shift := ⟨v, 0⟩
   have he := congrArg Shift.v (mul_comm' g k)
-  change (0 : d.fibre) + 0 + d.cross u v = 0 + 0 + d.cross v u at he
+  change (0 : d.fiber) + 0 + d.cross u v = 0 + 0 + d.cross v u at he
   exact h (congrArg Subtype.val (add_left_cancel he))
 
 end ShearPeriods

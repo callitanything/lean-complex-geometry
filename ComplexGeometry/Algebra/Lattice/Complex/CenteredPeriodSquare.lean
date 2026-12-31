@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
 
 /-!
-# Recognizing the whole lattice in a centred square
+# Recognizing the whole lattice in a centered square
 -/
 
 @[expose] public noncomputable section

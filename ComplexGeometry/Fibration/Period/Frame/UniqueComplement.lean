@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Period.Exponential.PositiveComplement
 
 /-!
-# Fibrewise uniqueness of the complementary generator with a prescribed period
+# Fiberwise uniqueness of the complementary generator with a prescribed period
 -/
 
 public section

@@ -54,7 +54,7 @@ theorem dense_regularSet : Dense (regularSet D) := by
   apply hza
   simp [he]
 
-/-- Pole bound in a frame centred at a point of the support. -/
+/-- Pole bound in a frame centered at a point of the support. -/
 theorem section_pole_bound {f : B → ℂ} {s : (line D).sections}
     (h : EqOn s.val f (regularSet D)) (b : B) :
     CurveMeromorphicAt f b ∧ -(D b : WithTop ℤ) ≤ curveMeromorphicOrderAt f b := by

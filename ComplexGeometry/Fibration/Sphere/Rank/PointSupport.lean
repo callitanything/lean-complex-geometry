@@ -59,7 +59,7 @@ theorem hasNoPointSections_holomorphicFirstDirectImage_sphere :
   have hz : z = 0 := by
     apply holomorphicFirstValue_ext_sphere hp hS hd e hsurj hc
     intro c hcs
-    let A := regularFibreAtlas e hp c (fun y hy ↦ hd y (hy.symm ▸ hcs))
+    let A := regularFiberAtlas e hp c (fun y hy ↦ hd y (hy.symm ▸ hcs))
     let : ChartedSpace F ↥(p ⁻¹' {c}) := A.chartedSpace
     let V : Opens RiemannSphere := ⟨{a}ᶜ, isOpen_compl_singleton⟩
     have hV : c ∈ V := by

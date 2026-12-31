@@ -30,11 +30,11 @@ variable {E : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [Fini
   [T2Space M] [ConnectedSpace M] {ι : Type*} (L : LineCocycle E M ι)
 
 
-/-- The component covering has finite fibres even for nonminimal exponents. -/
-theorem finite_fibre_componentBase (y : M) :
+/-- The component covering has finite fibers even for nonminimal exponents. -/
+theorem finite_fiber_componentBase (y : M) :
     Set.Finite (componentBase a ⁻¹' {y}) := by
   have hcard : Nat.card ↥(componentBase a ⁻¹' {y}) ≠ 0 := by
-    rw [show Nat.card ↥(componentBase a ⁻¹' {y}) = Nat.card (componentGroup a) from card_fibre_componentBase a y]
+    rw [show Nat.card ↥(componentBase a ⁻¹' {y}) = Nat.card (componentGroup a) from card_fiber_componentBase a y]
     exact Nat.card_pos.ne'
   let : Finite ↥(componentBase a ⁻¹' {y}) := Nat.finite_of_card_ne_zero hcard
   exact Set.toFinite _
@@ -59,7 +59,7 @@ def componentCohomology (q : ℕ) :
       ((i : Fin (Nat.card (componentGroup a))) →
         moduleCohomology (canonicalPowerModule E M (-(i.val : ℤ))) q) :=
   (finiteDirectImageEquiv (isLocalDiffeomorph_componentBase a).contMDiff
-    (isProperMap_componentBase a).isClosedMap (finite_fibre_componentBase a)
+    (isProperMap_componentBase a).isClosedMap (finite_fiber_componentBase a)
     (.unit _) q).trans
   ((moduleCohomologyEquiv q (componentDirectImageModuleIso a)).trans
     (moduleCohomologySum q _))
@@ -70,7 +70,7 @@ def componentTwistedCohomology (q : ℕ) :
       ((i : Fin (Nat.card (componentGroup a))) →
         (L.twist (-(i.val : ℤ))).cohomology q) :=
   (finiteDirectImageEquiv (isLocalDiffeomorph_componentBase a).contMDiff
-    (isProperMap_componentBase a).isClosedMap (finite_fibre_componentBase a)
+    (isProperMap_componentBase a).isClosedMap (finite_fiber_componentBase a)
     (L.pullback (isLocalDiffeomorph_componentBase a).contMDiff).moduleSheaf q).trans
   ((moduleCohomologyEquiv q (componentTwistedDirectImageIso a L)).trans
     (moduleCohomologySum q _))
@@ -84,11 +84,11 @@ theorem componentTwistedCohomology_apply (q : ℕ)
         biproduct.π (fun j : Fin (Nat.card (componentGroup a)) ↦
           (L.twist (-(j.val : ℤ))).moduleSheaf) i)
         (finiteDirectImageEquiv (isLocalDiffeomorph_componentBase a).contMDiff
-          (isProperMap_componentBase a).isClosedMap (finite_fibre_componentBase a)
+          (isProperMap_componentBase a).isClosedMap (finite_fiber_componentBase a)
           (L.pullback (isLocalDiffeomorph_componentBase a).contMDiff).moduleSheaf q x) := by
   change moduleCohomologySum q _ (moduleCohomologyMap q (componentTwistedDirectImageIso a L).hom
     (finiteDirectImageEquiv (isLocalDiffeomorph_componentBase a).contMDiff
-      (isProperMap_componentBase a).isClosedMap (finite_fibre_componentBase a)
+      (isProperMap_componentBase a).isClosedMap (finite_fiber_componentBase a)
       (L.pullback (isLocalDiffeomorph_componentBase a).contMDiff).moduleSheaf q x)) i = _
   rw [moduleCohomologySum_apply, moduleCohomologyMap_comp]
 

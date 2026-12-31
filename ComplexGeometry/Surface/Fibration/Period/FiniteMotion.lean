@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Period.FiniteReturns
-public import ComplexGeometry.Topology.FibreBundle.Transport.FibreMotion
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
 
 /-!
 # Finite periods of a continuous motion in a holomorphic submersion
@@ -23,7 +23,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
   [CompactSpace X] [CompactSpace B] [Nontrivial B]
   {p : X → B} {u : ℂ → B} {F : Type} [TopologicalSpace F]
 
-theorem FibreMotion.hasFinitePeriods_of_submersion (T : FibreMotion p u F)
+theorem FiberMotion.hasFinitePeriods_of_submersion (T : FiberMotion p u F)
     (d : finrank ℂ E = 2) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
     (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
     (hc : ∀ b, IsConnected (p ⁻¹' {b}))
@@ -34,7 +34,7 @@ theorem FibreMotion.hasFinitePeriods_of_submersion (T : FibreMotion p u F)
   let : SecondCountableTopology B := ChartedSpace.secondCountable_of_sigmaCompact ℂ B
   let e (z : ℂ) : F ≃ₜ ↥(p ⁻¹' {u z}) := (T.iso z).homeomorph _
   have he : Continuous fun v : ℂ × F ↦ (e v.1 v.2).val := T.toContinuousMap.continuous
-  obtain ⟨n,hn,h⟩ := exists_multiple_regular_fibre_returns hp hp.continuous.isProperMap d hd hc hu e he
+  obtain ⟨n,hn,h⟩ := exists_multiple_regular_fiber_returns hp hp.continuous.isProperMap d hd hc hu e he
   exact ⟨n,hn,fun w hw hw' ↦ h w (hret w hw) (T.atReturn (n*w) hw') (fun _ ↦ rfl)⟩
 
 end ComplexGeometry

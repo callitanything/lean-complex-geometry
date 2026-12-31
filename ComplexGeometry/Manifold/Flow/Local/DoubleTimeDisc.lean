@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Flow.Global.TimeDiscAddition
 
 /-!
-# Doubling the time disc of a fibrewise flow
+# Doubling the time disc of a fiberwise flow
 -/
 
 @[expose] public noncomputable section
@@ -19,8 +19,8 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
   [TopologicalSpace B] [ChartedSpace D B]
   [T2Space X] {U : Set B} {r : ℝ}
-  (h : ∀ x, p x ∈ U → HasFibreTimeCoordinate D p V x)
-  (hF : ∀ x, p x ∈ U → ∀ t ∈ ball (0 : ℂ) r, IsFibreFlowAt p V F t x)
+  (h : ∀ x, p x ∈ U → HasFiberTimeCoordinate D p V x)
+  (hF : ∀ x, p x ∈ U → ∀ t ∈ ball (0 : ℂ) r, IsFiberFlowAt p V F t x)
 
 include h hF
 
@@ -44,8 +44,8 @@ theorem isTrajectoryAt_double_time (hx : p x ∈ U) (ht : t / 2 ∈ ball (0 : �
   exact (flow_double_eq_translate h hF hx hs hb hs' hs'').trans
     (congrArg (fun u ↦ F u (F b x)) hs₁.symm)
 
-theorem fibre_flow_double_time (hx : p x ∈ U) (ht : t ∈ ball (0 : ℂ) (2 * r)) :
-    IsFibreFlowAt p V (fun s y ↦ F (s / 2) (F (s / 2) y)) t x := by
+theorem fiber_flow_double_time (hx : p x ∈ U) (ht : t ∈ ball (0 : ℂ) (2 * r)) :
+    IsFiberFlowAt p V (fun s y ↦ F (s / 2) (F (s / 2) y)) t x := by
   have hs : t / 2 ∈ ball (0 : ℂ) r := by
     rw [mem_ball,dist_zero_right,norm_div,Complex.norm_ofNat,div_lt_iff₀ (by norm_num),mul_comm]
     simpa only [mem_ball,dist_zero_right] using ht

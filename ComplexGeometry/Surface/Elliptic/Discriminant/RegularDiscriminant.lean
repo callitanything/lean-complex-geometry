@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Elliptic.Period.PeriodData
 public import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeDiscriminant
 
 /-!
-# Nonvanishing of the extended discriminant on every regular fibre
+# Nonvanishing of the extended discriminant on every regular fiber
 -/
 
 @[expose] public noncomputable section
@@ -53,7 +53,7 @@ theorem discriminant_ne_zero_of_regular
   exact periodDiscriminant_ne_zero _
 
 theorem discriminant_ne_zero : D.discriminant ≠ 0 := by
-  obtain ⟨_,b,hb,_⟩ := f.exists_regularFibre
+  obtain ⟨_,b,hb,_⟩ := f.exists_regularFiber
   intro h
   exact D.discriminant_ne_zero_of_regular hb (congrFun (congrArg Subtype.val h) b)
 

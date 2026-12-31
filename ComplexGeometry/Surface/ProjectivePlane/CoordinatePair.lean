@@ -38,19 +38,19 @@ theorem coefficient_coordinate (i j : Fin 3) (x : X) :
       (e x).rep i / (e x).rep j :=
   hyperplane_coeff i j (e x)
 
-/-- The centre is the point [1:0:0]. -/
-def pencilCentre : X := e.symm ((affine 0).symm 0)
+/-- The center is the point [1:0:0]. -/
+def pencilCenter : X := e.symm ((affine 0).symm 0)
 
-@[simp] theorem pencilCentre_image : e (pencilCentre e) = (affine 0).symm 0 :=
+@[simp] theorem pencilCenter_image : e (pencilCenter e) = (affine 0).symm 0 :=
   e.apply_symm_apply _
 
-theorem coordinate_at_centre (i : Fin 3) :
-    (coordinate e i).val (pencilCentre e) ≠ 0 ↔ i = 0 := by
-  rw [coordinate_ne_zero_iff,pencilCentre_image,affine_symm,mem_affine_source]
+theorem coordinate_at_center (i : Fin 3) :
+    (coordinate e i).val (pencilCenter e) ≠ 0 ↔ i = 0 := by
+  rw [coordinate_ne_zero_iff,pencilCenter_image,affine_symm,mem_affine_source]
   fin_cases i <;> simp [normalized]
 
 theorem coordinate_common_iff (x : X) :
-    (coordinate e 1).val x = 0 ∧ (coordinate e 2).val x = 0 ↔ x = pencilCentre e := by
+    (coordinate e 1).val x = 0 ∧ (coordinate e 2).val x = 0 ↔ x = pencilCenter e := by
   constructor
   · rintro ⟨h₁,h₂⟩
     have h₀ : (coordinate e 0).val x ≠ 0 := by
@@ -65,10 +65,10 @@ theorem coordinate_common_iff (x : X) :
       change (((e x).rep 1 / (e x).rep 0),((e x).rep 2 / (e x).rep 0)) = (0,0)
       rw [← coordinate_ratio,← coordinate_ratio,h₁,h₂,zero_div]
     apply e.injective
-    change e x = e (pencilCentre e)
-    rw [pencilCentre_image,← hz,(affine 0).left_inv ha]
+    change e x = e (pencilCenter e)
+    rw [pencilCenter_image,← hz,(affine 0).left_inv ha]
   · rintro rfl
-    exact ⟨not_ne_iff.mp (fun h ↦ one_ne_zero ((coordinate_at_centre e 1).mp h)),
-      not_ne_iff.mp (fun h ↦ (by decide : (2 : Fin 3) ≠ 0) ((coordinate_at_centre e 2).mp h))⟩
+    exact ⟨not_ne_iff.mp (fun h ↦ one_ne_zero ((coordinate_at_center e 1).mp h)),
+      not_ne_iff.mp (fun h ↦ (by decide : (2 : Fin 3) ≠ 0) ((coordinate_at_center e 2).mp h))⟩
 
 end ComplexGeometry.ProjectivePlane

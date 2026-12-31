@@ -14,7 +14,7 @@ variable {V : Type*} [Fintype V] (G : SimpleGraph V) (w : V → ℕ)
   (hbal : ∀ v, 2 * w v = ∑ u, if G.Adj v u then w u else 0)
 
 include hbal in
-/-- A vertex with a heavier neighbour and a second neighbour has degree two. -/
+/-- A vertex with a heavier neighbor and a second neighbor has degree two. -/
 theorem degree_two_of_heavier_and_other {v a b : V} (ha : G.Adj v a)
     (hb : G.Adj v b) (hab : a ≠ b) (hheavy : w v < w a) : G.degree v = 2 := by
   classical
@@ -22,7 +22,7 @@ theorem degree_two_of_heavier_and_other {v a b : V} (ha : G.Adj v a)
     by_contra hn
     have hta : t ≠ a := fun he ↦ hn (.inl he)
     have htb : t ≠ b := fun he ↦ hn (.inr he)
-    exact unique_other_neighbour_of_heavier G w hbal ha hb ht hab hta.symm htb.symm hheavy
+    exact unique_other_neighbor_of_heavier G w hbal ha hb ht hab hta.symm htb.symm hheavy
   have heq : G.neighborFinset v = {a,b} := by
     ext t
     simp only [mem_neighborFinset, Finset.mem_insert, Finset.mem_singleton]
@@ -56,7 +56,7 @@ private theorem exists_descending_arm {a v : V} (ha : G.Adj v a) (hheavy : w v <
       · push Not at hleaf
         obtain ⟨b, hb, hne⟩ := hleaf
         have hless : w b < w v :=
-          lower_neighbour_of_heavier G w hbal ha hb hne.symm hheavy
+          lower_neighbor_of_heavier G w hbal ha hb hne.symm hheavy
         obtain ⟨z,p,hbound,hpair,hinterior,hend⟩ := ih (w b) (by omega) rfl hb.symm hless
         refine ⟨z, .cons hb p, ?_, ?_, ?_, hend⟩
         · intro t ht
@@ -121,7 +121,7 @@ private theorem descending_walk_predecessor {v z : V} (p : G.Walk v z)
         · exact lt_trans (hpair.1 r hr) hwa
 
 include hbal in
-/-- Descending walks starting at distinct neighbours of one vertex are disjoint. -/
+/-- Descending walks starting at distinct neighbors of one vertex are disjoint. -/
 theorem descending_walks_disjoint {a v u z₁ z₂ : V}
     (hv : G.Adj v a) (hu : G.Adj u a) (hva : w v < w a) (hua : w u < w a) (hvu : v ≠ u)
     (p : G.Walk v z₁) (q : G.Walk u z₂)
@@ -151,7 +151,7 @@ theorem descending_walks_disjoint {a v u z₁ z₂ : V}
         ⟨List.mem_toFinset.mpr hrp, List.mem_toFinset.mpr (heq ▸ hsq)⟩
       have := hmax r hrsS
       omega
-  exact no_two_heavier_neighbours G w hbal hxr hxs hrs hwr hws
+  exact no_two_heavier_neighbors G w hbal hxr hxs hrs hwr hws
 
 include hbal in
 /-- A branch vertex has two disjoint descending paths ending at distinct leaves. -/
@@ -167,7 +167,7 @@ theorem exists_two_disjoint_descending_arms (hpos : ∀ v, 0 < w v)
       (∀ t ∈ p.support, t ≠ z₁ → G.degree t = 2) ∧
       (∀ t ∈ q.support, t ≠ z₂ → G.degree t = 2) ∧
       G.degree z₁ = 1 ∧ G.degree z₂ = 1 := by
-  obtain ⟨a,b,hab,ha,hb,hva,hvb⟩ := exists_two_lower_neighbours G w hbal hpos v hdeg
+  obtain ⟨a,b,hab,ha,hb,hva,hvb⟩ := exists_two_lower_neighbors G w hbal hpos v hdeg
   obtain ⟨z₁,p,hp,hpw,hpp,hpi,hpe⟩ := exists_descending_path G w hbal ha.symm hva
   obtain ⟨z₂,q,hq,hqw,hqp,hqi,hqe⟩ := exists_descending_path G w hbal hb.symm hvb
   have hdis := descending_walks_disjoint G w hbal ha.symm hb.symm hva hvb hab p q hpp hqp
@@ -196,7 +196,7 @@ theorem descending_walk_weight_recurrence {v z : V} (p : G.Walk v z)
     intro he
     rw [he] at hlast
     exact (Nat.lt_irrefl _) hlast
-  exact two_neighbours_of_heavier_balance G w hbal
+  exact two_neighbors_of_heavier_balance G w hbal
     (p.adj_getVert_succ (i := i) (by omega)).symm
     (by simpa [Nat.add_assoc] using p.adj_getVert_succ (i := i + 1) (by omega)) hne hfirst
 

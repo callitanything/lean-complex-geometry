@@ -6,7 +6,7 @@ public import Mathlib.Topology.Covering.Basic
 /-!
 # Recognizing the deck group of a connected cover
 
-An action simply transitive on fibres gives the entire deck group. Lifts
+An action simply transitive on fibers gives the entire deck group. Lifts
 from a connected space, when they exist, differ by a unique group element.
 -/
 

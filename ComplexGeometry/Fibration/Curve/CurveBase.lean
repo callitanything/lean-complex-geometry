@@ -2,12 +2,12 @@ module
 
 public import ComplexGeometry.Curve.Topology.CurveBetti
 public import ComplexGeometry.Topology.Homology.DegreeOne.FirstCohomology
-public import ComplexGeometry.Fibration.Curve.CurveFibrePaths
+public import ComplexGeometry.Fibration.Curve.CurveFiberPaths
 
 /-!
 # The base of a fibration with small first Betti number
 
-Connected regular fibres suffice. We give one form for a closed map
+Connected regular fibers suffice. We give one form for a closed map
 and a second for a second countable total space. In particular a
 compact total space with first Betti number zero or one forces a
 compact base to be the Riemann sphere.
@@ -64,7 +64,7 @@ theorem nonempty_diffeomorph_sphere_of_isClosedMap [CompactSpace B] (hc : IsClos
   exact nonempty_diffeomorph_sphere_of_surjective_firstHomology
     (surjective_firstHomology_map_curve_of_isClosedMap hp hs hconn hc) hx
 
-theorem nonempty_diffeomorph_sphere_of_regular_fibres [CompactSpace B] [SecondCountableTopology X]
+theorem nonempty_diffeomorph_sphere_of_regular_fibers [CompactSpace B] [SecondCountableTopology X]
     (hx : firstBettiNumber X < 2) :
     Nonempty (B ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ RiemannSphere) := by
   let : ConnectedSpace B := hs.connectedSpace hp.continuous

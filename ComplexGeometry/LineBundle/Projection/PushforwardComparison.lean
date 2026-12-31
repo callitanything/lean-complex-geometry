@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Sheaf.Basic
 public import ComplexGeometry.LineBundle.Morphism.HomAction
 public import ComplexGeometry.Sheaf.Function.Structure
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Isomorphism of direct images induced by a holomorphic line map
@@ -26,7 +26,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {B : Type} [TopologicalSpace B] [ChartedSpace F B]
   {p : M → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ p)
-  (a : L.Hom K) (ha : ∀ U : Opens B, Bijective (a.mapOn (fibreTube hp.continuous U)))
+  (a : L.Hom K) (ha : ∀ U : Opens B, Bijective (a.mapOn (fiberTube hp.continuous U)))
 
 def Hom.pushforwardEquivOn (U : Opens B) :
     ((holomorphicPushforward hp).obj L.moduleSheaf).val.obj (op U) ≃ₗ[
@@ -37,10 +37,10 @@ def Hom.pushforwardEquivOn (U : Opens B) :
       ((holomorphicPushforward hp).obj L.moduleSheaf).val.obj (op U) →ₗ[
         (holomorphicStructureSheaf F B).obj.obj (op U)]
         ((holomorphicPushforward hp).obj K.moduleSheaf).val.obj (op U) from
-    { toFun := fun s ↦ a.mapOn (fibreTube hp.continuous U) s
+    { toFun := fun s ↦ a.mapOn (fiberTube hp.continuous U) s
       map_add' := by
         intro s t
-        exact (a.mapOn (fibreTube hp.continuous U)).map_add s t
+        exact (a.mapOn (fiberTube hp.continuous U)).map_add s t
       map_smul' := by
         intro r s
         let g : HolomorphicFunction F U := r
@@ -63,10 +63,10 @@ def Hom.pushforwardIso :
         rfl
       ))
 
-theorem Hom.pushforwardIso_hom_app (U : Opens B) (s : L.sectionsOn (fibreTube hp.continuous U)) :
-    (show K.sectionsOn (fibreTube hp.continuous U) from
+theorem Hom.pushforwardIso_hom_app (U : Opens B) (s : L.sectionsOn (fiberTube hp.continuous U)) :
+    (show K.sectionsOn (fiberTube hp.continuous U) from
       (a.pushforwardIso hp ha).hom.val.app (op U) s) =
-      a.mapOn (fibreTube hp.continuous U) s := by
+      a.mapOn (fiberTube hp.continuous U) s := by
   change (((SheafOfModules.forget _).map
     (a.pushforwardIso hp ha).hom).app (op U) s) = _
   simp only [Hom.pushforwardIso, Functor.preimageIso_hom, Functor.map_preimage]

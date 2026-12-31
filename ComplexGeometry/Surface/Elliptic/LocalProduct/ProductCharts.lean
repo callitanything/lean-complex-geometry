@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Elliptic.LocalProduct.RegularProductChart
 public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
-public import ComplexGeometry.Manifold.FibreBundle.Basic
+public import ComplexGeometry.Manifold.FiberBundle.Basic
 
 /-!
 # Holomorphic products on the regular locus with one fixed elliptic curve

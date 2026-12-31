@@ -38,7 +38,7 @@ theorem IsCoherent.subsingleton_above_two_of_curve (q : ℕ) (hq : 3 ≤ q) :
     hz (n+1)).injective.subsingleton
 
 /-- The Euler characteristic as the difference of the Euler characteristics
-of the two direct images, including all contributions from singular fibres. -/
+of the two direct images, including all contributions from singular fibers. -/
 theorem IsCoherent.moduleEulerChar_of_curve :
     moduleEulerChar A = moduleEulerChar ((holomorphicPushforward hp).obj A) -
       moduleEulerChar (ComplexGeometry.higherDirectImage hp A 1) := by

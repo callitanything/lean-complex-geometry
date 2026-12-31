@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Albanese.Isogeny
-public import ComplexGeometry.Fibration.Connected.GeneralFibres
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
 # Surjections from a bi-elliptic surface to an elliptic curve are submersions

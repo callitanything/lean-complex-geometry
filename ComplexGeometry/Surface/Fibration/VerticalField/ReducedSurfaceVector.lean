@@ -22,7 +22,7 @@ variable {E X J : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (e : E ≃ₗ[ℂ] ℂ × ℂ)
 
 /-- Divide the vertical field by all repeated factors of its primitive
-equation. The exponent `k` comes from the common fibre multiplicity. -/
+equation. The exponent `k` comes from the common fiber multiplicity. -/
 def reducedSurfaceVector (a h : X → ℂ) (k : ℕ) (x y : X) : E :=
   (h y)⁻¹ • surfaceVector e ((((k : ℂ) + 1) * a y) • reducedProductDifferential s c n x y +
     (∏ i ∈ s, c i y) • chartDifferential E ℂ a x y)

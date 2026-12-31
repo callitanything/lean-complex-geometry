@@ -6,7 +6,7 @@ public import ComplexGeometry.Surface.MinimalModel.Existence
 # Invariants preserved by the map to a minimal model
 
 All isomorphisms on pluricanonical sections use the pullback of the actual
-projection. The target is not required to come with any choice of centre.
+projection. The target is not required to come with any choice of center.
 -/
 
 @[expose] public noncomputable section

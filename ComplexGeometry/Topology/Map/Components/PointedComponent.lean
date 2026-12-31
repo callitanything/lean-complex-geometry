@@ -5,7 +5,7 @@ public import ComplexGeometry.Topology.Covering.Components.CoveringComponent
 /-!
 # Prescribing a lift in a chosen component
 
-Transitivity on the fibre suffices to change the starting value of a lift.
+Transitivity on the fiber suffices to change the starting value of a lift.
 -/
 
 public section

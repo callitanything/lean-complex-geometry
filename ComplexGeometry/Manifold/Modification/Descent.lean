@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Manifold.Extension.CountableExtension
-public import ComplexGeometry.Manifold.Modification.FiniteCentreModification
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
 public import ComplexGeometry.Topology.Excision.ProperCollapse
 
 /-!
-# Holomorphic descent under a modification with finite centre
+# Holomorphic descent under a modification with finite center
 
 The projection is a closed quotient. Holomorphicity downstairs can be
 tested after pullback on the inverse image of any open set.

@@ -5,7 +5,7 @@ public import ComplexGeometry.Curve.Germ.CurvePole
 /-!
 # Signed orders in a local parameter on a smooth curve
 
-The value at the centre is immaterial. The nonvanishing condition
+The value at the center is immaterial. The nonvanishing condition
 on the holomorphic factor gives the exact order, including at poles.
 -/
 

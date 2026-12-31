@@ -5,7 +5,7 @@ public import ComplexGeometry.LineBundle.Section.OnSubset.Open
 public import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
-# Order of the primitive line on a neighbourhood of the full fibre
+# Order of the primitive line on a neighborhood of the full fiber
 -/
 
 @[expose] public noncomputable section
@@ -26,8 +26,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 open CurveDivisor
 namespace LineCocycle.IsCompactDivisor
 
-variable (D : IsCompactDivisor (fibreDivisorSection hp b))
-  [Fintype ↥(divisorComponents (fibreDivisorSection hp b))]
+variable (D : IsCompactDivisor (fiberDivisorSection hp b))
+  [Fintype ↥(divisorComponents (fiberDivisorSection hp b))]
 
 include hpr hc
 
@@ -48,7 +48,7 @@ theorem orderOf_primitiveLine_restrict_eq_mul {W : Opens X} (hw : p ⁻¹' {b} �
   let j : (((line (point b)).pullback hp).restrict W).Iso
       ((D.primitiveLine.restrict W).power D.multiplicity) :=
     e.pullback (contMDiff_subtypeVal (U := W))
-  have hn := D.multiplicity_pos (connected_fibre_support hp b (hc b)).nonempty
+  have hn := D.multiplicity_pos (connected_fiber_support hp b (hc b)).nonempty
   have hd := D.multiplicity_dvd_orderOf_restrict hp b hpr hc hw
   rw [j.picardClass_eq,picardClass_power,zpow_natCast,orderOf_pow_of_dvd hn.ne' hd,
     Nat.mul_div_cancel' hd]
@@ -57,7 +57,7 @@ theorem orderOf_primitiveLine_eq_mul :
     orderOf D.primitiveLine.picardClass =
       D.multiplicity * orderOf ((line (point b)).pullback hp).picardClass := by
   obtain ⟨e,-⟩ := D.exists_iso_primitive_pow
-  have hn := D.multiplicity_pos (connected_fibre_support hp b (hc b)).nonempty
+  have hn := D.multiplicity_pos (connected_fiber_support hp b (hc b)).nonempty
   have hd : D.multiplicity ∣ orderOf D.primitiveLine.picardClass := by
     obtain ⟨v,hv⟩ := (D.primitiveLine.isTrivial_natPower_iff _).mpr (dvd_refl _)
     obtain ⟨x,hx⟩ := (hc b).nonempty
@@ -68,9 +68,9 @@ theorem orderOf_primitiveLine_eq_mul :
 
 theorem orderOf_primitiveLine_tube {U : Opens B}
     (hb : b ∈ U) (hU : U ≤ CurveDivisor.domain (point b) b) :
-    orderOf (D.primitiveLine.restrict (fibreTube hp.continuous U)).picardClass =
+    orderOf (D.primitiveLine.restrict (fiberTube hp.continuous U)).picardClass =
       D.multiplicity := by
-  have hw : p ⁻¹' {b} ⊆ fibreTube hp.continuous U := fun x hx ↦
+  have hw : p ⁻¹' {b} ⊆ fiberTube hp.continuous U := fun x hx ↦
     show p x ∈ U from (show p x = b from hx).symm ▸ hb
   obtain ⟨t,-,ht⟩ := exists_singleParameter_on hb (fun _ hz ↦ (hU hz).1)
   obtain ⟨e,-⟩ := D.exists_primitiveParameterIso hp b hU ht

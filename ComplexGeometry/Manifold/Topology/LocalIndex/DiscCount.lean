@@ -4,7 +4,7 @@ public import TauCeti.Analysis.Complex.Conformal.LocalDegree
 public import TauCeti.Analysis.Analytic.IsolatedCriticalPoints
 
 /-!
-# Counting nearby values on a neighbourhood between two discs
+# Counting nearby values on a neighborhood between two discs
 -/
 
 public noncomputable section
@@ -19,7 +19,7 @@ variable {g : ℂ → ℂ} {m : ℕ}
 open scoped ENat
 
 /-- Choose a disc on which every noncentral preimage is regular.
-The same count holds on every smaller neighbourhood of the centre. -/
+The same count holds on every smaller neighborhood of the center. -/
 theorem exists_disc_count (hg : AnalyticAt ℂ g 0) (hg₀ : g 0 = 0)
     (hm : analyticOrderAt g 0 = (m : ℕ∞)) :
     ∃ R > 0, (∀ z ∈ ball (0 : ℂ) R, g z = 0 → z = 0) ∧

@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
 public import ComplexGeometry.Surface.Elliptic.Canonical.Square
 
 /-!
-# Numerical consequences of smooth elliptic fibre supports
+# Numerical consequences of smooth elliptic fiber supports
 -/
 
 @[expose] public noncomputable section

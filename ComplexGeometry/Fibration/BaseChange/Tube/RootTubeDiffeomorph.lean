@@ -1,12 +1,12 @@
 module
 
 public import ComplexGeometry.Manifold.Embedding.EmbeddedProjection
-public import ComplexGeometry.Fibration.RegularFibre.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Manifold.Open.OpenRestriction
 public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeHomeomorph
 
 /-!
-# The projection identifies the intrinsic complex structures of regular fibres
+# The projection identifies the intrinsic complex structures of regular fibers
 -/
 
 public section
@@ -24,28 +24,28 @@ variable {E F : Type*} {X B : Type}
   (e : E ≃ₗ[ℂ] F × ℂ) {p : X → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   [T2Space X] [T2Space B]
   {U : Opens B} {b : B} (hu : (U : Set B) ⊆ (chartAt ℂ b).source)
-  (D : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b (p x.val)))
+  (D : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b (p x.val)))
 
 omit [T2Space B] in
 include hu in
-theorem RootPresentation.exists_tubeFibreDiffeomorph {z : ℂ} (hz : z ≠ 0)
+theorem RootPresentation.exists_tubeFiberDiffeomorph {z : ℂ} (hz : z ≠ 0)
     (a : U) (ha : curveParameter b a.val = z ^ D.multiplicity)
     (hd : ∀ x, p x = a.val → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
     (hs : ∀ r, D.parameter r = z → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) D.parameter r)) :
-    let A := regularFibreAtlas e D.contMDiff_parameter z hs
-    let C := regularFibreAtlas e hp a.val hd
+    let A := regularFiberAtlas e D.contMDiff_parameter z hs
+    let C := regularFiberAtlas e hp a.val hd
     letI := A.chartedSpace
     letI := C.chartedSpace
     ∃ u : ↥(D.parameter ⁻¹' {z}) ≃ₘ^∞⟮𝓘(ℂ, F), 𝓘(ℂ, F)⟯ ↥(p ⁻¹' {a.val}),
       ∀ r, (u r).val = (D.projection r.val).val := by
-  let A := regularFibreAtlas e D.contMDiff_parameter z hs
-  let C := regularFibreAtlas e hp a.val hd
+  let A := regularFiberAtlas e D.contMDiff_parameter z hs
+  let C := regularFiberAtlas e hp a.val hd
   let := A.chartedSpace
   let := C.chartedSpace
-  obtain ⟨v, hv⟩ := D.exists_tubeFibreHomeomorph hp hu hz a ha
+  obtain ⟨v, hv⟩ := D.exists_tubeFiberHomeomorph hp hu hz a ha
   have hπ : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ∞
       (fun r : D.Cover ↦ (D.projection r).val) :=
-    isLocalDiffeomorph_comp (isLocalDiffeomorph_subtypeVal (fibreTube hp.continuous U))
+    isLocalDiffeomorph_comp (isLocalDiffeomorph_subtypeVal (fiberTube hp.continuous U))
       D.isLocalDiffeomorph_projection
   exact A.exists_diffeomorph_of_projection C hπ v hv
 

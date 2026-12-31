@@ -15,7 +15,7 @@ variable {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
   {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [ChartedSpace E X] (K : LineCocycle E X ι)
 
-attribute [local instance] normOnFibre scalarsOnFibre
+attribute [local instance] normOnFiber scalarsOnFiber
 local instance : TopologicalSpace (TotalSpace Unit K.bundleCore.Fiber) :=
   unitTopology K.bundleCore.Fiber
 local instance : IsFiniteRank K.bundleCore.Fiber := line_finite K.bundleCore.Fiber

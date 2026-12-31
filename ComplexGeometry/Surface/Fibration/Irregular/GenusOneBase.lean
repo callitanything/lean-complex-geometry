@@ -27,8 +27,8 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 include ha h hk
 
 /-- The remaining geometric case has base genus one, arithmetic genus at
-least two on every full fibre and genus at least two on every regular
-fibre. No regularity assumption on the morphism is needed. -/
+least two on every full fiber and genus at least two on every regular
+fiber. No regularity assumption on the morphism is needed. -/
 theorem exists_genus_one_base_or_obstruction :
     (∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace ℂ C)
       (_ : IsManifold 𝓘(ℂ) ∞ C) (_ : T2Space C) (_ : CompactSpace C)
@@ -38,9 +38,9 @@ theorem exists_genus_one_base_or_obstruction :
       curveGenus C = 1 ∧ finrank ℂ (holomorphicCohomology E X 1) = 1 ∧
       firstBettiNumber X = 2 ∧ canonicalSquare X d = 0 ∧
       finrank ℂ (holomorphicCohomology E X 2) = 0 ∧ structureEulerChar E X = 0 ∧
-      (∀ b, 2 ≤ arithmeticGenus (fibreDivisorSection hp b)) ∧
+      (∀ b, 2 ≤ arithmeticGenus (fiberDivisorSection hp b)) ∧
       ∀ (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : C) (hr : ∀ x, p x = b →
-        Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)), 2 ≤ (regularFibreAtlas e hp b hr).genus) ∨
+        Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)), 2 ≤ (regularFiberAtlas e hp b hr).genus) ∨
       (∃ A : LineCocycle E X (Fin 2 → X), 0 < A.intersectionNumber d A ∧
         firstBettiNumber X < ((2 * finrank ℂ (holomorphicCohomology E X 1) : ℕ) : ℕ∞)) ∨
       ∃ J : LineCocycle E X X, finrank ℂ (J.homLine (canonicalLine E X)).sections <
@@ -50,8 +50,8 @@ theorem exists_genus_one_base_or_obstruction :
   · rcases curve_image_numbers_or_excess ha h hk hp hs hf hpos hl with
       ⟨hg,hq,hb,hz,ht,hχ⟩ | he
     · exact Or.inl ⟨C,t,c,u,hT,hK,hC,hn,p,hp,hs,ho,hf,hg,hq,hb,hz,ht,hχ,
-        two_le_arithmeticGenus_fibre_of_nef_of_bot ha h hk hp hs,
-        fun e b hr ↦ two_le_genus_regularFibre_of_nef_of_bot ha h hk hp hs b e hr (hf b)⟩
+        two_le_arithmeticGenus_fiber_of_nef_of_bot ha h hk hp hs,
+        fun e b hr ↦ two_le_genus_regularFiber_of_nef_of_bot ha h hk hp hs b e hr (hf b)⟩
     exact Or.inr (Or.inr he)
   exact Or.inr he
 

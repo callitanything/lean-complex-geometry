@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Topology.RegularOrientation
 
 /-!
-# Degree one from regular singleton fibres on each component
+# Degree one from regular singleton fibers on each component
 -/
 
 @[expose] public noncomputable section
@@ -23,7 +23,7 @@ variable {E F X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hE : finrank ℂ E = 2) (hF : finrank ℂ F = 2) (f : C(X,Y))
   [CompactSpace X] [CompactSpace Y]
 
-/-- One regular singleton fibre on each component suffices. -/
+/-- One regular singleton fiber on each component suffices. -/
 theorem mapFundamentalClass_of_regular (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ f)
     (h : ∀ y, ∃ x, Joined (f x) y ∧ f ⁻¹' {f x} ⊆ {x} ∧
       Bijective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) f x)) :

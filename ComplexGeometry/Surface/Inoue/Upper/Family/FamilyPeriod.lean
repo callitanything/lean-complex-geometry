@@ -30,7 +30,7 @@ namespace IsUpperFamilyCover
 variable (hp : IsUpperFamilyCover C π p)
 include hp
 
-theorem period_positive_on_fibre {L : FirstHomology X →+ ℝ}
+theorem period_positive_on_fiber {L : FirstHomology X →+ ℝ}
     (h : IsCoverPeriod hp.covering logHeight L) (b : B) :
     ∃ a : FirstHomology (π ⁻¹' {b}), 0 < L (FirstHomology.map
       (⟨Subtype.val, continuous_subtypeVal⟩ : C(π ⁻¹' {b}, X)) a) := by

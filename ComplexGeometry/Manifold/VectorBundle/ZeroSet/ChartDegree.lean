@@ -27,7 +27,7 @@ variable {M V F : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 180000
 
-/-- All zeros lie in a single chart on which the two fibre orientations agree.
+/-- All zeros lie in a single chart on which the two fiber orientations agree.
 This formula needs only continuity and a finite zero set. -/
 theorem chart_degree
     (U : TopologicalSpace.Opens M) (hU : (U : Set M) ⊆ e.baseSet)

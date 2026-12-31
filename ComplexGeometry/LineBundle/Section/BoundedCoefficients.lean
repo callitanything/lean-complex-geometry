@@ -17,7 +17,7 @@ namespace ComplexGeometry.LineCocycle
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {ι : Type*} (L : LineCocycle ℂ B ι)
 
-/-- The bound is local in each frame and may depend on the centre.
+/-- The bound is local in each frame and may depend on the center.
 Only the identities on the specified set are imposed on the input. -/
 theorem existsUnique_section_of_bounded_coefficients {S : Set B} (hS : S ∈ codiscrete B)
     (f : ι → B → ℂ)

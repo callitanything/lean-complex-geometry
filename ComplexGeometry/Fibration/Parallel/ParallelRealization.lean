@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Parallel.ParallelExtension
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelExtension
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceLifts
 
 /-!
@@ -30,12 +30,12 @@ variable {E : Type*} {X B : Type}
 include hp hd hs D hb₁ hb₂
 
 /-- One rational class on the tube and one holomorphic cohomology class on
-the entire manifold realize the given family on every fibre over the open set. -/
-theorem exists_realization_parallelFibreClasses (hdis : IsDiscrete (U : Set B)ᶜ)
-    (c : parallelFibreClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1) :
-    ∃ (α : RationalCohomology (fibreTube hp.continuous U) 1)
+the entire manifold realize the given family on every fiber over the open set. -/
+theorem exists_realization_parallelFiberClasses (hdis : IsDiscrete (U : Set B)ᶜ)
+    (c : parallelFiberClasses (⟨p, hp.continuous⟩ : C(X, B)) U 1) :
+    ∃ (α : RationalCohomology (fiberTube hp.continuous U) 1)
       (y : holomorphicCohomology E X 1),
-      restrictToFibres (⟨p, hp.continuous⟩ : C(X, B)) U 1 α = c.val ∧
+      restrictToFibers (⟨p, hp.continuous⟩ : C(X, B)) U 1 α = c.val ∧
       ∀ (b : U),
         letI : CompactSpace ↥(p ⁻¹' {b.val}) :=
           isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
@@ -48,23 +48,23 @@ theorem exists_realization_parallelFibreClasses (hdis : IsDiscrete (U : Set B)�
   let : CompactSpace ↥(p ⁻¹' {a.val}) :=
     isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
   let h := hasLocalProducts_tube hp hp.continuous.isProperMap hs hd
-  have hm : c.val ∈ LinearMap.range (restrictToFibres P U 1) := by
-    rw [h.range_restrictToFibres D]
+  have hm : c.val ∈ LinearMap.range (restrictToFibers P U 1) := by
+    rw [h.range_restrictToFibers D]
     exact c.property
   obtain ⟨α, hα⟩ := hm
-  have hn : (fibreTube hp.continuous U : Set X).Nonempty := by
+  have hn : (fiberTube hp.continuous U : Set X).Nonempty := by
     obtain ⟨x, hx⟩ := hs a.val
     refine ⟨x, ?_⟩
     change p x ∈ U
     rw [hx]
     exact a.property
-  obtain ⟨y, hy⟩ := (isAnalyticHypersurface_fibreTube hp hdis hn).exists_lift_on_maps
-    (V := fibreTube hp.continuous U) (fun _ ↦ not_not.symm) hb₂ hb₁ α
+  obtain ⟨y, hy⟩ := (isAnalyticHypersurface_fiberTube hp hdis hn).exists_lift_on_maps
+    (V := fiberTube hp.continuous U) (fun _ ↦ not_not.symm) hb₂ hb₁ α
   refine ⟨α, y, hα, ?_⟩
   intro b F _ _ _ hi
   let : CompactSpace ↥(p ⁻¹' {b.val}) :=
     isCompact_iff_compactSpace.mp (hp.continuous.isProperMap.isCompact_preimage isCompact_singleton)
-  have hh := hy (contMDiff_fibreToTube hp b hi)
+  have hh := hy (contMDiff_fiberToTube hp b hi)
   have hc : RationalCohomology.pullback (inclusionInTube P b) 1 α = c.val b := by
     exact congrFun hα b
   rw [← hc]

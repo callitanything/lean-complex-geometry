@@ -68,7 +68,7 @@ theorem of_multiplicity_bound {n : ℕ} (hK : IsCompact K)
 
 end HasSmoothStrictTransformOn
 
-/-- Resolve an effective divisor on a neighbourhood of a compact set.
+/-- Resolve an effective divisor on a neighborhood of a compact set.
 The condition on the section is local to that set. -/
 theorem hasSmoothStrictTransformOn (hK : IsCompact K)
     (hd : ∀ x ∈ K, L.multiplicityAt s x ≠ ⊤) :

@@ -55,7 +55,7 @@ theorem orderAlong_exceptional_coord {c : Bool} {b : ℂ}
     apply (isDefiningSection_exceptional e a).isPlaneEquation_fst h
     filter_upwards [(coord e a c).open_target.mem_nhds hb] with q hq
     rw [range_exceptional]
-    exact coord_symm_eq_centre e a c hq
+    exact coord_symm_eq_center e a c hq
   exact (he.orderAlong_eq (analyticAt_id.prod analyticAt_const) rfl).trans analyticOrderAt_id
 
 include e hs in

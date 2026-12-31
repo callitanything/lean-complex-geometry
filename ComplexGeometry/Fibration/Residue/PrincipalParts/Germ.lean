@@ -41,14 +41,14 @@ theorem principalPartsBoundary_eq_iff {u v : moduleStalk ((holomorphicPushforwar
     ((holomorphicPushforward hj).obj (L.pullback hj).moduleSheaf)) b} :
     moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) u =
       moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) v ↔
-    ∃ (U : Opens B) (hb : b ∈ U) (w : L.sectionsOn (fibreTube hp.continuous U)),
+    ∃ (U : Opens B) (hb : b ∈ U) (w : L.sectionsOn (fiberTube hp.continuous U)),
       moduleGerm ((holomorphicPushforward hp).obj
         ((holomorphicPushforward hj).obj (L.pullback hj).moduleSheaf)) hb
-        (L.pullbackOn hj (fibreTube hp.continuous U) w) = u - v := by
+        (L.pullbackOn hj (fiberTube hp.continuous U) w) = u - v := by
   let g := (holomorphicPushforward hp).map (L.pullbackUnit hj)
-  have hv {U : Opens B} (hb : b ∈ U) (w : L.sectionsOn (fibreTube hp.continuous U)) :
+  have hv {U : Opens B} (hb : b ∈ U) (w : L.sectionsOn (fiberTube hp.continuous U)) :
       moduleStalkMap b g (moduleGerm _ hb w) =
-        moduleGerm _ hb (L.pullbackOn hj (fibreTube hp.continuous U) w) := by
+        moduleGerm _ hb (L.pullbackOn hj (fiberTube hp.continuous U) w) := by
     erw [moduleStalkMap_germ g]
     apply congrArg
     exact L.pullbackUnit_app hj w
@@ -63,7 +63,7 @@ theorem principalPartsBoundary_eq_iff {u v : moduleStalk ((holomorphicPushforwar
 theorem exists_principalParts_of_epi (hgen : Epi (principalPartsBoundary hj hs e he hd hp))
     (u : moduleStalk (holomorphicFirstDirectImage hp) b) :
     ∃ (U : Opens B) (hb : b ∈ U)
-      (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)),
+      (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
       moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) (moduleGerm _ hb v) = u := by
   obtain ⟨v,hv⟩ := surjective_moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) u
   obtain ⟨U,_,hb,t,rfl⟩ := exists_moduleGerm v (show b ∈ (⊤ : Opens B) from Set.mem_univ _)

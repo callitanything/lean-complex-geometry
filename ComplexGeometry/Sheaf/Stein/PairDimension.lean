@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Stein.SteinPairBasis
 
 /-!
-# A cohomological dimension bound for a fibre with a two-open Stein cover
+# A cohomological dimension bound for a fiber with a two-open Stein cover
 -/
 
 @[expose] public noncomputable section

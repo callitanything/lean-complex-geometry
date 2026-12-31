@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Density in an open set with at most one missing point

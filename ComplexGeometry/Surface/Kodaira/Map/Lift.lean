@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Map.LiftBase
-public import ComplexGeometry.Algebra.Affine.FibreMap
+public import ComplexGeometry.Algebra.Affine.FiberMap
 
 /-!
 # Rigidity of entire maps respecting Kodaira periods
@@ -15,7 +15,7 @@ variable {d e : KodairaData} {n : ℕ} {f : ℂ × ℂ → ℂ × ℂ}
   (h : d.RespectsPowers e n f) (hd : d.c ≠ 0) (hn : 0 < n) (hf : Differentiable ℂ f)
 
 include h hd hn hf in
-theorem affine : ∃ A : AffineFibreMap, f = A.apply ∧ A.r * d.c = e.c * star A.a * A.a := by
+theorem affine : ∃ A : AffineFiberMap, f = A.apply ∧ A.r * d.c = e.c * star A.a * A.a := by
   obtain ⟨a, ha⟩ := h.affine_base hd hn hf
   have hu (g : d.Shift) (k : e.Shift) (hk : ∀ x, f (g ^ n • x) = k • f x) :
       (k.u : ℂ) = a * ((g ^ n).u : ℂ) := by
@@ -23,8 +23,8 @@ theorem affine : ∃ A : AffineFibreMap, f = A.apply ∧ A.r * d.c = e.c * star 
     rw [ha, smul_apply, smul_apply] at he
     simp only [Prod.fst_zero, zero_add] at he
     linear_combination -he
-  have hv (v : ℂ) (hv : v ∈ d.fibre) (z w : ℂ) :
-      (f (z, w + n • v)).2 - (f (z, w)).2 ∈ e.fibre := by
+  have hv (v : ℂ) (hv : v ∈ d.fiber) (z w : ℂ) :
+      (f (z, w + n • v)).2 - (f (z, w)).2 ∈ e.fiber := by
     obtain ⟨k, hk⟩ := h (d.vertical ⟨v, hv⟩)
     have h0 : k.u = 0 := Subtype.ext (by rw [hu _ _ hk, pow_u]; simp [vertical])
     have he := hk (z, w)
@@ -32,8 +32,8 @@ theorem affine : ∃ A : AffineFibreMap, f = A.apply ∧ A.r * d.c = e.c * star 
     have hm := k.mem
     rw [h0] at hm
     rw [he]
-    simpa using (e.fibre.sub_mem_iff_left e.q_zero).mp hm
-  obtain ⟨r, hr, _⟩ := exists_vertical_slope d.fibre e.fibre hf.snd hn hv
+    simpa using (e.fiber.sub_mem_iff_left e.q_zero).mp hm
+  obtain ⟨r, hr, _⟩ := exists_vertical_slope d.fiber e.fiber hf.snd hn hv
   let p := fun z : ℂ ↦ (f (z, 0)).2
   have hp : Differentiable ℂ p :=
     hf.snd.comp (differentiable_id.prodMk (differentiable_const _))
@@ -56,12 +56,12 @@ theorem affine : ∃ A : AffineFibreMap, f = A.apply ∧ A.r * d.c = e.c * star 
   rw [hr x.1 x.2]
   exact congrArg (r * x.2 + ·) (hs x.1)
 
-theorem mapsPeriods {A : AffineFibreMap} (h : d.RespectsPowers e 1 A.apply)
+theorem mapsPeriods {A : AffineFiberMap} (h : d.RespectsPowers e 1 A.apply)
     (hc : A.r * d.c = e.c * star A.a * A.a) : A.MapsPeriods d e := by
   refine ⟨hc, fun g ↦ ?_⟩
   obtain ⟨k, hk⟩ := h g
   have he := hk 0
-  simp only [pow_one, smul_apply, AffineFibreMap.apply, Prod.fst_zero, Prod.snd_zero, mul_zero,
+  simp only [pow_one, smul_apply, AffineFiberMap.apply, Prod.fst_zero, Prod.snd_zero, mul_zero,
     zero_add, Prod.mk.injEq] at he
   refine ⟨k, ?_, ?_⟩
   · linear_combination -he.1

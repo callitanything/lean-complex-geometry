@@ -5,7 +5,7 @@ public import ComplexGeometry.Sheaf.Coherent.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
-# Presenting the stalk relations by a single matrix in a neighbourhood
+# Presenting the stalk relations by a single matrix in a neighborhood
 -/
 
 @[expose] public noncomputable section
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {I : Type} [Fintype I] {s : I → onOpen N U}
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
 
-/-- On a single neighbourhood the columns of the matrix of germs generate
+/-- On a single neighborhood the columns of the matrix of germs generate
 the kernel for each of the stalks. No linear independence is required. -/
 theorem exists_matrix_of_germ_relations (hc : IsCoherent N) (s : I → onOpen N U)
     (hx : x ∈ U) :

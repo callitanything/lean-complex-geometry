@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
 At each intermediate endpoint choose two short paths to the dense open
 and join their new endpoints inside its trace. A simply connected
-neighbourhood absorbs this change up to homotopy.
+neighborhood absorbs this change up to homotopy.
 -/
 
 public section
@@ -45,7 +45,7 @@ private theorem short_path (x : X) {A : Set X} (ha : A ∈ 𝓝 x) :
 include h hs
 
 /-- The endpoints can be moved into the subset along paths in
-arbitrarily small neighbourhoods. -/
+arbitrarily small neighborhoods. -/
 theorem exists_path_with_ends {a b : X} (γ : Path a b) (A B : Set X)
     (ha : A ∈ 𝓝 a) (hb : B ∈ 𝓝 b) :
     ∃ x ∈ U, ∃ y ∈ U, ∃ (α : Path a x) (δ : Path x y) (β : Path y b),

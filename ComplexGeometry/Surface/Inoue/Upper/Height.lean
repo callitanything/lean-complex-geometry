@@ -38,7 +38,7 @@ theorem transport {Y F K : Type*} [TopologicalSpace Y] [NormedAddCommGroup F] [N
     obtain ⟨H, hH, ho⟩ := hp.orbits b
     exact ⟨H, hH, fun x y ↦ e.injective.eq_iff.trans (ho x y)⟩
 
-/-- There is a lift of a loop in every fibre along which the log height increases. -/
+/-- There is a lift of a loop in every fiber along which the log height increases. -/
 theorem exists_height_shift (b : B) (x : InouePlane) :
     ∃ y : InouePlane, p (x, b) = p (y, b) ∧ Real.log (height x) < Real.log (height y) ∧
       ∃ γ : Path (x, b) (y, b), ∀ t, π (p (γ t)) = b := by

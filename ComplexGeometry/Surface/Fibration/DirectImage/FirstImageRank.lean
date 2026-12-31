@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLocallyFree
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleFibreRank
+public import ComplexGeometry.Sheaf.Module.Coordinates.TupleFiberRank
 
 /-!
-# Constant dimension on complete fibres without compactness of the base
+# Constant dimension on complete fibers without compactness of the base
 -/
 
 @[expose] public noncomputable section
@@ -28,14 +28,14 @@ open HolomorphicModule Module LineCocycle
 include hpr hc d
 
 theorem isLocallyConstant_firstImageRank :
-    IsLocallyConstant (fun b ↦ finrank ℂ (moduleFibre (holomorphicFirstDirectImage hp) b)) :=
-  isLocallyConstant_finrank_moduleFibre (exists_freeTuple_holomorphicFirstDirectImage hp hpr hc d)
+    IsLocallyConstant (fun b ↦ finrank ℂ (moduleFiber (holomorphicFirstDirectImage hp) b)) :=
+  isLocallyConstant_finrank_moduleFiber (exists_freeTuple_holomorphicFirstDirectImage hp hpr hc d)
 
-/-- The cohomology of the structure sheaf of the full Cartier fibre
+/-- The cohomology of the structure sheaf of the full Cartier fiber
 has constant dimension, even over a noncompact base. -/
-theorem finrank_divisorStructure_fibre_eq_of_proper (c : B) :
-    finrank ℂ (moduleCohomology (divisorStructureModule (fibreDivisorSection hp b)) 1) =
-      finrank ℂ (moduleCohomology (divisorStructureModule (fibreDivisorSection hp c)) 1) := by
+theorem finrank_divisorStructure_fiber_eq_of_proper (c : B) :
+    finrank ℂ (moduleCohomology (divisorStructureModule (fiberDivisorSection hp b)) 1) =
+      finrank ℂ (moduleCohomology (divisorStructureModule (fiberDivisorSection hp c)) 1) := by
   have hs : Surjective p := fun y ↦ (hc y).nonempty
   let := hs.denseRange.preconnectedSpace hp.continuous
   rw [← (firstImageBaseChange hp b hpr hc d).finrank_eq,
@@ -45,7 +45,7 @@ theorem finrank_divisorStructure_fibre_eq_of_proper (c : B) :
 theorem card_firstImage_freeTuple {I : Type} [Fintype I] {D : Opens B} (hb : b ∈ D)
     {s : I → onOpen (holomorphicFirstDirectImage hp) D} (h : IsFreeTuple s) :
     Fintype.card I =
-      finrank ℂ (moduleCohomology (divisorStructureModule (fibreDivisorSection hp b)) 1) :=
-  (h.finrank_moduleFibre hb).symm.trans (firstImageBaseChange hp b hpr hc d).finrank_eq
+      finrank ℂ (moduleCohomology (divisorStructureModule (fiberDivisorSection hp b)) 1) :=
+  (h.finrank_moduleFiber hb).symm.trans (firstImageBaseChange hp b hpr hc d).finrank_eq
 
 end ComplexGeometry

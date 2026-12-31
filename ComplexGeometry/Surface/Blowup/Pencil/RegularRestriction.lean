@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Pencil.RestrictionBound
-public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibres
+public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
 
 /-!
-# A regular member tests the square at the centre
+# A regular member tests the square at the center
 -/
 
 @[expose] public noncomputable section
@@ -36,8 +36,8 @@ include D hu hp hk
 
 theorem finrank_square_le (hz : ∀ u : (H.power 2).sections, u.val a = 0) :
     finrank ℂ (H.power 2).sections ≤ finrank ℂ H.sections + 1 := by
-  obtain ⟨f,b,hd,hc,hg⟩ := (D.elliptic hu hp hk).exists_regularFibre
-  let T := regularFibreAtlas f D.holomorphic b hd
+  obtain ⟨f,b,hd,hc,hg⟩ := (D.elliptic hu hp hk).exists_regularFiber
+  let T := regularFiberAtlas f D.holomorphic b hd
   let := T.chartedSpace
   let := T.isManifold
   let := isConnected_iff_connectedSpace.mp hc
@@ -45,12 +45,12 @@ theorem finrank_square_le (hz : ∀ u : (H.power 2).sections, u.val a = 0) :
   let := isCompact_iff_compactSpace.mp hcl.isCompact
   let i : ↥(D.projection ⁻¹' {b}) → M := blowdown e a ∘ Subtype.val
   have hi := (contMDiff_blowdown e a).comp T.contMDiff_val
-  have hs : IsDefiningSection (fibreDivisorSection D.holomorphic b)
+  have hs : IsDefiningSection (fiberDivisorSection D.holomorphic b)
       (range (Subtype.val : ↥(D.projection ⁻¹' {b}) → PointBlowup e a)) := by
     rw [Subtype.range_val]
-    exact isDefiningSection_fibreDivisorSection D.holomorphic b hd
+    exact isDefiningSection_fiberDivisorSection D.holomorphic b hd
   have he : (H.pullback hi).degree = 1 := by
-    obtain ⟨v⟩ := D.fibreLineIso b
+    obtain ⟨v⟩ := D.fiberLineIso b
     have hm := intersectionNumber_eq_degreeOnCurve (finrank_eq_two e)
       (H.pullback (contMDiff_blowdown e a)) T.contMDiff_val
       hcl.isClosedEmbedding_subtypeVal.isEmbedding T.injective_mfderiv_val hs

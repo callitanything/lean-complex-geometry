@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlasPullback
-public import ComplexGeometry.Surface.Inoue.FibrewiseInoue
+public import ComplexGeometry.Surface.Inoue.FiberwiseInoue
 public import ComplexGeometry.Topology.Period.Cocycle.PeriodRange
 
 /-!

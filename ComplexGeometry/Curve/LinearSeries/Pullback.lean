@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.Curve.CurveDescent
 /-!
 # Sections of lines pulled back from a curve
 
-Fibrewise constancy is proved in one fixed frame around the image
+Fiberwise constancy is proved in one fixed frame around the image
 point. The descended section is then tested separately in each frame.
 -/
 
@@ -42,13 +42,13 @@ theorem bijective_pullbackOn_curve (U : Opens B) : Bijective (L.pullbackOn hp U)
     apply Subtype.ext
     funext y
     obtain ⟨x, hx⟩ := hs y.val
-    let z : fibreTube hp.continuous U := ⟨x, by change p x ∈ U; rw [hx]; exact y.property⟩
+    let z : fiberTube hp.continuous U := ⟨x, by change p x ∈ U; rw [hx]; exact y.property⟩
     have hz : tubeProjection hp.continuous U z = y := Subtype.ext hx
     have h := congrFun (congrArg Subtype.val hab) z
     simpa only [pullbackOn_apply, hz] using h
   · intro s
-    let f : M → ℂ := Function.extend (Subtype.val : fibreTube hp.continuous U → M) s.val (fun _ ↦ 0)
-    have hfs : f ∘ (Subtype.val : fibreTube hp.continuous U → M) = s.val := by
+    let f : M → ℂ := Function.extend (Subtype.val : fiberTube hp.continuous U → M) s.val (fun _ ↦ 0)
+    have hfs : f ∘ (Subtype.val : fiberTube hp.continuous U → M) = s.val := by
       funext z
       exact Subtype.val_injective.extend_apply s.val (fun _ ↦ 0) z
     have hf := (mem_sectionsOn_iff_coeff (L.pullback hp)).mp (hfs ▸ s.property)
@@ -56,7 +56,7 @@ theorem bijective_pullbackOn_curve (U : Opens B) : Bijective (L.pullbackOn hp U)
       intro x y hx hxy
       let i := L.indexAt (p x)
       have hi : p x ∈ L.domain i := L.mem_domain (p x)
-      have h := eq_of_same_fibre_curve e hp ho hpr hconn
+      have h := eq_of_same_fiber_curve e hp ho hpr hconn
         (U.isOpen.inter (L.domain i).isOpen) (hf i) (show p x ∈ (U : Set B) ∩ L.domain i from ⟨hx, hi⟩) hxy
       have hx' : (L.pullback hp).coeff f i x = f x := by
         exact (L.pullback hp).coeff_indexAt f x

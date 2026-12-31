@@ -6,7 +6,7 @@ public import ComplexGeometry.Divisor.Weight.WeightedOrder
 /-!
 # Transverse arcs after shrinking the covered open
 
-Use an arc near a centre carrying the required mark. Every other
+Use an arc near a center carrying the required mark. Every other
 marked equation stays nonzero at the origin of the chosen arc.
 -/
 

@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Numerical.Cycle
-public import ComplexGeometry.Surface.Intersection.Cycle.CycleFibre
+public import ComplexGeometry.Surface.Intersection.Cycle.CycleFiber
 
 /-!
-# Intersection multiplicities at the centre and at infinitely near points
+# Intersection multiplicities at the center and at infinitely near points
 -/
 
 @[expose] public noncomputable section
@@ -35,7 +35,7 @@ theorem localIntersection_eq_sum_strict_total :
       ∑ᶠ p ∈ blowdown e a ⁻¹' {a},
         (localIntersection (strictTransform e a s ha) (totalTransform e a t) p : ℤ) := by
   have he := DFunLike.congr_fun (mapDomain_intersectionCycle_strict_total e a ha hs hf) a
-  rw [mapDomain_eq_sum_fibre,intersectionCycle_apply] at he
+  rw [mapDomain_eq_sum_fiber,intersectionCycle_apply] at he
   exact he.symm
 
 /-- The two strict transforms account for the excess over the product of multiplicities. -/
@@ -45,7 +45,7 @@ theorem localIntersection_eq_mul_add_sum :
       ∑ᶠ p ∈ blowdown e a ⁻¹' {a},
         (localIntersection (strictTransform e a s ha) (strictTransform e a t hb) p : ℤ) := by
   have he := DFunLike.congr_fun (intersectionCycle_strict_strict e a ha hb hs hf) a
-  rw [add_apply,Finsupp.single_eq_same,mapDomain_eq_sum_fibre,intersectionCycle_apply,add_comm] at he
+  rw [add_apply,Finsupp.single_eq_same,mapDomain_eq_sum_fiber,intersectionCycle_apply,add_comm] at he
   exact he
 
 include e ha hb in

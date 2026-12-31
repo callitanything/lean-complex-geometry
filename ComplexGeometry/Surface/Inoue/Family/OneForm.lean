@@ -7,8 +7,8 @@ public import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRhamMap
 /-!
 # The logarithmic one-form of a family of Inoue surfaces
 
-Use the actual level sets with their regular fibre atlas. The logarithmic
-form is not exact on any of the selected fibres.
+Use the actual level sets with their regular fiber atlas. The logarithmic
+form is not exact on any of the selected fibers.
 -/
 
 @[expose] public noncomputable section
@@ -24,33 +24,33 @@ variable {E F M B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ F] [FiniteDimensional ℂ E]
   [IsManifold 𝓘(ℂ,E) ∞ M] [IsManifold 𝓘(ℂ) ∞ B] {π : M → B}
   {e : E ≃ₗ[ℂ] F × ℂ} {hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ π}
-  {V : Opens B} (h : HasInoueFibresOn e hp V)
+  {V : Opens B} (h : HasInoueFibersOn e hp V)
 
-namespace HasInoueFibresOn
+namespace HasInoueFibersOn
 
 include h
 
-theorem exists_upperAtlas_logForm [PathConnectedSpace (fibreTube hp.continuous V)] :
-    ∃ W : UpperAtlas 𝓘(ℂ,E) (fibreTube hp.continuous V), W.logForm.Closed ∧
-      ∀ b : V, letI := (regularFibreAtlas e hp b.val (h.regular _ b.property)).chartedSpace
-        (W.logForm.pullback F (fibreToTube hp b)).Closed ∧
-        ¬ (W.logForm.pullback F (fibreToTube hp b)).Exact := by
+theorem exists_upperAtlas_logForm [PathConnectedSpace (fiberTube hp.continuous V)] :
+    ∃ W : UpperAtlas 𝓘(ℂ,E) (fiberTube hp.continuous V), W.logForm.Closed ∧
+      ∀ b : V, letI := (regularFiberAtlas e hp b.val (h.regular _ b.property)).chartedSpace
+        (W.logForm.pullback F (fiberToTube hp b)).Closed ∧
+        ¬ (W.logForm.pullback F (fiberToTube hp b)).Exact := by
   obtain ⟨W,hW⟩ := h.exists_upperAtlas_positive
   refine ⟨W,W.closed_logForm,fun b ↦ ?_⟩
-  let A := regularFibreAtlas e hp b.val (h.regular _ b.property)
+  let A := regularFiberAtlas e hp b.val (h.regular _ b.property)
   let := A.chartedSpace
   let := A.isManifold
   let := isManifold_real F (π ⁻¹' {b.val})
-  let := isManifold_real E (fibreTube hp.continuous V)
+  let := isManifold_real E (fiberTube hp.continuous V)
   let := ChartedSpace.locallyPathConnectedSpace F (π ⁻¹' {b.val})
   let := (h.inoue _ b.property).surface.connected
   let : PathConnectedSpace (π ⁻¹' {b.val}) := PathConnectedSpace.of_locallyPathConnectedSpace
-  have hi := contMDiff_real (contMDiff_fibreToTube hp b A.contMDiff_val)
+  have hi := contMDiff_real (contMDiff_fiberToTube hp b A.contMDiff_val)
   refine ⟨W.closed_logForm.pullback hi,fun he ↦ ?_⟩
   have hz := (W.isPeriod_logForm.pullback hi).unique he.isPeriod_zero
   obtain ⟨a,ha⟩ := hW b
   exact ha.ne' (DFunLike.congr_fun hz a)
 
-end HasInoueFibresOn
+end HasInoueFibersOn
 
 end ComplexGeometry

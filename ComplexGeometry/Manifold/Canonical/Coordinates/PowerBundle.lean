@@ -45,7 +45,7 @@ instance powerBundleCore_isContMDiff :
       (contMDiffOn_const (c := ContinuousLinearMap.id ℂ ℂ))
 
 /-- In the preferred trivialization at each point, the stored value is precisely the
-value of the section of the glued bundle in that fibre. -/
+value of the section of the glued bundle in that fiber. -/
 def powerSectionsEquiv :
     canonicalPower E M m ≃ₗ[ℂ]
       ContMDiffSection 𝓘(ℂ, E) ℂ ∞ (powerBundleCore E M m).Fiber where

@@ -2,8 +2,8 @@ module
 
 public import ComplexGeometry.LineBundle.Root.Action
 public import ComplexGeometry.LineBundle.Root.Local
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
-public import ComplexGeometry.Topology.FibreBundle.Transport.Monodromy
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+public import ComplexGeometry.Topology.FiberBundle.Transport.Monodromy
 
 /-!
 # Finite covering of roots with its full group action
@@ -23,13 +23,13 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space M]
 
 theorem isCoveringMap_base : IsCoveringMap (base (s := s) (hn := hn) (hs := hs)) := by
-  exact isCoveringMap_of_constant_card isLocalHomeomorph_base hn card_fibre
+  exact isCoveringMap_of_constant_card isLocalHomeomorph_base hn card_fiber
 
 theorem isProperMap_base : IsProperMap (base (s := s) (hn := hn) (hs := hs)) := by
-  exact isProperMap_of_constant_card isLocalHomeomorph_base hn card_fibre
+  exact isProperMap_of_constant_card isLocalHomeomorph_base hn card_fiber
 
 instance instCompactSpace [CompactSpace M] : CompactSpace (L.Root s hn hs) := by
-  exact compactSpace_of_constant_card isLocalHomeomorph_base hn card_fibre
+  exact compactSpace_of_constant_card isLocalHomeomorph_base hn card_fiber
 
 theorem isQuotientCoveringMap_base :
     IsQuotientCoveringMap (base (s := s) (hn := hn) (hs := hs)) (rootsOfUnity n ℂ) := by

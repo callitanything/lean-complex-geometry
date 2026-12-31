@@ -26,7 +26,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hn : ∃ y, f y ≠ a)
 
 include hf hn in
-theorem dense_off_centre : Dense {y | f y ≠ a} := by
+theorem dense_off_center : Dense {y | f y ≠ a} := by
   have hs : IsAnalyticSubset E ({a} : Set X) :=
     isAnalyticSubset_of_closed_discrete isClosed_singleton (finite_singleton _).isDiscrete
   apply (hs.preimage hf).dense_compl
@@ -36,10 +36,10 @@ theorem dense_off_centre : Dense {y | f y ≠ a} := by
 include hf hn in
 theorem existsUnique_curveLift :
     ∃! g : B → PointBlowup e a, ContMDiff 𝓘(ℂ) 𝓘(ℂ,E) ∞ g ∧ blowdown e a ∘ g = f :=
-  existsUnique_lift_of_germs e a (dense_off_centre a hf hn)
+  existsUnique_lift_of_germs e a (dense_off_center a hf hn)
     fun b ↦ exists_lift_germ e a (hf b)
 
-/-- The unique lift of a curve with image not contained in the centre. -/
+/-- The unique lift of a curve with image not contained in the center. -/
 def curveLift : B → PointBlowup e a :=
   (existsUnique_curveLift e a hf hn).choose
 
@@ -74,7 +74,7 @@ theorem strictTransformSet_range :
   apply Subset.antisymm (closure_mono (image_subset_range _ _))
   apply closure_minimal _ isClosed_closure
   have he := image_closure_subset_closure_image (s := V) (contMDiff_curveLift e a hf hn).continuous
-  rwa [show closure V = univ from (dense_off_centre a hf hn).closure_eq,image_univ] at he
+  rwa [show closure V = univ from (dense_off_center a hf hn).closure_eq,image_univ] at he
 
 theorem range_curveLift [CompactSpace B] :
     range (curveLift e a hf hn) = strictTransformSet e a (range f) := by

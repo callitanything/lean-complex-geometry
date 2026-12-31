@@ -40,7 +40,7 @@ theorem eventually_joinedIn_zero_set (ha : AnalyticAt ℂ f x) (hx : f x = 0)
   rw [map_zero]
   exact (h t ht i).mpr (by simp [G,he])
 
-/-- A path-component neighbourhood criterion stated in the ambient
+/-- A path-component neighborhood criterion stated in the ambient
 topology, so that it can be applied in charts. -/
 theorem locallyPathConnectedSpace_of_eventually_joinedIn
     {X : Type*} [TopologicalSpace X] {S : Set X}

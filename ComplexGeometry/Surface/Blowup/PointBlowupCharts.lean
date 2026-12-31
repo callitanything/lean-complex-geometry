@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Blowup.PointBlowupMaps
 
 /-!
-# The two coordinate neighbourhoods of the exceptional curve
+# The two coordinate neighborhoods of the exceptional curve
 -/
 
 @[expose] public noncomputable section
@@ -27,11 +27,11 @@ theorem isOpen_coordSource : IsOpen (coordSource e a c) :=
     (Or.inr ⟨_,(angle c).open_source,rfl⟩)
 
 theorem isOpen_coordTarget : IsOpen (coordTarget e a c) :=
-  (centredChart e a).open_target.preimage (contDiff_model c).continuous
+  (centeredChart e a).open_target.preimage (contDiff_model c).continuous
 
 theorem continuousAt_coordMap {p : PointBlowup e a} (hp : p ∈ coordSource e a c) :
     ContinuousAt (coordMap e a c) p := by
-  have hb := ((centredChart e a).continuousAt hp.1).comp
+  have hb := ((centeredChart e a).continuousAt hp.1).comp
     (continuous_blowdown e a).continuousAt
   have hd := ((angle c).continuousAt hp.2).comp
     (PointReplacement.continuousAt_direction (p := p) hp.1)
@@ -39,8 +39,8 @@ theorem continuousAt_coordMap {p : PointBlowup e a} (hp : p ∈ coordSource e a 
 
 theorem continuousAt_coordInv {z : ℂ × ℂ} (hz : z ∈ coordTarget e a c) :
     ContinuousAt (coordInv e a c) z := by
-  apply PointReplacement.continuousAt_of_base (centredChart e a).open_source
-  · exact (((centredChart e a).symm.continuousAt hz).comp
+  apply PointReplacement.continuousAt_of_base (centeredChart e a).open_source
+  · exact (((centeredChart e a).symm.continuousAt hz).comp
       (contDiff_model c).continuous.continuousAt).congr
       (Eventually.of_forall fun w ↦ (base_coordInv e a c w).symm)
   · intro _
@@ -64,12 +64,12 @@ def coord : OpenPartialHomeomorph (PointBlowup e a) (ℂ × ℂ) where
   continuousOn_invFun := fun _ h ↦ (continuousAt_coordInv e a c h).continuousWithinAt
 
 theorem base_coord_symm (z : ℂ × ℂ) :
-    ((coord e a c).symm z).base = (centredChart e a).symm (model c z) :=
+    ((coord e a c).symm z).base = (centeredChart e a).symm (model c z) :=
   base_coordInv e a c z
 
-theorem coord_symm_eq_centre {z : ℂ × ℂ} (hz : z ∈ (coord e a c).target) :
+theorem coord_symm_eq_center {z : ℂ × ℂ} (hz : z ∈ (coord e a c).target) :
     ((coord e a c).symm z).base = a ↔ z.1 = 0 := by
-  rw [base_coord_symm, centredChart_symm_eq e a hz, model_eq_zero]
+  rw [base_coord_symm, centeredChart_symm_eq e a hz, model_eq_zero]
 
 end PointBlowup
 

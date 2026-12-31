@@ -4,10 +4,10 @@ public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFrameRatio
 public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
 
 /-!
-# Pullback of an effective divisor with one regular point per marked fibre
+# Pullback of an effective divisor with one regular point per marked fiber
 
 Here the ratios and their proportionality follow from the divisor.
-The map needs no regularity condition away from the marked fibres
+The map needs no regularity condition away from the marked fibers
 apart from holomorphicity.
 -/
 
@@ -36,8 +36,8 @@ variable [T1Space B] (D : Function.locallyFinsupp B ℤ) (hD : 0 ≤ D)
 
 include e hreg
 
-theorem hasProportionalFibreAt_pullback (b : B) :
-    HasProportionalFibreAt hp ((line D).pullbackSections hp (canonicalSection D hD)) b
+theorem hasProportionalFiberAt_pullback (b : B) :
+    HasProportionalFiberAt hp ((line D).pullbackSections hp (canonicalSection D hD)) b
       (D b : ℚ) := by
   by_cases hb : D b = 0
   · left
@@ -50,17 +50,17 @@ theorem hasProportionalFibreAt_pullback (b : B) :
     have hchart : (U : Set B) ⊆ (chartAt ℂ b).source := fun _ hz ↦ hz.1
     obtain ⟨t, ht, htval⟩ := exists_singleParameter_on hbU hchart
     obtain ⟨w, hw, he⟩ := exists_pullback_frame hp D hD (U := U) le_rfl htval
-    have hh := hasProportionalFibreAt_of_frame_power e hp hbU hchart hx hdx htval hw
+    have hh := hasProportionalFiberAt_of_frame_power e hp hbU hchart hx hdx htval hw
       (D b).toNat he
     have hd : ((D b).toNat : ℤ) = D b := Int.toNat_of_nonneg (hD b)
     have hdq : ((D b).toNat : ℚ) = (D b : ℚ) := by exact_mod_cast hd
     rw [← hdq]
     exact hh
 
-theorem hasFibreRatioAt_pullback (b : B) :
-    HasFibreRatioAt hp ((line D).pullbackSections hp (canonicalSection D hD)) b
+theorem hasFiberRatioAt_pullback (b : B) :
+    HasFiberRatioAt hp ((line D).pullbackSections hp (canonicalSection D hD)) b
       (D b : ℚ) := by
-  exact (hasProportionalFibreAt_pullback e hp D hD hreg b).hasFibreRatioAt
+  exact (hasProportionalFiberAt_pullback e hp D hD hreg b).hasFiberRatioAt
 
 end CurveDivisor
 

@@ -21,12 +21,12 @@ variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
   (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
   (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
-    localMultiplicity q i.val = fibreMultiplicity f.holomorphic f.surjective b)
+    localMultiplicity q i.val = fiberMultiplicity f.holomorphic f.surjective b)
   (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
   (hVII : IsClassVII E X) (ha : algebraicDimension E X = 1) (hb : bettiNumber X 2 = 0)
 
 include f hq hqclosed hqsurj hf hmatch hsm hVII ha hb in
-/-- A matched smooth-fibre lift yields a punctured covering of the original surface. -/
+/-- A matched smooth-fiber lift yields a punctured covering of the original surface. -/
 theorem hasPuncturedCover_of_matchedLift :
     letI : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
     HasPuncturedCover E X := by
@@ -42,12 +42,12 @@ theorem hasPuncturedCover_of_matchedLift :
   have ha' : algebraicDimension E X ≤ 1 := ha.le
   let F := matchedLift_isEllipticFibration f ha' hq hqclosed hqsurj hf hmatch hsm
   have hclass := matchedLift_classVII f hq hqclosed hqsurj hf hmatch hsm hVII ha hb
-  have hempty := matchedLift_multipleFibreValues_eq_empty f ha' hq hqclosed hqsurj hf hmatch hsm
-  have hlen : (multipleFibreList F.holomorphic F.surjective).length ≤ 2 := by
-    have hnil : multipleFibreList F.holomorphic F.surjective = [] := by
+  have hempty := matchedLift_multipleFiberValues_eq_empty f ha' hq hqclosed hqsurj hf hmatch hsm
+  have hlen : (multipleFiberList F.holomorphic F.surjective).length ≤ 2 := by
+    have hnil : multipleFiberList F.holomorphic F.surjective = [] := by
       apply List.eq_nil_iff_forall_not_mem.mpr
       intro n hn
-      obtain ⟨d,hd,_⟩ := (mem_multipleFibreList F.holomorphic F.surjective n).mp hn
+      obtain ⟨d,hd,_⟩ := (mem_multipleFiberList F.holomorphic F.surjective n).mp hn
       rw [hempty] at hd
       exact hd
     simp [hnil]

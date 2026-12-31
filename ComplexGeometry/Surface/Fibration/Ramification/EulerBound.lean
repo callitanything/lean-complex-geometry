@@ -28,14 +28,14 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hK : (canonicalLine E X).IsNefOnCurves d)
 
 include hs hK in
-/-- The bound uses the arithmetic genus of any one full fibre.
+/-- The bound uses the arithmetic genus of any one full fiber.
 For the equality criterion its genus must differ from one. -/
 theorem eulerChar_fibration_lower_bound (b : B) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fibreDivisorSection hp b) - 2) ≤
+    (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fiberDivisorSection hp b) - 2) ≤
       eulerChar X ∧
-    ((∀ c, IsConnected (p ⁻¹' {c})) → arithmeticGenus (fibreDivisorSection hp b) ≠ 1 →
-      (eulerChar X = (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fibreDivisorSection hp b) - 2) ↔
+    ((∀ c, IsConnected (p ⁻¹' {c})) → arithmeticGenus (fiberDivisorSection hp b) ≠ 1 →
+      (eulerChar X = (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fiberDivisorSection hp b) - 2) ↔
         ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))) := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
   obtain ⟨ι,L,V,hv,hf,ht,he⟩ := exists_relativeTangent_euler_test hp hs d hK b

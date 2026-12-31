@@ -16,15 +16,15 @@ open scoped Manifold ContDiff Topology
 
 namespace ComplexGeometry.CoverBranches
 
-open LineCocycle LineCocycle.FibrePatch RealUpperAffine
+open LineCocycle LineCocycle.FiberPatch RealUpperAffine
 
 variable {T M B E F G ι : Type*} [TopologicalSpace T] [TopologicalSpace M]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E M]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace B] [ChartedSpace ℂ B] [Group G] [MulAction G T]
   {p : T → M} {π : M → B} {b : B} {t : ℂ} {D : CoverBranches p G}
-  {ρ : G →* RealUpperAffine} {Q : ι → LineCocycle.FibrePatch F π b (D.line E ρ)}
-  {A : ∀ b, EmbeddedAtlas F E (π ⁻¹' {b})} (H : IsInoueFibreCover p A)
+  {ρ : G →* RealUpperAffine} {Q : ι → LineCocycle.FiberPatch F π b (D.line E ρ)}
+  {A : ∀ b, EmbeddedAtlas F E (π ⁻¹' {b})} (H : IsInoueFiberCover p A)
   {w : T → ℂ} {x : M}
 
 include H in
@@ -77,7 +77,7 @@ theorem contMDiffAt_inoue_branch (hr : HasExpansion ρ)
   change w (D.lift j y) = (ρ (D.change k j x)).act (w (D.lift k y))
   rw [← D.change_smul hyk hyj,hs.equivariant _ hz,hy]
 
-/-- On a neighbourhood of any fibre, one action and one function on the
+/-- On a neighborhood of any fiber, one action and one function on the
 cover suffice. The function is holomorphic in every local branch. -/
 theorem exists_inoue_coordinate (D : CoverBranches p G) (b : B) :
     ∃ (V : Opens B) (ρ : G →* RealUpperAffine) (w : T → ℂ), b ∈ V ∧ IsInoueAction ρ ∧

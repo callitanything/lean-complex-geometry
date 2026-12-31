@@ -32,12 +32,12 @@ namespace LocalResiduePairing
 variable (a : LocalResiduePairing hp hpr e φ ρ)
 
 /-- Lift a section of the first image on a prescribed ambient open and
-compute the trace of the lift throughout a neighbourhood. -/
+compute the trace of the lift throughout a neighborhood. -/
 theorem exists_lift {T : Opens B} {b : B} (hb : b ∈ up a.U a.W)
     (ht : b ∈ T) (r : R.sectionsOn T) :
     let q := contMDiff_tubeProjection hp a.U
     let g := isProperMap_tubeProjection hp.continuous hpr a.U
-    let η := canonicalOpenEquiv E (fibreTube hp.continuous a.U) (directApp hp φ.hom a.U a.s)
+    let η := canonicalOpenEquiv E (fiberTube hp.continuous a.U) (directApp hp φ.hom a.U a.s)
     ∃ (V : Opens a.U) (i : up a.U V ≤ T) (j : V ≤ a.W), b ∈ up a.U V ∧
       ∃ t : Sec (a.horizontal.parts q e) V,
         action (a.horizontal.boundary q e) V t =

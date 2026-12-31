@@ -38,18 +38,18 @@ open StructureResolution
 representative hold for the same principal part. -/
 theorem exists_common_lift {T : Opens B} {b : B} (hb : b ∈ up a.U a.W)
     (ht : b ∈ T) (r : R.sectionsOn T)
-    (w : Sec (quotient E X) (fibreTube hp.continuous T))
+    (w : Sec (quotient E X) (fiberTube hp.continuous T))
     (hw : action (StructureResolution.boundary hp) T w = action ρ.hom T r) :
     let q := contMDiff_tubeProjection hp a.U
     let g := isProperMap_tubeProjection hp.continuous hpr a.U
-    let η := canonicalOpenEquiv E (fibreTube hp.continuous a.U) (directApp hp φ.hom a.U a.s)
+    let η := canonicalOpenEquiv E (fiberTube hp.continuous a.U) (directApp hp φ.hom a.U a.s)
     letI := a.horizontal.smooth.embeddedAtlas.chartedSpace
     let jD := a.horizontal.smooth.embeddedAtlas.contMDiff_val
     ∃ (V : Opens a.U) (i : up a.U V ≤ T) (j : V ≤ a.W), b ∈ up a.U V ∧
       ∃ t : Sec (a.horizontal.parts q e) V,
         IsLift (principalPartsInclusion (a.horizontal.smooth.canonicalSection e))
           ((a.horizontal.smooth.line e).pullbackUnit jD)
-          (V := fibreTube q.continuous V) t (sectionFamily (quotient E X) w) ∧
+          (V := fiberTube q.continuous V) t (sectionFamily (quotient E X) w) ∧
         ∀ x : V, (show (canonicalLine ℂ a.U).sectionsOn V from
           action (a.horizontal.trace q e g η) V t).val x =
             a.u.val (upEquiv ℂ a.U a.W (Opens.inclusion j x)) * a.s.val x.val *

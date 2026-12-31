@@ -76,7 +76,7 @@ theorem straighten_smul (g : P.FamilyGroup) (z : InouePlane × ℂ) :
   change (g • (z.1, z.2)).1.val.2 + _ = _
   rw [h]
   change ((P.reference g).val • z.1).val.2 + _ + _ = _
-  simp only [move, val_smul, affine, AffineFibreMap.apply, P.rotation_eq_one]
+  simp only [move, val_smul, affine, AffineFiberMap.apply, P.rotation_eq_one]
   ring
 
 abbrev Total := MulAction.orbitRel.Quotient P.FamilyGroup (InouePlane × ℂ)

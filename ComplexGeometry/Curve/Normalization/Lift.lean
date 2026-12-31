@@ -34,7 +34,7 @@ theorem contMDiffAt_lift_of_smooth {g : A → B} (hg : i ∘ g = f)
     (ha : IsHolomorphicSliceAt ℂ ℂ E S (f a)) : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ g a := by
   subst f
   have hc : ContinuousAt g a :=
-    tendsto_of_unique_fibre h.proper.isClosedMap (hf a).continuousAt.tendsto (h.unique _ ha)
+    tendsto_of_unique_fiber h.proper.isClosedMap (hf a).continuousAt.tendsto (h.unique _ ha)
   obtain ⟨r,_,hr,he⟩ := exists_local_leftInverse_of_injective_mfderiv h.holomorphic (h.immersion _ ha)
   apply (hr.comp a (hf a)).congr_of_eventuallyEq
   filter_upwards [hc.eventually he] with z hz
@@ -48,7 +48,7 @@ theorem existsUnique_lift (hs : ∀ a, f a ∈ S)
   choose u hu using fun z ↦ h.exists_point (hs z)
   have hu' : i ∘ u = f := funext hu
   have hl (c : A) : ∃ b, i b = f c ∧ Tendsto u (𝓝[≠] c) (𝓝 b) := by
-    apply exists_punctured_limit_of_finite_fibre h.proper (h.finite _)
+    apply exists_punctured_limit_of_finite_fiber h.proper (h.finite _)
     · filter_upwards [hr c] with z hz
       exact (h.contMDiffAt_lift_of_smooth hf hu' hz).continuousAt
     · rw [hu']

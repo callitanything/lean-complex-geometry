@@ -19,7 +19,7 @@ variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
   (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
   (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
-    localMultiplicity q i.val = fibreMultiplicity f.holomorphic f.surjective b)
+    localMultiplicity q i.val = fiberMultiplicity f.holomorphic f.surjective b)
   (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
   (hVII : IsClassVII E X) (ha : algebraicDimension E X = 1) (hb : bettiNumber X 2 = 0)
 

@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
 
 /-!
-# Representatives of integral classes over a neighbourhood of a given fibre
+# Representatives of integral classes over a neighborhood of a given fiber
 -/
 
 public section
@@ -26,7 +26,7 @@ variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
 attribute [local instance] push_leftExact push_additive enough has_ext
 
 include hp in
-theorem exists_integralFirstValue (b : U) (x : fibreCohomology p b.val ℤ) :
+theorem exists_integralFirstValue (b : U) (x : fiberCohomology p b.val ℤ) :
     ∃ (V : Opens B) (_ : V ≤ U) (hb : b.val ∈ V) (t : integralFirstSections p V),
       integralFirstValue p hp b.val hb t = x := by
   let J := injectiveResolution (GX (TopCat.of X) ℤ)

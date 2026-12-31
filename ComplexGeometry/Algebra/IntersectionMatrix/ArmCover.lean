@@ -114,7 +114,7 @@ theorem DescendingArm.rooted_edge_of_adj {root : V} (A : DescendingArm G w root)
 
 /-- Every edge leaving a non-root point of an arm stays on that arm or
 returns to its root. -/
-theorem DescendingArm.neighbour_mem_or_root {root : V} (A : DescendingArm G w root)
+theorem DescendingArm.neighbor_mem_or_root {root : V} (A : DescendingArm G w root)
     {t u : V} (ht : t ∈ A.path.support) (htu : G.Adj t u) :
     u = root ∨ u ∈ A.path.support := by
   let p := SimpleGraph.Walk.cons A.root_adj A.path
@@ -154,13 +154,13 @@ theorem three_arms_cover (hc : G.Connected) {root : V}
       · exact .inr (.inl A.path.start_mem_support)
       · exact .inr (.inr (.inl B.path.start_mem_support))
       · exact .inr (.inr (.inr C.path.start_mem_support))
-    · rcases DescendingArm.neighbour_mem_or_root G w A h hedge with h | h
+    · rcases DescendingArm.neighbor_mem_or_root G w A h hedge with h | h
       · exact .inl h
       · exact .inr (.inl h)
-    · rcases DescendingArm.neighbour_mem_or_root G w B h hedge with h | h
+    · rcases DescendingArm.neighbor_mem_or_root G w B h hedge with h | h
       · exact .inl h
       · exact .inr (.inr (.inl h))
-    · rcases DescendingArm.neighbour_mem_or_root G w C h hedge with h | h
+    · rcases DescendingArm.neighbor_mem_or_root G w C h hedge with h | h
       · exact .inl h
       · exact .inr (.inr (.inr h))
 
@@ -170,13 +170,13 @@ theorem arms_no_cross_edge {root : V} (A B : DescendingArm G w root)
     (hne : A.start ≠ B.start) {x y : V}
     (hx : x ∈ A.path.support) (hy : y ∈ B.path.support) : ¬G.Adj x y := by
   intro h
-  rcases DescendingArm.neighbour_mem_or_root G w A hx h with he | hyA
+  rcases DescendingArm.neighbor_mem_or_root G w A hx h with he | hyA
   · subst y
     exact (Nat.lt_irrefl _) (B.root_greater root hy)
   · exact List.disjoint_left.mp (arms_disjoint G w hbal A B hne) hyA hy
 
 include hbal in
-/-- Three descending neighbours of a degree-three root determine a covering
+/-- Three descending neighbors of a degree-three root determine a covering
 by three disjoint arms with no edges between them. -/
 theorem three_arms_cover_and_separate (hconn : G.Connected) {root a b c : V}
     (hdeg : G.degree root = 3) (ha : G.Adj root a) (hb : G.Adj root b)
@@ -204,7 +204,7 @@ theorem three_arms_cover_and_separate (hconn : G.Connected) {root a b c : V}
     exact arms_no_cross_edge G w hbal B C hBC' hx hy
 
 include hbal in
-/-- A degree-three root whose neighbours are all lighter is covered by three
+/-- A degree-three root whose neighbors are all lighter is covered by three
 pairwise disjoint descending arms without cross edges. -/
 theorem three_strict_arms_cover (hconn : G.Connected) (root : V)
     (hdeg : G.degree root = 3) (hstrict : ∀ t, G.Adj root t → w t < w root) :
@@ -247,7 +247,7 @@ theorem descending_walk_initial_weight_recurrence {a v z : V} (p : G.Walk v z)
     intro he
     rw [he] at hheavy
     omega
-  exact two_neighbours_of_heavier_balance G w hbal ha hadj hne hheavy
+  exact two_neighbors_of_heavier_balance G w hbal ha hadj hne hheavy
 
 
 end ComplexGeometry.IntersectionMatrix

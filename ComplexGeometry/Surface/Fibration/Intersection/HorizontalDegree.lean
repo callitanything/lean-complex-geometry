@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Normalization.Genus
 public import ComplexGeometry.Curve.Degree.NonpositiveDegree
 
 /-!
-# The fibre intersects every horizontal component positively
+# The fiber intersects every horizontal component positively
 -/
 
 @[expose] public noncomputable section

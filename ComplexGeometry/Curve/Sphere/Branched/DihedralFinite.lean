@@ -31,7 +31,7 @@ theorem dihedralSphereMap_surjective (n : ℕ) (hn : 0 < n) :
   simpa only [dihedralFiniteMap, TauCeti.RiemannSurface.FiniteHolomorphicMap.coe_ofMDifferentiable] using
     (dihedralFiniteMap n hn).surjective
 
-/-- Every fibre of a positive-exponent dihedral map is finite. -/
+/-- Every fiber of a positive-exponent dihedral map is finite. -/
 theorem dihedralSphereMap_finite_fiber (n : ℕ) (hn : 0 < n) (y : RiemannSphere) :
     (dihedralSphereMap n ⁻¹' {y}).Finite := by
   simpa only [dihedralFiniteMap, TauCeti.RiemannSurface.FiniteHolomorphicMap.coe_ofMDifferentiable] using

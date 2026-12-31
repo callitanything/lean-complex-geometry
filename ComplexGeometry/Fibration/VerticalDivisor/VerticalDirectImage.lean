@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.Tube.Section.VerticalTubeMap
 public import ComplexGeometry.LineBundle.Projection.PushforwardComparison
 public import ComplexGeometry.Fibration.DirectImage.CurveDirectImage
-public import ComplexGeometry.Fibration.VerticalDivisor.WholeFibreOrder
+public import ComplexGeometry.Fibration.VerticalDivisor.WholeFiberOrder
 
 /-!
 # Direct image of a vertical divisor
@@ -55,9 +55,9 @@ def verticalDirectImageIso :
     )
 
 theorem verticalDirectImageIso_hom_app (U : Opens B) (f : (CurveDivisor.line D).sectionsOn U) :
-    (show L.sectionsOn (fibreTube hp.continuous U) from
+    (show L.sectionsOn (fiberTube hp.continuous U) from
       (verticalDirectImageIso e hp ho hs hpr hconn hD h).hom.val.app (op U) f) =
-      (verticalMap hp ho hD h).mapOn (fibreTube hp.continuous U)
+      (verticalMap hp ho hD h).mapOn (fiberTube hp.continuous U)
         ((CurveDivisor.line D).pullbackOn hp U f) := by
   change ((verticalMap hp ho hD h).pushforwardIso hp _).hom.val.app (op U)
     (((CurveDivisor.line D).curvePullbackDirectImageIso e hp ho hs hpr hconn).hom.val.app (op U) f) = _
@@ -65,10 +65,10 @@ theorem verticalDirectImageIso_hom_app (U : Opens B) (f : (CurveDivisor.line D).
   exact Hom.pushforwardIso_hom_app hp (verticalMap hp ho hD h) _ U _
 
 theorem verticalDirectImageIso_hom_canonicalSection (U : Opens B) :
-    (show L.sectionsOn (fibreTube hp.continuous U) from
+    (show L.sectionsOn (fiberTube hp.continuous U) from
       (verticalDirectImageIso e hp ho hs hpr hconn hD h).hom.val.app (op U)
         ((CurveDivisor.line D).toOpen U (CurveDivisor.canonicalSection D hD))) =
-      L.toOpen (fibreTube hp.continuous U) u := by
+      L.toOpen (fiberTube hp.continuous U) u := by
   rw [verticalDirectImageIso_hom_app]
   apply Subtype.ext
   funext x

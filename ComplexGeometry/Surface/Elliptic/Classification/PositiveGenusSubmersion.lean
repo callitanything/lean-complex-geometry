@@ -26,14 +26,14 @@ include f hm hg
 theorem genus_one_and_submersion_of_ne_one (hk : kodairaDimension E X ≠ 1) :
     curveGenus B = 1 ∧ ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) := by
   obtain ⟨h₁,h₂,h₃⟩ := f.base_properties
-  obtain ⟨e,c,hd,hc,hg'⟩ := f.exists_regularFibre
+  obtain ⟨e,c,hd,hc,hg'⟩ := f.exists_regularFiber
   have he := f.structureEulerChar_nonneg hm
   rw [Ne,kodairaDimension_eq_one_iff_elliptic_of_pos_genus f.holomorphic e c hd hc hg'
     hm f.surjective hg he,not_or,not_or] at hk
   obtain ⟨hgb,hχ,hno⟩ := hk
   refine ⟨by omega,f.submersion_of_euler_eq_zero hm (by omega) (fun b ↦ ?_)⟩
-  have h := fibreMultiplicity_pos f.holomorphic f.surjective b
-  have hn : ¬ 1 < fibreMultiplicity f.holomorphic f.surjective b := fun h' ↦ hno ⟨b,h'⟩
+  have h := fiberMultiplicity_pos f.holomorphic f.surjective b
+  have hn : ¬ 1 < fiberMultiplicity f.holomorphic f.surjective b := fun h' ↦ hno ⟨b,h'⟩
   omega
 
 theorem hasEllipticBundle_of_ne_one (hk : kodairaDimension E X ≠ 1) :

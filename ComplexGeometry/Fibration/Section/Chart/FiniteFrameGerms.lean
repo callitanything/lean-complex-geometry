@@ -2,10 +2,10 @@ module
 
 public import ComplexGeometry.LineBundle.Section.Restriction
 public import ComplexGeometry.Manifold.Germ.AnalyticChart
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
-# Simultaneous coefficient germs along a finite fibre
+# Simultaneous coefficient germs along a finite fiber
 -/
 
 @[expose] public noncomputable section
@@ -22,7 +22,7 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [Topologica
 
 /-- Give one arbitrary scalar germ in a prescribed frame at each
 point of a finite set. The resulting function need only have the
-specified behaviour near that set. -/
+specified behavior near that set. -/
 theorem exists_coeff_germs [T2Space M] {Z : Set M} (h : Z.Finite)
     (g : Z → M → ℂ) :
     ∃ f : M → ℂ, ∀ i : Z, L.coeff f (L.indexAt i.val) =ᶠ[𝓝 i.val] g i := by
@@ -58,16 +58,16 @@ theorem isOpen_regular_coeff (f : M → ℂ) :
 
 variable {B : Type*} [TopologicalSpace B] {q : M → B} {b : B}
 
-/-- A closed projection permits a common base neighbourhood even
+/-- A closed projection permits a common base neighborhood even
 without local compactness of the base. -/
-theorem exists_sectionsOn_of_regular_along_fibre (hq : Continuous q) (hc : IsClosedMap q)
+theorem exists_sectionsOn_of_regular_along_fiber (hq : Continuous q) (hc : IsClosedMap q)
     (f : M → ℂ) (hr : ∀ x, q x = b → ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞
       (L.coeff f (L.indexAt x)) x) :
-    ∃ U : Opens B, b ∈ U ∧ f ∘ Subtype.val ∈ L.sectionsOn (fibreTube hq U) := by
+    ∃ U : Opens B, b ∈ U ∧ f ∘ Subtype.val ∈ L.sectionsOn (fiberTube hq U) := by
   let V := {x | ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ (L.coeff f (L.indexAt x)) x}
   let U : Opens B := ⟨(q '' Vᶜ)ᶜ,(hc _ (L.isOpen_regular_coeff f).isClosed_compl).isOpen_compl⟩
   refine ⟨U,fun ⟨x,hx,he⟩ ↦ hx (hr x he),?_⟩
-  apply (L.restrict (fibreTube hq U)).mem_sections_iff_at_index.mpr
+  apply (L.restrict (fiberTube hq U)).mem_sections_iff_at_index.mpr
   intro y
   have hy : y.val ∈ V := by
     by_contra hn
@@ -78,10 +78,10 @@ theorem exists_sectionsOn_of_finite_germs [T2Space M] (hq : Continuous q) (hc : 
     (hf : (q ⁻¹' {b}).Finite) (g : ↥(q ⁻¹' {b}) → M → ℂ)
     (hg : ∀ i, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ (g i) i.val) :
     ∃ (U : Opens B) (_ : b ∈ U) (f : M → ℂ),
-      f ∘ Subtype.val ∈ L.sectionsOn (fibreTube hq U) ∧
+      f ∘ Subtype.val ∈ L.sectionsOn (fiberTube hq U) ∧
       ∀ i : ↥(q ⁻¹' {b}), L.coeff f (L.indexAt i.val) =ᶠ[𝓝 i.val] g i := by
   obtain ⟨f,he⟩ := L.exists_coeff_germs hf g
-  obtain ⟨U,hb,hU⟩ := L.exists_sectionsOn_of_regular_along_fibre hq hc f fun x hx ↦
+  obtain ⟨U,hb,hU⟩ := L.exists_sectionsOn_of_regular_along_fiber hq hc f fun x hx ↦
     (hg ⟨x,hx⟩).congr_of_eventuallyEq (he ⟨x,hx⟩)
   exact ⟨U,hb,f,hU,he⟩
 

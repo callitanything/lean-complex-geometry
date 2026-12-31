@@ -46,10 +46,10 @@ theorem IsRuledSurface.algebraicDimension_eq_two {g : ℕ} (h : IsRuledSurface E
     omega
   exact ha
 
-theorem IsHolomorphicFibreBundle.algebraicDimension_eq_two_of_sphere
+theorem IsHolomorphicFiberBundle.algebraicDimension_eq_two_of_sphere
     {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
     [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
-    (hp : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
+    (hp : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
     algebraicDimension E X = 2 :=
   IsRuledSurface.algebraicDimension_eq_two (g := curveGenus B)
     ⟨⟨inferInstance,inferInstance,inferInstance,inferInstance,d⟩,B,_,_,inferInstance,

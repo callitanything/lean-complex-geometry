@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterFibres
+public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterFibers
 public import ComplexGeometry.Curve.Chart.OpenParameterChart
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 
@@ -19,7 +19,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) {b : B} {U : Opens B}
-  (A : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b (p x.val)))
+  (A : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b (p x.val)))
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ) ∞ B] in
 theorem parameter_eq_zero_iff_tube (hu : (U : Set B) ⊆ (chartAt ℂ b).source) (r : A.Cover) :
@@ -30,7 +30,7 @@ theorem surjective_parameter_tube (hu : (U : Set B) ⊆ (chartAt ℂ b).source)
     (hA : A.IsReduced) (hr : hypersurfaceRegularLocus E (p ⁻¹' {b}) = p ⁻¹' {b})
     (hd : ∀ x, p x ∈ U → p x ≠ b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) (r : A.Cover) :
     Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) A.parameter r) := by
-  let M := fibreTube hp.continuous U
+  let M := fiberTube hp.continuous U
   let q := tubeProjection hp.continuous U
   let t : U → ℂ := fun z ↦ curveParameter b z.val
   by_cases hz : A.parameter r = 0

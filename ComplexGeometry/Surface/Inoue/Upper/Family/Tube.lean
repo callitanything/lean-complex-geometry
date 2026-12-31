@@ -32,21 +32,21 @@ variable {π : C(X,B)} {V : Opens B}
 
 theorem UpperPatch.exists_upperFamilyCover_tube (P : UpperPatch C π) (h : P.base ≤ V) :
     ∃ p : InouePlane × openWithin P.base V →
-        fibreTube (continuous_tubeProjection π.continuous V) (openWithin P.base V),
+        fiberTube (continuous_tubeProjection π.continuous V) (openWithin P.base V),
       IsUpperFamilyCover C (tubeProjection (continuous_tubeProjection π.continuous V)
         (openWithin P.base V)) p := by
-  have hs : P.region ≤ fibreTube π.continuous V := fun _ hx ↦ h hx
+  have hs : P.region ≤ fiberTube π.continuous V := fun _ hx ↦ h hx
   let e := openWithinEquiv 𝓘(ℂ) h
   let d := openWithinEquiv C hs
   have hh := P.isUpperFamilyCover.reparametrize e
   exact ⟨_, hh.transport d.symm rfl⟩
 
-/-- Presentations on neighbourhoods of points of `V` suffice. The
-chosen neighbourhoods need not already be contained in `V`. -/
+/-- Presentations on neighborhoods of points of `V` suffice. The
+chosen neighborhoods need not already be contained in `V`. -/
 theorem isLocallyUpperFamily_tube_of_patches (h : ∀ b ∈ V, ∃ P : UpperPatch C π, b ∈ P.base) :
     IsLocallyUpperFamily C
       (⟨tubeProjection π.continuous V, continuous_tubeProjection _ _⟩ :
-        C(fibreTube π.continuous V,V)) := by
+        C(fiberTube π.continuous V,V)) := by
   apply isLocallyUpperFamily_iff.mpr
   intro b
   obtain ⟨P,hb⟩ := h b.val b.property
@@ -57,7 +57,7 @@ theorem isLocallyUpperFamily_tube_of_patches (h : ∀ b ∈ V, ∃ P : UpperPatc
 theorem IsLocallyUpperFamily.tube (h : IsLocallyUpperFamily C π) (V : Opens B) :
     IsLocallyUpperFamily C
       (⟨tubeProjection π.continuous V, continuous_tubeProjection _ _⟩ :
-        C(fibreTube π.continuous V,V)) :=
+        C(fiberTube π.continuous V,V)) :=
   isLocallyUpperFamily_tube_of_patches (fun b _ ↦ h b)
 
 end ComplexGeometry

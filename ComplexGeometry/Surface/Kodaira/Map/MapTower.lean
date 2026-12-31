@@ -33,7 +33,7 @@ theorem plane_quotient : IsQuotientCoveringMap (π ∘ q) (deck (π ∘ q)) :=
 include ht hq hp in
 theorem affine_of_periods (hd : d.c ≠ 0) {u : ℂ × ℂ → ℂ × ℂ} (hu : Differentiable ℂ u)
     (he : ∀ x y, p x = p y → π (q (u x)) = π (q (u y))) :
-    ∃ A : AffineFibreMap, u = A.apply ∧ A.r * d.c = e.c * star A.a * A.a := by
+    ∃ A : AffineFiberMap, u = A.apply ∧ A.r * d.c = e.c * star A.a * A.a := by
   obtain ⟨n, hn, hpow⟩ := exists_pow_lift_periods (G := d.Shift) (X := ℂ × ℂ)
     hq.quotient ht.finiteCovering.1 ht.surjective ht.finiteCovering.2
   have hr : d.RespectsPowers e n u := fun g ↦ hpow u hu.continuous g
@@ -44,7 +44,7 @@ include hs ht hp hq
 
 theorem affine_lift {f : X → Y} (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f)
     {x y : ℂ × ℂ} (he : π (q y) = f (σ (p x))) :
-    ∃ A : AffineFibreMap, A.r * d.c = e.c * star A.a * A.a ∧
+    ∃ A : AffineFiberMap, A.r * d.c = e.c * star A.a * A.a ∧
       A.apply x = y ∧ (π ∘ q) ∘ A.apply = f ∘ σ ∘ p := by
   have := hs.primary.1.manifold
   have := hs.primary.1.hausdorff
@@ -63,7 +63,7 @@ theorem affine_lift {f : X → Y} (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ 
 
 theorem holomorphic_iff {f : X → Y} :
     ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f ↔
-      ∃ A : AffineFibreMap, A.r * d.c = e.c * star A.a * A.a ∧
+      ∃ A : AffineFiberMap, A.r * d.c = e.c * star A.a * A.a ∧
         (π ∘ q) ∘ A.apply = f ∘ σ ∘ p := by
   constructor
   · intro hf

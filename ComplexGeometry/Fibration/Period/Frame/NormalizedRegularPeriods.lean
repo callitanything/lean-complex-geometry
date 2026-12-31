@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.IntegralFrame.IntegralFramePeriods
-public import ComplexGeometry.Fibration.Period.Frame.NonrealFibrePeriod
-public import ComplexGeometry.Fibration.RegularFibre.Basic
+public import ComplexGeometry.Fibration.Period.Frame.NonrealFiberPeriod
+public import ComplexGeometry.Fibration.RegularFiber.Basic
 
 /-!
 # Normalization by an integral section on a regular open
@@ -57,7 +57,7 @@ theorem exists_normalizedPeriods_of_regular :
     apply hd x
     rw [hx]
     exact b.property
-  let A := regularFibreAtlas e hp b.val hreg
+  let A := regularFiberAtlas e hp b.val hreg
   let : ChartedSpace F ↥(p ⁻¹' {b.val}) := A.chartedSpace
   let : IsManifold 𝓘(ℂ, F) ∞ ↥(p ⁻¹' {b.val}) := A.isManifold
   let : PreconnectedSpace ↥(p ⁻¹' {b.val}) := Subtype.preconnectedSpace (hc b)
@@ -65,7 +65,7 @@ theorem exists_normalizedPeriods_of_regular :
       (integralFirstValue (⟨p, hp.continuous⟩ : C(X, B)) hpr b.val hb (integralFirstRestrict _ j s))
       (integralFirstValue (⟨p, hp.continuous⟩ : C(X, B)) hpr b.val hb t) := by
     simpa only [integralFirstValue_restrict, ht] using hpair
-  have hn := im_ne_zero_of_fibre_period hp hpr b.val A.contMDiff_val hb hpair' (P.period j t) (hrel j t)
+  have hn := im_ne_zero_of_fiber_period hp hpr b.val A.contMDiff_val hb hpair' (P.period j t) (hrel j t)
   simpa only [P.period_apply, ht] using hn
 
 end ComplexGeometry

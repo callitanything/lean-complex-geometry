@@ -23,7 +23,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
 
   (hs : Surjective p)
@@ -31,21 +31,21 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 include hc hg hm
 
 /-- Numerical bounds in every degree, with the canonical correction
-rounded at each multiple fibre before summation. -/
+rounded at each multiple fiber before summation. -/
 theorem plurigenus_bounds_of_elliptic (k : ℕ) :
     let d := 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X
-    let n := roundedDegree (multipleFibreCorrection hp hs) d k
+    let n := roundedDegree (multipleFiberCorrection hp hs) d k
     (n + 1 - curveGenus B).toNat ≤ plurigenus E X k ∧
       plurigenus E X k ≤ (n + 1).toNat := by
   obtain ⟨_,R,_,_,hdeg,_,_,_,_,hP⟩ := exists_elliptic_dual_formula hp e c hd hc hg hm
   have h := finrank_roundedLine_bounds (R.homLine (canonicalLine ℂ B))
-    (multipleFibreCorrection hp hs) k
+    (multipleFiberCorrection hp hs) k
   rw [hdeg,← (hP k).2] at h
   exact h
 
 theorem plurigenus_of_elliptic_genus_zero (hb : curveGenus B = 0) (k : ℕ) :
     plurigenus E X k =
-      (roundedDegree (multipleFibreCorrection hp hs) (structureEulerChar E X - 2) k + 1).toNat := by
+      (roundedDegree (multipleFiberCorrection hp hs) (structureEulerChar E X - 2) k + 1).toNat := by
   have h := plurigenus_bounds_of_elliptic hp e c hd hc hg hm hs k
   have hd : 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X =
       structureEulerChar E X - 2 := by rw [hb]; ring
@@ -56,10 +56,10 @@ theorem plurigenus_of_elliptic_genus_zero (hb : curveGenus B = 0) (k : ℕ) :
 /-- On a genus zero base, the cleared degree-zero line is trivial. -/
 theorem canonicalOrder_of_elliptic_genus_zero
     (hb : curveGenus B = 0) (hz : ellipticDegree hp hs = 0) :
-    canonicalOrder E X = commonDenominator (multipleFibreCorrection hp hs) := by
+    canonicalOrder E X = commonDenominator (multipleFiberCorrection hp hs) := by
   obtain ⟨_,R,⟨ρ⟩,_,hdeg,_⟩ := exists_elliptic_dual_formula hp e c hd hc hg hm
   let L := R.homLine (canonicalLine ℂ B)
-  let Q := multipleFibreCorrection hp hs
+  let Q := multipleFiberCorrection hp hs
   have h : rationalDegree Q L.degree = 0 :=
     (congrArg (rationalDegree Q) hdeg).trans hz
   have ht : (clearedLine L Q).IsTrivial :=

@@ -13,7 +13,7 @@ public import AtiyahSinger.Topology.ComplexThomCharacter
 @[expose] public section
 
 /-!
-The fibre integral of the character of the actual complex Thom image,
+The fiber integral of the character of the actual complex Thom image,
 with the exterior convention of the index library.
 -/
 

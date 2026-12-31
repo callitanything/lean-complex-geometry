@@ -34,11 +34,11 @@ include h hk hr hz hf hx e in
 theorem exists_marked_horizontal_curves :
     ∃ (H : HorizontalBox E p b x) (V : Opens B), b ∈ V ∧
       ∀ (U : Opens B) (hb : b ∈ U), U ≤ V → ∀ n : ℕ,
-        ∃ D : Set (fibreTube hp.continuous U),
+        ∃ D : Set (fiberTube hp.continuous U),
           IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D ∧
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧ H.discOn hp.continuous U (H.chart x).1 ⊆ D ∧
           ∀ C : ↥(analyticComponents E (tubeProjection hp.continuous U ⁻¹' {⟨b,hb⟩})),
-            ∃ f : Fin n → fibreTube hp.continuous U, Injective f ∧ ∀ r, f r ∈ C.val ∧ f r ∈ D := by
+            ∃ f : Fin n → fiberTube hp.continuous U, Injective f ∧ ∀ r, f r ∈ C.val ∧ f r ∈ D := by
   have d : Module.finrank ℂ E = 2 := by rw [e.finrank_eq,Module.finrank_prod]; simp
   let : Finite ↥(analyticComponents E (p ⁻¹' {b})) := (h.finite_analyticComponents hk).to_subtype
   obtain ⟨a,A,⟨j,rfl⟩,hd,hc⟩ := exists_component_boxes h hk hr hz hf hx hp.continuous d
@@ -47,10 +47,10 @@ theorem exists_marked_horizontal_curves :
   obtain ⟨D,hD,hs,ht⟩ := HorizontalBox.exists_curve_of_disjoint A hd hp e U hu
     (fun i ↦ hUV.trans (hV i)) n
   refine ⟨D,hD,hs.trans (preimage_mono (iUnion_subset fun i ↦ (hc i).1)),(ht j).1,fun C ↦ ?_⟩
-  have hin : p ⁻¹' {b} ⊆ fibreTube hp.continuous U :=
+  have hin : p ⁻¹' {b} ⊆ fiberTube hp.continuous U :=
     fun y hy ↦ show p y ∈ U by rw [show p y = b from hy]; exact hu
   have heq : tubeProjection hp.continuous U ⁻¹' {⟨b,hu⟩} =
-      (Subtype.val : fibreTube hp.continuous U → X) ⁻¹' (p ⁻¹' {b}) :=
+      (Subtype.val : fiberTube hp.continuous U → X) ⁻¹' (p ⁻¹' {b}) :=
     Set.ext fun _ ↦ ⟨fun he ↦ congrArg Subtype.val he,fun he ↦ Subtype.ext he⟩
   obtain ⟨C,hC⟩ := C
   rw [heq,h.analyticComponents_onOpen hk hin] at hC

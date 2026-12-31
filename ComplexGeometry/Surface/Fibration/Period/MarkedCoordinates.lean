@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.FibreBundle.Transport.ChangeMarking
+public import ComplexGeometry.Topology.FiberBundle.Transport.ChangeMarking
 public import ComplexGeometry.Algebra.Period.BasisAction
-public import ComplexGeometry.Sheaf.Period.Variation.FibreRelations
+public import ComplexGeometry.Sheaf.Period.Variation.FiberRelations
 
 /-!
-# Transforming period relations between two markings of one regular fibre
+# Transforming period relations between two markings of one regular fiber
 -/
 
 @[expose] public noncomputable section
@@ -29,14 +29,14 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
 
 /-- The columns of the pullback transport the relations from the
 target marking to those of the source marking. -/
-theorem mem_fibrePeriodRelations_changeMarking {c : B}
+theorem mem_fiberPeriodRelations_changeMarking {c : B}
     (hd' : ∀ y, p y = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p y))
     (d : F ≃ₜ ↥(p ⁻¹' {c})) (h : b = c) {z : I → ℂ}
-    (hz : z ∈ fibrePeriodRelations hp hpr a c hd' d x) :
+    (hz : z ∈ fiberPeriodRelations hp hpr a c hd' d x) :
     transform (columns x (pullback (changeMarking e d h).toContinuousMap 1)) z ∈
-      fibrePeriodRelations hp hpr a b hd e x := by
+      fiberPeriodRelations hp hpr a b hd e x := by
   subst c
-  let A := regularFibreAtlas a hp b hd
+  let A := regularFiberAtlas a hp b hd
   let := A.chartedSpace
   let Y := ↥(p ⁻¹' {b})
   let : CompactSpace Y := isCompact_iff_compactSpace.mp

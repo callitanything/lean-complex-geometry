@@ -56,7 +56,7 @@ theorem evaluate_patch (P : UpperPatch C π) {x : X} (γ : Path x x)
     h.logPeriod (hurewicz x (.of (.mk γ))).toAdd = logHeight (Γ 1) - logHeight (Γ 0) :=
   h.atlas.evaluate_local (h.log_height_patch P) γ Γ he
 
-theorem logPeriod_positive_on_fibre (b : B) :
+theorem logPeriod_positive_on_fiber (b : B) :
     ∃ a : FirstHomology (π ⁻¹' {b}), 0 < h.logPeriod (FirstHomology.map
       (⟨Subtype.val, continuous_subtypeVal⟩ : C(π ⁻¹' {b}, X)) a) := by
   obtain ⟨P, hb⟩ := h b
@@ -79,7 +79,7 @@ theorem logPeriod_positive_on_fibre (b : B) :
 
 theorem logPeriod_ne_zero : h.logPeriod ≠ 0 := by
   obtain ⟨x⟩ := (inferInstance : Nonempty X)
-  obtain ⟨a, ha⟩ := h.logPeriod_positive_on_fibre (π x)
+  obtain ⟨a, ha⟩ := h.logPeriod_positive_on_fiber (π x)
   intro he
   rw [he, AddMonoidHom.zero_apply] at ha
   exact lt_irrefl _ ha

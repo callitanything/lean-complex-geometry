@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBox
 
 /-!
-# Centres and separation of parallel transverse discs
+# Centers and separation of parallel transverse discs
 -/
 
 @[expose] public noncomputable section
@@ -29,12 +29,12 @@ def point (w : ℂ) : X := H.chart.symm (w,0)
 theorem point_mem_disc (w : ℂ) : H.point w ∈ H.disc w :=
   ⟨0, mem_closedBall_self H.pos.le, rfl⟩
 
-theorem point_centre : H.point (H.chart x).1 = x := by
-  rw [point, ← H.centre, Prod.mk.eta]
+theorem point_center : H.point (H.chart x).1 = x := by
+  rw [point, ← H.center, Prod.mk.eta]
   exact H.chart.left_inv H.source
 
-theorem point_fibre (hw : w ∈ H.parameters) : p (H.point w) = b :=
-  (H.fibre (w,0) (H.mem_box hw (mem_closedBall_self H.pos.le))).mpr rfl
+theorem point_fiber (hw : w ∈ H.parameters) : p (H.point w) = b :=
+  (H.fiber (w,0) (H.mem_box hw (mem_closedBall_self H.pos.le))).mpr rfl
 
 theorem disc_chart (hw : w ∈ H.parameters) {z : ℂ} (hz : z ∈ closedBall 0 H.radius) :
     H.chart (H.chart.symm (w,z)) = (w,z) :=
@@ -55,12 +55,12 @@ theorem injOn_point : InjOn H.point H.parameters := by
   exact by_contra fun hn ↦ disjoint_left.mp (H.disjoint_disc hw hv hn)
     (H.point_mem_disc w) (he.symm ▸ H.point_mem_disc v)
 
-theorem inter_fibre_disc (hw : w ∈ H.parameters) :
+theorem inter_fiber_disc (hw : w ∈ H.parameters) :
     H.disc w ∩ p ⁻¹' {b} = {H.point w} := by
   apply Set.eq_singleton_iff_unique_mem.mpr
-  refine ⟨⟨H.point_mem_disc w,H.point_fibre hw⟩,?_⟩
+  refine ⟨⟨H.point_mem_disc w,H.point_fiber hw⟩,?_⟩
   rintro y ⟨⟨z,hz,rfl⟩,hy⟩
-  have he : z = 0 := (H.fibre _ (H.mem_box hw hz)).mp hy
+  have he : z = 0 := (H.fiber _ (H.mem_box hw hz)).mp hy
   exact he ▸ rfl
 
 theorem compact_disc (hw : w ∈ H.parameters) : IsCompact (H.disc w) := by

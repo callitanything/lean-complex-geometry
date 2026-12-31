@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.RankOne.ScalarFibre
+public import ComplexGeometry.Fibration.Stein.RankOne.ScalarFiber
 
 /-!
-# A compact neighbourhood of a fibre within a scalar slice
+# A compact neighborhood of a fiber within a scalar slice
 -/
 
 @[expose] public noncomputable section
@@ -11,7 +11,7 @@ public import ComplexGeometry.Fibration.Stein.RankOne.ScalarFibre
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.FibreComponentSpace.ScalarSlice
+namespace ComplexGeometry.FiberComponentSpace.ScalarSlice
 
 open Module Topology
 
@@ -28,7 +28,7 @@ theorem exists_compact_slice (x : D.domain) :
       (∀ y z, y ∈ A → p z = p y → z ∈ A) ∧ (A : Set X) ⊆ D.domain ∧
       IsCompact K ∧ (Subtype.val ⁻¹' (A : Set X)) ⊆ K ∧
       ∀ y ∈ K, D.coord y = D.coord x → y.val ∈ A := by
-  obtain ⟨N,hN,hxN,hND,hiso⟩ := D.exists_neighbourhood x
+  obtain ⟨N,hN,hxN,hND,hiso⟩ := D.exists_neighborhood x
   let W := (p '' Nᶜ)ᶜ
   have hW : IsOpen W := (hp.isClosedMap _ hN.isClosed_compl).isOpen_compl
   have hxW : p x.val ∈ W := by
@@ -55,4 +55,4 @@ theorem exists_compact_slice (x : D.domain) :
     rw [hiso y (hKN hy) he]
     exact hxV rfl
 
-end ComplexGeometry.FibreComponentSpace.ScalarSlice
+end ComplexGeometry.FiberComponentSpace.ScalarSlice

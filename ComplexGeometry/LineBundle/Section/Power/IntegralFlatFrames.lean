@@ -36,7 +36,7 @@ namespace IntegralFlatFrames
 
 variable {L U z m} (D : IntegralFlatFrames L U z m)
 
-/-- Restrict the frames to a smaller centred cover while keeping the same multiplier. -/
+/-- Restrict the frames to a smaller centered cover while keeping the same multiplier. -/
 def refine (W : X → Opens X) (hW : ∀ i, W i ≤ D.cover i) (hmem : ∀ i, i ∈ W i) :
     IntegralFlatFrames L U z m where
   cover := W

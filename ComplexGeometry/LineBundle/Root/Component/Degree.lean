@@ -31,7 +31,7 @@ theorem isProperMap_componentBase : IsProperMap (componentBase a) := by
   apply isProperMap_of_constant_card (d := Nat.card (componentGroup a))
     (isLocalDiffeomorph_componentBase a).isLocalHomeomorph
   · exact Nat.card_pos
-  · exact card_fibre_componentBase a
+  · exact card_fiber_componentBase a
 
 omit [IsManifold 𝓘(ℂ, E) ∞ M] in
 theorem connectedSpace_iff_componentGroup :

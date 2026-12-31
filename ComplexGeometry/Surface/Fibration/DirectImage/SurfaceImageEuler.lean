@@ -42,7 +42,7 @@ theorem LineCocycle.subsingleton_pullback_cohomology_surface {ι : Type*} (L : L
     (L.isZero_higherDirectImage_pullback_surface hp hpr hc d) q hq
 
 /-- Leray for the full holomorphic Euler characteristic of a surface
-fibred over a compact curve. No assumption on the regular genus. -/
+fibered over a compact curve. No assumption on the regular genus. -/
 theorem structureEulerChar_of_surface_to_curve [Nontrivial B] :
     structureEulerChar E X =
       structureEulerChar ℂ B - moduleEulerChar (holomorphicFirstDirectImage hp) := by

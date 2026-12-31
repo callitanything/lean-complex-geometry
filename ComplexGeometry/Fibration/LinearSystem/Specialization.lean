@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.FibreCoefficients
+public import ComplexGeometry.Fibration.LinearSystem.FiberCoefficients
 public import ComplexGeometry.Fibration.LinearSystem.Relation
 
 /-!
@@ -26,13 +26,13 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {s : I → L.sections} (hi : LinearIndependent ℂ s)
   {H : LineCocycle ℂ B ν} {t : ((H.pullback hp).tensor L).sections}
   {w : I → (A.tensor H).sections} {a : A.sections}
-  (h : ∀ b, ∀ u : L.sections, DividesSection (fibreDivisorSection hp b) u → u = 0)
+  (h : ∀ b, ∀ u : L.sections, DividesSection (fiberDivisorSection hp b) u → u = 0)
 
 include hs hi h in
 theorem coefficients_zero_of_relation (he : relationMap hp A s t (w,a) = 0)
     {b : B} (hb : a.val b = 0) : ∀ i, (w i).val b = 0 := by
-  apply coefficients_zero_of_fibre hp hs hi b (h b)
-  have hd : DividesSection (fibreDivisorSection hp b) (A.pullbackSections hp a) :=
+  apply coefficients_zero_of_fiber hp hs hi b (h b)
+  have hd : DividesSection (fiberDivisorSection hp b) (A.pullbackSections hp a) :=
     (((isPointSection b).dividesSection_iff a).mpr hb).pullback hp
   have ht := hd.trans (dividesSection_tensorSections _ t)
   apply ht.trans

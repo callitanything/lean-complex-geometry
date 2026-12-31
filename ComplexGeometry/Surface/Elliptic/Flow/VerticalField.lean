@@ -37,11 +37,11 @@ include hU in
 theorem exists_verticalField (i : κ) :
     ∃ V : X → E, ∀ x, p x ∈ R.domain i →
       IsHolomorphicVectorFieldAt V x ∧
-      (V x ≠ 0 ↔ Surjective (sectionDifferential (primitiveFibreSection hp hs (p x)) x)) ∧
+      (V x ≠ 0 ↔ Surjective (sectionDifferential (primitiveFiberSection hp hs (p x)) x)) ∧
       (U.val x ≠ 0 → V x = verticalVector hp R U e i x) := by
   apply exists_vectorField_of_chart_extensions ((R.domain i).isOpen.preimage hp.continuous)
     (dense_nonzero_vertical_form hp hs R U hU e) (verticalVector hp R U e i)
-    (fun x v ↦ v ≠ 0 ↔ Surjective (sectionDifferential (primitiveFibreSection hp hs (p x)) x))
+    (fun x v ↦ v ≠ 0 ↔ Surjective (sectionDifferential (primitiveFiberSection hp hs (p x)) x))
   intro x hx
   obtain ⟨W,hw,hx',he⟩ := exists_verticalVector_extension hp hs R U hU e (x := x) (i := i) hx
   refine ⟨W,hw,hx',?_⟩
@@ -60,7 +60,7 @@ theorem holomorphic_verticalField (hi : p x ∈ R.domain i) :
 
 theorem verticalField_ne_zero_iff (hi : p x ∈ R.domain i) :
     verticalField hp hs R U hU e i x ≠ 0 ↔
-      Surjective (sectionDifferential (primitiveFibreSection hp hs (p x)) x) :=
+      Surjective (sectionDifferential (primitiveFiberSection hp hs (p x)) x) :=
   ((exists_verticalField hp hs R U hU e i).choose_spec x hi).2.1
 
 theorem verticalField_eq (hi : p x ∈ R.domain i) (hu : U.val x ≠ 0) :

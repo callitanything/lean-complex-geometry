@@ -4,7 +4,7 @@ public import ComplexGeometry.Topology.Orientation.Product.OrientationTest
 public import ComplexGeometry.AnalyticSet.Regular.RegularCoordinateMap
 
 /-!
-# Holomorphic maps taking a regular singleton fibre to its local orientation
+# Holomorphic maps taking a regular singleton fiber to its local orientation
 -/
 
 @[expose] public noncomputable section

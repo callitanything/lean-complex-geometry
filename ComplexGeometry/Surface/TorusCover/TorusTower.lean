@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
 import ComplexGeometry.Manifold.Covering.Lift.SimplyConnectedLift
 import ComplexGeometry.Manifold.Quotient.CommonQuotient
-import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 import ComplexGeometry.Topology.Covering.Homology.PeriodicLifts
 import Mathlib.Analysis.Convex.Contractible
 
@@ -12,7 +12,7 @@ import Mathlib.Analysis.Convex.Contractible
 
 The lift of a covering projection from a vector space to a finite cover
 has enough periods to span the vector space over the reals. When the base
-is itself a torus these periods describe the entire fibres of the lift.
+is itself a torus these periods describe the entire fibers of the lift.
 -/
 
 public section
@@ -74,12 +74,12 @@ theorem exists_periodic_localDiffeomorph_lift (L : Submodule ℤ E) [DiscreteTop
         Surjective f ∧ π ∘ f = p := by
   obtain ⟨d, hd, hs⟩ := exists_finite_local_sheets hπ
   have h : HasLocalSheets E π d := hs
-  have hc := isCoveringMap_of_constant_card hπ.isLocalHomeomorph hd h.card_fibre
+  have hc := isCoveringMap_of_constant_card hπ.isLocalHomeomorph hd h.card_fiber
   obtain ⟨f, hf, he⟩ := exists_localDiffeomorph_lift hc
     (surjective_of_compact_localDiffeomorph hπ) hπ hp
   let B := translationPeriods f
   let : DiscreteTopology B := discrete_translationPeriods hf.isLocalHomeomorph
-  have hl : IsZLattice ℝ B := isZLattice_periods_of_finite_cover L hc hd h.card_fibre
+  have hl : IsZLattice ℝ B := isZLattice_periods_of_finite_cover L hc hd h.card_fiber
     hf.contMDiff.continuous (by rw [he]; exact hper)
   obtain ⟨u, _, hu, huf⟩ := exists_torus_factorization B hf (fun _ hv ↦ hv)
   have hsur : Surjective f := huf ▸ hu.comp (show Surjective (translationProjection B) from
@@ -131,7 +131,7 @@ theorem IsComplexTorus.of_compact_localDiffeomorph
         (hc.comp (continuous_id.add (continuous_const (y := x - y)))) hc ht y
         (by simpa using hxy)
       exact fun z ↦ congrFun htrans z
-  obtain ⟨a, _⟩ := exists_diffeomorph_of_same_fibres (isLocalDiffeomorph_translationProjection B)
+  obtain ⟨a, _⟩ := exists_diffeomorph_of_same_fibers (isLocalDiffeomorph_translationProjection B)
     Quotient.mk_surjective hf hs (fun x y ↦ (translationProjection_eq_iff B).trans (hfib x y))
   exact ⟨B, hB, hl, ⟨a⟩⟩
 

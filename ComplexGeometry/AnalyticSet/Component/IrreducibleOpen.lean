@@ -4,7 +4,7 @@ public import ComplexGeometry.AnalyticSet.AnalyticComponents
 public import ComplexGeometry.AnalyticSet.AnalyticOpen
 
 /-!
-# Irreducibility is preserved on an open neighbourhood of the entire set
+# Irreducibility is preserved on an open neighborhood of the entire set
 -/
 
 public section

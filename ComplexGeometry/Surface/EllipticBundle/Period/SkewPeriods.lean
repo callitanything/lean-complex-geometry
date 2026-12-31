@@ -53,7 +53,7 @@ theorem isComplexTorus_of_skew_periods {E Y : Type*}
     change (e (x - y)).1 ∈ B ∧ (e (x - y)).2 ∈ F ↔ _
     change (j (x - y)).1 ∈ B ∧ ((j (x - y)).2 - L (j (x - y)).1) ∈ F ↔ _
     simp only [map_sub, Prod.fst_sub, Prod.snd_sub]
-  obtain ⟨u, hu⟩ := exists_diffeomorph_of_same_fibres
+  obtain ⟨u, hu⟩ := exists_diffeomorph_of_same_fibers
     (isLocalDiffeomorph_translationProjection P) Quotient.mk_surjective hp hs
     (fun x y ↦ (translationProjection_eq_iff P).trans (hP x y))
   exact ⟨P, inferInstance, inferInstance, ⟨u⟩⟩

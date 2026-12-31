@@ -1,9 +1,9 @@
 module
 public import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 public import Mathlib.Topology.Homotopy.Lifting
 
-/-! # Compactness of a covering with a finite fibre -/
+/-! # Compactness of a covering with a finite fiber -/
 
 public noncomputable section
 open Set Function
@@ -16,8 +16,8 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   (hfin : Finite {y : Y // π y = π y₀})
 
 include hπ hfin in
-/-- A covering of a compact path-connected Hausdorff space is compact if one fibre is finite. -/
-theorem compactSpace_of_covering_finite_fibre : CompactSpace Y := by
+/-- A covering of a compact path-connected Hausdorff space is compact if one fiber is finite. -/
+theorem compactSpace_of_covering_finite_fiber : CompactSpace Y := by
   let : T2Space Y := t2Space_of_coveringMap hπ
   let : Finite {y : Y // π y = π y₀} := hfin
   let : Nonempty {y : Y // π y = π y₀} := ⟨⟨y₀,rfl⟩⟩

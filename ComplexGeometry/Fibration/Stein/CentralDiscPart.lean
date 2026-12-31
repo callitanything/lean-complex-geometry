@@ -45,7 +45,7 @@ theorem surjective_mfderiv_on_part (y : U)
 
 theorem exists_root_on_part [T2Space X] [PreconnectedSpace V]
     (hpr : IsProperMap p) (ho : IsOpenMap p) {x : X} (hx : x ∈ U)
-    (hc : IsClopen ((Subtype.val : fibreTube hpr.continuous V → X) ⁻¹' (U : Set X)))
+    (hc : IsClopen ((Subtype.val : fiberTube hpr.continuous V → X) ⁻¹' (U : Set X)))
     (he : (U : Set X) ∩ p ⁻¹' {p x} = connectedComponentIn (p ⁻¹' {p x}) x)
     (hd : ∀ y, p y ∈ V → p y ≠ p x → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p y))
     (ht0 : t (p x) = 0) (hi : IsOpenEmbedding (fun z : V ↦ t z.val))

@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.FibreNumericalClass
+public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
 
 /-!
-# The canonical degree on every component of a relatively minimal fibre
+# The canonical degree on every component of a relatively minimal fiber
 -/
 
 @[expose] public noncomputable section
@@ -57,7 +57,7 @@ end LineCocycle
 
 end General
 
-section Fibre
+section Fiber
 
 variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -68,36 +68,36 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 namespace LineCocycle.IsCompactDivisor
 
 variable [T2Space X] [CompactSpace X] (d : finrank ℂ E = 2)
-  (D : IsCompactDivisor (fibreDivisorSection hp b))
-  [Fintype ↥(divisorComponents (fibreDivisorSection hp b))]
+  (D : IsCompactDivisor (fiberDivisorSection hp b))
+  [Fintype ↥(divisorComponents (fiberDivisorSection hp b))]
   (hc : IsConnected (p ⁻¹' {b}))
   (hm : IsRelativelyMinimal E p)
 
-omit [Fintype ↥(divisorComponents (fibreDivisorSection hp b))] in
+omit [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] in
 include hc hm in
-theorem fibre_component_canonical_nonneg (hk : 0 ≤ D.degree d (canonicalLine E X))
-    (i : ↥(divisorComponents (fibreDivisorSection hp b))) :
+theorem fiber_component_canonical_nonneg (hk : 0 ≤ D.degree d (canonicalLine E X))
+    (i : ↥(divisorComponents (fiberDivisorSection hp b))) :
     0 ≤ (D.componentDivisor i).degree d (canonicalLine E X) := by
-  cases subsingleton_or_nontrivial ↥(divisorComponents (fibreDivisorSection hp b)) with
+  cases subsingleton_or_nontrivial ↥(divisorComponents (fiberDivisorSection hp b)) with
   | inl hs => exact D.component_nonneg_of_subsingleton i d hk
   | inr hs =>
     let := D.finite.fintype
-    have hneg := D.fibre_diagonal_neg hp b d hc i
+    have hneg := D.fiber_diagonal_neg hp b d hc i
     rw [D.componentMatrix_apply,degree_eq_intersectionNumber] at hneg
     rw [degree_eq_intersectionNumber]
     exact (D.component i).isReduced_reducedSection.canonical_nonneg_of_vertical d
       i.property.1.1 hneg hm (b := b)
-      (fun x hx ↦ (fibreDivisorSection_zero_iff hp b x).mp (component_zero i hx))
+      (fun x hx ↦ (fiberDivisorSection_zero_iff hp b x).mp (component_zero i hx))
 
-omit [Fintype ↥(divisorComponents (fibreDivisorSection hp b))] in
+omit [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] in
 include hc hm in
-theorem fibre_component_canonical_zero (hk : D.degree d (canonicalLine E X) = 0) :
+theorem fiber_component_canonical_zero (hk : D.degree d (canonicalLine E X) = 0) :
     ∀ i, (D.componentDivisor i).degree d (canonicalLine E X) = 0 :=
   (D.degree_eq_zero_iff_components d
-    (D.fibre_component_canonical_nonneg hp b d hc hm hk.ge)).mp hk
+    (D.fiber_component_canonical_nonneg hp b d hc hm hk.ge)).mp hk
 
 end LineCocycle.IsCompactDivisor
 
-end Fibre
+end Fiber
 
 end ComplexGeometry

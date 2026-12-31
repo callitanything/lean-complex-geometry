@@ -31,7 +31,7 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   {G : TopCat.Sheaf AddCommGrpCat.{0} Z} (a : under M ⟶ (BaseMap.push i).obj G)
   {D V : Opens Y}
 
-/-- Local representatives can be evaluated along a map into a single fibre. -/
+/-- Local representatives can be evaluated along a map into a single fiber. -/
 def syzygyEvaluation : GermEvaluation (push σ (syz J 1)) b (G.H 1) where
   app := fun hb ↦ boundaryAlong σ J i hi a hb
   res := fun e hv x ↦ boundaryAlong_res σ J i hi a e hv x

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.CurveFibreConstant
+public import ComplexGeometry.Fibration.Connected.CurveFiberConstant
 public import ComplexGeometry.Curve.Chart.CurveHolomorphic
 public import ComplexGeometry.Fibration.Curve.CurveOpenMap
 public import ComplexGeometry.Manifold.Function.Basic
@@ -9,7 +9,7 @@ public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 /-!
 # Descent of holomorphic functions to a smooth curve
 
-Work over any open of the curve. Only the regular fibres are assumed
+Work over any open of the curve. Only the regular fibers are assumed
 preconnected. The comparison is the original ring homomorphism given
 by composition with the projection.
 -/
@@ -45,7 +45,7 @@ theorem exists_holomorphicOn_curve {U : Set B} (hU : IsOpen U) {f : M → ℂ}
   let g : B → ℂ := fun b ↦ f (Classical.choose (hs b))
   have hg : EqOn (g ∘ p) f (p ⁻¹' U) := by
     intro x hx
-    exact (eq_of_same_fibre_curve e hp ho hpr hconn hU hf hx
+    exact (eq_of_same_fiber_curve e hp ho hpr hconn hU hf hx
       (Classical.choose_spec (hs (p x))).symm).symm
   refine ⟨g, (contMDiffOn_comp_curve_iff e hp ho hs hU).mp ?_, hg⟩
   exact hf.congr hg
@@ -58,19 +58,19 @@ theorem bijective_holomorphicPullback_tube (U : Opens B) :
   · intro a b hab
     ext y
     obtain ⟨x, hx⟩ := hs y.val
-    let z : fibreTube hp.continuous U := ⟨x, by change p x ∈ U; rw [hx]; exact y.property⟩
+    let z : fiberTube hp.continuous U := ⟨x, by change p x ∈ U; rw [hx]; exact y.property⟩
     have hz : tubeProjection hp.continuous U z = y := Subtype.ext hx
-    have hh := congrArg (fun t : HolomorphicFunction E (fibreTube hp.continuous U) ↦ t z) hab
+    have hh := congrArg (fun t : HolomorphicFunction E (fiberTube hp.continuous U) ↦ t z) hab
     simpa only [holomorphicPullback_apply, hz] using hh
   · intro s
-    let f : M → ℂ := Function.extend (Subtype.val : fibreTube hp.continuous U → M) s (fun _ ↦ 0)
+    let f : M → ℂ := Function.extend (Subtype.val : fiberTube hp.continuous U → M) s (fun _ ↦ 0)
     have hf : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ) ∞ f (p ⁻¹' U) := by
       intro x hx
-      let z : fibreTube hp.continuous U := ⟨x, hx⟩
-      have he : f ∘ (Subtype.val : fibreTube hp.continuous U → M) = s := by
+      let z : fiberTube hp.continuous U := ⟨x, hx⟩
+      have he : f ∘ (Subtype.val : fiberTube hp.continuous U → M) = s := by
         funext z
         exact Subtype.val_injective.extend_apply s (fun _ ↦ 0) z
-      have hz : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ) ∞ (f ∘ (Subtype.val : fibreTube hp.continuous U → M)) z := by
+      have hz : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ) ∞ (f ∘ (Subtype.val : fiberTube hp.continuous U → M)) z := by
         rw [he]
         exact s.contMDiff z
       exact (contMDiffAt_subtype_iff.mp hz).contMDiffWithinAt

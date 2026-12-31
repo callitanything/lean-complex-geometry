@@ -30,7 +30,7 @@ variable {E : Type*} {X : Type}
 include hpr hs hc
 
 omit [T2Space X] in
-/-- For a proper surjection with connected regular fibres, the edge map to
+/-- For a proper surjection with connected regular fibers, the edge map to
 global sections over the sphere is a linear isomorphism in degree one. -/
 theorem bijective_holomorphicFirstEdge_sphere :
     Bijective (holomorphicFirstEdge hp) := by

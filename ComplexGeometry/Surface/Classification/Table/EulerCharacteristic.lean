@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.SurfaceFibre.SurfaceBetti
+public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
 public import ComplexGeometry.Surface.MinimalModel.Reduction
 public import ComplexGeometry.Surface.MinimalModel.Square
 public import ComplexGeometry.Surface.Classification.Basic

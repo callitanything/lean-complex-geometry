@@ -29,7 +29,7 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 include hp hs d
 
 /-- A compact connected normalized curve mapping onto the base is enough.
-There is no assumption on the connectedness of the fibres of the surface map. -/
+There is no assumption on the connectedness of the fibers of the surface map. -/
 theorem algebraicDimension_eq_two_iff_horizontal_curve :
     algebraicDimension E M = 2 ↔
       ∃ S : Set M, IsAnalyticHypersurface E S ∧ IsIrreducibleAnalyticSubset E S ∧
@@ -43,7 +43,7 @@ theorem algebraicDimension_eq_two_iff_horizontal_curve :
       obtain ⟨x,hx⟩ := h.nonempty
       intro he
       exact hx (by rw [he]; rfl)
-    have hp' := intersection_pos_of_unbounded_sections d hne hf hA (unbounded_sections_fibre hp hs b)
+    have hp' := intersection_pos_of_unbounded_sections d hne hf hA (unbounded_sections_fiber hp hs b)
     rw [intersectionNumber_comm] at hp'
     let D := IsCompactDivisor.of_dense h
     obtain ⟨i,hi⟩ := D.exists_horizontal_component hp b d hp'.ne'

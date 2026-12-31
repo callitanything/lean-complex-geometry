@@ -39,7 +39,7 @@ theorem exists_hom_canonical_from_base :
   obtain ⟨A,φ,_,_,_,_,hne,_⟩ := exists_canonical_directImage_formula e f.holomorphic
     f.proper hS hd hc
     (order_one_of_genus_one f.holomorphic e hd hc (fun b hb ↦ hg b (hd b hb)))
-  obtain ⟨_,b,hb',_⟩ := f.exists_regularFibre
+  obtain ⟨_,b,hb',_⟩ := f.exists_regularFiber
   have hb : b ∉ S := fun ⟨x,hx,he⟩ ↦ hx (hb' x he)
   obtain ⟨x,rfl⟩ := f.surjective b
   exact ⟨A,evaluationHom f.holomorphic φ.hom,fun h ↦ hne x hb (by rw [h]; rfl)⟩

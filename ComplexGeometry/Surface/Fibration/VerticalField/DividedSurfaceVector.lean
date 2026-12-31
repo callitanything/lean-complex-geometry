@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
 /-!
-# Regularising the vertical field at a fibre of arbitrary multiplicity
+# Regularizing the vertical field at a fiber of arbitrary multiplicity
 -/
 
 @[expose] public noncomputable section

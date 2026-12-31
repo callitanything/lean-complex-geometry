@@ -20,7 +20,7 @@ variable {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable [IsManifold 𝓘(ℂ,E) ∞ X] (s t : L.sections)
 
 /-- Express the two sections in one frame and differentiate with respect
-to the chart at its chosen centre. -/
+to the chart at its chosen center. -/
 def chartBracket (a x : X) : E →ₗ[ℂ] ℂ :=
   L.coeff s.val (L.indexAt a) x • chartDifferential E ℂ (L.coeff t.val (L.indexAt a)) a x -
     L.coeff t.val (L.indexAt a) x • chartDifferential E ℂ (L.coeff s.val (L.indexAt a)) a x

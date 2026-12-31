@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
 public import ComplexGeometry.Algebra.AbelianGroup.SecondGenerator
 
 /-!
-# A pair of integral sections giving bases on the fibres
+# A pair of integral sections giving bases on the fibers
 -/
 
 @[expose] public noncomputable section
@@ -26,11 +26,11 @@ variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
 
 attribute [local instance] push_leftExact push_additive enough has_ext
 
-/-- An integral frame in degree one specified by its value on every fibre. -/
+/-- An integral frame in degree one specified by its value on every fiber. -/
 def IsIntegralFrame (s t : integralFirstSections p U) : Prop :=
   ∀ b : U, IsIntegerBasisPair (integralFirstValue p hp b.val b.property s) (integralFirstValue p hp b.val b.property t)
 
-/-- A section admitting a completion to a basis in each fibre. -/
+/-- A section admitting a completion to a basis in each fiber. -/
 def IsPrimitiveIntegralSection (s : integralFirstSections p U) : Prop :=
   ∀ b : U, ∃ y, IsIntegerBasisPair (integralFirstValue p hp b.val b.property s) y
 

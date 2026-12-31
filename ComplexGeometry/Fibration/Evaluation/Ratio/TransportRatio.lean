@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.ProportionalFibre
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
 
 /-!
 # Changing the target line in component presentations
@@ -37,8 +37,8 @@ theorem Presents.map_iso {J : Type*} [Fintype J] {κ : J → Type*}
   rw [← hh, mul_assoc]
 
 omit [IsManifold 𝓘(ℂ) ∞ B] in
-theorem HasFibreRatioAt.map_iso (h : HasFibreRatioAt hp u b q) (φ : L.Iso N) :
-    HasFibreRatioAt hp (φ.sectionsEquiv u) b q := by
+theorem HasFiberRatioAt.map_iso (h : HasFiberRatioAt hp u b q) (φ : L.Iso N) :
+    HasFiberRatioAt hp (φ.sectionsEquiv u) b q := by
   rcases h with ⟨hq, hu⟩ | ⟨U, hb, hchart, t, ht, J, hJ, hne, κ, A, s, m, a,
     hT, hu, ha, hm, hq⟩
   · left
@@ -47,7 +47,7 @@ theorem HasFibreRatioAt.map_iso (h : HasFibreRatioAt hp u b q) (φ : L.Iso N) :
     rw [Iso.sectionsEquiv_apply]
     exact mul_ne_zero (φ.ne_zero x) (hu x hx)
   · let _ : Fintype J := hJ
-    let V := fibreTube hp.continuous U
+    let V := fiberTube hp.continuous U
     let ψ := φ.pullback (contMDiff_subtypeVal (U := V))
     have he : ψ.sectionsEquiv (L.toOpen V u) = N.toOpen V (φ.sectionsEquiv u) := by
       apply Subtype.ext
@@ -58,8 +58,8 @@ theorem HasFibreRatioAt.map_iso (h : HasFibreRatioAt hp u b q) (φ : L.Iso N) :
     exact hu.map_iso ψ
 
 omit [IsManifold 𝓘(ℂ) ∞ B] in
-theorem HasProportionalFibreAt.map_iso (h : HasProportionalFibreAt hp u b q) (φ : L.Iso N) :
-    HasProportionalFibreAt hp (φ.sectionsEquiv u) b q := by
+theorem HasProportionalFiberAt.map_iso (h : HasProportionalFiberAt hp u b q) (φ : L.Iso N) :
+    HasProportionalFiberAt hp (φ.sectionsEquiv u) b q := by
   rcases h with ⟨hq, hu⟩ | ⟨U, hb, hchart, t, ht, J, hJ, hne, κ, A, s, m, a,
     hT, hu, ha, hm, hq⟩
   · left
@@ -68,7 +68,7 @@ theorem HasProportionalFibreAt.map_iso (h : HasProportionalFibreAt hp u b q) (φ
     rw [Iso.sectionsEquiv_apply]
     exact mul_ne_zero (φ.ne_zero x) (hu x hx)
   · let _ : Fintype J := hJ
-    let V := fibreTube hp.continuous U
+    let V := fiberTube hp.continuous U
     let ψ := φ.pullback (contMDiff_subtypeVal (U := V))
     have he : ψ.sectionsEquiv (L.toOpen V u) = N.toOpen V (φ.sectionsEquiv u) := by
       apply Subtype.ext

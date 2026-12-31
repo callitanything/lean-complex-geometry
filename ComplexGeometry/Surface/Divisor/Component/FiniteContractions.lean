@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Divisor.Component.ContractedComponent
 
 /-!
-# Finiteness of contracted values for fibres cut out by two sections
+# Finiteness of contracted values for fibers cut out by two sections
 -/
 
 @[expose] public noncomputable section
@@ -21,9 +21,9 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 variable {ι κ : Type*} {H : LineCocycle E X ι} {s : H.sections}
   {Y : Type*} {f : X → Y}
 
-/-- Every infinite fibre contains a whole component of the compact
+/-- Every infinite fiber contains a whole component of the compact
 divisor outside which the map is locally injective. -/
-theorem exists_component_of_infinite_fibre
+theorem exists_component_of_infinite_fiber
     (d : finrank ℂ E = 2) {J : LineCocycle E X κ} {j : J.sections}
     (D : IsCompactDivisor j)
     (hinj : ∀ x, j.val x ≠ 0 → ∃ U ∈ 𝓝 x, InjOn f U)
@@ -42,7 +42,7 @@ theorem exists_component_of_infinite_fibre
   exact ⟨⟨C.val,D.hypersurface.mem_components_of_irreducible
     (A.component C) C.property.1.1 hc⟩,hf⟩
 
-theorem finite_infinite_fibres_of_equations
+theorem finite_infinite_fibers_of_equations
     (d : finrank ℂ E = 2) {J : LineCocycle E X κ} {j : J.sections}
     (D : IsCompactDivisor j)
     (hinj : ∀ x, j.val x ≠ 0 → ∃ U ∈ 𝓝 x, InjOn f U)
@@ -53,7 +53,7 @@ theorem finite_infinite_fibres_of_equations
   let pt : ↥(divisorComponents j) → X := fun C ↦ C.property.1.1.nonempty.choose
   apply (Set.finite_range (f ∘ pt)).subset
   intro y hy
-  obtain ⟨C,hC⟩ := exists_component_of_infinite_fibre d D hinj heq hy
+  obtain ⟨C,hC⟩ := exists_component_of_infinite_fiber d D hinj heq hy
   exact ⟨C,hC C.property.1.1.nonempty.choose_spec⟩
 
 end ComplexGeometry.LineCocycle

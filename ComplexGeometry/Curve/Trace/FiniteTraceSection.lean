@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Curve.Trace.FibreTraceCoefficient
+public import ComplexGeometry.Curve.Trace.FiberTraceCoefficient
 
 /-!
 # Holomorphic extension of the differential trace at every value
@@ -23,7 +23,7 @@ include hq hc hf in
 theorem eventually_regular_of_finite_curve_map (b : B) :
     ∀ᶠ t in 𝓝[≠] b, ∀ x, q x = t → modelDifferential ℂ ℂ q x 1 ≠ 0 := by
   let := (hf b).fintype
-  have ha := (fibrePowerCharts hq (hf b)).eventually_covers hc
+  have ha := (fiberPowerCharts hq (hf b)).eventually_covers hc
   filter_upwards [ha.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with t ht hn
   exact ht.regular hq hn
 
@@ -31,17 +31,17 @@ namespace DifferentialTrace
 
 variable (η : (canonicalLine ℂ D).sections)
 
-/-- Use centred power charts at each individual value. -/
+/-- Use centered power charts at each individual value. -/
 def value (t : B) : ℂ :=
   letI := (hf t).fintype
-  (fibrePowerCharts hq (hf t)).traceCoefficient η t
+  (fiberPowerCharts hq (hf t)).traceCoefficient η t
 
 include hc in
 theorem value_of_regular (ht : ∀ x, q x = b → modelDifferential ℂ ℂ q x 1 ≠ 0)
     (T : Finset D) (hT : ∀ x, x ∈ T ↔ q x = b) :
     value hq hf η b = ∑ x ∈ T, η.val x / modelDifferential ℂ ℂ q x 1 := by
   let := (hf b).fintype
-  let A := fibrePowerCharts hq (hf b)
+  let A := fiberPowerCharts hq (hf b)
   have h := (A.eventually_covers hc).self_of_nhds
   have he := h.traceCoefficient_eq η hq ht T hT
   rw [transition_self (mem_chart_source ℂ b), one_mul] at he
@@ -51,9 +51,9 @@ include hc in
 theorem value_coeff (b : B) :
     letI := (hf b).fintype
     (canonicalLine ℂ B).coeff (value hq hf η) b =ᶠ[𝓝 b]
-      (fibrePowerCharts hq (hf b)).traceCoefficient η := by
+      (fiberPowerCharts hq (hf b)).traceCoefficient η := by
   let := (hf b).fintype
-  let A := fibrePowerCharts hq (hf b)
+  let A := fiberPowerCharts hq (hf b)
   filter_upwards [A.eventually_covers hc] with t ht
   change transition ℂ t b t * value hq hf η t = A.traceCoefficient η t
   by_cases he : t = b
@@ -69,7 +69,7 @@ theorem mem_sections : value hq hf η ∈ (canonicalLine ℂ B).sections := by
   apply (canonicalLine ℂ B).mem_sections_iff_at_index.mpr
   intro t
   let := (hf t).fintype
-  exact ((fibrePowerCharts hq (hf t)).contMDiffAt_traceCoefficient η).congr_of_eventuallyEq
+  exact ((fiberPowerCharts hq (hf t)).contMDiffAt_traceCoefficient η).congr_of_eventuallyEq
     (value_coeff hq hc hf η t)
 
 end DifferentialTrace

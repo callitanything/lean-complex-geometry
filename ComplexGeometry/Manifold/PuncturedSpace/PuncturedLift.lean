@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Map.Finite.FiniteFibreLimit
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+public import ComplexGeometry.Topology.Map.Finite.FiniteFiberLimit
+public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 public import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
 
 /-!
-# Limits on punctured neighbourhoods in a complex curve
+# Limits on punctured neighborhoods in a complex curve
 -/
 
 @[expose] public noncomputable section
@@ -17,7 +17,7 @@ namespace ComplexGeometry
 
 variable {A B X : Type*} [TopologicalSpace A] [ChartedSpace ℂ A] {a : A}
 
-/-- Connected sets form a basis for the punctured neighbourhood filter. -/
+/-- Connected sets form a basis for the punctured neighborhood filter. -/
 theorem exists_preconnected_punctured (a : A) (U : Set A) (hu : U ∈ 𝓝[≠] a) :
     ∃ V ∈ 𝓝[≠] a, V ⊆ U ∧ IsPreconnected V := by
   let e := chartAt ℂ a
@@ -40,11 +40,11 @@ theorem exists_preconnected_punctured (a : A) (U : Set A) (hu : U ∈ 𝓝[≠] 
 variable [TopologicalSpace X] [TopologicalSpace B] [T2Space B] {x : X}
   {i : B → X} {u : A → B}
 
-theorem exists_punctured_limit_of_finite_fibre (hi : IsProperMap i)
+theorem exists_punctured_limit_of_finite_fiber (hi : IsProperMap i)
     (hf : (i ⁻¹' {x}).Finite) (hc : ∀ᶠ z in 𝓝[≠] a, ContinuousAt u z)
     (h : Tendsto (i ∘ u) (𝓝[≠] a) (𝓝 x)) :
     ∃ b, i b = x ∧ Tendsto u (𝓝[≠] a) (𝓝 b) := by
   have : (𝓝[≠] a).NeBot := nhdsNE_neBot_curve a
-  exact exists_tendsto_of_finite_fibre hi hf (exists_preconnected_punctured a) hc h
+  exact exists_tendsto_of_finite_fiber hi hf (exists_preconnected_punctured a) hc h
 
 end ComplexGeometry

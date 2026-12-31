@@ -25,7 +25,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p}
   [T1Space B] {q : B → ℚ} (ho : IsOpenMap p) (hc : IsClosedMap p) (hs : Surjective p)
-  (h : ∀ b, HasFibreRatioAt hp u b (q b)) (k : ℕ)
+  (h : ∀ b, HasFiberRatioAt hp u b (q b)) (k : ℕ)
 
 variable [IsManifold 𝓘(ℂ, E) ∞ M] [CompactSpace M] [ConnectedSpace M]
 
@@ -41,7 +41,7 @@ theorem floorRemainderLine_isTorsion_iff :
 theorem floorRemainderLine_isTrivial_iff_dvd [CompactSpace B] (hk : 0 < k) :
     (floorRemainderLine ho hc hs h k).IsTrivial ↔
       commonDenominator (ratioDivisor ho hc hs h) ∣ k ∧
-        ∀ b, HasProportionalFibreAt hp u b (q b) := by
+        ∀ b, HasProportionalFiberAt hp u b (q b) := by
   constructor
   · intro ht
     have htor : (floorRemainderLine ho hc hs h k).IsTorsion :=

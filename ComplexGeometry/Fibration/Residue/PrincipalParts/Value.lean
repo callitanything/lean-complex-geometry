@@ -50,7 +50,7 @@ theorem principalPartsTrace_congr {u v : moduleStalk ((holomorphicPushforward hp
 
 theorem firstImageResidue_germ (hgen : Epi (principalPartsBoundary hj hs e he hd hp))
     {U : Opens B} (hb : b ∈ U)
-    (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)) :
+    (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)) :
     moduleStalkMap b (firstImageResidue hj hs e he hd hp hpr hf η hgen)
       (moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) (moduleGerm _ hb v)) =
     moduleGerm (canonicalLine ℂ B).moduleSheaf hb

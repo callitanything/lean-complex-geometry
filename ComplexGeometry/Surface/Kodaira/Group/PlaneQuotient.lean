@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Presentation
-public import ComplexGeometry.Topology.GroupAction.Proper.FibreDisplacement
+public import ComplexGeometry.Topology.GroupAction.Proper.FiberDisplacement
 public import ComplexGeometry.Manifold.Quotient.QuotientModels
 
 /-!
@@ -20,7 +20,7 @@ variable (d : KodairaData)
 instance instProperlyDiscontinuousSMulShift : ProperlyDiscontinuousSMul d.Shift (ℂ × ℂ) := by
   let a := fun p : (ℂ × ℂ) × (ℂ × ℂ) ↦ p.2.1 - p.1.1
   let b := fun p : (ℂ × ℂ) × (ℂ × ℂ) ↦ p.2.2 - p.1.2 - d.c * star (a p) * p.1.1
-  refine properlyDiscontinuousSMul_of_fibre_displacement d.base d.fibre Shift.u Shift.v d.q
+  refine properlyDiscontinuousSMul_of_fiber_displacement d.base d.fiber Shift.u Shift.v d.q
     Shift.mem (fun _ _ ↦ Shift.ext) a b (by unfold a; fun_prop)
     (by unfold b a; fun_prop) ?_ ?_
   · intro g x
@@ -50,7 +50,7 @@ variable {d} {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 theorem IsPresentation.exists_diffeomorph (h : d.IsPresentation E p) :
     ∃ e : d.Surface ≃ₘ⟮𝓘(ℂ, ℂ × ℂ), 𝓘(ℂ, E)⟯ Y, e ∘ d.proj = p :=
-  exists_diffeomorph_of_same_fibres_models d.presentation.localDiffeomorph
+  exists_diffeomorph_of_same_fibers_models d.presentation.localDiffeomorph
     d.presentation.surjective h.localDiffeomorph h.surjective
     (fun x y ↦ (d.presentation.orbits x y).trans (h.orbits x y).symm)
 

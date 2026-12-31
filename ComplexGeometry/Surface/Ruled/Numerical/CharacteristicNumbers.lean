@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Ruled.Numerical.SecondBetti
 public import ComplexGeometry.Surface.Ruled.Numerical.CanonicalSquare
 public import ComplexGeometry.Surface.Ruled.BaseBetti
-public import ComplexGeometry.Fibration.SurfaceFibre.SurfaceBetti
+public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
 
 /-!
 # The Betti numbers and characteristic numbers of a ruling over a curve
@@ -26,8 +26,8 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
 
-theorem IsHolomorphicFibreBundle.eulerChar_of_sphere
-    (h : IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
+theorem IsHolomorphicFiberBundle.eulerChar_of_sphere
+    (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) (d : finrank ℂ E = 2) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     eulerChar X = 4 * (1 - (curveGenus B : ℤ)) := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X

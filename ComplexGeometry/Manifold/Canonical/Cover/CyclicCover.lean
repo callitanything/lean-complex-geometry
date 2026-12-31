@@ -117,7 +117,7 @@ theorem exists_cover_lift [T2Space X] [CompactSpace X] [ConnectedSpace X]
   obtain ⟨u, hu, he⟩ := (exists_lift_iff s hn hs hπ).mpr hX
   obtain ⟨d, hd', h⟩ := exists_finite_local_sheets hu
   have hl : HasLocalSheets E u d := h
-  exact ⟨u, isCoveringMap_of_constant_card hu.isLocalHomeomorph hd' hl.card_fibre,
+  exact ⟨u, isCoveringMap_of_constant_card hu.isLocalHomeomorph hd' hl.card_fiber,
     surjective_of_compact_localDiffeomorph hu, hu, he⟩
 
 end CanonicalRoot
@@ -147,7 +147,7 @@ theorem exists_cyclic_canonical_cover (h : 0 < canonicalOrder E M) :
   exact ⟨X, inferInstance, inferInstance, inferInstance, CanonicalRoot.base, inferInstance,
     inferInstance, inferInstance, CanonicalRoot.isCoveringMap_base, CanonicalRoot.surjective_base,
     CanonicalRoot.isLocalDiffeomorph_base, CanonicalRoot.canonicalOrder_eq_one,
-    CanonicalRoot.card_fibre, CanonicalRoot.isCyclic_deck, ⟨CanonicalRoot.deckEquiv⟩⟩
+    CanonicalRoot.card_fiber, CanonicalRoot.isCyclic_deck, ⟨CanonicalRoot.deckEquiv⟩⟩
 
 end
 

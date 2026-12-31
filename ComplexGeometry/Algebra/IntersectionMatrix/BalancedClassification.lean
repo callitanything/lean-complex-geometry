@@ -57,7 +57,7 @@ theorem weights_equal_of_degree_le_two (hpos : ∀ v, 0 < w v)
   have hregular (t : V) : G.degree t = 2 :=
     degree_two_of_degree_le_two G w hbal hpos hdegree t
   have hstep (t u : V) (ht : w t = w m) (htu : G.Adj t u) : w u = w m := by
-    have hs := balance_sum_neighbours G w hbal t
+    have hs := balance_sum_neighbors G w hbal t
     have heq : (∑ x ∈ G.neighborFinset t, w x) =
         ∑ _ ∈ G.neighborFinset t, w m := by
       rw [← hs, ht]
@@ -134,9 +134,9 @@ theorem exists_spanning_cycle_of_degree_two (hc : G.Connected)
   exact ⟨a,p,hp,cycle_spans_of_degree_le_two G hc (fun x ↦ (hdegree x).le) p hp⟩
 
 include hbal in
-theorem no_two_heavier_neighbours {v a b : V} (ha : G.Adj v a)
+theorem no_two_heavier_neighbors {v a b : V} (ha : G.Adj v a)
     (hb : G.Adj v b) (hab : a ≠ b) (hva : w v < w a) (hvb : w v < w b) : False := by
-  have h := two_neighbour_weights_le_twice G w hbal ha hb hab
+  have h := two_neighbor_weights_le_twice G w hbal ha hb hab
   omega
 
 include hbal in
@@ -152,12 +152,12 @@ theorem weight_le_of_degree_ge_three {v a : V} (ha : G.Adj v a)
   obtain ⟨b, hb, c, hc, hbc⟩ := Finset.one_lt_card.mp hcard
   have hb' := Finset.mem_erase.mp hb
   have hc' := Finset.mem_erase.mp hc
-  exact unique_other_neighbour_of_heavier G w hbal ha
+  exact unique_other_neighbor_of_heavier G w hbal ha
     ((G.mem_neighborFinset v b).mp hb'.2) ((G.mem_neighborFinset v c).mp hc'.2)
     hb'.1.symm hc'.1.symm hbc hlarge
 
 include hbal in
-theorem two_lower_neighbours_at_branch (hpos : ∀ v, 0 < w v)
+theorem two_lower_neighbors_at_branch (hpos : ∀ v, 0 < w v)
     {v a b c : V} (ha : G.Adj v a) (hb : G.Adj v b) (hc : G.Adj v c)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (hdeg : 3 ≤ G.degree v) :
     (w a < w v ∧ w b < w v) ∨ (w a < w v ∧ w c < w v) ∨
@@ -165,15 +165,15 @@ theorem two_lower_neighbours_at_branch (hpos : ∀ v, 0 < w v)
   have ha' := weight_le_of_degree_ge_three G w hbal ha hdeg
   have hb' := weight_le_of_degree_ge_three G w hbal hb hdeg
   have hc' := weight_le_of_degree_ge_three G w hbal hc hdeg
-  have hsum := three_neighbour_weights_le_twice G w hbal ha hb hc hab hac hbc
+  have hsum := three_neighbor_weights_le_twice G w hbal ha hb hc hab hac hbc
   have hp1 := hpos a
   have hp2 := hpos b
   have hp3 := hpos c
   omega
 
 include hbal in
-/-- Every branching vertex has two distinct neighbours of smaller weight. -/
-theorem exists_two_lower_neighbours (hpos : ∀ v, 0 < w v)
+/-- Every branching vertex has two distinct neighbors of smaller weight. -/
+theorem exists_two_lower_neighbors (hpos : ∀ v, 0 < w v)
     (v : V) (hdeg : 3 ≤ G.degree v) :
     ∃ a b, a ≠ b ∧ G.Adj v a ∧ G.Adj v b ∧ w a < w v ∧ w b < w v := by
   classical
@@ -184,7 +184,7 @@ theorem exists_two_lower_neighbours (hpos : ∀ v, 0 < w v)
   have ha' := (G.mem_neighborFinset v a).mp ha
   have hb' := (G.mem_neighborFinset v b).mp hb
   have hc' := (G.mem_neighborFinset v c).mp hc
-  rcases two_lower_neighbours_at_branch G w hbal hpos ha' hb' hc' hab hac hbc hdeg with
+  rcases two_lower_neighbors_at_branch G w hbal hpos ha' hb' hc' hab hac hbc hdeg with
     h | h | h
   · exact ⟨a,b,hab,ha',hb',h.1,h.2⟩
   · exact ⟨a,c,hac,ha',hc',h.1,h.2⟩
@@ -198,11 +198,11 @@ theorem degree_four_primitive_weights (hpos : ∀ v, 0 < w v) (hc : G.Connected)
   have hdegpos : 0 < G.degree v := by rw [hdegree]; decide
   obtain ⟨a, ha⟩ := (G.degree_pos_iff_exists_adj v).mp hdegpos
   have he : w v = 2 * w a :=
-    (degree_four_neighbours_are_leaves G w hbal hpos v hdegree ha).1
+    (degree_four_neighbors_are_leaves G w hbal hpos v hdegree ha).1
   have hd : w a ∣ Finset.univ.gcd w := Finset.dvd_gcd (fun t _ ↦ by
     rcases degree_four_graph_is_star G w hbal hpos hc v hdegree t with rfl | ht
     · rw [he]; exact dvd_mul_left _ _
-    · have ht' := (degree_four_neighbours_are_leaves G w hbal hpos v hdegree ht).1
+    · have ht' := (degree_four_neighbors_are_leaves G w hbal hpos v hdegree ht).1
       have hweight : w t = w a := by omega
       rw [hweight])
   rw [hprimitive] at hd
@@ -210,7 +210,7 @@ theorem degree_four_primitive_weights (hpos : ∀ v, 0 < w v) (hc : G.Connected)
   constructor
   · rw [he, hone]
   · intro u hu
-    have hu' := (degree_four_neighbours_are_leaves G w hbal hpos v hdegree hu).1
+    have hu' := (degree_four_neighbors_are_leaves G w hbal hpos v hdegree hu).1
     omega
 
 end ComplexGeometry.IntersectionMatrix

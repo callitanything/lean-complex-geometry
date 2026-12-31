@@ -46,17 +46,17 @@ theorem exists_lift_germ {f : B → X} (hf : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) �
     ∃ g : B → PointBlowup e a, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ g b ∧
       blowdown e a ∘ g =ᶠ[𝓝 b] f := by
   by_cases h : f b = a
-  · have hs : f b ∈ (centredChart e a).source := h.symm ▸ mem_centredChart_source e a
-    obtain ⟨c,g,hg,he⟩ := exists_model_factor ((contMDiffAt_centredChart e a hs).comp b hf)
+  · have hs : f b ∈ (centeredChart e a).source := h.symm ▸ mem_centeredChart_source e a
+    obtain ⟨c,g,hg,he⟩ := exists_model_factor ((contMDiffAt_centeredChart e a hs).comp b hf)
     have ht : g b ∈ (coord e a c).target := by
-      change (model c ∘ g) b ∈ (centredChart e a).target
+      change (model c ∘ g) b ∈ (centeredChart e a).target
       rw [he.eq_of_nhds]
-      exact (centredChart e a).map_source hs
+      exact (centeredChart e a).map_source hs
     refine ⟨(coord e a c).symm ∘ g, (contMDiffAt_coord_symm e a c ht).comp b hg,?_⟩
     filter_upwards [he,hf.continuousAt.eventually
-      ((centredChart e a).open_source.mem_nhds hs)] with w hw hw'
+      ((centeredChart e a).open_source.mem_nhds hs)] with w hw hw'
     exact (base_coord_symm e a c (g w)).trans
-      ((congrArg (centredChart e a).symm hw).trans ((centredChart e a).left_inv hw'))
+      ((congrArg (centeredChart e a).symm hw).trans ((centeredChart e a).left_inv hw'))
   · exact ⟨lift e a ∘ f, (contMDiffAt_lift e a h).comp b hf,EventuallyEq.rfl⟩
 
 end PointBlowup

@@ -14,13 +14,13 @@ variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  {p : X → B} {q : D → B} {b : B} {A : FibrePowerCharts q b} {U : Opens X} {m : ℕ}
-  (H : FibreLiftPowerData E p A U m)
+  {p : X → B} {q : D → B} {b : B} {A : FiberPowerCharts q b} {U : Opens X} {m : ℕ}
+  (H : FiberLiftPowerData E p A U m)
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   [IsManifold 𝓘(ℂ) ∞ D] [IsManifold 𝓘(ℂ) ∞ B] in
 /-- A regular power coordinate makes each local lift branch a submersion. -/
-theorem FibreLiftPowerData.branch_surjective_mfderiv (x : U)
+theorem FiberLiftPowerData.branch_surjective_mfderiv (x : U)
     (i : ↥(q ⁻¹' {b})) (ζ : {z : ℂ // z ^ m = 1})
     (hd : Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) H.coordinate x)) :
     Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) (H.branch i ζ) x) := by

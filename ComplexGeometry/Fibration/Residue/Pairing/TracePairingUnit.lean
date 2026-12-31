@@ -27,16 +27,16 @@ variable [T2Space D] (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q)
   (hc : IsClosedMap q) (hf : ∀ t, (q ⁻¹' {t}).Finite)
   {ι : Type*} {L : LineCocycle ℂ D ι} (a : L.Hom (canonicalLine ℂ D))
 
-/-- The trace detects the local ring of the entire finite fibre,
+/-- The trace detects the local ring of the entire finite fiber,
 including at a ramification point. -/
 theorem exists_differentialTraceOn_eq_one {x : D} (hx : q x = b)
     (hlt : (L.homLine (canonicalLine ℂ D)).vanishingOrder a x < localMultiplicity q x) :
-    ∃ (U : Opens B) (hb : b ∈ U) (v : L.sectionsOn (fibreTube hq.continuous U)),
+    ∃ (U : Opens B) (hb : b ∈ U) (v : L.sectionsOn (fiberTube hq.continuous U)),
       (differentialTraceOn hq hc hf U (a.mapOn _ v)).val ⟨b,hb⟩ = 1 := by
   classical
   let i : ↥(q ⁻¹' {b}) := ⟨x,hx⟩
   let _ := (hf b).fintype
-  let A := fibrePowerCharts hq (hf b)
+  let A := fiberPowerCharts hq (hf b)
   have ha := a.analyticAt_chartFactor (A.compatible i) (A.mem i)
   have ho := a.analyticOrderAt_chartFactor (A.compatible i) (A.mem i)
   rw [A.center i] at ha ho
@@ -57,10 +57,10 @@ theorem exists_differentialTraceOn_eq_one {x : D} (hx : q x = b)
 
 theorem differentialTraceOn_eq_zero_of_le
     (h : ∀ x, q x = b → localMultiplicity q x ≤ (L.homLine (canonicalLine ℂ D)).vanishingOrder a x)
-    {U : Opens B} (hb : b ∈ U) (v : L.sectionsOn (fibreTube hq.continuous U)) :
+    {U : Opens B} (hb : b ∈ U) (v : L.sectionsOn (fiberTube hq.continuous U)) :
     (differentialTraceOn hq hc hf U (a.mapOn _ v)).val ⟨b,hb⟩ = 0 := by
   let _ := (hf b).fintype
-  let A := fibrePowerCharts hq (hf b)
+  let A := fiberPowerCharts hq (hf b)
   let g := fun i : ↥(q ⁻¹' {b}) ↦ L.openCoeff v (L.indexAt i.val) ∘ (A.chart i).symm
   rw [differentialTraceOn_mapOn hq hc hf a A hb v g (fun i ↦ EventuallyEq.rfl)]
   refine Finset.sum_eq_zero fun i _ ↦ ?_
@@ -71,7 +71,7 @@ theorem differentialTraceOn_eq_zero_of_le
     ((h _ i.property).trans_eq ho.symm)
 
 theorem exists_differentialTraceOn_ne_zero_iff :
-    (∃ (U : Opens B) (hb : b ∈ U) (v : L.sectionsOn (fibreTube hq.continuous U)),
+    (∃ (U : Opens B) (hb : b ∈ U) (v : L.sectionsOn (fiberTube hq.continuous U)),
       (differentialTraceOn hq hc hf U (a.mapOn _ v)).val ⟨b,hb⟩ ≠ 0) ↔
       ∃ x, q x = b ∧ (L.homLine (canonicalLine ℂ D)).vanishingOrder a x < localMultiplicity q x := by
   constructor

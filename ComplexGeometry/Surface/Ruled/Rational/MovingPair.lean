@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
 public import ComplexGeometry.Divisor.Structure.DivisorSum
 
 /-!
-# Removing fixed components without losing fibre degree
+# Removing fixed components without losing fiber degree
 -/
 
 @[expose] public noncomputable section
@@ -23,9 +23,9 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 variable {d : finrank ℂ E = 2} {ι : Type*} {F : LineCocycle E X ι}
 variable {u : F.sections} {S : Set X}
 
-/-- Two sections independent along a reduced irreducible fibre still
+/-- Two sections independent along a reduced irreducible fiber still
 have degree one after cancellation. Multiplying the second section by
-the fibre equation then gives the pair used in the plane construction. -/
+the fiber equation then gives the pair used in the plane construction. -/
 theorem IsReducedSection.exists_moving_pair {κ : Type*} {L : LineCocycle E X κ}
     (h : F.IsReducedSection u S) (hi : IsIrreducibleAnalyticSubset E S)
     (hn : F.IsNefOnCurves d) (hl : F.intersectionNumber d L = 1)

@@ -30,33 +30,33 @@ variable {E F ι κ : Type*} {M B : Type}
 include hs
 
 theorem exists_iso_directApp_of_frame :
-    ∃ d : (((A.pullback hp).homLine K).restrict (fibreTube hp.continuous U)).Iso
-        (K.restrict (fibreTube hp.continuous U)),
-      d.sectionsEquiv (((A.pullback hp).homLine K).toOpen (fibreTube hp.continuous U)
+    ∃ d : (((A.pullback hp).homLine K).restrict (fiberTube hp.continuous U)).Iso
+        (K.restrict (fiberTube hp.continuous U)),
+      d.sectionsEquiv (((A.pullback hp).homLine K).toOpen (fiberTube hp.continuous U)
         (evaluationHom hp f)) = directApp hp f U s := by
   let z := A.pullbackOn hp U s
   have hz : ∀ x, z.val x ≠ 0 := fun x ↦ hs (tubeProjection hp.continuous U x)
-  refine ⟨evaluationAtFrameIso (K.restrict (fibreTube hp.continuous U)) hz, ?_⟩
+  refine ⟨evaluationAtFrameIso (K.restrict (fiberTube hp.continuous U)) hz, ?_⟩
   apply Subtype.ext
   funext x
-  change (evaluationAtFrameIso (K.restrict (fibreTube hp.continuous U)) hz).hom.val x *
+  change (evaluationAtFrameIso (K.restrict (fiberTube hp.continuous U)) hz).hom.val x *
     (evaluationHom hp f).val x.val = (directApp hp f U s).val x
   rw [evaluationAtFrameIso_apply]
   exact (mul_comm _ _).trans (directApp_apply hp f s x).symm
 
 variable {J : Type*} [Fintype J] {ν : J → Type*}
-  {R : ∀ j, LineCocycle E (fibreTube hp.continuous U) (ν j)} {t : ∀ j, (R j).sections}
+  {R : ∀ j, LineCocycle E (fiberTube hp.continuous U) (ν j)} {t : ∀ j, (R j).sections}
   {a m : J → ℕ}
 
 theorem presents_directApp_iff :
     Presents R t a (directApp hp f U s) ↔
-      Presents R t a (((A.pullback hp).homLine K).toOpen (fibreTube hp.continuous U)
+      Presents R t a (((A.pullback hp).homLine K).toOpen (fiberTube hp.continuous U)
         (evaluationHom hp f)) := by
   obtain ⟨d, hd⟩ := exists_iso_directApp_of_frame hp f hs
   constructor
   · intro hpresent
     have he : d.symm.sectionsEquiv (directApp hp f U s) =
-        ((A.pullback hp).homLine K).toOpen (fibreTube hp.continuous U) (evaluationHom hp f) := by
+        ((A.pullback hp).homLine K).toOpen (fiberTube hp.continuous U) (evaluationHom hp f) := by
       rw [← hd]
       change d.sectionsEquiv.symm (d.sectionsEquiv _) = _
       exact d.sectionsEquiv.symm_apply_apply _
@@ -67,7 +67,7 @@ theorem presents_directApp_iff :
     exact hpresent.map_iso d
 
 theorem eq_weights_directApp
-    (hu : Presents R t a (((A.pullback hp).homLine K).toOpen (fibreTube hp.continuous U)
+    (hu : Presents R t a (((A.pullback hp).homLine K).toOpen (fiberTube hp.continuous U)
       (evaluationHom hp f)))
     (hv : Presents R t m (directApp hp f U s)) (ht : HasTransverseArcs R t) :
     a = m := by

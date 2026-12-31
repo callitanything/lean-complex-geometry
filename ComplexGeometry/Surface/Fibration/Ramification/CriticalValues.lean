@@ -34,7 +34,7 @@ theorem exists_verticalRamification_cancellation (x : X) :
         surfaceVector e (chartDifferential E ℂ (curveParameter (p x) ∘ p) x y) := by
   by_cases hx : p x ∈ S
   · obtain ⟨u,hu,h₀,he⟩ := exists_unit_verticalRamification hp hs S hx
-    obtain ⟨W,hW,hn,hw⟩ := exists_fibreRamification_cancellation hp hs e x
+    obtain ⟨W,hW,hn,hw⟩ := exists_fiberRamification_cancellation hp hs e x
     refine ⟨fun y ↦ (u y)⁻¹ • W y, (hu.inv₀ h₀).smul hW,
       fun h ↦ smul_ne_zero (inv_ne_zero h₀) (hn (h hx)),?_⟩
     filter_upwards [hw,hu.continuousAt.eventually_ne h₀] with y hy hne

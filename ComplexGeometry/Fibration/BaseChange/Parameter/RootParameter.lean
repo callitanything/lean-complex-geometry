@@ -2,10 +2,10 @@ module
 
 public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 public import ComplexGeometry.Fibration.BaseChange.Parameter.RootRatioReduced
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootRatioFibre
+public import ComplexGeometry.Fibration.BaseChange.Parameter.RootRatioFiber
 
 /-!
-# Properties of the root coordinate along and off the central fibre
+# Properties of the root coordinate along and off the central fiber
 -/
 
 public section

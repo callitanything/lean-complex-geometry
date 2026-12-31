@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalCurve
 public import ComplexGeometry.Manifold.Embedding.SliceAtlas
 public import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
 public import ComplexGeometry.Divisor.Hypersurface.Cartier
-public import ComplexGeometry.Surface.Residue.Evaluation.FibrePrincipalParts
+public import ComplexGeometry.Surface.Residue.Evaluation.FiberPrincipalParts
 
 /-!
 # The principal parts boundary for a smooth horizontal curve in its embedded atlas
@@ -49,9 +49,9 @@ def boundary :
     hD.smooth.closed.isClosedEmbedding_subtypeVal hD.smooth.embeddedAtlas.injective_mfderiv_val hp
 
 theorem eventually_surjective_boundary [T2Space X] [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
-    (hpr : IsProperMap p) (hc : Dense {x | (fibreDivisorSection hp b).val x ≠ 0})
+    (hpr : IsProperMap p) (hc : Dense {x | (fiberDivisorSection hp b).val x ≠ 0})
     (hv : Subsingleton (moduleCohomology
-      (divisorModule (fibreDivisorSection hp b) (hD.smooth.line e)) 1)) :
+      (divisorModule (fiberDivisorSection hp b) (hD.smooth.line e)) 1)) :
     ∀ᶠ y in 𝓝 b, Surjective (moduleStalkMap y (hD.boundary hp e)) := by
   let := hD.smooth.embeddedAtlas.chartedSpace
   let := hD.smooth.embeddedAtlas.isManifold

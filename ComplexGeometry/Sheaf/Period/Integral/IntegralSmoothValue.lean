@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFibreValue
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFiberValue
 public import ComplexGeometry.Sheaf.InverseImage.Restriction.RestrictionSmooth
 
 /-!
-# From an integral class on the reduced fibre to a smooth fibre value
+# From an integral class on the reduced fiber to a smooth fiber value
 -/
 
 public section

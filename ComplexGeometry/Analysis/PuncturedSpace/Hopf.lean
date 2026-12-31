@@ -9,7 +9,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 # The determinant of a contracting generator
 
 The dynamical definition only requires some iterate to send the closed unit ball into
-each prescribed neighbourhood. Schwarz's lemma then bounds the derivatives of those
+each prescribed neighborhood. Schwarz's lemma then bounds the derivatives of those
 iterates at zero. This avoids a choice of normal form and any spectral hypothesis.
 
 A comparison of punctured covers carrying generators to generators, possibly with

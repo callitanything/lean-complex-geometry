@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.PencilFibre
+public import ComplexGeometry.Surface.Intersection.PencilFiber
 public import ComplexGeometry.Fibration.Stein.Factorization
 public import ComplexGeometry.LineBundle.Meromorphic.PencilMember
 
@@ -44,7 +44,7 @@ theorem exists_elliptic_factor_of_canonical_degree_zero (s t : L.sections)
     exists_stein_factorization_curve hf hf.continuous.isProperMap (surjective_pencilMap s t h ht hn) e
   let hB : CompactSpace B := hs.compactSpace hp.continuous
   refine ⟨B, top, chart, man, hT, hB, hC, hN, p, r, ?_, hr, he, hsr, hpr, hfin⟩
-  apply isEllipticFibration_of_fibre_members d hK hL hp hc
+  apply isEllipticFibration_of_fiber_members d hK hL hp hc
   intro b
   obtain ⟨u, _, hu, hz⟩ := exists_pencil_member s t h ht hn (r b)
   refine ⟨u, hu, fun x hx ↦ (hz x ?_).1⟩

@@ -29,11 +29,11 @@ theorem structureEulerChar_eq_zero_of_period_field
     (hm : IsRelativelyMinimal E p)
     (hn : ∀ x, verticalField f.holomorphic f.surjective D.R D.U D.correction D.e (D.R.indexAt (p x)) x ≠ 0) :
     structureEulerChar E X = 0 := by
-  apply (f.euler_eq_zero_iff_primitiveFibre hm).mpr
+  apply (f.euler_eq_zero_iff_primitiveFiber hm).mpr
   intro b
-  refine ⟨fun x ↦ primitiveFibreSection_zero_iff f.holomorphic f.surjective b x,?_⟩
+  refine ⟨fun x ↦ primitiveFiberSection_zero_iff f.holomorphic f.surjective b x,?_⟩
   intro x hx
-  have hb := (primitiveFibreSection_zero_iff f.holomorphic f.surjective b x).mp hx
+  have hb := (primitiveFiberSection_zero_iff f.holomorphic f.surjective b x).mp hx
   subst b
   exact (verticalField_ne_zero_iff f.holomorphic f.surjective D.R D.U D.correction
     D.e (x := x) (D.R.mem_domain (p x))).mp (hn x)

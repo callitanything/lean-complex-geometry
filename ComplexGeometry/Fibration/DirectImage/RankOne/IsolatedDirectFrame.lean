@@ -7,7 +7,7 @@ public import ComplexGeometry.Fibration.Curve.CurveSurjection
 /-!
 # A local basis at an isolated exceptional value
 
-The central fibre is unrestricted. In the global statement even
+The central fiber is unrestricted. In the global statement even
 surjectivity follows from the generic dimension hypothesis.
 -/
 
@@ -33,8 +33,8 @@ variable [T2Space M] [T2Space B]
 
 theorem exists_directFrame_of_proper_punctured (ho : IsOpenMap p) (hpr : IsProperMap p)
     (hr : ∀ᶠ a in 𝓝[≠] b, ∃ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFibreSectionDimension e hp L a hd = 1) :
-    ∃ U : Opens B, b ∈ U ∧ ∃ s : L.sectionsOn (fibreTube hp.continuous U),
+      regularFiberSectionDimension e hp L a hd = 1) :
+    ∃ U : Opens B, b ∈ U ∧ ∃ s : L.sectionsOn (fiberTube hp.continuous U),
       IsDirectFrame hp s := by
   obtain ⟨U, hbU, s, hs⟩ := exists_nonzero_tube_germ_of_proper e hp hpr hr
   obtain ⟨V, hVU, hbV, t, ht⟩ := exists_directFrame_of_nonzero_germ e hp ho hpr.isClosedMap hr hbU s hs
@@ -44,7 +44,7 @@ variable [PreconnectedSpace M] [Nontrivial B]
 
 theorem exists_directImageLine_of_generic_rank_one (hpr : IsProperMap p)
     (hr : ∀ᶠ a in Filter.codiscrete B, ∃ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFibreSectionDimension e hp L a hd = 1) :
+      regularFiberSectionDimension e hp L a hd = 1) :
     ∃ A : LineCocycle ℂ B B, Nonempty
       (A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf) := by
   have hsur : Surjective p := surjective_of_generic_rank_one e hp hpr hr

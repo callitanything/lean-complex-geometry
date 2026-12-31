@@ -17,7 +17,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -28,13 +28,13 @@ open ProjectiveGrowth
 
 namespace Atlas
 
-variable (T : Atlas P) {p q r : ↥T.centres}
+variable (T : Atlas P) {p q r : ↥T.centers}
 
-def Valid (p q : ↥T.centres) (v : E) (x : RiemannSphere) : Prop :=
-  v + T.centre q x ∈ (T.chart q).target ∧
-    (T.chart q).symm (v + T.centre q x) ∈ (T.chart p).source
+def Valid (p q : ↥T.centers) (v : E) (x : RiemannSphere) : Prop :=
+  v + T.center q x ∈ (T.chart q).target ∧
+    (T.chart q).symm (v + T.center q x) ∈ (T.chart p).source
 
-theorem valid_near (C : IsEmbeddedRationalCurve E i) (p q : ↥T.centres) :
+theorem valid_near (C : IsEmbeddedRationalCurve E i) (p q : ↥T.centers) :
     ∀ᶠ v in 𝓝 (0 : E), ∀ x ∈ closure (T.patch p) ∩ closure (T.patch q),
       T.Valid p q v x := by
   have hk : IsCompact (closure (T.patch p) ∩ closure (T.patch q)) :=
@@ -43,15 +43,15 @@ theorem valid_near (C : IsEmbeddedRationalCurve E i) (p q : ↥T.centres) :
   intro x hx
   have hq : i x ∈ (T.chart q).source := (T.regular q x hx.2).ambient
   have hp : i x ∈ (T.chart p).source := (T.regular p x hx.1).ambient
-  have hv : (0 : E) + T.centre q x ∈ (T.chart q).target := by
+  have hv : (0 : E) + T.center q x ∈ (T.chart q).target := by
     rw [zero_add]
     exact (T.chart q).map_source hq
   have hu : ContinuousAt Prod.snd ((0 : E),x) := continuousAt_snd
-  have hc := (T.regular_centre C hx.2).continuousAt.comp hu
-  have h : ContinuousAt (fun y : E × RiemannSphere ↦ y.1 + T.centre q y.2) (0,x) :=
+  have hc := (T.regular_center C hx.2).continuousAt.comp hu
+  have h : ContinuousAt (fun y : E × RiemannSphere ↦ y.1 + T.center q y.2) (0,x) :=
     continuousAt_fst.add hc
-  have hs : (T.chart q).symm ((0 : E) + T.centre q x) ∈ (T.chart p).source := by
-    rw [zero_add,centre,(T.chart q).left_inv hq]
+  have hs : (T.chart q).symm ((0 : E) + T.center q x) ∈ (T.chart p).source := by
+    rw [zero_add,center,(T.chart q).left_inv hq]
     exact hp
   exact (h.tendsto.eventually ((T.chart q).open_target.eventually_mem hv)).and
     ((((T.chart q).symm.continuousAt hv).comp_of_eq h rfl).tendsto.eventually
@@ -93,6 +93,6 @@ end Arcs
 
 end Atlas
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

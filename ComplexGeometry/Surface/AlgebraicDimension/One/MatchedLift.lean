@@ -2,7 +2,7 @@ module
 public import ComplexGeometry.Fibration.BaseChange.MatchedLiftConnected
 public import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
 public import ComplexGeometry.Manifold.Meromorphic.CoverDimension
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFibreValues
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberValues
 
 /-! # Elliptic fibrations from matched lift coverings -/
 
@@ -22,7 +22,7 @@ variable {E X D B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   (hq : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ q) (hqclosed : IsClosedMap q) (hqsurj : Surjective q)
   (hf : ∀ b : B, (q ⁻¹' {b}).Finite)
   (hmatch : ∀ (b : B) (i : ↥(q ⁻¹' {b})),
-    localMultiplicity q i.val = fibreMultiplicity f.holomorphic f.surjective b)
+    localMultiplicity q i.val = fiberMultiplicity f.holomorphic f.surjective b)
   (hsm : ∀ b, IsSmoothHypersurface ℂ E (p ⁻¹' {b}))
 
 include f ha hq hqclosed hqsurj hf hmatch hsm in
@@ -37,7 +37,7 @@ theorem matchedLift_isEllipticFibration :
   let : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) := isManifold_liftAtlas hπ.isLocalHomeomorph
   let : T2Space (HolomorphicLiftSpace E p q) := t2Space_of_coveringMap hπ
   let : CompactSpace (HolomorphicLiftSpace E p q) := compactSpace_holomorphicLiftSpace f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch
-  obtain ⟨e,b,hb,_,_⟩ := f.exists_regularFibre
+  obtain ⟨e,b,hb,_,_⟩ := f.exists_regularFiber
   have hconn := holomorphicLiftValue_connected f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch e f.connected hsm ⟨b,hb⟩
   let : ConnectedSpace (HolomorphicLiftSpace E p q) := hconn.2
   have ha' : algebraicDimension E (HolomorphicLiftSpace E p q) ≤ 1 := by
@@ -50,12 +50,12 @@ omit [CompactSpace D] in
 include f hq hqclosed hqsurj hf hmatch hsm in
 /-- The matched lift space is connected. -/
 theorem matchedLift_connectedSpace : ConnectedSpace (HolomorphicLiftSpace E p q) := by
-  obtain ⟨e,b,hb,_,_⟩ := f.exists_regularFibre
+  obtain ⟨e,b,hb,_,_⟩ := f.exists_regularFiber
   exact (holomorphicLiftValue_connected f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch e f.connected hsm ⟨b,hb⟩).2
 
 include f ha hq hqclosed hqsurj hf hmatch hsm in
-/-- The matched lift fibration has no multiple fibres. -/
-theorem matchedLift_multipleFibreValues_eq_empty :
+/-- The matched lift fibration has no multiple fibers. -/
+theorem matchedLift_multipleFiberValues_eq_empty :
     let hπ := (holomorphicLiftBase_covering_of_matchedMultiplicity f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch).1
     letI : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
     letI : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) := isManifold_liftAtlas hπ.isLocalHomeomorph
@@ -64,7 +64,7 @@ theorem matchedLift_multipleFibreValues_eq_empty :
     letI : ConnectedSpace (HolomorphicLiftSpace E p q) := matchedLift_connectedSpace f hq hqclosed hqsurj hf hmatch hsm
     letI : Nontrivial D := hqsurj.nontrivial
     let F := matchedLift_isEllipticFibration f ha hq hqclosed hqsurj hf hmatch hsm
-    multipleFibreValues F.holomorphic F.surjective = ∅ := by
+    multipleFiberValues F.holomorphic F.surjective = ∅ := by
   let hπ := (holomorphicLiftBase_covering_of_matchedMultiplicity f.holomorphic f.surjective hq hqclosed hqsurj hf hmatch).1
   let : ChartedSpace E (HolomorphicLiftSpace E p q) := liftAtlas E hπ.isLocalHomeomorph
   let : IsManifold 𝓘(ℂ,E) ∞ (HolomorphicLiftSpace E p q) := isManifold_liftAtlas hπ.isLocalHomeomorph
@@ -73,11 +73,11 @@ theorem matchedLift_multipleFibreValues_eq_empty :
   let : ConnectedSpace (HolomorphicLiftSpace E p q) := matchedLift_connectedSpace f hq hqclosed hqsurj hf hmatch hsm
   let : Nontrivial D := hqsurj.nontrivial
   let F := matchedLift_isEllipticFibration f ha hq hqclosed hqsurj hf hmatch hsm
-  obtain ⟨e,_,_,_,_⟩ := f.exists_regularFibre
-  have hd := holomorphicLiftValue_submersive_of_smoothFibres f.holomorphic f.surjective hq hqclosed hf hmatch hπ e f.connected hsm
+  obtain ⟨e,_,_,_,_⟩ := f.exists_regularFiber
+  have hd := holomorphicLiftValue_submersive_of_smoothFibers f.holomorphic f.surjective hq hqclosed hf hmatch hπ e f.connected hsm
   ext d
   simp only [mem_empty_iff_false, iff_false]
   intro hdmem
-  obtain ⟨y,hy,_⟩ := multipleFibreValues_subset_criticalValues F.holomorphic F.surjective hdmem
+  obtain ⟨y,hy,_⟩ := multipleFiberValues_subset_criticalValues F.holomorphic F.surjective hdmem
   exact hy (hd y)
 end ComplexGeometry

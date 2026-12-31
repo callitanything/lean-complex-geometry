@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
 public import ComplexGeometry.Sheaf.InverseImage.Germ.SubsetRestriction
 
 /-!
-# Values of the first higher direct image on the reduced fibres
+# Values of the first higher direct image on the reduced fibers
 -/
 
 @[expose] public noncomputable section
@@ -29,7 +29,7 @@ variable {E F : Type*} {M N : Type}
 
 variable (b : N)
 
-/-- Evaluation on the fibre with the sheaf of locally extendible functions. -/
+/-- Evaluation on the fiber with the sheaf of locally extendible functions. -/
 def holomorphicFirstReducedValue :
     moduleCohomology (holomorphicFirstDirectImage hf) 0 →+
       Hs (holomorphicRestrictions E (f ⁻¹' {b})).sheaf 1 :=

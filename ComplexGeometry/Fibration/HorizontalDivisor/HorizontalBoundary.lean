@@ -35,7 +35,7 @@ theorem boundary_compact : IsCompact H.boundary := by
 
 theorem notMem_image_boundary : b ∉ p '' H.boundary := by
   rintro ⟨_,⟨⟨w,z⟩,⟨hw,hz⟩,rfl⟩,he⟩
-  have h : z = 0 := (H.fibre _ (H.mem_box hw (sphere_subset_closedBall hz))).mp he
+  have h : z = 0 := (H.fiber _ (H.mem_box hw (sphere_subset_closedBall hz))).mp he
   exact H.pos.ne' (by simpa [h,mem_sphere] using (show dist z 0 = H.radius from hz).symm)
 
 variable [T2Space B] (hp : Continuous p)

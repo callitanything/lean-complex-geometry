@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.ProjectivePlane.ProjectionRegular
 public import ComplexGeometry.Surface.ProjectivePlane.EmbeddedLines
 public import ComplexGeometry.Surface.Blowup.Pencil.RationalMember
-public import ComplexGeometry.Surface.Blowup.Pencil.OffCentre
+public import ComplexGeometry.Surface.Blowup.Pencil.OffCenter
 public import ComplexGeometry.Surface.ProjectivePlane.PencilMembership
 public import ComplexGeometry.Surface.Ruled.Bundle
 
@@ -26,28 +26,28 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   (e : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,ℂ × ℂ)⟯ ProjectivePlane)
   [FiniteDimensional ℂ E] [T2Space X] {u : E ≃L[ℂ] ℂ × ℂ}
-  (D : PencilResolution u (pencilCentre e) (coordinate e 1) (coordinate e 2))
+  (D : PencilResolution u (pencilCenter e) (coordinate e 1) (coordinate e 2))
 
 /-- All the strict transforms are embedded spheres, including the member
 over infinity. -/
-theorem exists_coordinate_pencil_fibre (b : RiemannSphere) :
-    ∃ j : RiemannSphere → PointBlowup u (pencilCentre e), IsEmbeddedRationalCurve E j ∧
+theorem exists_coordinate_pencil_fiber (b : RiemannSphere) :
+    ∃ j : RiemannSphere → PointBlowup u (pencilCenter e), IsEmbeddedRationalCurve E j ∧
       range j = D.projection ⁻¹' {b} := by
   induction b using OnePoint.rec with
   | coe c =>
-    exact D.exists_rational_fibre_of_member _ (embedded_pencilLine e 1 c)
+    exact D.exists_rational_fiber_of_member _ (embedded_pencilLine e 1 c)
       fun _ hy ↦ (D.projection_coe_iff c hy).trans (mem_pencilLine_finite e c hy).symm
   | infty =>
-    exact D.exists_rational_fibre_of_member _ (embedded_pencilLine e 0 0)
+    exact D.exists_rational_fiber_of_member _ (embedded_pencilLine e 0 0)
       fun _ hy ↦ (D.projection_infinity_iff hy).trans (mem_pencilLine_infinity e hy).symm
 
 variable [CompactSpace X]
 
 /-- A holomorphic projective line bundle with its actual projection. -/
 theorem ruling_of_coordinate_pencil :
-    IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere D.projection :=
-  isHolomorphicFibreBundle_of_rational_fibres D.holomorphic
+    IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere D.projection :=
+  isHolomorphicFiberBundle_of_rational_fibers D.holomorphic
     D.holomorphic.continuous.isProperMap (submersion_coordinate_pencil e D)
-    (exists_coordinate_pencil_fibre e D) (finrank_eq_two u)
+    (exists_coordinate_pencil_fiber e D) (finrank_eq_two u)
 
 end ComplexGeometry.ProjectivePlane

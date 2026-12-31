@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.FibreDegreeOne
+public import ComplexGeometry.Surface.Ruled.Rational.FiberDegreeOne
 
 /-!
-# Two independent sections modulo a fibre
+# Two independent sections modulo a fiber
 -/
 
 @[expose] public noncomputable section
@@ -20,7 +20,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 variable {d : finrank ℂ E = 2} {ι : Type} {F : LineCocycle E X ι}
 
-/-- Twisting a degree-one line by the fibre increases its Riemann–Roch
+/-- Twisting a degree-one line by the fiber increases its Riemann–Roch
 term by four in the doubled formula. If every jump were at most one,
 the section count would contradict that formula for a large twist. -/
 theorem IsNefOnCurves.exists_jump_of_isotropic (h : F.IsNefOnCurves d) (ha : algebraicDimension E X = 2)

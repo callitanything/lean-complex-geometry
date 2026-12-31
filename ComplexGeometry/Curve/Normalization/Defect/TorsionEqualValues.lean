@@ -48,16 +48,16 @@ theorem extendsEqualValues_of_torsion (x : X) :
     exact (show i b.val = x from b.property) ▸ h.mem b.val
   obtain ⟨c,hc⟩ := h.exists_point hx
   let c' : ↥(i ⁻¹' {x}) := ⟨c,hc⟩
-  obtain ⟨t,ht⟩ := h.exists_section_mod_fibrePullback d hr K hz (Pi.single x u)
+  obtain ⟨t,ht⟩ := h.exists_section_mod_fiberPullback d hr K hz (Pi.single x u)
   obtain ⟨a,ha⟩ := ht x
   rw [Pi.single_eq_same] at ha
   have hval (b : B) (hb : i b = x) : t.val b = value (u c') + value a := by
     let y : ↥(i ⁻¹' {x}) := ⟨b,hb⟩
     have he := congrArg value (ha y)
-    rw [map_sub,value_sectionGerm,value_fibrePullback,hu y c'] at he
+    rw [map_sub,value_sectionGerm,value_fiberPullback,hu y c'] at he
     exact (sub_eq_iff_eq_add'.mp he)
-  obtain ⟨g,hg,he⟩ := extend_equal_coeff_on_fibre h.holomorphic h.mem hm hw hn t hx hval
-  have hv (b : ↥(i ⁻¹' {x})) : fibrePullback h.holomorphic x (ofFun hg) b =
+  obtain ⟨g,hg,he⟩ := extend_equal_coeff_on_fiber h.holomorphic h.mem hm hw hn t hx hval
+  have hv (b : ↥(i ⁻¹' {x})) : fiberPullback h.holomorphic x (ofFun hg) b =
       sectionGerm t b.val := by
     rcases b with ⟨b,hb⟩
     change i b = x at hb

@@ -29,7 +29,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hs e hr hv hg in
 /-- The point subtracted on the base is allowed to have a singular
-fibre. Regularity is required only at the point being added. -/
+fiber. Regularity is required only at the point being added. -/
 theorem exists_point_difference_twist
     (hm : ∀ A : LineCocycle ℂ B (B × B × B), A.degree = 1 →
       0 < finrank ℂ ((A.pullback hp).tensor J).sections) :
@@ -49,7 +49,7 @@ theorem exists_point_difference_twist
     ((P.pullback hp).homLine (F.tensor L))).mp (by
       simp only [A,F,L,homLine,pullback_tensor,pullback_power,picardClass_tensor,mul_assoc])
   have ht := (hm A hA).trans_eq g.sectionsEquivComplex.finrank_eq
-  obtain ⟨z,v,hn,a,ha⟩ := exists_divisible_by_fibre_of_move hp hs b e hr L h₁ hg hc ht
+  obtain ⟨z,v,hn,a,ha⟩ := exists_divisible_by_fiber_of_move hp hs b e hr L h₁ hg hc ht
   let Q := line (point z)
   obtain ⟨f⟩ := (picardClass_eq_iff ((Q.pullback hp).homLine L)
     (((Q.homLine H).pullback hp).tensor J)).mp (by

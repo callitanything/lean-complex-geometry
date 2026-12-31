@@ -14,7 +14,7 @@ open scoped Topology
 
 namespace ComplexGeometry
 
-/-- Left translations commute with the changes of fibre coordinates. -/
+/-- Left translations commute with the changes of fiber coordinates. -/
 structure FlatPrincipal {ι X G : Type*} [TopologicalSpace X] [Group G]
     [TopologicalSpace G] [DiscreteTopology G] (D : FiberBundleCore ι X G) : Prop where
   equivariant : ∀ i j x, x ∈ D.baseSet i → x ∈ D.baseSet j →

@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralFibreEquiv
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFiberEquiv
 public import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveIntegralSection
 public import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
 
 /-!
-# A single fibre of rank two suffices to divide an integral section
+# A single fiber of rank two suffices to divide an integral section
 -/
 
 public section
@@ -30,15 +30,15 @@ attribute [local instance] push_leftExact push_additive enough has_ext
 
 include h
 
-theorem exists_primitive_integral_section_of_fibre [PreconnectedSpace ↥U]
-    (a : U) (ha : Nonempty (fibreCohomology p a.val ℤ ≃+ (ℤ × ℤ)))
+theorem exists_primitive_integral_section_of_fiber [PreconnectedSpace ↥U]
+    (a : U) (ha : Nonempty (fiberCohomology p a.val ℤ ≃+ (ℤ × ℤ)))
     {z : integralFirstSections p U} (hz : z ≠ 0) :
     ∃ (n : ℕ) (_ : 0 < n) (s : integralFirstSections p U),
       n • s = z ∧ IsPrimitiveIntegralSection p hp s := by
   classical
   let : Nonempty ↥U := ⟨a⟩
   let : ConnectedSpace ↥U := ConnectedSpace.mk (toPreconnectedSpace := inferInstance) ⟨a⟩
-  have hG (b : U) : Nonempty (fibreCohomology p b.val ℤ ≃+ (ℤ × ℤ)) :=
+  have hG (b : U) : Nonempty (fiberCohomology p b.val ℤ ≃+ (ℤ × ℤ)) :=
     ⟨(Classical.choice (nonempty_integralFirstEquiv p hp h a b)).symm.trans (Classical.choice ha)⟩
   let J := injectiveResolution (GX (TopCat.of X) ℤ)
   have hnonzero (b : U) : integralFirstValue p hp b.val b.property z ≠ 0 := by

@@ -13,13 +13,13 @@ public import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeDiscriminant
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsEntireFibreFlow
+namespace ComplexGeometry.IsEntireFiberFlow
 
 variable {E X B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : X → B} {V : X → E} {F : ℂ → X → X} {U : Set B}
-  (e : E ≃ₗ[ℂ] ℂ × ℂ) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hF : IsEntireFibreFlow p V U F)
+  (e : E ≃ₗ[ℂ] ℂ × ℂ) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hF : IsEntireFiberFlow p V U F)
   (hd : ∀ x, p x ∈ U → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
   (hn : ∀ x, p x ∈ U → V x ≠ 0) (hc : ∀ c ∈ U, IsPreconnected (p ⁻¹' {c}))
 
@@ -27,7 +27,7 @@ include e hp hF hd hn hc
 
 theorem mem_timePeriods_iff_return {x : X} (hx : p x ∈ U) (t : ℂ) :
     t ∈ timePeriods p F (p x) ↔ F t x = x :=
-  hF.mem_timePeriods_iff hx (regularFibreAtlas e hp (p x) (fun y hy ↦ hd y (hy ▸ hx)))
+  hF.mem_timePeriods_iff hx (regularFiberAtlas e hp (p x) (fun y hy ↦ hd y (hy ▸ hx)))
     (fun y hy ↦ hn y (hy ▸ hx)) (hc _ hx) rfl
 
 theorem regular_discriminant [T2Space X] (ho : IsOpen U) (hpr : IsProperMap p)
@@ -45,4 +45,4 @@ theorem regular_discriminant [T2Space X] (ho : IsOpen U) (hpr : IsProperMap p)
   rw [show timePeriods p F b = P.lattice from h.self_of_nhds.2.2.2]
   exact periodDiscriminant_ne_zero _
 
-end ComplexGeometry.IsEntireFibreFlow
+end ComplexGeometry.IsEntireFiberFlow

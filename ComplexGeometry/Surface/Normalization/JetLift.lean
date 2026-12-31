@@ -35,16 +35,16 @@ variable {ι κ : Type*} {L : LineCocycle E X ι} {s : L.sections}
 include d ha in
 /-- Prescribe the discrepancy of arbitrary branch germs modulo one
 ambient germ at each point of the reduced curve. -/
-theorem exists_section_mod_fibrePullback_of_degree
+theorem exists_section_mod_fiberPullback_of_degree
     (hd : 2 * (curveGenus B : ℤ) - 2 + CurveDivisor.degree (h.branchJetDivisor d ha) <
       (K.pullback h.holomorphic).degree)
     (u : ∀ x : X, ∀ a : ↥(i ⁻¹' {x}), holomorphicGerms ℂ a.val) :
     ∃ t : (K.pullback h.holomorphic).sections, ∀ x,
       (fun a : ↥(i ⁻¹' {x}) ↦ sectionGerm t a.val - u x a) ∈
-        Set.range (fibrePullback h.holomorphic x) := by
+        Set.range (fiberPullback h.holomorphic x) := by
   obtain ⟨t,ht⟩ := (K.pullback h.holomorphic).exists_section_mod_parameter_pow
     _ (h.branchJetDivisor_nonneg d ha) hd (fun b ↦ u (i b) ⟨b,rfl⟩)
-  refine ⟨t,fun x ↦ h.mem_range_fibrePullback_of_jet d ha x _ ?_⟩
+  refine ⟨t,fun x ↦ h.mem_range_fiberPullback_of_jet d ha x _ ?_⟩
   rintro ⟨b,hb⟩
   change i b = x at hb
   subst x
@@ -55,7 +55,7 @@ theorem surjective_pullbackQuotient_of_degree
       (K.pullback h.holomorphic).degree) :
     Surjective (moduleCohomologyMap 0 (cokernel.π (K.pullbackUnit h.holomorphic))) :=
   K.surjective_pullbackQuotient_of_germs h.holomorphic h.proper.isClosedMap h.finite
-    (h.exists_section_mod_fibrePullback_of_degree d ha K hd)
+    (h.exists_section_mod_fiberPullback_of_degree d ha K hd)
 
 theorem subsingleton_cohomology_one_of_degree (hr : L.IsReducedSection s S)
     (hd : 2 * (curveGenus B : ℤ) - 2 +

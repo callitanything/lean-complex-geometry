@@ -5,7 +5,7 @@ public import ComplexGeometry.AnalyticSet.Arc.ArcDilation
 public import ComplexGeometry.Curve.Germ.CurveDivisibility
 
 /-!
-# A holomorphic disc through a point avoiding an analytic equation off the centre
+# A holomorphic disc through a point avoiding an analytic equation off the center
 -/
 
 public section

@@ -33,12 +33,12 @@ theorem contMDiffAt_base_patch {j : X ⊕ Bool} {z : E} (hz : z ∈ (patch e a j
       contMDiffAt_iff_contDiffAt.mpr e.contDiff.contDiffAt
     have hm : ContMDiffAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) ∞ (model c) (e z) :=
       contMDiffAt_iff_contDiffAt.mpr (contDiff_model c).contDiffAt
-    have hc := contMDiffAt_centredChart_symm e a (z := model c (e z)) hp
+    have hc := contMDiffAt_centeredChart_symm e a (z := model c (e z)) hp
     exact (hc.comp z (hm.comp z he)).congr_of_eventuallyEq
       (Eventually.of_forall fun v ↦ base_coord_symm e a c (e v))
 
 theorem contMDiffAt_direction_patch {j : X ⊕ Bool} {z : E} (hz : z ∈ (patch e a j).target)
-    (hb : ((patch e a j).symm z).base ∈ (centredChart e a).source) :
+    (hb : ((patch e a j).symm z).base ∈ (centeredChart e a).source) :
     ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ) ∞ (PointReplacement.direction ∘ (patch e a j).symm) z := by
   cases j with
   | inl x =>
@@ -56,7 +56,7 @@ variable {F Y : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 theorem contMDiffAt_patch_comp {j : X ⊕ Bool} (hy : f y ∈ (patch e a j).source)
     (hb : ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, E) ∞ (blowdown e a ∘ f) y)
-    (hd : (f y).base ∈ (centredChart e a).source →
+    (hd : (f y).base ∈ (centeredChart e a).source →
       ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ) ∞ (PointReplacement.direction ∘ f) y) :
     ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, E) ∞ (patch e a j ∘ f) y := by
   cases j with
@@ -66,8 +66,8 @@ theorem contMDiffAt_patch_comp {j : X ⊕ Bool} (hy : f y ∈ (patch e a j).sour
     have hh := h.comp y hb
     exact hh
   | inr c =>
-    have h₁ := (contMDiffAt_centredChart e a (x := (f y).base) hy.1).comp y hb
-    have ha : ContMDiffAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ) ∞ (axis c) (centredChart e a (f y).base) :=
+    have h₁ := (contMDiffAt_centeredChart e a (x := (f y).base) hy.1).comp y hb
+    have ha : ContMDiffAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ) ∞ (axis c) (centeredChart e a (f y).base) :=
       contMDiffAt_iff_contDiffAt.mpr (contDiff_axis c).contDiffAt
     have h₂ := (contMDiffAt_angle (c := c) (p := (f y).direction) hy.2).comp y (hd hy.1)
     have hm := (ha.comp y h₁).prodMk_space h₂

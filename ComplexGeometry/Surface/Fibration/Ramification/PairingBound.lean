@@ -49,14 +49,14 @@ theorem relativeTangent_pairing_eq_iff (b : B) (hc : ∀ b, IsConnected (p ⁻¹
     ← verticalRamification_eq_zero_iff hp hs S d hK hc hk]
   omega
 
-/-- The genus is the arithmetic genus of the entire fibre, so even
-a critical or multiple fibre can be used to compute the lower bound. -/
+/-- The genus is the arithmetic genus of the entire fiber, so even
+a critical or multiple fiber can be used to compute the lower bound. -/
 theorem relativeTangent_pairing_ge_genera (b : B) :
     let T := relativeTangentLine hp hs S
-    (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fibreDivisorSection hp b) - 2) ≤
+    (2 * (curveGenus B : ℤ) - 2) * (2 * arithmeticGenus (fiberDivisorSection hp b) - 2) ≤
       T.intersectionNumber d (T.homLine ((canonicalLine E X).power (-1 : ℤ))) := by
-  let D := IsCompactDivisor.of_surjective_fibre hp b hs
-  rw [D.fibre_arithmeticGenus hp b d, IsCompactDivisor.degree_eq_intersectionNumber]
+  let D := IsCompactDivisor.of_surjective_fiber hp b hs
+  rw [D.fiber_arithmeticGenus hp b d, IsCompactDivisor.degree_eq_intersectionNumber]
   exact relativeTangent_pairing_ge hp hs S d hK b
 
 end ComplexGeometry

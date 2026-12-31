@@ -6,7 +6,7 @@ public import ComplexGeometry.Fibration.VerticalDivisor.VerticalSections
 /-!
 # The direct image formula for powers of a vertical section
 
-The input at each fibre is either nonvanishing or a finite component
+The input at each fiber is either nonvanishing or a finite component
 presentation. One family of ratios gives all the direct images.
 -/
 
@@ -31,7 +31,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
-  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp u b (q b)) (k : ℕ)
+  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp u b (q b)) (k : ℕ)
 
 /-- The line of the integral part of the scaled ratios. -/
 def floorDirectImageIso :
@@ -42,11 +42,11 @@ def floorDirectImageIso :
     (hasVerticalOrderAt_floorDivisor ho hpr.isClosedMap hs h k)
 
 theorem floorDirectImageIso_hom_canonicalSection (U : Opens B) :
-    (show (L.power k).sectionsOn (fibreTube hp.continuous U) from
+    (show (L.power k).sectionsOn (fiberTube hp.continuous U) from
       (floorDirectImageIso e hp ho hs hpr hconn h k).hom.val.app (op U)
         ((CurveDivisor.line (floorDivisor ho hpr.isClosedMap hs h k)).toOpen U
           (CurveDivisor.canonicalSection _ (floorDivisor_nonneg ho hpr.isClosedMap hs h k)))) =
-      (L.power k).toOpen (fibreTube hp.continuous U) (L.powSection u k) := by
+      (L.power k).toOpen (fiberTube hp.continuous U) (L.powSection u k) := by
   exact verticalDirectImageIso_hom_canonicalSection e hp ho hs hpr hconn
     (floorDivisor_nonneg ho hpr.isClosedMap hs h k)
     (hasVerticalOrderAt_floorDivisor ho hpr.isClosedMap hs h k) U

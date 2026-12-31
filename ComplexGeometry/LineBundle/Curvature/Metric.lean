@@ -6,7 +6,7 @@ public import ComplexGeometry.LineBundle.Pullback.Basic
 public import Mathlib.Analysis.Complex.Harmonic.Analytic
 
 /-!
-# The fibre norm of a section pulled back to a curve
+# The fiber norm of a section pulled back to a curve
 -/
 
 @[expose] public noncomputable section

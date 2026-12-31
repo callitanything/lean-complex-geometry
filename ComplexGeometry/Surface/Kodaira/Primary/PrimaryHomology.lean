@@ -8,7 +8,7 @@ public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
 /-!
 # Integral first homology of a primary Kodaira surface
 
-The free part comes from two base periods and one fibre direction.
+The free part comes from two base periods and one fiber direction.
 Divisibility of the commutator in the vertical lattice gives the cyclic
 torsion summand.
 -/

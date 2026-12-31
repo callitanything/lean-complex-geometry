@@ -19,8 +19,8 @@ open Module
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] {x : X} {u : X → ℂ}
 
-/-- A scalar function with vanishing differential on a neighbourhood
-of the point is constant on a possibly smaller neighbourhood. -/
+/-- A scalar function with vanishing differential on a neighborhood
+of the point is constant on a possibly smaller neighborhood. -/
 theorem eventually_eq_of_mvfderiv_zero
     (h : ∀ᶠ y in 𝓝 x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ u y ∧ mvfderiv 𝓘(ℂ,E) u y = 0) :
     ∀ᶠ y in 𝓝 x, u y = u x := by

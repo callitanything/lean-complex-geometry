@@ -4,7 +4,7 @@ public import ComplexGeometry.Torus.TranslationProjection
 public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
 public import ComplexGeometry.Analysis.Lattice.Affine.Basic
 import ComplexGeometry.Manifold.Covering.Lift.SimplyConnectedLift
-import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 import ComplexGeometry.Topology.Covering.Homology.PeriodicLifts
 import Mathlib.Analysis.Convex.Contractible
 
@@ -49,12 +49,12 @@ theorem exists_affine_self_lift_at {x y : E}
     fun z ↦ ((hq z).comp _ _ (hπ (q z))).comp _ _ (ha _)
   obtain ⟨d, hd, hs⟩ := exists_finite_local_sheets hπ
   have h : HasLocalSheets E π d := hs
-  have hc := isCoveringMap_of_constant_card hπ.isLocalHomeomorph hd h.card_fibre
+  have hc := isCoveringMap_of_constant_card hπ.isLocalHomeomorph hd h.card_fiber
   obtain ⟨F, ⟨hF, hFx, he⟩, _⟩ := existsUnique_localDiffeomorph_lift hc hπ h₁ hxy
   obtain ⟨f, ⟨hf, hfx, hf'⟩, _⟩ := existsUnique_localDiffeomorph_lift
     (isCoveringMap_translationProjection L) hq hF hFx.symm
   have hp (v : E) (hv : v ∈ L) : Periodic F (d.factorial • v) := by
-    apply periodic_lift_factorial hc (h.card_fibre _) hd hF.contMDiff.continuous
+    apply periodic_lift_factorial hc (h.card_fiber _) hd hF.contMDiff.continuous
     rw [he]
     exact fun z ↦ congrArg (a ∘ π) (periodic_translationProjection L hv z)
   have hl (v : E) (hv : v ∈ L) (z : E) : f (z + d.factorial • v) - f z ∈ L := by

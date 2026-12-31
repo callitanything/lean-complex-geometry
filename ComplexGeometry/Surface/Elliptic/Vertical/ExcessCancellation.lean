@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Elliptic.Vertical.ComponentEquations
 public import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
-# Cancelling the excess section at every point of the fibre
+# Canceling the excess section at every point of the fiber
 -/
 
 @[expose] public noncomputable section

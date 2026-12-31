@@ -46,7 +46,7 @@ theorem exists_ramification_cubic (hu : H.intersectionNumber d H = 1)
   obtain ⟨e⟩ : Nonempty ((H.weightedJacobianLine 2).Iso (H.power 3)) :=
     weightedJacobianLine_iso_of_anticanonical hK 2
   exact ⟨e,_,rfl,(e.sectionsEquiv_zero_iff _ _).not.mpr
-    (weightedJacobian_ne_at_centre hu hp hs hn ha hv k),
+    (weightedJacobian_ne_at_center hu hp hs hn ha hv k),
     (isDefiningSection_weightedJacobian hu hp hs hn ha hv k).map_iso e⟩
 
 end ComplexGeometry.LineCocycle

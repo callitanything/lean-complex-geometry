@@ -1,14 +1,14 @@
 module
 
 public import ComplexGeometry.Curve.Chart.CurveParameter
-public import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Local parameters pulled back from a curve
 
-The parameter germ stays nonzero at every point over the centre when
-the map is open. A closed map lets a single base neighbourhood serve
-for an arbitrary open containing the fibre.
+The parameter germ stays nonzero at every point over the center when
+the map is open. A closed map lets a single base neighborhood serve
+for an arbitrary open containing the fiber.
 -/
 
 public section
@@ -21,9 +21,9 @@ namespace ComplexGeometry
 variable {M B : Type*} [TopologicalSpace M] [TopologicalSpace B]
   {p : M → B} {b : B} {x : M}
 
-theorem exists_fibreTube_le (hp : Continuous p) (hc : IsClosedMap p)
+theorem exists_fiberTube_le (hp : Continuous p) (hc : IsClosedMap p)
     {V : Opens M} (hv : p ⁻¹' {b} ⊆ (V : Set M)) {U : Opens B} (hb : b ∈ U) :
-    ∃ W : Opens B, b ∈ W ∧ W ≤ U ∧ fibreTube hp W ≤ V := by
+    ∃ W : Opens B, b ∈ W ∧ W ≤ U ∧ fiberTube hp W ≤ V := by
   let T : Set B := (p '' ((V : Set M)ᶜ))ᶜ
   have hT : IsOpen T := (hc _ V.isOpen.isClosed_compl).isOpen_compl
   have hbT : b ∈ T := by
@@ -50,7 +50,7 @@ theorem eventually_eq_of_mem_finite [T1Space B] {S : Set B} (hs : S.Finite) (b :
   apply hc
   exact ⟨hcs, by simpa using hcb⟩
 
-theorem eventually_fibre_of_support (hp : Continuous p) {s : M → ℂ}
+theorem eventually_fiber_of_support (hp : Continuous p) {s : M → ℂ}
     (hx : p x = b) {S : Set B} (hs : ∀ᶠ c in 𝓝 b, c ∈ S → c = b)
     (hn : ∀ y, p y ∉ S → s y ≠ 0) :
     ∀ᶠ y in 𝓝 x, s y = 0 → p y = b := by

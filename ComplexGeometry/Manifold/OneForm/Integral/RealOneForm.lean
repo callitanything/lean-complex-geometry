@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 # Real one-forms and local primitives
 
 Forms are actual continuous linear functionals on the tangent spaces.
-The local primitive equations are imposed on open neighbourhoods.
+The local primitive equations are imposed on open neighborhoods.
 -/
 
 @[expose] public noncomputable section

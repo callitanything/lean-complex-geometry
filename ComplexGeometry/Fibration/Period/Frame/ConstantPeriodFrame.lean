@@ -48,7 +48,7 @@ include hu
 
 /-- The second generator may be prescribed at any point, with the
 orientation fixed by the upper half plane. -/
-theorem IsNormalized.existsUnique_frame_of_value (a : U) {d : fibreCohomology p a.val ℤ}
+theorem IsNormalized.existsUnique_frame_of_value (a : U) {d : fiberCohomology p a.val ℤ}
     (hd : IsIntegerBasisPair (integralFirstValue p hp a.val a.property s) d)
     (hpos : 0 < (P.value a d).im) :
     ∃! t : integralFirstSections p U, IsIntegralFrame p hp s t ∧

@@ -49,7 +49,7 @@ theorem normalCovector_change (hu : Injective u)
     intro x
     simpa [v] using DFunLike.congr_fun hvu (r x)
   rw [normalCovector_apply,det_coprod_eq_normalDeterminant_apply e hu' hv' hvu',
-    normalDeterminant_change_fibre e hu hv hvu,normalCovector_apply e hu,
+    normalDeterminant_change_fiber e hu hv hvu,normalCovector_apply e hu,
     det_coprod_eq_normalDeterminant_apply e hu hv hvu]
   change _ * v (g.symm z) = _
   unfold v

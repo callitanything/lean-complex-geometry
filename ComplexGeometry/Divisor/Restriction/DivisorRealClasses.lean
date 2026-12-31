@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Restriction.DivisorTrace
-public import ComplexGeometry.Fibration.RegularFibre.FibreHypersurface
+public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 
 /-!
 # Real first cohomology injects into cohomology of the full divisor

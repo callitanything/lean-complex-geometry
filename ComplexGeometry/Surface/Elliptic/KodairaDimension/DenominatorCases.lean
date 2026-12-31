@@ -23,15 +23,15 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [CompactSpace X] [PreconnectedSpace X] (hs : Surjective p)
 
 local notation "W" => 2 * (curveGenus B : ℤ) + structureEulerChar E X
-local notation "Q" => multipleFibreCorrection hp hs
-local notation "ms" => multipleFibreList hp hs
+local notation "Q" => multipleFiberCorrection hp hs
+local notation "ms" => multipleFiberList hp hs
 
 /-- The denominator agrees with the least common multiple of any
 enumeration of the geometric multiplicities, including the empty list. -/
-theorem commonDenominator_of_multipleFibreList {l : List ℕ} (hl : List.Perm ms l) :
+theorem commonDenominator_of_multipleFiberList {l : List ℕ} (hl : List.Perm ms l) :
     commonDenominator Q = l.toFinset.lcm id := by
   have eq (k : ℕ) : commonDenominator Q ∣ k ↔ l.toFinset.lcm id ∣ k := by
-    rw [commonDenominator_multipleFibreCorrection_dvd_iff,← forall_dvd_multipleFibreList_iff,
+    rw [commonDenominator_multipleFiberCorrection_dvd_iff,← forall_dvd_multipleFiberList_iff,
       Finset.lcm_dvd_iff]
     simp only [List.mem_toFinset,id_eq,hl.mem_iff]
   exact Nat.dvd_antisymm ((eq _).mpr dvd_rfl) ((eq _).mp dvd_rfl)
@@ -47,7 +47,7 @@ theorem commonDenominator_cases_of_ellipticDegree_zero (h : 0 ≤ W)
       (List.Perm ms [2, 4, 4] ∧ commonDenominator Q = 4) ∨
       (ms = [3, 3, 3] ∧ commonDenominator Q = 3))) := by
   have hnum {l : List ℕ} (hl : List.Perm ms l) :=
-    commonDenominator_of_multipleFibreList hp hs hl
+    commonDenominator_of_multipleFiberList hp hs hl
   rcases (ellipticDegree_eq_zero_iff_of_nonneg hp hs h).mp hz with
     ⟨hw,hl⟩|⟨hw,hl⟩|⟨hw,hl⟩
   · exact .inl ⟨hw,hl,(hnum (List.Perm.of_eq hl)).trans (by decide)⟩

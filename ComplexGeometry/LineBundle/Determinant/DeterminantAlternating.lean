@@ -27,7 +27,7 @@ namespace TupleCover
 variable (C : TupleCover N I ι) (D : TupleCover N I κ)
   {U V : Opens X} {i : ι} {j : κ} {x : X}
 
-/-- Alternating map obtained by reading the determinant in one fibre. -/
+/-- Alternating map obtained by reading the determinant in one fiber. -/
 def wedgeClassesAt (x : X) : moduleCohomology N 0 [⋀^I]→ₗ[ℂ] ℂ :=
   Matrix.detRowAlternating.compLinearMap ((C.basis (C.indexAt x)).classValue x)
 

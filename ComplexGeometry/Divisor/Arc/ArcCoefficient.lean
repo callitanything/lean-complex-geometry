@@ -8,7 +8,7 @@ import ComplexGeometry.Curve.Map.PuncturedImage
 /-!
 # Reading a section on shrinking tubes along an arc
 
-Work in one fixed frame at the centre of the arc. The projection of
+Work in one fixed frame at the center of the arc. The projection of
 the arc may ramify and must detect the full punctured germ downstairs.
 -/
 
@@ -25,7 +25,7 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : M → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {U V : Opens B} {b : B} {c : ℂ → M}
 
-/-- Coefficient on the arc in the frame chosen at its centre. -/
+/-- Coefficient on the arc in the frame chosen at its center. -/
 def arcCoeff (L : LineCocycle E M ι) {W : Opens M} (s : L.sectionsOn W) (c : ℂ → M) :
     ℂ → ℂ :=
   L.openCoeff s (L.indexAt (c 0)) ∘ c
@@ -49,13 +49,13 @@ theorem arcCoeff_restrict {W W' : Opens M} (i : W' ≤ W) (s : L.sectionsOn W)
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] [IsManifold 𝓘(ℂ) ∞ B]
 
 theorem exists_finite_order_arc (ho : IsOpenMap p) (hcl : IsClosedMap p) (hb : b ∈ U)
-    (s : L.sectionsOn (fibreTube hp.continuous U))
+    (s : L.sectionsOn (fiberTube hp.continuous U))
     (hs : ∀ V : Opens B, ∀ j : V ≤ U, b ∈ V →
-      L.restrictSections (fibreTube_mono hp.continuous j) s ≠ 0) :
+      L.restrictSections (fiberTube_mono hp.continuous j) s ≠ 0) :
     ∃ c : ℂ → M, p (c 0) = b ∧ ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, E) ∞ c 0 ∧
       Filter.map (p ∘ c) (𝓝[≠] 0) = 𝓝[≠] b ∧ curveOrderAt (L.arcCoeff s c) 0 ≠ ⊤ := by
-  obtain ⟨x, hx, hne⟩ := L.exists_nonzero_germ_on_fibre hp.continuous hcl hb s hs
-  have hxU : x ∈ fibreTube hp.continuous U := by
+  obtain ⟨x, hx, hne⟩ := L.exists_nonzero_germ_on_fiber hp.continuous hcl hb s hs
+  have hxU : x ∈ fiberTube hp.continuous U := by
     change p x ∈ U
     simpa [hx] using hb
   have hcoeff : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ) ∞ (L.openCoeff s (L.indexAt x)) x :=

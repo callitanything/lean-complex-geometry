@@ -71,7 +71,7 @@ theorem larger_exponent_of_shift_or_excess {k n : ℕ} (hn : 0 < n)
   obtain ⟨S, D, Y, -, hfr, hkr, hrr, hg', hsm, a, ha', -, he⟩ :=
     exists_horizontal_elliptic_component hp b hg hfa h hka hoa hv
   have hr := D.isReduced_reducedSection
-  have hnf := isNefOnCurves_fibre hp hs b d
+  have hnf := isNefOnCurves_fiber hp hs b d
   rcases normal_power_ne_one_or_excess ha hq hnf hr Y hsm hg' hz hk hf hkr hrr with hi | hex
   · obtain ⟨j, hj, hb, he'⟩ := hr.exists_larger_exponent Y hg' hsm hnf hfr hrr
       (ho _ hkr) ht hi ha' he

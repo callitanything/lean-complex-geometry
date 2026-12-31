@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Period.Integral.IntegralValueLift
 public import ComplexGeometry.Manifold.Function.Basic
 
 /-!
-# Evaluation of compatible holomorphic functions depends only on the fibre class
+# Evaluation of compatible holomorphic functions depends only on the fiber class
 -/
 
 public section

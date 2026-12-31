@@ -60,8 +60,8 @@ theorem not_virtuallyCyclic [IsZLattice ℝ B] : ¬Group.IsVirtuallyCyclic (deck
 
 end EllipticCoordinates
 
-theorem IsHolomorphicFibreBundle.exists_fundamental_extension
-    (h : IsHolomorphicFibreBundle E ℂ ℂ (EllipticQuotient F) f) (y : Y) :
+theorem IsHolomorphicFiberBundle.exists_fundamental_extension
+    (h : IsHolomorphicFiberBundle E ℂ ℂ (EllipticQuotient F) f) (y : Y) :
     ∃ (i : Multiplicative F →* FundamentalGroup Y y)
       (p : FundamentalGroup Y y →* Multiplicative B),
       Injective i ∧ Surjective p ∧ p.ker = i.range := by

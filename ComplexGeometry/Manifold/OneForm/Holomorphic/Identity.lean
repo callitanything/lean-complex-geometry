@@ -21,7 +21,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {α : holomorphicOneForms E X} {x : X}
 
 /-- A nonzero germ of a form has a nonzero coefficient germ. The
-coefficient can vanish at the centre. -/
+coefficient can vanish at the center. -/
 theorem exists_nonzero_coeff_of_germ (h : ¬ α.val =ᶠ[𝓝 x] 0) :
     ∃ v : E, ofFun (contMDiffAt_apply α (mem_chart_source E x) v) ≠ 0 := by
   by_contra! hn

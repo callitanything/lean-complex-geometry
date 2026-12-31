@@ -6,7 +6,7 @@ public import ComplexGeometry.LineBundle.Section.Identity
 public import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!
-# Representing a hypersurface germ on a Hausdorff neighbourhood
+# Representing a hypersurface germ on a Hausdorff neighborhood
 -/
 
 @[expose] public noncomputable section
@@ -22,7 +22,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] {x : X} {S : Set X}
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] {f g : X → ℂ}
 
-theorem exists_hypersurface_neighbourhood (hf : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x)
+theorem exists_hypersurface_neighborhood (hf : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ f x)
     (hn : ∃ᶠ y in 𝓝 x, f y ≠ 0) (hs : ∀ᶠ y in 𝓝 x, y ∈ S ↔ f y = 0) :
     ∃ U : Opens X, x ∈ U ∧ T2Space U ∧
       IsAnalyticHypersurface E ((Subtype.val : U → X) ⁻¹' S) := by

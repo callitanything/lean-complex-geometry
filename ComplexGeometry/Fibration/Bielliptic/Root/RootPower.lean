@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Component.TrivialDegrees
-public import ComplexGeometry.Fibration.Bielliptic.Fibre.FibrePower
-public import ComplexGeometry.Fibration.Connected.ProperFibrePaths
+public import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
+public import ComplexGeometry.Fibration.Connected.ProperFiberPaths
 
 /-!
-# The twelfth canonical power near an irreducible fibre with bi-elliptic neighbours
+# The twelfth canonical power near an irreducible fiber with bi-elliptic neighbors
 -/
 
 public section
@@ -26,7 +26,7 @@ variable {E F : Type*} {X B : Type}
   [T2Space X] [T2Space B] [PreconnectedSpace X] [Nontrivial B]
   (hpr : IsProperMap p) (hsurj : Surjective p)
   (hF : ∀ a : B, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-    let A := regularFibreAtlas e hp a hd
+    let A := regularFiberAtlas e hp a hd
     letI := A.chartedSpace
     IsBiellipticSurface F ↥(p ⁻¹' {a}))
 
@@ -37,14 +37,14 @@ theorem exists_open_twelve_mem_trivialDegrees_of_bielliptic (b : B)
       ∀ (U : Opens B), b ∈ U → U ≤ O → IsConnected (U : Set B) →
         (U : Set B) ⊆ (chartAt ℂ b).source →
         (∀ z, p z ∈ U → p z ≠ b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p z)) →
-        ∀ D : RootPresentation E (fun x : fibreTube hp.continuous U ↦ curveParameter b (p x.val)),
+        ∀ D : RootPresentation E (fun x : fiberTube hp.continuous U ↦ curveParameter b (p x.val)),
           D.IsReduced → 12 ∈ trivialDegrees E D.Cover := by
   have hc : ∀ a, IsConnected (p ⁻¹' {a}) := by
     intro a
-    apply isConnected_fibre_proper hp hpr hsurj
+    apply isConnected_fiber_proper hp hpr hsurj
     intro c hd
-    exact (bielliptic_regularFibre e hp c hd (hF c hd)).1.isPreconnected
+    exact (bielliptic_regularFiber e hp c hd (hF c hd)).1.isPreconnected
   exact exists_open_trivialDegrees_of_root e hp hpr hc
-    (fun a hd ↦ (bielliptic_regularFibre e hp a hd (hF a hd)).2.2) b hi
+    (fun a hd ↦ (bielliptic_regularFiber e hp a hd (hF a hd)).2.2) b hi
 
 end ComplexGeometry

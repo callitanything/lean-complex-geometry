@@ -94,7 +94,7 @@ theorem exists_bielliptic_lattice [DiscreteTopology L] [IsZLattice ℝ L]
     simpa [Prod.mk_sub_mk] using L.sub_mem (h (u, v) hv) hv
   let d : BiellipticData n (addOrderOf ((axisPeriods L).mkQ u)) :=
     { base := axisPeriods L
-      fibre := verticalPeriods L
+      fiber := verticalPeriods L
       b := b, u := u, v := v, c := c
       nontrivial := hm.one_lt
       positive := hm.pos

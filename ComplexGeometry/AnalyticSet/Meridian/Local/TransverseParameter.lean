@@ -5,7 +5,7 @@ public import ComplexGeometry.Manifold.Submersion.SubmersionSection
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 
 /-!
-# An arc transverse to a fibre at a regular point
+# An arc transverse to a fiber at a regular point
 -/
 
 public section
@@ -52,7 +52,7 @@ theorem exists_curveParameter_inverse (b : B) :
 include e in
 theorem exists_transverse_parameter_arc (hb : b ∈ U) (hx : p x = b)
     (hd : Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) :
-    ∃ c : ℂ → fibreTube hp.continuous U,
+    ∃ c : ℂ → fiberTube hp.continuous U,
       (c 0).val = x ∧ ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, E) ∞ c 0 ∧
       ∀ᶠ z in 𝓝 (0 : ℂ), curveParameter b (p (c z).val) = z := by
   classical
@@ -61,7 +61,7 @@ theorem exists_transverse_parameter_arc (hb : b ∈ U) (hx : p x = b)
   have hbV : b ∈ V := hx ▸ hxV
   have hσb : σ b = x := hx ▸ hσ
   have hxU : p x ∈ U := hx ▸ hb
-  let a : ℂ → fibreTube hp.continuous U := fun z ↦
+  let a : ℂ → fiberTube hp.continuous U := fun z ↦
     if hz : p (σ (c z)) ∈ U then ⟨σ (c z), hz⟩ else ⟨x, hxU⟩
   have hcV : ∀ᶠ z in 𝓝 (0 : ℂ), c z ∈ V := by
     apply hc.continuousAt.eventually
@@ -77,7 +77,7 @@ theorem exists_transverse_parameter_arc (hb : b ∈ U) (hx : p x = b)
     simp [a, hh, hzU]
   refine ⟨a, ?_, ?_, ?_⟩
   · simp [a, hc0, hσb, hxU]
-  · apply (ContMDiffAt.subtypeVal_comp_iff (fibreTube hp.continuous U) a 0).mp
+  · apply (ContMDiffAt.subtypeVal_comp_iff (fiberTube hp.continuous U) a 0).mp
     have hs := (hsm b hbV).contMDiffAt (V.isOpen.mem_nhds hbV)
     have hs' : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, E) ∞ σ (c 0) := by rw [hc0]; exact hs
     have hcomp := hs'.comp 0 hc

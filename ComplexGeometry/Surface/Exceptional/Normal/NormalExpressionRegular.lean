@@ -15,7 +15,7 @@ namespace ComplexGeometry
 open RiemannSphere
 open scoped RiemannSphere
 
-namespace ExceptionalNeighbourhood
+namespace ExceptionalNeighborhood
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -26,7 +26,7 @@ open ProjectiveGrowth
 
 namespace Atlas.Arcs
 
-variable {T : Atlas P} {p q r : ↥T.centres} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
+variable {T : Atlas P} {p q r : ↥T.centers} {S : T.Arcs} {ρ : ℝ} {t : ℂ}
 
 open PointBlowup
 
@@ -72,7 +72,7 @@ theorem regular_correction_inverse (hy : y ∈ tube e ρ) (hp : y.direction ∈ 
 
 theorem regular_expression (hy : y ∈ tube e ρ) (hp : y.direction ∈ T.patch p) :
     ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ (S.expression e p) y := by
-  have hc := (T.regular_centre S.embedded (subset_closure hp)).comp y (plane_direction e y)
+  have hc := (T.regular_center S.embedded (subset_closure hp)).comp y (plane_direction e y)
   by_cases hf : y.direction = infinity
   · exact (h.regular_correction_inverse e hy hp (by simp [hf])).add hc
   · exact (h.regular_correction_finite e hy hp hf).add hc
@@ -81,6 +81,6 @@ end Radius
 
 end Atlas.Arcs
 
-end ExceptionalNeighbourhood
+end ExceptionalNeighborhood
 
 end ComplexGeometry

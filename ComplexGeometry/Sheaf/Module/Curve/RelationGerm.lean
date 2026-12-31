@@ -22,7 +22,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
   {U V : Opens X} {x : X}
   {I : Type} [Fintype I] {s : I → onOpen N U}
 
-/-- A single neighbourhood works for all coefficients of the relation. -/
+/-- A single neighborhood works for all coefficients of the relation. -/
 theorem MinimalAt.relation_zero_near (hm : MinimalAt s x)
     (h : HasNoPointSections N) (e : V ≤ U) (hx : x ∈ V)
     {f : I → HolomorphicFunction ℂ V} (hf : IsRelation s e f) :

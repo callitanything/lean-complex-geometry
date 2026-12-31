@@ -18,7 +18,7 @@ namespace LineCocycle
 variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] {L : LineCocycle E M ι}
 
-/-- Equality on a punctured neighbourhood implies equality at a
+/-- Equality on a punctured neighborhood implies equality at a
 non-isolated point, even for sections over different opens. -/
 theorem sectionsOn_eq_of_eventually_nhdsNE {U V : Opens M}
     (s : L.sectionsOn U) (t : L.sectionsOn V) {x : M} [(𝓝[≠] x).NeBot]

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Vertical.FibreExcessExtension
+public import ComplexGeometry.Surface.Elliptic.Vertical.FiberExcessExtension
 public import ComplexGeometry.Surface.Elliptic.Vertical.ExcessUnit
 
 /-!
@@ -39,7 +39,7 @@ theorem exists_verticalExcess_extension {x : X} {i : κ} (hi : p x ∈ R.domain 
   let v := verticalExcessSection hp hs S
   by_cases hx : p x ∈ S
   · obtain ⟨u,hu,hu₀,he⟩ := exists_unit_verticalExcess hp hs S hx
-    obtain ⟨W,hw,hw₀,hwv⟩ := exists_fibreExcess_extension hp hs R U hU e hi
+    obtain ⟨W,hw,hw₀,hwv⟩ := exists_fiberExcess_extension hp hs R U hU e hi
     refine ⟨fun y ↦ (u y)⁻¹ • W y, (hu.inv₀ hu₀).smul hw,
       fun hh ↦ smul_ne_zero (inv_ne_zero hu₀) (hw₀ (hh hx)), ?_⟩
     filter_upwards [hwv,hu.continuousAt.eventually_ne hu₀] with y hy hne

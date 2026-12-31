@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Blowup.Transform.Arc
 
 /-!
-# Gluing local lifts by uniqueness away from the centre
+# Gluing local lifts by uniqueness away from the center
 -/
 
 @[expose] public noncomputable section

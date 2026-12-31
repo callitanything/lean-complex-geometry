@@ -28,7 +28,7 @@ theorem ext_smul {g h : UpperAffine} (he : ∀ x : InouePlane, g • x = h • x
     simpa [height_smul, show height base = 1 by simp [height, base]] using hh
   have hb : g.b = h.b := by
     have hh := congrArg (fun y : InouePlane ↦ y.val.1.re) (he base)
-    simpa [val_smul, affine, AffineFibreMap.apply, base] using hh
+    simpa [val_smul, affine, AffineFiberMap.apply, base] using hh
   have h₂ (w z : ℂ) (hw : 0 < w.im) :
       g.r * z + (g.s * w + g.t) = h.r * z + (h.s * w + h.t) :=
     congrArg (fun y : InouePlane ↦ y.val.2) (he ⟨(w, z), hw⟩)

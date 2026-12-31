@@ -71,7 +71,7 @@ def line : LineCocycle ℂ B B where
       simp only [factor, hij, hjk, hik, ↓reduceIte]
       field_simp
 
-/-- Off the centre the preferred scalar is the meromorphic function itself. -/
+/-- Off the center the preferred scalar is the meromorphic function itself. -/
 theorem coeff_of_ne {a x : B} (f : B → ℂ) (hx : x ∈ domain D a) (hne : x ≠ a) :
     (line D).coeff f a x = equation D a x * f x := by
   have hz : D x = 0 := eq_zero_of_mem_domain D hx hne

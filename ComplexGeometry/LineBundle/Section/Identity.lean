@@ -7,7 +7,7 @@ public import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 /-!
 # Identity theorem and cancellation for holomorphic line bundles
 
-A fixed frame on a connected neighbourhood reduces unique continuation
+A fixed frame on a connected neighborhood reduces unique continuation
 to the existing identity theorem for functions (canonical degree zero).
 -/
 

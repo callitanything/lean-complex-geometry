@@ -9,10 +9,10 @@ public import ComplexGeometry.Manifold.Covering.FiniteCover
 /-!
 # Connected finite covers of elliptic bundles over elliptic curves
 
-The base and fibre periods on a lifted universal cover are sublattices.
+The base and fiber periods on a lifted universal cover are sublattices.
 The local shears for the original bundle also give local coordinates for
 the lift. The resulting bundle on the cover can have a different base
-and typical fibre.
+and typical fiber.
 -/
 
 public section
@@ -56,18 +56,18 @@ theorem HasEllipticBundle.of_finite_cover (h : HasEllipticBundle E Y)
       IsZLattice ℝ (horizontalPeriods (π ∘ q)) := by
     rw [he, t.horizontalPeriods_eq]
     exact ⟨inferInstance, inferInstance⟩
-  have hv : ∃ _ : DiscreteTopology (fibrePeriods (π ∘ q)),
-      IsZLattice ℝ (fibrePeriods (π ∘ q)) := by
-    rw [he, t.fibrePeriods_eq]
+  have hv : ∃ _ : DiscreteTopology (fiberPeriods (π ∘ q)),
+      IsZLattice ℝ (fiberPeriods (π ∘ q)) := by
+    rw [he, t.fiberPeriods_eq]
     exact ⟨inferInstance, inferInstance⟩
   obtain ⟨_, _⟩ := hB
   obtain ⟨_, _⟩ := hv
   obtain ⟨_, _⟩ := ha.lift_horizontalPeriods hq hp hc hf
-  obtain ⟨_, _⟩ := ha.lift_fibrePeriods hq hp hc hf
-  apply hasEllipticBundle_of_sheared_periods (horizontalPeriods q) (fibrePeriods q) hq.surjective
+  obtain ⟨_, _⟩ := ha.lift_fiberPeriods hq hp hc hf
+  apply hasEllipticBundle_of_sheared_periods (horizontalPeriods q) (fiberPeriods q) hq.surjective
     j _ (ha.of_comp.sub_mem_horizontalPeriods hq) (fun _ h ↦ h) (ha.of_comp.vertical_eq_iff hq)
   intro u
-  obtain ⟨b, hb⟩ := t.exists_shear_near_fibre j u
+  obtain ⟨b, hb⟩ := t.exists_shear_near_fiber j u
   exact ⟨b, hb.mono (fun _ hz w ↦ (hz w).lift hπ hq.continuous he)⟩
 
 variable [PreconnectedSpace Y] [T2Space X] [CompactSpace X]

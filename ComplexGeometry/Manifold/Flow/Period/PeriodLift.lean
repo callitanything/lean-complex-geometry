@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Manifold.Flow.Period.RegularFlowDiscriminant
-public import ComplexGeometry.Manifold.Flow.Global.RegularFibreFlow
+public import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
 public import ComplexGeometry.Manifold.VectorField.RelatedVelocity
 
 /-!
-# Equality of return lattices along a map injective on the source fibre
+# Equality of return lattices along a map injective on the source fiber
 -/
 
 @[expose] public noncomputable section
@@ -13,13 +13,13 @@ public import ComplexGeometry.Manifold.VectorField.RelatedVelocity
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 
-namespace ComplexGeometry.IsEntireFibreFlow
+namespace ComplexGeometry.IsEntireFiberFlow
 
 variable {E X B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : X → B} {V : X → E} {F : ℂ → X → X} {U : Set B}
-  (e : E ≃ₗ[ℂ] ℂ × ℂ) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hF : IsEntireFibreFlow p V U F)
+  (e : E ≃ₗ[ℂ] ℂ × ℂ) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hF : IsEntireFiberFlow p V U F)
   (hd : ∀ x, p x ∈ U → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
   (hn : ∀ x, p x ∈ U → V x ≠ 0) (hc : ∀ c ∈ U, IsPreconnected (p ⁻¹' {c}))
 
@@ -29,12 +29,12 @@ variable {Y C : Type*} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(
   [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ) ∞ C]
   {q : Y → X} {u : Y → C} {W : Y → E} {G : ℂ → Y → Y}
 
-/-- The projection need only be injective on the chosen lifted fibre.
+/-- The projection need only be injective on the chosen lifted fiber.
 Completeness and uniqueness identify the projected and original orbits. -/
 theorem timePeriods_eq_of_lift [T2Space X] (ho : IsOpen U)
     (hv : ∀ x, p x ∈ U → IsHolomorphicVectorFieldAt V x)
     (ht : ∀ x, p x ∈ U → modelDifferential E ℂ p x (V x) = 0)
-    (hu : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ u) (hG : IsEntireFibreFlow u W univ G)
+    (hu : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ u) (hG : IsEntireFiberFlow u W univ G)
     (hd' : ∀ y, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) u y))
     (hn' : ∀ y, W y ≠ 0) (hc' : ∀ c, IsPreconnected (u ⁻¹' {c}))
     (hq : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ q)
@@ -54,4 +54,4 @@ theorem timePeriods_eq_of_lift [T2Space X] (ho : IsOpen U)
   rw [h]
   exact ⟨fun hh ↦ hi (hG.projection hy' z) rfl hh,fun hh ↦ congrArg q hh⟩
 
-end ComplexGeometry.IsEntireFibreFlow
+end ComplexGeometry.IsEntireFiberFlow

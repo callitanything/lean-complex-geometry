@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalSlice
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDiscFibre
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDiscFiber
 public import ComplexGeometry.AnalyticSet.Smooth.SmoothDisjointUnion
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 
@@ -28,7 +28,7 @@ variable (H : HorizontalBox E p b x)
   {w : ℂ} (hp : Continuous p) (U : Opens B)
 
 /-- Only the part of the closed transverse disc lying over the base open. -/
-def discOn (w : ℂ) : Set (fibreTube hp U) :=
+def discOn (w : ℂ) : Set (fiberTube hp U) :=
   Subtype.val ⁻¹' H.disc w
 
 theorem disjoint_discOn {v : ℂ} (hw : w ∈ H.parameters) (hv : v ∈ H.parameters)
@@ -45,8 +45,8 @@ theorem smooth_discOn [T2Space X] [T2Space B] [FiniteDimensional ℂ E]
 theorem finite_inter_discOn [IsManifold 𝓘(ℂ) ∞ B] (hp' : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
     (hw : w ∈ H.parameters) (y : U) :
     (H.discOn hp U w ∩ tubeProjection hp U ⁻¹' {y}).Finite := by
-  apply ((H.finite_inter_fibre_disc hp' hw y.val).preimage
-    (show Injective (Subtype.val : fibreTube hp U → X) from Subtype.val_injective).injOn).subset
+  apply ((H.finite_inter_fiber_disc hp' hw y.val).preimage
+    (show Injective (Subtype.val : fiberTube hp U → X) from Subtype.val_injective).injOn).subset
   exact fun z hz ↦ ⟨hz.1,congrArg Subtype.val (show tubeProjection hp U z = y from hz.2)⟩
 
 end HorizontalBox

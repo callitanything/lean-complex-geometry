@@ -8,8 +8,8 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 /-!
 # Local equations for an integral divisor on a smooth curve
 
-At a centre of multiplicity zero the equation is one. For negative
-multiplicity the local equation is used only off the centre.
+At a center of multiplicity zero the equation is one. For negative
+multiplicity the local equation is used only off the center.
 -/
 
 @[expose] public noncomputable section

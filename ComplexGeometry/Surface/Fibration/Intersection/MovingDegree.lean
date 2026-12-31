@@ -4,7 +4,7 @@ public import ComplexGeometry.Surface.Fibration.Divisor.NefCanonicalGenus
 public import ComplexGeometry.Surface.Intersection.CanonicalMovingDegree
 
 /-!
-# Upper bounds for systems of canonical degree zero in the remaining fibred case
+# Upper bounds for systems of canonical degree zero in the remaining fibered case
 -/
 
 @[expose] public noncomputable section
@@ -37,7 +37,7 @@ theorem canonical_intersection_pos_of_curve_map {ι : Type*} {L : LineCocycle E 
     (hr : 1 < finrank ℂ L.sections) : 0 < (canonicalLine E M).intersectionNumber d L := by
   obtain ⟨b⟩ := (inferInstance : Nonempty B)
   exact canonical_intersection_pos_of_moving ha h hk hr
-    (canonical_intersection_fibre_pos_of_nef_of_bot ha h hk hp hs b).ne'
+    (canonical_intersection_fiber_pos_of_nef_of_bot ha h hk hp hs b).ne'
 
 theorem finrank_le_one_of_canonical_orthogonal_of_curve_map
     {ι : Type*} {L : LineCocycle E M ι} (hz : (canonicalLine E M).intersectionNumber d L = 0)

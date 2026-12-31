@@ -11,7 +11,7 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 
 The Sard argument works on arbitrary Lindelöf sets of critical points.
 For a map proper merely on the critical locus we apply it above compact
-neighbourhoods of target points. No countability hypothesis is needed
+neighborhoods of target points. No countability hypothesis is needed
 on either manifold in this case.
 -/
 

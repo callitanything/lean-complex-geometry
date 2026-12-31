@@ -4,7 +4,7 @@ public import ComplexGeometry.Analysis.Preparation.DiscDivision
 public import ComplexGeometry.Analysis.Preparation.PreparationUniqueness
 
 /-!
-# Weierstrass division on a product neighbourhood and for germs
+# Weierstrass division on a product neighborhood and for germs
 -/
 
 public section
@@ -17,7 +17,7 @@ namespace ComplexGeometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   {F G : E × ℂ → ℂ} {a : E} {c : ℂ} {r : ℝ}
 
-/-- One fixed contour computes the division on a product neighbourhood.
+/-- One fixed contour computes the division on a product neighborhood.
 There is no restriction on the number of distinct zeros in any slice. -/
 theorem IsWeierstrassDisc.eventually_discDivision
     (hd : IsWeierstrassDisc (fun z ↦ F (a,z)) c r)

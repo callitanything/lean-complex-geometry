@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Period.FiniteImage
-public import ComplexGeometry.Topology.FibreBundle.Transport.TrivialReturn
+public import ComplexGeometry.Topology.FiberBundle.Transport.TrivialReturn
 
 /-!
 # A common multiple of all periods for a family of compact curves
@@ -33,8 +33,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
 include hp hpr d hd hc hu he in
 /-- On pulling back along multiplication by a common positive integer,
 all periods act trivially in degree one. The initial marking can be any
-homeomorphism from the compact model to the initial fibre. -/
-theorem exists_multiple_regular_fibre_returns :
+homeomorphism from the compact model to the initial fiber. -/
+theorem exists_multiple_regular_fiber_returns :
     ∃ m : ℕ, 0 < m ∧ ∀ w : ℂ, Periodic u w →
       ∀ g : C(F, ↥(p ⁻¹' {u 0})), (∀ x, (g x).val = (e (m * w) x).val) →
         pullback g 1 = pullback (e 0).toContinuousMap 1 := by

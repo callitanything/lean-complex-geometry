@@ -35,7 +35,7 @@ theorem hasNoPointSections_holomorphicFirstDirectImage :
     (fun b ↦ injective_parameter_holomorphicFirstDirectImage hp b hpr hc d)
 
 /-- The first higher direct image is locally free also at multiple
-and singular fibres. No compactness assumption on the base is needed. -/
+and singular fibers. No compactness assumption on the base is needed. -/
 theorem isLocallyFree_holomorphicFirstDirectImage :
     (holomorphicFirstDirectImage hp).IsLocallyFree :=
   isLocallyFree_of_hasNoPointSections

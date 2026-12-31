@@ -95,7 +95,7 @@ theorem isAnalyticSubset_equalizer (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ f
     hg.continuous.continuousAt.preimage_mem_nhds (e.open_source.mem_nhds hg')] with q hq hq'
   exact ((e.injOn.eq_iff hq hq').symm.trans sub_eq_zero.symm)
 
-theorem isAnalyticSubset_fibre (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ f) (b : N) :
+theorem isAnalyticSubset_fiber (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ f) (b : N) :
     IsAnalyticSubset E (f ⁻¹' {b}) :=
   isAnalyticSubset_equalizer hf (contMDiff_const (c := b))
 

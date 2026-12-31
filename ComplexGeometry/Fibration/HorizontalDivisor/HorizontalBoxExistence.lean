@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBox
 
 /-!
-# A family of transverse discs inside a prescribed neighbourhood
+# A family of transverse discs inside a prescribed neighborhood
 -/
 
 @[expose] public noncomputable section

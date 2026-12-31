@@ -32,8 +32,8 @@ theorem algebraicDimension_eq_one :
   let := f.surjective.compactSpace f.holomorphic.continuous
   exact ha.antisymm (one_le_algebraicDimension_of_curve_map f.holomorphic f.surjective)
 
-/-- In a holomorphic factorisation, a surjective first factor preserves
-connectedness of fibres and gives the required dimension bound. -/
+/-- In a holomorphic factorization, a surjective first factor preserves
+connectedness of fibers and gives the required dimension bound. -/
 theorem of_factorization (hπ : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ π) (hs : Surjective π)
     {q : Y → B} (hq : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ q) (he : q ∘ π = p) :
     IsEllipticFibration E q := by
@@ -47,7 +47,7 @@ theorem of_factorization (hπ : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ π) (hs : 
   have hc := (f.connected b).image π hπ.continuous.continuousOn
   rwa [← he,preimage_comp,image_preimage_eq _ hs] at hc
 
-theorem existsUnique_descend_of_fibres (hπ : IsModificationOffFinite E π)
+theorem existsUnique_descend_of_fibers (hπ : IsModificationOffFinite E π)
     (h : ∀ x y, π x = π y → p x = p y) :
     ∃! q : Y → B, IsEllipticFibration E q ∧ q ∘ π = p := by
   obtain ⟨q,⟨hq,he⟩,_⟩ := hπ.existsUnique_descend f.holomorphic h

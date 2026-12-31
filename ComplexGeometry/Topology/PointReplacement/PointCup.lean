@@ -42,7 +42,7 @@ theorem enlarge_cup_target (hS : IsClosed S) (hT : IsClosed T)
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ChartedSpace E X] [T2Space X] [CompactSpace X]
 
-/-- Only the restriction of the first factor to a neighbourhood of the support
+/-- Only the restriction of the first factor to a neighborhood of the support
 of the second is needed. If represented with support meeting that of the second
 in one point, the pairing can be computed on a single local orientation. -/
 theorem eval_cup_at_point (o : HomologicalOrientation X E n)

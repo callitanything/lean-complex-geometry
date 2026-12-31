@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fibre.Rank.FirstRankBound
+public import ComplexGeometry.Sheaf.Fiber.Rank.FirstRankBound
 public import ComplexGeometry.Fibration.Sphere.Rank.FirstRank
 
 /-!
-# A single smooth fibre bounds the rank over the whole sphere
+# A single smooth fiber bounds the rank over the whole sphere
 -/
 
 public section
@@ -38,10 +38,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   (b : RiemannSphere) (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
 
 /-- The open supporting the tuple need not contain the regular value. -/
-theorem card_le_finrank_regularFibre_sphere {V : Opens RiemannSphere}
+theorem card_le_finrank_regularFiber_sphere {V : Opens RiemannSphere}
     (hv : (V : Set RiemannSphere).Nonempty) {I : Type} [Fintype I]
     {s : I → HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) V} (hs : HolomorphicModule.IsFreeTuple s) :
-    let A := regularFibreAtlas e hp b hd
+    let A := regularFiberAtlas e hp b hd
     letI := A.chartedSpace
     Fintype.card I ≤ Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {b}) 1) := by
   obtain ⟨W, hw, J, hJ, t, ht⟩ := exists_freeTuple_holomorphicFirstDirectImage_sphere hp hsurj hc b
@@ -51,27 +51,27 @@ theorem card_le_finrank_regularFibre_sphere {V : Opens RiemannSphere}
   obtain ⟨x, hx⟩ := hsurj c
   have hn : ∃ x, p x ≠ b := ⟨x, hx ▸ hcb⟩
   rw [hcard]
-  exact card_le_finrank_regularFibre hp b e hd hn hp.continuous.isProperMap hw ht
+  exact card_le_finrank_regularFiber hp b e hd hn hp.continuous.isProperMap hw ht
 
-theorem finrank_regularFibre_pos_sphere (hb : bettiNumber X 2 = 0) :
-    let A := regularFibreAtlas e hp b hd
+theorem finrank_regularFiber_pos_sphere (hb : bettiNumber X 2 = 0) :
+    let A := regularFiberAtlas e hp b hd
     letI := A.chartedSpace
     0 < Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {b}) 1) := by
   obtain ⟨W, hw, I, hI, s, hs⟩ := exists_freeTuple_holomorphicFirstDirectImage_sphere hp hsurj hc b
   let : Fintype I := hI
   have hpos := card_pos_freeTuple_holomorphicFirstDirectImage_sphere hp hsurj hc hb ⟨b, hw⟩ hs
-  have hbound := card_le_finrank_regularFibre_sphere hp hsurj hc e b hd ⟨b, hw⟩ hs
+  have hbound := card_le_finrank_regularFiber_sphere hp hsurj hc e b hd ⟨b, hw⟩ hs
   exact lt_of_lt_of_le hpos hbound
 
 theorem nonempty_frameCover_holomorphicFirstDirectImage_sphere
     (hb : bettiNumber X 2 = 0)
-    (hdim : let A := regularFibreAtlas e hp b hd
+    (hdim : let A := regularFiberAtlas e hp b hd
       letI := A.chartedSpace
       Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {b}) 1) ≤ 1) :
     Nonempty (HolomorphicModule.FrameCover (holomorphicFirstDirectImage hp) RiemannSphere) := by
   obtain ⟨W, hw, I, hI, s, hs⟩ := exists_freeTuple_holomorphicFirstDirectImage_sphere hp hsurj hc b
   let : Fintype I := hI
-  have hbound := card_le_finrank_regularFibre_sphere hp hsurj hc e b hd ⟨b, hw⟩ hs
+  have hbound := card_le_finrank_regularFiber_sphere hp hsurj hc e b hd ⟨b, hw⟩ hs
   exact nonempty_frameCover_holomorphicFirstDirectImage_of_card_le hp hsurj hc hb ⟨b, hw⟩ hs
     (hbound.trans hdim)
 

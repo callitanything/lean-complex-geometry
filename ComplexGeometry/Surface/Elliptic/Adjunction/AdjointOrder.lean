@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.FibreAdjointFactor
-public import ComplexGeometry.Surface.Fibration.Divisor.FibreFactorDegree
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberAdjointFactor
+public import ComplexGeometry.Surface.Fibration.Divisor.FiberFactorDegree
 
 /-!
 # The normal order detected by an adjoint section
@@ -25,8 +25,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 open CurveDivisor
 namespace LineCocycle.IsCompactDivisor
 
-variable (D : IsCompactDivisor (fibreDivisorSection hp b))
-  [Fintype ↥(divisorComponents (fibreDivisorSection hp b))] (d : finrank ℂ E = 2)
+variable (D : IsCompactDivisor (fiberDivisorSection hp b))
+  [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] (d : finrank ℂ E = 2)
   {κ ν : Type*} (A : LineCocycle ℂ B κ) {K : LineCocycle E X ν}
   {n : ℕ} {f : (D.primitiveLine.power n).Hom ((A.pullback hp).homLine K)}
   (hf : ∀ x, p x = b → f.val x ≠ 0)
@@ -39,19 +39,19 @@ theorem multiplicity_dvd_of_adjoint_frame {w : X → ℂ}
     D.multiplicity ∣ n+1 := by
   obtain ⟨x,hx,hn⟩ := hn
   exact D.multiplicity_dvd_of_isSectionAlong hp b hpr hc
-    (hw.div_fibre_factor hp b A f hf) ⟨x,hx,div_ne_zero hn (hf x hx)⟩
+    (hw.div_fiber_factor hp b A f hf) ⟨x,hx,div_ne_zero hn (hf x hx)⟩
 
 include d in
 theorem multiplicity_dvd_of_adjoint
     (h : finrank ℂ (moduleCohomology
       (divisorModule D.primitiveSection (K.tensor D.primitiveLine)) 0) ≠ 0) :
     D.multiplicity ∣ n+1 := by
-  have hn := D.fibre_primitive_numericallyConnected hp b d (hc b)
+  have hn := D.fiber_primitive_numericallyConnected hp b d (hc b)
   have he := (D.primitiveDivisor.finrank_zero_iff_not_trivial d _ hn
     (D.adjoint_component_degree hp b hc d A hf)).not.mp h
   obtain ⟨w,hw,hz⟩ := exists_isSectionAlong_of_trivial_divisorModule (not_not.mp he)
   have hs : ∀ x ∈ p ⁻¹' {b}, D.primitiveSection.val x = 0 :=
-    fun x hx ↦ (D.primitive_zero_iff x).mpr ((fibreDivisorSection_zero_iff hp b x).mpr hx)
+    fun x hx ↦ (D.primitive_zero_iff x).mpr ((fiberDivisorSection_zero_iff hp b x).mpr hx)
   obtain ⟨x,hx⟩ := (hc b).nonempty
   exact D.multiplicity_dvd_of_adjoint_frame hp b hpr hc A hf (hw.mono hs)
     ⟨x,hx,hz x (hs x hx)⟩

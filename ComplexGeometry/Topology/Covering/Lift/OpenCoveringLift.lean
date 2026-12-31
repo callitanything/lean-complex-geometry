@@ -41,7 +41,7 @@ theorem surjective_lift_of_proper_open [Nonempty X] [PreconnectedSpace Y] [T2Spa
 
 /-- In particular, the map on fundamental groups of a proper open map
 cannot factor through a connected covering with infinitely many sheets. -/
-theorem finite_fibre_of_fundamentalGroup_range_le [PathConnectedSpace X]
+theorem finite_fiber_of_fundamentalGroup_range_le [PathConnectedSpace X]
     [LocallyPathConnectedSpace X] [PreconnectedSpace Y] [T2Space Y]
     {p : C(X,B)} (hp : IsProperMap p) (ho : IsOpenMap p)
     (hq : IsCoveringMap q) {x : X} {y : Y} (he : q y = p x)

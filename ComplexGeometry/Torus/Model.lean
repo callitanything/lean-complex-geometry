@@ -40,7 +40,7 @@ theorem HasTorusCover.of_translation_cover (j : E ≃L[ℂ] F)
     simp only [comp_apply, translationProjection_eq_iff]
     change j (x - y) ∈ L ↔ _
     rw [map_sub]
-  obtain ⟨e, _⟩ := exists_diffeomorph_of_same_fibres_models
+  obtain ⟨e, _⟩ := exists_diffeomorph_of_same_fibers_models
     (isLocalDiffeomorph_translationProjection P) Quotient.mk_surjective hp ht he
   exact ⟨P, inferInstance, inferInstance, π ∘ e,
     fun x ↦ (e.isLocalDiffeomorph x).comp _ _ (hπ _), hs.comp e.surjective⟩

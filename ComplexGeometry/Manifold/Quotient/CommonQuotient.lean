@@ -3,9 +3,9 @@ module
 public import ComplexGeometry.Manifold.Quotient.QuotientModels
 
 /-!
-# Identifying quotients by the fibres of local diffeomorphisms
+# Identifying quotients by the fibers of local diffeomorphisms
 
-Surjective local diffeomorphisms with common domain and identical fibres
+Surjective local diffeomorphisms with common domain and identical fibers
 give diffeomorphic targets. This does not require compactness.
 -/
 
@@ -27,11 +27,11 @@ theorem contMDiff_of_comp_surjective_localDiffeomorph
     ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E) ∞ f :=
   contMDiff_of_surjective_chart hπ hs h
 
-theorem exists_diffeomorph_of_same_fibres
+theorem exists_diffeomorph_of_same_fibers
     (hπ : IsLocalDiffeomorph 𝓘(𝕜, E) 𝓘(𝕜, E) ∞ π) (hs : Surjective π)
     (hp : IsLocalDiffeomorph 𝓘(𝕜, E) 𝓘(𝕜, E) ∞ p) (ht : Surjective p)
     (he : ∀ x y, π x = π y ↔ p x = p y) :
     ∃ e : Y ≃ₘ⟮𝓘(𝕜, E), 𝓘(𝕜, E)⟯ Z, e ∘ π = p :=
-  exists_diffeomorph_of_same_fibres_models hπ hs hp ht he
+  exists_diffeomorph_of_same_fibers_models hπ hs hp ht he
 
 end ComplexGeometry

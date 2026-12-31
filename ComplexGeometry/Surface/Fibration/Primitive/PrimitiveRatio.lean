@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Residue.Evaluation.TubeComponents
-public import ComplexGeometry.Fibration.Canonical.ProportionalFibre
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FibreRatioUnique
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 
 /-!
-# The coefficient of the primitive fibre and the direct image ratio
+# The coefficient of the primitive fiber and the direct image ratio
 -/
 
 @[expose] public noncomputable section
@@ -27,16 +27,16 @@ open CurveDivisor
 
 namespace LineCocycle.IsCompactDivisor
 
-variable (D : IsCompactDivisor (fibreDivisorSection hp b))
-  [Fintype ↥(divisorComponents (fibreDivisorSection hp b))]
+variable (D : IsCompactDivisor (fiberDivisorSection hp b))
+  [Fintype ↥(divisorComponents (fiberDivisorSection hp b))]
   (hr : IsClosedMap p) (h : (p ⁻¹' {b}).Nonempty)
 
 include hr h
 
-theorem hasProportionalFibreAt_of_factor {n : ℕ} {f : (D.primitiveLine.power n).Hom L}
+theorem hasProportionalFiberAt_of_factor {n : ℕ} {f : (D.primitiveLine.power n).Hom L}
     (he : f.mapSections (D.primitiveLine.powSection D.primitiveSection n) = s)
     (hf : ∀ x, p x = b → f.val x ≠ 0) :
-    HasProportionalFibreAt hp s b ((n : ℚ) / D.multiplicity) := by
+    HasProportionalFiberAt hp s b ((n : ℚ) / D.multiplicity) := by
   have hz : IsClosed {x | f.val x = 0} := isClosed_equal f 0
   let W : Opens B := ⟨(p '' {x | f.val x = 0})ᶜ,(hr _ hz).isOpen_compl⟩
   let U := W ⊓ CurveDivisor.domain (point b) b
@@ -47,12 +47,12 @@ theorem hasProportionalFibreAt_of_factor {n : ℕ} {f : (D.primitiveLine.power n
   have hU : U ≤ CurveDivisor.domain (point b) b := inf_le_right
   have hchart : (U : Set B) ⊆ (chartAt ℂ b).source := fun _ hz ↦ (hU hz).1
   obtain ⟨t,_,ht⟩ := exists_singleParameter_on hb hchart
-  have hf' : ∀ x ∈ fibreTube hp.continuous U, f.val x ≠ 0 :=
+  have hf' : ∀ x ∈ fiberTube hp.continuous U, f.val x ≠ 0 :=
     fun x hx hh ↦ hx.1 ⟨x,hh,rfl⟩
   obtain ⟨x,hx⟩ := h
-  have hzero := (fibreDivisorSection_zero_iff hp b x).mpr hx
+  have hzero := (fiberDivisorSection_zero_iff hp b x).mpr hx
   obtain ⟨j,_⟩ := D.exists_component hzero
-  have hne : Nonempty ↥(divisorComponents (fibreDivisorSection hp b)) := ⟨j⟩
+  have hne : Nonempty ↥(divisorComponents (fiberDivisorSection hp b)) := ⟨j⟩
   have hm : (D.multiplicity : ℚ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (D.multiplicity_pos ⟨x,hzero⟩).ne'
   have hu := (D.presents_primitive_pow n).map_on_open f hf'
@@ -66,9 +66,9 @@ theorem hasProportionalFibreAt_of_factor {n : ℕ} {f : (D.primitiveLine.power n
 theorem ratio_eq_of_factor (ho : IsOpenMap p) (hs : Surjective p)
     {n : ℕ} {f : (D.primitiveLine.power n).Hom L}
     (he : f.mapSections (D.primitiveLine.powSection D.primitiveSection n) = s)
-    (hf : ∀ x, p x = b → f.val x ≠ 0) {q : ℚ} (hq : HasFibreRatioAt hp s b q) :
+    (hf : ∀ x, p x = b → f.val x ≠ 0) {q : ℚ} (hq : HasFiberRatioAt hp s b q) :
     q = (n : ℚ) / D.multiplicity :=
-  hq.unique (D.hasProportionalFibreAt_of_factor hp b hr h he hf).hasFibreRatioAt ho hr hs
+  hq.unique (D.hasProportionalFiberAt_of_factor hp b hr h he hf).hasFiberRatioAt ho hr hs
 
 end LineCocycle.IsCompactDivisor
 

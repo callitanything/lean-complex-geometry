@@ -10,7 +10,7 @@ import Mathlib.RingTheory.Polynomial.Vieta
 # The norm of a pluricanonical section under a finite unramified cover
 
 The elementary symmetric functions of the inverse-branch pullbacks give
-sections downstairs. Labelling the sheets pointwise is harmless since the
+sections downstairs. Labeling the sheets pointwise is harmless since the
 polynomial is invariant under permutation. The constant coefficient, up to
 sign, is the norm. This construction works in all integer degrees.
 -/
@@ -25,7 +25,7 @@ namespace ComplexGeometry
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
 
 /-- A map has d simultaneous holomorphic inverse branches locally at each
-point, listing every point in every fibre once. -/
+point, listing every point in every fiber once. -/
 @[expose] def HasLocalSheets (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [ChartedSpace E M] [ChartedSpace E N] (φ : M → N) (d : ℕ) : Prop :=
   ∀ y : N, ∃ (U : Set N) (σ : Fin d → N → M), IsOpen U ∧ y ∈ U ∧
@@ -39,14 +39,14 @@ namespace HasLocalSheets
 
 variable (h : HasLocalSheets E φ d)
 
-/-- A pointwise enumeration of a fibre. -/
+/-- A pointwise enumeration of a fiber. -/
 def sheets (y : N) : Fin d ≃ {x : M // φ x = y} :=
   Classical.choice (by
     obtain ⟨U, _, _, hy, _, he⟩ := h y
     exact ⟨(he y hy).choose⟩)
 
 include h in
-theorem card_fibre (y : N) : Nat.card {x : M // φ x = y} = d := by
+theorem card_fiber (y : N) : Nat.card {x : M // φ x = y} = d := by
   rw [← Nat.card_congr (h.sheets y), Nat.card_fin]
 
 variable [IsManifold 𝓘(ℂ, E) ∞ M] [IsManifold 𝓘(ℂ, E) ∞ N] {m : ℤ}
@@ -59,29 +59,29 @@ variable [IsManifold 𝓘(ℂ, E) ∞ M] [IsManifold 𝓘(ℂ, E) ∞ N] {m : �
   g x / mapJacobian E φ x (φ x) x ^ m
 
 /-- The monic polynomial whose roots are the transported coefficients. -/
-def fibrePolynomial (g : canonicalPower E M m) (y : N) : ℂ[X] :=
+def fiberPolynomial (g : canonicalPower E M m) (y : N) : ℂ[X] :=
   ∏ i, (X - C (value E φ m g.val (h.sheets y i).val))
 
-theorem fibrePolynomial_eq (g : canonicalPower E M m) (y : N)
+theorem fiberPolynomial_eq (g : canonicalPower E M m) (y : N)
     (e : Fin d ≃ {x : M // φ x = y}) :
-    h.fibrePolynomial g y = ∏ i, (X - C (value E φ m g.val (e i).val)) := by
+    h.fiberPolynomial g y = ∏ i, (X - C (value E φ m g.val (e i).val)) := by
   let τ := (h.sheets y).trans e.symm
   rw [← Equiv.prod_comp τ (fun i ↦ X - C (value E φ m g.val (e i).val))]
-  simp [fibrePolynomial, τ]
+  simp [fiberPolynomial, τ]
 
-theorem monic_fibrePolynomial (g : canonicalPower E M m) (y : N) :
-    (h.fibrePolynomial g y).Monic :=
+theorem monic_fiberPolynomial (g : canonicalPower E M m) (y : N) :
+    (h.fiberPolynomial g y).Monic :=
   monic_prod_X_sub_C _ _
 
 @[simp]
-theorem natDegree_fibrePolynomial (g : canonicalPower E M m) (y : N) :
-    (h.fibrePolynomial g y).natDegree = d := by
-  simp [fibrePolynomial]
+theorem natDegree_fiberPolynomial (g : canonicalPower E M m) (y : N) :
+    (h.fiberPolynomial g y).natDegree = d := by
+  simp [fiberPolynomial]
 
-theorem eval_fibrePolynomial (g : canonicalPower E M m) (x : M) :
-    (h.fibrePolynomial g (φ x)).eval (value E φ m g.val x) = 0 := by
+theorem eval_fiberPolynomial (g : canonicalPower E M m) (x : M) :
+    (h.fiberPolynomial g (φ x)).eval (value E φ m g.val x) = 0 := by
   obtain ⟨i, hi⟩ := (h.sheets (φ x)).surjective ⟨x, rfl⟩
-  rw [fibrePolynomial, eval_prod]
+  rw [fiberPolynomial, eval_prod]
   exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
 
 theorem value_eq_powerPullback (hφ : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ φ)
@@ -101,14 +101,14 @@ variable [FiniteDimensional ℂ E] (hφ : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(�
 include hφ in
 /-- Vieta's formula in the local frames gives the coefficient of degree
 j as a section of the power m(d-j). -/
-theorem coeff_fibrePolynomial_mem (g : canonicalPower E M m) (j : ℕ) :
-    (fun y ↦ (h.fibrePolynomial g y).coeff j) ∈
+theorem coeff_fiberPolynomial_mem (g : canonicalPower E M m) (j : ℕ) :
+    (fun y ↦ (h.fiberPolynomial g y).coeff j) ∈
       canonicalPower E N (m * ((d - j : ℕ) : ℤ)) := by
   by_cases hj : j ≤ d
   case neg =>
-    have hz (y : N) : (h.fibrePolynomial g y).coeff j = 0 :=
-      coeff_eq_zero_of_natDegree_lt (by rw [natDegree_fibrePolynomial]; omega)
-    rw [show (fun y ↦ (h.fibrePolynomial g y).coeff j) = 0 from funext hz]
+    have hz (y : N) : (h.fiberPolynomial g y).coeff j = 0 :=
+      coeff_eq_zero_of_natDegree_lt (by rw [natDegree_fiberPolynomial]; omega)
+    rw [show (fun y ↦ (h.fiberPolynomial g y).coeff j) = 0 from funext hz]
     exact Submodule.zero_mem _
   intro p y hy
   obtain ⟨U, σ, ho, hyU, hs, he⟩ := h y
@@ -121,9 +121,9 @@ theorem coeff_fibrePolynomial_mem (g : canonicalPower E M m) (j : ℕ) :
     obtain ⟨e, hwe⟩ := he w hw
     exact (show φ (σ i w) = w by rw [← hwe i]; exact (e i).property)
   have hpoly (z : N) (hz : z ∈ U) :
-      h.fibrePolynomial g z = ∏ i, (X + C (-(v i z))) := by
+      h.fiberPolynomial g z = ∏ i, (X + C (-(v i z))) := by
     obtain ⟨e, hze⟩ := he z hz
-    rw [h.fibrePolynomial_eq g z e]
+    rw [h.fiberPolynomial_eq g z e]
     simp only [hze, hv z hz, map_neg, sub_eq_add_neg]
   let T := (Finset.univ : Finset (Fin d)).powersetCard (d - j)
   let f (s : Finset (Fin d)) (z : N) := ∏ i ∈ s, -(powerCoeff E m (v i) p z)
@@ -142,14 +142,14 @@ theorem coeff_fibrePolynomial_mem (g : canonicalPower E M m) (j : ℕ) :
   simp only [f, powerCoeff, ← mul_neg, Finset.prod_mul_distrib, Finset.prod_const,
     hcard, zpow_mul, zpow_natCast]
 
-/-- Product over a fibre in the canonical frame on the base. -/
+/-- Product over a fiber in the canonical frame on the base. -/
 def normSection (g : canonicalPower E M m) : canonicalPower E N (m * (d : ℤ)) :=
   ⟨fun y ↦ ∏ i, value E φ m g.val (h.sheets y i).val, by
-    have hc := h.coeff_fibrePolynomial_mem hφ g 0
+    have hc := h.coeff_fiberPolynomial_mem hφ g 0
     rw [Nat.sub_zero] at hc
     convert (canonicalPower E N (m * (d : ℤ))).smul_mem ((-1 : ℂ) ^ d) hc using 1
     funext y
-    rw [Pi.smul_apply, smul_eq_mul, coeff_zero_eq_eval_zero, fibrePolynomial, eval_prod]
+    rw [Pi.smul_apply, smul_eq_mul, coeff_zero_eq_eval_zero, fiberPolynomial, eval_prod]
     simp only [eval_sub, eval_X, eval_C, zero_sub, Finset.prod_neg, Finset.card_univ,
       Fintype.card_fin, ← mul_assoc, ← mul_pow, neg_mul_neg, one_mul, one_pow]⟩
 
@@ -208,11 +208,11 @@ theorem canonicalOrder_dvd_of_localDiffeomorph : canonicalOrder E M ∣ canonica
 variable [CompactSpace M] [T2Space M] [Nonempty M] [T2Space N] [PreconnectedSpace N]
 
 include hφ in
-theorem canonicalOrder_dvd_mul_card_fibre (y : N) :
+theorem canonicalOrder_dvd_mul_card_fiber (y : N) :
     canonicalOrder E N ∣ canonicalOrder E M * Nat.card {x : M // φ x = y} := by
   obtain ⟨d, _, h⟩ := exists_finite_local_sheets hφ
   have h' : HasLocalSheets E φ d := h
-  rw [h'.card_fibre y]
+  rw [h'.card_fiber y]
   exact h'.canonicalOrder_dvd_mul hφ
 
 include hφ in

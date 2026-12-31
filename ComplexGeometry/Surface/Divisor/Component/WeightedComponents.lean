@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.Divisor.Component.ComponentDivisibility
 public import ComplexGeometry.Divisor.Component.ComponentSections
 public import ComplexGeometry.Divisor.Weight.WeightedValues
-public import ComplexGeometry.Divisor.Weight.WholeFibre
+public import ComplexGeometry.Divisor.Weight.WholeFiber
 
 /-!
 # Weighted products for every section supported on a compact divisor

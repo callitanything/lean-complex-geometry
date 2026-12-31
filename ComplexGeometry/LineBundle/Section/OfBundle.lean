@@ -4,7 +4,7 @@ public import ComplexGeometry.LineBundle.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
 /-!
-# A presentation of any holomorphic bundle with model fibre ℂ
+# A presentation of any holomorphic bundle with model fiber ℂ
 
 Use the preferred trivializations of the given bundle. Their continuous
 linear changes of frame are determined by their values at one. This

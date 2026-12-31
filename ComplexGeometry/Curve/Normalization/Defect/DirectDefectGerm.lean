@@ -47,7 +47,7 @@ theorem exists_direct_image_of_section (t : (K.pullback hi).sections) :
 theorem projection_eq_of_mem_range {x : M}
     (v w : moduleStalk ((holomorphicPushforward hi).obj (K.pullback hi).moduleSheaf) x)
     (h : K.directStalkCoeffEquiv hi hc (hf x) v - K.directStalkCoeffEquiv hi hc (hf x) w ∈
-      Set.range (fibrePullback hi x)) :
+      Set.range (fiberPullback hi x)) :
     moduleStalkMap x (cokernel.π (K.pullbackUnit hi)) v =
       moduleStalkMap x (cokernel.π (K.pullbackUnit hi)) w := by
   obtain ⟨u,hu⟩ := h
@@ -59,7 +59,7 @@ include hc hf in
 theorem surjective_pullbackQuotient_of_germs
     (hg : ∀ u : ∀ x : M, ∀ b : ↥(i ⁻¹' {x}), holomorphicGerms F b.val,
       ∃ t : (K.pullback hi).sections, ∀ x,
-        (fun a : ↥(i ⁻¹' {x}) ↦ sectionGerm t a.val - u x a) ∈ Set.range (fibrePullback hi x)) :
+        (fun a : ↥(i ⁻¹' {x}) ↦ sectionGerm t a.val - u x a) ∈ Set.range (fiberPullback hi x)) :
     Surjective (moduleCohomologyMap 0 (cokernel.π (K.pullbackUnit hi))) := by
   let q := cokernel.π (K.pullbackUnit hi)
   let e := fun x ↦ K.directStalkCoeffEquiv hi hc (hf x)

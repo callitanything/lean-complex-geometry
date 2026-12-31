@@ -28,9 +28,9 @@ variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
 
 attribute [local instance] push_leftExact push_additive enough has_ext
 
-/-- An additive period on each fibre that is holomorphic on local sections. -/
+/-- An additive period on each fiber that is holomorphic on local sections. -/
 structure IntegralPeriods (p : C(X, B)) (hp : IsProperMap p) (U : Opens B) where
-  value : ∀ b : U, fibreCohomology p b.val ℤ →+ ℂ
+  value : ∀ b : U, fiberCohomology p b.val ℤ →+ ℂ
   holomorphic : ∀ {V : Opens B} (e : V ≤ U) (t : integralFirstSections p V),
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (fun b : V ↦ value ⟨b.val, e b.property⟩
       (integralFirstValue p hp b.val b.property t))

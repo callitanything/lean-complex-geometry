@@ -41,7 +41,7 @@ variable {ι : Type} {L : LineCocycle E T ι} {s : L.sections}
   {p : T → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
   (hpr : IsProperMap p) (hf : ∀ b, ((p ∘ j) ⁻¹' {b}).Finite)
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (η : (canonicalLine E T).sections)
-  (U : Opens B) (t : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U))
+  (U : Opens B) (t : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U))
   (b : U)
   (hc : ∀ x, p (k x) = b.val) (hin : Function.Injective k)
   (hdi : ∀ x, Function.Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) k x))
@@ -52,22 +52,22 @@ variable {ι : Type} {L : LineCocycle E T ι} {s : L.sections}
 open LineCocycle.IsDefiningSection
 
 include hin hsur ht in
-/-- A horizontal trace computed on a regular fibre, with its representative
+/-- A horizontal trace computed on a regular fiber, with its representative
 in the ambient quotient fixed. The horizontal projection need only be
 unramified over the chosen value. -/
 theorem IsLift.hasResidueSum_trace
     (h : IsLift (principalPartsInclusion s) (L.pullbackUnit hj)
-      (V := fibreTube hp.continuous U) t q) :
-    HasResidueSum q (Subtype.val ∘ k) (fibreOneForm e hp hk hc hdi hdp η).val
+      (V := fiberTube hp.continuous U) t q) :
+    HasResidueSum q (Subtype.val ∘ k) (fiberOneForm e hp hk hc hdi hdp η).val
       ((show (canonicalLine ℂ B).sectionsOn U from
         action (principalPartsTrace hj hs e he hd hp hpr hf η) U t).val b) := by
   classical
-  let W := fibreTube hp.continuous U
+  let W := fiberTube hp.continuous U
   have hz (y : D) := (hs.zero_iff (j y)).mpr (mem_range_self y)
   have hds (y : D) := hs.transverse (j y) (hz y)
   let ξ := residueFormOn e s hj hz hd hds W ((canonicalLine E T).toOpen W η) t
-  let c := Function.extend (Subtype.val : fibreTube (hp.comp hj).continuous U → D) ξ.val 0
-  have hξ (y : fibreTube (hp.comp hj).continuous U) : c y.val = ξ.val y :=
+  let c := Function.extend (Subtype.val : fiberTube (hp.comp hj).continuous U → D) ξ.val 0
+  have hξ (y : fiberTube (hp.comp hj).continuous U) : c y.val = ξ.val y :=
     Subtype.val_injective.extend_apply _ _ y
   let S := (hf b.val).toFinset
   have hS (y : D) : y ∈ S ↔ (p ∘ j) y = b.val := (hf b.val).mem_toFinset
@@ -88,10 +88,10 @@ theorem IsLift.hasResidueSum_trace
     exact ⟨hsur (j y),fun ⟨x,hx⟩ ↦ (congrArg p hx).symm.trans (hc x)⟩
   · intro x y hxy hy
     have hty := ht y ((congrArg p hxy).symm.trans (hc x))
-    refine ⟨(fibreJacobian_div_sectionDifferential e hp hk hc hdi hdp
+    refine ⟨(fiberJacobian_div_sectionDifferential e hp hk hc hdi hdp
       s hj hz hd hds hxy hty).1,?_⟩
     rw [show c y = ξ.val ⟨y,hy⟩ from hξ ⟨y,hy⟩]
-    exact fibre_residue_eq_horizontalOn e hp hk hc hdi hdp s hj hz hd hds η W t
+    exact fiber_residue_eq_horizontalOn e hp hk hc hdi hdp s hj hz hd hds η W t
       (y := ⟨y,hy⟩) hxy hty
 
 end StructureResolution

@@ -5,7 +5,7 @@ public import ComplexGeometry.Surface.Elliptic.LocalProduct.TimeQuotientRelation
 public import ComplexGeometry.Manifold.Quotient.PartialQuotient
 
 /-!
-# Local trivialization from the fibres of an orbit map
+# Local trivialization from the fibers of an orbit map
 -/
 
 @[expose] public noncomputable section
@@ -40,7 +40,7 @@ theorem exists_timeQuotientChart (hu : U.Nonempty)
   have hQ (x : ℂ × B) (hx : x ∈ univ ×ˢ U) : IsLocalDiffeomorphAt
       (𝓘(ℂ).prod 𝓘(ℂ,D)) (𝓘(ℂ,D).prod 𝓘(ℂ)) ∞ Q x :=
     isLocalDiffeomorphAt_timeQuotient L hq ho ha x hx.2
-  obtain ⟨e,h₁,h₂,h₃⟩ := exists_partialDiffeomorph_of_same_fibres_on (s := univ ×ˢ U)
+  obtain ⟨e,h₁,h₂,h₃⟩ := exists_partialDiffeomorph_of_same_fibers_on (s := univ ×ˢ U)
     (fun x hx ↦ hP x hx.2)
     hQ (isOpen_univ.prod ho) ⟨(0,b),mem_univ _,hb⟩ (orbitCoordinate_eq_iff L hi hπ he)
   refine ⟨e,h₁.trans (image_orbitCoordinate hi hπ hs),h₂.trans (image_timeQuotient L ha),?_⟩

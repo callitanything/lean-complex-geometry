@@ -54,7 +54,7 @@ theorem exists_holomorphic_shift (j : E ≃L[ℂ] ℂ × ℂ) (h : t.linearChara
       ∀ (u : B) (z w : ℂ), t.shifted b (z + u, w + (c * star (u : ℂ) * z + q u)) =
         t.shifted b (z, w) := by
   obtain ⟨b, c, q, hb, he⟩ := t.exists_affine_periods h
-  obtain ⟨v, L, hv, hp, hd⟩ := exists_global_shear B (t.exists_fibreOrigin_shifted j hb)
+  obtain ⟨v, L, hv, hp, hd⟩ := exists_global_shear B (t.exists_fiberOrigin_shifted j hb)
     (fun u hu ↦ ⟨fun z ↦ c * star u * z + q ⟨u, hu⟩, by fun_prop, he ⟨u, hu⟩⟩)
   let a := fun z ↦ b z - (v z + L z)
   refine ⟨a, c, fun u ↦ q u + L u, hb.sub (hv.add L.continuous), ?_, ?_⟩

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Open.Restriction.ZeroOn
-public import ComplexGeometry.Sheaf.Fibre.DirectImage.FibreImageSupport
+public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageSupport
 public import ComplexGeometry.Manifold.Chart.ChartCovers
 public import Oka.OpenDirect
 public import Oka.OpenAtlas
@@ -28,7 +28,7 @@ variable {E F : Type*} {X Y : Type}
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
   [FiniteDimensional ℂ F] [IsManifold 𝓘(ℂ,F) ∞ Y] [T2Space Y]
 
-/-- A neighbourhood and degree bound which work simultaneously for all
+/-- A neighborhood and degree bound which work simultaneously for all
 coherent modules, without global countability assumptions. -/
 theorem exists_higherDirectImage_bound (hpr : IsProperMap p) (y : Y) :
     ∃ (W : Opens Y) (n : ℕ), y ∈ W ∧

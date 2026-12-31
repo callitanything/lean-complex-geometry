@@ -25,7 +25,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [FiniteDimensional ℂ E] {m n : ℕ}
 
-theorem exists_coordinate_neighbourhood (hu : AnalyticAt ℂ u x) (hu₀ : u x = 0)
+theorem exists_coordinate_neighborhood (hu : AnalyticAt ℂ u x) (hu₀ : u x = 0)
     (hd : Bijective (fderiv ℂ u x)) :
     ∃ U ∈ 𝓝 x, InjOn u U ∧ ∀ B ∈ 𝓝 x, u '' B ∈ 𝓝 0 := by
   let := FiniteDimensional.completeSpace ℂ E
@@ -44,7 +44,7 @@ theorem localIndex_fixed (o : HomologicalOrientation E E n) (hE : finrank ℝ E 
     (hf : ⇑f =ᶠ[𝓝 x] fun t ↦ A (g (u t).1, (u t).2)) :
     o.localIndex o f x = m := by
   obtain ⟨R, hR, hi, ha, hc⟩ := exists_disc_count hg hg₀ hm
-  obtain ⟨U, hU, hj, ho⟩ := exists_coordinate_neighbourhood hu hu₀ hd
+  obtain ⟨U, hU, hj, ho⟩ := exists_coordinate_neighborhood hu hu₀ hd
   have hA₀ : A (0, 0) = 0 := map_zero A
   have hx : f x = 0 := by
     rw [hf.eq_of_nhds, hu₀]

@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
 
 /-!
-# Equality on the regular part by evaluation on the original fibres
+# Equality on the regular part by evaluation on the original fibers
 -/
 
 public section

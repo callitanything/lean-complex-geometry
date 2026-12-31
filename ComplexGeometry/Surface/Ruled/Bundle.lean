@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Ruled.TubeProduct
-public import ComplexGeometry.Manifold.FibreBundle.TubeProduct
+public import ComplexGeometry.Manifold.FiberBundle.TubeProduct
 
 /-!
-# A proper submersion with rational fibres is a holomorphic sphere bundle
+# A proper submersion with rational fibers is a holomorphic sphere bundle
 -/
 
 @[expose] public noncomputable section
@@ -30,10 +30,10 @@ variable [T2Space M] [T2Space B]
     range i = p ⁻¹' {b})
 
 include hp hpr hd hf in
-/-- The embedding of each rational fibre can be chosen independently.
+/-- The embedding of each rational fiber can be chosen independently.
 Neither a section nor compactness of the base is required. -/
-theorem isHolomorphicFibreBundle_of_rational_fibres (d : finrank ℂ E = 2) :
-    IsHolomorphicFibreBundle E ℂ ℂ RiemannSphere p := by
+theorem isHolomorphicFiberBundle_of_rational_fibers (d : finrank ℂ E = 2) :
+    IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p := by
   have hs : Surjective p := by
     intro b
     obtain ⟨i,_,hr⟩ := hf b
@@ -41,10 +41,10 @@ theorem isHolomorphicFibreBundle_of_rational_fibres (d : finrank ℂ E = 2) :
   refine ⟨hp,hs,fun b ↦ ?_⟩
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ)
     (d.trans (by simp [finrank_prod]))
-  obtain ⟨U,hb,_,a,ha⟩ := exists_rational_fibreTube_product hp hpr hd hf e b
+  obtain ⟨U,hb,_,a,ha⟩ := exists_rational_fiberTube_product hp hpr hd hf e b
   obtain ⟨x,hx⟩ := hs b
-  have hn : Nonempty (fibreTube hp.continuous U) :=
+  have hn : Nonempty (fiberTube hp.continuous U) :=
     ⟨⟨x,show p x ∈ U from hx.symm ▸ hb⟩⟩
-  exact ⟨U,U.isOpen,hb,exists_partialDiffeomorph_of_fibreTube_product hp.continuous hn a ha⟩
+  exact ⟨U,U.isOpen,hb,exists_partialDiffeomorph_of_fiberTube_product hp.continuous hn a ha⟩
 
 end ComplexGeometry

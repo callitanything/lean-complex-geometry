@@ -30,7 +30,7 @@ theorem cycle_eq_of_degree {X : Type*} (a : X) {D F : X →₀ ℤ}
   rw [hc,Finsupp.degree_single] at hz
   exact sub_eq_zero.mp (by simpa [hz] using hc)
 
-/-- At a singleton fibre, pushforward keeps the coefficient. -/
+/-- At a singleton fiber, pushforward keeps the coefficient. -/
 theorem mapDomain_apply_unique {X Y : Type*} (p : Y → X) (D : Y →₀ ℤ)
     (x : X) (y : Y) (he : p y = x) (hu : ∀ z, p z = x → z = y) :
     D.mapDomain p x = D y := by

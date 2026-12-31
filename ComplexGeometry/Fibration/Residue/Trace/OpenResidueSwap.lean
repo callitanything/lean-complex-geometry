@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Residue.Trace.OpenResidueForm
 public import ComplexGeometry.Fibration.Residue.Trace.ResidueSwap
 
 /-!
-# Fibre residues of principal parts defined over a smaller open
+# Fiber residues of principal parts defined over a smaller open
 -/
 
 @[expose] public noncomputable section
@@ -31,18 +31,18 @@ variable {D : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(
   (hdj : ∀ y, Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) j y))
   (hds : ∀ y, Surjective (sectionDifferential s (j y)))
 
-/-- Compare an open principal part with the fibre differential without
+/-- Compare an open principal part with the fiber differential without
 changing the ambient charts. -/
-theorem fibre_residue_eq_horizontalOn (η : (canonicalLine E M).sections) (U : Opens M)
-    (v : (L.pullback hj).sectionsOn (fibreTube hj.continuous U))
-    {x : C} {y : fibreTube hj.continuous U} (hxy : i x = j y.val)
+theorem fiber_residue_eq_horizontalOn (η : (canonicalLine E M).sections) (U : Opens M)
+    (v : (L.pullback hj).sectionsOn (fiberTube hj.continuous U))
+    {x : C} {y : fiberTube hj.continuous U} (hxy : i x = j y.val)
     (ht : modelDifferential ℂ ℂ (p ∘ j) y.val 1 ≠ 0) :
-    (fibreOneForm e hp hi hc hdi hdp η).val x * v.val y /
+    (fiberOneForm e hp hi hc hdi hdp η).val x * v.val y /
         sectionDifferential (L.pullbackSections hi s) x 1 =
       (residueFormOn e s hj hz hdj hds U ((canonicalLine E M).toOpen U η) v).val y /
         modelDifferential ℂ ℂ (p ∘ j) y.val 1 := by
-  have he := (fibreJacobian_div_sectionDifferential e hp hi hc hdi hdp s hj hz hdj hds hxy ht).2
-  rw [fibreOneForm_apply,residueFormOn_apply,toOpen_apply,hxy]
+  have he := (fiberJacobian_div_sectionDifferential e hp hi hc hdi hdp s hj hz hdj hds hxy ht).2
+  rw [fiberOneForm_apply,residueFormOn_apply,toOpen_apply,hxy]
   change _ = -(normalDeterminant e (modelDifferential ℂ E j y.val)
     (sectionDifferential s (j y.val)) * (η.val (j y.val) * v.val y)) / _
   simp only [div_eq_mul_inv] at he ⊢

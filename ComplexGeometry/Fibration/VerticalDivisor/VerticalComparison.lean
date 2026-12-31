@@ -33,13 +33,13 @@ include h
 theorem exists_vertical_comparison_on (ho : IsOpenMap p) {W : Opens B} (hbW : b ∈ W) :
     ∃ (U : Opens B) (hb : b ∈ U), U ≤ W ∧
       ∃ (t : HolomorphicFunction ℂ U), IsSingleParameter t ⟨b, hb⟩ ∧
-        ∃ (s : ((CurveDivisor.line D).pullback hp).sectionsOn (fibreTube hp.continuous U))
-          (w : L.sectionsOn (fibreTube hp.continuous U)),
+        ∃ (s : ((CurveDivisor.line D).pullback hp).sectionsOn (fiberTube hp.continuous U))
+          (w : L.sectionsOn (fiberTube hp.continuous U)),
           (∀ x, s.val x ≠ 0) ∧
-          ((CurveDivisor.line D).pullback hp).toOpen (fibreTube hp.continuous U)
+          ((CurveDivisor.line D).pullback hp).toOpen (fiberTube hp.continuous U)
               ((CurveDivisor.line D).pullbackSections hp (CurveDivisor.canonicalSection D hD)) =
             (holomorphicPullback (contMDiff_tubeProjection hp U) t ^ (D b).toNat) • s ∧
-          L.toOpen (fibreTube hp.continuous U) u =
+          L.toOpen (fiberTube hp.continuous U) u =
             (holomorphicPullback (contMDiff_tubeProjection hp U) t ^ (D b).toNat) • w ∧
           IsResidual (holomorphicPullback (contMDiff_tubeProjection hp U) t) w := by
   let W' : Opens B := W ⊓ CurveDivisor.domain D b
@@ -55,7 +55,7 @@ theorem dividesSection_of_vertical_order (ho : IsOpenMap p) :
   intro x
   obtain ⟨U, hb, hU, t, ht, s, w, hs, hsec, hw, hres⟩ :=
     exists_vertical_comparison_on hD h ho (W := ⊤) (b := p x) (by simp)
-  refine ⟨fibreTube hp.continuous U, hb, ?_⟩
+  refine ⟨fiberTube hp.continuous U, hb, ?_⟩
   rw [hsec, hw]
   exact dividesSection_smul_frame hs _ w
 

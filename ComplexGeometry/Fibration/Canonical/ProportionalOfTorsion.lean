@@ -5,7 +5,7 @@ public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
 public import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
-# Torsion of the canonical line forces proportional fibre data
+# Torsion of the canonical line forces proportional fiber data
 
 One multiple can be taken divisible by both the canonical order and
 every local denominator. The remaining section is then a nonzero
@@ -34,7 +34,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
-  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp u b (q b))
+  [T1Space B] {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp u b (q b))
   {ν : Type*} (A : LineCocycle ℂ B ν)
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   [CompactSpace B] [ConnectedSpace M]
@@ -42,7 +42,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 include e ho hs hpr hconn h hK in
 theorem proportional_of_isTorsion_canonical
     (ht : (canonicalLine E M).IsTorsion) :
-    ∀ b, HasProportionalFibreAt hp u b (q b) := by
+    ∀ b, HasProportionalFiberAt hp u b (q b) := by
   classical
   let _ : CompactSpace M := ⟨by simpa using hpr.isCompact_preimage isCompact_univ⟩
   obtain ⟨n, hn, htriv⟩ := ht

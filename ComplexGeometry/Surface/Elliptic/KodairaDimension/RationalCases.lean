@@ -24,12 +24,12 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
   (hs : Surjective p)
   (hb : curveGenus B = 0) (hχ : 0 ≤ structureEulerChar E X)
 
-local notation "ms" => multipleFibreList hp hs
+local notation "ms" => multipleFiberList hp hs
 local notation "χ" => structureEulerChar E X
 
 include hc hg hm hb hχ
@@ -44,7 +44,7 @@ theorem plurigenus_eq_roundedOrbifoldDegree_of_elliptic (k : ℕ) :
   rw [hdeg] at he
   rw [plurigenus_of_elliptic_genus_zero hp e c hd hc hg hm hs hb,he]
 
-theorem kodairaDimension_eq_zero_iff_multipleFibreList :
+theorem kodairaDimension_eq_zero_iff_multipleFiberList :
     kodairaDimension E X = 0 ↔
       (χ = 2 ∧ ms = []) ∨ (χ = 1 ∧ ms = [2, 2]) ∨
       (χ = 0 ∧ (ms = [2,2,2,2] ∨ List.Perm ms [2, 3, 6] ∨
@@ -76,7 +76,7 @@ theorem kodairaDimension_eq_zero_iff_elliptic_cases :
     have hl := commonDenominator_cases_of_ellipticDegree_zero hp hs h hz
     rwa [he,← canonicalOrder_of_elliptic_genus_zero hp e c hd hc hg hm hs hb hz] at hl
   · intro hl
-    apply (kodairaDimension_eq_zero_iff_multipleFibreList hp e c hd hc hg hm hs hb hχ).mpr
+    apply (kodairaDimension_eq_zero_iff_multipleFiberList hp e c hd hc hg hm hs hb hχ).mpr
     tauto
 
 end ComplexGeometry

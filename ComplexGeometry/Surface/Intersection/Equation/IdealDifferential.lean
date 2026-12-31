@@ -56,16 +56,16 @@ theorem injective_pair_of_finrank_eq_one (e : E ≃L[ℂ] ℂ × ℂ)
   intro v hv
   have hz : modelDifferential E ℂ f x v = 0 := congrArg Prod.fst hv
   have hw : modelDifferential E ℂ g x v = 0 := congrArg Prod.snd hv
-  let d := centredChart e x
+  let d := centeredChart e x
   have hd : IsLocalDiffeomorphAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ d x :=
-    (centredCoordinates e x).isLocalDiffeomorphAt _ _ _ (mem_centredChart_source e x)
+    (centeredCoordinates e x).isLocalDiffeomorphAt _ _ _ (mem_centeredChart_source e x)
   have ha (a : ℂ × ℂ →L[ℂ] ℂ) : a (modelDifferential E (ℂ × ℂ) d x v) = 0 := by
     rw [← modelDifferential_linear_comp a hd.contMDiffAt v]
     have hq := (a.contMDiff (n := ∞)).contMDiffAt.comp x hd.contMDiffAt
     apply differential_mem_span_pair hf hg hf0 hg0 hq _ v hz hw
     apply hi
     rw [value_ofFun,comp_apply]
-    exact (congrArg a (centredChart_self e x)).trans (map_zero _)
+    exact (congrArg a (centeredChart_self e x)).trans (map_zero _)
   have he : Injective (modelDifferential E (ℂ × ℂ) d x) :=
     (hd.mfderivToContinuousLinearEquiv (by simp)).injective
   apply he

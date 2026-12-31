@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Curve.Normalization.Defect.FibreQuotient
+public import ComplexGeometry.Curve.Normalization.Defect.FiberQuotient
 
 /-!
 # Independent values and the number of branches of a finite map
@@ -25,23 +25,23 @@ namespace holomorphicGerms
 
 variable (a : ↥(i ⁻¹' {x}))
 
-/-- Differences of values on the fibre, relative to one point of it. -/
-def relativeValues : fibreQuotient hi x →ₗ[ℂ] (↥(i ⁻¹' {x}) → ℂ) := by
+/-- Differences of values on the fiber, relative to one point of it. -/
+def relativeValues : fiberQuotient hi x →ₗ[ℂ] (↥(i ⁻¹' {x}) → ℂ) := by
   let f : (∀ c : ↥(i ⁻¹' {x}), ↥(holomorphicGerms F c.val)) →ₗ[ℂ] (↥(i ⁻¹' {x}) → ℂ) :=
     LinearMap.pi fun c ↦
       (value.toLinearMap.comp (LinearMap.proj c)) - (value.toLinearMap.comp (LinearMap.proj a))
-  refine (LinearMap.range (fibrePullback hi x).toLinearMap).liftQ f ?_
+  refine (LinearMap.range (fiberPullback hi x).toLinearMap).liftQ f ?_
   rintro _ ⟨u,rfl⟩
   apply LinearMap.mem_ker.mpr
   funext c
-  exact sub_eq_zero.mpr ((value_fibrePullback hi u c).trans (value_fibrePullback hi u a).symm)
+  exact sub_eq_zero.mpr ((value_fiberPullback hi u c).trans (value_fiberPullback hi u a).symm)
 
 theorem relativeValues_mk (u : ∀ c : ↥(i ⁻¹' {x}), ↥(holomorphicGerms F c.val))
     (c : ↥(i ⁻¹' {x})) :
     relativeValues hi a (Submodule.Quotient.mk u) c = value (u c) - value (u a) := rfl
 
 /-- Supply the common additive constant as an independent variable. -/
-def branchValues : fibreQuotient hi x × ℂ →ₗ[ℂ] (↥(i ⁻¹' {x}) → ℂ) :=
+def branchValues : fiberQuotient hi x × ℂ →ₗ[ℂ] (↥(i ⁻¹' {x}) → ℂ) :=
   (relativeValues hi a).coprod (LinearMap.pi fun _ ↦ LinearMap.id)
 
 theorem branchValues_mk (u : ∀ c : ↥(i ⁻¹' {x}), ↥(holomorphicGerms F c.val))
@@ -56,9 +56,9 @@ theorem surjective_branchValues : Surjective (branchValues hi a) := by
   rw [branchValues_mk]
   simp only [u,AlgHom.commutes,Algebra.algebraMap_self_apply,sub_add_cancel]
 
-theorem card_le_finrank_fibreQuotient_add_one (hf : (i ⁻¹' {x}).Finite)
-    [FiniteDimensional ℂ (fibreQuotient hi x)] :
-    Nat.card ↥(i ⁻¹' {x}) ≤ finrank ℂ (fibreQuotient hi x) + 1 := by
+theorem card_le_finrank_fiberQuotient_add_one (hf : (i ⁻¹' {x}).Finite)
+    [FiniteDimensional ℂ (fiberQuotient hi x)] :
+    Nat.card ↥(i ⁻¹' {x}) ≤ finrank ℂ (fiberQuotient hi x) + 1 := by
   let := hf.fintype
   cases isEmpty_or_nonempty ↥(i ⁻¹' {x}) with
   | inl h => simp

@@ -59,9 +59,9 @@ theorem tubeEdge_tubeClass (U : Opens B)
     tubeEdge p J U (tubeClass p J U z) = project p J U z := by
   exact (exists_tubeEdge p J U).choose_spec z
 
-theorem rationalFibreValues_tubeEdge (U : Opens B)
+theorem rationalFiberValues_tubeEdge (U : Opens B)
     (α : RationalCohomology ↥(p ⁻¹' (U : Set B)) 1) :
-    (rationalFibreValues p J U (tubeEdge p J U α)).val = restrictToFibres p U 1 α := by
+    (rationalFiberValues p J U (tubeEdge p J U α)).val = restrictToFibers p U 1 α := by
   obtain ⟨z, rfl⟩ := (surjective_rationalOpenClass J
     (locallyContractible_open (Opens.comap p U))) α
   funext a

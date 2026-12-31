@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.Sphere.Rank.RankBound
 public import ComplexGeometry.Fibration.Sphere.Rank.RankLower
 
 /-!
-# The rank equals the irregularity at a fibre of maximal first Betti number
+# The rank equals the irregularity at a fiber of maximal first Betti number
 -/
 
 public section
@@ -40,33 +40,33 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 variable {V : Opens RiemannSphere}
   {I : Type} [Fintype I] {s : I → HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) V}
 
-variable (h : let A := regularFibreAtlas e hp b hd
+variable (h : let A := regularFiberAtlas e hp b hd
       letI := A.chartedSpace
       (↑(2 * Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {b}) 1)) : ℕ∞) ≤ bettiNumber ↥(p ⁻¹' {b}) 1)
 
 include h
 
-theorem card_eq_finrank_regularFibre_sphere
+theorem card_eq_finrank_regularFiber_sphere
     (hv : (V : Set RiemannSphere).Nonempty) (hs : HolomorphicModule.IsFreeTuple s) :
-    let A := regularFibreAtlas e hp b hd
+    let A := regularFiberAtlas e hp b hd
     letI := A.chartedSpace
     Fintype.card I = Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {b}) 1) := by
-  let A := regularFibreAtlas e hp b hd
+  let A := regularFiberAtlas e hp b hd
   let : ChartedSpace F ↥(p ⁻¹' {b}) := A.chartedSpace
-  have hupper := card_le_finrank_regularFibre_sphere hp hsurj hc e b hd hv hs
-  have hlower := firstBetti_le_twice_card_regularFibre_sphere hp hsurj hc e b hd hv hs
+  have hupper := card_le_finrank_regularFiber_sphere hp hsurj hc e b hd hv hs
+  have hlower := firstBetti_le_twice_card_regularFiber_sphere hp hsurj hc e b hd hv hs
   have htwice : 2 * Module.finrank ℂ (holomorphicCohomology F ↥(p ⁻¹' {b}) 1) ≤
       2 * Fintype.card I := by
     exact_mod_cast h.trans hlower
   exact le_antisymm hupper (by omega)
 
-theorem twice_card_eq_firstBetti_regularFibre_sphere
+theorem twice_card_eq_firstBetti_regularFiber_sphere
     (hv : (V : Set RiemannSphere).Nonempty) (hs : HolomorphicModule.IsFreeTuple s) :
     (↑(2 * Fintype.card I) : ℕ∞) = bettiNumber ↥(p ⁻¹' {b}) 1 := by
   apply le_antisymm
-  · have hcard := card_eq_finrank_regularFibre_sphere hp hsurj hc e b hd h hv hs
+  · have hcard := card_eq_finrank_regularFiber_sphere hp hsurj hc e b hd h hv hs
     rw [hcard]
     exact h
-  · exact firstBetti_le_twice_card_regularFibre_sphere hp hsurj hc e b hd hv hs
+  · exact firstBetti_le_twice_card_regularFiber_sphere hp hsurj hc e b hd hv hs
 
 end ComplexGeometry

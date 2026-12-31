@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
-# Differentials of sums and centred functions
+# Differentials of sums and centered functions
 -/
 
 @[expose] public noncomputable section

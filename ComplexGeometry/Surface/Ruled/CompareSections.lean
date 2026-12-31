@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.FibrePoint
-public import ComplexGeometry.Surface.Ruled.FibreLine
+public import ComplexGeometry.Surface.Ruled.FiberPoint
+public import ComplexGeometry.Surface.Ruled.FiberLine
 public import ComplexGeometry.LineBundle.Section.Triviality
 
 /-!
@@ -58,14 +58,14 @@ theorem iso_of_rational_section_divisors (e : E ≃ₗ[ℂ] ℂ × ℂ) {s : L.s
     rw [← hi']
     exact isConnected_range hi.holomorphic.continuous
   apply isTrivial_homLine_iff.mp
-  apply isTrivial_of_section_and_fibres e hp hpr hd hc hρ (funext hsρ)
+  apply isTrivial_of_section_and_fibers e hp hpr hd hc hρ (funext hsρ)
   · intro b
     obtain ⟨i,hi,hi'⟩ := hf b
     have d : finrank ℂ E = 2 := e.finrank_eq.trans (by simp [finrank_prod])
-    apply isTrivialOnRegularFibre_homLine_of_degree_eq hp e _ hi hi'
+    apply isTrivialOnRegularFiber_homLine_of_degree_eq hp e _ hi hi'
     have h := hi.embedding.injective
-    rw [hs.degree_pullback_fibre hp hσ hsσ d hi.holomorphic h hi.immersion hi',
-      ht.degree_pullback_fibre hp hτ hsτ d hi.holomorphic h hi.immersion hi']
+    rw [hs.degree_pullback_fiber hp hσ hsσ d hi.holomorphic h hi.immersion hi',
+      ht.degree_pullback_fiber hp hτ hsτ d hi.holomorphic h hi.immersion hi']
   have hv := hs.isTrivial_pullback_of_disjoint_section hsσ hρ hsρ h₁
   have hw := ht.isTrivial_pullback_of_disjoint_section hsτ hρ hsρ h₂
   rw [homLine,pullback_tensor,pullback_power]

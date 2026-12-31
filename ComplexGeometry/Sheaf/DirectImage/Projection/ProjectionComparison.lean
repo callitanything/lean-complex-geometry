@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
 public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlongSquare
 
 /-!
-# Comparing the fibre classes of two local representatives
+# Comparing the fiber classes of two local representatives
 -/
 
 public section

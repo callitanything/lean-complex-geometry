@@ -7,8 +7,8 @@ public import Mathlib.Topology.DiscreteSubset
 /-!
 # Vanishing of the parameter kernel away from a closed discrete set
 
-On a punctured neighbourhood of each point the rank of the relation
-matrix does not drop under evaluation. The dimension of the fibre is
+On a punctured neighborhood of each point the rank of the relation
+matrix does not drop under evaluation. The dimension of the fiber is
 then at most the rank of the stalk, which leaves no parameter kernel.
 -/
 
@@ -28,23 +28,23 @@ open HolomorphicModule
 
 variable {N : SheafOfModules.{0} (holomorphicStructureSheaf ℂ B)}
 
-/-- The fibre is a quotient of the cokernel of the evaluated relations. -/
-theorem finrank_moduleFibre_add_rank_le {U V : Opens B} {I J : Type} [Fintype I] [Fintype J]
+/-- The fiber is a quotient of the cokernel of the evaluated relations. -/
+theorem finrank_moduleFiber_add_rank_le {U V : Opens B} {I J : Type} [Fintype I] [Fintype J]
     {s : I → onOpen N U} (hs : Oka.Stein.Thickening.Generates N s) (e : V ≤ U)
     (A : Matrix I J (HolomorphicFunction ℂ V)) {y : B} (hy : y ∈ V)
     (hA : ∀ j, (fun i ↦ ofOpen ℂ hy (A i j)) ∈ (germCombination s (e hy)).ker) :
-    finrank ℂ (moduleFibre N y) + (A.map fun f ↦ f ⟨y,hy⟩).rank ≤ Fintype.card I := by
+    finrank ℂ (moduleFiber N y) + (A.map fun f ↦ f ⟨y,hy⟩).rank ≤ Fintype.card I := by
   classical
-  let g : (I → ℂ) →ₗ[ℂ] moduleFibre N y :=
-    Fintype.linearCombination ℂ fun i ↦ moduleFibreMap N y (germMap N (e hy) (s i))
+  let g : (I → ℂ) →ₗ[ℂ] moduleFiber N y :=
+    Fintype.linearCombination ℂ fun i ↦ moduleFiberMap N y (germMap N (e hy) (s i))
   have hg (a : I → holomorphicGerms ℂ y) :
-      g (fun i ↦ value (a i)) = moduleFibreMap N y (germCombination s (e hy) a) := by
+      g (fun i ↦ value (a i)) = moduleFiberMap N y (germCombination s (e hy) a) := by
     rw [germCombination_apply, map_sum]
-    simp only [moduleFibreMap_smul]
+    simp only [moduleFiberMap_smul]
     exact Fintype.linearCombination_apply _ _ _
   have hsur : Surjective g := by
     intro v
-    obtain ⟨w,rfl⟩ := (moduleFibreKernel N y).mkQ_surjective v
+    obtain ⟨w,rfl⟩ := (moduleFiberKernel N y).mkQ_surjective v
     obtain ⟨a,rfl⟩ := surjective_germCombination hs (e hy) w
     exact ⟨_,hg a⟩
   let M := A.map fun f ↦ f ⟨y,hy⟩
@@ -76,7 +76,7 @@ theorem IsCoherent.eventually_finrank_moduleParameterKernel_eq_zero (hc : IsCohe
   have h := f.ker.finrank_quotient_add_finrank
   rw [(f.quotKerEquivOfSurjective (surjective_germCombination hs (e hy))).finrank_eq,
     hA y hy, Matrix.finrank_span_range_col, finrank_pi] at h
-  have hu := finrank_moduleFibre_add_rank_le hs e A hy (fun j ↦ by
+  have hu := finrank_moduleFiber_add_rank_le hs e A hy (fun j ↦ by
     rw [hA y hy]
     exact Submodule.subset_span ⟨j,rfl⟩)
   have hk := (finiteDimensional_moduleParameterKernel y hc.isFiniteType).2.2

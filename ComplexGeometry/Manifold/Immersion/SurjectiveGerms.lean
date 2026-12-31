@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFibre.FibrePullback
+public import ComplexGeometry.Fibration.RegularFiber.FiberPullback
 public import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
 
 /-!
@@ -47,11 +47,11 @@ theorem injective_mfderiv_of_surjective_pullback (h : Surjective (pullback (hi b
 
 variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] [IsManifold 𝓘(ℂ,E) ∞ M]
 
-theorem surjective_fibrePullback_iff (x : M) :
-    Surjective (fibrePullback hi x) ↔ Subsingleton ↥(i ⁻¹' {x}) ∧
+theorem surjective_fiberPullback_iff (x : M) :
+    Surjective (fiberPullback hi x) ↔ Subsingleton ↥(i ⁻¹' {x}) ∧
       ∀ b, i b = x → Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) i b) := by
   constructor
-  · refine fun h ↦ ⟨subsingleton_fibre_of_surjective hi h,?_⟩
+  · refine fun h ↦ ⟨subsingleton_fiber_of_surjective hi h,?_⟩
     rintro a rfl
     exact injective_mfderiv_of_surjective_pullback hi
       (surjective_pullbackAt_of_surjective hi h (rfl : i a = i a))

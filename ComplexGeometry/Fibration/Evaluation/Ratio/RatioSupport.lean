@@ -1,15 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FibreRatioExistence
-import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFibreOrder
-import ComplexGeometry.Fibration.VerticalDivisor.WholeFibreOrder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioExistence
+import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFiberOrder
+import ComplexGeometry.Fibration.VerticalDivisor.WholeFiberOrder
 import ComplexGeometry.Divisor.Weight.WeightedValues
 
 /-!
-# The support and positivity of a fibre ratio
+# The support and positivity of a fiber ratio
 
 The ratio vanishes if the section survives at even one point of the
-fibre. It can be positive when its integral part is still zero.
+fiber. It can be positive when its integral part is still zero.
 -/
 
 public section
@@ -26,7 +26,7 @@ variable {E M B ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {L : LineCocycle E M ι} {s : L.sections}
   {p : M → B} {hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p} {b : B} {q : ℚ}
 
-theorem HasFibreRatioAt.eq_zero_iff (h : HasFibreRatioAt hp s b q) (hb : b ∈ range p) :
+theorem HasFiberRatioAt.eq_zero_iff (h : HasFiberRatioAt hp s b q) (hb : b ∈ range p) :
     q = 0 ↔ ∃ x, p x = b ∧ s.val x ≠ 0 := by
   classical
   rcases h with ⟨rfl, hs⟩ | ⟨U, hbU, hchart, t, ht, J, hJ, hne, κ, A, v, m, a,
@@ -59,7 +59,7 @@ theorem HasFibreRatioAt.eq_zero_iff (h : HasFibreRatioAt hp s b q) (hb : b ∈ r
         change t ⟨p (c 0).val, (c 0).property⟩ = 0 at hTzero
         rw [ht] at hTzero
         exact (curveParameter_eq_zero_iff (hchart (c 0).property)).mp hTzero
-      have hval : (L.toOpen (fibreTube hp.continuous U) s).val (c 0) ≠ 0 := by
+      have hval : (L.toOpen (fiberTube hp.continuous U) s).val (c 0) ≠ 0 := by
         apply (hu.ne_zero_iff (c 0)).mpr
         intro k hk
         by_cases hkj : k = j
@@ -69,7 +69,7 @@ theorem HasFibreRatioAt.eq_zero_iff (h : HasFibreRatioAt hp s b q) (hb : b ∈ r
       exact ⟨(c 0).val, hbase, hval⟩
     · rintro ⟨x, hx, hsx⟩
       have hxU : p x ∈ U := hx ▸ hbU
-      let y : fibreTube hp.continuous U := ⟨x, hxU⟩
+      let y : fiberTube hp.continuous U := ⟨x, hxU⟩
       have hscalar : (scalarSection (holomorphicPullback (contMDiff_tubeProjection hp U) t)).val y = 0 := by
         change t ⟨p x, hxU⟩ = 0
         rw [ht]
@@ -98,7 +98,7 @@ theorem HasFibreRatioAt.eq_zero_iff (h : HasFibreRatioAt hp s b q) (hb : b ∈ r
         intro k hk
         exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-theorem HasFibreRatioAt.pos_iff (h : HasFibreRatioAt hp s b q) (hb : b ∈ range p) :
+theorem HasFiberRatioAt.pos_iff (h : HasFiberRatioAt hp s b q) (hb : b ∈ range p) :
     0 < q ↔ ∀ x, p x = b → s.val x = 0 := by
   constructor
   · intro hq x hx
@@ -120,9 +120,9 @@ variable {E ι : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ) ∞ B] {L : LineCocycle E M ι} {s : L.sections}
   {p : M → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p) {b : B}
 
-theorem existsUnique_hasFibreRatioAt_iff (ho : IsOpenMap p) (hpr : IsProperMap p)
+theorem existsUnique_hasFiberRatioAt_iff (ho : IsOpenMap p) (hpr : IsProperMap p)
     (hsur : Surjective p) :
-    (∃! q, HasFibreRatioAt hp s b q) ↔
+    (∃! q, HasFiberRatioAt hp s b q) ↔
       ∀ᶠ c in 𝓝[≠] b, ∀ x, p x = c → s.val x ≠ 0 := by
   constructor
   · rintro ⟨q, hq, _⟩
@@ -136,7 +136,7 @@ theorem existsUnique_hasFibreRatioAt_iff (ho : IsOpenMap p) (hpr : IsProperMap p
       filter_upwards [hnear] with y hy hzero
       by_contra hne
       exact (hy hne y rfl) hzero
-    obtain ⟨q, hq⟩ := exists_hasFibreRatioAt_of_local_support hp ho hpr.isClosedMap
+    obtain ⟨q, hq⟩ := exists_hasFiberRatioAt_of_local_support hp ho hpr.isClosedMap
       (hpr.isCompact_preimage isCompact_singleton) hlocal
     exact ⟨q, hq, fun q' hq' ↦ hq'.unique hq ho hpr.isClosedMap hsur⟩
 

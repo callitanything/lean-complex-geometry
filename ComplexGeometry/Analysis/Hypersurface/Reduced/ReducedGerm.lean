@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Squarefree.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 /-!
-# Reducedness near the centre of a prime germ
+# Reducedness near the center of a prime germ
 
 One directional derivative detects the absence of repeated local factors.
 A prime germ can split at a nearby point and can become a unit.
@@ -64,7 +64,7 @@ theorem exists_direction_isRelPrime (hf : AnalyticAt ℂ f x) (hp : Prime (ofAna
   obtain ⟨v, hd, hn⟩ := exists_direction_not_dvd hf hzero hp.ne_zero
   exact ⟨v, hd, hp.irreducible.isRelPrime_iff_not_dvd.mpr hn⟩
 
-/-- A prime equation is reduced on some neighbourhood. -/
+/-- A prime equation is reduced on some neighborhood. -/
 theorem eventually_squarefree_of_prime [FiniteDimensional ℂ E]
     (hf : AnalyticAt ℂ f x) (hp : Prime (ofAnalyticAt f hf)) :
     ∀ᶠ y in 𝓝 x, ∃ hy : AnalyticAt ℂ f y, Squarefree (ofAnalyticAt f hy) := by

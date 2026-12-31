@@ -35,7 +35,7 @@ theorem positive_twist_sections_or_excess {m : ℕ} (hm : 0 < m)
       ∃ J : LineCocycle E X X, finrank ℂ (J.homLine (canonicalLine E X)).sections <
       finrank ℂ (J.cohomology 2) := by
   obtain ⟨b⟩ : Nonempty C := inferInstance
-  have hf := canonical_intersection_fibre_pos_of_nef_of_bot ha h hk hp hs b
+  have hf := canonical_intersection_fiber_pos_of_nef_of_bot ha h hk hp hs b
   let F := (line (point b)).pullback hp
   let P := A.pullback hp
   have hP : 0 < (canonicalLine E X).intersectionNumber d P := by
@@ -44,7 +44,7 @@ theorem positive_twist_sections_or_excess {m : ℕ} (hm : 0 < m)
   have h₀ : P.intersectionNumber d P = 0 := by
     rw [intersectionNumber_pullback_of_degree hp b,intersectionNumber_comm,
       intersectionNumber_pullback_of_degree hp b,
-      show F.intersectionNumber d F = 0 from fibre_line_square_zero hp hs b d]
+      show F.intersectionNumber d F = 0 from fiber_line_square_zero hp hs b d]
     simp
   have he := finrank_canonical_twist_lower hz ha h₀ m
   dsimp only at he

@@ -59,7 +59,7 @@ theorem existsUnique_smul {r t : L.Root s hn hs} (h : r.base = t.base) :
     Root.ext h (div_mul_cancel₀ _ r.value_ne_zero)
   exact ⟨_, he, fun _ hb ↦ smul_injective r (hb.trans he.symm)⟩
 
-theorem card_fibre (y : M) :
+theorem card_fiber (y : M) :
     Nat.card {r : L.Root s hn hs // r.base = y} = n := by
   obtain ⟨r, rfl⟩ := surjective_base (hn := hn) (hs := hs) y
   let f : rootsOfUnity n ℂ → {t : L.Root s hn hs // t.base = r.base} :=

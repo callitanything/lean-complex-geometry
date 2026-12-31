@@ -87,7 +87,7 @@ theorem exists_localHomeomorph_of_pullback {p : X → Y} {a : X → Z} {q : Z �
   rw [← he x hx, heq]
   exact e.map_source hex
 
-/-- The projection of a fibre product in the subspace topology. -/
+/-- The projection of a fiber product in the subspace topology. -/
 theorem isLocalHomeomorph_fst_of_pullback {q : Z → T} {g : Y → T}
     (hq : IsLocalHomeomorph q) (hg : Continuous g) :
     IsLocalHomeomorph (fun x : {r : Y × Z // g r.1 = q r.2} ↦ x.val.1) := by

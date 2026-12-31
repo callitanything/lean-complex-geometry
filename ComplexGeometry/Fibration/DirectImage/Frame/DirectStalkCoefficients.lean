@@ -40,7 +40,7 @@ def directStalkCoeffEquiv :
 
 theorem directStalkCoeffEquiv_pullbackUnit (u : moduleStalk K.moduleSheaf x) :
     K.directStalkCoeffEquiv hi hc hf (moduleStalkMap x (K.pullbackUnit hi) u) =
-      fibrePullback hi x (K.stalkEquiv x u) := by
+      fiberPullback hi x (K.stalkEquiv x u) := by
   funext a
   rcases a with ⟨z,hz⟩
   change i z = x at hz
@@ -50,7 +50,7 @@ theorem directStalkCoeffEquiv_pullbackUnit (u : moduleStalk K.moduleSheaf x) :
 include hc hf in
 theorem surjective_stalkMap_pullbackUnit_iff :
     Surjective (moduleStalkMap x (K.pullbackUnit hi)) ↔
-      Surjective (fibrePullback hi x) := by
+      Surjective (fiberPullback hi x) := by
   let e := K.directStalkCoeffEquiv hi hc hf
   constructor
   · intro h u
@@ -62,13 +62,13 @@ theorem surjective_stalkMap_pullbackUnit_iff :
     obtain ⟨v,hv⟩ := h (e u)
     refine ⟨(K.stalkEquiv x).symm v,e.injective ?_⟩
     exact (K.directStalkCoeffEquiv_pullbackUnit hi hc hf _).trans
-      ((congrArg (fibrePullback hi x) ((K.stalkEquiv x).apply_symm_apply v)).trans hv)
+      ((congrArg (fiberPullback hi x) ((K.stalkEquiv x).apply_symm_apply v)).trans hv)
 
 include hc hf in
 theorem surjective_stalkMap_pullbackUnit_iff_immersion :
     Surjective (moduleStalkMap x (K.pullbackUnit hi)) ↔ Subsingleton ↥(i ⁻¹' {x}) ∧
       ∀ b, i b = x → Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) i b) :=
-  (K.surjective_stalkMap_pullbackUnit_iff hi hc hf).trans (surjective_fibrePullback_iff hi x)
+  (K.surjective_stalkMap_pullbackUnit_iff hi hc hf).trans (surjective_fiberPullback_iff hi x)
 
 end LineCocycle
 

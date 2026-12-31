@@ -6,7 +6,7 @@ public import ComplexGeometry.Surface.Fibration.Divisor.RegularGenus
 public import ComplexGeometry.Fibration.DirectImage.Change
 
 /-!
-# Fibrewise evaluation for any presentation of the canonical image
+# Fiberwise evaluation for any presentation of the canonical image
 -/
 
 @[expose] public noncomputable section
@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace B] [ConnectedSpace B]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
 
 open CategoryTheory Module
@@ -41,11 +41,11 @@ theorem isPrimitiveCorrection_evaluationHom {ι : Type*} {A : LineCocycle ℂ B 
   have hr : ∀ b ∉ S, ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x) :=
     fun b hb x hx ↦ Classical.byContradiction fun hn ↦ hb ⟨x,hn,hx⟩
   obtain ⟨C,γ,_,_,_,_,hfac,_⟩ := exists_elliptic_formula hp e hS hr
-    (fun b _ ↦ (isPathConnected_fibre_of_one_regularFibre hp hp.continuous.isProperMap hd hc b).isConnected)
-    (fun b hb ↦ (genus_regularFibre_eq hp b e c hd hc (hr b hb)).trans hg) hm
+    (fun b _ ↦ (isPathConnected_fiber_of_one_regularFiber hp hp.continuous.isProperMap hd hc b).isConnected)
+    (fun b hb ↦ (genus_regularFiber_eq hp b e c hd hc (hr b hb)).trans hg) hm
   have h : IsPrimitiveCorrection hp hs (evaluationHom hp γ.hom) := by
     intro b
-    let D := IsCompactDivisor.of_surjective_fibre hp b hs
+    let D := IsCompactDivisor.of_surjective_fiber hp b hs
     let := D.finite.fintype
     obtain ⟨f,he,hf⟩ := (hfac b D).2
     exact ⟨f,he,fun x hx hz ↦ (hf x hz).2 hx⟩

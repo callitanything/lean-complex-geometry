@@ -43,7 +43,7 @@ instance : MulAction UpperAffine InouePlane where
     rw [g.affine_im]
     exact mul_pos g.pos x.property⟩
   one_smul x := Subtype.ext (show (1 : UpperAffine).affine.apply x.val = _ by
-    simp [UpperAffine.affine, AffineFibreMap.apply])
+    simp [UpperAffine.affine, AffineFiberMap.apply])
   mul_smul g h x := Subtype.ext (g.affine_mul h x.val)
 
 theorem val_smul (g : UpperAffine) (x : InouePlane) :

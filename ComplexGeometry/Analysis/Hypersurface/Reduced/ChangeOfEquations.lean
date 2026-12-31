@@ -8,7 +8,7 @@ import ComplexGeometry.Analysis.Hypersurface.Reduced.LocalGermEquiv
 # Transport of simultaneous reduced factorizations
 
 Both analytic inputs and every local equation are pulled back. It suffices
-that the maps are local inverses in neighbourhoods of the given points.
+that the maps are local inverses in neighborhoods of the given points.
 -/
 
 public section

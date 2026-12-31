@@ -34,7 +34,7 @@ variable {D : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(
 variable [CompactSpace C] [T2Space C]
 
 include hp hc hdi hdp in
-/-- The numerator needs a lift on this one fibre only. The finite set
+/-- The numerator needs a lift on this one fiber only. The finite set
 `T` parametrizes its intersections with the horizontal divisor. -/
 theorem sum_horizontal_residues (η : (canonicalLine E M).sections)
     (v : (L.pullback hj).sections) (T : Finset D) (hii : Injective i) (hjj : InjOn j T)
@@ -64,13 +64,13 @@ theorem sum_horizontal_residues (η : (canonicalLine E M).sections)
       exact ⟨⟨y,hy⟩, Finset.mem_attach _ _, hii ((hf _).trans he.symm)⟩
   have hd (x : C) (hx : x ∈ S) : sectionDifferential (L.pullbackSections hi s) x 1 ≠ 0 := by
     obtain ⟨y, _, rfl⟩ := Finset.mem_map.mp hx
-    exact (fibreJacobian_div_sectionDifferential e hp hi hc hdi hdp s hj hz hdj hds
+    exact (fiberJacobian_div_sectionDifferential e hp hi hc hdi hdp s hj hz hdj hds
       (hf y) (ht y y.property)).1
-  rw [← sum_section_residues (fibreOneForm e hp hi hc hdi hdp η) u (L.pullbackSections hi s)
+  rw [← sum_section_residues (fiberOneForm e hp hi hc hdi hdp η) u (L.pullbackSections hi s)
     S hS hd, Finset.sum_map, ← T.sum_attach]
   refine Finset.sum_congr rfl fun y _ ↦ ?_
   rw [hu (k y) y (hf y)]
-  exact (fibre_residue_eq_horizontal e hp hi hc hdi hdp s hj hz hdj hds η v
+  exact (fiber_residue_eq_horizontal e hp hi hc hdi hdp s hj hz hdj hds η v
     (hf y) (ht y y.property)).symm
 
 end LineCocycle

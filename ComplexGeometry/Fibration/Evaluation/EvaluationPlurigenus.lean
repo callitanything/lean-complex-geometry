@@ -34,13 +34,13 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
       IsPreconnected (p ⁻¹' {b}))
   {A : LineCocycle ℂ B ι}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj (canonicalLine E M).moduleSheaf)
-  {q : B → ℚ} (h : ∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (q b))
+  {q : B → ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (q b))
 
 omit [SecondCountableTopology M] in
 theorem floorDivisor_one_of_evaluation :
     floorDivisor ho hpr.isClosedMap hs h 1 = 0 := by
   ext b
-  have hb : q b < 1 := fibreRatio_lt_one_of_evaluation hp ho hs hpr.isClosedMap φ (h b)
+  have hb : q b < 1 := fiberRatio_lt_one_of_evaluation hp ho hs hpr.isClosedMap φ (h b)
   rw [floorDivisor_apply]
   simp [Nat.floor_eq_zero.mpr hb]
 

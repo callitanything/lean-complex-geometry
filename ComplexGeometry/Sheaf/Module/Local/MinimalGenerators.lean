@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
   {U V : Opens X} {x : X}
 
-/-- Minimize the number of generators over all open neighbourhoods. -/
+/-- Minimize the number of generators over all open neighborhoods. -/
 theorem exists_minimal_generators (h : N.IsFiniteType) (x : X) :
     ∃ U : Opens X, x ∈ U ∧ ∃ (I : Type) (_ : Fintype I) (s : I → onOpen N U),
       Generates N s ∧ MinimalAt s x := by

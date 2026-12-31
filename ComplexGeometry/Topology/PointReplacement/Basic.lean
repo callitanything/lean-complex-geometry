@@ -8,7 +8,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 /-!
 # Replacing a point by its space of directions
 
-A point off the centre has a prescribed direction. Over the centre every
+A point off the center has a prescribed direction. Over the center every
 direction occurs. The topology records the direction only above the chosen
 coordinate domain, so no condition is imposed at the boundary of that domain.
 -/
@@ -19,7 +19,7 @@ open Filter Function Set TopologicalSpace Topology
 
 namespace ComplexGeometry
 
-/-- A graph over the complement of a point, completed by a full fibre. -/
+/-- A graph over the complement of a point, completed by a full fiber. -/
 @[ext] structure PointReplacement {X Y : Type*} (a : X) (U : Set X) (d : X → Y) where
   base : X
   direction : Y

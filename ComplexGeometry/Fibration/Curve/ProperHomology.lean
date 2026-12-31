@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.ProperFibrePaths
+public import ComplexGeometry.Fibration.Connected.ProperFiberPaths
 public import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
 public import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
 public import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection

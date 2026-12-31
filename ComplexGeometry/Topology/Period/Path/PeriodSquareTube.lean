@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Algebra.Lattice.Complex.CenteredPeriodSquare
 
 /-!
-# Uniform exclusion of additional periods in the centred square
+# Uniform exclusion of additional periods in the centered square
 -/
 
 @[expose] public noncomputable section

@@ -1,14 +1,14 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedKodaira
-public import ComplexGeometry.Fibration.Canonical.CanonicalFibreFormula
-import ComplexGeometry.Fibration.Connected.CodiscreteFibres
+public import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
-# The numerical Kodaira dimension formula from the geometry of general fibres
+# The numerical Kodaira dimension formula from the geometry of general fibers
 
 The proper map determines the base line and the rational divisor.
-A common positive multiple of the fibre orders suffices for Kodaira
+A common positive multiple of the fiber orders suffices for Kodaira
 dimension. The period then describes the corresponding progression.
 -/
 
@@ -37,11 +37,11 @@ variable {E F : Type*} {M B : Type}
 include hpr hS hconn
 
 theorem exists_canonicalPower_kodaira_formula {d : ℕ} (hdpos : 0 < d)
-    (ht : ∀ b, ∀ hb : b ∉ S, (regularFibreAtlas e hp b (hd b hb)).order ∣ d) :
+    (ht : ∀ b, ∀ hb : b ∉ S, (regularFiberAtlas e hp b (hd b hb)).order ∣ d) :
     ∃ (A : LineCocycle ℂ B B) (φ : A.moduleSheaf ≅
         (holomorphicPushforward hp).obj ((canonicalLine E M).power d).moduleSheaf)
       (Q : Function.locallyFinsupp B ℚ),
-        (∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
+        (∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
         (∀ b, 0 ≤ Q b ∧ Q b < 1) ∧ (∀ b ∉ S, Q b = 0) ∧
         (∀ k : ℕ, plurigenus E M (d * k) = Module.finrank ℂ (roundedLine A Q k).sections) ∧
         (rationalDegree Q A.degree = 0 → ∀ k : ℕ, plurigenus E M (d * k) =
@@ -67,11 +67,11 @@ theorem exists_canonicalPower_kodaira_formula {d : ℕ} (hdpos : 0 < d)
   · exact kodairaDimension_of_roundedLine hdpos A Q hdim
 
 theorem exists_canonical_kodaira_formula
-    (ht : ∀ b, ∀ hb : b ∉ S, (regularFibreAtlas e hp b (hd b hb)).order = 1) :
+    (ht : ∀ b, ∀ hb : b ∉ S, (regularFiberAtlas e hp b (hd b hb)).order = 1) :
     ∃ (A : LineCocycle ℂ B B) (φ : A.moduleSheaf ≅
         (holomorphicPushforward hp).obj (canonicalLine E M).moduleSheaf)
       (Q : Function.locallyFinsupp B ℚ),
-        (∀ b, HasFibreRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
+        (∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b)) ∧
         (∀ b, 0 ≤ Q b ∧ Q b < 1) ∧ (∀ b ∉ S, Q b = 0) ∧
         (∀ k : ℕ, plurigenus E M k = Module.finrank ℂ (roundedLine A Q k).sections) ∧
         (rationalDegree Q A.degree = 0 → ∀ k : ℕ, plurigenus E M k =

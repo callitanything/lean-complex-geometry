@@ -7,7 +7,7 @@ public import TauCeti.Topology.VectorBundle.EulerClass
 # Cohomology of the complement of the zero section in low degrees
 
 Exactness for the Thom pair gives descent in every degree strictly below
-the dimension of the fibre sphere. No orientation or finiteness of the
+the dimension of the fiber sphere. No orientation or finiteness of the
 base is needed.
 -/
 

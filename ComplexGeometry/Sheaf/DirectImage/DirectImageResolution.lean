@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Coherent.Grauert
-import ComplexGeometry.Topology.FibreBundle.LocalProduct.FibreTube
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 public import Oka.CechDirectImage
 
 /-!
@@ -45,7 +45,7 @@ theorem shortExact_pushforward_row (n : ℕ) (h : IsZero (higherDirectImage hp A
   refine ShortComplex.ShortExact.mk' ?_ ?_ (epi_pushforward_proj hp J n h)
   · apply (exact_iff _).mpr
     intro U x hx z hz
-    let D := fibreTube hp.continuous U
+    let D := fiberTube hp.continuous U
     obtain ⟨y,hy⟩ := Cech.inc_lift J n (U := D) x hx
     refine ⟨U,le_rfl,hz,y,?_⟩
     rw [rst_id]
@@ -53,7 +53,7 @@ theorem shortExact_pushforward_row (n : ℕ) (h : IsZero (higherDirectImage hp A
   · constructor
     intro Z a b he
     ext U x
-    apply Cech.inj (inc_mono J n) (fibreTube hp.continuous (unop U))
+    apply Cech.inj (inc_mono J n) (fiberTube hp.continuous (unop U))
     exact congrArg (fun g ↦ g.val.app U x) he
 
 end ComplexGeometry

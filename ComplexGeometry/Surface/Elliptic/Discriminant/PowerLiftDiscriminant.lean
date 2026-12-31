@@ -5,7 +5,7 @@ public import ComplexGeometry.Manifold.VectorField.VelocityLift
 public import ComplexGeometry.Surface.Fibration.VerticalField.DenseVelocityKernel
 
 /-!
-# Discriminant at a multiple fibre via an unramified cover
+# Discriminant at a multiple fiber via an unramified cover
 -/
 
 @[expose] public noncomputable section

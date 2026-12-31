@@ -34,19 +34,19 @@ variable (U : Opens B)
 /-- Use the finite map on the open tube, with the canonical lines
 identified by the differentials of the open inclusions. -/
 def residueTraceOn :
-    (canonicalLine E M).sectionsOn (fibreTube hp.continuous U) →ₗ[ℂ]
-      (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U) →ₗ[ℂ]
+    (canonicalLine E M).sectionsOn (fiberTube hp.continuous U) →ₗ[ℂ]
+      (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U) →ₗ[ℂ]
         (canonicalLine ℂ B).sectionsOn U := by
-  let r : (canonicalLine E (fibreTube hp.continuous U)).sections →ₗ[ℂ]
-      (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U) →ₗ[ℂ]
+  let r : (canonicalLine E (fiberTube hp.continuous U)).sections →ₗ[ℂ]
+      (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U) →ₗ[ℂ]
         (canonicalLine ℂ U).sections :=
     residueTrace e (contMDiff_tubeProjection hp U)
-      (L.toOpen (fibreTube hp.continuous U) s)
-      (contMDiff_tubeProjection hj (fibreTube hp.continuous U)) (fun y ↦ hz y.val)
+      (L.toOpen (fiberTube hp.continuous U) s)
+      (contMDiff_tubeProjection hj (fiberTube hp.continuous U)) (fun y ↦ hz y.val)
       (injective_mfderiv_tubeProjection hj hdj _)
       (surjective_sectionDifferential_tubeProjection s hj hds _)
       (isClosedMap_tubeProjection_of_finite (hp.comp hj).continuous hcl hf U)
-      (finite_fibre_tubeProjection (hp.comp hj).continuous hf U)
+      (finite_fiber_tubeProjection (hp.comp hj).continuous hf U)
   exact
     { toFun := fun η ↦ (canonicalOpenEquiv ℂ U).symm.toLinearMap.comp
         (r (canonicalOpenEquiv E _ η))
@@ -60,42 +60,42 @@ def residueTraceOn :
         intro v
         simp only [LinearMap.comp_apply, LinearMap.smul_apply, map_smul] }
 
-theorem residueTraceOn_apply (η : (canonicalLine E M).sectionsOn (fibreTube hp.continuous U))
-    (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)) :
+theorem residueTraceOn_apply (η : (canonicalLine E M).sectionsOn (fiberTube hp.continuous U))
+    (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)) :
     residueTraceOn e hp s hj hz hdj hds hcl hf U η v =
       differentialTraceOn (hp.comp hj) hcl hf U (residueFormOn e s hj hz hdj hds
-        (fibreTube hp.continuous U) η v) := rfl
+        (fiberTube hp.continuous U) η v) := rfl
 
 theorem residueTraceOn_smul_left (a : HolomorphicFunction ℂ U)
-    (η : (canonicalLine E M).sectionsOn (fibreTube hp.continuous U))
-    (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)) :
+    (η : (canonicalLine E M).sectionsOn (fiberTube hp.continuous U))
+    (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)) :
     residueTraceOn e hp s hj hz hdj hds hcl hf U
       (holomorphicPullback (contMDiff_tubeProjection hp U) a • η) v =
     a • residueTraceOn e hp s hj hz hdj hds hcl hf U η v := by
   apply (canonicalOpenEquiv ℂ U).injective
   exact residueTrace_smul_left e (contMDiff_tubeProjection hp U)
-    (L.toOpen (fibreTube hp.continuous U) s)
-    (contMDiff_tubeProjection hj (fibreTube hp.continuous U)) (fun y ↦ hz y.val)
+    (L.toOpen (fiberTube hp.continuous U) s)
+    (contMDiff_tubeProjection hj (fiberTube hp.continuous U)) (fun y ↦ hz y.val)
     (injective_mfderiv_tubeProjection hj hdj _)
     (surjective_sectionDifferential_tubeProjection s hj hds _)
     (isClosedMap_tubeProjection_of_finite (hp.comp hj).continuous hcl hf U)
-    (finite_fibre_tubeProjection (hp.comp hj).continuous hf U) a
+    (finite_fiber_tubeProjection (hp.comp hj).continuous hf U) a
     (canonicalOpenEquiv E _ η) v
 
 theorem residueTraceOn_smul_right (a : HolomorphicFunction ℂ U)
-    (η : (canonicalLine E M).sectionsOn (fibreTube hp.continuous U))
-    (v : (L.pullback hj).sectionsOn (fibreTube (hp.comp hj).continuous U)) :
+    (η : (canonicalLine E M).sectionsOn (fiberTube hp.continuous U))
+    (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)) :
     residueTraceOn e hp s hj hz hdj hds hcl hf U η
       (holomorphicPullback (contMDiff_tubeProjection (hp.comp hj) U) a • v) =
     a • residueTraceOn e hp s hj hz hdj hds hcl hf U η v := by
   apply (canonicalOpenEquiv ℂ U).injective
   exact residueTrace_smul_right e (contMDiff_tubeProjection hp U)
-    (L.toOpen (fibreTube hp.continuous U) s)
-    (contMDiff_tubeProjection hj (fibreTube hp.continuous U)) (fun y ↦ hz y.val)
+    (L.toOpen (fiberTube hp.continuous U) s)
+    (contMDiff_tubeProjection hj (fiberTube hp.continuous U)) (fun y ↦ hz y.val)
     (injective_mfderiv_tubeProjection hj hdj _)
     (surjective_sectionDifferential_tubeProjection s hj hds _)
     (isClosedMap_tubeProjection_of_finite (hp.comp hj).continuous hcl hf U)
-    (finite_fibre_tubeProjection (hp.comp hj).continuous hf U) a
+    (finite_fiber_tubeProjection (hp.comp hj).continuous hf U) a
     (canonicalOpenEquiv E _ η) v
 
 end LineCocycle

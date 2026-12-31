@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Covering.Lift.LocalSheetsModels
-public import ComplexGeometry.Algebra.LinearMap.FibreAverage
+public import ComplexGeometry.Algebra.LinearMap.FiberAverage
 
 /-!
 # Averaging a holomorphic function over the sheets of a finite cover
@@ -22,9 +22,9 @@ variable {E F X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (a : ∀ y, Fin d ≃ {x : X // p x = y})
 
 include hp hc hd in
-theorem contMDiffOn_fibreAverage {U : Opens Y} {g : X → ℂ}
+theorem contMDiffOn_fiberAverage {U : Opens Y} {g : X → ℂ}
     (hg : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ) ∞ g (p ⁻¹' (U : Set Y))) :
-    ContMDiffOn 𝓘(ℂ, F) 𝓘(ℂ) ∞ (fibreAverage a g) (U : Set Y) := by
+    ContMDiffOn 𝓘(ℂ, F) 𝓘(ℂ) ∞ (fiberAverage a g) (U : Set Y) := by
   intro y hy
   have hcard (z : Y) : Nat.card {x : X // p x = z} = d := by
     simpa using Nat.card_congr (a z).symm
@@ -45,7 +45,7 @@ theorem contMDiffOn_fibreAverage {U : Opens Y} {g : X → ℂ}
   apply (hsum.div_const (d : ℂ) : ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ) ∞ (fun z ↦ (∑ i, g (σ i z)) / d) y).contMDiffWithinAt.congr_of_eventuallyEq_of_mem ?_ hy
   filter_upwards [nhdsWithin_le_nhds hnear] with z hz
   obtain ⟨e, he⟩ := hz
-  rw [fibreAverage_eq a g z e]
+  rw [fiberAverage_eq a g z e]
   simp only [he]
 
 end ComplexGeometry

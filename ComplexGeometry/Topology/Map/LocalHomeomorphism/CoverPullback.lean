@@ -4,7 +4,7 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
-# A covering induced by a continuous family of fibre coordinates
+# A covering induced by a continuous family of fiber coordinates
 -/
 
 public section
@@ -81,7 +81,7 @@ theorem isCoveringMap_pullback {D Y B : Type*} [TopologicalSpace D] [Topological
 
 /-- A continuous family of parametrizations by a compact space identifies
 the pullback of a covering. The family itself is therefore a covering. -/
-theorem isCoveringMap_of_fibre_coordinates
+theorem isCoveringMap_of_fiber_coordinates
     {D F Y B : Type*} [TopologicalSpace D] [TopologicalSpace F]
     [TopologicalSpace Y] [TopologicalSpace B] [CompactSpace F] [T2Space Y]
     {q : D → B} (hq : IsCoveringMap q)

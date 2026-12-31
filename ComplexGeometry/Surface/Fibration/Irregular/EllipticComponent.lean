@@ -25,7 +25,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   {p : X → C} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : C)
   {ι : Type} {L : LineCocycle E X ι} {t : L.sections}
 
-/-- A moving test fibre gives a horizontal component. The two orthogonality
+/-- A moving test fiber gives a horizontal component. The two orthogonality
 conditions make it smooth and elliptic even without any smoothness of the map. -/
 theorem exists_horizontal_elliptic_component (hg : 1 ≤ curveGenus C)
     (hf : 0 < ((line (point b)).pullback hp).intersectionNumber d L)
@@ -53,6 +53,6 @@ theorem exists_horizontal_elliptic_component (hg : 1 ≤ curveGenus C)
   have hc := hg.trans (curveGenus_le_of_surjective (hp.comp Y.holomorphic) hi)
   refine ⟨i.val, D, Y, hi, hp', hk, ?_⟩
   exact hr.genus_one_of_zero_intersections Y hc
-    (isNefOnCurves_fibre hp (Surjective.of_comp hi) b d) hp' ht hz hk (ho _ hk)
+    (isNefOnCurves_fiber hp (Surjective.of_comp hi) b d) hp' ht hz hk (ho _ hk)
 
 end ComplexGeometry

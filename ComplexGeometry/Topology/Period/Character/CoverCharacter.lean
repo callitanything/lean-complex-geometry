@@ -8,7 +8,7 @@ import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 # Homology characters as endpoint differences on a universal cover
 
 The potential is a set-theoretic function. Only the increments on
-fibres matter, and they are prescribed by the covering monodromy.
+fibers matter, and they are prescribed by the covering monodromy.
 -/
 
 public section

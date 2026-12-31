@@ -5,7 +5,7 @@ public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
 public import ComplexGeometry.Manifold.Canonical.Ring.Order
 public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
 import ComplexGeometry.Manifold.Extension.RootRegularity
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # The unramified canonical cover
@@ -40,10 +40,10 @@ theorem isLocalDiffeomorph_base :
 
 theorem isCoveringMap_base [T2Space M] :
     IsCoveringMap (base (s := s) (hn := hn) (hs := hs)) :=
-  isCoveringMap_of_constant_card isLocalHomeomorph_base hn card_fibre
+  isCoveringMap_of_constant_card isLocalHomeomorph_base hn card_fiber
 
 instance instCompactSpace [T2Space M] [CompactSpace M] : CompactSpace (CanonicalRoot s hn hs) :=
-  compactSpace_of_constant_card isLocalHomeomorph_base hn card_fibre
+  compactSpace_of_constant_card isLocalHomeomorph_base hn card_fiber
 
 instance instNonempty [Nonempty M] : Nonempty (CanonicalRoot s hn hs) :=
   let ⟨r, _⟩ := surjective_base (hn := hn) (hs := hs) (Classical.arbitrary M)

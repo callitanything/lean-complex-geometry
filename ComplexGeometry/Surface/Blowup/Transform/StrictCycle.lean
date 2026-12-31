@@ -26,7 +26,7 @@ variable {E X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
 namespace IsStrictTransformSequence
 
 /-- Although the modification has exceptional curves, the restriction to
-the strict transform has finite fibres. -/
+the strict transform has finite fibers. -/
 theorem finite_over (h : IsStrictTransformSequence s t m p)
     {S : Set X} (hs : S.Finite) : (p ⁻¹' S ∩ {y | t.val y = 0}).Finite := by
   induction h with
@@ -72,7 +72,7 @@ theorem localIntersection_eq_sum (h : IsStrictTransformSequence s t m p)
       ∑ᶠ y ∈ p ⁻¹' {x},
         (localIntersection t (A.pullbackSections h.isBlowdownSequence.holomorphic v) y : ℤ) := by
   have he := DFunLike.congr_fun (h.mapDomain_intersectionCycle hs hf) x
-  rw [mapDomain_eq_sum_fibre,intersectionCycle_apply] at he
+  rw [mapDomain_eq_sum_fiber,intersectionCycle_apply] at he
   exact he.symm
 
 end IsStrictTransformSequence

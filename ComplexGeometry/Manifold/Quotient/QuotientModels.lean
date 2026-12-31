@@ -34,8 +34,8 @@ theorem contMDiff_of_surjective_chart (hπ : IsLocalDiffeomorph A B ∞ π)
   simp only [Function.comp_apply]
   rw [(hπ x).localInverse_right_inv hz]
 
-/-- A common covering determines a diffeomorphism of targets if the fibres agree. -/
-theorem exists_diffeomorph_of_same_fibres_models
+/-- A common covering determines a diffeomorphism of targets if the fibers agree. -/
+theorem exists_diffeomorph_of_same_fibers_models
     (hπ : IsLocalDiffeomorph A B ∞ π) (hs : Surjective π)
     (hp : IsLocalDiffeomorph A C ∞ p) (ht : Surjective p)
     (he : ∀ x y, π x = π y ↔ p x = p y) :

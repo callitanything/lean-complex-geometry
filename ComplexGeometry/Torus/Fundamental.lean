@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
 public import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibres
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 import Mathlib.Analysis.Convex.Contractible
 
 /-!
@@ -57,8 +57,8 @@ theorem HasTorusCover.exists_finiteIndex_lattice (h : HasTorusCover E Y) (y : Y)
   obtain ⟨x, hx⟩ := hs y
   obtain ⟨d, hd, hloc⟩ := exists_finite_local_sheets hπ
   have h' : HasLocalSheets E π d := hloc
-  have hc := isCoveringMap_of_constant_card hπ.isLocalHomeomorph hd h'.card_fibre
-  have hf := Nat.finite_of_card_ne_zero ((h'.card_fibre y).trans_ne hd.ne')
+  have hc := isCoveringMap_of_constant_card hπ.isLocalHomeomorph hd h'.card_fiber
+  have hf := Nat.finite_of_card_ne_zero ((h'.card_fiber y).trans_ne hd.ne')
   obtain ⟨H, hi, ⟨e⟩⟩ := exists_finiteIndex_subgroup_of_covering hc hx hf
   obtain ⟨g⟩ := (isComplexTorus_translationQuotient L).fundamentalGroup x
   exact ⟨H, hi, ⟨e.trans g⟩⟩

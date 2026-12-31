@@ -22,7 +22,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 
 /-- A compact connected surface of geometric genus zero and positive
 irregularity with full periods maps openly onto a compact curve of
-genus at least the irregularity, with connected fibres. -/
+genus at least the irregularity, with connected fibers. -/
 theorem exists_curve_of_full_periods_of_plurigenus_one_eq_zero
     (d : finrank ℂ E = 2) (hP : plurigenus E X 1 = 0)
     {q : ℕ} (hq : finrank ℂ (holomorphicCohomology E X 1) = q) (hpos : 0 < q)

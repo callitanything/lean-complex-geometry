@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralParallel
-public import ComplexGeometry.Fibration.LocalProduct.RegularFibreContractible
+public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
 
 /-!
-# Rational values of integral sections on regular fibres
+# Rational values of integral sections on regular fibers
 -/
 
 @[expose] public noncomputable section
@@ -34,13 +34,13 @@ variable {E D : Type*} {X B : Type}
 
 attribute [local instance] push_leftExact push_additive enough has_ext
 
-/-- The value of a section of the integral direct image at a regular fibre,
+/-- The value of a section of the integral direct image at a regular fiber,
 expressed in singular cohomology with rational coefficients. -/
 def regularIntegralValue (a : U) :
     integralFirstSections (⟨p, hp.continuous⟩ : C(X, B)) U →+
       RationalCohomology ↥(p ⁻¹' {a.val}) 1 :=
   rationalizedIntegralValue (⟨p, hp.continuous⟩ : C(X, B)) hpr
-    (fun b : U ↦ locallyContractible_regularFibre hp b.val (hs b.val)
+    (fun b : U ↦ locallyContractible_regularFiber hp b.val (hs b.val)
       (fun x hx ↦ hd x (hx.symm ▸ b.property))) a
 
 theorem regularIntegralValue_restrict {V : Opens B} (i : V ≤ U) (a : V)

@@ -22,8 +22,8 @@ namespace ComplexGeometry.ShearPeriods
 variable (d : ShearPeriods)
 
 instance instProperlyDiscontinuousSMulShift : ProperlyDiscontinuousSMul d.Shift (ℂ × ℂ) := by
-  have := discrete_product_lattice d.base d.fibre
-  let a : d.Shift → d.base.prod d.fibre :=
+  have := discrete_product_lattice d.base d.fiber
+  let a : d.Shift → d.base.prod d.fiber :=
     fun g ↦ ⟨(g.u, g.v), g.u.property, g.v.property⟩
   let D : (ℂ × ℂ) × (ℂ × ℂ) → ℂ × ℂ := fun p ↦
     (p.2.1 - p.1.1, p.2.2 - p.1.2 - d.slope (p.2.1 - p.1.1) * p.1.1)
@@ -46,7 +46,7 @@ theorem localDiffeomorph : IsLocalDiffeomorph 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, �
 
 theorem proj_eq_iff (x y : ℂ × ℂ) :
     d.proj x = d.proj y ↔ x.1 - y.1 ∈ d.base ∧
-      x.2 - y.2 - d.slope (x.1 - y.1) * y.1 ∈ d.fibre := by
+      x.2 - y.2 - d.slope (x.1 - y.1) * y.1 ∈ d.fiber := by
   rw [eq_comm, proj, orbitProjection_eq_iff]
   constructor
   · rintro ⟨g, rfl⟩
@@ -58,7 +58,7 @@ theorem proj_eq_iff (x y : ℂ × ℂ) :
 
 theorem compactSpace : CompactSpace d.Surface := by
   obtain ⟨K, hK, hK'⟩ := exists_compact_lattice_representatives d.base
-  obtain ⟨L, hL, hL'⟩ := exists_compact_lattice_representatives d.fibre
+  obtain ⟨L, hL, hL'⟩ := exists_compact_lattice_representatives d.fiber
   have he : d.proj '' (K ×ˢ L) = univ := by
     apply eq_univ_of_forall
     intro y
@@ -71,7 +71,7 @@ theorem compactSpace : CompactSpace d.Surface := by
   exact isCompact_univ_iff.mp (he ▸ (hK.prod hL).image d.quotient.continuous)
 
 theorem bundle : HasEllipticBundle (ℂ × ℂ) d.Surface := by
-  apply hasEllipticBundle_of_periods d.base d.fibre d.localDiffeomorph d.quotient.surjective
+  apply hasEllipticBundle_of_periods d.base d.fiber d.localDiffeomorph d.quotient.surjective
   · exact fun x y he ↦ ((d.proj_eq_iff x y).mp he).1
   · intro u hu z
     ext y

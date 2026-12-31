@@ -29,7 +29,7 @@ variable [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace D] [Charte
 
 theorem injective_mfderiv_tubeProjection
     (hdj : ∀ y, Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) j y)) (W : Opens M)
-    (y : fibreTube hj.continuous W) :
+    (y : fiberTube hj.continuous W) :
     Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) (tubeProjection hj.continuous W) y) := by
   change Injective (modelDifferential F E (tubeProjection hj.continuous W) y)
   rw [modelDifferential_tubeProjection hj]
@@ -37,7 +37,7 @@ theorem injective_mfderiv_tubeProjection
 
 theorem surjective_sectionDifferential_tubeProjection
     (hds : ∀ y, Surjective (sectionDifferential s (j y))) (W : Opens M)
-    (y : fibreTube hj.continuous W) :
+    (y : fiberTube hj.continuous W) :
     Surjective (sectionDifferential (L.toOpen W s) (tubeProjection hj.continuous W y)) := by
   rw [sectionDifferential_toOpen]
   exact hds y.val

@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFibreAtlas e hp c hd).genus = 1)
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
   (hm : IsRelativelyMinimal E p)
   (hs : Surjective p)
 
@@ -37,7 +37,7 @@ positive genus. No condition on analytic local triviality is used. -/
 theorem kodairaDimension_eq_one_iff_elliptic_of_pos_genus
     (hb : 0 < curveGenus B) (hχ : 0 ≤ structureEulerChar E X) :
     kodairaDimension E X = 1 ↔ 2 ≤ curveGenus B ∨ 0 < structureEulerChar E X ∨
-      (multipleFibreValues hp hs).Nonempty := by
+      (multipleFiberValues hp hs).Nonempty := by
   have h : 2 ≤ 2 * (curveGenus B : ℤ) + structureEulerChar E X := by omega
   rw [kodairaDimension_eq_one_iff_elliptic hp e c hd hc hg hm hs,
     ellipticDegree_pos_iff_of_two_le hp hs h,← or_assoc]
@@ -47,15 +47,15 @@ variable {ι : Type*} {R : LineCocycle ℂ B ι} (ρ : R.moduleSheaf ≅ holomor
 
 include ρ
 
-/-- With genus one on the base and no multiple fibres, the only
+/-- With genus one on the base and no multiple fibers, the only
 contribution to the order comes from the first image line. -/
 theorem LineCocycle.canonicalOrder_of_elliptic_base_no_multiples
-    (hb : curveGenus B = 1) (hu : multipleFibreValues hp hs = ∅) :
+    (hb : curveGenus B = 1) (hu : multipleFiberValues hp hs = ∅) :
     canonicalOrder E X = orderOf R.picardClass := by
-  have hQ : multipleFibreCorrection hp hs = 0 := by
+  have hQ : multipleFiberCorrection hp hs = 0 := by
     ext b
-    have hn : b ∉ multipleFibreValues hp hs := by simp [hu]
-    rw [← multipleFibreCorrection_support] at hn
+    have hn : b ∉ multipleFiberValues hp hs := by simp [hu]
+    rw [← multipleFiberCorrection_support] at hn
     exact not_not.mp hn
   have ht := (picardClass_eq_one_iff _).mpr ((isTrivial_canonicalLine_iff_genus_eq_one B).mpr hb)
   rw [elliptic_canonicalOrder hp e c hd hc hg hm hs ρ,hQ,commonDenominator_zero,one_mul,
@@ -66,8 +66,8 @@ is precisely the additional assertion required for dimension zero. -/
 theorem LineCocycle.kodairaDimension_eq_zero_iff_elliptic_of_pos_genus
     (hb : 0 < curveGenus B) (hχ : 0 ≤ structureEulerChar E X) :
     kodairaDimension E X = 0 ↔ curveGenus B = 1 ∧ structureEulerChar E X = 0 ∧
-      multipleFibreValues hp hs = ∅ ∧ R.IsTorsion := by
-  have ht (hg' : curveGenus B = 1) (hu : multipleFibreValues hp hs = ∅) :
+      multipleFiberValues hp hs = ∅ ∧ R.IsTorsion := by
+  have ht (hg' : curveGenus B = 1) (hu : multipleFiberValues hp hs = ∅) :
       kodairaDimension E X = 0 ↔ R.IsTorsion := by
     rw [kodairaDimension_eq_zero_iff_elliptic hp e c hd hc hg hm,isTorsion_canonicalLine_iff,
       canonicalOrder_of_elliptic_base_no_multiples hp e c hd hc hg hm hs ρ hg' hu,

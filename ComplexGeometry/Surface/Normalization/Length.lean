@@ -35,16 +35,16 @@ theorem length_eq_sum_curveOrder (ho : ∀ᶠ y in 𝓝 x, f y = 0 → g y = 0 �
     FiniteDimensional ℂ (↥(holomorphicGerms E x) ⧸ Ideal.span {ofFun hr.regular,ofFun hg}) ∧
     finrank ℂ (↥(holomorphicGerms E x) ⧸ Ideal.span {ofFun hr.regular,ofFun hg}) =
       ∑ a ∈ (h.finite x).toFinset, (curveOrderAt (g ∘ i) a).toNat := by
-  have hz := (h.isolated_iff_fibrePullback_ne_zero hg).mp (by
+  have hz := (h.isolated_iff_fiberPullback_ne_zero hg).mp (by
     filter_upwards [ho,hr.support] with y hy he hm
     exact hy (he.mp hm))
-  have hk : ∀ u, fibrePullback h.holomorphic x u = 0 ↔ ofFun hr.regular ∣ u := by
+  have hk : ∀ u, fiberPullback h.holomorphic x u = 0 ↔ ofFun hr.regular ∣ u := by
     have he : IsReducedEquationAt E (range i) f x := h.range_eq.symm ▸ hr
-    exact he.fibrePullback_eq_zero_iff h.holomorphic h.proper.isClosedMap
+    exact he.fiberPullback_eq_zero_iff h.holomorphic h.proper.isClosedMap
   let := (h.finite x).fintype
   have := h.finiteDimensional_defect d ha x
   obtain ⟨hd,he⟩ := finrank_pair_eq_sum_curveOrder
-    (fun c : ↥(i ⁻¹' {x}) ↦ c.val) (fibrePullback h.holomorphic x) _ _ hk hz
+    (fun c : ↥(i ⁻¹' {x}) ↦ c.val) (fiberPullback h.holomorphic x) _ _ hk hz
   refine ⟨hd,he.trans ?_⟩
   rw [Finset.sum_subtype _ (p := fun a ↦ a ∈ i ⁻¹' {x}) (fun _ ↦ Set.Finite.mem_toFinset _)]
   refine Finset.sum_congr rfl ?_

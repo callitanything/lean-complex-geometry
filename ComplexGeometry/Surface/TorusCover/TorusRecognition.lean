@@ -84,10 +84,10 @@ theorem HasTorusCover.isComplexTorus_iff (h : HasTorusCover E Y) (hE : finrank �
   let : DiscreteTopology L' := discrete_translationPeriods hp.isLocalHomeomorph
   have hl : IsZLattice ℝ L' := isZLattice_translationPeriods L
     (fun _ hv ↦ (periodic_translationProjection L hv).comp π)
-  obtain ⟨e, _⟩ := exists_diffeomorph_of_same_fibres
+  obtain ⟨e, _⟩ := exists_diffeomorph_of_same_fibers
     (isLocalDiffeomorph_translationProjection L') Quotient.mk_surjective hp ht
     (fun x y ↦ (translationProjection_eq_iff L').trans
-      (torus_fibre_eq_iff_period L hπ hE hY x y).symm)
+      (torus_fiber_eq_iff_period L hπ hE hY x y).symm)
   exact ⟨L', inferInstance, hl, ⟨e⟩⟩
 
 namespace HasTorusCover
@@ -159,7 +159,7 @@ theorem exists_cyclic_torus_cover (h : HasTorusCover E Y) (hE : finrank ℂ E = 
   let : ConnectedSpace X := CanonicalRoot.connectedSpace_of_order rfl
   exact ⟨X, inferInstance, inferInstance, inferInstance, CanonicalRoot.base, inferInstance,
     h.canonicalRoot_isComplexTorus hE rfl, CanonicalRoot.isCoveringMap_base,
-    CanonicalRoot.surjective_base, CanonicalRoot.isLocalDiffeomorph_base, CanonicalRoot.card_fibre,
+    CanonicalRoot.surjective_base, CanonicalRoot.isLocalDiffeomorph_base, CanonicalRoot.card_fiber,
     CanonicalRoot.isCyclic_deck, ⟨CanonicalRoot.deckEquiv⟩⟩
 
 end HasTorusCover

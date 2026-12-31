@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Adjunction.FibreAdjunction
+public import ComplexGeometry.Fibration.Adjunction.FiberAdjunction
 public import ComplexGeometry.LineBundle.Section.Differential.Normal
 public import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
 
 /-!
-# Adjunction for the fibre and the horizontal divisor
+# Adjunction for the fiber and the horizontal divisor
 -/
 
 @[expose] public noncomputable section
@@ -32,13 +32,13 @@ variable {D : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(
   (hdj : ∀ y, Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) j y))
   (hds : ∀ y, Surjective (sectionDifferential s (j y)))
 
-/-- The form on the fibre in the preferred chart at the base point. -/
-def fibreOneForm (η : (canonicalLine E M).sections) : (canonicalLine ℂ C).sections :=
-  (fibreAdjunction e hi hp hc hdi hdp).sectionsEquivComplex
+/-- The form on the fiber in the preferred chart at the base point. -/
+def fiberOneForm (η : (canonicalLine E M).sections) : (canonicalLine ℂ C).sections :=
+  (fiberAdjunction e hi hp hc hdi hdp).sectionsEquivComplex
     ((canonicalLine E M).pullbackSections hi η)
 
-theorem fibreOneForm_apply (η : (canonicalLine E M).sections) (x : C) :
-    (fibreOneForm e hp hi hc hdi hdp η).val x = fibreJacobian e i p x * η.val (i x) :=
+theorem fiberOneForm_apply (η : (canonicalLine E M).sections) (x : C) :
+    (fiberOneForm e hp hi hc hdi hdp η).val x = fiberJacobian e i p x * η.val (i x) :=
   rfl
 
 /-- Move the normal to the first position for the residue along the

@@ -36,7 +36,7 @@ theorem isSigmaCompact_inter_preimage {s : Set N}
   ext x
   exact ⟨fun hx ↦ ⟨⟨x,hx.1⟩,hx.2,rfl⟩, by rintro ⟨y,hy,rfl⟩; exact ⟨y.2,hy⟩⟩
 
-theorem exists_secondCountable_neighbourhood (E : Type*) [TopologicalSpace E]
+theorem exists_secondCountable_neighborhood (E : Type*) [TopologicalSpace E]
     [LocallyCompactSpace E] [SecondCountableTopology E] [ChartedSpace E M]
     (hS : IsLindelof S) (h : S ⊆ U) :
     ∃ W : Opens M, W ≤ U ∧ S ⊆ W ∧ SecondCountableTopology W := by

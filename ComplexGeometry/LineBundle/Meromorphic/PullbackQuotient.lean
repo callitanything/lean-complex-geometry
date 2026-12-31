@@ -27,7 +27,7 @@ namespace MeromorphicFunction
 open holomorphicGerms
 
 /-- A local representative can be composed whenever its denominator
-still gives a nonzero germ. The value at the centre may vanish. -/
+still gives a nonzero germ. The value at the center may vanish. -/
 theorem RepresentsAt.pullback {f : meromorphicFunctions F Y} {a b : Y → ℂ} {x : X}
     (h : RepresentsAt F f.val a b (p x)) (hb : ¬ b ∘ p =ᶠ[𝓝 x] 0) :
     RepresentsAt E (meromorphicFunctions.pullback hp hs f).val (a ∘ p) (b ∘ p) x := by

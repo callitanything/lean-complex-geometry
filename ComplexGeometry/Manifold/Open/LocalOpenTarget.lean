@@ -6,7 +6,7 @@ public import ComplexGeometry.Manifold.Function.Basic
 # Restricting a germ to an open target
 
 An arc need only land in the open near its marked point. Away from that
-neighbourhood one may use any value in the open.
+neighborhood one may use any value in the open.
 -/
 
 public section

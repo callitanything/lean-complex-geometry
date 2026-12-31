@@ -2,7 +2,7 @@ module
 public import ComplexGeometry.Fibration.Sphere.Period.RealRestriction
 public import ComplexGeometry.Curve.Topology.CurveBetti
 
-/-! # Real periods on fibres over a genus-zero curve -/
+/-! # Real periods on fibers over a genus-zero curve -/
 
 public noncomputable section
 open Function Set TopologicalSpace IsManifold
@@ -22,7 +22,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
 
 include hp hs hc hg in
 /-- An integral period with nonzero holomorphic image has nonzero real restriction
-to every fibre over a genus-zero base. -/
+to every fiber over a genus-zero base. -/
 theorem genusZero_integralPeriod_realRestriction_ne_zero
     (v : Hs (GX (TopCat.of X) ℤ) 1) (hv : integralHolomorphicClass E X 1 v ≠ 0)
     (b : B) :

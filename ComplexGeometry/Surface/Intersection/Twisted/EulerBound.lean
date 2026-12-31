@@ -28,7 +28,7 @@ variable {E X ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimen
 
 /-- A holomorphic line mapping to the tangent bundle with finitely many zeros
 bounds the Euler characteristic from below. Equality holds precisely when
-the map is injective in every fibre. -/
+the map is injective in every fiber. -/
 theorem twisted_euler_bound (d : finrank ℂ E = 2)
     (V : ∀ y : X, TangentSpace 𝓘(ℂ,E) y)
     (hv : ∀ x, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) ∞

@@ -7,7 +7,7 @@ public import ComplexGeometry.Manifold.Canonical.Section.Power
 
 Degree one of the atlas description agrees with genuine holomorphic sections of the
 top alternating cotangent bundle. The identification depends on the chosen basis,
-and takes a zero in the fibre to a zero of the coefficient at that same point.
+and takes a zero in the fiber to a zero of the coefficient at that same point.
 -/
 
 @[expose] public noncomputable section

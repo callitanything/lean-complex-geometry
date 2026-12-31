@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Divisor.Weight.WeightedPower
-public import ComplexGeometry.Divisor.Weight.WholeFibre
+public import ComplexGeometry.Divisor.Weight.WholeFiber
 public import ComplexGeometry.LineBundle.Tensor.Iso
 
 /-!
-# Cancelling component weights
+# Canceling component weights
 
 The section of the Hom line has the difference of the two sets
 of weights when the denominator is nonzero on a dense set.

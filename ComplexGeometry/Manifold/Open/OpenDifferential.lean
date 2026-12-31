@@ -34,18 +34,18 @@ theorem modelDifferential_openVal (U : Opens M) (x : U) :
     (hh.unique ((hasFDerivAt_id (𝕜 := ℂ) _).congr_of_eventuallyEq he))
 
 theorem modelDifferential_tubeProjection {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
-    (U : Opens B) (x : fibreTube hp.continuous U) :
+    (U : Opens B) (x : fiberTube hp.continuous U) :
     modelDifferential E F (tubeProjection hp.continuous U) x =
       modelDifferential E F p x.val := by
   have he : (modelDifferential F F (Subtype.val : U → B) (tubeProjection hp.continuous U x)).comp
       (modelDifferential E F (tubeProjection hp.continuous U) x) =
       (modelDifferential E F p x.val).comp (modelDifferential E E
-        (Subtype.val : fibreTube hp.continuous U → M) x) := by
+        (Subtype.val : fiberTube hp.continuous U → M) x) := by
     have h₁ := mfderiv_comp x
       ((contMDiff_subtypeVal (I := 𝓘(ℂ,F)) (U := U) (n := ∞) _).mdifferentiableAt (by simp))
       ((contMDiff_tubeProjection hp U x).mdifferentiableAt (by simp))
     have h₂ := mfderiv_comp x ((hp x.val).mdifferentiableAt (by simp))
-      ((contMDiff_subtypeVal (I := 𝓘(ℂ,E)) (U := fibreTube hp.continuous U)
+      ((contMDiff_subtypeVal (I := 𝓘(ℂ,E)) (U := fiberTube hp.continuous U)
         (n := ∞) x).mdifferentiableAt (by simp))
     exact congrArg ContinuousLinearMap.toLinearMap (h₁.symm.trans h₂)
   rw [modelDifferential_openVal, modelDifferential_openVal] at he

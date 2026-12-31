@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 /-!
 # Holomorphic coordinates at regular points
 
-Use fibre coordinates first, and the preferred chart on the base last.
+Use fiber coordinates first, and the preferred chart on the base last.
 The open set used for the projection identity may be smaller than the
 source of the local diffeomorphism.
 -/

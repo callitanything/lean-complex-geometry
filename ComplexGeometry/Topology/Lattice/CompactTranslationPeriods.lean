@@ -16,7 +16,7 @@ namespace ComplexGeometry
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace Y] [CompactSpace Y] {π : E → Y}
 
-/-- If the fibres of the quotient are cosets of the period group, a
+/-- If the fibers of the quotient are cosets of the period group, a
 linear functional vanishing on that group descends to the compact target. -/
 theorem span_translationPeriods_eq_top (hπ : Topology.IsQuotientMap π)
     (he : ∀ x y, π x = π y → x - y ∈ translationPeriods π) :

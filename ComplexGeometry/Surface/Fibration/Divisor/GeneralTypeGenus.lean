@@ -1,11 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.PositiveTest
-public import ComplexGeometry.Surface.Fibration.Intersection.FibrePowers
-public import ComplexGeometry.Surface.Fibration.Divisor.ProperFibreGenus
+public import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+public import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
 
 /-!
-# Lower bounds on the arithmetic genus of a fibre
+# Lower bounds on the arithmetic genus of a fiber
 -/
 
 @[expose] public noncomputable section
@@ -28,37 +28,37 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 include hs
 
 omit [CompactSpace B] [ConnectedSpace B] in
-theorem arithmeticGenus_fibre_pos_of_kodairaDimension_ne_bot (d : finrank ℂ E = 2)
-    (hn : kodairaDimension E M ≠ ⊥) : 0 < arithmeticGenus (fibreDivisorSection hp b) := by
+theorem arithmeticGenus_fiber_pos_of_kodairaDimension_ne_bot (d : finrank ℂ E = 2)
+    (hn : kodairaDimension E M ≠ ⊥) : 0 < arithmeticGenus (fiberDivisorSection hp b) := by
   obtain ⟨c,hc⟩ := exists_ne b
   obtain ⟨x,rfl⟩ := hs c
-  have D := IsCompactDivisor.of_dense (dense_fibreDivisorSection hp b ⟨x,hc⟩)
+  have D := IsCompactDivisor.of_dense (dense_fiberDivisorSection hp b ⟨x,hc⟩)
   obtain ⟨m,hm,s,hs'⟩ := kodairaDimension_ne_bot_iff_exists_section.mp hn
   change ((canonicalLine E M).power m).sections at s
-  have hi := (isNefOnCurves_fibre hp hs b d).intersection_nonneg
+  have hi := (isNefOnCurves_fiber hp hs b d).intersection_nonneg
     (((canonicalLine E M).power m).dense_nonzero hs')
   rw [intersectionNumber_comm, intersectionNumber_power_left,
-    ← D.degree_eq_intersectionNumber, ← D.fibre_arithmeticGenus hp b d] at hi
+    ← D.degree_eq_intersectionNumber, ← D.fiber_arithmeticGenus hp b d] at hi
   have := nonneg_of_mul_nonneg_right hi (Int.natCast_pos.mpr hm)
   omega
 
 /-- This estimate includes the full Cartier divisor over each critical value. -/
-theorem IsSurfaceOfGeneralType.two_le_arithmeticGenus_fibre (h : IsSurfaceOfGeneralType E M) :
-    2 ≤ arithmeticGenus (fibreDivisorSection hp b) := by
+theorem IsSurfaceOfGeneralType.two_le_arithmeticGenus_fiber (h : IsSurfaceOfGeneralType E M) :
+    2 ≤ arithmeticGenus (fiberDivisorSection hp b) := by
   obtain ⟨c,hc⟩ := exists_ne b
   obtain ⟨x,rfl⟩ := hs c
-  have D := IsCompactDivisor.of_dense (dense_fibreDivisorSection hp b ⟨x,hc⟩)
-  have hi := (isNefOnCurves_fibre hp hs b h.1.dimension).canonical_intersection_pos
-    h.1.dimension (unbounded_sections_fibre hp hs b) h
-  rw [← D.degree_eq_intersectionNumber, ← D.fibre_arithmeticGenus hp b h.1.dimension] at hi
+  have D := IsCompactDivisor.of_dense (dense_fiberDivisorSection hp b ⟨x,hc⟩)
+  have hi := (isNefOnCurves_fiber hp hs b h.1.dimension).canonical_intersection_pos
+    h.1.dimension (unbounded_sections_fiber hp hs b) h
+  rw [← D.degree_eq_intersectionNumber, ← D.fiber_arithmeticGenus hp b h.1.dimension] at hi
   omega
 
-theorem IsSurfaceOfGeneralType.two_le_genus_regularFibre (h : IsSurfaceOfGeneralType E M)
+theorem IsSurfaceOfGeneralType.two_le_genus_regularFiber (h : IsSurfaceOfGeneralType E M)
     (e : E ≃ₗ[ℂ] ℂ × ℂ)
     (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-    (hc : IsConnected (p ⁻¹' {b})) : 2 ≤ (regularFibreAtlas e hp b hd).genus := by
-  have hg := h.two_le_arithmeticGenus_fibre hp hs b
-  rw [arithmeticGenus_fibre_of_one_regularFibre hp b hp.continuous.isProperMap e b hd hc] at hg
+    (hc : IsConnected (p ⁻¹' {b})) : 2 ≤ (regularFiberAtlas e hp b hd).genus := by
+  have hg := h.two_le_arithmeticGenus_fiber hp hs b
+  rw [arithmeticGenus_fiber_of_one_regularFiber hp b hp.continuous.isProperMap e b hd hc] at hg
   omega
 
 end ComplexGeometry
