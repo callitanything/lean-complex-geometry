@@ -15028,4 +15028,115 @@ example [FiniteDimensional ℂ E] (e : Basis (Fin 2) ℂ E) :
 
 end HolomorphicComplexTests
 
+section ModuleTensorTests
+
+open CategoryTheory TopologicalSpace IsManifold HolomorphicModule HolomorphicForm
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {N N' : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {U V : Opens X} (p : ℕ)
+
+-- Functions move between the two factors.
+example (g : HolomorphicFunction E U) (w : sections E p U) (b : onOpen N U) :
+    formTensor (g • w) b = formTensor w (g • b) :=
+  (smul_formTensor g w b).trans (formTensor_smul g w b).symm
+
+-- A frame with two sections gives unique coefficients in the forms.
+example {s : Fin 2 → onOpen N U} (hs : IsFreeTuple s) (h : V ≤ U)
+    (t : onOpen (coefficientSheaf p N) V) :
+    ∃! w : Fin 2 → sections E p V,
+      formTensor (w 0) (HolomorphicModule.restrict N h (s 0)) +
+        formTensor (w 1) (HolomorphicModule.restrict N h (s 1)) = t := by
+  simpa only [coefficientFrameEquiv_apply,Fin.sum_univ_two] using
+    (coefficientFrameEquiv p hs h).bijective.existsUnique t
+
+-- Over an empty frame the coefficients vanish, and so does the product.
+example {s : Fin 0 → onOpen N U} (hs : IsFreeTuple s) (t : onOpen (coefficientSheaf p N) U) :
+    t = 0 := by
+  obtain ⟨w,rfl⟩ := (coefficientFrameEquiv p hs le_rfl).surjective t
+  rw [coefficientFrameEquiv_apply,Fin.sum_univ_zero]
+
+-- The symmetry exchanges the factors, and the units multiply by a function.
+open Opposite in
+example (a : onOpen N U) (b : onOpen N' U) (g : HolomorphicFunction E U) :
+    (moduleTensorComm N N').hom.val.app (op U) (sectionTensor a b) = sectionTensor b a ∧
+      (moduleTensorUnit N).hom.val.app (op U) (sectionTensor a (functionSection g)) = g • a ∧
+        (coefficientZeroIso N).hom.val.app (op U) (formTensor (zeroSectionsEquiv U g) a) = g • a :=
+  ⟨moduleTensorComm_sectionTensor a b,moduleTensorUnit_sectionTensor a g,
+    coefficientZeroIso_formTensor N g a⟩
+
+example (f : N ⟶ N') (g : N' ⟶ N) (h : f ≫ g = 𝟙 N) :
+    coefficientMap p f ≫ coefficientMap p g = 𝟙 _ := by
+  rw [← coefficientMap_comp,h,coefficientMap_id]
+
+end ModuleTensorTests
+
+section BundleFormTests
+
+open CategoryTheory TopologicalSpace IsManifold Opposite HolomorphicModule HolomorphicForm
+open ANNS.ChapterIII.ComplexGeometry HolBundle.Presentation ANNSComparison
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) {ι κ : Type*} (L : LineCocycle E X ι) (K : LineCocycle E X κ)
+  {U : Opens X}
+
+-- The tensor product of line bundles multiplies sections, first factor first.
+example (s : L.sectionsOn U) (t : K.sectionsOn U) (x : U) :
+    (show (L.tensor K).sectionsOn U from (L.tensorModuleIso K).hom.val.app (op U)
+      (sectionTensor (A := L.moduleSheaf) (B := K.moduleSheaf) s t)).val x = s.val x * t.val x :=
+  congrArg (fun a : (L.tensor K).sectionsOn U ↦ a.val x) (L.tensorModuleIso_sectionTensor K s t)
+
+-- A top form times a section of L is a section of K ⊗ L.
+example (b : Basis (Fin n) ℂ E) (w : sections E n U) (s : L.sectionsOn U) (x : U) :
+    (show ((canonicalLine E X).tensor L).sectionsOn U from
+      (coefficientLineIso b L).hom.val.app (op U) (formTensor (N := L.moduleSheaf) w s)).val x =
+        w.val x b * s.val x :=
+  coefficientLineIso_formTensor b L w s x
+
+variable [T2Space X] [CompactSpace X] (p q : ℕ)
+  (N : SheafOfModules.{0} (holomorphicStructureSheaf E X)) {r : ℕ} (hf : HasLocalFrames N r)
+
+-- No isomorphism of coefficients is supplied, for bundles and all p and q.
+example : Nonempty (Dolbeault.Dol (framedBundle E X e N hf).data p q ≃ₗ[ℂ]
+    moduleCohomology (coefficientSheaf p N) q) :=
+  ⟨bundleDolbeaultEquiv E X e p N hf q⟩
+
+-- The coefficient of a product w ⊗ b is the product of the values.
+open scoped TensorProduct in
+example (w : sections E p U) (b : onOpen N U) (y : U) :
+    (Tangent.valued (pure E X e) p (framedBundle E X e N hf)).data.predicate.ev
+      ((bundleFormCoefficients E X e p N hf).hom.val.app (op U) (formTensor w b)) y =
+    (Tangent.forms (pure E X e) p).data.predicate.ev ((omegaIso E X e p).inv.val.app (op U) w) y
+      ⊗ₜ[ℂ] (framedBundle E X e N hf).data.predicate.ev
+        ((framedBundleIso E X e N hf).hom.val.app (op U) b) y :=
+  bundleFormCoefficients_formTensor E X e p N hf U w b y
+
+-- A line bundle supplies its own frames. In top degree the coefficients are K ⊗ L.
+example (b : Basis (Fin n) ℂ E) :
+    Nonempty (Dolbeault.Dol (framedBundle E X e L.moduleSheaf L.hasLocalFrames).data n q ≃ₗ[ℂ]
+      ((canonicalLine E X).tensor L).cohomology q) :=
+  ⟨(bundleDolbeaultEquiv E X e n L.moduleSheaf L.hasLocalFrames q).trans
+    (moduleCohomologyEquiv q (coefficientLineIso b L))⟩
+
+-- Each class has one harmonic representative.
+example (g : Fundamental.Metric (pure E X e)) (h : (framedBundle E X e N hf).data.Metric)
+    (u : moduleCohomology (coefficientSheaf p N) q) :
+    ∃! v : Hodge.harmonic g h p q,
+      bundleDolbeaultEquiv E X e p N hf q (Hodge.harmonicToClass g h p q v) = u :=
+  existsUnique_bundleHarmonic E X e p N hf q g h u
+
+-- At p = 0 it is the earlier comparison.
+example (v : Dolbeault.Dol (framedBundle E X e N hf).data 0 q) :
+    moduleCohomologyMap q (coefficientZeroIso N).hom (bundleDolbeaultEquiv E X e 0 N hf q v) =
+      dolbeaultEquiv E X e N hf q v :=
+  bundleDolbeaultEquiv_zero E X e N hf q v
+
+include hf in
+example (h : finrank ℂ E < p ∨ finrank ℂ E < q) :
+    Subsingleton (moduleCohomology (coefficientSheaf p N) q) :=
+  subsingleton_coefficientSheaf_cohomology E X hf h
+
+end BundleFormTests
+
 end ComplexGeometry.Tests

@@ -251,6 +251,14 @@ $$
 
 for all $p,q\geq 0$. The spaces are finite-dimensional and vanish if $p\gt n$ or $q\gt n$. Each class has a unique harmonic representative for chosen Hermitian metrics on $X$ and on the trivial line bundle.
 
+For forms with values in a bundle, let $\mathcal F$ and $E$ be as at the beginning of this section, and let $\Omega_X^p\otimes\mathcal F$ be the [tensor product over $\mathcal O_X$](ComplexGeometry/Sheaf/HolomorphicForm/Coefficients.lean). [`ANNSComparison.bundleDolbeaultEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Form/Bundle.lean) gives
+
+$$
+H^{p,q}_{\bar\partial}(X,E) \simeq H^q(X,\Omega_X^p\otimes\mathcal F)
+$$
+
+for all $p,q\geq 0$. The spaces are finite-dimensional and vanish if $p\gt n$ or $q\gt n$. Each class has a unique harmonic representative for chosen Hermitian metrics on $X$ and $E$. For $p=0$ this is [the comparison for $(0,q)$-forms above](ComplexGeometry/Sheaf/Comparison/ANNS/Form/BundleFunction.lean), after the identification $\Omega_X^0\otimes\mathcal F\simeq\mathcal F$. For a line bundle $L$, [evaluation on a basis of the model space](ComplexGeometry/Sheaf/HolomorphicForm/CanonicalCoefficients.lean) identifies $\Omega_X^n\otimes L$ with $K_X\otimes L$.
+
 ### De Rham cohomology and periods
 
 Let $M$ be a Hausdorff, σ-compact smooth manifold with a finite-dimensional real model space. Integration over smooth singular chains gives [`deRhamPeriodEquiv`](ComplexGeometry/Manifold/OneForm/Cohomology/DeRhamPeriods.lean), a real-linear isomorphism
