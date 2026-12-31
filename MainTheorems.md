@@ -347,7 +347,7 @@ $$
 [c_k(\nabla)]=c_k(E)
 $$
 
-in singular cohomology with complex coefficients, where $c_k(E)$ is the image of the integral Chern class. Hence the class does not depend on $\nabla$, and by `period_connectionChernForm` the periods of $c_k(\nabla)$ on integral cycles are the integers $\langle c_k(E),z\rangle$. For $k=0$ the form is the constant $1$. The manifold need not be connected or oriented.
+in singular cohomology with complex coefficients, where $c_k(E)$ is the image of the integral Chern class. Hence the class does not depend on $\nabla$, and by `period_connectionChernForm` the periods of $c_k(\nabla)$ on integral cycles are the integers $\langle c_k(E),z\rangle$. For $k=0$ the form is the constant $1$. The manifold need not be connected or oriented. The comparison of classes is stated for bundles with model fiber `EuclideanSpace ℂ (Fin r)`, and the forms and the determinant formula for any finite-dimensional model fiber with a Hermitian inner product.
 
 For a holomorphic line bundle $L$ with a metric $e^{u}\lvert\cdot\rvert$, given by a `Weight`, the Chern connection [`lineChernConnection`](hrr/ComplexGeometryHRR/ChernWeil/LineConnection.lean) is $d+2\partial u$ in each frame. `curvature_lineChernConnection` identifies $i\Omega$ with the [curvature form](ComplexGeometry/LineBundle/Curvature/Closedness.lean) $\omega=-2i\partial\bar\partial u$ of the metric, and `connectionChernForm_lineChernConnection` gives $c_1(\nabla)=\frac{1}{2\pi}\omega$. On a compact connected complex manifold [`period_weight_form`](hrr/ComplexGeometryHRR/ChernWeil/LineClass.lean) proves
 
