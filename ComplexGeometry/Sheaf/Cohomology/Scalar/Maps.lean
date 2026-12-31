@@ -49,4 +49,14 @@ theorem Compatible.comp {c : SheafScalars C} {g : B ⟶ C} (hg : Compatible b c 
   intro z
   rw [← Category.assoc, hf z, Category.assoc, hg z, Category.assoc]
 
+/-- An isomorphism that respects the complex scalars preserves the Euler characteristic. -/
+theorem Compatible.eulerChar_eq (h : Compatible a b f) [IsIso f] : a.eulerChar = b.eulerChar := by
+  refine congrArg finsum (funext fun q ↦ congrArg (fun k : ℕ ↦ (-1 : ℤ) ^ q * k) ?_)
+  refine (LinearEquiv.ofBijective (h.map q) ?_).finrank_eq
+  refine Function.bijective_iff_has_inverse.mpr ⟨Sheaf.H.map (inv f) q, fun x ↦ ?_, fun x ↦ ?_⟩
+  · exact (Sheaf.H.map_comp_apply f (inv f) x).symm.trans
+      ((congrArg (fun g ↦ Sheaf.H.map g q x) (IsIso.hom_inv_id f)).trans (Sheaf.H.map_id_apply x))
+  · exact (Sheaf.H.map_comp_apply (inv f) f x).symm.trans
+      ((congrArg (fun g ↦ Sheaf.H.map g q x) (IsIso.inv_hom_id f)).trans (Sheaf.H.map_id_apply x))
+
 end ComplexGeometry.SheafScalars

@@ -4914,6 +4914,7 @@ public import ComplexGeometry.Sheaf.HolomorphicDeRham.Coordinates
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Expansion
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.TangentSheaf
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.ZeroDimensional
 public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCoherent
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Coherence
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.TrivialCanonical
