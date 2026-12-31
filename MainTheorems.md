@@ -2,6 +2,11 @@
 
 This guide selects results from the [library](README.md). All manifolds here are finite-dimensional, complex and Hausdorff. A curve is smooth unless it is described as a divisor. The linked Lean declarations are in the `ComplexGeometry` namespace.
 
+- **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
+- **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibres](#kodaira-fibre-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
+- **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [Serre duality](#serre-duality-for-line-bundles-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula)
+
 ## Ten classes of compact complex surfaces
 
 Every compact connected complex surface $X$ admits a [minimal model](#minimal-models-of-compact-complex-surfaces). The Enriques–Kodaira classification assigns exactly one of the following ten classes to all minimal models of $X$. See [`enriques_kodaira_classification`](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) for the combined theorem, corresponding to Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, VI.1.1 and Table 10.
