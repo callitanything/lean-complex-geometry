@@ -25,9 +25,9 @@ variable {E ι : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 section CurveClass
 
 omit [T2Space M] [ParacompactSpace M] in
-/-- Use the fundamental class with counterclockwise local boundary. -/
+/-- The image of the fundamental class of the curve. -/
 def curveClass : IntegralHomology M 2 :=
-  IntegralHomology.map (⟨i, hi.continuous⟩ : C(B,M)) 2 (-complexFundamentalClass B)
+  IntegralHomology.map (⟨i, hi.continuous⟩ : C(B,M)) 2 (curveFundamentalClass B)
 
 end CurveClass
 
@@ -37,8 +37,8 @@ variable (L : LineCocycle E M ι)
 
 theorem chernPeriods_curveClass :
     L.chernPeriods (curveClass hi) = L.degreeOnCurve hi :=
-  (L.eval_firstChern_pullback hi (-complexFundamentalClass B)).symm.trans
-    (L.pullback hi).chernPeriods_neg_complexFundamentalClass
+  (L.eval_firstChern_pullback hi (curveFundamentalClass B)).symm.trans
+    (L.pullback hi).chernPeriods_curveFundamentalClass
 
 theorem degreeOnCurve_eq_zero_of_rationalFirstChern_eq_zero (h : L.rationalFirstChern = 0) :
     L.degreeOnCurve hi = 0 := by

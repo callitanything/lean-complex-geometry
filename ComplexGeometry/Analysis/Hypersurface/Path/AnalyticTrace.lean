@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import TauCeti.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Composition
 
@@ -25,20 +26,6 @@ open scoped Topology
 namespace ComplexGeometry
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
-
-private theorem pathConnected_punctured_ball (x : ℂ) {r : ℝ} (hr : 0 < r) :
-    IsPathConnected (ball x r \ {x}) := by
-  let b : OpenPartialHomeomorph ℂ ℂ := OpenPartialHomeomorph.univBall x r
-  have hb : IsOpenEmbedding b := b.isOpenEmbedding (by simp [b])
-  have ht : b '' (univ : Set ℂ) = ball x r := by
-    simpa [b, OpenPartialHomeomorph.univBall_target _ hr] using b.image_source_eq_target
-  have h := isPathConnected_compl_singleton_of_one_lt_rank
-    (by rw [Complex.rank_real_complex]; norm_num : 1 < Module.rank ℝ ℂ) 0
-  have hi : b '' ({0}ᶜ : Set ℂ) = ball x r \ {x} := by
-    rw [show ({0}ᶜ : Set ℂ) = univ \ {0} by ext; simp, Set.image_sdiff hb.injective, ht]
-    simp [b]
-  rw [← hi]
-  exact h.image hb.continuous
 
 theorem hasConnectedTrace_ne_zero_of_analytic_line {V : Set ℂ} (ho : IsOpen V)
     (hc : IsConnected V) {f : ℂ → F} (hf : AnalyticOnNhd ℂ f V)
@@ -73,7 +60,8 @@ theorem hasConnectedTrace_ne_zero_of_analytic_line {V : Set ℂ} (ho : IsOpen V)
       obtain ⟨w, _, rfl⟩ := (hsub ht).2
       exact ⟨w, ⟨hs' ⟨(hsub ht).1, ht'⟩, ht⟩, rfl⟩
   rw [he]
-  exact pathConnected_punctured_ball _ hr
+  exact (TauCeti.isPathConnected_ball_sdiff_singleton
+    (by rw [Complex.rank_real_complex]; norm_num) _ hr)
 
 theorem isPathConnected_ne_zero_of_analytic_line {V : Set ℂ} (ho : IsOpen V)
     (hc : IsConnected V) {f : ℂ → F} (hf : AnalyticOnNhd ℂ f V)

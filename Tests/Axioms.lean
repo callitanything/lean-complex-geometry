@@ -16726,3 +16726,14 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.serreTrace_mittagLeffler
 #print axioms ComplexGeometry.SerreDuality.canonicalTrace_eq_serreTrace
 #print axioms ComplexGeometry.RiemannSphere.exists_logForm
+#print axioms ComplexGeometry.Singular.realValues_cohomologyBoundary
+#print axioms ComplexGeometry.Singular.evalSingular_homologyBoundary
+#print axioms ComplexGeometry.deRhamPeriodEquiv_of_primitives
+#print axioms ComplexGeometry.deRhamPeriodEquiv_log
+#print axioms ComplexGeometry.curveFundamentalClass_eq_neg
+#print axioms ComplexGeometry.LineCocycle.chernPeriods_curveFundamentalClass
+#print axioms ComplexGeometry.CurveOrientation.CoordinateRadius.integral_pointForm
+#print axioms ComplexGeometry.CurveOrientation.CoordinateRadius.period_pointForm
+#print axioms ComplexGeometry.deRhamPeriod_curveFundamentalClass
+#print axioms ComplexGeometry.deRhamPeriod_curveFundamentalClass_pos
+#print axioms ComplexGeometry.Singular.chartBoundary_curveFundamentalClass
