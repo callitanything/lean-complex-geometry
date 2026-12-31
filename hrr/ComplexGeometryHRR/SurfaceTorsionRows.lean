@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometryHRR.NoetherFormula
 public import ComplexGeometryHRR.TorsionSurfaceNumbers
-public import ComplexGeometry.Surface.Classification.Table.EnriquesNumbers
+public import ComplexGeometry.Surface.Classification.Table.BettiEuler
 
 @[expose] public section
 

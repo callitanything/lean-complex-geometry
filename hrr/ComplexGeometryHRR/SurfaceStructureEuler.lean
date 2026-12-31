@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.LineBundle.Cohomology.SerreDuality
 public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalEstimate
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
 
 @[expose] public section
 
@@ -10,8 +12,8 @@ public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalEstimate
 
 noncomputable section
 namespace ComplexGeometry
-open Module LineCocycle IsManifold TauCeti
-open scoped ENat ContDiff Manifold TauCeti.ComplexManifold
+open Module LineCocycle IsManifold
+open scoped ContDiff Manifold
 variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]

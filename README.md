@@ -19,7 +19,7 @@ Use `import ComplexGeometry` for the core results. Hirzebruch–Riemann–Roch a
 
 The [open roadmap issues](https://github.com/callitanything/lean-complex-geometry/issues?q=is%3Aissue%20is%3Aopen%20label%3Aroadmap) describe what remains to be formalized and which special cases are available.
 
-- **[Class VII surfaces](https://github.com/callitanything/lean-complex-geometry/issues/18).** Recognize every minimal class VII surface with $b_2=0$ as a Hopf or an Inoue surface.
+- **[Class VII surfaces without curves](https://github.com/callitanything/lean-complex-geometry/issues/18).** Prove that a class VII surface with $b_2=0$ and no curves is an Inoue surface. The [case with a curve](MainTheorems.md#hopf-surfaces) gives a Hopf surface.
 - **[Hodge theory on compact Kähler manifolds](https://github.com/callitanything/lean-complex-geometry/issues/12).** Prove Hodge decomposition and symmetry, the $\partial\bar\partial$ lemma, hard Lefschetz and the Hodge index theorem for surfaces.
 - **[Kodaira vanishing and embedding](https://github.com/callitanything/lean-complex-geometry/issues/11).** For a positive line bundle $L$ on a compact complex manifold $X$, prove $H^q(X,K_X\otimes L)=0$ for $q\gt 0$ and embed $X$ by high powers of $L$.
 - **[Serre duality for vector bundles](https://github.com/callitanything/lean-complex-geometry/issues/10).** Construct the perfect pairing using cup product, evaluation and trace. Extend duality to effective Cartier divisors, including nonreduced ones.

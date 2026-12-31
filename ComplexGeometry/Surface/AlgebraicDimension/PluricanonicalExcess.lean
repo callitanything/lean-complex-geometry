@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
 public import ComplexGeometry.Surface.Intersection.AntiEffective
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
@@ -26,13 +27,6 @@ variable {d : finrank ℂ E = 2}
   (h : (canonicalLine E M).IsNefOnCurves d)
   (hn : ¬ (canonicalLine E M).IsTorsion)
 
-omit [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E] [T2Space M] [CompactSpace M]
-    [ConnectedSpace M] in
-theorem finrank_homLine_power_self {ι : Type*} (A : LineCocycle E M ι) (m : ℤ) :
-    finrank ℂ ((A.power m).homLine A).sections = finrank ℂ (A.power (1 - m)).sections := by
-  have he := (A.powerAddIso (-m) 1).finrank_eq
-  rw [A.power_one, ← sub_eq_neg_add] at he
-  rwa [homLine, power_power, mul_neg_one]
 
 include ha h hn
 
