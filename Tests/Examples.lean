@@ -9507,4 +9507,128 @@ example (hc : ∀ y, Dense {x | (fibreDivisorSection hp y).val x ≠ 0}) :
 
 end FibreLineTests
 
+section RegularSectionJumpTests
+
+open Function Filter IsManifold LineCocycle
+open scoped Topology
+
+section Products
+
+attribute [local instance] productCharts isManifold_product
+
+variable {F Y : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold 𝓘(ℂ, F) ∞ Y] [T2Space Y]
+  {ι : Type} (L : LineCocycle F Y ι)
+
+private theorem regularSectionDimension_product (b : ℂ) :
+    regularFibreSectionDimension (LinearEquiv.refl ℂ (F × ℂ))
+      (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ))
+      (L.pullback (contMDiff_product_fst (F := F) (D := ℂ) (X := Y) (B := ℂ))) b
+      (fun x _ ↦ surjective_mfderiv_product_snd x) = finrank ℂ L.sections := by
+  let A := regularFibreAtlas (LinearEquiv.refl ℂ (F × ℂ))
+    (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ)) b
+    (fun x _ ↦ surjective_mfderiv_product_snd x)
+  let := A.chartedSpace
+  let := A.isManifold
+  let φ := productFibreEquiv F ℂ Y b
+  obtain ⟨u,_⟩ := L.exists_cohomologyEquiv_of_equiv φ
+  exact ((L.pullback φ.contMDiff).cohomologyZero.symm.trans
+    ((u 0).symm.trans L.cohomologyZero)).finrank_eq
+
+-- This checks the definition of the locus without the general theorem.
+-- For a line from the first factor it is everything or empty.
+example :
+    let K := L.pullback (contMDiff_product_fst (F := F) (D := ℂ) (X := Y) (B := ℂ))
+    let S := {b : ℂ | ∃ hd, 1 ≤ regularFibreSectionDimension (LinearEquiv.refl ℂ (F × ℂ))
+      (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ)) K b hd}
+    S = univ ∨ S = ∅ := by
+  intro K S
+  rcases Nat.eq_zero_or_pos (finrank ℂ L.sections) with h | h
+  · refine Or.inr (eq_empty_of_forall_notMem ?_)
+    rintro b ⟨hd,hb⟩
+    exact (Nat.not_succ_le_zero 0) (hb.trans_eq ((regularSectionDimension_product L b).trans h))
+  · exact Or.inl (eq_univ_of_forall fun b ↦ ⟨fun x _ ↦ surjective_mfderiv_product_snd x,
+      h.trans_eq (regularSectionDimension_product L b).symm⟩)
+
+-- The generic dimension of the theorem is the dimension on the factor.
+example [CompactSpace Y] [PreconnectedSpace Y] :
+    ∀ᶠ b : ℂ in codiscrete ℂ, ∀ hd,
+      regularFibreSectionDimension (LinearEquiv.refl ℂ (F × ℂ))
+        (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ))
+        (L.pullback (contMDiff_product_fst (F := F) (D := ℂ) (X := Y) (B := ℂ))) b hd =
+          finrank ℂ L.sections := by
+  obtain ⟨r,_,h⟩ := exists_generic_regularFibreSectionDimension (LinearEquiv.refl ℂ (F × ℂ))
+    (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ))
+    (L.pullback (contMDiff_product_fst (F := F) (D := ℂ) (X := Y) (B := ℂ)))
+    isProperMap_snd_of_compactSpace
+  obtain ⟨b,hb⟩ := (h.filter_mono (nhdsNE_le_codiscrete (0 : ℂ))).exists
+  have hr := (hb fun x _ ↦ surjective_mfderiv_product_snd x).symm.trans
+    (regularSectionDimension_product L b)
+  simpa only [hr] using h
+
+end Products
+
+-- The square map has the critical value zero and zero-dimensional fibres.
+example {ι : Type} (L : LineCocycle ℂ ℂ ι) (hp : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (fun z : ℂ ↦ z ^ 2)) :
+    (¬ ∀ x : ℂ, x ^ 2 = 0 → Surjective (mfderiv 𝓘(ℂ) 𝓘(ℂ) (fun z : ℂ ↦ z ^ 2) x)) ∧
+      ∃ r : ℕ, ∀ᶠ b in codiscrete ℂ, ∀ hd,
+        regularFibreSectionDimension (LinearEquiv.uniqueProd (R := ℂ) (M := ℂ) (M₂ := PUnit)).symm
+          hp L b hd = r := by
+  constructor
+  · intro h
+    obtain ⟨v,hv⟩ := h 0 (by simp) (1 : ℂ)
+    rw [mfderiv_eq_fderiv] at hv
+    have hz : fderiv ℂ (fun z : ℂ ↦ z ^ 2) 0 = 0 := by
+      ext
+      simp
+    rw [hz] at hv
+    exact one_ne_zero (α := ℂ) hv.symm
+  · have hpr : IsProperMap (fun z : ℂ ↦ z ^ 2) := by
+      apply isProperMap_iff_tendsto_cocompact.mpr
+      refine ⟨by fun_prop,?_⟩
+      rw [← Metric.cobounded_eq_cocompact, ← comap_norm_atTop, tendsto_comap_iff,
+        comap_norm_atTop, Metric.cobounded_eq_cocompact]
+      simpa only [comp_def, norm_pow] using
+        (tendsto_pow_atTop two_ne_zero).comp (tendsto_norm_cocompact_atTop (E := ℂ))
+    obtain ⟨r,_,h⟩ := exists_generic_regularFibreSectionDimension
+      (LinearEquiv.uniqueProd (R := ℂ) (M := ℂ) (M₂ := PUnit)).symm hp L hpr
+    exact ⟨r,h⟩
+
+variable {E F M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [PreconnectedSpace M] [PreconnectedSpace B] {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
+  (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
+
+include hpr
+
+-- One regular fibre with vanishing twelfth plurigenus. The exceptional
+-- values are closed and discrete in the base, also near critical values.
+example (b : B) (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
+    (h : let A := regularFibreAtlas e hp b hd
+      letI := A.chartedSpace
+      letI := A.isManifold
+      finrank ℂ (canonicalPower F ↥(p ⁻¹' {b}) 12) = 0) :
+    let S := {c | ∃ hc : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
+      let A := regularFibreAtlas e hp c hc
+      letI := A.chartedSpace
+      letI := A.isManifold
+      1 ≤ finrank ℂ (canonicalPower F ↥(p ⁻¹' {c}) 12)}
+    IsClosed S ∧ IsDiscrete S := by
+  have hz := (regularFibreSectionDimension_canonical e hp 12 b hd).trans h
+  simpa only [regularFibreSectionDimension_canonical] using
+    closed_discrete_regularFibreSections_of_eq_zero e hp ((canonicalLine E M).power 12) hpr hd hz
+
+-- One regular fibre without sections makes the generic dimension zero.
+example {ι : Type} (L : LineCocycle E M ι) (b : B)
+    (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
+    (h : regularFibreSectionDimension e hp L b hd = 0) :
+    ∀ᶠ c in codiscrete B, ∀ hc, regularFibreSectionDimension e hp L c hc = 0 := by
+  obtain ⟨r,hr,he⟩ := exists_generic_regularFibreSectionDimension e hp L hpr
+  have hr0 : r = 0 := Nat.le_zero.mp ((hr b hd).trans_eq h)
+  simpa only [hr0] using he
+
+end RegularSectionJumpTests
+
 end ComplexGeometry.Tests
