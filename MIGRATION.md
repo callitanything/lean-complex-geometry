@@ -131,3 +131,7 @@ The bundled libraries keep their spelling, and the command skips names that star
 - fields and lemmas of these two libraries in dot notation, such as `C.centre` for `C : Oka.Grauert.Montel.Coordinates A U`;
 - the few Mathlib names with the old spelling, such as `FibreFunctor.end_isUnit`;
 - a short name that is now ambiguous. For example, after `open Set ComplexGeometry.ShearLattice`, write `ShearLattice.center`, because `center` can also mean `Set.center`.
+
+## Use the Chern character for every rank
+
+The modules `ComplexGeometryHRR.NewtonTwo` and `ComplexGeometryHRR.NewtonTwoCohomology` of the optional package were removed, with `IndexInterop.newton_polynomial_two` and `IndexInterop.newton_two_cohomology`. For the Chern character of weight two use `IndexInterop.two_mul_evenCharacter_two` in `ComplexGeometryHRR.CharacterLow`, which holds for every rank. `IndexInterop.global_character_two` keeps its statement.

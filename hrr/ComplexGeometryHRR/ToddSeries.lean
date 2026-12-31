@@ -68,6 +68,14 @@ theorem series_cup (a b : ∀ j, singularCohomology ℚ X (2 * j)) :
   rw [coeff_series_mul, series, PowerSeries.coeff_mk]
   rfl
 
+/-- The weight `k` part of a product, as a sum in the ring of even cohomology. -/
+theorem singularEvenCohomologyOf_cupSeries (a b : ∀ j, singularCohomology ℚ X (2 * j)) (k : ℕ) :
+    singularEvenCohomologyOf ℚ X k (cupSeries a b k) = ∑ i ∈ Finset.antidiagonal k,
+      singularEvenCohomologyOf ℚ X i.1 (a i.1) * singularEvenCohomologyOf ℚ X i.2 (b i.2) := by
+  have h := congrArg (PowerSeries.coeff k) (series_cup a b)
+  rw [PowerSeries.coeff_mul] at h
+  simpa only [series, PowerSeries.coeff_mk] using h
+
 theorem series_sign_constant (a : ∀ j, singularCohomology ℚ X (2 * j)) (r : ℕ) :
     series (fun j ↦ (-1 : ℚ) ^ r • a j) =
       PowerSeries.C ((-1 : SingularEvenCohomology ℚ X) ^ r) * series a := by

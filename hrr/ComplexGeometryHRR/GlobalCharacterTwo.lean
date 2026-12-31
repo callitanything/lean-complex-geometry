@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometryHRR.NewtonTwoCohomology
+public import ComplexGeometryHRR.CharacterLow
 
 @[expose] public section
 
@@ -14,33 +14,22 @@ variable {X : Type} [TopologicalSpace X] (E : X → Type)
   (h : ContinuousHermitianMetric E) (hr : ∀ x, Module.finrank ℂ (E x) = 2)
 
 include hr in
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
-set_option maxHeartbeats 800000 in
 /-- The degree-four Chern character is the normalized second Newton polynomial. -/
 theorem global_character_two :
     globalChernCharacterComponent E h 2 = (1 / 2 : ℚ) •
       (singularCohomologyEvenCup ℚ X 1 1 (rationalChern E h 1) (rationalChern E h 1) -
         (2 : ℕ) • rationalChern E h 2) := by
-  let f : C(X, X) := ContinuousMap.id X
-  let e : AtiyahSinger.ComplexBundle.Iso E ((f : X → X) *ᵖ E) := (pullbackIdIso (E := E)).symm
-  have hc := globalChernCharacterComponent_pullback_eq_chernCharacterComponent E h f E h 2 hr e 2
-  have h₁ := globalChernClass_pullback_eq_chernClass E h f E h 2 hr e 1
-  have h₂ := globalChernClass_pullback_eq_chernClass E h f E h 2 hr e 2
-  have hidQ (k : ℕ) : singularCohomologyPullback ℚ f k = 𝟙 (singularCohomology ℚ X k) :=
-    (singularCohomologyFunctor ℚ k).map_id _
-  have hidZ (k : ℕ) : singularCohomologyPullback ℤ f k = 𝟙 (singularCohomology ℤ X k) :=
-    (singularCohomologyFunctor ℤ k).map_id _
-  rw [hidQ, ModuleCat.id_apply] at hc
-  rw [hidZ, ModuleCat.id_apply] at h₁ h₂
-  let := h.fiberNormedAddCommGroup
-  let := h.fiberInnerProductSpace
-  let := nativeModelTopology E (EuclideanSpace ℂ (Fin 2))
-  let := h.nativeFiberBundle 2 hr
-  let := h.nativeVectorBundle 2 hr
-  rw [chernCharacterComponent_eq_newton, newton_two_cohomology] at hc
-  rw [← h₁, ← h₂] at hc
-  norm_num [Nat.factorial, rationalChern] at hc ⊢
-  exact hc
+  apply singularEvenCohomologyOf_injective ℚ X 2
+  have h₂ := two_mul_evenCharacter_two E h 2 hr
+  have hc : singularEvenCohomologyOf ℚ X 2
+      (singularCohomologyEvenCup ℚ X 1 1 (rationalChern E h 1) (rationalChern E h 1)) =
+        evenChern E h 1 ^ 2 :=
+    (singularEvenCohomologyOf_cup ℚ X 1 1 _ _).trans (pow_two _).symm
+  have hs : (2 : ℕ) • singularEvenCohomologyOf ℚ X 2 (rationalChern E h 2) =
+      2 * evenChern E h 2 := by rw [nsmul_eq_mul, Nat.cast_ofNat]; rfl
+  rw [map_smul, map_sub, map_nsmul, hc, hs, ← h₂,
+    ← Nat.cast_ofNat (R := SingularEvenCohomology ℚ X), ← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul ℚ, smul_smul]
+  norm_num
+  rfl
 
 end IndexInterop

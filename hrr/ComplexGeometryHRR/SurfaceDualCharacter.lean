@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometryHRR.DualLowChern
 public import ComplexGeometryHRR.GlobalCharacterTwo
 public import ComplexGeometryHRR.GlobalFirst
 

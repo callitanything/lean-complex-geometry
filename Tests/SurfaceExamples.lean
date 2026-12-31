@@ -15302,6 +15302,13 @@ example (hf : HasLocalFrames A r) (f : B ⟶ C) [Mono f] : Mono (moduleTensorMap
   have := hf.preservesFiniteLimits_moduleTensorLeft
   exact inferInstanceAs (Mono ((moduleTensorLeft A).map f))
 
+-- Ranks multiply, so the tangent sheaf twisted by a bundle of rank `r` has rank `r dim X`.
+example (hA : HasLocalFrames A r) (hB : HasLocalFrames B q) :
+    HasLocalFrames (moduleTensor A B) (r * q) := hA.moduleTensor hB
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ X] (hA : HasLocalFrames A r) :
+    HasLocalFrames (moduleTensor (tangentSheaf E X) A) (Module.finrank ℂ E * r) :=
+  (hasLocalFrames_tangentSheaf E X).moduleTensor hA
+
 -- It acts additively on extensions, and keeps compositions.
 example (hf : HasLocalFrames A r) {D : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
     {m n : ℕ} (h : q + m = n) (y y' : moduleExt B C q) (z : moduleExt C D m) :
