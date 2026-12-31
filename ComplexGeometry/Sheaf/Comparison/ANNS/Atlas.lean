@@ -7,6 +7,7 @@ public import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
 public import ANNS.ChapterIII.OkaManifoldAtlas
 public import ANNS.ChapterIII.AtlasDimension
+public import ANNS.ChapterIII.PureCharts
 
 /-!
 # The structure sheaf in finite complex coordinates
@@ -40,6 +41,13 @@ def coordinateAtlas : Atlas M where
 
 /-- Every chart of the transferred atlas has the prescribed dimension. -/
 theorem pure : (coordinateAtlas E M e).Pure n := fun _ => rfl
+
+/-- The transferred charts have the original domains. -/
+theorem inCoord {p x : M} (hp : x ∈ (chartAt E p).source) :
+    x ∈ ((ComplexGeometry.ANNSComparison.pure E M e).coord p).source := by
+  change x ∈ ((chartAt E p).transHomeomorph e.toHomeomorph).source
+  rwa [OpenPartialHomeomorph.transHomeomorph_source]
+
 open ComplexGeometry TopologicalSpace IsManifold
 
 /-- ANNS regularity at a point agrees with complex differentiability of all orders in manifold charts. -/

@@ -21,11 +21,6 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
 
 set_option maxHeartbeats 1500000
 set_option synthInstance.maxHeartbeats 260000
-theorem inCoord {p x : M} (hp : x ∈ (chartAt E p).source) :
-    x ∈ ((ComplexGeometry.ANNSComparison.pure E M e).coord p).source := by
-  change x ∈ ((chartAt E p).transHomeomorph e.toHomeomorph).source
-  rwa [OpenPartialHomeomorph.transHomeomorph_source]
-
 theorem tangent_det (p q x : M) (hp : x ∈ (chartAt E p).source)
     (hq : x ∈ (chartAt E q).source) :
     ((Tangent.bundle (ComplexGeometry.ANNSComparison.pure E M e)).data.transition p q x).val.det =

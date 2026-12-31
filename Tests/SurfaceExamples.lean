@@ -14720,4 +14720,238 @@ example (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0)
 
 end ClassVIICurveCoverTests
 
+section FormDolbeaultTests
+
+open TopologicalSpace IsManifold CategoryTheory MeasureTheory
+open ANNS.ChapterIII.ComplexGeometry HolBundle.Presentation ANNSComparison
+
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (X : Type) [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+  [T2Space X] [CompactSpace X] {n r p : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
+
+-- For p = 0 and every q the comparison is the earlier map as a function.
+example (N : SheafOfModules.{0} (holomorphicStructureSheaf E X))
+    (hf : HolomorphicModule.HasLocalFrames N r) (q : ℕ) (u) :
+    encodedEquiv E X e _ N (framedBundle E X e N hf).data.functionEncoding
+      (framedBundleIso E X e N hf) q u = dolbeaultEquiv E X e N hf q u := rfl
+
+-- A section corresponds to its product with the constant form, form first.
+open Opposite in
+example {A : Atlas X} (h : A.Pure n) (E : HolBundle.Object A r) (U : Opens X)
+    (s : ANNS.ChapterII.Ringed.Descent.Frame.sec E.sheaf U) (y : U) :
+    (Tangent.valued h 0 E).data.predicate.ev ((Tangent.omegaWithZero h E).inv.val.app (op U) s) y =
+      (Tangent.forms h 0).data.predicate.ev (omegaUnit h U) y ⊗ₜ[ℂ] E.data.predicate.ev s y :=
+  omegaWithZero_inv_value h E s y
+
+-- Reading coefficients as holomorphic forms gives the same class at p = 0.
+example (N : SheafOfModules.{0} (holomorphicStructureSheaf E X))
+    (hf : HolomorphicModule.HasLocalFrames N r) (q : ℕ) (u) :
+    formDolbeaultEquiv E X e (functionFormCoefficients E X e N hf) q u =
+      dolbeaultEquiv E X e N hf q u :=
+  LinearEquiv.congr_fun (formDolbeaultEquiv_function E X e N hf q) u
+
+variable {B : HolBundle.Object (coordinateAtlas E X e) r}
+  {W : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
+
+-- Metrics exist, so the harmonic statement is not vacuous.
+example (i : FormCoefficients E X e B W p) (q : ℕ) :
+    ∃ (g : Fundamental.Metric (pure E X e)) (h : B.data.Metric),
+      ∀ u : moduleCohomology W q, ∃! v, formHarmonicEquiv E X e g h i q v = u := by
+  obtain ⟨h⟩ := B.data.metric_exists
+  exact ⟨Tangent.Hermitian.choose (pure E X e), h, existsUnique_formHarmonic E X e _ h i q⟩
+
+variable (g : Fundamental.Metric (pure E X e)) (h : B.data.Metric)
+
+-- The definition of the Laplacian, recorded as a convention.
+example (u : B.data.MixedForm ⊤) :
+    Hodge.box g h ⊤ u = Hodge.anti B.data ⊤ (Hodge.antiDag g h ⊤ u) +
+      Hodge.antiDag g h ⊤ (Hodge.anti B.data ⊤ u) :=
+  (Hodge.formula_176 g h u).1
+
+-- The formal adjoint has a positive sign in the integrated pairing.
+example [MeasurableSpace X] [BorelSpace X] (u v : B.data.MixedForm ⊤) (hu : Hodge.Compact u) :
+    Hodge.l2 g h (Hodge.antiDag g h ⊤ u) v = Hodge.l2 g h u (Hodge.anti B.data ⊤ v) :=
+  Hodge.anti_formal g h u v (Or.inl hu)
+
+-- Every form splits, in every bidegree and for every pair of metrics.
+example (q : ℕ) (u : B.data.Form ⊤ p q) :
+    ∃ v : Hodge.harmonic g h p q, ∃ a w,
+      u = v.val + Hodge.previous B.data p q a + Hodge.dagger g h p q w :=
+  Hodge.decompose g h p q u
+
+-- In the local formula the covectors of type (0,1) multiply on the left.
+open ANNS.ChapterIII.Bidegree TensorProduct in
+example {F : Type} [AddCommGroup F] [Module ℂ F] (D : Fin n → Module.End ℂ F) (a : F) (v : Alg n) :
+    derive .anti D (a ⊗ₜ[ℂ] v) = ∑ i, D i a ⊗ₜ[ℂ] (basisGen .anti i * v) :=
+  derive_simple .anti D a v
+
+-- The coefficient derivative of type (0,1) is half of the sum with plus i.
+open ANNS.ChapterIII.Bidegree in
+example {F : Type} [AddCommGroup F] [Module ℂ F]
+    (R : ANNS.ChapterIII.ComplexTangent.H n → Module.End ℂ F) (i : Fin n) (a : F) :
+    partialOp R .anti i a = (1/2 : ℂ) • (R (ANNS.ChapterIII.OneOne.e i) a + Complex.I • R (Complex.I • ANNS.ChapterIII.OneOne.e i) a) :=
+  partialOp_apply R .anti i a
+
+-- Line bundle coefficients in top holomorphic degree are unconditional.
+example {ι : Type*} (L : LineCocycle E X ι) (q : ℕ) :
+    Dolbeault.Dol (HolBundle.Presentation.Dual.bundle (bundle E X e L).data).data n q ≃ₗ[ℂ]
+      moduleCohomology (L.homLine (canonicalLine E X)).moduleSheaf q :=
+  formDolbeaultEquiv E X e (homCanonicalFormCoefficients E X e L) q
+
+-- No coefficient isomorphism is supplied for scalar forms of type (n,q).
+example (h : (HolBundle.Line.trivial (coordinateAtlas E X e)).data.Metric) (q : ℕ)
+    (u : moduleCohomology (canonicalLine E X).moduleSheaf q) :
+    ∃! v, formHarmonicEquiv E X e g h (canonicalFormCoefficients E X e) q v = u :=
+  existsUnique_formHarmonic E X e g h _ q u
+
+-- On a compact connected curve the classes of type (1,1) form a line.
+example (B : Type) [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+    [T2Space B] [CompactSpace B] [ConnectedSpace B] (c : ℂ ≃L[ℂ] (Fin 1 → ℂ)) :
+    finrank ℂ (Dolbeault.Dol (HolBundle.Line.trivial (coordinateAtlas ℂ B c)).data 1 1) = 1 := by
+  let K := canonicalLine ℂ B
+  have ht : (K.homLine K).IsTrivial := LineCocycle.isTrivial_homLine_iff.mpr ⟨LineCocycle.Iso.refl K⟩
+  rw [(canonicalDolbeaultEquiv ℂ B c 1).finrank_eq, ← K.finrank_hom_canonicalLine]
+  exact ht.finrank_eq_one
+
+end FormDolbeaultTests
+
+section DeRhamPeriodTests
+
+open Function MeasureTheory IsManifold Singular
+
+private def lineForm : RealOneForm ℝ ℝ := fun _ ↦ ContinuousLinearMap.id ℝ ℝ
+
+-- The identity curve and the form dt give plus one. This fixes the sign
+-- and the factor of the integral over one edge.
+example : (curveSimplex (E := ℝ) (M := ℝ) (f := id) contMDiff_id).integral
+    lineForm.toRoughForm = 1 := by
+  refine (integral_curveSimplex (E := ℝ) (M := ℝ) (f := id) contMDiff_id lineForm).trans ?_
+  have h (t : ℝ) : lineForm.coeff id t 1 = 1 := by
+    change mfderiv 𝓘(ℝ) 𝓘(ℝ) (id : ℝ → ℝ) t (1 : ℝ) = 1
+    rw [mfderiv_id]
+    rfl
+  simp only [h]
+  simp
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ,E) ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+-- Every additive function on integral homology is given by a closed form.
+example (k : ℕ) (L : IntegralHomology M k →+ ℝ) :
+    ∃ φ : closedForms 𝓘(ℝ,E) M k,
+      deRhamPeriodEquiv E M k (deRhamCohomology.mk 𝓘(ℝ,E) k φ) = L := by
+  obtain ⟨a,ha⟩ := (deRhamPeriodEquiv E M k).surjective L
+  obtain ⟨φ,rfl⟩ := deRhamCohomology.mk_surjective 𝓘(ℝ,E) k a
+  exact ⟨φ,ha⟩
+
+-- A closed form with zero periods is exact, in every positive degree.
+example (k : ℕ) (φ : closedForms 𝓘(ℝ,E) M (k + 1))
+    (h : ∀ c, deRhamPeriodEquiv E M (k + 1) (deRhamCohomology.mk 𝓘(ℝ,E) (k + 1) φ) c = 0) :
+    ∃ η : SmoothForm 𝓘(ℝ,E) M ℝ k, mextDerivₗ 𝓘(ℝ,E) k η = φ.val := by
+  have hz : deRhamCohomology.mk 𝓘(ℝ,E) (k + 1) φ = 0 :=
+    (deRhamPeriodEquiv E M (k + 1)).injective ((AddMonoidHom.ext h).trans (map_zero _).symm)
+  exact (deRhamCohomology.mk_eq_zero_iff 𝓘(ℝ,E) (k + 1) φ).mp hz
+
+-- In degree one the general map is the earlier one after identifying the forms.
+example [PathConnectedSpace M] (α : closedOneForms E M) :
+    deRhamPeriodEquiv E M 1 (deRhamCohomology.mk 𝓘(ℝ,E) 1 (closedOneFormEquiv E M α)) =
+      firstDeRhamEquiv E M (Submodule.Quotient.mk α) := by
+  rw [← firstDeRhamFormEquiv_mk]
+  exact deRhamPeriodEquiv_one _
+
+end DeRhamPeriodTests
+
+section HolomorphicFormTests
+
+open CategoryTheory TopologicalSpace IsManifold HolomorphicForm
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] {U : Opens X}
+
+-- The three comparisons keep values. In top degree the value is taken on the basis.
+example (g : HolomorphicFunction E U) (y : U) (v : Fin 0 → E) :
+    (zeroSectionsEquiv U g).val y v = g y := rfl
+
+example (s : HolomorphicDeRham.sections E U) (y : U) (v : Fin 1 → E) :
+    (oneSectionsEquiv U s).val y v = s.val y (v 0) := rfl
+
+example [FiniteDimensional ℂ E] {n : ℕ} (e : Basis (Fin n) ℂ E)
+    (s : HolomorphicForm.sections E n U) (y : U) :
+    (topSectionsEquiv e U s).val y = s.val y e := rfl
+
+-- The terms of the holomorphic de Rham sequence on a surface are forms of degree one and two.
+example [FiniteDimensional ℂ E] (e : Basis (Fin 2) ℂ E) :
+    Nonempty (HolomorphicDeRham.cotangent E X ≅ HolomorphicForm.moduleSheaf E X 1) ∧
+      Nonempty (HolomorphicForm.moduleSheaf E X 2 ≅ (canonicalLine E X).moduleSheaf) :=
+  ⟨⟨oneIso E X⟩,⟨topIso X e⟩⟩
+
+-- The coordinate differential of that sequence is the exterior derivative
+-- evaluated on the basis, with the same sign.
+example (e : Basis (Fin 2) ℂ E) {α : E → E →L[ℂ] ℂ} {x : E} (h : DifferentiableAt ℂ α x) :
+    HolomorphicDeRham.exterior e α x = extDeriv (fun y ↦ covectorEquiv E (α y)) x e := by
+  have hd : DifferentiableAt ℂ (fun y ↦ covectorEquiv E (α y)) x :=
+    (covectorEquiv E).differentiableAt.comp x h
+  have he (a b : E) : fderiv ℂ (fun y ↦ α y a) x b = fderiv ℂ α x b a := by
+    rw [fderiv_clm_apply h (differentiableAt_const a)]
+    simp
+  rw [extDeriv_apply hd,Fin.sum_univ_two]
+  simp only [Fin.val_zero,Fin.val_one,pow_zero,pow_one,one_smul,neg_smul,← sub_eq_add_neg]
+  exact (congrArg₂ (· - ·) (he (e 1) (e 0)) (he (e 0) (e 1))).symm
+
+end HolomorphicFormTests
+
+section ScalarDolbeaultTests
+
+open CategoryTheory TopologicalSpace IsManifold exteriorPower
+open ANNS.ChapterIII.ComplexGeometry HolBundle.Presentation ANNSComparison
+
+variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
+
+-- A product of two covectors has the usual determinant, with coefficient one.
+example (f : Fin 2 → Dual ℂ (Fin n → ℂ)) (v : Fin 2 → E) :
+    formModelEquiv E e 2 (ιMulti ℂ 2 f) v =
+      f 0 (e (v 0)) * f 1 (e (v 1)) - f 1 (e (v 0)) * f 0 (e (v 1)) := by
+  rw [formModelEquiv_ιMulti,Matrix.det_fin_two]
+  rfl
+
+variable [FiniteDimensional ℂ E]
+  (X : Type) [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+  [T2Space X] [CompactSpace X] (p q : ℕ)
+
+-- The sheaf isomorphism has the prescribed values on tangent vectors.
+open Opposite in
+example (U : Opens X) (s : HolomorphicForm.sections E p U) (y : U) (v : Fin p → E) :
+    pairingDual ℂ (Fin n → ℂ) p ((Tangent.forms (pure E X e) p).data.predicate.ev
+      ((omegaIso E X e p).inv.val.app (op U) s) y) (ιMulti ℂ p (e ∘ v)) = s.val y v :=
+  (formModelEquiv_apply e _ v).symm.trans (DFunLike.congr_fun (omegaIso_inv_app E X e p U s y) v)
+
+-- No coefficient isomorphism is supplied, for any p and q.
+example : Nonempty (Dolbeault.Dol (HolBundle.Line.trivial (coordinateAtlas E X e)).data p q ≃ₗ[ℂ]
+    moduleCohomology (HolomorphicForm.moduleSheaf E X p) q) :=
+  ⟨scalarDolbeaultEquiv E X e p q⟩
+
+-- The cohomology of holomorphic forms vanishes in excess degree on either side.
+example (h : finrank ℂ E < p ∨ finrank ℂ E < q) :
+    Subsingleton (moduleCohomology (HolomorphicForm.moduleSheaf E X p) q) :=
+  subsingleton_holomorphicForm_cohomology E X h
+
+-- Doubling the basis vector doubles the evaluation, so the determinant is that
+-- of the new basis in the old one.
+example (b b' : Basis (Fin 1) ℂ E) (h : b' 0 = (2 : ℂ) • b 0) (α : E [⋀^Fin 1]→L[ℂ] ℂ) :
+    HolomorphicForm.topEquiv b' α = 2 * HolomorphicForm.topEquiv b α := by
+  rw [HolomorphicForm.topEquiv_change b b',Basis.det_apply,Matrix.det_fin_one,
+    Basis.toMatrix_apply,h]
+  simp
+
+-- Every class has one harmonic representative for each pair of metrics.
+example (g : Fundamental.Metric (pure E X e))
+    (h : (HolBundle.Line.trivial (coordinateAtlas E X e)).data.Metric)
+    (u : moduleCohomology (HolomorphicForm.moduleSheaf E X p) q) :
+    ∃! v : Hodge.harmonic g h p q,
+      scalarDolbeaultEquiv E X e p q (Hodge.harmonicToClass g h p q v) = u :=
+  existsUnique_scalarHarmonic E X e p q g h u
+
+end ScalarDolbeaultTests
+
 end ComplexGeometry.Tests
