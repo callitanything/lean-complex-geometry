@@ -100,42 +100,25 @@ variable {E M : Type} {ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [TopologicalSpace M] [T2Space M] [ChartedSpace E M]
   [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M] (hd : Module.finrank ℂ E = 2)
 
+/-- The integer-valued cup map for the specified compatible linear structures. -/
+private noncomputable def singularCupInt (X : Type) [TopologicalSpace X]
+    (l : Linear ℤ (ModuleCat.{0} ℤ))
+    (m : letI := l; MonoidalLinear ℤ (ModuleCat.{0} ℤ)) :=
+  letI := l
+  letI := m
+  fun (a b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ
+      integerCoefficients.{0} 2) ↦
+    (TopCat.of X).singularCup ℤ (ModuleCat.uliftTensorSelfIso ℤ).inv
+      (ModuleCat.uliftTensorSelfIso ℤ).hom 2 2 4 rfl a b
+
 /-- Changing the integer-linear structure preserves the cup map, including its dependent types. -/
 private theorem singularCup_int_heq (X : Type) [TopologicalSpace X]
     (l₁ l₂ : Linear ℤ (ModuleCat.{0} ℤ))
     (m₁ : letI := l₁; MonoidalLinear ℤ (ModuleCat.{0} ℤ))
     (m₂ : letI := l₂; MonoidalLinear ℤ (ModuleCat.{0} ℤ)) :
-    HEq
-      (letI := l₁
-       letI := m₁
-       fun (a b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ
-           integerCoefficients.{0} 2) ↦
-         (TopCat.of X).singularCup ℤ (ModuleCat.uliftTensorSelfIso ℤ).inv
-           (ModuleCat.uliftTensorSelfIso ℤ).hom 2 2 4 rfl a b)
-      (letI := l₂
-       letI := m₂
-       fun (a b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ
-           integerCoefficients.{0} 2) ↦
-         (TopCat.of X).singularCup ℤ (ModuleCat.uliftTensorSelfIso ℤ).inv
-           (ModuleCat.uliftTensorSelfIso ℤ).hom 2 2 4 rfl a b) := by
+    HEq (singularCupInt X l₁ m₁) (singularCupInt X l₂ m₂) := by
   cases Subsingleton.elim l₁ l₂
   rfl
-
-private theorem singularCup_int_eq (X : Type) [TopologicalSpace X] :
-    (letI : Linear ℤ (ModuleCat.{0} ℤ) := ModuleCat.instLinear
-     letI : MonoidalLinear ℤ (ModuleCat.{0} ℤ) := inferInstance
-     fun (a b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ
-         integerCoefficients.{0} 2) ↦
-       (TopCat.of X).singularCup ℤ (ModuleCat.uliftTensorSelfIso ℤ).inv
-         (ModuleCat.uliftTensorSelfIso ℤ).hom 2 2 4 rfl a b) =
-    (letI : Linear ℤ (ModuleCat.{0} ℤ) := Linear.preadditiveIntLinear
-     letI : MonoidalLinear ℤ (ModuleCat.{0} ℤ) := MonoidalPreadditive.monoidalLinearInt
-     fun (a b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ
-         integerCoefficients.{0} 2) ↦
-       (TopCat.of X).singularCup ℤ (ModuleCat.uliftTensorSelfIso ℤ).inv
-         (ModuleCat.uliftTensorSelfIso ℤ).hom 2 2 4 rfl a b) :=
-  eq_of_heq (singularCup_int_heq X ModuleCat.instLinear Linear.preadditiveIntLinear
-    (by infer_instance) (by exact MonoidalPreadditive.monoidalLinearInt))
 
 private theorem singularCup_int_compare (X : Type) [TopologicalSpace X]
     (a b : AtiyahSinger.singularCohomology ℤ X 2) :
@@ -143,9 +126,13 @@ private theorem singularCup_int_compare (X : Type) [TopologicalSpace X]
       (letI : Linear ℤ (ModuleCat.{0} ℤ) := Linear.preadditiveIntLinear
        letI : MonoidalLinear ℤ (ModuleCat.{0} ℤ) := MonoidalPreadditive.monoidalLinearInt
        (TopCat.of X).singularCup ℤ (ModuleCat.uliftTensorSelfIso ℤ).inv
-         (ModuleCat.uliftTensorSelfIso ℤ).hom 2 2 4 rfl a b) :=
-  (cohomology_cup_eq ℤ X 2 2 a b).trans
-    (congrFun (congrFun (singularCup_int_eq X) a) b)
+         (ModuleCat.uliftTensorSelfIso ℤ).hom 2 2 4 rfl a b) := by
+  have hcup : singularCupInt X ModuleCat.instLinear (by infer_instance) =
+      singularCupInt X Linear.preadditiveIntLinear MonoidalPreadditive.monoidalLinearInt :=
+    eq_of_heq (singularCup_int_heq X ModuleCat.instLinear Linear.preadditiveIntLinear
+      (by infer_instance) (by exact MonoidalPreadditive.monoidalLinearInt))
+  exact (cohomology_cup_eq ℤ X 2 2 a b).trans
+    (congrFun (congrFun hcup a) b)
 
 /-- Evaluating the cup product in the order of the two line classes gives their intersection number. -/
 theorem surface_cup_intersection (L : LineCocycle E M ι) (K : LineCocycle E M κ) :

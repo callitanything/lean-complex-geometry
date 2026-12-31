@@ -1,48 +1,41 @@
 # Contributing to Complex geometry in Lean
 
-You can contribute a proof, a missing hypothesis, a reference to an existing formalization or an example that makes a theorem easier to use.
+We especially welcome improvements to existing proofs. The [refactoring issue](https://github.com/callitanything/lean-complex-geometry/issues/22) covers both the core library and the optional Riemann–Roch package.
 
-## Choose a first contribution
+## Improve a proof
 
-Check the [main theorems](MainTheorems.md) for existing proofs and the [open issues](https://github.com/callitanything/lean-complex-geometry/issues) for related work. Development can be ahead of the public snapshot. Before starting a proof, comment on the relevant issue with the part you plan to tackle.
+Start with one declaration and a concrete problem.
 
-The library proves the [ten-class theorem for compact complex surfaces](MainTheorems.md#ten-classes-of-compact-complex-surfaces). A class VII surface with $b_2=0$ that contains a curve [is a Hopf surface](MainTheorems.md#hopf-surfaces). The [case without curves](https://github.com/callitanything/lean-complex-geometry/issues/18) remains open in Lean. To help improve existing proofs, see the [review of the surface classification API](https://github.com/callitanything/lean-complex-geometry/issues/22).
+- If two proofs repeat the same argument, extract a lemma and use it in both.
+- If a hypothesis seems unnecessary, try dropping it and check the callers.
+- If a proof is slow to check, narrow its imports or simplify the expensive step. Compare timings under the same conditions.
 
-Parent issues track larger goals. These two sub-issues show how to pick a task that fits in one pull request.
+Please keep existing names and statements stable where possible. For a larger refactor, agree on the scope in an issue first. Development can be ahead of the public version. Discuss changes to shared definitions or dependency versions before implementing them.
 
-- For a linear algebra problem, [compare the Dolbeault symbol in coordinates](https://github.com/callitanything/lean-complex-geometry/issues/15) with the exterior powers of the eigenspace of type $(0,1)$. Exactness in the coordinate model is available.
-- For a problem on the Riemann sphere, [compare the residue trace with integration](https://github.com/callitanything/lean-complex-geometry/issues/14). The issue specifies the cocycle convention and the sign to check.
+Reports are welcome too. Include the revision, declaration name and a small example or a precise reference that shows the problem. Small documentation fixes can go straight to a pull request.
 
-For a new theorem, give the mathematical statement, hypotheses, a precise reference and a proposed Lean statement or module. Mention any definitions that other proofs would need to share. A single useful lemma makes a good first pull request. Small documentation corrections can go straight to a pull request.
+## Propose a theorem or reuse a proof
 
-If you find a problem, include the declaration name, the revision and a minimal example or the source passage that shows the discrepancy.
+Check the [main theorems](MainTheorems.md) and [open issues](https://github.com/callitanything/lean-complex-geometry/issues). Before starting a new proof, discuss the statement, hypotheses, reference and proposed Lean declaration with the maintainer.
 
-## Reuse a proof from another Lean project
-
-We welcome contributions that reuse existing Lean proofs. Before starting a new proof, check the candidate libraries listed in the issue. If you find a relevant theorem, link to its declaration at a specific revision and explain how its hypotheses match the result we need.
-
-Before adding files to [vendor/](vendor/README.md), agree on the revision and the scope of the import in the issue. Check that the license permits reuse here and that the proof works with our pinned versions of Lean and Mathlib. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
-
-Prove in Lean that the definitions agree, or give the comparison maps and prove the properties needed to transfer the theorem. Record the source, revision, license, adaptations and reproduction steps in [vendor/README.md](vendor/README.md).
+If a proof already exists elsewhere, link to the declaration at a specific revision. Agree on the scope of the import, check the license and pinned versions, and prove the comparison between definitions in Lean. Record the source, revision, license, adaptations and reproduction steps in [vendor/README.md](vendor/README.md).
 
 ## Check a Lean change
 
-Use the versions in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Follow [Getting started](README.md#getting-started) for the first build. During development you can build a single module and its dependencies, for example:
+Follow [Getting started](README.md#getting-started) with the pinned [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) versions. During development you can build a single module and its dependencies.
 
 ```sh
 lake build +ComplexGeometry.Curve.LinearSeries.Interpolation
 ```
 
-- Put new proofs in the [directory for their mathematical subject](MIGRATION.md#explore-the-library) under [ComplexGeometry](ComplexGeometry) and add new public modules to [ComplexGeometry.lean](ComplexGeometry.lean). Keep imports local to the results you use.
-- State the hypotheses explicitly. A lemma with an extra assumption can be useful when its name and documentation make that dependence clear.
-- Give a use case in [Tests/Examples.lean](Tests/Examples.lean) and add a `#print axioms` entry for each new public theorem to [Tests/Axioms.lean](Tests/Axioms.lean).
+- Put core proofs in the [relevant subject directory](MIGRATION.md#explore-the-library). Add new public modules to [ComplexGeometry.lean](ComplexGeometry.lean).
+- For a new public theorem in the core library, give a use case in [Examples](Tests/Examples.lean) or [SurfaceExamples](Tests/SurfaceExamples.lean) and add a `#print axioms` entry to [Axioms](Tests/Axioms.lean). The optional package has its own [HRR tests](hrr/Tests/HRR.lean).
 - The checker permits only `propext`, `Classical.choice` and `Quot.sound` as axioms. It rejects proof placeholders, new axioms and `native_decide`, including the corresponding keywords in Lean comments.
-- Discuss changes to shared definitions or dependency versions before implementing them.
 
 ## Submit a pull request
 
-Explain what the change proves, how it fits the larger goal and what remains. Link the issue if there is one. Run `python3 -I check.py` for a Lean change and report the result. For changes to [the optional package](hrr/README.md), also run `python3 -I hrr/check.py`. If resource limits prevent a full run, list the checks you ran and what is still unverified.
+Describe the problem, what changed and any effects on existing users. Link the issue if there is one. Report the results of `python3 -I check.py` for Lean changes and also `python3 -I hrr/check.py` for the [optional package](hrr/README.md). If resources prevent a full run, list the checks you ran and what remains unverified.
 
-For documentation changes, check links and compare statements with the linked Lean declarations. The [Check workflow](.github/workflows/check.yml) skips pull requests and pushes to `main` that change only Markdown files or the root `CITATION.cff`. Changes to Lean code or build settings trigger the full check.
+For documentation, check links and compare statements with the Lean declarations. The [Check workflow](.github/workflows/check.yml) skips changes confined to Markdown and the root `CITATION.cff`.
 
-Original code and documentation in this project use the [Apache License 2.0](LICENSE). Preserve third-party notices and only submit material you have the right to contribute.
+Original code and documentation use the [Apache License 2.0](LICENSE). Preserve third-party notices and only submit material you have the right to contribute.
