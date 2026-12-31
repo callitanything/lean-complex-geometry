@@ -269,6 +269,14 @@ $$
 
 for every $k\geq 0$. The manifold need not be compact, connected or oriented. [`complexDeRhamPeriodEquiv`](ComplexGeometry/Manifold/OneForm/Cohomology/ComplexPeriods.lean) is the complex-linear version for forms with complex values. For a smooth map $f$, the period of $f^*a$ on $c$ is [the period of $a$ on $f_*c$](ComplexGeometry/Manifold/OneForm/Cohomology/DeRhamPullback.lean).
 
+Integration also respects products. If $\varphi$ and $\psi$ are closed forms on $M$ of any degrees, then [`deRhamHom_wedge`](ComplexGeometry/Topology/Cohomology/DeRhamCup/Comparison.lean) proves
+
+$$
+[\varphi\wedge\psi]=[\varphi]\cup[\psi]
+$$
+
+in singular cohomology, without a sign. [`complexDeRhamHom_wedge`](ComplexGeometry/Topology/Cohomology/DeRhamCup/Complex.lean) is the same statement for forms with complex values. The exterior product also defines [products of de Rham classes](ComplexGeometry/Topology/Cohomology/DeRhamCup/ClassProduct.lean), which commute with pullback by smooth maps.
+
 On a compact connected Riemann surface $C$, let $[C]$ be the [fundamental class](ComplexGeometry/Topology/Orientation/Curve/CurveFundamentalClass.lean). For every closed real two-form $\sigma$, its [period](ComplexGeometry/Curve/Orientation/Period.lean) on $[C]$ is the integral for the complex orientation:
 
 $$
