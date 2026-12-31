@@ -17,7 +17,7 @@ The [numerical tests](ComplexGeometry/Surface/Classification/Table/Numbers.lean)
 |---|---|---|
 | Rational | $-\infty$ | $b_1=0$ |
 | Class VII | $-\infty$ | $b_1=1$ |
-| Ruled over a curve of positive genus | $-\infty$ | $b_1>1$ |
+| Ruled over a curve of positive genus | $-\infty$ | $b_1\gt 1$ |
 | Enriques | $0$ | $b_1=0$, $d=2$ |
 | Bi-elliptic | $0$ | $b_1=2$ |
 | Kodaira | $0$ | $b_1=3$ (primary) or $b_1=1$ (secondary) |
@@ -36,7 +36,7 @@ The proof treats algebraic dimensions [zero](ComplexGeometry/Surface/AlgebraicDi
 
 Let $e(X)$ denote the topological Euler characteristic and $\chi(\mathcal F)$ the holomorphic Euler characteristic of a coherent sheaf. For a compact connected complex surface $X$, a [minimal model](ComplexGeometry/Surface/Classification/Table/EulerCharacteristic.lean) $X\to Y$ obtained by $r$ point contractions satisfies $e(X)=e(Y)+r$.
 
-- In [general type](ComplexGeometry/Surface/Fibration/Period/GeneralType.lean), $e(X)>r$, including when $X$ is nonminimal.
+- In [general type](ComplexGeometry/Surface/Fibration/Period/GeneralType.lean), $e(X)\gt r$, including when $X$ is nonminimal.
 - For a [relatively minimal elliptic fibration](ComplexGeometry/Surface/Classification/Table/EllipticEuler.lean) on $X$, $e(X)\ge 0$. It vanishes exactly when $\chi(\mathcal O_X)=0$, equivalently when every fibre has smooth support. Multiple fibres are allowed.
 - For $\kappa(X)\le 0$, [simultaneous vanishing](ComplexGeometry/Surface/Classification/Table/ZeroEuler.lean) of $e(X)$ and the rational first Chern class of $K_X$ characterizes complex tori, bi-elliptic surfaces, Kodaira surfaces and class VII surfaces with $b_2=0$.
 
@@ -56,7 +56,7 @@ Let $X$ be a compact connected complex surface. Its [algebraic dimension](Comple
 
 There is a proper holomorphic surjection $p:X\to B$ onto a compact connected Riemann surface, with connected fibres and regular fibres of genus one. The construction works on the original surface, without assuming minimality or the existence of a section. See [`isEllipticSurface_of_algebraicDimension_one`](ComplexGeometry/Surface/AlgebraicDimension/One/Fibration.lean) and Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter VI, Proposition 5.1.
 
-For every [minimal model](ComplexGeometry/Surface/AlgebraicDimension/One/Descent.lean) $\pi:X\to Y$, one has $a(Y)=1$. There is a unique relatively minimal elliptic fibration $q:Y\to B$ with $q\circ\pi=p$. If $\pi$ contracts $r$ curves in successive point blowdowns, then [$K_Y^2=0$ and $K_X^2=-r$](ComplexGeometry/Surface/AlgebraicDimension/One/CanonicalSquare.lean).
+For every [minimal model](ComplexGeometry/Surface/AlgebraicDimension/One/Descent.lean) $\pi:X\to Y$, one has $a(Y)=1$. There is a unique relatively minimal elliptic fibration $q:Y\to B$ with $q\circ\pi=p$. If $\pi$ contracts $r$ curves in successive point blowdowns, then the [canonical self-intersections](ComplexGeometry/Surface/AlgebraicDimension/One/CanonicalSquare.lean) satisfy $K_Y^2=0$ and $K_X^2=-r$.
 
 ### Classification of the minimal model
 
@@ -75,12 +75,12 @@ For a minimal $X$, see [`IsMinimalSurface.recognition_of_algebraicDimension_one`
 
 ## Growth of plurigenera on compact complex manifolds
 
-Write $P_m(X)=\dim_{\mathbb C}H^0(X,K_X^{\otimes m})$. For a compact connected complex manifold $X$ and any integer $k\geq 0$, [the bound $\kappa(X)\leq k$](ComplexGeometry/Manifold/Canonical/Growth/TaylorBound.lean) is equivalent to the existence of $C>0$ with $P_m(X)\leq C(m+1)^k$ for all $m\geq 0$. Ratios of sections of the same degree give [the inequality $\kappa(X)\leq a(X)$](ComplexGeometry/Manifold/Canonical/Growth/Comparison.lean).
+Write $P_m(X)=\dim_{\mathbb C}H^0(X,K_X^{\otimes m})$. For a compact connected complex manifold $X$ and any integer $k\geq 0$, the bound $\kappa(X)\leq k$ is [equivalent](ComplexGeometry/Manifold/Canonical/Growth/TaylorBound.lean) to the existence of $C\gt 0$ with $P_m(X)\leq C(m+1)^k$ for all $m\geq 0$. Ratios of sections of the same degree give [the inequality](ComplexGeometry/Manifold/Canonical/Growth/Comparison.lean) $\kappa(X)\leq a(X)$.
 
-For a compact connected complex surface and $k=1$ or $2$, $\kappa(X)=k$ holds exactly when there are constants $a,b>0$ such that
+For a compact connected complex surface and $k=1$ or $2$, $\kappa(X)=k$ holds exactly when there are constants $a,b\gt 0$ such that
 
 $$
-a\,m^k<P_m(X)<b\,m^k
+a m^k \lt P_m(X) \lt b m^k
 $$
 
 for **every sufficiently large** $m$. The linear and quadratic cases characterize [properly elliptic surfaces](ComplexGeometry/Surface/Classification/PolynomialGrowth.lean) and [surfaces of general type](ComplexGeometry/Surface/Classification/PositiveDimension.lean), respectively.
@@ -115,7 +115,7 @@ $$
 d=2g-2+\chi(\mathcal O_X)+\sum_i(1-1/m_i).
 $$
 
-Then $\kappa(X)=1$ exactly when $d>0$, and $\kappa(X)=0$ exactly when $K_X$ is torsion. Neither criterion assumes a sign for $\chi(\mathcal O_X)$.
+Then $\kappa(X)=1$ exactly when $d\gt 0$, and $\kappa(X)=0$ exactly when $K_X$ is torsion. Neither criterion assumes a sign for $\chi(\mathcal O_X)$.
 
 See [`ellipticDegree_eq_sum`](ComplexGeometry/Surface/Elliptic/KodairaDimension/Degree.lean) and the [two Kodaira dimension criteria](ComplexGeometry/Surface/Elliptic/KodairaDimension/KodairaCriteria.lean).
 
@@ -223,12 +223,12 @@ $$
 H^{0,q}_{\bar\partial}(X,E) \simeq H^q(X,\mathcal F)
 $$
 
-for every $q\geq 0$. These spaces are finite-dimensional and vanish for $q>n$.
+for every $q\geq 0$. These spaces are finite-dimensional and vanish for $q\gt n$.
 
 Choose Hermitian metrics on $X$ and $E$. Under this comparison every sheaf cohomology class has a [unique harmonic representative](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Harmonic.lean). The [operator](ComplexGeometry/Analysis/FrechetHodge/Dolbeault.lean) $D^+=\bar\partial+\bar\partial^*$ from even to odd smooth $(0,q)$-forms with values in $E$ has finite-dimensional kernel and cokernel. Its index satisfies
 
 $$
-\dim_{\mathbb C}\ker D^+ - \dim_{\mathbb C}\operatorname{coker} D^+
+\dim_{\mathbb C}\ker D^+ - \dim_{\mathbb C}\mathop{\mathrm{coker}}\nolimits D^+
 = \sum_{q=0}^n (-1)^q \dim_{\mathbb C} H^q(X,\mathcal F)
 = \chi(X,\mathcal F).
 $$
@@ -241,7 +241,7 @@ In the [optional package](hrr/README.md), import `ComplexGeometryHRR`. For the c
 
 $$
 \sum_{q=0}^{n}(-1)^q\dim_{\mathbb C}H^q(X,\mathcal F)
-=\int_X \operatorname{ch}(E)\operatorname{td}(T_X).
+=\int_X \mathrm{ch}(E)\cdot \mathrm{td}(T_X).
 $$
 
 The [characteristic number](hrr/ComplexGeometryHRR/SheafCharacteristicNumber.lean) integrates the degree $2n$ component in rational cohomology, with the real and imaginary coordinates paired in complex order. The theorem needs neither a chosen metric nor a Kähler hypothesis. [`hirzebruchRiemannRoch`](hrr/ComplexGeometryHRR/NumericalHRR.lean) uses `moduleEulerChar` on the left.
@@ -249,7 +249,7 @@ The [characteristic number](hrr/ComplexGeometryHRR/SheafCharacteristicNumber.lea
 For a compact complex surface, [`noether_formula`](hrr/ComplexGeometryHRR/NoetherFormula.lean) gives
 
 $$
-K_X^2+e(X)=12\,\chi(X,\mathcal O_X).
+K_X^2+e(X)=12\chi(X,\mathcal O_X).
 $$
 
 Here $K_X^2$ is the self-intersection of the canonical bundle and $e(X)$ is the topological Euler characteristic. For connected surfaces the [applications](hrr/ComplexGeometryHRR/SurfaceTorsionRows.lean) give $(e,b_2)=(24,22)$ for K3 surfaces and $(12,10)$ for Enriques surfaces.
@@ -262,7 +262,7 @@ $$
 H^q(X,L) \simeq H^\ell(X,\mathcal{H}om(L,K_X))^\vee.
 $$
 
-In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$. For $q>n$, $H^q(X,L)=0$.
+In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$. For $q\gt n$, $H^q(X,L)=0$.
 
 [`LineCocycle.serreCohomologyEquiv` and `topCohomologyEquiv`](ComplexGeometry/LineBundle/Cohomology/SerreDuality.lean) use a choice of linear coordinates on the model space. The same file gives the dimension formulas and vanishing without that choice in their statements. The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. Agreement with the residue pairing on curves is a separate question.
 
