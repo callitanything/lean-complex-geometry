@@ -15842,4 +15842,46 @@ example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 end HermitianMetricTests
 
+section HodgeTests
+
+open Module
+open scoped TauCeti.ComplexManifold
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M] [T2Space M]
+  {g : HermitianMetric E M} (hg : g.IsKahler)
+include hg
+
+-- The third Betti number of a compact Kähler manifold is `2 (h^{0,3} + h^{1,2})`.
+example : bettiNumber M 3 = ((2 * (hodgeNumber E M 0 3 + hodgeNumber E M 1 2) : ℕ) : ℕ∞) := by
+  rw [bettiNumber_eq_sum_hodgeNumber hg]
+  congr 1
+  change hodgeNumber E M 0 3 + (hodgeNumber E M 1 2 + (hodgeNumber E M 2 1 +
+    (hodgeNumber E M 3 0 + 0))) = _
+  rw [hodgeNumber_symm hg 2 1, hodgeNumber_symm hg 3 0]
+  ring
+
+-- An exact form of type `(1, 1)` is `∂∂̄f` for a function `f`.
+example {φ : SmoothForm 𝓘(ℝ,E) M ℂ 2}
+    (hφ : φ.IsOfType (SmoothAlmostComplexStructure.ofComplexManifold E M) 1 1)
+    (hx : φ ∈ complexExactForms E M 2) : ∃ f : SmoothForm 𝓘(ℝ,E) M ℂ 0,
+      φ = (SmoothAlmostComplexStructure.ofComplexManifold E M).del
+        ((SmoothAlmostComplexStructure.ofComplexManifold E M).delBar f) :=
+  HermitianMetric.del_delBar_of_exact hg hφ hx
+
+omit hg in
+-- A compact complex manifold whose first or third Betti number is one has no Kähler metric.
+example (h : finrank ℤ (IntegralHomology M 1) = 1 ∨ finrank ℤ (IntegralHomology M 3) = 1) :
+    ¬ ∃ g : HermitianMetric E M, g.IsKahler := by
+  rintro ⟨g, hg⟩
+  rcases h with h | h
+  · have := even_finrank_integralHomology hg (k := 1) (by decide)
+    rw [h] at this
+    exact absurd this (by decide)
+  · have := even_finrank_integralHomology hg (k := 3) (by decide)
+    rw [h] at this
+    exact absurd this (by decide)
+
+end HodgeTests
+
 end ComplexGeometry.Tests

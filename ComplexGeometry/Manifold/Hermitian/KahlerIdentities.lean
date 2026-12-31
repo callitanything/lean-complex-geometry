@@ -27,6 +27,18 @@ section Algebra
 
 variable {R : Type} [Ring R] [Algebra ℂ R] {a b a' b' l : R}
 
+/-- If `b` has square zero and `a'` is given by the commutator of `b` with `l`, then `b` and `a'`
+anticommute. -/
+theorem adjoint_anticomm (hb : b * b = 0) (h : l * b - b * l = (-Complex.I) • a') :
+    b * a' + a' * b = 0 := by
+  have ha : a' = Complex.I • (l * b - b * l) := by
+    rw [h, smul_smul]
+    simp
+  have hc : b * (l * b - b * l) + (l * b - b * l) * b = 0 := by
+    calc _ = l * (b * b) - b * b * l := by noncomm_ring
+      _ = 0 := by rw [hb, mul_zero, zero_mul, sub_zero]
+  rw [ha, mul_smul_comm, smul_mul_assoc, ← smul_add, hc, smul_zero]
+
 /-- The Laplacian of `a + b` is twice that of `b`, if `a` and `b` have square zero, their adjoints
 are given by the commutators with `l`, and the Laplacians of `a` and `b` agree. -/
 theorem laplacian_algebra (ha : a * a = 0) (hb : b * b = 0)
@@ -36,16 +48,12 @@ theorem laplacian_algebra (ha : a * a = 0) (hb : b * b = 0)
   have hb' : b' = (-Complex.I) • (l * a - a * l) := by
     rw [h₄, smul_smul]
     simp
-  have ha' : a' = Complex.I • (l * b - b * l) := by
-    rw [h₂, smul_smul]
-    simp
-  have hc {c : R} (hc : c * c = 0) : c * (l * c - c * l) + (l * c - c * l) * c = 0 := by
-    calc _ = l * (c * c) - c * c * l := by noncomm_ring
-      _ = 0 := by rw [hc, mul_zero, zero_mul, sub_zero]
+  have hc : a * (l * a - a * l) + (l * a - a * l) * a = 0 := by
+    calc _ = l * (a * a) - a * a * l := by noncomm_ring
+      _ = 0 := by rw [ha, mul_zero, zero_mul, sub_zero]
   have h₁ : a * b' + b' * a = 0 := by
-    rw [hb', mul_smul_comm, smul_mul_assoc, ← smul_add, hc ha, smul_zero]
-  have h₃ : b * a' + a' * b = 0 := by
-    rw [ha', mul_smul_comm, smul_mul_assoc, ← smul_add, hc hb, smul_zero]
+    rw [hb', mul_smul_comm, smul_mul_assoc, ← smul_add, hc, smul_zero]
+  have h₃ : b * a' + a' * b = 0 := adjoint_anticomm hb h₂
   calc _ = (a * a' + a' * a) + (b * b' + b' * b) + (a * b' + b' * a) + (b * a' + a' * b) := by
         noncomm_ring
     _ = _ := by rw [h₁, h₃, add_zero, add_zero, ← hz, two_smul]

@@ -5160,3 +5160,8 @@ public import ComplexGeometry.Manifold.Hermitian.TotalForm
 public import ComplexGeometry.Manifold.Hermitian.Operators
 public import ComplexGeometry.Manifold.Hermitian.Adjoint
 public import ComplexGeometry.Manifold.Hermitian.KahlerIdentities
+public import ComplexGeometry.Manifold.Hermitian.HarmonicForms
+public import ComplexGeometry.Manifold.Hermitian.HodgeDecomposition
+public import ComplexGeometry.Manifold.Hermitian.HodgeDolbeault
+public import ComplexGeometry.Manifold.Hermitian.HodgeNumbers
+public import ComplexGeometry.Manifold.Hermitian.DelDelBar

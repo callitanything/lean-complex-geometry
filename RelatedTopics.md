@@ -17,7 +17,6 @@ For every linked declaration we read the statement and its docstring in the sour
 | Leray spectral sequence | TauCeti, [`Leray/SpectralSequence.lean`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/CategoryTheory/Sites/SheafCohomology/Leray/SpectralSequence.lean) | Sheaves of abelian groups on sites |
 | Lefschetz hyperplane theorem in homotopy and homology | TauCeti, [`Lefschetz.lean`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Geometry/Manifold/Projectivization/Lefschetz.lean) | Closed subsets of complex projective space, by Morse theory |
 | $\mathrm{Pic}^0$ of a compact Kähler manifold is a complex torus | ANNS, [`proposition_2_138`](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/ChapterIII/PicardTorusTheorem.lean#L56) | Atlases of ANNS |
-| Odd Betti numbers of a compact Kähler manifold are even | ANNS, [`odd_betti_even`](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/ChapterIII/BettiHodgeDiamond.lean#L72) | Atlases of ANNS |
 | Uniformization of simply connected Riemann surfaces | ANNS, [`theorem_2_176`](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/ChapterIII/UniformKoebe.lean#L55) | Second countable Riemann surfaces with the atlas of ANNS |
 | Riemann mapping theorem | TauCeti, [`riemannMapping`](https://github.com/TauCetiProject/TauCeti/blob/20ae8a5501ee5723520886dcce0052971b6901a7/TauCeti/Analysis/Complex/Conformal/RiemannMapping/Existence.lean#L88) | Simply connected proper open subsets of $\mathbb C$. Existence only |
 | Riemann–Hurwitz formula for canonical divisors | TauCeti, [`RiemannHurwitz.lean`](https://github.com/TauCetiProject/TauCeti/blob/20ae8a5501ee5723520886dcce0052971b6901a7/TauCeti/Analysis/Complex/RiemannSurface/Differential/RiemannHurwitz.lean#L11) | Finite holomorphic maps of compact Riemann surfaces. The module description says that the comparison with $2g-2$ is not made in that file |
@@ -28,7 +27,7 @@ For every linked declaration we read the statement and its docstring in the sour
 | Resolution of singularities of reduced complex spaces | [`exists_surjective_resolution_of_isReduced`](https://github.com/resolutionorg/hironaka/blob/044d89c9455859446fc5e986667319f910e15f4b/Hironaka/Resolution/Analytic/Kol07Thm45/ResolutionAssembly.lean#L275) and ANNS, [`theorem_2_72_ordered`](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/ChapterIII/SyncOrderedResolutionTheorem.lean#L58) | Complex analytic spaces, in two different models |
 | Grauert's contraction and the criterion for exceptional sets | ANNS, [`contraction`](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/ChapterIII/GrauertContraction.lean#L49) and [`exceptional_iff`](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/ChapterIII/GrauertContraction.lean#L74) | Complex spaces as locally ringed spaces |
 
-Hodge theory on compact Kähler manifolds and the Kodaira vanishing and embedding theorems are planned here. The two rows on compact Kähler manifolds are consequences of Hodge theory and may be added here with that work. See the [open issues](https://github.com/callitanything/lean-complex-geometry/issues?q=is%3Aissue%20is%3Aopen%20label%3Aroadmap).
+The hard Lefschetz theorem, the Hodge index theorem for surfaces and the Kodaira vanishing and embedding theorems are planned here. The row on $\mathrm{Pic}^0$ of a compact Kähler manifold is a consequence of Hodge theory and may be added here later. See the [open issues](https://github.com/callitanything/lean-complex-geometry/issues?q=is%3Aissue%20is%3Aopen%20label%3Aroadmap).
 
 ## Algebraic counterparts, formalized elsewhere
 
@@ -52,7 +51,7 @@ These results concern schemes. This library works with complex manifolds and doe
 | Bott–Chern and Aeppli cohomology | |
 | Serre duality on singular or nonreduced complex spaces, including effective Cartier divisors | Duality for schemes over a field is in the table above |
 | Albanese map of a compact complex manifold | |
-| A compact complex surface with even first Betti number is Kähler | The converse direction is in the first table |
+| A compact complex surface with even first Betti number is Kähler | The converse, for compact Kähler manifolds of every dimension, is [proved in this library](MainTheorems.md#hodge-decomposition) |
 | Moishezon manifolds and algebraic reduction | The algebraic dimension of compact complex surfaces is used in this library |
 | Newlander–Nirenberg theorem for smooth or less regular almost complex structures | |
 | Period map and Torelli theorem for K3 surfaces | The K3 lattice is in the table above |

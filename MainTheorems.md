@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -326,6 +326,26 @@ $$
 $$
 
 For one-forms the first two identities read $\Lambda\bar\partial\varphi=-i\partial^*\varphi$ and $\Lambda\partial\varphi=i\bar\partial^*\varphi$. These are the identities for $\Lambda$ in part ii) and the equality of Laplacians in part iii) of Huybrechts, Proposition 3.1.12. Part i), the commutators of $L$ with the adjoints, and the commutation of $\Delta_d$ with the other operators are not stated for smooth forms. The operators and the identities do not use compactness, which is needed only for the inner product.
+
+### Hodge decomposition
+
+For a complex manifold $X$ let $H^{p,q}(X)\subseteq H^{p+q}_{\mathrm{dR}}(X,\mathbb C)$ be the space of classes that contain a closed form of type $(p,q)$. [This definition](ComplexGeometry/Manifold/Hermitian/HodgeDecomposition.lean) uses neither a metric nor coordinates, and complex conjugation exchanges $H^{p,q}(X)$ and $H^{q,p}(X)$. Suppose that $X$ is compact and Hausdorff and has a Kähler metric. Then [`hodge_decomposition`](ComplexGeometry/Manifold/Hermitian/HodgeDecomposition.lean) proves
+
+$$
+H^k_{\mathrm{dR}}(X,\mathbb C)=\bigoplus_{p+q=k}H^{p,q}(X).
+$$
+
+After a choice of complex linear coordinates on the model space, [`hodgePieceEquiv`](ComplexGeometry/Manifold/Hermitian/HodgeDolbeault.lean) is an isomorphism $H^{p,q}(X)\simeq H^q(X,\Omega_X^p)$. It sends the class of a closed form of type $(p,q)$ to the Dolbeault class of the same form, so it does not depend on the metric. Its dependence on the coordinates is not studied. For the [Hodge numbers](ComplexGeometry/Manifold/Hermitian/HodgeNumbers.lean) $h^{p,q}=\dim H^q(X,\Omega_X^p)$, the theorems `bettiNumber_eq_sum_hodgeNumber` and `hodgeNumber_symm` give
+
+$$
+b_k(X)=\sum_{p+q=k}h^{p,q},\qquad h^{p,q}=h^{q,p}.
+$$
+
+Hence the odd Betti numbers are even by `even_finrank_integralHomology`, and $b_1(X)=2\dim H^1(X,\mathcal O_X)$ by `firstBettiNumber_eq_twice_irregularity`.
+
+### The del-delbar lemma
+
+Let $\varphi$ be a smooth form of type $(p,q)$ with $p+q\ge2$ on a compact Hausdorff complex manifold that has a Kähler metric. If $d\varphi=0$ and $\varphi$ is $\partial$-exact or $\bar\partial$-exact, or if $\varphi$ is $d$-exact, then $\varphi=\partial\bar\partial u$ for a smooth form $u$ of degree $p+q-2$. The three cases are [`del_delBar_of_del_exact`, `del_delBar_of_delBar_exact` and `del_delBar_of_exact`](ComplexGeometry/Manifold/Hermitian/DelDelBar.lean). If $\varphi$ has type $(p,q)$ with $p,q\ge1$, then `exists_typed_potential` replaces $u$ by a form of type $(p-1,q-1)$.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 
