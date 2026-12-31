@@ -39,6 +39,12 @@ def covectorPack (n : ℕ) : Dual ℂ (H n) ≃ₗ[ℂ] H n :=
   (LinearMap.toContinuousLinearMap (𝕜 := ℂ) (E := H n) (F' := ℂ)).trans
     (HolBundle.Presentation.Dual.pack n).toLinearEquiv
 
+theorem covectorPack_apply {n : ℕ} (f : Dual ℂ (H n)) (i : Fin n) :
+    covectorPack n f i = f (Pi.single i 1) := by
+  have h := Dual.pack_apply (LinearMap.toContinuousLinearMap f) (Pi.single i 1)
+  rw [dotProduct_single,mul_one] at h
+  exact h
+
 /-- The constant comparison of coordinates and alternating forms. -/
 def formCoordinates : H (n.choose p) ≃ₗ[ℂ] (E [⋀^Fin p]→L[ℂ] ℂ) :=
   ((Exterior.pack n p).symm.trans ((covectorPack n).exteriorPower p).symm).trans (formModelEquiv E e p)

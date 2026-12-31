@@ -24,9 +24,8 @@ variable (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ
 variable {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (p q : ℕ)
 
 /-- Holomorphic forms supply the coefficients for scalar forms. The first map
-is given by values on tangent vectors. The values of `omegaTrivial`, and hence
-the smooth form of type `(p,0)` representing a given holomorphic form, are not
-computed here. -/
+is given by values on tangent vectors. The second sends `w` to `w ⊗ 1` by
+`omegaTrivial_inv_value`. -/
 def scalarFormCoefficients :
     FormCoefficients E M e (HolBundle.Line.trivial (coordinateAtlas E M e))
       (HolomorphicForm.moduleSheaf E M p) p :=

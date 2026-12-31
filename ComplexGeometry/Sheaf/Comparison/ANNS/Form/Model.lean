@@ -61,4 +61,19 @@ theorem formModelEquiv_ιMulti (f : Fin p → Dual ℂ (Fin n → ℂ)) (v : Fin
   rw [formModelEquiv_apply,pairingDual_ιMulti_ιMulti]
   rfl
 
+/-- A form of degree zero has its single coefficient as value. -/
+theorem formModelEquiv_zero (u : ⋀[ℂ]^0 (Dual ℂ (Fin n → ℂ))) (v : Fin 0 → E) :
+    formModelEquiv E e 0 u v = zeroEquiv ℂ _ u := by
+  let w := ιMulti ℂ 0 (fun i : Fin 0 ↦ (i.elim0 : Dual ℂ (Fin n → ℂ)))
+  have hw : zeroEquiv ℂ _ w = 1 := zeroEquiv_ιMulti _
+  have hu : u = zeroEquiv ℂ _ u • w := by
+    apply (zeroEquiv ℂ _).injective
+    rw [map_smul,hw,smul_eq_mul,mul_one]
+  have h1 : formModelEquiv E e 0 w v = 1 := by
+    rw [formModelEquiv_ιMulti]
+    exact Matrix.det_fin_zero
+  conv_lhs => rw [hu,map_smul]
+  change zeroEquiv ℂ _ u * formModelEquiv E e 0 w v = _
+  rw [h1,mul_one]
+
 end ComplexGeometry.ANNSComparison
