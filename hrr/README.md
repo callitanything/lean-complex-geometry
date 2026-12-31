@@ -37,6 +37,21 @@ The [characteristic number](ComplexGeometryHRR/SheafCharacteristicNumber.lean) u
 - The [complex orientation](ComplexGeometryHRR/HolomorphicOrientation.lean) uses [consecutive real and imaginary parts](ComplexGeometryHRR/InterleavedBasis.lean). In dimension two the [comparison with the core](ComplexGeometryHRR/SurfaceOrientationComparison.lean) identifies the fundamental classes and the integral of two first Chern classes with the surface intersection number. On a compact connected curve, [`integral_line_degree`](ComplexGeometryHRR/CurveConvention.lean) shows that the integral of the first Chern class is the degree. It uses the negative of TauCeti's homological orientation, whose fundamental class is [`curveFundamentalClass`](../ComplexGeometry/Topology/Orientation/Curve/CurveFundamentalClass.lean).
 - On a complex line the Thom class evaluates to $+1$ on the [positive triangle](vendor/AtiyahSinger/Topology/ComplexOrientationClass.lean) with vertices $-1-i,1,i$. For a line cocycle `L`, [`index_chern_euler` and `index_chern_lift`](ComplexGeometryHRR/LineConvention.lean) compare conventions. The index library's first Chern class is `-L.eulerClass` and, under the stated topological hypotheses, `L.firstChernLift`.
 
+### Threefolds
+
+On a compact complex threefold [`threefold_riemannRoch_sheaf`](ComplexGeometryHRR/ThreefoldRiemannRoch.lean) expresses the Euler characteristic of a locally free sheaf by Chern numbers. There are separate formulas for the [structure sheaf](ComplexGeometryHRR/ChernNumber.lean), a [line bundle](ComplexGeometryHRR/ThreefoldLine.lean) and the [twisted tangent sheaf](ComplexGeometryHRR/ThreefoldTangent.lean). Supply linear coordinates `e : E ≃L[ℂ] (Fin 3 → ℂ)` on the model space. The [guide](../MainTheorems.md#hirzebruchriemannroch-and-noethers-formula) states the formulas and what is known about the choice of `e`.
+
+~~~lean
+import ComplexGeometryHRR
+
+#check IndexInterop.structureEulerChar_threefold
+#check IndexInterop.threefold_riemannRoch_sheaf
+#check IndexInterop.threefold_riemannRoch_line
+#check IndexInterop.threefold_riemannRoch_twistedTangent
+~~~
+
+Products are taken in the ring `SingularEvenCohomology ℚ X`, and `evenIntegral E X e` integrates the component of top degree.
+
 ### The index theorem alone
 
 ~~~lean

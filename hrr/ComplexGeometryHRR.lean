@@ -5,6 +5,9 @@ public import ComplexGeometryHRR.NoetherFormula
 public import ComplexGeometryHRR.SurfaceTorsionRows
 public import ComplexGeometryHRR.LineConvention
 public import ComplexGeometryHRR.SurfaceOrientationComparison
+public import ComplexGeometryHRR.ThreefoldRiemannRoch
+public import ComplexGeometryHRR.ThreefoldLine
+public import ComplexGeometryHRR.ThreefoldTangent
 
 /-!
 # Numerical Riemann–Roch for compact complex manifolds
@@ -16,4 +19,8 @@ public import ComplexGeometryHRR.SurfaceOrientationComparison
   self-intersection and the topological Euler characteristic.
 * `ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour` and
   `ComplexGeometry.IsEnriquesSurface.eulerChar_eq_twelve` give two applications.
+* On threefolds `IndexInterop.threefold_riemannRoch_structure`, `threefold_riemannRoch_sheaf`,
+  `threefold_riemannRoch_line` and `threefold_riemannRoch_twistedTangent`, in the same namespace,
+  give formulas in Chern numbers for the structure sheaf, a locally free sheaf, a line bundle and
+  the twisted tangent sheaf.
 -/

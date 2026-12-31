@@ -4913,6 +4913,7 @@ public import ComplexGeometry.Sheaf.HolomorphicDeRham.Global
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Coordinates
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Expansion
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.TangentSheaf
 public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCoherent
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Coherence
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.TrivialCanonical
@@ -5052,6 +5053,7 @@ public import ComplexGeometry.Sheaf.Module.Tensor.Ringed
 public import ComplexGeometry.Sheaf.Module.Tensor.Basic
 public import ComplexGeometry.Sheaf.Module.Tensor.Maps
 public import ComplexGeometry.Sheaf.Module.Tensor.Frame
+public import ComplexGeometry.Sheaf.Module.Tensor.LocalFrames
 public import ComplexGeometry.Sheaf.HolomorphicForm.Coefficients
 public import ComplexGeometry.Sheaf.Comparison.ANNS.TensorBaseChange
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle

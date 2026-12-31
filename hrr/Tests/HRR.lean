@@ -23,6 +23,72 @@ example :
   rw [LineCocycle.holomorphicEulerChar_curve, RiemannSphere.degree_hyperplane, hg]
   norm_num
 
+/-! The formula for threefolds in cases with a separate answer: rank zero, a sheaf of rank one
+with first Chern class zero, topologically trivial line bundles, and the numbers of projective
+three-space. -/
+
+section Threefold
+
+open ComplexGeometry ComplexGeometry.ANNSComparison IndexInterop
+open scoped ContDiff Manifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X]
+  (e : E ≃L[ℂ] (Fin 3 → ℂ)) (N : SheafOfModules.{0} (holomorphicStructureSheaf E X))
+
+example (hf : HolomorphicModule.HasLocalFrames N 0) : moduleEulerChar N = 0 := by
+  have hc (k : ℕ) (hk : 0 < k) : sheafChern E X e N hf k = 0 := bundleChern_eq_zero _ hk
+  have h := threefold_riemannRoch_sheaf E X N hf e
+  rw [hc 1 (by norm_num), hc 2 (by norm_num), hc 3 (by norm_num)] at h
+  have h0 : 24 * (moduleEulerChar N : ℚ) = 0 := by
+    refine h.trans ((congrArg (evenIntegral E X e) ?_).trans (map_zero _))
+    push_cast
+    ring
+  exact_mod_cast (mul_eq_zero.mp h0).resolve_left (by norm_num)
+
+example (hf : HolomorphicModule.HasLocalFrames N 1) (hc : sheafChern E X e N hf 1 = 0) :
+    moduleEulerChar N = structureEulerChar E X := by
+  have h := threefold_riemannRoch_rankOne E X N hf e _ (framedBundleIso E X e N hf)
+  change bundleChern _ 1 = 0 at hc
+  rw [hc] at h
+  have h1 : 24 * (moduleEulerChar N : ℚ) = 24 * (structureEulerChar E X : ℚ) := by
+    refine h.trans ((congrArg (evenIntegral E X e) ?_).trans
+      (threefold_riemannRoch_structure E X e).symm)
+    ring
+  exact_mod_cast mul_left_cancel₀ (by norm_num : (24 : ℚ) ≠ 0) h1
+
+-- A topologically trivial line bundle has the Euler characteristic of the structure sheaf.
+example [ConnectedSpace X] {ι : Type*} (L : LineCocycle E X ι) (hL : L.IsContinuouslyTrivial) :
+    L.holomorphicEulerChar = structureEulerChar E X := by
+  have h := threefold_riemannRoch_line E X L e
+  rw [lineChern_eq_zero E X L hL] at h
+  have h1 : 24 * (L.holomorphicEulerChar : ℚ) = 24 * (structureEulerChar E X : ℚ) := by
+    refine h.trans ((congrArg (evenIntegral E X e) ?_).trans
+      (threefold_riemannRoch_structure E X e).symm)
+    ring
+  exact_mod_cast mul_left_cancel₀ (by norm_num : (24 : ℚ) ≠ 0) h1
+
+-- The coefficients of the two twisted formulas on projective three-space, where `t₁ = 4h`,
+-- `t₂ = 6h²`, `t₃ = 4h³` and `ℓ = kh`: the binomial count of polynomials, and the Euler
+-- sequence, which gives `χ(T(k)) = 4 χ(O(k + 1)) - χ(O(k))`. Only the numbers are compared.
+example (k : ℚ) : 4 * k ^ 3 + 6 * 4 * k ^ 2 + 2 * (4 ^ 2 + 6) * k + 4 * 6 =
+    4 * ((k + 1) * (k + 2) * (k + 3)) := by ring
+example (k : ℚ) : 12 * k ^ 3 + 30 * 4 * k ^ 2 + (30 * 4 ^ 2 - 18 * 6) * k + 12 * 4 ^ 3 -
+    19 * (4 * 6) + 12 * 4 =
+      4 * (4 * ((k + 2) * (k + 3) * (k + 4)) - (k + 1) * (k + 2) * (k + 3)) := by ring
+
+-- For a topologically trivial line bundle the terms with `ℓ` vanish, and the Chern numbers of the
+-- tangent bundle remain.
+example [ConnectedSpace X] {ι : Type*} (L : LineCocycle E X ι) (hL : L.IsContinuouslyTrivial) :
+    24 * (moduleEulerChar (moduleTensor (tangentSheaf E X) L.moduleSheaf) : ℚ) =
+      evenIntegral E X e (12 * tangentChern E X e 1 ^ 3 -
+        19 * (tangentChern E X e 1 * tangentChern E X e 2) + 12 * tangentChern E X e 3) := by
+  rw [threefold_riemannRoch_twistedTangent, lineChern_eq_zero E X L hL]
+  refine congrArg (evenIntegral E X e) ?_
+  ring
+
+end Threefold
+
 /-!
 # Trust boundary of the compiled library
 
@@ -373,8 +439,6 @@ run_cmd do
 #print axioms IndexInterop.fixedDisplay_tangent_change
 #print axioms IndexInterop.supported_homeomorph_trans
 #print axioms IndexInterop.supported_transport_triangle
-#print axioms IndexInterop.newton_polynomial_two
-#print axioms IndexInterop.newton_two_cohomology
 #print axioms ComplexGeometry.noether_formula
 #print axioms IndexInterop.exterior_action
 #print axioms IndexInterop.dolbeault_exterior_action
@@ -586,3 +650,31 @@ run_cmd do
 #print axioms IndexInterop.product_line_coefficient_one
 #print axioms IndexInterop.twisted_boundary
 #print axioms IndexInterop.unit_character_cup_todd
+#print axioms IndexInterop.todd_polynomial_three
+#print axioms IndexInterop.twentyFour_mul_todd_three
+#print axioms IndexInterop.structureEulerChar_eq_evenIntegral
+#print axioms IndexInterop.threefold_riemannRoch_structure
+#print axioms IndexInterop.psum_three
+#print axioms IndexInterop.two_mul_evenCharacter_two
+#print axioms IndexInterop.six_mul_evenCharacter_three
+#print axioms IndexInterop.evenChern_eq_zero
+#print axioms IndexInterop.euler_eq_evenIntegral
+#print axioms IndexInterop.threefold_riemannRoch
+#print axioms IndexInterop.threefold_riemannRoch_rankOne
+#print axioms IndexInterop.threefold_riemannRoch_sheaf
+#print axioms IndexInterop.bundleChern_eq
+#print axioms IndexInterop.bundleChern_eq_of_sheafIso
+#print axioms IndexInterop.sheafChern_eq_bundleChern
+#print axioms IndexInterop.lineFiberMap_eq
+#print axioms IndexInterop.bundleChern_one_eq_indexChern
+#print axioms IndexInterop.lineChern_eq_firstChernLift
+#print axioms IndexInterop.threefold_riemannRoch_line
+#print axioms IndexInterop.structureEulerChar_threefold
+#print axioms IndexInterop.isSection_tensor
+#print axioms IndexInterop.coefficient_class_tensor
+#print axioms IndexInterop.classCharacter_mul
+#print axioms IndexInterop.tangentSheafIso
+#print axioms IndexInterop.twistedTangentIso
+#print axioms IndexInterop.threefold_riemannRoch_twistedTangent
+#print axioms IndexInterop.lineChern_eq_zero
+#print axioms IndexInterop.sheafChern_one_line

@@ -16737,3 +16737,7 @@ run_cmd do
 #print axioms ComplexGeometry.deRhamPeriod_curveFundamentalClass
 #print axioms ComplexGeometry.deRhamPeriod_curveFundamentalClass_pos
 #print axioms ComplexGeometry.Singular.chartBoundary_curveFundamentalClass
+#print axioms ComplexGeometry.tangentSheaf
+#print axioms ComplexGeometry.hasLocalFrames_tangentSheaf
+#print axioms ComplexGeometry.HolomorphicModule.isFreeTuple_sectionTensor
+#print axioms ComplexGeometry.HolomorphicModule.HasLocalFrames.moduleTensor

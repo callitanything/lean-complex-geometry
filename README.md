@@ -2,12 +2,12 @@
 
 This Lean 4 library formalizes the classification of compact complex surfaces and theorems on complex manifolds of arbitrary dimension. It builds on Mathlib.
 
-[Theorem statements and proofs](MainTheorems.md) · [Conventions](Conventions.md) · [Getting started](#getting-started) · [Using the library](#using-the-library) · [Contributing](CONTRIBUTING.md)
+[Theorem statements and proofs](MainTheorems.md) · [Conventions](Conventions.md) · [Related topics](RelatedTopics.md) · [Getting started](#getting-started) · [Using the library](#using-the-library) · [Contributing](CONTRIBUTING.md)
 
 ## Selected results
 
 - **[Enriques–Kodaira classification](MainTheorems.md#ten-classes-of-compact-complex-surfaces).** Every compact connected complex surface has a minimal model. All its minimal models belong to the same class. Numerical invariants of the original surface distinguish the ten classes.
-- **[Hirzebruch–Riemann–Roch](MainTheorems.md#hirzebruchriemannroch-and-noethers-formula).** For a holomorphic vector bundle $E$ of fixed finite rank on a compact complex manifold $X$ of any dimension, $\chi(X,E)=\int_X \mathrm{ch}(E)\cdot \mathrm{td}(T_X)$. This requires no Kähler hypothesis. On surfaces it gives Noether’s formula.
+- **[Hirzebruch–Riemann–Roch](MainTheorems.md#hirzebruchriemannroch-and-noethers-formula).** For a holomorphic vector bundle $E$ of fixed finite rank on a compact complex manifold $X$ of any dimension, $\chi(X,E)=\int_X \mathrm{ch}(E)\cdot \mathrm{td}(T_X)$. This requires no Kähler hypothesis. On surfaces it gives Noether’s formula, and on threefolds explicit formulas in Chern numbers.
 - **[Kodaira’s classification of elliptic fibers](MainTheorems.md#kodaira-fiber-types).** Every fiber of a relatively minimal compact elliptic surface has a unique Kodaira type. The classification gives the multiplicity of each component, even for fibrations without a section.
 - **[Dolbeault’s theorem and harmonic representatives](MainTheorems.md#harmonic-representatives-and-the-dolbeault-index).** On a compact complex manifold $X$, $(p,q)$-forms with values in a holomorphic bundle $E$ of fixed finite rank compute the cohomology $H^q(X,\Omega_X^p\otimes E)$, and scalar $(p,q)$-forms compute $H^q(X,\Omega_X^p)$. Hermitian metrics give each class a unique harmonic representative.
 - **[De Rham’s theorem with integral periods](MainTheorems.md#de-rham-cohomology-and-periods).** On a Hausdorff, σ-compact smooth manifold, integration identifies de Rham cohomology in every degree with the additive functions on integral singular homology, for real and complex values.
@@ -26,7 +26,7 @@ The [open roadmap issues](https://github.com/callitanything/lean-complex-geometr
 - **[Serre duality through cup products](https://github.com/callitanything/lean-complex-geometry/issues/10).** The [perfect pairing given by integration](MainTheorems.md#serre-duality-on-compact-complex-manifolds) is the cup product followed by evaluation and a trace. On compact connected curves the trace is a known multiple of the residue trace. The dependence of the trace on the chosen coordinates in higher dimension is not proved. Duality on effective Cartier divisors is not planned at present.
 - **[Dolbeault and de Rham cohomology](https://github.com/callitanything/lean-complex-geometry/issues/9).** On compact manifolds the [comparison for $(p,q)$-forms with values in a holomorphic bundle](MainTheorems.md#harmonic-representatives-and-the-dolbeault-index) is available, and so is the [de Rham comparison](MainTheorems.md#de-rham-cohomology-and-periods) for smooth manifolds. The Dolbeault comparison on noncompact complex manifolds is not planned at present.
 - **[Singular analytic spaces](https://github.com/callitanything/lean-complex-geometry/issues/16).** The extension of the proper mapping theorems to singular spaces is not planned at present. Prove [cohomology and base change](https://github.com/callitanything/lean-complex-geometry/issues/17) over smooth curves for flat coherent sheaves with locally constant fiber cohomology dimensions.
-- **[Characteristic numbers](https://github.com/callitanything/lean-complex-geometry/issues/32).** Prove that the top Chern number of the tangent bundle equals the Euler characteristic in every dimension. Derive explicit Riemann–Roch formulas for threefolds.
+- **[Characteristic numbers](https://github.com/callitanything/lean-complex-geometry/issues/32).** Prove that the top Chern number of the tangent bundle equals the Euler characteristic in every dimension. Explicit [Riemann–Roch formulas for threefolds](MainTheorems.md#hirzebruchriemannroch-and-noethers-formula) are available.
 
 ## Getting started
 

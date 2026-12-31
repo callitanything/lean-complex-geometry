@@ -290,6 +290,25 @@ $$
 
 The [characteristic number](hrr/ComplexGeometryHRR/SheafCharacteristicNumber.lean) integrates the degree $2n$ component in rational cohomology, with the real and imaginary coordinates paired in complex order. The theorem needs neither a chosen metric nor a Kähler hypothesis. [`hirzebruchRiemannRoch`](hrr/ComplexGeometryHRR/NumericalHRR.lean) uses `moduleEulerChar` on the left.
 
+For a compact complex threefold $X$, write $t_i=c_i(T_X)$. For the sheaf $\mathcal F$ above, of rank $r$ and with Chern classes $c_i$, [`threefold_riemannRoch_sheaf`](hrr/ComplexGeometryHRR/ThreefoldRiemannRoch.lean) gives
+
+$$
+24\,\chi(X,\mathcal F)=\int_X 4(c_1^3-3c_1c_2+3c_3)+6t_1(c_1^2-2c_2)+2(t_1^2+t_2)c_1+r\,t_1t_2.
+$$
+
+In particular $\chi(X,\mathcal O_X)=\frac{1}{24}\int_X t_1t_2$ by [`structureEulerChar_threefold`](hrr/ComplexGeometryHRR/ChernNumber.lean). For a holomorphic line bundle $L$ with $\ell=c_1(L)$,
+
+$$
+\begin{aligned}
+24\,\chi(X,L)&=\int_X 4\ell^3+6t_1\ell^2+2(t_1^2+t_2)\ell+t_1t_2,\\
+24\,\chi(X,T_X\otimes L)&=\int_X 12\ell^3+30t_1\ell^2+(30t_1^2-18t_2)\ell+12t_1^3-19t_1t_2+12t_3.
+\end{aligned}
+$$
+
+See [`threefold_riemannRoch_line`](hrr/ComplexGeometryHRR/ThreefoldLine.lean) and [`threefold_riemannRoch_twistedTangent`](hrr/ComplexGeometryHRR/ThreefoldTangent.lean). The formulas are in the namespace `IndexInterop`. Here $\ell$ is the rational image of minus the [Euler class](ComplexGeometry/LineBundle/Euler/LineEulerClass.lean) of $L$. On a connected threefold it is the class of the exponential sequence, by `lineChern_eq_firstChernLift`. This comparison is not proved for disconnected threefolds. The [tangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/TangentSheaf.lean) is the dual of the sheaf of holomorphic one-forms, and [`tangentSheafIso`](hrr/ComplexGeometryHRR/TangentSheafIso.lean) identifies it with the sheaf of sections of the holomorphic tangent bundle.
+
+These statements use a choice of linear coordinates on the model space, for the classes $t_i$, for the classes $c_i$ of $\mathcal F$ and for the integral. The class $\ell$ does not use it. The left sides do not involve this choice, so neither does the value of each integral as a whole. It is not proved that the classes $t_i$ and $c_i$, or single Chern numbers such as $\int_X t_1^3$, are independent of the coordinates.
+
 For a compact complex surface, [`noether_formula`](hrr/ComplexGeometryHRR/NoetherFormula.lean) gives
 
 $$
