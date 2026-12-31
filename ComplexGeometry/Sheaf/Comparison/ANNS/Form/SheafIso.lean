@@ -35,9 +35,9 @@ theorem forms_isSection_iff (U : Opens M) (s : ∀ y : U, (Tangent.forms (pure E
   rw [P.section_iff]
   refine forall_congr' fun x ↦ forall_congr' fun hx ↦ ?_
   rw [good_forms_iff]
-  have he : HolomorphicForm.representative (fun y ↦ formModelEquiv E e p (s y)) =ᶠ[𝓝 x]
+  have he : HolomorphicDeRham.representative (fun y ↦ formModelEquiv E e p (s y)) =ᶠ[𝓝 x]
       formValue E M e p (Presentation.extend s) :=
-    HolomorphicForm.representative_eventuallyEq (fun y ↦ by
+    HolomorphicDeRham.representative_eventuallyEq (fun y ↦ by
       change _ = formModelEquiv E e p (Presentation.extend s y.val)
       rw [Presentation.extend_eq]) hx
   exact ⟨fun h ↦ h.congr he.symm,fun h ↦ h.congr he⟩

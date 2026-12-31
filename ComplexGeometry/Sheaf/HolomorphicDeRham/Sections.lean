@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Surface.OneForm.DeRham.ExteriorLinearity
 public import ComplexGeometry.Manifold.Germ.ScalarGerm
 public import ComplexGeometry.Sheaf.Canonical.PowerModule
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Representative
 
 /-!
 # Sections of the holomorphic cotangent sheaf in preferred frames
@@ -26,19 +27,6 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U V : Opens X} {x : X}
 
 open scoped Classical
-
-/-- A representative on the ambient space. Its values off the open
-set play no role in any derivative. -/
-def representative {F : Type} [Zero F] (s : U → F) (x : X) : F :=
-  if h : x ∈ U then s ⟨x,h⟩ else 0
-
-theorem representative_apply {F : Type} [Zero F] (s : U → F) (hx : x ∈ U) :
-    representative s x = s ⟨x,hx⟩ := dite_eq_left hx
-
-theorem representative_restrict {F : Type} [Zero F] (s : V → F) (h : U ≤ V) (hx : x ∈ U) :
-    representative (fun y : U ↦ s ⟨y.val,h y.property⟩) =ᶠ[𝓝 x] representative s := by
-  filter_upwards [U.isOpen.eventually_mem hx] with y hy
-  rw [representative_apply _ hy,representative_apply _ (h hy)]
 
 variable (E U) in
 /-- Holomorphic covectors over an open set. -/

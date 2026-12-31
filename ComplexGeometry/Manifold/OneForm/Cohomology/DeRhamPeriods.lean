@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Algebra.Character.CharacterRank
 public import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRham
 public import ComplexGeometry.Manifold.OneForm.Integral.Path
 public import ComplexGeometry.Manifold.OneForm.Integral.SmoothEdge
@@ -51,6 +52,17 @@ theorem bettiNumber_eq_rank_deRhamCohomology (k : ℕ) :
   rw [bettiNumber_eq_rank_homology_characters]
   simpa only [Cardinal.toENat_lift] using
     congrArg Cardinal.toENat (deRhamPeriodEquiv E M k).lift_rank_eq.symm
+
+variable (E M) in
+/-- The real dimension of de Rham cohomology is the rank of integral homology,
+as natural numbers. Both are zero when the rank is infinite. -/
+theorem finrank_deRhamCohomology (k : ℕ) :
+    Module.finrank ℝ (deRhamCohomology 𝓘(ℝ,E) M k) = Module.finrank ℤ (IntegralHomology M k) := by
+  -- The category of modules gives another, equal action of the integers.
+  have h := finrank_real_characters_eq_int (IntegralHomology M k)
+  refine (deRhamPeriodEquiv E M k).finrank_eq.trans (h.trans ?_)
+  congr 1
+  exact Subsingleton.elim _ _
 
 /-- Evaluate a de Rham class on the class of a smooth closed curve. -/
 theorem deRhamPeriodEquiv_loop (φ : closedForms 𝓘(ℝ,E) M 1) {x : M} (γ : Path x x)

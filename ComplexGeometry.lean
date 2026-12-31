@@ -5060,3 +5060,5 @@ public import ComplexGeometry.Sheaf.Module.Coordinates.FrameTuple
 public import ComplexGeometry.LineBundle.Sheaf.LocalFrames
 public import ComplexGeometry.LineBundle.Tensor.ModuleTensor
 public import ComplexGeometry.Sheaf.HolomorphicForm.CanonicalCoefficients
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Representative
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OrientedBetti

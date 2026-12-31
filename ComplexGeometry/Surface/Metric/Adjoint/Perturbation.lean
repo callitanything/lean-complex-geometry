@@ -70,16 +70,8 @@ theorem perturbed_four {X : Type} [TopologicalSpace X] [ChartedSpace (Coordinate
   let : RiemannianBundle (fun x : X ↦ TangentSpace D x) := ⟨g.toRiemannianMetric⟩
   let : IsContMDiffRiemannianBundle D ∞ V (fun x : X ↦ TangentSpace D x) :=
     Bundle.instIsContMDiffRiemannianBundle g
-  have he : finrank ℝ V = 3+1 := by simp [CoordinateSpace]
   have hz : finrank ℝ (deRhamCohomology D X 1) = 0 := by
-    have hr := o.finrank_deRhamCohomology_eq_finrank_singularHomology he (show 3+1 = 3+1 from rfl)
-    rw [← (harmonicFormsEquivDeRhamCohomology o (show 1+3=2+2 from rfl)).finrank_eq,
-      (harmonicForms.hodgeStar o (show 1+3=2+2 from rfl) (show 3+1=2+2 from rfl)).finrank_eq,
-      (harmonicFormsEquivDeRhamCohomology o (show 3+1=2+2 from rfl)).finrank_eq,
-      hr,← (Betti.realHomologyEquiv X 1).finrank_eq]
-    have hc : finrank ℝ (TensorProduct ℤ ℝ (IntegralHomology X 1)) = finrank ℤ (IntegralHomology X 1) :=
-      congrArg Cardinal.toNat (TensorProduct.isBaseChange ℤ (IntegralHomology X 1) ℝ).rank_eq
-    rw [hc,← bettiNumber_toNat, show bettiNumber X 1 = 0 from hb]
+    rw [finrank_deRhamCohomology,← bettiNumber_toNat,show bettiNumber X 1 = 0 from hb]
     rfl
   exact kernel_forms o hz
 

@@ -20,6 +20,8 @@ open scoped ContDiff Manifold Topology
 
 namespace ComplexGeometry.HolomorphicForm
 
+open HolomorphicDeRham (representative representative_apply)
+
 open CategoryTheory Opposite Module
 
 set_option backward.isDefEq.respectTransparency false
