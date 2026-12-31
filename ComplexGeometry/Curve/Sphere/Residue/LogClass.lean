@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.LineBundle.DifferentialFrame
-public import ComplexGeometry.Curve.SerreDuality.Naturality
+public import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+public import ComplexGeometry.Curve.SerreDuality.PrincipalParts
 public import ComplexGeometry.Curve.Sphere.Residue.Cutoff
 
 /-!
@@ -19,8 +19,9 @@ order of the two one-forms changes the sign.
 The trace of the class does not depend on the sign of the connecting map,
 because the trace is defined through the same map.
 
-It is not proved here that the density represents the class in Dolbeault
-cohomology. The theorem compares two numbers.
+The theorem compares two numbers. The class of the density in Dolbeault cohomology is
+computed in `ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass`. For the standard
+coordinate it is the negative of the class of the principal part.
 -/
 
 @[expose] public noncomputable section
@@ -50,17 +51,15 @@ def sphereLogClass : (canonicalLine ℂ RiemannSphere).cohomology 1 :=
     (mittagLefflerConnecting (toWeil differentialDivisor) (DFinsupp.single origin logPrincipalPart))
 
 /-- The differential section corresponding to the identity of the canonical line. -/
-def differentialSection : differentialSections (-toWeil differentialDivisor) ⊤ :=
-  (differentialSectionsEquivHomOfIso differentialDivisor differentialIso).symm (Hom.identity _)
+abbrev differentialSection : differentialSections (-toWeil differentialDivisor) ⊤ :=
+  identitySection differentialDivisor differentialIso
 
 /-- It is `dz`: its coefficient at every finite point is one. -/
 theorem differentialSection_coeff (z : ℂ) :
     oneFormCoefficients RiemannSphere
-      (differentialSections.toOneForm (-toWeil differentialDivisor) differentialSection) ↑z = 1 := by
-  have h := differentialSectionsEquivHomOfIso_apply differentialDivisor differentialIso
-    differentialSection (differentialDivisor_coe z)
-  rw [differentialSection,LinearEquiv.apply_symm_apply,differentialIso_coe,div_one] at h
-  exact h.symm
+      (differentialSections.toOneForm (-toWeil differentialDivisor) differentialSection) ↑z = 1 :=
+  (oneFormCoefficients_identitySection _ _ (differentialDivisor_coe z)).trans
+    (differentialIso_coe z)
 
 theorem residuePairing_logPrincipalPart :
     LocalPrincipalPart.residuePairing (toWeil differentialDivisor) origin logPrincipalPart
@@ -78,14 +77,8 @@ theorem residuePairing_logPrincipalPart :
 
 theorem serreTrace_sphereLogClass : serreTrace RiemannSphere sphereLogClass = 1 := by
   classical
-  have h₁ := serreDuality_eq_of_iso differentialDivisor differentialIso
-  have h₂ := serreDualityOfIso_apply differentialDivisor differentialIso differentialSection
-    (mittagLefflerConnecting (toWeil differentialDivisor) (DFinsupp.single origin logPrincipalPart))
-  rw [differentialSection,LinearEquiv.apply_symm_apply] at h₂
-  change (canonicalLine ℂ RiemannSphere).serreDuality (Hom.identity _) _ = 1
-  rw [h₁]
-  refine h₂.trans ?_
-  rw [serreDualityPairing_mittagLefflerConnecting,PrincipalParts.residuePairing_single]
+  refine (serreTrace_mittagLeffler differentialDivisor differentialIso _).trans ?_
+  rw [PrincipalParts.residuePairing_single]
   exact residuePairing_logPrincipalPart
 
 /-- Integration of the logarithmic density is `2πi` times the residue trace. -/

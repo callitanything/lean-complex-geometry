@@ -95,7 +95,8 @@ theorem serreDualityOf_apply {B : HolBundle.Object (coordinateAtlas E M e) r}
 variable (hf : HasLocalFrames N r)
 
 /-- Serre duality in complementary degrees, through the bundle recovered from
-local frames. The construction uses the atlas read in the coordinates `e`. The
+local frames. On classes of forms it integrates the product with the form in the
+dual bundle on the left. The construction uses the atlas read in the coordinates `e`. The
 expected dependence on `e` is only through the identification of top forms with
 the canonical line, hence by a nonzero constant. This is not proved here. -/
 def serreDualityEquiv {q l : ℕ} (h : q + l = n) :

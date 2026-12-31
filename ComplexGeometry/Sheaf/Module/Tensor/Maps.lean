@@ -96,6 +96,12 @@ theorem moduleTensorMap_comp {A'' B'' : SheafOfModules.{0} (holomorphicStructure
     ((congrArg ((moduleTensorMap f' g').val.app (op U)) (moduleTensorMap_sectionTensor f g a b)).trans
       (moduleTensorMap_sectionTensor f' g' _ _)).symm
 
+theorem moduleTensorMap_exchange (f : A ⟶ A') (g : B ⟶ B') :
+    moduleTensorMap (𝟙 A) g ≫ moduleTensorMap f (𝟙 B') =
+      moduleTensorMap f (𝟙 B) ≫ moduleTensorMap (𝟙 A') g := by
+  rw [← moduleTensorMap_comp,← moduleTensorMap_comp]
+  simp only [Category.id_comp,Category.comp_id]
+
 /-- The tensor product of two isomorphisms. -/
 def moduleTensorIso (f : A ≅ A') (g : B ≅ B') : moduleTensor A B ≅ moduleTensor A' B' where
   hom := moduleTensorMap f.hom g.hom

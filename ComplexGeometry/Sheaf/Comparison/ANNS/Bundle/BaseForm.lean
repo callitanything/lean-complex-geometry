@@ -100,4 +100,18 @@ theorem toForm_val (a : P.Inside U) :
   have h := congrArg (fun f ↦ f.val ⟨display a.val,le_rfl⟩) (toForm_restrict α hα a)
   exact h.trans ((display a.val).assemble_column _ _)
 
+/-- Forms in the trivial line agree if they agree in the constant frame over the
+charts of a bundle. -/
+theorem form_ext_display (P : Presentation A V r) {f g : (trivialLine A).Form U p q}
+    (h : ∀ a : P.Inside U, f.val ⟨display a.val,a.property⟩ = g.val ⟨display a.val,a.property⟩) :
+    f = g := by
+  apply Form.point_ext
+  intro a x hx hu i
+  obtain ⟨c,hc⟩ := Hodge.inside P hu
+  have hz : Form.point f (display c.val) x = Form.point g (display c.val) x := by
+    funext t
+    rw [Form.point_eq f (display c.val) c.property hc,Form.point_eq g (display c.val) c.property hc,h c]
+  rw [Form.point_change f a (display c.val) hx hc hu i,
+    Form.point_change g a (display c.val) hx hc hu i,hz]
+
 end ComplexGeometry.ANNSComparison.ScalarForm

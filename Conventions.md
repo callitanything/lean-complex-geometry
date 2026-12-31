@@ -1,0 +1,59 @@
+# Conventions and their relation to the textbooks
+
+This page lists the conventions of the library that differ from one of the following books, or on which the books differ among themselves. It was last updated on 2026-12-31.
+
+- **D**: J.-P. Demailly, *Complex analytic and differential geometry*, version of 21 June 2012.
+- **H**: D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005.
+- **B**: W. Barth, K. Hulek, C. Peters and A. Van de Ven, *Compact Complex Surfaces*, second edition, Springer, 2004.
+
+The page lists the differences we found. The comparison is not complete, and a statement that is not listed here has not necessarily been compared with these books. Corrections are welcome in an issue.
+
+## Line bundles and transition functions
+
+| Convention of the library | In the books | Translation |
+|---|---|---|
+| [`LineCocycle.factor i j x`](ComplexGeometry/LineBundle/Basic.lean) expresses frame `i` as a multiple of frame `j`. Coefficients of a section change by `L.coeff s j x = L.factor i j x * L.coeff s i x` | D II §3 writes $G_{\alpha\beta}=F_\alpha^{-1}\circ F_\beta$ with the relation $G_{\alpha\gamma}=G_{\alpha\beta}G_{\beta\gamma}$ | `factor i j` is the function $g_{ji}$ of the books |
+
+## Chern classes and fundamental classes
+
+The library has two integral classes of a line bundle $L$ and two fundamental classes of a compact connected curve. They agree with the books only in the pairs below.
+
+| Class of $L$ | Fundamental class | Value |
+|---|---|---|
+| [`LineCocycle.firstChern`](ComplexGeometry/LineBundle/Chern/Basic.lean), the image of $L$ under the connecting map of the exponential sequence with $f\mapsto e^{2\pi i f}$, as in D V (9.2), H 2.2.13 and B I.6.1 | [`curveClass`](ComplexGeometry/Curve/Degree/CurveChernPeriod.lean), with counterclockwise local boundary | $\deg L$ (`chernPeriods_curveClass`) |
+| [`LineCocycle.eulerClass`](ComplexGeometry/LineBundle/Euler/LineEulerClass.lean), the Euler class of the underlying oriented real plane bundle | `complexFundamentalClass`, from the included TauCeti sources | $\deg L$ (`eulerNumber_eq_degree`) |
+
+The two classes of $L$ are negatives of each other in integral cohomology ([`firstChernLift_eq_neg_eulerClass_of_connected`](ComplexGeometry/LineBundle/Euler/UniversalChernSign.lean)), and `curveClass` is the image of the negative of `complexFundamentalClass`. In the mixed pairs the value is $-\deg L$ ([`chernPeriods_complexFundamentalClass`](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean)). Products of two classes of the same kind, such as intersection numbers on a surface, do not depend on the choice.
+
+The curvature form [`Weight.form`](ComplexGeometry/LineBundle/Curvature/Form.lean) of a metric $e^{u}\lvert\cdot\rvert$ is $-2i\partial\bar\partial u$. It carries no factor $\tfrac1{2\pi}$, whereas D V (9.5) and H use $\tfrac{i}{2\pi}$ times the curvature for the first Chern class.
+
+## Differential forms and metrics
+
+| Convention of the library | In the books | Translation |
+|---|---|---|
+| The $(1,1)$-form of a Hermitian metric with matrix $a$ is $\omega=i\sum a_{jk}\,dz_j\wedge d\bar z_k$ | The same in D III §1.D and B I §13. H uses $\tfrac i2\sum h_{ij}\,dz_i\wedge d\bar z_j$ | A matrix $h$ in H corresponds to $h/2$ here. Spaces of harmonic forms do not change. Norms and adjoints do |
+| [`formDolbeaultEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/FormDolbeault.lean) compares $H^q(X,\Omega^p\otimes\mathcal F)$ with the cohomology of the complex of $(p,\bullet)$-forms itself | H 2.6.25 resolves $E\otimes\Omega^p$ by the same complex. D V, p. 268, identifies $(p,\bullet)$-forms with $(0,\bullet)$-forms with values in $\Omega^p\otimes E$ | If a $(p,q)$-form is rewritten as a $(0,q)$-form with coefficients $dz^I$, the operator $\bar\partial$ changes by $(-1)^p$. An identification commuting with $\bar\partial$ needs the factor $(-1)^{pq}$ in degree $q$ |
+| Coefficients are written $\Omega^p\otimes\mathcal F$ | $\Omega^p_X\otimes E$ in D, $E\otimes\Omega^p_X$ in H | Exchange of the factors, without a sign |
+
+## Cup products and Serre duality
+
+| Convention of the library | In the books | Translation |
+|---|---|---|
+| [`moduleCup`](ComplexGeometry/Sheaf/Cohomology/Cup/Basic.lean) satisfies $\delta x\cup y=\delta(x\cup y)$ and $x\cup\delta y=(-1)^p\delta(x\cup y)$ for $x$ of degree $p$ | The same rules in D IV (8.5) and (8.5′) | None. The product by composition of extensions is $(-1)^{pq}$ times `moduleCup` |
+| On a compact manifold the Dolbeault comparisons are $(-1)^{q(q+1)/2}$ times the composite of $q$ connecting maps ([`encodedEquiv_classOf`](ComplexGeometry/Sheaf/Comparison/ANNS/FormSheaf/Coefficients.lean)). For closed $v$ of type $(0,q)$ and $w$ of type $(k,\ell)$, the evaluation of the cup product of their classes is the class of $v\wedge w$, without a sign, when the evaluation of the coefficients is the contraction of holomorphic forms ([`encodedEquiv_cup`](ComplexGeometry/Sheaf/Comparison/ANNS/FormSheaf/Cup.lean)) | D IV (6.2) is the composite without the factor. For de Rham cohomology D multiplies it by $(-1)^{q(q-1)/2}$, and then cup products become wedge products (D IV (8.10)) | Multiply by $(-1)^{q(q+1)/2}$ in degree $q$. For $q=1$, the class of a $\bar\partial$-closed form of type $(p,1)$, for example $(0,1)$, is $-1$ times its image under the connecting map. With the composite itself, the product rule has the factor $(-1)^{q\ell}$ |
+| [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is $\int_X v\wedge w$, with $v$ of type $(0,q)$ with values in the bundle on the left. It is the cup product, followed by evaluation and the trace, without a sign ([`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean)) | The same order in D VI (7.3) and H §4.1 | None |
+| [`serreDualityEquiv`](ComplexGeometry/Sheaf/Duality/Bundle.lean), from $H^q(X,\mathcal F)$ to the dual of $H^{n-q}(X,K_X\otimes\mathcal F^\vee)$, integrates $w\wedge v$ | H 4.1.16 has the same direction | $(-1)^q$ times the isomorphism is the map given by `serrePairing` |
+
+## Curves
+
+| Convention of the library | In the books | Translation |
+|---|---|---|
+| [`LineCocycle.serreDuality`](ComplexGeometry/Curve/SerreDuality/Basic.lean) is an isomorphism from maps $L\to K_C$ to the dual of $H^1(C,L)$ | B II.6.1 pairs $H^1(\mathcal F)\otimes H^0(\mathcal F^\vee\otimes\omega_C)\to\mathbb C$ | Transpose of the pairing |
+| [`LineCocycle.serreTrace`](ComplexGeometry/Curve/SerreDuality/Naturality.lean) on $H^1(C,K_C)$ is the residue. [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) is integration of forms of type $(1,1)$, without a power of $2\pi i$ | B II §5 defines the trace by integration | For the standard coordinate, `serreTrace` is $-\tfrac1{2\pi i}$ times `canonicalTrace`. For a linear coordinate $e$ the factor is $-\tfrac1{2\pi i\,e(1)}$ ([`canonicalTrace_eq_serreTrace`](ComplexGeometry/Curve/Residue/Trace/Residue.lean)). The minus sign is that of the Dolbeault comparison for $q=1$, stated in the table on cup products. On the Riemann sphere the form $-\bar\partial\rho\wedge dz/z$ has integral $2\pi i$. For the standard coordinate its class is minus the class of $dz/z$, which has residue trace one ([`exists_logForm`](ComplexGeometry/Curve/Sphere/Residue/DolbeaultClass.lean)) |
+
+## Surfaces
+
+| Convention of the library | In the books | Translation |
+|---|---|---|
+| An [elliptic fibration](ComplexGeometry/Surface/Elliptic/Basic.lean) is a proper map with connected fibers whose regular fibers have genus one. Relative minimality is a separate hypothesis | B V, p. 200, assumes relative minimality unless otherwise stated | Add the hypothesis of relative minimality when quoting B, Chapter V |
+| The number $d$ in the table of classes is `firstPluricanonicalDegree`, the first positive degree in which a pluricanonical section exists, computed on the given surface | B VI, Table 10, lists the order of the canonical bundle of the minimal surface | The two agree when the canonical bundle of the minimal model has finite order ([`MinimalModel.firstPluricanonicalDegree_eq_order`](ComplexGeometry/Surface/MinimalModel/CanonicalOrder.lean)) |

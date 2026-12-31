@@ -6,10 +6,10 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
 /-!
 # The duality pairing by integration
 
-The isomorphism of Serre duality is a perfect pairing. On Dolbeault classes
-its value is the integral of the product of the representatives. The form
-with values in the dual bundle is the left factor. No relation to a cup
-product on sheaf cohomology is claimed.
+Serre duality as a perfect pairing of `H^q(N)` and `H^l(K ⊗ N^∨)`. On Dolbeault
+classes its value is the integral of the product `v ∧ w` of the representatives,
+where `v` has values in the bundle and `w` in the dual bundle. The isomorphism
+`serreDualityEquiv` integrates `w ∧ v`. The two differ by `(-1)^q`.
 -/
 
 @[expose] public noncomputable section
@@ -50,15 +50,17 @@ variable (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ
 variable [T2Space M] [CompactSpace M] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
 variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) {r : ℕ} (hf : HasLocalFrames N r)
 
-/-- The pairing of complementary degrees. It is defined with the coordinates
-`e`. Its dependence on them is not proved here. -/
+/-- The pairing of complementary degrees, with the class of `N` on the left. The
+factor `(-1)^q` exchanges the two forms in the integral that defines
+`serreDualityEquiv`. The pairing is defined with the coordinates `e`. Its
+dependence on them is not proved here. -/
 def serrePairing {q l : ℕ} (h : q + l = n) : moduleCohomology N q →ₗ[ℂ]
     moduleCohomology (dualCoefficients E M N) l →ₗ[ℂ] ℂ :=
-  (serreDualityEquiv E M e N hf h).toLinearMap
+  (-1 : ℂ) ^ q • (serreDualityEquiv E M e N hf h).toLinearMap
 
 theorem serrePairing_apply {q l : ℕ} (h : q + l = n) (x : moduleCohomology N q)
     (y : moduleCohomology (dualCoefficients E M N) l) :
-    serrePairing E M e N hf h x y = serreDualityEquiv E M e N hf h x y := rfl
+    serrePairing E M e N hf h x y = (-1 : ℂ) ^ q * serreDualityEquiv E M e N hf h x y := rfl
 
 /-- Holomorphic forms of type `(n,0)` with values in the dual bundle are sections
 of `K ⊗ N^∨`. -/
@@ -103,20 +105,21 @@ private theorem groupEquiv_dolbeault {A : Atlas M} {F : Serre.Coefficients A} {B
   rw [LinearEquiv.symm_apply_apply,LinearEquiv.symm_apply_apply]
   rfl
 
-/-- The value on classes of forms, for any metric on the manifold. -/
-theorem serrePairing_dolbeault (g : Fundamental.Metric (ANNSComparison.pure E M e)) {q l : ℕ}
+/-- The isomorphism on classes of forms, for any metric on the manifold. The form
+in the dual bundle is on the left. -/
+theorem serreDualityEquiv_dolbeault (g : Fundamental.Metric (ANNSComparison.pure E M e)) {q l : ℕ}
     (h : q + l = n) (v : Dolbeault.Dol (framedBundle E M e N hf).data 0 q)
     (w : Dolbeault.Dol (Dual.bundle (framedBundle E M e N hf).data).data n l) :
     let := borel M
     let : BorelSpace M := ⟨rfl⟩
-    serrePairing E M e N hf h (dolbeaultEquiv E M e N hf q v) (dualDolbeaultEquiv E M e N hf l w) =
+    serreDualityEquiv E M e N hf h (dolbeaultEquiv E M e N hf q v) (dualDolbeaultEquiv E M e N hf l w) =
       (Partners.evaluation (framedBundle E M e N hf).data).pairingDol g 0 q n l v w := by
   let := borel M
   let : BorelSpace M := ⟨rfl⟩
   let b := ANNSComparison.pure E M e
   let u := framedBundleIso E M e N hf
   let P := Partners.evaluation (framedBundle E M e N hf).data
-  have h₁ : serrePairing E M e N hf h (dolbeaultEquiv E M e N hf q v)
+  have h₁ : serreDualityEquiv E M e N hf h (dolbeaultEquiv E M e N hf q v)
       (dualDolbeaultEquiv E M e N hf l w) =
         groupEquiv b u h (Serre.ordinary b u q v) (Serre.twisted b u l w) := by
     refine (serreDualityOf_apply E M e u h _ _).trans ?_
@@ -131,8 +134,28 @@ theorem serrePairing_dolbeault (g : Fundamental.Metric (ANNSComparison.pure E M 
     (P.dolIso_independent (Tangent.Hermitian.choose b) g (Nat.zero_add n) h) v) w
   exact h₁.trans ((groupEquiv_dolbeault b u h v w).trans h₂)
 
-/-- The value on representatives is the integral of their product, with the
-form in the dual bundle on the left. -/
+/-- The value on classes of forms, for any metric on the manifold. The form with
+values in the bundle is on the left. -/
+theorem serrePairing_dolbeault (g : Fundamental.Metric (ANNSComparison.pure E M e)) {q l : ℕ}
+    (h : q + l = n) (v : Dolbeault.Dol (framedBundle E M e N hf).data 0 q)
+    (w : Dolbeault.Dol (Dual.bundle (framedBundle E M e N hf).data).data n l) :
+    let := borel M
+    let : BorelSpace M := ⟨rfl⟩
+    serrePairing E M e N hf h (dolbeaultEquiv E M e N hf q v) (dualDolbeaultEquiv E M e N hf l w) =
+      (Partners.evaluation (framedBundle E M e N hf).data).flip.pairingDol g n l 0 q w v := by
+  let := borel M
+  let : BorelSpace M := ⟨rfl⟩
+  have hs : (-1 : ℂ) ^ ((n + l) * (0 + q)) = (-1) ^ q := by
+    apply neg_one_pow_congr
+    subst h
+    simp only [Nat.even_mul,Nat.even_add,zero_add]
+    tauto
+  refine Eq.trans ?_ ((Partners.evaluation (framedBundle E M e N hf).data).pairingDol_flip
+    g v w).symm
+  exact congrArg₂ (· * ·) hs.symm (serreDualityEquiv_dolbeault E M e N hf g h v w)
+
+/-- The value on representatives is the integral of `v ∧ w`, with the form in the
+bundle on the left. -/
 theorem serrePairing_integral (g : Fundamental.Metric (ANNSComparison.pure E M e)) {q l : ℕ}
     (h : q + l = n)
     (v : closedDolbeaultForms (framedBundle E M e N hf).data 0 q)
@@ -141,7 +164,7 @@ theorem serrePairing_integral (g : Fundamental.Metric (ANNSComparison.pure E M e
     let : BorelSpace M := ⟨rfl⟩
     serrePairing E M e N hf h (dolbeaultEquiv E M e N hf q (dolbeaultClass v))
       (dualDolbeaultEquiv E M e N hf l (dolbeaultClass w)) =
-      (Partners.evaluation (framedBundle E M e N hf).data).integrate g w.val v.val :=
+      (Partners.evaluation (framedBundle E M e N hf).data).flip.integrate g v.val w.val :=
   serrePairing_dolbeault E M e N hf g h _ _
 
 include hf in
@@ -154,6 +177,8 @@ theorem finiteDimensional_dualCoefficients (l : ℕ) :
 theorem isPerfPair_serrePairing {q l : ℕ} (h : q + l = n) :
     (serrePairing E M e N hf h).IsPerfPair := by
   have := finiteDimensional_dualCoefficients E M N hf l
-  exact LinearMap.IsPerfPair.of_bijective _ (serreDualityEquiv E M e N hf h).bijective
+  exact LinearMap.IsPerfPair.of_bijective _ ((serreDualityEquiv E M e N hf h).trans
+    (LinearEquiv.smulOfNeZero ℂ _ ((-1 : ℂ) ^ q)
+      (pow_ne_zero q (neg_ne_zero.mpr one_ne_zero)))).bijective
 
 end ComplexGeometry.SerreDuality

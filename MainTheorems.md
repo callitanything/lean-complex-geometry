@@ -3,7 +3,7 @@
 This guide selects results from the [library](README.md). Unless otherwise specified, manifolds are finite-dimensional, complex and Hausdorff. Unless otherwise specified, a curve is smooth. The linked Lean declarations are in the `ComplexGeometry` namespace.
 
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
-- **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibres](#kodaira-fibre-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
+- **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
 - **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula)
 
@@ -38,14 +38,14 @@ Let $X$ be a compact connected complex surface of [class VII](ComplexGeometry/Su
 
 [`IsClassVII.hasPuncturedCover_of_curve`](ComplexGeometry/Surface/AlgebraicDimension/ClassVIICurveCover.lean) takes any nonempty [analytic hypersurface](ComplexGeometry/AnalyticSet/Hypersurface/Basic.lean). It may be singular or reducible. The conclusion [`HasPuncturedCover`](ComplexGeometry/Manifold/PuncturedSpace/PuncturedProjection.lean) gives a surjective, locally biholomorphic covering map from $\mathbb C^2\setminus\lbrace 0\rbrace$ to $X$.
 
-Algebraic dimension two would give a line bundle with positive self-intersection, impossible when $b_2=0$. In [algebraic dimension one](ComplexGeometry/Surface/AlgebraicDimension/One/ClassVIIPunctured.lean), the proof uses the elliptic fibration and its multiple fibres. In algebraic dimension zero, [two distinct irreducible curves](ComplexGeometry/Surface/AlgebraicDimension/Zero/TwoCurveCover.lean) give local equations for both coordinates of the covering construction. With [only one irreducible curve](ComplexGeometry/Surface/AlgebraicDimension/Zero/OneCurveCover.lean), the proof obtains the second coordinate by solving a Čech coboundary equation.
+Algebraic dimension two would give a line bundle with positive self-intersection, impossible when $b_2=0$. In [algebraic dimension one](ComplexGeometry/Surface/AlgebraicDimension/One/ClassVIIPunctured.lean), the proof uses the elliptic fibration and its multiple fibers. In algebraic dimension zero, [two distinct irreducible curves](ComplexGeometry/Surface/AlgebraicDimension/Zero/TwoCurveCover.lean) give local equations for both coordinates of the covering construction. With [only one irreducible curve](ComplexGeometry/Surface/AlgebraicDimension/Zero/OneCurveCover.lean), the proof obtains the second coordinate by solving a Čech coboundary equation.
 
 ## Euler numbers of compact complex surfaces
 
 Let $e(X)$ denote the topological Euler characteristic and $\chi(\mathcal F)$ the holomorphic Euler characteristic of a coherent sheaf. For a compact connected complex surface $X$, a [minimal model](ComplexGeometry/Surface/Classification/Table/EulerCharacteristic.lean) $X\to Y$ obtained by $r$ point contractions satisfies $e(X)=e(Y)+r$.
 
 - In [general type](ComplexGeometry/Surface/Fibration/Period/GeneralType.lean), $e(X)\gt r$, including when $X$ is nonminimal.
-- For a [relatively minimal elliptic fibration](ComplexGeometry/Surface/Classification/Table/EllipticEuler.lean) on $X$, $e(X)\ge 0$. It vanishes exactly when $\chi(\mathcal O_X)=0$, equivalently when every fibre has smooth support. Multiple fibres are allowed.
+- For a [relatively minimal elliptic fibration](ComplexGeometry/Surface/Classification/Table/EllipticEuler.lean) on $X$, $e(X)\ge 0$. It vanishes exactly when $\chi(\mathcal O_X)=0$, equivalently when every fiber has smooth support. Multiple fibers are allowed.
 - For $\kappa(X)\le 0$, [simultaneous vanishing](ComplexGeometry/Surface/Classification/Table/ZeroEuler.lean) of $e(X)$ and the rational first Chern class of $K_X$ characterizes complex tori, bi-elliptic surfaces, Kodaira surfaces and class VII surfaces with $b_2=0$.
 
 On any compact complex surface the [holomorphic de Rham sequence](ComplexGeometry/Sheaf/HolomorphicDeRham/Euler.lean) gives
@@ -62,7 +62,7 @@ Let $X$ be a compact connected complex surface. Its [algebraic dimension](Comple
 
 ### Existence and descent of the elliptic fibration
 
-There is a proper holomorphic surjection $p:X\to B$ onto a compact connected Riemann surface, with connected fibres and regular fibres of genus one. The construction works on the original surface, without assuming minimality or the existence of a section. See [`isEllipticSurface_of_algebraicDimension_one`](ComplexGeometry/Surface/AlgebraicDimension/One/Fibration.lean) and Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter VI, Proposition 5.1.
+There is a proper holomorphic surjection $p:X\to B$ onto a compact connected Riemann surface, with connected fibers and regular fibers of genus one. The construction works on the original surface, without assuming minimality or the existence of a section. See [`isEllipticSurface_of_algebraicDimension_one`](ComplexGeometry/Surface/AlgebraicDimension/One/Fibration.lean) and Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter VI, Proposition 5.1.
 
 For every [minimal model](ComplexGeometry/Surface/AlgebraicDimension/One/Descent.lean) $\pi:X\to Y$, one has $a(Y)=1$. There is a unique relatively minimal elliptic fibration $q:Y\to B$ with $q\circ\pi=p$. If $\pi$ contracts $r$ curves in successive point blowdowns, then the [canonical self-intersections](ComplexGeometry/Surface/AlgebraicDimension/One/CanonicalSquare.lean) satisfy $K_Y^2=0$ and $K_X^2=-r$.
 
@@ -95,15 +95,15 @@ for **every sufficiently large** $m$. The linear and quadratic cases characteriz
 
 ## Relatively minimal elliptic surfaces
 
-### Kodaira fibre types
+### Kodaira fiber types
 
-Let $p:X\to B$ be a [relatively minimal](ComplexGeometry/Surface/MinimalModel/RelativeMinimality.lean) [elliptic fibration](ComplexGeometry/Surface/Elliptic/Basic.lean) from a compact connected Hausdorff complex surface to a Hausdorff complex curve. Each fibre divisor has a unique [Kodaira type](ComplexGeometry/Surface/Elliptic/FibreType.lean) and a positive multiplicity $m$, the greatest common divisor of its component multiplicities. A section of $p$ is not required.
+Let $p:X\to B$ be a [relatively minimal](ComplexGeometry/Surface/MinimalModel/RelativeMinimality.lean) [elliptic fibration](ComplexGeometry/Surface/Elliptic/Basic.lean) from a compact connected Hausdorff complex surface to a Hausdorff complex curve. Each fiber divisor has a unique [Kodaira type](ComplexGeometry/Surface/Elliptic/FibreType.lean) and a positive multiplicity $m$, the greatest common divisor of its component multiplicities. A section of $p$ is not required.
 
 [`IsEllipticFibration.kodaira_fibre_classification`](ComplexGeometry/Surface/Elliptic/FibreClassification.lean) describes the reduced support, its singularities and the primitive component weights. Each component has multiplicity $m$ times its primitive weight. For example, two components can meet in two transverse points (type $I_2$) or be tangent at a single point (type $III$). If $m\gt 1$, the type is $I_n$ for some $n\ge 0$, including $I_0$ for a smooth elliptic support.
 
 ### Canonical bundle formula for relatively minimal compact elliptic surfaces
 
-Let $p:X\to B$ be a holomorphic map from a compact connected Hausdorff complex surface to a compact connected nontrivial Hausdorff complex curve. Suppose one regular fibre is connected of genus one and no fibre contains an exceptional curve of the first kind. Write $R=R^1p_*\mathcal O_X$ and write the multiple fibres as $m_iF_i$, where $m_i$ is the greatest common divisor of the component multiplicities. Then $R$ is a line bundle and
+Let $p:X\to B$ be a holomorphic map from a compact connected Hausdorff complex surface to a compact connected nontrivial Hausdorff complex curve. Suppose one regular fiber is connected of genus one and no fiber contains an exceptional curve of the first kind. Write $R=R^1p_*\mathcal O_X$ and write the multiple fibers as $m_iF_i$, where $m_i$ is the greatest common divisor of the component multiplicities. Then $R$ is a line bundle and
 
 $$
 K_X\simeq p^*(K_B\otimes R^\vee)\otimes
@@ -113,7 +113,7 @@ $$
 
 [`LineCocycle.exists_elliptic_dual_formula`](ComplexGeometry/Surface/Elliptic/Canonical/BundleFormula.lean) also computes the direct images of all nonnegative powers of the canonical bundle and the dimensions of their spaces of global sections. See Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter V, Theorem 12.1 and Proposition 12.2. The [twelfth-power tests](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) over a genus-zero base take $\chi(\mathcal O_X)\ge 0$ as an input. The [Euler bound](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) supplies it here.
 
-The [residue pairing](ComplexGeometry/Surface/Elliptic/DirectImage/ImageDuality.lean) identifies $p_*K_X$ with $K_B\otimes R^\vee$. The proof then computes the contribution of each multiple fibre to the evaluation map.
+The [residue pairing](ComplexGeometry/Surface/Elliptic/DirectImage/ImageDuality.lean) identifies $p_*K_X$ with $K_B\otimes R^\vee$. The proof then computes the contribution of each multiple fiber to the evaluation map.
 
 ### Kodaira dimension of a relatively minimal elliptic surface
 
@@ -129,9 +129,9 @@ See [`ellipticDegree_eq_sum`](ComplexGeometry/Surface/Elliptic/KodairaDimension/
 
 ### Euler characteristic and local triviality of a relatively minimal compact elliptic surface
 
-For a relatively minimal [elliptic fibration](ComplexGeometry/Surface/Elliptic/Basic.lean) on a compact connected complex surface, the [holomorphic Euler characteristic](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) is nonnegative. It vanishes exactly when [every fibre has smooth support](ComplexGeometry/Surface/Elliptic/Discriminant/EulerSmoothSupport.lean). This allows multiple fibres.
+For a relatively minimal [elliptic fibration](ComplexGeometry/Surface/Elliptic/Basic.lean) on a compact connected complex surface, the [holomorphic Euler characteristic](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) is nonnegative. It vanishes exactly when [every fiber has smooth support](ComplexGeometry/Surface/Elliptic/Discriminant/EulerSmoothSupport.lean). This allows multiple fibers.
 
-The map is a [holomorphic fibre bundle with a fixed elliptic curve as fibre](ComplexGeometry/Surface/Elliptic/LocalProduct/BundleCriterion.lean) exactly when $\chi(\mathcal O_X)=0$ and there are no multiple fibres.
+The map is a [holomorphic fiber bundle with a fixed elliptic curve as fiber](ComplexGeometry/Surface/Elliptic/LocalProduct/BundleCriterion.lean) exactly when $\chi(\mathcal O_X)=0$ and there are no multiple fibers.
 
 ## Minimal models of compact complex surfaces
 
@@ -193,7 +193,7 @@ $$
 H^0(C,K_C\otimes L^\vee)\simeq H^1(C,L)^\vee.
 $$
 
-The Lean statement uses maps from $L$ to $K_C$ on the left. See [`LineCocycle.serreDuality`](ComplexGeometry/Curve/SerreDuality/Basic.lean) and [naturality of the pairing](ComplexGeometry/Curve/SerreDuality/Naturality.lean).
+The Lean statement uses maps from $L$ to $K_C$ on the left. See [`LineCocycle.serreDuality`](ComplexGeometry/Curve/SerreDuality/Basic.lean) and [naturality of the pairing](ComplexGeometry/Curve/SerreDuality/Naturality.lean). For $L=K_C$ the identity map gives the residue trace on $H^1(C,K_C)$. Its relation to integration is stated under [Serre duality on compact complex manifolds](#serre-duality-on-compact-complex-manifolds).
 
 ## Analytic sets and coherent sheaves on complex manifolds
 
@@ -300,9 +300,17 @@ $$
 
 See [`SerreDuality.serreDualityEquiv`](ComplexGeometry/Sheaf/Duality/Bundle.lean). It uses a choice of linear coordinates on the model space. The equality of dimensions `finrank_serreDuality` in the same file does not mention this choice.
 
-The corresponding pairing [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is perfect in both variables. Let $E$ be the holomorphic vector bundle [constructed from the local frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) of $\mathcal F$. If closed forms $v$ of type $(0,q)$ with values in $E$ and $w$ of type $(n,\ell)$ with values in $E^\vee$ represent the two classes, then `serrePairing_integral` gives its value as $\int_X w\wedge v$, where the values are paired by evaluation.
+The corresponding pairing [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is perfect in both variables. Let $E$ be the holomorphic vector bundle [constructed from the local frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) of $\mathcal F$. If closed forms $v$ of type $(0,q)$ with values in $E$ and $w$ of type $(n,\ell)$ with values in $E^\vee$ represent the two classes, then `serrePairing_integral` gives its value as $\int_X v\wedge w$, where the values are paired by evaluation. The isomorphism above integrates $w\wedge v$, so the pairing is $(-1)^q$ times it.
 
-Integration of forms of type $(n,n)$ also defines a linear map [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) from $H^n(X,K_X)$ to $\mathbb C$. Its values do not depend on the Hermitian metric used to compute them (`canonicalTrace_dolbeault`). The map is defined with the chosen linear coordinates. For $v$ and $w$ as above, `serrePairing_eq_trace` shows that the pairing is the trace of the class of $w\wedge v$, contracted by evaluation. This is a product of differential forms.
+Integration of forms of type $(n,n)$ also defines a linear map [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) from $H^n(X,K_X)$ to $\mathbb C$. Its values do not depend on the Hermitian metric used to compute them (`canonicalTrace_dolbeault`). The map is defined with the chosen linear coordinates. For $v$ and $w$ as above, `serrePairing_eq_trace` shows that the pairing is the trace of the class of $v\wedge w$, contracted by evaluation.
+
+The pairing is also a cup product. By [`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean) it is the composite, without a sign, of the cup product
+
+$$
+H^q(X,\mathcal F)\times H^\ell(X,K_X\otimes\mathcal F^\vee)\to H^n(X,\mathcal F\otimes(K_X\otimes\mathcal F^\vee)),
+$$
+
+the evaluation $a\otimes(b\otimes u)\mapsto u(a)b$ and the trace. The [cup product](ComplexGeometry/Sheaf/Cohomology/Cup/Basic.lean) is normalized by $\delta x\cup y=\delta(x\cup y)$ and $x\cup\delta y=(-1)^p\delta(x\cup y)$ for $x$ of degree $p$. See the [conventions](Conventions.md#cup-products-and-serre-duality).
 
 For a holomorphic line bundle $L$, [`LineCocycle.serreCohomologyEquiv`](ComplexGeometry/LineBundle/Cohomology/SerreDuality.lean) gives
 
@@ -312,12 +320,14 @@ $$
 
 and [the two isomorphisms agree](ComplexGeometry/Sheaf/Duality/LineBundle.lean) after identifying $K_X\otimes L^\vee$ with $\mathcal{H}om(L,K_X)$. In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$ (`topCohomologyEquiv`). For $q\gt n$, $H^q(X,L)=0$.
 
-The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. The library does not yet prove how the isomorphism, the pairing and the trace change with the chosen coordinates. It also does not compare the product of forms with the cup product on sheaf cohomology followed by the evaluation $(K_X\otimes\mathcal F^\vee)\otimes\mathcal F\to K_X$, or determine the constant, for given coordinates, relating the trace to the residue trace on connected curves.
+The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. In general dimension the library does not yet prove how the isomorphism, the pairing and the trace change with the chosen coordinates.
 
-On the Riemann sphere, the class of $dz/z$ at zero in $H^1(\mathbb P^1,K_{\mathbb P^1})$ has residue trace one. For a smooth function $\chi$ equal to one near zero and to zero on $[1,\infty)$, set $\rho=\chi(|z|^2)$. Then [`sphere_integral_eq_residue_trace`](ComplexGeometry/Curve/Sphere/Residue/LogClass.lean) shows that the integral of the density $-2i\chi'(|z|^2)$ of $-\bar\partial\rho\wedge dz/z$ is $2\pi i$ times this trace. That this form represents the class in Dolbeault cohomology is not proved.
+On a compact connected Riemann surface $C$, let $e:\mathbb C\to\mathbb C^1$ be the chosen linear coordinate. By [`canonicalTrace_eq_serreTrace`](ComplexGeometry/Curve/Residue/Trace/Residue.lean), the trace by integration on $H^1(C,K_C)$ is $-2\pi i\,e(1)$ times the [residue trace](ComplexGeometry/Curve/SerreDuality/Naturality.lean). For the standard coordinate $e(1)=1$, so the residue trace is $-\tfrac1{2\pi i}$ times integration. The minus sign comes from the [comparison of Dolbeault classes with connecting maps](Conventions.md#cup-products-and-serre-duality) in degree one.
+
+On the Riemann sphere, the class of $dz/z$ at zero in $H^1(\mathbb P^1,K_{\mathbb P^1})$ has residue trace one. For a smooth function $\chi$ equal to one near zero and to zero on $[1,\infty)$, set $\rho=\chi(|z|^2)$. Then [`sphere_integral_eq_residue_trace`](ComplexGeometry/Curve/Sphere/Residue/LogClass.lean) shows that the integral of the density $-2i\chi'(|z|^2)$ of $-\bar\partial\rho\wedge dz/z$ is $2\pi i$ times this trace. This form extends smoothly to $\mathbb P^1$. By [`exists_logForm`](ComplexGeometry/Curve/Sphere/Residue/DolbeaultClass.lean), for the standard coordinate its class corresponds to the negative of the class of $dz/z$. This agrees with the constant above: the integral is $2\pi i$, and the residue trace of the class of the form is $-1$.
 
 ## Holomorphic elliptic bundles over elliptic curves
 
-For a holomorphic fibre bundle with elliptic base and elliptic fibre, the first Betti number is 2, 3 or 4. These cases give a bi-elliptic surface, a primary Kodaira surface or a complex torus, respectively. This classification requires the bundle structure. The existence of one smooth elliptic fibre alone does not supply it.
+For a holomorphic fiber bundle with elliptic base and elliptic fiber, the first Betti number is 2, 3 or 4. These cases give a bi-elliptic surface, a primary Kodaira surface or a complex torus, respectively. This classification requires the bundle structure. The existence of one smooth elliptic fiber alone does not supply it.
 
 See [`HasEllipticBundle.classification`](ComplexGeometry/Surface/EllipticBundle/Torus.lean).
