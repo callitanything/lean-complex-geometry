@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -310,6 +310,22 @@ A^{p,q}(X)=\mathcal H^{p,q}\oplus\bar\partial A^{p,q-1}(X)\oplus\bar\partial^*A^
 $$
 
 with $\mathcal H^{p,q}$ finite-dimensional. For $q=0$ the second summand is zero. [Harmonic forms](ComplexGeometry/Manifold/Hermitian/InnerProduct.lean) are those with $\bar\partial\varphi=0$ and $\bar\partial^*\varphi=0$. For $q=0$ the second condition is absent. The metric need not be Kähler. Independence of the linear coordinates is proved only for the pointwise inner product. [`bundle_decomposition`](ComplexGeometry/Manifold/Hermitian/Bundle.lean) is the same statement for forms with values in the bundle of a locally free sheaf of fixed finite rank with a chosen metric.
+
+### Kähler identities
+
+Keep the compact Hausdorff $X$, the linear coordinates and the Hermitian metric above. On smooth complex-valued forms of degree $k$ let $L\varphi=\omega\wedge\varphi$. The operators $L$, $\partial$, $\bar\partial$ and $d$ have [adjoints](ComplexGeometry/Manifold/Hermitian/Adjoint.lean) $\Lambda$, $\partial^*$, $\bar\partial^*$ and $d^*=\partial^*+\bar\partial^*$ for the $L^2$ inner product, and the inner product determines them. If the metric is Kähler, then [`lefschetzAdjoint_delBar` and `lefschetzAdjoint_del`](ComplexGeometry/Manifold/Hermitian/KahlerIdentities.lean) prove
+
+$$
+[\Lambda,\bar\partial]=-i\,\partial^*,\qquad[\Lambda,\partial]=i\,\bar\partial^*.
+$$
+
+Write $\Delta_D=DD^*+D^*D$ for $D=d,\partial,\bar\partial$. The [same file](ComplexGeometry/Manifold/Hermitian/KahlerIdentities.lean) proves
+
+$$
+\Delta_d=2\Delta_{\bar\partial}=2\Delta_\partial.
+$$
+
+For one-forms the first two identities read $\Lambda\bar\partial\varphi=-i\partial^*\varphi$ and $\Lambda\partial\varphi=i\bar\partial^*\varphi$. These are the identities for $\Lambda$ in part ii) and the equality of Laplacians in part iii) of Huybrechts, Proposition 3.1.12. Part i), the commutators of $L$ with the adjoints, and the commutation of $\Delta_d$ with the other operators are not stated for smooth forms. The operators and the identities do not use compactness, which is needed only for the inner product.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 

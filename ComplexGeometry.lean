@@ -5155,3 +5155,8 @@ public import ComplexGeometry.Manifold.Hermitian.Pointwise
 public import ComplexGeometry.Manifold.Hermitian.OfForm
 public import ComplexGeometry.Manifold.Hermitian.Bundle
 public import ComplexGeometry.Manifold.Hermitian.Existence
+public import ComplexGeometry.Manifold.Hermitian.Del
+public import ComplexGeometry.Manifold.Hermitian.TotalForm
+public import ComplexGeometry.Manifold.Hermitian.Operators
+public import ComplexGeometry.Manifold.Hermitian.Adjoint
+public import ComplexGeometry.Manifold.Hermitian.KahlerIdentities
