@@ -86,4 +86,14 @@ theorem moduleCohomologyδ_exact (q : ℕ) :
   exact (ShortComplex.ab_exact_iff_function_exact _).mp
     (Sheaf.H.longSequence_exact₁' (Oka.Grauert.under_exact hS) q (q + 1) rfl)
 
+omit hS in
+/-- The connecting map is natural for maps of short exact sequences. -/
+theorem moduleCohomologyδ_naturality
+    {S T : ShortComplex (SheafOfModules.{0} (holomorphicStructureSheaf E M))}
+    (hS : S.ShortExact) (hT : T.ShortExact) (f : S ⟶ T) (q : ℕ) (x : moduleCohomology S.X₃ q) :
+    moduleCohomologyδ hT q (moduleCohomologyMap q f.τ₃ x) =
+      moduleCohomologyMap (q + 1) f.τ₁ (moduleCohomologyδ hS q x) :=
+  Sheaf.H.δ_naturality q (q + 1) rfl (Oka.Grauert.under_exact hS) (Oka.Grauert.under_exact hT)
+    ((SheafOfModules.toSheaf _).mapShortComplex.map f) x
+
 end ComplexGeometry

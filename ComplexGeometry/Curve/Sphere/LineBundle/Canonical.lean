@@ -2,13 +2,14 @@ module
 
 public import ComplexGeometry.Curve.Sphere.Transition
 public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
-public import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Curve.Divisor.DivisorClass
 
 /-!
-# The canonical class of the projective line
+# The canonical line of the projective line
 
-In the two charts the differential with a double pole at infinity
-has constant coefficients after twisting by the double point.
+The form `dz` has divisor `-2[∞]`. It gives an isomorphism from the line of
+that divisor to the canonical line, with coefficient one at finite points.
+The canonical class follows from it.
 -/
 
 @[expose] public noncomputable section
@@ -21,80 +22,94 @@ namespace ComplexGeometry.RiemannSphere
 open CurveDivisor LineCocycle Function.locallyFinsuppWithin
 open scoped Classical
 
-/-- The scalar representing $dz$ after twisting by twice the point at infinity. -/
+/-- The coefficients of `dz` in the frames of the divisor line and the canonical line. -/
 def differentialValue (p : RiemannSphere) : ℂ := p.elim (-1) (fun _ ↦ 1)
 
-theorem coeff_differential_finite (a : ℂ) {x : RiemannSphere}
-    (hx : x ∈ ((canonicalLine ℂ RiemannSphere).tensor (hyperplane.power 2)).domain
-      ((↑a : RiemannSphere), (↑a : RiemannSphere))) :
-    ((canonicalLine ℂ RiemannSphere).tensor (hyperplane.power 2)).coeff
-      differentialValue ((↑a : RiemannSphere), (↑a : RiemannSphere)) x = 1 := by
+/-- The divisor of `dz`. -/
+def differentialDivisor : Function.locallyFinsupp RiemannSphere ℤ :=
+  (-2 : ℤ) • infinityDivisor
+
+theorem differentialDivisor_coe (z : ℂ) : differentialDivisor (↑z : RiemannSphere) = 0 := by
+  simp [differentialDivisor,infinityDivisor]
+
+private theorem quotient_finite (a : ℂ) {x : RiemannSphere}
+    (hK : x ∈ (canonicalLine ℂ RiemannSphere).domain (↑a : RiemannSphere))
+    (hL : x ∈ (line differentialDivisor).domain (↑a : RiemannSphere)) :
+    (canonicalLine ℂ RiemannSphere).coeff differentialValue (↑a : RiemannSphere) x /
+      (line differentialDivisor).factor x (↑a : RiemannSphere) x = 1 := by
+  have hf := coeff_of_eq_zero differentialDivisor (fun _ ↦ 1) hL (differentialDivisor_coe a)
+  have hf' : (line differentialDivisor).factor x (↑a : RiemannSphere) x = 1 :=
+    (mul_one _).symm.trans hf
+  rw [hf',div_one]
   induction x using OnePoint.rec with
   | infty =>
-      have hh := hx.1
-      change infinity ∈ (chartAt ℂ (↑a : RiemannSphere)).source at hh
-      simp [affine] at hh
+    change infinity ∈ (chartAt ℂ (↑a : RiemannSphere)).source at hK
+    simp [affine] at hK
   | coe z =>
-      have hf := coeff_formValue_finite 0 1 a hx.2
-      simp [LineCocycle.coeff, hyperplane, line, formValue] at hf
-      simp only [LineCocycle.coeff, tensor, power, canonicalLine, hyperplane, line,
-        differentialValue, id_eq]
-      rw [transition_affine, hf]
-      norm_num
+    change transition ℂ (↑z : RiemannSphere) (↑a : RiemannSphere) (↑z : RiemannSphere) * 1 = 1
+    rw [transition_affine,mul_one]
 
-theorem coeff_differential_infinity {x : RiemannSphere}
-    (hx : x ∈ ((canonicalLine ℂ RiemannSphere).tensor (hyperplane.power 2)).domain
-      (infinity, infinity)) :
-    ((canonicalLine ℂ RiemannSphere).tensor (hyperplane.power 2)).coeff
-      differentialValue (infinity, infinity) x = -1 := by
+private theorem quotient_infinity {x : RiemannSphere}
+    (hK : x ∈ (canonicalLine ℂ RiemannSphere).domain infinity)
+    (hL : x ∈ (line differentialDivisor).domain infinity) :
+    (canonicalLine ℂ RiemannSphere).coeff differentialValue infinity x /
+      (line differentialDivisor).factor x infinity x = -1 := by
   induction x using OnePoint.rec with
   | infty =>
-      simp [LineCocycle.coeff, tensor, power, canonicalLine, hyperplane, line,
-        CurveDivisor.factor, differentialValue, transition_self (mem_chart_source ℂ infinity)]
+    change transition ℂ infinity infinity infinity * (-1) /
+      CurveDivisor.factor _ infinity infinity infinity = -1
+    rw [transition_self (mem_chart_source ℂ infinity)]
+    simp [CurveDivisor.factor]
   | coe z =>
-      have hz : z ≠ 0 := by
-        have hh := hx.1
-        change (↑z : RiemannSphere) ∈ (chartAt ℂ infinity).source at hh
-        simpa using hh
-      have hf := coeff_formValue_infinity 0 1 hx.2
-      simp [LineCocycle.coeff, hyperplane, line, formValue] at hf
-      simp only [LineCocycle.coeff, tensor, power, canonicalLine, hyperplane, line,
-        differentialValue, id_eq]
-      rw [transition_infinity z hz, hf]
-      field_simp
-      rfl
+    have hz : z ≠ 0 := by
+      change (↑z : RiemannSphere) ∈ (chartAt ℂ infinity).source at hK
+      simpa using hK
+    have hf := coeff_of_ne differentialDivisor (fun _ ↦ 1) hL (OnePoint.coe_ne_infty z)
+    have hf' : (line differentialDivisor).factor (↑z : RiemannSphere) infinity ↑z =
+        equation differentialDivisor infinity ↑z * 1 := (mul_one _).symm.trans hf
+    have he : equation differentialDivisor infinity (↑z : RiemannSphere) = z ^ 2 := by
+      simp [equation,differentialDivisor,infinityDivisor,curveParameter]
+    rw [hf',he]
+    change transition ℂ (↑z : RiemannSphere) infinity (↑z : RiemannSphere) * 1 / (z ^ 2 * 1) = -1
+    rw [transition_infinity z hz]
+    field_simp
 
-theorem isTrivial_canonical_tensor_square :
-    ((canonicalLine ℂ RiemannSphere).tensor (hyperplane.power 2)).IsTrivial := by
-  let A := (canonicalLine ℂ RiemannSphere).tensor (hyperplane.power 2)
-  have hmem : differentialValue ∈ A.sections := by
-    apply A.mem_sections_iff_at_index.mpr
+/-- The isomorphism given by `dz`. -/
+def differentialIso : (line differentialDivisor).Iso (canonicalLine ℂ RiemannSphere) where
+  hom := ⟨differentialValue,by
+    apply ((line differentialDivisor).mem_hom_iff_at_index (canonicalLine ℂ RiemannSphere)).mpr
     intro x
     induction x using OnePoint.rec with
     | infty =>
-      apply (contMDiffAt_const : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ (fun _ : RiemannSphere ↦ (-1 : ℂ)) infinity).congr_of_eventuallyEq
-      filter_upwards [(A.domain (infinity, infinity)).isOpen.mem_nhds (A.mem_domain infinity)] with y hy
-      exact coeff_differential_infinity hy
+      apply (contMDiffAt_const (c := (-1 : ℂ))).congr_of_eventuallyEq
+      filter_upwards [((canonicalLine ℂ RiemannSphere).domain infinity).isOpen.mem_nhds
+          ((canonicalLine ℂ RiemannSphere).mem_domain infinity),
+        ((line differentialDivisor).domain infinity).isOpen.mem_nhds
+          ((line differentialDivisor).mem_domain infinity)] with y h₁ h₂
+      exact quotient_infinity h₁ h₂
     | coe z =>
-      apply (contMDiffAt_const : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ (fun _ : RiemannSphere ↦ (1 : ℂ)) ↑z).congr_of_eventuallyEq
-      filter_upwards [(A.domain (↑z, ↑z)).isOpen.mem_nhds (A.mem_domain ↑z)] with y hy
-      exact coeff_differential_finite z hy
-  refine ⟨⟨differentialValue, hmem⟩, ?_⟩
-  intro x
-  induction x using OnePoint.rec with
-  | infty => simp [differentialValue]
-  | coe z => simp [differentialValue]
+      apply (contMDiffAt_const (c := (1 : ℂ))).congr_of_eventuallyEq
+      filter_upwards [((canonicalLine ℂ RiemannSphere).domain (↑z : RiemannSphere)).isOpen.mem_nhds
+          ((canonicalLine ℂ RiemannSphere).mem_domain ↑z),
+        ((line differentialDivisor).domain (↑z : RiemannSphere)).isOpen.mem_nhds
+          ((line differentialDivisor).mem_domain ↑z)] with y h₁ h₂
+      exact quotient_finite z h₁ h₂⟩
+  ne_zero x := by
+    change differentialValue x ≠ 0
+    induction x using OnePoint.rec with
+    | infty => simp [differentialValue]
+    | coe z => simp [differentialValue]
+
+theorem differentialIso_coe (z : ℂ) : differentialIso.hom.val (↑z : RiemannSphere) = 1 := rfl
 
 theorem canonical_picardClass :
-    (canonicalLine ℂ RiemannSphere).picardClass = hyperplane.picardClass ^ (-2 : ℤ) := by
-  have hh := ((canonicalLine ℂ RiemannSphere).tensor (hyperplane.power 2)).picardClass_eq_one_iff.mpr
-    isTrivial_canonical_tensor_square
-  rw [picardClass_tensor, hyperplane.picardClass_power] at hh
-  calc
-    (canonicalLine ℂ RiemannSphere).picardClass =
-        ((canonicalLine ℂ RiemannSphere).picardClass * hyperplane.picardClass ^ (2 : ℤ)) *
-          hyperplane.picardClass ^ (-2 : ℤ) := by
-            rw [mul_assoc, ← zpow_add]; simp
-    _ = _ := by rw [hh, one_mul]
+    (canonicalLine ℂ RiemannSphere).picardClass = hyperplane.picardClass ^ (-2 : ℤ) :=
+  differentialIso.picardClass_eq.symm.trans (picardClass_zsmul infinityDivisor (-2))
+
+theorem isTrivial_canonical_tensor_square :
+    ((canonicalLine ℂ RiemannSphere).tensor (hyperplane.power 2)).IsTrivial := by
+  rw [← picardClass_eq_one_iff,picardClass_tensor,picardClass_power,canonical_picardClass,
+    ← zpow_add]
+  simp
 
 end ComplexGeometry.RiemannSphere

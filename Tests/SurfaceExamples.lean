@@ -15289,4 +15289,329 @@ example (e : E ≃L[ℂ] (Fin n → ℂ)) (hf : HasLocalFrames N r) (h : q + l =
 
 end DualityTraceTests
 
+section ModuleExtTests
+
+open TopologicalSpace IsManifold HolomorphicModule CategoryTheory CategoryTheory.Limits
+open CategoryTheory.Abelian
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace X]
+  [ChartedSpace E X] {A B C : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {r q : ℕ}
+
+-- The tensor product with a bundle keeps monomorphisms of arbitrary modules.
+example (hf : HasLocalFrames A r) (f : B ⟶ C) [Mono f] : Mono (moduleTensorMap (𝟙 A) f) := by
+  have := hf.preservesFiniteLimits_moduleTensorLeft
+  exact inferInstanceAs (Mono ((moduleTensorLeft A).map f))
+
+-- It acts additively on extensions, and keeps compositions.
+example (hf : HasLocalFrames A r) {D : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
+    {m n : ℕ} (h : q + m = n) (y y' : moduleExt B C q) (z : moduleExt C D m) :
+    haveI := hf.isTensorExact
+    extTensorLeft A ((y + y').comp z h) =
+      (extTensorLeft A y).comp (extTensorLeft A z) h +
+        (extTensorLeft A y').comp (extTensorLeft A z) h := by
+  have := hf.isTensorExact
+  rw [extTensorLeft_comp,map_add,Ext.add_comp]
+
+-- An extension of the structure sheaf is zero when its cohomology class is zero.
+example (y : moduleExt (unitModule E X) B q) (h : extToCohomology y = 0) : y = 0 :=
+  (moduleExtEquiv B q).injective (h.trans (map_zero (moduleExtEquiv B q)).symm)
+
+end ModuleExtTests
+
+section ModuleCupTests
+
+open TopologicalSpace IsManifold HolomorphicModule
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace X]
+  [ChartedSpace E X] {A B C : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {r p q n : ℕ}
+
+-- A bundle may be the first factor, with arbitrary coefficients in the second. In
+-- degree zero the product is a ⊗ b, with the section of the bundle on the left.
+example (hf : HasLocalFrames A r) (a : onOpen A (⊤ : Opens X)) (b : onOpen B (⊤ : Opens X)) :
+    haveI := hf.isTensorExact
+    moduleCohomologyZero (moduleTensor A B) (moduleCup (add_zero 0)
+      ((moduleCohomologyZero A).symm a) ((moduleCohomologyZero B).symm b)) = sectionTensor a b := by
+  have := hf.isTensorExact
+  exact (moduleCup_zero _ _).trans (congrArg₂ sectionTensor
+    ((moduleCohomologyZero A).apply_symm_apply a) ((moduleCohomologyZero B).apply_symm_apply b))
+
+-- Multiplication by the constant one loses nothing.
+example [IsTensorExact A] (x : moduleCohomology A p)
+    (h : moduleCup (add_zero p) x (moduleCohomologyOne E X) = 0) : x = 0 := by
+  rw [← moduleCup_one_right x,h,map_zero]
+
+-- For `x` of degree one the connecting map of the second factor changes the sign.
+-- The connecting map of the first factor does not, for `y` of degree one.
+example {S : CategoryTheory.ShortComplex (SheafOfModules.{0} (holomorphicStructureSheaf E X))}
+    [IsTensorExact A] (hS : S.ShortExact) (x : moduleCohomology A 1) (y : moduleCohomology S.X₃ 0) :
+    moduleCup (n := 2) rfl x (moduleCohomologyδ hS 0 y) =
+      -moduleCohomologyδ (hS.map_of_exact (moduleTensorLeft A)) 1 (moduleCup (n := 1) rfl x y) := by
+  refine (moduleCup_δ_right hS (n := 1) rfl x y).trans ?_
+  rw [pow_one,neg_one_smul]
+
+example {S : CategoryTheory.ShortComplex (SheafOfModules.{0} (holomorphicStructureSheaf E X))}
+    [IsTensorExact S.X₁] [IsTensorExact S.X₂] [IsTensorExact S.X₃] (hS : S.ShortExact)
+    (x : moduleCohomology S.X₃ 0) (y : moduleCohomology B 1) :
+    moduleCup (n := 2) rfl (moduleCohomologyδ hS 0 x) y =
+      moduleCohomologyδ (shortExact_moduleTensorRight hS B) 1 (moduleCup (n := 1) rfl x y) :=
+  moduleCup_δ_left hS (n := 1) rfl x y
+
+-- With a global section on the right the product is induced by a map of modules.
+example (hf : HasLocalFrames A r) (b : onOpen B (⊤ : Opens X)) (x : moduleCohomology A p)
+    (hx : moduleCohomologyMap p (tensorSectionRight A b) x ≠ 0) :
+    haveI := hf.isTensorExact
+    moduleCup (add_zero p) x ((moduleCohomologyZero B).symm b) ≠ 0 := by
+  have := hf.isTensorExact
+  rw [moduleCup_zero_right]
+  exact fun h ↦ hx ((congrArg (fun c ↦ moduleCohomologyMap p (tensorSectionRight A c) x)
+    ((moduleCohomologyZero B).apply_symm_apply b)).symm.trans h)
+
+-- A triple product may be computed from either side.
+example [IsTensorExact A] [IsTensorExact B] (x : moduleCohomology A 1) (y : moduleCohomology B 1)
+    (z : moduleCohomology C 1) (h : moduleCup (n := 2) rfl y z = 0) :
+    moduleCup (n := 3) rfl (moduleCup (n := 2) rfl x y) z = 0 := by
+  apply (moduleCohomologyEquiv 3 (moduleTensorAssoc A B C)).injective
+  refine (moduleCup_assoc rfl rfl rfl rfl x y z).trans ?_
+  rw [h,map_zero,map_zero]
+
+end ModuleCupTests
+
+section FormSheafTests
+
+open TopologicalSpace ANNSComparison ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry
+open HolBundle HolBundle.Presentation
+
+variable {X : Type} [TopologicalSpace X] {A : Atlas X} {r p q : ℕ}
+  {V : X → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [TopologicalSpace (Bundle.TotalSpace (ComplexTangent.H r) V)]
+  {P : Presentation A V r} {U : Opens X}
+
+-- A holomorphic multiple of a closed form is closed.
+example (f : A.Ring U) (v : P.Form U p q) (hv : P.dbar U p q v = 0) :
+    P.dbar U p q (f • v) = 0 := by
+  rw [FormSheaf.dbar_smul,hv,smul_zero]
+
+-- A closed form of type (p,q+1) is locally in the image of the Dolbeault operator.
+example : CategoryTheory.Epi (FormSheaf.dbarClosed P p q) :=
+  (FormSheaf.closedSequence_shortExact P p q).epi_g
+
+-- For any acyclic resolution the comparison has the sign minus one in degree one.
+open CategoryTheory CategoryTheory.Limits ANNS.ChapterII.ResolutionCycles in
+example {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D] [EnoughInjectives C]
+    (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] {K : CochainComplex C ℕ} {A : C}
+    {a : A ⟶ K.X 0} (h : ANNS.ChapterII.IsAcyclicResolution F K a) :
+    ResolutionBoundary.iterate F h.exact 1 0 1 rfl ≫
+      (F.rightDerived 1).map (h.augmentation F).inv ≫
+        (ANNS.ChapterII.ResolutionSign.canonical F h 1).hom =
+          -((cyclesComparison F K 1).hom ≫ (applied F K).homologyπ 1) :=
+  (ResolutionBoundary.iterate_canonical F h 1).trans (neg_one_zsmul _)
+
+-- The product of closed forms is closed.
+example {W : X → Type} [∀ x, AddCommGroup (W x)] [∀ x, Module ℂ (W x)]
+    [TopologicalSpace (Bundle.TotalSpace (ComplexTangent.H r) W)] {Q : Presentation A W r}
+    (B : Partners P Q) {i j k : ℕ} (v : P.Form U 0 i) (w : Q.Form U k j)
+    (hv : P.dbar U 0 i v = 0) (hw : Q.dbar U k j w = 0) :
+    (ScalarForm.trivialLine A).dbar U k (i + j) (FormSheaf.wedge B v w rfl) = 0 :=
+  FormSheaf.dbar_wedge_eq_zero B v w hv hw rfl
+
+-- For `v` of type `(0,1)` the operator passes `v` with the sign `-1`.
+example {W : X → Type} [∀ x, AddCommGroup (W x)] [∀ x, Module ℂ (W x)]
+    [TopologicalSpace (Bundle.TotalSpace (ComplexTangent.H r) W)] {Q : Presentation A W r}
+    (B : Partners P Q) {j k : ℕ} (v : P.Form U 0 1) (w : Q.Form U k j)
+    (hv : P.dbar U 0 1 v = 0) :
+    (ScalarForm.trivialLine A).dbar U k (1 + j) (FormSheaf.wedge B v w rfl) =
+      -FormSheaf.wedge B v (Q.dbar U k j w) rfl := by
+  rw [FormSheaf.dbar_wedge,hv,FormSheaf.wedge_zero_left,pow_one,zero_add]
+  exact neg_one_smul ℂ (FormSheaf.wedge B v (Q.dbar U k j w) rfl)
+
+-- For `q = l = 1` the signs of the two comparisons and of the product cancel.
+example : ANNS.ChapterII.ResolutionSign.sign 2 = -1 ∧
+    ANNS.ChapterII.ResolutionSign.sign 1 * ANNS.ChapterII.ResolutionSign.sign 1 = 1 := by
+  have h := FormSheaf.sign_add 1 1
+  rw [ANNS.ChapterII.ResolutionSign.sign_sq] at h
+  exact ⟨by simpa using h,ANNS.ChapterII.ResolutionSign.sign_sq 1⟩
+
+end FormSheafTests
+
+section SerreCupTests
+
+open TopologicalSpace IsManifold HolomorphicModule SerreDuality
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] [CompactSpace X]
+  {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {r : ℕ}
+
+-- Two classes of degree one on a surface. The formula has no sign.
+example (e : E ≃L[ℂ] (Fin 2 → ℂ)) (hf : HasLocalFrames N r) (x : moduleCohomology N 1)
+    (y : moduleCohomology (dualCoefficients E X N) 1) :
+    haveI := hf.isTensorExact
+    serrePairing E X e N hf rfl x y = canonicalTrace E X e
+      (moduleCohomologyMap 2 (dualEvaluation N (canonicalLine E X).moduleSheaf)
+        (moduleCup rfl x y)) := by
+  have := hf.isTensorExact
+  exact serrePairing_eq_cup E X e N hf rfl x y
+
+-- On a curve a class of degree one is paired with a section `y` by the map that
+-- `a ↦ a ⊗ y`, followed by the evaluation, induces in degree one.
+example (e : E ≃L[ℂ] (Fin 1 → ℂ)) (hf : HasLocalFrames N r) (x : moduleCohomology N 1)
+    (y : moduleCohomology (dualCoefficients E X N) 0) :
+    serrePairing E X e N hf (add_zero 1) x y = canonicalTrace E X e
+      (moduleCohomologyMap 1 (dualEvaluation N (canonicalLine E X).moduleSheaf)
+        (moduleCohomologyMap 1
+          (tensorSectionRight N (moduleCohomologyZero (dualCoefficients E X N) y)) x)) := by
+  have := hf.isTensorExact
+  rw [serrePairing_eq_cup,moduleCup_zero_right]
+
+-- On a curve the pairing agrees with the isomorphism when the class of `N` has degree
+-- zero, and is its negative when it has degree one.
+example (e : E ≃L[ℂ] (Fin 1 → ℂ)) (hf : HasLocalFrames N r) (x : moduleCohomology N 0)
+    (y : moduleCohomology (dualCoefficients E X N) 1) :
+    serrePairing E X e N hf (zero_add 1) x y = serreDualityEquiv E X e N hf (zero_add 1) x y := by
+  rw [serrePairing_apply,pow_zero,one_mul]
+
+example (e : E ≃L[ℂ] (Fin 1 → ℂ)) (hf : HasLocalFrames N r) (x : moduleCohomology N 1)
+    (y : moduleCohomology (dualCoefficients E X N) 0) :
+    serrePairing E X e N hf (add_zero 1) x y = -serreDualityEquiv E X e N hf (add_zero 1) x y := by
+  rw [serrePairing_apply,pow_one,neg_one_mul]
+
+set_option maxRecDepth 4000 in
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
+-- For forms of type `(0,1)` and `(1,0)` on a curve the isomorphism is the negative of
+-- the integral of `v ∧ w`.
+example (e : E ≃L[ℂ] (Fin 1 → ℂ)) (hf : HasLocalFrames N r)
+    (g : ANNS.ChapterIII.ComplexGeometry.Fundamental.Metric (ANNSComparison.pure E X e))
+    (v : closedDolbeaultForms (ANNSComparison.framedBundle E X e N hf).data 0 1)
+    (w : closedDolbeaultForms
+      (ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation.Dual.bundle
+        (ANNSComparison.framedBundle E X e N hf).data).data 1 0) :
+    let := borel X
+    let : BorelSpace X := ⟨rfl⟩
+    serreDualityEquiv E X e N hf (add_zero 1)
+      (ANNSComparison.dolbeaultEquiv E X e N hf 1 (dolbeaultClass v))
+      (dualDolbeaultEquiv E X e N hf 0 (dolbeaultClass w)) =
+        -(ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation.Partners.evaluation
+          (ANNSComparison.framedBundle E X e N hf).data).flip.integrate g v.val w.val := by
+  let := borel X
+  let : BorelSpace X := ⟨rfl⟩
+  have h := serrePairing_integral E X e N hf g (add_zero 1) v w
+  have hs := serrePairing_apply E X e N hf (add_zero 1)
+    (ANNSComparison.dolbeaultEquiv E X e N hf 1 (dolbeaultClass v))
+    (dualDolbeaultEquiv E X e N hf 0 (dolbeaultClass w))
+  rw [pow_one,neg_one_mul] at hs
+  exact neg_eq_iff_eq_neg.mp (hs.symm.trans h)
+
+end SerreCupTests
+
+section CechConnectingTests
+
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TauCeti.Topology CechComparison
+
+variable {X : TopCat.{0}} [CompactSpace X] [NormalSpace X]
+
+-- A section with zero Čech connecting class has zero connecting class.
+example {S : ShortComplex (X.Sheaf (ModuleCat.{0} ℂ))} (hS : S.ShortExact)
+    (hS' : (S.map forgetSheaf).ShortExact) (s : S.X₃.obj.obj (op ⊤))
+    (h : hS.cechCohomologyδ 0 (cechZero S.X₃ s) = 0) :
+    Sheaf.H.δ hS' 0 1 rfl ((Sheaf.H.equiv₀ _ (isTerminalTop (α := Opens X))).symm s) = 0 := by
+  rw [← comparison_δ hS hS' s,h,map_zero]
+
+-- The comparison carries a connecting class to the connecting class, not to its negative.
+example {S : ShortComplex (X.Sheaf (ModuleCat.{0} ℂ))} (hS : S.ShortExact)
+    (hS' : (S.map forgetSheaf).ShortExact) (s : S.X₃.obj.obj (op ⊤))
+    (h : comparison 1 S.X₁ (hS.cechCohomologyδ 0 (cechZero S.X₃ s)) =
+      -Sheaf.H.δ hS' 0 1 rfl ((Sheaf.H.equiv₀ _ (isTerminalTop (α := Opens X))).symm s)) :
+    (2 : ℤ) • Sheaf.H.δ hS' 0 1 rfl
+      ((Sheaf.H.equiv₀ _ (isTerminalTop (α := Opens X))).symm s) = 0 := by
+  rw [comparison_δ hS hS' s] at h
+  rw [two_zsmul]
+  exact eq_neg_iff_add_eq_zero.mp h
+
+-- If the lifts of two sections of one sheaf have the same differences, then the two
+-- connecting classes agree.
+example {T : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0})}
+    (hT : T.ShortExact) {ι : Type} (U : ι → Opens X) (hU : iSup U = ⊤)
+    (s s' : T.X₃.obj.obj (op ⊤)) (b b' : ∀ i, T.X₂.obj.obj (op (U i)))
+    (hb : ∀ i, T.g.hom.app (op (U i)) (b i) = ANNS.ChapterII.OrderedCech.res T.X₃.obj le_top s)
+    (hb' : ∀ i, T.g.hom.app (op (U i)) (b' i) = ANNS.ChapterII.OrderedCech.res T.X₃.obj le_top s')
+    (h : ∀ i k, ∃ a : T.X₁.obj.obj (op (U i ⊓ U k)),
+      T.f.hom.app (op (U i ⊓ U k)) a =
+        ANNS.ChapterII.OrderedCech.res T.X₂.obj inf_le_right (b k) -
+          ANNS.ChapterII.OrderedCech.res T.X₂.obj inf_le_left (b i) ∧
+      T.f.hom.app (op (U i ⊓ U k)) a =
+        ANNS.ChapterII.OrderedCech.res T.X₂.obj inf_le_right (b' k) -
+          ANNS.ChapterII.OrderedCech.res T.X₂.obj inf_le_left (b' i)) :
+    Sheaf.H.δ hT 0 1 rfl ((Sheaf.H.equiv₀ _ (isTerminalTop (α := Opens X))).symm s) =
+      Sheaf.H.δ hT 0 1 rfl ((Sheaf.H.equiv₀ _ (isTerminalTop (α := Opens X))).symm s') :=
+  (Sheaf.H.map_id_apply _).symm.trans (δ_eq_of_lifts hT hT (𝟙 _) U hU s s' b b' hb hb' h)
+
+-- The connecting class vanishes for a section with a lift on the whole space.
+example {T : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0})}
+    (hT : T.ShortExact) (b : T.X₂.obj.obj (op ⊤)) :
+    Sheaf.H.δ hT 0 1 rfl ((Sheaf.H.equiv₀ _ (isTerminalTop (α := Opens X))).symm
+      (T.g.hom.app (op ⊤) b)) = 0 := by
+  rw [δ_eq_of_sub hT _ 0 b (sub_zero _).symm,map_zero,map_zero]
+
+end CechConnectingTests
+
+section ResidueTraceTests
+
+open TopologicalSpace IsManifold SerreDuality LineCocycle
+
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [CompactSpace B] [T2Space B] [ConnectedSpace B]
+
+-- On a curve a change of the coordinate multiplies the trace by the quotient of `e(1)`.
+example (e e' : ℂ ≃L[ℂ] (Fin 1 → ℂ)) :
+    (e 1 0) • canonicalTrace ℂ B e' = (e' 1 0) • canonicalTrace ℂ B e := by
+  rw [canonicalTrace_eq_serreTrace,canonicalTrace_eq_serreTrace,smul_smul,smul_smul]
+  congr 1
+  ring
+
+-- For the standard coordinate the constant is `-2πi`.
+example (x : (canonicalLine ℂ B).cohomology 1) :
+    canonicalTrace ℂ B (ContinuousLinearEquiv.funUnique (Fin 1) ℂ ℂ).symm x =
+      -(2 * Real.pi * Complex.I) * serreTrace B x := by
+  rw [canonicalTrace_eq_serreTrace]
+  simp
+
+end ResidueTraceTests
+
+section SphereDensityTests
+
+open RiemannSphere LineCocycle SerreDuality ANNSComparison Filter
+open scoped Topology
+
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
+-- The class in `exists_logForm`, the constant between the two traces and the integral of
+-- the density agree for every coordinate. By `exists_logForm` the trace is also `2πi`.
+example (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) (χ : ℝ → ℝ) (hs : ContDiff ℝ ∞ χ)
+    (h₀ : ∀ᶠ t in 𝓝 (0 : ℝ), χ t = 1) (h₁ : ∀ t : ℝ, 1 ≤ t → χ t = 0) :
+    canonicalTrace ℂ RiemannSphere e (-((e 1 0)⁻¹ • sphereLogClass)) =
+      ∫ z : ℂ, (-2 * Complex.I) * Complex.ofReal (deriv χ (‖z‖ ^ 2)) := by
+  have hi := sphere_integral_eq_residue_trace χ hs h₀ h₁ 1
+  rw [one_smul,serreTrace_sphereLogClass,mul_one,mul_one] at hi
+  have hc := PlaneResidue.apply_one_ne_zero e
+  rw [hi,canonicalTrace_eq_serreTrace,LinearMap.smul_apply,map_neg,map_smul,
+    serreTrace_sphereLogClass,smul_eq_mul,smul_eq_mul]
+  field_simp
+
+-- The density vanishes at zero, although `dz/z` has a pole there.
+example (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) (χ : ℝ → ℝ) (hs : ContDiff ℝ ∞ χ)
+    (h₀ : ∀ᶠ t in 𝓝 (0 : ℝ), χ t = 1) (h₁ : ∀ t : ℝ, 1 ≤ t → χ t = 0) :
+    ∃ τ : closedDolbeaultForms (ScalarForm.trivialLine (coordinateAtlas ℂ RiemannSphere e)) 1 1,
+      ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation.Form.point τ.val
+        (ScalarForm.display (ResidueTrace.chartDisplay RiemannSphere e origin ⊤)) origin 0 = 0 := by
+  obtain ⟨τ,h,-,-,-⟩ := exists_logForm e χ hs h₀ h₁
+  refine ⟨τ,(h 0 0).trans ?_⟩
+  have hd : deriv χ (‖(0 : ℂ)‖ ^ 2) = 0 := by
+    rw [norm_zero,zero_pow two_ne_zero]
+    exact (Filter.EventuallyEq.deriv_eq h₀).trans (deriv_const _ _)
+  rw [hd,Complex.ofReal_zero,neg_zero,zero_div,zero_smul]
+
+end SphereDensityTests
+
 end ComplexGeometry.Tests

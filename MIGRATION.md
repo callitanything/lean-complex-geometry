@@ -1,31 +1,6 @@
-# Updating imports
+# Updating imports and declarations
 
-If you use `import ComplexGeometry`, keep it. The library still exports the same Lean namespaces. The reorganization changes the names of individual modules. For example, the Riemann–Roch theorem for line bundles on a compact Riemann surface now lives under `Curve`.
-
-```lean
-import ComplexGeometry.Curve.RiemannRoch.Basic
-```
-
-## Find a module
-
-[ModuleRenames.tsv](ModuleRenames.tsv) lists every project module at the time of the reorganization. Each row has the old name and the new name separated by one tab, with no header. For an exact lookup from the package root, run
-
-```sh
-awk -F '\t' '$1 == "ComplexGeometry.LineBundle.RiemannRoch" {print $2}' ModuleRenames.tsv
-```
-
-The following paths all start with `ComplexGeometry.`.
-
-| Previous import | Current import |
-|---|---|
-| `LineBundle.RiemannRoch` | [`Curve.RiemannRoch.Basic`](ComplexGeometry/Curve/RiemannRoch/Basic.lean) |
-| `LineBundle.CurveSerreDuality` | [`Curve.SerreDuality.Basic`](ComplexGeometry/Curve/SerreDuality/Basic.lean) |
-| `Sheaf.Grauert` | [`Sheaf.Coherent.Grauert`](ComplexGeometry/Sheaf/Coherent/Grauert.lean) |
-| `Surfaces.PointBlowup` | [`Surface.Blowup.Basic`](ComplexGeometry/Surface/Blowup/Basic.lean) |
-| `Surfaces.MinimalExistence` | [`Surface.MinimalModel.Existence`](ComplexGeometry/Surface/MinimalModel/Existence.lean) |
-| `Surfaces.EllipticDualFormula` | [`Surface.Elliptic.Canonical.BundleFormula`](ComplexGeometry/Surface/Elliptic/Canonical/BundleFormula.lean) |
-
-Replace the module name in each affected import. Preserve modifiers such as `public` and `all`. A directory name alone need not be an importable module. Check a specific import with `lake build +ComplexGeometry.Curve.RiemannRoch.Basic` and rebuild the packages that depend on it. Scripts that name source files or generated files also need the corresponding paths.
+If you use `import ComplexGeometry`, keep it. This page lists changes that affect users who import individual modules or who use declarations that were removed.
 
 ## Import local frames and duality separately
 
@@ -34,7 +9,7 @@ Replace the module name in each affected import. Preserve modifiers such as `pub
 | Declaration | Module |
 |---|---|
 | `HolomorphicModule.HasLocalFrames` | `ComplexGeometry.Sheaf.Module.Rank.LocalFrames` |
-| Local freeness and the rank of each fibre | `ComplexGeometry.Sheaf.Module.Rank.LocalFrameRank` |
+| Local freeness and the rank of each fiber | `ComplexGeometry.Sheaf.Module.Rank.LocalFrameRank` |
 | `ANNSComparison.framedBundleIso` | `ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation` |
 | `SerreDuality.groupComparison` | `ComplexGeometry.Sheaf.Duality.Groups.Basic` |
 | `SerreDuality.groupEquiv` and `comparison_abstract` | `ComplexGeometry.Sheaf.Duality.Groups.Equivalence` |
@@ -106,3 +81,31 @@ The implicit arguments of `HolomorphicDeRham.representative`,
 `representative_apply` and `representative_restrict` changed order when
 their universes were generalized. Calls with explicit arguments are
 unaffected.
+
+## Replace declarations on the canonical line of the Riemann sphere
+
+The canonical class of the Riemann sphere now follows from the isomorphism
+given by the differential of the affine coordinate.
+Coefficients at finite points are given by `differentialIso_coe`. At infinity the
+coefficient is $-1$, by definition of `differentialValue`.
+
+| Removed | Use instead |
+|---|---|
+| `RiemannSphere.coeff_differential_finite`, `coeff_differential_infinity` | [`RiemannSphere.differentialIso`](ComplexGeometry/Curve/Sphere/LineBundle/Canonical.lean) with `differentialIso_coe`, or `isTrivial_canonical_tensor_square` |
+
+## Change the order of the forms in the pairing of Serre duality
+
+`SerreDuality.serrePairing` now integrates $v\wedge w$, with the form $v$ of type
+$(0,q)$ with values in the bundle on the left. It was $\int_X w\wedge v$. The new
+pairing is $(-1)^q$ times the old one. With this order it is the
+[cup product followed by evaluation and the trace](ComplexGeometry/Sheaf/Duality/Cup.lean),
+without a sign. `serreDualityEquiv` and the equalities of dimensions did not change.
+
+| Before | Now |
+|---|---|
+| `serrePairing E M e N hf h x y`, with the old value | `serreDualityEquiv E M e N hf h x y` |
+| `serrePairing_dolbeault`, with the old value | `serreDualityEquiv_dolbeault` |
+| `serrePairing_apply`, without a factor | `serrePairing_apply`, with the factor `(-1) ^ q` |
+| `serrePairing_integral`, with value `(Partners.evaluation _).integrate g w.val v.val` | The same name, with value `(Partners.evaluation _).flip.integrate g v.val w.val`. For the old integral use `serreDualityEquiv_dolbeault` on the classes of `v` and `w` |
+| `serrePairing_eq_trace` and `pairingDol_eq_formTrace`, with `topForm _ (contract h w.val v.val)` | The same names, with `ANNSComparison.FormSheaf.wedgeCycle (Partners.evaluation _) v w h`. In `pairingDol_eq_formTrace` the left side is now the pairing of `(Partners.evaluation _).flip` |
+| `SerreDuality.contract h w v` | `ANNSComparison.FormSheaf.wedge (Partners.evaluation B.data) v w h`, equal to `(-1) ^ q` times the old form |

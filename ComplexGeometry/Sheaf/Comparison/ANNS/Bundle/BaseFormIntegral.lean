@@ -83,7 +83,7 @@ private theorem multiply_coefficient (a : P.Display) (x : X) (i j : Fin 1) :
   simp
 
 /-- Multiplication by the constant one gives back the scalar form. -/
-private theorem evaluate_multiply_unitForm (f : (trivialLine A).Form U p q) (d : P.Inside U) {x : X}
+theorem evaluate_multiply_unitForm (f : (trivialLine A).Form U p q) (d : P.Inside U) {x : X}
     (hx : x ∈ d.val.base) :
     Bidegree.evaluate d.val.domain (d.val.e x)
       ((multiply A).localWedge f (unitForm A U) ⟨display d.val,d.property⟩) =

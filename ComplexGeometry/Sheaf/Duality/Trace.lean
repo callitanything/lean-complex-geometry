@@ -1,17 +1,15 @@
 module
 
 public import ComplexGeometry.Sheaf.Duality.Pairing
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
+public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Wedge
 public import ANNS.ChapterIII.ExcessDolbeault
 
 /-!
 # The trace by integration
 
 Integration of forms of type `(n,n)` gives a trace on the top cohomology of
-the canonical line. The duality pairing is the trace of the product of forms,
-contracted by evaluation. The product is formed on differential forms. Its
-relation to a cup product on sheaf cohomology, and the compatibility of the
-comparison maps with the evaluation of the coefficient sheaves, are not proved.
+the canonical line. The duality pairing is the trace of the product `v ∧ w` of
+forms, contracted by evaluation, with the form in the bundle on the left.
 -/
 
 @[expose] public noncomputable section
@@ -39,20 +37,6 @@ def topForm (b : A.Pure n) (f : (Line.trivial A).data.Form ⊤ n n) :
 
 variable {B : HolBundle.Object A r} {q l : ℕ}
 
-/-- The product of a form in the dual bundle and a form in the bundle, contracted
-by evaluation. It is a scalar form of type `(n,n)`. -/
-def contract (h : q + l = n) (w : (Dual.bundle B.data).data.Form ⊤ n l)
-    (v : B.data.Form ⊤ 0 q) : (Line.trivial A).data.Form ⊤ n n :=
-  ScalarForm.toForm ((Partners.evaluation B.data).wedge w v) fun a ↦ by
-    have hw : (Partners.evaluation B.data).localWedge w v a ∈
-        degree a.val.domain (n + 0) (l + q) :=
-      Submodule.sum_mem _ fun i _ ↦
-        let u : Local a.val.domain := w.val ((Partners.evaluation B.data).inside a) i
-        have hi : u ∈ degree a.val.domain n l :=
-          w.property.2 _ ((Partners.evaluation B.data).inside a).property i
-        wedge_degree (U := a.val.domain) hi (v.property.2 _ a.property i)
-    rwa [Nat.add_zero,Nat.add_comm l q,h] at hw
-
 variable [T2Space X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
   {b : A.Pure n} (g : Fundamental.Metric b)
 
@@ -72,12 +56,12 @@ theorem formTrace_toForm (α : B.data.BaseForm ⊤)
     formTrace g (dolbeaultClass (topForm b (ScalarForm.toForm α hα))) = Hodge.integral g α :=
   ScalarForm.integrate_toForm g α hα
 
-/-- The duality pairing of closed forms is the trace of their product. -/
+/-- The integral of the product `v ∧ w` of closed forms is the trace of its class. -/
 theorem pairingDol_eq_formTrace (h : q + l = n) (v : closedDolbeaultForms B.data 0 q)
     (w : closedDolbeaultForms (Dual.bundle B.data).data n l) :
-    (Partners.evaluation B.data).pairingDol g 0 q n l (dolbeaultClass v) (dolbeaultClass w) =
-      formTrace g (dolbeaultClass (topForm b (contract h w.val v.val))) :=
-  (formTrace_toForm g _ _).symm
+    (Partners.evaluation B.data).flip.pairingDol g n l 0 q (dolbeaultClass w) (dolbeaultClass v) =
+      formTrace g (dolbeaultClass (FormSheaf.wedgeCycle (Partners.evaluation B.data) v w h)) :=
+  (formTrace_toForm (B := Dual.bundle B.data) g _ _).symm
 
 end Forms
 
@@ -88,7 +72,8 @@ variable [T2Space M] [CompactSpace M] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)
 /-- The trace on the top cohomology of the canonical line, by integration of
 forms of type `(n,n)` for the complex orientation. No power of `2πi` enters. It
 is defined with the coordinates `e`. A change of `e` should multiply it by a
-determinant. This is not proved here. -/
+determinant. This is proved only on compact connected curves, where
+`canonicalTrace_eq_serreTrace` gives `-2πi e(1)` times the residue trace. -/
 def canonicalTrace : (canonicalLine E M).cohomology n →ₗ[ℂ] ℂ :=
   let := borel M
   let : BorelSpace M := ⟨rfl⟩
@@ -124,15 +109,16 @@ theorem canonicalTrace_toForm (g : Fundamental.Metric (ANNSComparison.pure E M e
 
 variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) {r : ℕ} (hf : HasLocalFrames N r)
 
-/-- On closed forms the duality pairing is the trace of the product, contracted
-by evaluation, with the form in the dual bundle on the left. -/
+/-- On closed forms the duality pairing is the trace of the product `v ∧ w`,
+contracted by evaluation. -/
 theorem serrePairing_eq_trace {q l : ℕ} (h : q + l = n)
     (v : closedDolbeaultForms (framedBundle E M e N hf).data 0 q)
     (w : closedDolbeaultForms (Dual.bundle (framedBundle E M e N hf).data).data n l) :
     serrePairing E M e N hf h (dolbeaultEquiv E M e N hf q (dolbeaultClass v))
       (dualDolbeaultEquiv E M e N hf l (dolbeaultClass w)) =
       canonicalTrace E M e (canonicalDolbeaultEquiv E M e n
-        (dolbeaultClass (topForm (ANNSComparison.pure E M e) (contract h w.val v.val)))) := by
+        (dolbeaultClass (FormSheaf.wedgeCycle
+          (Partners.evaluation (framedBundle E M e N hf).data) v w h))) := by
   let := borel M
   let : BorelSpace M := ⟨rfl⟩
   let g := Tangent.Hermitian.choose (ANNSComparison.pure E M e)
