@@ -14443,7 +14443,6 @@ run_cmd do
 #print axioms ComplexGeometry.SurfaceAnalysis.Twist.δ_mul
 #print axioms ComplexGeometry.SurfaceAnalysis.Twist.act_mul
 #print axioms ComplexGeometry.SurfaceAnalysis.Twist.δ_add
-#print axioms ComplexGeometry.SurfaceAnalysis.Betti.realHomologyEquiv
 #print axioms ComplexGeometry.SurfaceAnalysis.Betti.deRham_rank
 #print axioms ComplexGeometry.SurfaceAnalysis.Curvature.Weight.closed
 #print axioms ComplexGeometry.SurfaceAnalysis.Curvature.Weight.invariant
@@ -15343,6 +15342,7 @@ run_cmd do
 #print axioms ComplexGeometry.HolomorphicDeRham.representative
 #print axioms ComplexGeometry.HolomorphicDeRham.representative_apply
 #print axioms ComplexGeometry.HolomorphicDeRham.representative_restrict
+#print axioms ComplexGeometry.HolomorphicDeRham.representative_eventuallyEq
 #print axioms ComplexGeometry.HolomorphicDeRham.sections
 #print axioms ComplexGeometry.HolomorphicDeRham.regular
 #print axioms ComplexGeometry.HolomorphicDeRham.eventually_regular
@@ -16508,6 +16508,8 @@ run_cmd do
 #print axioms ComplexGeometry.deRhamPeriodEquiv
 #print axioms ComplexGeometry.deRhamPeriodEquiv_apply
 #print axioms ComplexGeometry.bettiNumber_eq_rank_deRhamCohomology
+#print axioms ComplexGeometry.finrank_deRhamCohomology
+#print axioms ComplexGeometry.finrank_integralHomology_eq_finrank_realHomology
 #print axioms ComplexGeometry.deRhamPeriodEquiv_loop
 #print axioms ComplexGeometry.deRhamPeriodEquiv_loop_integral
 #print axioms ComplexGeometry.deRhamPeriodEquiv_one

@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Manifold.Germ.ScalarGerm
 public import ComplexGeometry.Sheaf.Canonical.PowerModule
 public import ComplexGeometry.Sheaf.HolomorphicForm.Regular
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Representative
 
 /-!
 # The sheaf of holomorphic forms of a given degree
@@ -18,6 +19,8 @@ open scoped ContDiff Manifold Topology Classical
 
 namespace ComplexGeometry.HolomorphicForm
 
+open HolomorphicDeRham (representative representative_apply representative_eventuallyEq)
+
 open CategoryTheory Opposite
 
 set_option backward.isDefEq.respectTransparency false
@@ -26,21 +29,6 @@ set_option backward.isDefEq.respectTransparency.types false
 variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   {p : ℕ} {U V : Opens X} {x : X}
-
-/-- Extend by zero to state regularity. Only the values on the open set matter. -/
-def representative (s : U → E [⋀^Fin p]→L[ℂ] ℂ) (x : X) : E [⋀^Fin p]→L[ℂ] ℂ :=
-  if h : x ∈ U then s ⟨x,h⟩ else 0
-
-omit [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] in
-theorem representative_apply (s : U → E [⋀^Fin p]→L[ℂ] ℂ) (hx : x ∈ U) :
-    representative s x = s ⟨x,hx⟩ := dite_eq_left hx
-
-omit [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] in
-theorem representative_eventuallyEq {s : U → E [⋀^Fin p]→L[ℂ] ℂ}
-    {α : X → E [⋀^Fin p]→L[ℂ] ℂ} (h : ∀ y : U, s y = α y) (hx : x ∈ U) :
-    representative s =ᶠ[𝓝 x] α := by
-  filter_upwards [U.isOpen.eventually_mem hx] with y hy
-  rw [representative_apply _ hy,h]
 
 variable (E p U) in
 /-- Holomorphic forms of degree `p` over an open set. -/

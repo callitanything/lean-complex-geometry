@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometryHRR.CotangentSheafIso
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.SheafIso
+public import ComplexGeometry.Sheaf.HolomorphicForm.DegreeOne
 public import ComplexGeometryHRR.ActualBundleHRR
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
 
@@ -24,6 +25,18 @@ variable (X : Type) [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ
 variable {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
 local notation "W" => EuclideanSpace ℝ (Fin (n * 2))
 local notation "HT" => (TangentSpace 𝓘(ℂ, H n) : X → Type)
+
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
+omit [T2Space X] [CompactSpace X] in
+/-- The original cotangent sheaf and the section sheaf of the actual
+ANNS holomorphic cotangent bundle agree over the transferred atlas. The
+isomorphism passes through holomorphic forms of degree one. -/
+def cotangentSheafIso :
+    changeBase E X e (HolomorphicDeRham.cotangent E X) ≅
+      (Tangent.cotangent (pure E X e)).data.sheaf :=
+  (SheafOfModules.restrictScalars (structureIso E X e).hom).mapIso (HolomorphicForm.oneIso E X) ≪≫
+    (omegaIso E X e 1).symm ≪≫ Tangent.omegaOne (pure E X e)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in

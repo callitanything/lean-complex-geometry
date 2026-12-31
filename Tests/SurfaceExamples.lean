@@ -14860,6 +14860,23 @@ example [PathConnectedSpace M] (α : closedOneForms E M) :
   rw [← firstDeRhamFormEquiv_mk]
   exact deRhamPeriodEquiv_one _
 
+-- A vanishing group of integral homology gives vanishing real dimension,
+-- also on a noncompact manifold.
+example (k : ℕ) [Subsingleton (IntegralHomology M k)] :
+    Module.finrank ℝ (deRhamCohomology 𝓘(ℝ,E) M k) = 0 :=
+  (finrank_deRhamCohomology E M k).trans Module.finrank_zero_of_subsingleton
+
+-- On a closed oriented surface, integral homology in degree zero has the
+-- dimension of real homology in degree two.
+open CategoryTheory AlgebraicTopology in
+example {F S : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace S] [ChartedSpace F S] [IsManifold 𝓘(ℝ,F) ∞ S] [T2Space S] [CompactSpace S]
+    (o : TauCeti.Manifold.Orientation 𝓘(ℝ,F) S (Fin 2)) (hF : Module.finrank ℝ F = 2) :
+    Module.finrank ℤ (IntegralHomology S 0) =
+      Module.finrank ℝ (((singularHomologyFunctor (ModuleCat.{0} ℝ) 2).obj (ModuleCat.of ℝ ℝ)).obj
+        (TopCat.of S)) :=
+  finrank_integralHomology_eq_finrank_realHomology (n := 1) o hF (p := 0) (q := 2) rfl
+
 end DeRhamPeriodTests
 
 section HolomorphicFormTests

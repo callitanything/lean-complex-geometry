@@ -74,3 +74,35 @@ Start with [Main theorems](MainTheorems.md) for hypotheses and direct links to p
 | Holomorphic line bundles, sheaves and families over curves | [LineBundle](ComplexGeometry/LineBundle), [Sheaf](ComplexGeometry/Sheaf), [Fibration](ComplexGeometry/Fibration) |
 | Complex manifolds and local analytic arguments | [Manifold](ComplexGeometry/Manifold), [Analysis](ComplexGeometry/Analysis) |
 | Algebraic and topological tools | [Algebra](ComplexGeometry/Algebra), [Topology](ComplexGeometry/Topology) |
+
+## Replace declarations removed with the comparison of holomorphic forms
+
+The following declarations were removed when the comparison of holomorphic
+forms and the de Rham comparison in every degree made them redundant.
+
+| Removed | Use instead |
+|---|---|
+| `HolomorphicForm.representative`, `representative_apply`, `representative_eventuallyEq` | The declarations of the same names in `HolomorphicDeRham`, from [`Sheaf.HolomorphicDeRham.Representative`](ComplexGeometry/Sheaf/HolomorphicDeRham/Representative.lean) |
+| `SurfaceAnalysis.Betti.realHomologyEquiv` | [`finrank_deRhamCohomology`](ComplexGeometry/Manifold/OneForm/Cohomology/DeRhamPeriods.lean) for the comparison of ranks |
+| `IndexInterop.LineFrame.frame_singleton` | `HolomorphicModule.IsFrame.isFreeTuple` |
+| `IndexInterop.LineFrame.line_frames` | `LineCocycle.hasLocalFrames` |
+| `IndexInterop.transferred_velocity` | `ANNSComparison.velocity_eq` |
+| `IndexInterop.preferred_tangent_read` | `ANNSComparison.tangent_read_self` |
+| `IndexInterop.preferred_tangent_write` | `ANNSComparison.tangent_write` |
+
+`IndexInterop.cotangentSheafIso` keeps its name and type. Import
+`ComplexGeometryHRR.CotangentHRR` for it. The module
+`ComplexGeometryHRR.CotangentSheafIso` no longer exists.
+
+These helpers of the optional package have no replacement:
+`IndexInterop.good_iff_banach`, `covectorModelEquiv`,
+`covector_express_chart`, `covector_good_iff_regular`,
+`cotangent_section_iff`, `cotangentSectionToCore` and
+`cotangentSectionToCore_bijective`. The comparison they supported is
+[`ANNSComparison.omegaIso`](ComplexGeometry/Sheaf/Comparison/ANNS/Form/SheafIso.lean)
+in degree one.
+
+The implicit arguments of `HolomorphicDeRham.representative`,
+`representative_apply` and `representative_restrict` changed order when
+their universes were generalized. Calls with explicit arguments are
+unaffected.

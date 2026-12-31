@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Intersection.Positive.Rank
 public import ComplexGeometry.Surface.Intersection.Pairing.ChernPairing
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 
 /-!
 # Integral expansions and comparison of pairings

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometryHRR.SurfaceDetNaturality
-public import ComplexGeometryHRR.CotangentTangentRead
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Tangent
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.CanonicalLine
 
 @[expose] public section
@@ -40,7 +40,7 @@ theorem determinant_read_change (p x : X) (hp : x ∈ (chartAt E p).source)
   have hwrite (u : H 2) : P.write p x u = J *ᵥ u := by
     have h := Tangent.coordinate b p x hp' hx' u
     have ht : J *ᵥ u = b.velocity p x x u := h
-    rw [P.transition_apply hx' hp', preferred_tangent_read] at h
+    rw [P.transition_apply hx' hp', tangent_read_self] at h
     exact h.trans ht.symm
   have hv : J *ᵥ P.read p x v = v := by
     rw [← hwrite, P.write_read hp']

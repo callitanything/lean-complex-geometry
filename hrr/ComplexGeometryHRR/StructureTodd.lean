@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometryHRR.UnitToddSeries
-public import ComplexGeometryHRR.LineFrames
+public import ComplexGeometry.LineBundle.Sheaf.LocalFrames
 public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
 
 @[expose] public section
@@ -50,7 +50,7 @@ theorem structure_euler_eq_todd :
   let L := LineCocycle.trivial E X
   let P := HolBundle.ProductBundle.bundle (coordinateAtlas E X e) 1
   have h := euler_eq_actual_bundle_characteristic_number E X e L.moduleSheaf
-    (IndexInterop.LineFrame.line_frames L) P (trivialLineProductIso E X e)
+    L.hasLocalFrames P (trivialLineProductIso E X e)
   rw [product_line_coefficient_one] at h
   change (structureEulerChar E X : ℚ) = compactManifoldCohomologyIntegral (interleavedOrientation b)
       (ordinaryDegree (Nat.mul_comm n 2).symm

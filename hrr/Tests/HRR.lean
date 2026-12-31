@@ -15,7 +15,7 @@ open ComplexGeometry in
 open scoped RiemannSphere in
 example :
     chernCharacterToddNumber RiemannSphere.hyperplane.moduleSheaf
-      (IndexInterop.LineFrame.line_frames RiemannSphere.hyperplane) = 2 := by
+      RiemannSphere.hyperplane.hasLocalFrames = 2 := by
   have hg : curveGenus RiemannSphere = 0 :=
     (curveGenus_eq_zero_iff_sphere _).mpr ⟨Diffeomorph.refl _ _ _⟩
   rw [← hirzebruchRiemannRoch]
@@ -130,18 +130,8 @@ run_cmd do
 #print axioms IndexInterop.coord_toComplex
 #print axioms IndexInterop.smooth_interleavedChartMatrix
 #print axioms IndexInterop.interleavedChartMatrix
-#print axioms IndexInterop.good_iff_banach
 #print axioms IndexInterop.cotangent_euler_eq_characteristic_number
-#print axioms IndexInterop.covectorModelEquiv
-#print axioms IndexInterop.covector_express_chart
-#print axioms IndexInterop.covector_good_iff_regular
-#print axioms IndexInterop.cotangent_section_iff
-#print axioms IndexInterop.cotangentSectionToCore
-#print axioms IndexInterop.cotangentSectionToCore_bijective
 #print axioms IndexInterop.cotangentSheafIso
-#print axioms IndexInterop.preferred_tangent_read
-#print axioms IndexInterop.preferred_tangent_write
-#print axioms IndexInterop.transferred_velocity
 #print axioms IndexInterop.dual_of_derivative
 #print axioms IndexInterop.dual_linear_apply
 #print axioms IndexInterop.normalizedDual
@@ -272,8 +262,6 @@ run_cmd do
 #print axioms IndexInterop.surface_integral_eq
 #print axioms IndexInterop.plane_example
 #print axioms IndexInterop.blowup_example
-#print axioms IndexInterop.LineFrame.frame_singleton
-#print axioms IndexInterop.LineFrame.line_frames
 #print axioms IndexInterop.toCoordinates
 #print axioms IndexInterop.unitTopology
 #print axioms IndexInterop.toModel
