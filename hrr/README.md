@@ -67,7 +67,7 @@ import ComplexGeometryHRR
 
 ### Chern forms of a connection
 
-[`deRhamSingular_connectionChernForm`](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) states $[c_k(\nabla)]=c_k(E)$ for a smooth complex linear connection on a smooth complex vector bundle over a compact manifold. The [guide](../MainTheorems.md#chern-forms-of-a-connection) gives the definitions. The model space of the manifold is any finite-dimensional real vector space. The bundle is given by the classes of Mathlib, with model fiber `EuclideanSpace ℂ (Fin r)`, and the [definition of the forms](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) allows any finite-dimensional model fiber with a Hermitian inner product. For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWeil/LineClass.lean) gives the periods of the curvature form of a metric. The norms and the real bundle structure on the fibers of a line bundle are scoped instances, so use `open scoped IndexInterop.ChernWeil`.
+[`deRhamSingular_connectionChernForm`](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) states $[c_k(\nabla)]=c_k(E)$ for a smooth complex linear connection on a smooth complex vector bundle over a compact manifold. The [guide](../MainTheorems.md#chern-forms-of-a-connection) gives the definitions. The model space of the manifold is any finite-dimensional real vector space. The bundle is given by the classes of Mathlib, with model fiber `EuclideanSpace ℂ (Fin r)`, and the [definition of the forms](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) allows any finite-dimensional model fiber with a Hermitian inner product. For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWeil/LineClass.lean) gives the periods of the curvature form of a metric, and [`exists_firstChern_iff_mem_hodgePiece`](ComplexGeometryHRR/ChernWeil/ChernType.lean) characterizes the first Chern classes of holomorphic line bundles on a compact connected complex manifold as the integral classes of type $(1,1)$. The norms and the real bundle structure on the fibers of a line bundle are scoped instances, so use `open scoped IndexInterop.ChernWeil`.
 
 ~~~lean
 import ComplexGeometryHRR
@@ -77,6 +77,7 @@ import ComplexGeometryHRR
 #check IndexInterop.ChernWeil.deRhamSingular_connectionChernForm
 #check IndexInterop.ChernWeil.connectionChernForm_lineChernConnection
 #check IndexInterop.ChernWeil.period_weight_form
+#check IndexInterop.ChernWeil.exists_firstChern_iff_mem_hodgePiece
 ~~~
 
 ### The index theorem alone
