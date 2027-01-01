@@ -6,7 +6,7 @@ Mathlib's binary cache. Lake may initialize packages on the first invocation.
 
 import argparse
 import collections
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 import json
 import os
@@ -149,7 +149,7 @@ def check_axioms(modules, verbose):
           f"and {len(entries)} named axiom reports. Counts by library: {dict(totals)}", flush=True)
 
 
-def check_examples(jobs):
+def check_examples(jobs, *, overlap_interface=False):
     if jobs == 1:
         for name in EXAMPLES:
             run("lake", "env", "lean", name)
@@ -159,6 +159,14 @@ def check_examples(jobs):
     threads = max(1, int(os.environ.get("LEAN_NUM_THREADS", "4")) // jobs)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         results = [pool.submit(run, "lake", "env", "lean", name, threads=threads) for name in EXAMPLES]
+        if overlap_interface:
+            # Use the first free slot. A failed example must still fail the
+            # check, whichever file finishes first. Both examples and the
+            # interface checker only read the artifacts from the build.
+            first = next(as_completed(results))
+            first.result()
+            results.remove(first)
+            results.append(pool.submit(check_interface, ROOT))
         for result in results:
             result.result()
 
@@ -171,7 +179,11 @@ def main():
     parser.add_argument("--timings", action="store_true", help="report elapsed time for each check stage")
     parser.add_argument("--example-jobs", type=int, choices=(1, 2), default=1,
                         help="run one example file at a time, or split LEAN_NUM_THREADS between two files")
+    parser.add_argument("--overlap-interface", action="store_true",
+                        help="with --example-jobs 2, start the interface audit when one example finishes")
     args = parser.parse_args()
+    if args.overlap_interface and args.example_jobs != 2:
+        parser.error("--overlap-interface requires --example-jobs 2")
     with stage("Inventory", args.timings):
         modules, mathlib = inventory()
     if args.cache:
@@ -181,10 +193,14 @@ def main():
         run("lake", "build")
     with stage("Axioms", args.timings):
         check_axioms(modules, args.verbose)
-    with stage("Examples", args.timings):
-        check_examples(args.example_jobs)
-    with stage("Interface", args.timings):
-        check_interface(ROOT)
+    if args.overlap_interface:
+        with stage("ExamplesAndInterface", args.timings):
+            check_examples(args.example_jobs, overlap_interface=True)
+    else:
+        with stage("Examples", args.timings):
+            check_examples(args.example_jobs)
+        with stage("Interface", args.timings):
+            check_interface(ROOT)
     if args.replay:
         with stage("Replay", args.timings):
             replay = run("lake", "env", "leanchecker", "--verbose", *LIBRARIES,

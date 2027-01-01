@@ -94,18 +94,43 @@ import ComplexGeometryHRR
 
 ### Chern forms of a connection
 
-[`deRhamSingular_connectionChernForm`](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) states $[c_k(\nabla)]=c_k(E)$ for a smooth complex linear connection on a smooth complex vector bundle over a compact manifold. The [guide](../MainTheorems.md#chern-forms-of-a-connection) gives the definitions. The model space of the manifold is any finite-dimensional real vector space. The bundle is given by the classes of Mathlib, with model fiber `EuclideanSpace ℂ (Fin r)`, and the [definition of the forms](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) allows any finite-dimensional model fiber with a Hermitian inner product. For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWeil/LineClass.lean) gives the periods of the curvature form of a metric, and [`exists_firstChern_iff_mem_hodgePiece`](ComplexGeometryHRR/ChernWeil/ChernType.lean) characterizes the first Chern classes of holomorphic line bundles on a compact connected complex manifold as the integral classes of type $(1,1)$. The norms and the real bundle structure on the fibers of a line bundle are scoped instances, so use `open scoped IndexInterop.ChernWeil`.
+For a smooth complex linear connection on a smooth complex vector bundle over a compact Hausdorff manifold, [`deRhamSingular_connectionChernForm`](ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean) proves $[c_k(\nabla)]=c_k(E)$ for $k\geq 1$. The base can have any finite-dimensional real model. The comparison uses a Mathlib vector bundle with model fiber `EuclideanSpace ℂ (Fin r)`. The [forms and determinant formula](../MainTheorems.md#chern-forms-of-a-connection) allow any finite-dimensional model fiber with a Hermitian inner product.
+
+For a complex vector bundle of rank $r$ over a paracompact Hausdorff space, `integralChernClass r E k` gives the integral Chern class. Both the class and period comparisons now take `cov hc hk` as arguments. To use a specific continuous Hermitian metric `h`, rewrite the result with `integralChernClass_eq_chernClass r E h k`.
+
+The two connections below give the same class. Each side of the equality rewrites to the image of `integralChernClass r E k` in complex cohomology.
 
 ~~~lean
+module
 import ComplexGeometryHRR
 
-#check IndexInterop.ChernWeil.connectionChernForm
-#check IndexInterop.ChernWeil.det_curvature_eq_connectionChernForm
-#check IndexInterop.ChernWeil.deRhamSingular_connectionChernForm
-#check IndexInterop.ChernWeil.connectionChernForm_lineChernConnection
-#check IndexInterop.ChernWeil.period_weight_form
-#check IndexInterop.ChernWeil.exists_firstChern_iff_mem_hodgePiece
+open Bundle IndexInterop.ChernWeil
+open scoped Bundle ContDiff Manifold
+
+variable {F M : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [TopologicalSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+variable {r : ℕ}
+local notation "V" => EuclideanSpace ℂ (Fin r)
+
+example {E : M → Type} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [TopologicalSpace (TotalSpace V E)]
+    [FiberBundle V E]
+    [VectorBundle ℂ V E]
+    [VectorBundle ℝ V E]
+    [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, F)]
+    (cov₁ cov₂ : CovariantDerivative 𝓘(ℝ, F) V E)
+    [CovariantDerivative.ContMDiffCovariantDerivative cov₁ ∞]
+    [CovariantDerivative.ContMDiffCovariantDerivative cov₂ ∞]
+    (h₁ : IsComplexLinear cov₁) (h₂ : IsComplexLinear cov₂) {k : ℕ} (hk : k ≠ 0) :
+    deRhamSingular F M (2 * k) (Submodule.Quotient.mk (connectionChernForm cov₁ h₁ k)) =
+    deRhamSingular F M (2 * k) (Submodule.Quotient.mk (connectionChernForm cov₂ h₂ k)) :=
+  (deRhamSingular_connectionChernForm cov₁ h₁ hk).trans
+    (deRhamSingular_connectionChernForm cov₂ h₂ hk).symm
 ~~~
+
+For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWeil/LineClass.lean) gives the periods of the curvature form of a metric, and [`exists_firstChern_iff_mem_hodgePiece`](ComplexGeometryHRR/ChernWeil/ChernType.lean) characterizes the first Chern classes of holomorphic line bundles on a compact connected complex manifold as the integral classes of type $(1,1)$. The norms and the real bundle structure on the fibers of a line bundle are scoped instances, so use `open scoped IndexInterop.ChernWeil`.
 
 ### The index theorem alone
 

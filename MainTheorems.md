@@ -457,7 +457,7 @@ Here $K_X^2$ is the self-intersection of the canonical bundle. In Lean, `noether
 
 ### Chern forms of a connection
 
-Let $E$ be a smooth complex vector bundle of rank $r$ on a compact smooth manifold $M$, and let $\nabla$ be a smooth complex linear connection on $E$, given as a `CovariantDerivative` of Mathlib. In a frame write $\Gamma$ for the connection matrix and $\Omega=d\Gamma+\Gamma\wedge\Gamma$ for the curvature. There are closed forms $c_k(\nabla)$ on $M$, defined by [`connectionChernForm`](hrr/ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean), with
+Let $E$ be a smooth complex vector bundle of rank $r$ on a compact Hausdorff smooth manifold $M$, and let $\nabla$ be a smooth complex linear connection on $E$, given as a `CovariantDerivative` of Mathlib. In a frame write $\Gamma$ for the connection matrix and $\Omega=d\Gamma+\Gamma\wedge\Gamma$ for the curvature. There are closed forms $c_k(\nabla)$ on $M$, defined by [`connectionChernForm`](hrr/ComplexGeometryHRR/ChernWeil/ConnectionChernClass.lean), with
 
 $$
 \det\Bigl(1+\frac{i}{2\pi}\Omega\Bigr)=\sum_k c_k(\nabla)
@@ -469,7 +469,7 @@ $$
 [c_k(\nabla)]=c_k(E)
 $$
 
-in singular cohomology with complex coefficients, where $c_k(E)$ is the image of the integral Chern class. Hence the class does not depend on $\nabla$, and by `period_connectionChernForm` the periods of $c_k(\nabla)$ on integral cycles are the integers $\langle c_k(E),z\rangle$. For $k=0$ the form is the constant $1$. The manifold need not be connected or oriented. The comparison of classes is stated for bundles with model fiber `EuclideanSpace ℂ (Fin r)`, and the forms and the determinant formula for any finite-dimensional model fiber with a Hermitian inner product.
+in singular cohomology with complex coefficients, where $c_k(E)$ is the image of `integralChernClass r E k`. This integral class is defined for a rank-$r$ complex vector bundle over any paracompact Hausdorff space. The lemma `integralChernClass_eq_chernClass` identifies it with the class computed using any continuous Hermitian metric. The [example with two connections](hrr/README.md#chern-forms-of-a-connection) shows how to compare their classes. By `period_connectionChernForm`, the periods of $c_k(\nabla)$ on integral cycles are the integers $\langle c_k(E),z\rangle$. For $k=0$ the form is the constant $1$. The manifold need not be connected or oriented. The comparison of classes is stated for bundles with model fiber `EuclideanSpace ℂ (Fin r)`, and the forms and the determinant formula for any finite-dimensional model fiber with a Hermitian inner product.
 
 For a holomorphic line bundle $L$ with a metric $e^{u}\lvert\cdot\rvert$, given by a `Weight`, the Chern connection [`lineChernConnection`](hrr/ComplexGeometryHRR/ChernWeil/LineConnection.lean) is $d+2\partial u$ in each frame. `curvature_lineChernConnection` identifies $i\Omega$ with the [curvature form](ComplexGeometry/LineBundle/Curvature/Closedness.lean) $\omega=-2i\partial\bar\partial u$ of the metric, and `connectionChernForm_lineChernConnection` gives $c_1(\nabla)=\frac{1}{2\pi}\omega$. On a compact connected complex manifold [`period_weight_form`](hrr/ComplexGeometryHRR/ChernWeil/LineClass.lean) proves
 
@@ -478,6 +478,8 @@ $$
 $$
 
 for every integral two-cycle $z$, where $c_1(L)$ is the class of the exponential sequence. More generally, `deRhamSingular_connectionChernForm_line` in the same file shows that the first Chern form of every smooth complex linear connection on $L$ represents the topological first Chern class `indexChern L`, also if the manifold is not connected. These statements are in the optional package and in the namespace `IndexInterop.ChernWeil`.
+
+For a line cocycle `L`, [`IndexInterop.index_chern_euler`](hrr/ComplexGeometryHRR/LineConvention.lean) gives `indexChern L = -L.eulerClass` with the orientation conventions of the library. On a connected, locally compact, second-countable Hausdorff space, `IndexInterop.index_chern_lift` gives `indexChern L = L.firstChernLift`. Paracompactness follows from the other assumptions.
 
 ### Serre duality on compact complex manifolds
 
