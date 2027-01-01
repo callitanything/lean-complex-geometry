@@ -66,7 +66,7 @@ theorem exists_canonicalOrder_of_fiberOrder {d : ℕ} (hdpos : 0 < d)
   have hdiv : d ∣ canonicalOrder E M := by
     have hh := regularFiberOrder_dvd_canonicalOrder e hp b (hd b hb)
     simpa only [ht b hb] using hh
-  have hpow := orderOf_of_connected_general_fibers e hp hpr hgeneric φ hQ
+  have hpow := orderOf_of_connected_general_fibers hp hpr hgeneric φ hQ
   refine ⟨A, φ, Q, hQ, hbound, hzero, hdim, ?_, hkod, ?_⟩
   · intro hz
     exact (hperiod hz).1

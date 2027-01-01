@@ -24,11 +24,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {L : LineCocycle E M ι} {u v : L.sections} {T H : HolomorphicFunction E M}
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {p : M → RiemannSphere}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ RiemannSphere} {b : RiemannSphere}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -40,7 +38,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [T2Space M] [ConnectedSpace M]
 
-include e hconn hK hA in
+include hconn hK hA in
 omit [T2Space M] in
 theorem canonicalOrder_of_zero_degree
     (hd : rationalDegree (ratioDivisor ho hpr.isClosedMap hs h) d = 0)
@@ -51,7 +49,7 @@ theorem canonicalOrder_of_zero_degree
   have hper (n : ℕ) : (canonicalOrder E M ∣ n) ↔
       commonDenominator (ratioDivisor ho hpr.isClosedMap hs h) ∣ n := by
     have hf := finrank_canonicalPower_of_order E M hpos (n : ℤ)
-    have hp' := plurigenus_of_zero_degree e hp ho hs hpr hconn h A hK hA n hd
+    have hp' := plurigenus_of_zero_degree hp ho hs hpr hconn h A hK hA n hd
     change plurigenus E M n = _ at hf
     simp only [Int.natCast_dvd_natCast] at hf
     rw [hp'] at hf

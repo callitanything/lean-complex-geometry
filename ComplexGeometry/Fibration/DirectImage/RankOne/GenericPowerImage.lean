@@ -63,7 +63,7 @@ theorem exists_roundedLine_of_trivial_restriction [SigmaCompactSpace B] :
     exact ((hQ b).order_zero_iff ho hpr.isClosedMap hs).mpr
       (fiberRatio_lt_one_of_evaluation hp ho hs hpr.isClosedMap φ (hQ b))
   · intro k
-    exact ⟨⟨evaluationPowerImageIso e hp ho hs hpr hconn φ hQ k⟩,
-      finrank_power_of_evaluation e hp ho hs hpr hconn φ hQ k⟩
+    exact ⟨⟨evaluationPowerImageIso hp ho hs hpr hconn φ hQ k⟩,
+      finrank_power_of_evaluation hp ho hs hpr hconn φ hQ k⟩
 
 end ComplexGeometry.LineCocycle

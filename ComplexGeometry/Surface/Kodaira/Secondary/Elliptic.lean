@@ -23,7 +23,6 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 include f in
 theorem secondary_iff_firstBettiNumber_and_order :
     IsSecondaryKodairaSurface E X ↔ firstBettiNumber X = 1 ∧ 0 < canonicalOrder E X := by
-  obtain ⟨_,_,_⟩ := f.base_properties
   let := f.compactComplexSurface.connected
   exact isSecondaryKodairaSurface_iff_of_curve_map f.holomorphic f.dimension f.surjective
 

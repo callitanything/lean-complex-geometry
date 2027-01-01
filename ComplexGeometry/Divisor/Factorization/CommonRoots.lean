@@ -26,17 +26,15 @@ variable {E M B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ M] [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] {p : M → B}
 
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
-  (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
+variable (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
 
-variable [SecondCountableTopology M] [ConnectedSpace M] [T2Space M] [T2Space B]
+variable [ConnectedSpace M] [T2Space M] [T2Space B]
   [Nontrivial B] (hs : Surjective p) (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
   {ι : Type*} {A : LineCocycle ℂ B ι} {u v : A.sections} {b : B} {m n : ℕ}
 
-include e hp hs hpr hconn
+include hp hs hpr hconn
 
 open LineCocycle
 
@@ -57,7 +55,7 @@ theorem dvd_vanishingOrder_of_common_root (hn : 0 < n)
     intro x hx
     exact hx
   have hpow : (n : ℕ∞) ∣ curveOrderAt (fun z ↦ u.val z / v.val z) b := by
-    apply dvd_curveOrderAt_of_power_pullback e hp (isOpenMap_of_surjective_to_curve hp hs) hs hpr hconn hU hb
+    apply dvd_curveOrderAt_of_power_pullback hp (isOpenMap_of_surjective_to_curve hp hs) hs hpr hconn hU hb
       (A.contMDiffAt_div u v hv) hg' c.contMDiff.contMDiffOn (fun x _ ↦ hc0 x)
     intro x hx
     exact heq x
@@ -74,7 +72,7 @@ theorem coprime_of_section_roots [Subsingleton (FirstHomology M)]
     have hcard : Nat.card (FirstHomology M) = 1 := Nat.card_unique
     rw [hcard]
     exact Nat.coprime_one_right _
-  have hdiv := dvd_vanishingOrder_of_common_root e hp hs hpr hconn hd hc hv
+  have hdiv := dvd_vanishingOrder_of_common_root hp hs hpr hconn hd hc hv
     (hu'.of_dvd (Nat.gcd_dvd_left m n)) (hv'.of_dvd (Nat.gcd_dvd_right m n))
   exact Nat.coprime_iff_gcd_eq_one.mpr (eq_one_of_dvd_simple_order hdiv hu)
 

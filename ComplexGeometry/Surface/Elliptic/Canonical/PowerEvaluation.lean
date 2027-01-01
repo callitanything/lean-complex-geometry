@@ -51,7 +51,7 @@ theorem LineCocycle.exists_elliptic_power_evaluation (k : ℕ) :
   have hconn (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   have hf' : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b) :=
     fun b ↦ (hQ b).hasFiberRatioAt
-  obtain ⟨ψ,hf,hg'⟩ := exists_power_evaluation_of_connected_general_fibers e hp hpr
+  obtain ⟨ψ,hf,hg'⟩ := exists_power_evaluation_of_connected_general_fibers hp hpr
     (Filter.Eventually.of_forall hconn) φ hf' k
   refine ⟨ψ,hf,fun hk ↦ ?_⟩
   rw [hg' hk,commonDenominator_multipleFiberCorrection_dvd_iff]

@@ -35,6 +35,7 @@ theorem isEllipticFibration_of_algebraicDimension_le_one
     fun b ↦ genus_regularFiber_eq_one_of_algebraicDimension_le_one hp b ha hc e⟩
 
 omit [CompactSpace B] in
+omit [ConnectedSpace B] in
 include d ha in
 /-- Every holomorphic surjection onto a smooth connected curve factors as
 an elliptic fibration followed by a finite holomorphic surjection. -/
@@ -45,11 +46,8 @@ theorem exists_elliptic_factor_of_algebraicDimension_le_one
       (q : X → C) (r : C → B), IsEllipticFibration E q ∧
       ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ r ∧ r ∘ q = p ∧ Surjective r ∧ IsProperMap r ∧
       ∀ b, (r ⁻¹' {b}).Finite := by
-  let := ChartedSpace.secondCountable_of_sigmaCompact E X
-  let := infinite_curve B
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
   obtain ⟨C,t,c,m,hT,hC,hn,q,r,hq,hr,he,hsq,hsr,_,hpr,hc,hfin,_⟩ :=
-    exists_stein_factorization_curve hp hp.continuous.isProperMap hs e
+    exists_stein_factorization_curve hp hp.continuous.isProperMap hs
   let hK : CompactSpace C := hsq.compactSpace hq.continuous
   exact ⟨C,t,c,m,hT,hK,hC,hn,q,r,isEllipticFibration_of_algebraicDimension_le_one d ha hq hc,
     hr,he,hsr,hpr,hfin⟩

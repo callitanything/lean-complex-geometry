@@ -47,11 +47,9 @@ theorem exists_rational_factor_of_negative_pencil :
           fiberMultiplicity hp hs b = 1 ∧
           ∃ f : RiemannSphere → M, IsEmbeddedRationalCurve E f ∧
             range f = p ⁻¹' {b} ∧ HasNormalDegree E f 0 := by
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
-  let := ChartedSpace.secondCountable_of_sigmaCompact E M
   obtain ⟨B,c₁,c₂,c₃,hT,hC,hN,p,r,hp,hr,he,hs,hsr,hpr,hrr,hc,hfin,_⟩ :=
     exists_stein_factorization_curve (contMDiff_pencilMap s t h)
-      (contMDiff_pencilMap s t h).continuous.isProperMap (surjective_pencilMap s t h ht hi) e
+      (contMDiff_pencilMap s t h).continuous.isProperMap (surjective_pencilMap s t h ht hi)
   let hB := hs.compactSpace hp.continuous
   have hh (b : B) := regular_fiber_of_negative_degree hp hs hc d b (hm.isRelativelyMinimal p)
     (intersectionNumber_pencil_factor_neg s t h hp hr he d hn b)

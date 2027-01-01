@@ -46,14 +46,12 @@ theorem isOpenMap_project : IsOpenMap (project p) :=
   isOpenMap_of_curve_quotient_charts (exists_quotient_chart hp hpr ho)
 
 /-- Both maps in the factorization are holomorphic for the same atlas. -/
-theorem exists_curve_atlas [SecondCountableTopology X]
-    {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
-    (d : E ≃ₗ[ℂ] D × ℂ) :
+theorem exists_curve_atlas :
     ∃ _ : ChartedSpace ℂ (FiberComponentSpace p), IsManifold 𝓘(ℂ) ∞ (FiberComponentSpace p) ∧
       ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (project p) ∧ ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (base p) := by
   obtain ⟨c,hm,hπ⟩ := exists_atlas_of_curve_quotient_charts
-    (exists_quotient_chart hp hpr ho) d (surjective_project p) (continuous_project p)
-  exact ⟨c,hm,hπ,contMDiff_of_comp_open_curve d hπ (isOpenMap_project hp hpr ho)
+    (exists_quotient_chart hp hpr ho) (surjective_project p) (continuous_project p)
+  exact ⟨c,hm,hπ,contMDiff_of_comp_open_curve hπ (isOpenMap_project hp hpr ho)
     (surjective_project p) (g := base p) hp⟩
 
 end FiberComponentSpace

@@ -23,10 +23,8 @@ variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -39,14 +37,14 @@ variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (ψ : ((C.pullback hp).tensor N).Iso K)
   {r : B → ℚ} (g : ∀ b, HasFiberRatioAt hp v b (r b)) (hr : ∀ b, r b < 1)
 
-include e ho hs hpr hconn φ h hq ψ g hr
+include ho hs hpr hconn φ h hq ψ g hr
 
 theorem unique_vertical_decomposition :
     Nonempty (A.Iso C) ∧ (∃ d : L.Iso N, d.sectionsEquiv u = v) ∧ q = r := by
   let a : (A.pullback hp).Hom K := φ.toHomLine.sectionsEquiv u
   let c : (C.pullback hp).Hom K := ψ.toHomLine.sectionsEquiv v
-  have ha : IsIso (directMap hp a) := (isIso_directMap_tensor_iff e hp ho hs hpr hconn φ h).mpr hq
-  have hc : IsIso (directMap hp c) := (isIso_directMap_tensor_iff e hp ho hs hpr hconn ψ g).mpr hr
+  have ha : IsIso (directMap hp a) := (isIso_directMap_tensor_iff hp ho hs hpr hconn φ h).mpr hq
+  have hc : IsIso (directMap hp c) := (isIso_directMap_tensor_iff hp ho hs hpr hconn ψ g).mpr hr
   obtain ⟨j, hj, _⟩ := existsUnique_directImage_comparison hp ha hc
   obtain ⟨d, hd⟩ := exists_directImage_remainder_iso hp ha hc
   let θ := φ.toHomLine.trans (d.trans ψ.toHomLine.symm)

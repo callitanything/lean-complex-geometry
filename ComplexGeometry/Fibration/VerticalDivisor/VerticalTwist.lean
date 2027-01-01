@@ -23,11 +23,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ B} {b : B}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -39,10 +37,10 @@ def verticalTwistMap :
     ((A.tensor (CurveDivisor.line D)).pullback hp).Hom ((A.pullback hp).tensor L) :=
   (verticalMap hp ho hD h).tensorLeft (A.pullback hp)
 
-include e hs hpr hconn in
+include hs hpr hconn in
 theorem bijective_verticalTwistMap_on (U : Opens B) :
     Bijective ((verticalTwistMap hp ho hD h A).mapOn (fiberTube hp.continuous U)) := by
-  have ha := bijective_mapOn_of_vertical_order e hp ho hs hpr hconn hD h
+  have ha := bijective_mapOn_of_vertical_order hp ho hs hpr hconn hD h
     (verticalMap_spec hp ho hD h)
   exact (verticalMap hp ho hD h).bijective_mapOn_tensorLeft_pullback hp A ha U
 
@@ -50,18 +48,18 @@ theorem bijective_verticalTwistMap_on (U : Opens B) :
 def verticalTwistDirectImageIso :
     (A.tensor (CurveDivisor.line D)).moduleSheaf ≅
       (holomorphicPushforward hp).obj ((A.pullback hp).tensor L).moduleSheaf :=
-  (A.tensor (CurveDivisor.line D)).curvePullbackDirectImageIso e hp ho hs hpr hconn ≪≫
+  (A.tensor (CurveDivisor.line D)).curvePullbackDirectImageIso hp ho hs hpr hconn ≪≫
     (verticalTwistMap hp ho hD h A).pushforwardIso hp
-      (bijective_verticalTwistMap_on e hp ho hs hpr hconn hD h A)
+      (bijective_verticalTwistMap_on hp ho hs hpr hconn hD h A)
 
 theorem verticalTwistDirectImageIso_hom_app (U : Opens B)
     (f : (A.tensor (CurveDivisor.line D)).sectionsOn U) :
     (show ((A.pullback hp).tensor L).sectionsOn (fiberTube hp.continuous U) from
-      (verticalTwistDirectImageIso e hp ho hs hpr hconn hD h A).hom.val.app (op U) f) =
+      (verticalTwistDirectImageIso hp ho hs hpr hconn hD h A).hom.val.app (op U) f) =
       (verticalTwistMap hp ho hD h A).mapOn (fiberTube hp.continuous U)
         ((A.tensor (CurveDivisor.line D)).pullbackOn hp U f) := by
   change ((verticalTwistMap hp ho hD h A).pushforwardIso hp _).hom.val.app (op U)
-    (((A.tensor (CurveDivisor.line D)).curvePullbackDirectImageIso e hp ho hs hpr hconn).hom.val.app (op U) f) = _
+    (((A.tensor (CurveDivisor.line D)).curvePullbackDirectImageIso hp ho hs hpr hconn).hom.val.app (op U) f) = _
   rw [curvePullbackDirectImageIso_hom_app]
   exact Hom.pushforwardIso_hom_app hp (verticalTwistMap hp ho hD h A) _ U _
 

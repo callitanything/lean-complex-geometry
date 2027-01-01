@@ -27,10 +27,8 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -39,7 +37,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   [CompactSpace B] [ConnectedSpace M]
 
-include e ho hs hpr hconn h hK in
+include ho hs hpr hconn h hK in
 theorem proportional_of_isTorsion_canonical
     (ht : (canonicalLine E M).IsTorsion) :
     ∀ b, HasProportionalFiberAt hp u b (q b) := by
@@ -53,7 +51,7 @@ theorem proportional_of_isTorsion_canonical
     apply ((canonicalLine E M).isTrivial_natPower_iff k).mpr
     have hh := ((canonicalLine E M).isTrivial_natPower_iff n).mp htriv
     exact dvd_trans hh ⟨N, by simp [k, mul_comm]⟩
-  have hrem := (trivial_factors_of_trivial_canonical_power e hp ho hs hpr hconn h A hK k hpow).2
+  have hrem := (trivial_factors_of_trivial_canonical_power hp ho hs hpr hconn h A hK k hpow).2
   have htor : (floorRemainderLine ho hpr.isClosedMap hs h k).IsTorsion :=
     ⟨1, by norm_num, by simpa using hrem⟩
   have hzero : ∀ x, (floorRemainder ho hpr.isClosedMap hs h k).val x ≠ 0 :=

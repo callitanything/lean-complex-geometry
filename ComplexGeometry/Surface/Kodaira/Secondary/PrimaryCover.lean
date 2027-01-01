@@ -40,7 +40,7 @@ theorem IsEllipticSurface.primary_of_cover_of_canonicalOrder_one
 with the covering is passed through the connected factor. -/
 theorem primary_of_cover_of_curve_map
     {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-    [T2Space B] [ConnectedSpace B] {p : X → B} (d : finrank ℂ E = 2)
+    [T2Space B] {p : X → B} (d : finrank ℂ E = 2)
     (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p) :
     IsPrimaryKodairaSurface E Y := by
   have ht := isEllipticSurface_of_canonicalOrder_pos (hp.comp hπ.contMDiff) d

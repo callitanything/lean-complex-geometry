@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Manifold.Submersion.Kernel
 public import ComplexGeometry.Fibration.RegularFiber.Basic
 import Mathlib.Geometry.Manifold.Complex
 
@@ -53,8 +55,9 @@ theorem eq_of_compact_regularFiber {b : B}
   obtain ⟨c, hconst⟩ := hcomp.mdifferentiable (by simp) |>.exists_eq_const_of_compactSpace
   exact (congrFun hconst ⟨x, hx⟩).trans (congrFun hconst ⟨y, hy⟩).symm
 
+omit e in
 /-- Density of regular values suffices. Only those fibers need be connected. -/
-theorem eq_of_same_fiber_curve [SecondCountableTopology M]
+theorem eq_of_same_fiber_curve
     (ho : IsOpenMap p) (hpr : IsProperMap p)
     (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -72,14 +75,17 @@ theorem eq_of_same_fiber_curve [SecondCountableTopology M]
   obtain ⟨Oy, hOy, hOyOpen, hyOy⟩ := mem_nhds_iff.mp
     (inter_mem (hfy.preimage_mem_nhds (hW.mem_nhds hyW)) (hP.mem_nhds hyP))
   have hbase : p x ∈ p '' Ox ∩ p '' Oy := ⟨⟨x, hxOx, rfl⟩, ⟨y, hyOy, hy.symm⟩⟩
-  obtain ⟨b, hb, hreg⟩ := (dense_regularValues_curve hp).inter_open_nonempty _
+  obtain ⟨b, hb, hreg⟩ := (dense_regularValues_curve_of_isClosedMap hp hpr.isClosedMap).inter_open_nonempty _
     ((ho Ox hOxOpen).inter (ho Oy hOyOpen)) ⟨p x, hbase⟩
   obtain ⟨x', hx', hx'b⟩ := hb.1
   obtain ⟨y', hy', hy'b⟩ := hb.2
   have hbU : b ∈ U := by
     rw [← hx'b]
     exact (hOx hx').2
-  have he := eq_of_compact_regularFiber e hp hreg (hpr.isCompact_preimage isCompact_singleton)
+  let L : E →L[ℂ] ℂ := mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x'
+  have hL : Surjective L := hreg x' hx'b
+  obtain ⟨e'⟩ := nonempty_linearEquiv_ker_prod L hL
+  have he := eq_of_compact_regularFiber e' hp hreg (hpr.isCompact_preimage isCompact_singleton)
     (hconn b hreg) hbU hU hf hx'b hy'b
   have hyW' : f x' ∈ W := by rw [he]; exact (hOy hy').1
   exact Set.disjoint_left.mp hdis (hOx hx').1 hyW'

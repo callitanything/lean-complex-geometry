@@ -39,7 +39,7 @@ def holomorphicFirstEdgeKerOfIso
 
 include hpr hs hc
 
-omit [T2Space X] in
+omit [T2Space X] [CompactSpace B] in
 theorem finrank_ker_holomorphicFirstEdge :
     finrank ℂ (LinearMap.ker (holomorphicFirstEdge hp)) = curveGenus B := by
   obtain ⟨e⟩ := nonempty_curveDirectImageIso hp hpr hs hc

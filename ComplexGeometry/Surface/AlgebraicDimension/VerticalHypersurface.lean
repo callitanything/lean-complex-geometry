@@ -33,7 +33,7 @@ theorem IsEllipticFibration.finite_image_hypersurface [CompactSpace B] [Connecte
     exact (finite_singleton (p x)).subset (Set.image_subset_iff.mpr h)
   simpa only [← image_iUnion,hS.iUnion_analyticComponents] using hfin
 
-theorem finite_image_hypersurface_of_algebraicDimension_le_one [ConnectedSpace B]
+theorem finite_image_hypersurface_of_algebraicDimension_le_one
     (d : Module.finrank ℂ E = 2) (ha : algebraicDimension E X ≤ 1)
     (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Surjective p) (hS : IsAnalyticHypersurface E S) :
     (p '' S).Finite := by

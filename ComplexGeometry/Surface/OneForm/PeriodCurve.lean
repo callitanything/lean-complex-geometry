@@ -53,7 +53,7 @@ theorem exists_period_curve_of_vanishing :
     exact Subsingleton.elim _ _
   obtain ⟨C,t,c,h,hT,hK,hC,hn,q,hq,hs,ho,hf,r,hr,he⟩ :=
     D.exists_period_curve e (hi.ne_zero i) hc
-  obtain ⟨A,hA⟩ := D.exists_curve_primitives e hq hs ho hr he
+  obtain ⟨A,hA⟩ := D.exists_curve_primitives hq hs ho hr he
   subst r
   have hj := D.linearIndependent_of_comp A hq he hi
   exact ⟨C,t,c,h,hT,hK,hC,hn,q,hq,hs,ho,hf,holomorphicOneForms.card_le_curveGenus hj,A,he,hj⟩

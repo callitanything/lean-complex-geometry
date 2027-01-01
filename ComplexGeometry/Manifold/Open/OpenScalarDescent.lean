@@ -13,12 +13,10 @@ open scoped ContDiff Manifold Topology
 
 namespace ComplexGeometry
 
-variable {E D X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
+variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
-  [SecondCountableTopology X] (d : E ≃ₗ[ℂ] D × ℂ)
 
-include d in
+
 theorem contDiffOn_of_comp_open_scalar {f : X → ℂ} (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ f)
     (ho : IsOpenMap f) {S : Set ℂ} (hS : IsOpen S) (hr : S ⊆ range f) {g : ℂ → ℂ}
     (hg : ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ) ∞ (g ∘ f) (f ⁻¹' S)) :
@@ -29,7 +27,7 @@ theorem contDiffOn_of_comp_open_scalar {f : X → ℂ} (hf : ContMDiff 𝓘(ℂ,
   have hop : IsOpenMap p := ho.codRestrict _
   have h : ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ∞ (g ∘ (Subtype.val : V → ℂ))
       ((Subtype.val : V → ℂ) ⁻¹' S) :=
-    (contMDiffOn_comp_curve_iff d hp hop rangeFactorization_surjective
+    (contMDiffOn_comp_curve_iff hp hop rangeFactorization_surjective
       (hS.preimage continuous_subtypeVal)).mp hg
   suffices ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ∞ g S from this.contDiffOn
   intro z hz

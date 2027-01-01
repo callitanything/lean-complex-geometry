@@ -44,7 +44,7 @@ theorem existsUnique_curve_factor_of_algebraicDimension_le_one :
   let := ChartedSpace.secondCountable_of_sigmaCompact E X
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
   have hs : Surjective p := fun y ↦ (hc y).nonempty
-  exact existsUnique_descend_to_curve e hp (isOpenMap_of_surjective_to_curve hp hs) hs hq
+  exact existsUnique_descend_to_curve hp (isOpenMap_of_surjective_to_curve hp hs) hs hq
     fun _ _ ↦ eq_of_same_fiber_of_algebraicDimension_le_one hp ha hq hc
 
 omit [T2Space X] in

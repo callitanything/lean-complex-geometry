@@ -25,10 +25,8 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -37,7 +35,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   [CompactSpace B]
 
-include e hconn hK
+include hconn hK
 
 theorem isTorsion_clearedLine_of_canonical (ht : (canonicalLine E M).IsTorsion) :
     (clearedLine A (ratioDivisor ho hpr.isClosedMap hs h)).IsTorsion := by
@@ -49,7 +47,7 @@ theorem isTorsion_clearedLine_of_canonical (ht : (canonicalLine E M).IsTorsion) 
     apply ((canonicalLine E M).isTrivial_natPower_iff k).mpr
     exact dvd_trans (((canonicalLine E M).isTrivial_natPower_iff n).mp ht)
       ⟨N, by simp [k, mul_comm]⟩
-  have hb := (trivial_factors_of_trivial_canonical_power e hp ho hs hpr hconn h A hK k hpow).1
+  have hb := (trivial_factors_of_trivial_canonical_power hp ho hs hpr hconn h A hK k hpow).1
   rw [floorDivisor_eq_roundedDivisor hp ho hs h k hpr.isClosedMap] at hb
   have hd : orderOf (clearedLine A (ratioDivisor ho hpr.isClosedMap hs h)).picardClass ∣ n := by
     apply (isTrivial_roundedLine_mul_iff A (ratioDivisor ho hpr.isClosedMap hs h) n).mp
@@ -62,8 +60,8 @@ theorem isTorsion_canonical_iff_clearedLine [ConnectedSpace M] :
         ∀ b, HasProportionalFiberAt hp u b (q b) := by
   constructor
   · intro ht
-    exact ⟨isTorsion_clearedLine_of_canonical e hp ho hs hpr hconn h A hK ht,
-      proportional_of_isTorsion_canonical e hp ho hs hpr hconn h A hK ht⟩
+    exact ⟨isTorsion_clearedLine_of_canonical hp ho hs hpr hconn h A hK ht,
+      proportional_of_isTorsion_canonical hp ho hs hpr hconn h A hK ht⟩
   · rintro ⟨ht, hv⟩
     exact isTorsion_canonical_of_clearedLine ho hpr.isClosedMap hs h A hK ht hv
 

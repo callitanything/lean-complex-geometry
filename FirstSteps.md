@@ -37,6 +37,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | The twelfth plurigenus | [ComplexGeometry.Surface.Elliptic.KodairaDimension.TwelfthPower](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) |
 | Kodaira surfaces | [ComplexGeometry.Surface.Classification.EnriquesKodaira](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) |
 | Euler numbers and point contractions | [ComplexGeometry.Surface.MinimalModel.NoetherTransfer](ComplexGeometry/Surface/MinimalModel/NoetherTransfer.lean) |
+| Descending sections to a curve | [ComplexGeometry.Fibration.DirectImage.CurveDirectImage](ComplexGeometry/Fibration/DirectImage/CurveDirectImage.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -291,4 +292,22 @@ example [ConnectedSpace X] (M : MinimalModel E X)
   M.noether_eq_iff.mp h
 ```
 
-See the [theorem guide](MainTheorems.md) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.
+## Descend a section to a curve
+
+Let `p : X → B` be a proper, open, surjective holomorphic map to a complex curve. Suppose its regular fibers are connected. For a line bundle `L` on the curve and an open set `U`, any holomorphic section of the pulled-back bundle on $p^{-1}(U)$ comes from a unique section on `U`. This works even when `U` contains critical values.
+
+```lean
+example {B ι : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+    {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+    (ho : IsOpenMap p) (hs : Function.Surjective p) (hpr : IsProperMap p)
+    (hc : ∀ b, (∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) →
+      IsPreconnected (p ⁻¹' {b}))
+    (L : LineCocycle ℂ B ι) (U : TopologicalSpace.Opens B)
+    (t : (L.pullback hp).sectionsOn (fiberTube hp.continuous U)) :
+    ∃! s : L.sectionsOn U, L.pullbackOn hp U s = t :=
+  (L.bijective_pullbackOn_curve hp ho hs hpr hc U).existsUnique t
+```
+
+Here `fiberTube hp.continuous U` is the full inverse image of `U`. This example also works if you omit `[CompactSpace X]` and `[T2Space X]` from the setup. Use `(L.curvePullbackEquivOn hp ho hs hpr hc U).symm t` to get the descended section itself. The linear equivalences on opens assemble into the sheaf isomorphism `L.curvePullbackDirectImageIso hp ho hs hpr hc`. Its action on sections is given by `L.curvePullbackDirectImageIso_hom_app`.
+
+See the [theorem guide](MainTheorems.md#descent-of-functions-and-line-bundle-sections-to-a-curve) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.

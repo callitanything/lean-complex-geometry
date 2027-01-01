@@ -34,7 +34,7 @@ include ha h
 
 theorem genus_of_image (hk : kodairaDimension E M = ⊥)
     {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-    [T2Space B] [Nontrivial B] {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+    [T2Space B] {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
     (hs : Function.Surjective p) : curveGenus B ≤ 1 := by
   rcases curveGenus_le_one_or_excess ha h hk hp hs with hgood|⟨J,hbad⟩
   · exact hgood

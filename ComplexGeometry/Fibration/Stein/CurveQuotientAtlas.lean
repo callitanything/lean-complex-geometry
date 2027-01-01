@@ -33,11 +33,9 @@ theorem isOpenMap_of_curve_quotient_charts : IsOpenMap q := by
   rintro y ⟨⟨u,hu,he⟩,hy⟩
   exact ⟨u.val,hu,a.injOn (hU.symm.subset u.property) hy he⟩
 
-variable {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
-  [FiniteDimensional ℂ E] [FiniteDimensional ℂ D] [IsManifold 𝓘(ℂ,E) ∞ X]
-  [SecondCountableTopology X] (d : E ≃ₗ[ℂ] D × ℂ) (hs : Surjective q)
+variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] (hs : Surjective q)
 
-include d hs in
+include hs in
 theorem exists_atlas_of_curve_quotient_charts (hq : Continuous q) :
     ∃ _ : ChartedSpace ℂ Q, IsManifold 𝓘(ℂ) ∞ Q ∧ ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ q := by
   choose a ha h using hc
@@ -51,7 +49,7 @@ theorem exists_atlas_of_curve_quotient_charts (hq : Continuous q) :
     intro e e' he he'
     obtain ⟨y,rfl⟩ := he
     obtain ⟨z,rfl⟩ := he'
-    simpa using IsCurveQuotientChart.contDiffOn_transition d hs (h y) (h z)
+    simpa using IsCurveQuotientChart.contDiffOn_transition hs (h y) (h z)
   · intro x
     rw [contMDiffAt_iff_target]
     exact ⟨hq.continuousAt,(h (q x)).contMDiffAt (ha (q x))⟩

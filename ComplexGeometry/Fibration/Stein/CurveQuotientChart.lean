@@ -34,18 +34,16 @@ theorem contMDiffAt (ha : IsCurveQuotientChart E q a) {x : X} (hx : q x ∈ a.so
   let y : U := ⟨x,hU.subset hx⟩
   exact (contMDiffAt_subtype_iff (x := y) (f := a ∘ q)).mp (h y)
 
-variable {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
-  [FiniteDimensional ℂ E] [FiniteDimensional ℂ D] [IsManifold 𝓘(ℂ,E) ∞ X]
-  [SecondCountableTopology X] (d : E ≃ₗ[ℂ] D × ℂ) (hs : Surjective q)
+variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] (hs : Surjective q)
 
-include d hs in
+include hs in
 theorem contDiffOn_transition (ha : IsCurveQuotientChart E q a)
     (hb : IsCurveQuotientChart E q b) :
     ContDiffOn ℂ ∞ (a.symm.trans b) (a.symm.trans b).source := by
   obtain ⟨U,hU,h,hopen⟩ := ha
   let f := fun u : U ↦ a (q u.val)
   have ha (u : U) : q u.val ∈ a.source := hU.symm.subset u.property
-  apply contDiffOn_of_comp_open_scalar d h hopen (a.symm.trans b).open_source
+  apply contDiffOn_of_comp_open_scalar h hopen (a.symm.trans b).open_source
   · intro z hz
     obtain ⟨x,hx⟩ := hs (a.symm z)
     have hx' : x ∈ U := hU.subset (show q x ∈ a.source by rw [hx]; exact a.map_target hz.1)

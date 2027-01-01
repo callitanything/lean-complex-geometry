@@ -27,7 +27,7 @@ variable {d : finrank ℂ E = 2}
   (h : (canonicalLine E M).IsNefOnCurves d)
   (hk : kodairaDimension E M = ⊥)
 variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  [T2Space B] [Nontrivial B] {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  [T2Space B] {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
   (hs : Surjective p)
 
 include ha h hp hs
@@ -40,10 +40,8 @@ theorem curveGenus_le_one_or_excess :
   by_cases hg : curveGenus B ≤ 1
   · exact Or.inl hg
   right
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
-  let := ChartedSpace.secondCountable_of_sigmaCompact E M
   obtain ⟨C,_,_,_,_,_,_,q,r,hq,hr,_,hsq,hsr,hpr,_,hc,_⟩ :=
-    exists_stein_factorization_curve hp hp.continuous.isProperMap hs e
+    exists_stein_factorization_curve hp hp.continuous.isProperMap hs
   have := hs.compactSpace hp.continuous
   have := hs.connectedSpace hp.continuous
   have := hsq.compactSpace hq.continuous

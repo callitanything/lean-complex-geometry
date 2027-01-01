@@ -23,7 +23,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
   [CompactSpace X] [ConnectedSpace X]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
-  [Nontrivial B] (hs : Surjective p)
+  (hs : Surjective p)
   [T2Space X] [CompactSpace B] [ConnectedSpace B]
   (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X)
 
@@ -41,10 +41,8 @@ theorem IsMinimalSurface.exists_generalType_stein_test (hg : 0 < curveGenus B) :
       ((L.intersectionNumber hm.dimension (L.homLine ((canonicalLine E X).power (-1 : ℤ))) = 0 ∧
         ∀ x, V x ≠ 0) ↔ curveGenus B = 1 ∧
         ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) := by
-  let := ChartedSpace.secondCountable_of_sigmaCompact E X
-  let e : E ≃ₗ[ℂ] ℂ × ℂ := LinearEquiv.ofFinrankEq _ _ (by simp [finrank_prod,hm.dimension])
   obtain ⟨C,t,c,hc,hT,hC,hn,q,r,hq,hr,he,hqs,hrs,_,_,hf,_⟩ :=
-    exists_stein_factorization_curve hp hp.continuous.isProperMap hs e
+    exists_stein_factorization_curve hp hp.continuous.isProperMap hs
   let := hqs.compactSpace hq.continuous
   have hle := curveGenus_le_of_surjective hr hrs
   obtain ⟨ι,L,V,hV,hfin,ht,hz⟩ :=

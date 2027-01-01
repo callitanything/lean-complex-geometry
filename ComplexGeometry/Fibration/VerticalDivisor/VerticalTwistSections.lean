@@ -22,11 +22,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ B} {b : B}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -40,14 +38,14 @@ def verticalTwistEquiv :
     (((verticalTwistMap hp ho hD h A).mapSections.restrictScalars ℂ).comp
       ((A.tensor (CurveDivisor.line D)).pullbackSections hp)) (by
       have hbase := (A.tensor (CurveDivisor.line D)).bijective_pullbackSections_curve
-        e hp ho hs hpr hconn
+        hp ho hs hpr hconn
       have hmap := (verticalTwistMap hp ho hD h A).bijective_mapSections_of_tubes hp
-        (bijective_verticalTwistMap_on e hp ho hs hpr hconn hD h A)
+        (bijective_verticalTwistMap_on hp ho hs hpr hconn hD h A)
       exact hmap.comp hbase
     )
 
 theorem verticalTwistEquiv_tensor_canonicalSection (f : A.sections) :
-    verticalTwistEquiv e hp ho hs hpr hconn hD h A
+    verticalTwistEquiv hp ho hs hpr hconn hD h A
       (A.tensorSections _ f (CurveDivisor.canonicalSection D hD)) =
       (A.pullback hp).tensorSections L (A.pullbackSections hp f) u := by
   apply Subtype.ext
@@ -61,7 +59,7 @@ theorem verticalTwistEquiv_tensor_canonicalSection (f : A.sections) :
 
 theorem verticalTwistEquiv_apply (f : (A.tensor (CurveDivisor.line D)).sections)
     {x : M} (hx : D (p x) = 0) :
-    (verticalTwistEquiv e hp ho hs hpr hconn hD h A f).val x = f.val (p x) * u.val x := by
+    (verticalTwistEquiv hp ho hs hpr hconn hD h A f).val x = f.val (p x) * u.val x := by
   have hh := congrFun (congrArg Subtype.val (verticalMap_spec hp ho hD h)) x
   change (verticalMap hp ho hD h).val x * (CurveDivisor.canonicalSection D hD).val (p x) = u.val x at hh
   simp only [CurveDivisor.canonicalSection_apply, hx, ↓reduceIte, mul_one] at hh
@@ -69,10 +67,10 @@ theorem verticalTwistEquiv_apply (f : (A.tensor (CurveDivisor.line D)).sections)
   rw [hh]
   ring
 
-include e ho hs hpr hconn hD h in
+include ho hs hpr hconn hD h in
 theorem finrank_vertical_twist :
     Module.finrank ℂ ((A.pullback hp).tensor L).sections =
       Module.finrank ℂ (A.tensor (CurveDivisor.line D)).sections := by
-  exact (verticalTwistEquiv e hp ho hs hpr hconn hD h A).finrank_eq.symm
+  exact (verticalTwistEquiv hp ho hs hpr hconn hD h A).finrank_eq.symm
 
 end ComplexGeometry.LineCocycle

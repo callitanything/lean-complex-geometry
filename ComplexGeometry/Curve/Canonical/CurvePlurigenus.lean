@@ -25,10 +25,8 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -38,13 +36,13 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [CompactSpace B] [ConnectedSpace B]
   (ht : (clearedLine A (ratioDivisor ho hpr.isClosedMap hs h)).IsTorsion)
 
-include e hconn hK ht
+include hconn hK ht
 
 theorem plurigenus_of_torsion_clearedLine (k : ℕ) :
     plurigenus E M k =
       if commonDenominator (ratioDivisor ho hpr.isClosedMap hs h) *
         orderOf (clearedLine A (ratioDivisor ho hpr.isClosedMap hs h)).picardClass ∣ k then 1 else 0 := by
-  rw [plurigenus_eq_finrank_roundedLine e hp ho hs hpr hconn h A hK k]
+  rw [plurigenus_eq_finrank_roundedLine hp ho hs hpr hconn h A hK k]
   exact finrank_roundedLine_of_torsion A (ratioDivisor ho hpr.isClosedMap hs h) k ht
 
 theorem exists_positive_plurigenus_of_torsion_clearedLine :
@@ -55,7 +53,7 @@ theorem exists_positive_plurigenus_of_torsion_clearedLine :
     apply Nat.mul_pos (commonDenominator_pos Q)
     exact ((isTorsion_iff_isOfFinOrder _).mp ht).orderOf_pos
   refine ⟨r, hr, ?_⟩
-  rw [plurigenus_of_torsion_clearedLine e hp ho hs hpr hconn h A hK ht]
+  rw [plurigenus_of_torsion_clearedLine hp ho hs hpr hconn h A hK ht]
   simp [r, Q]
 
 end ComplexGeometry.LineCocycle

@@ -51,7 +51,7 @@ theorem exists_period_curve [IsZLattice ℝ L] :
   let := FiniteDimensional.proper ℂ (J → ℂ)
   let := compactSpace_complexTorus L
   obtain ⟨ht,ho,c,hm,hq⟩ :=
-    exists_atlas_of_scalar_slices D.continuous_periodMap (D.exists_scalarSlice e hi hc) e
+    exists_atlas_of_scalar_slices D.continuous_periodMap (D.exists_scalarSlice e hi hc)
   obtain ⟨x,y,hxy⟩ := D.exists_ne_periodMap hi
   have hn : Nontrivial (FiberComponentSpace D.periodMap) :=
     ⟨project _ x,project _ y,fun h ↦ hxy (congrArg (base D.periodMap) h)⟩

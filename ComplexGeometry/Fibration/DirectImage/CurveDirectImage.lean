@@ -9,7 +9,7 @@ public import ComplexGeometry.LineBundle.Sheaf.Basic
 The isomorphism acts by ordinary pullback on each open.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open CategoryTheory Function Opposite Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -21,18 +21,18 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ M] [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] {p : M → B}
 
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
-  (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
+variable (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {ι : Type*} (L : LineCocycle ℂ B ι)
 
-variable [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+variable (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
 
-/-- Linearity over the whole ring of functions on the open. -/
-def curvePullbackEquivOn (U : Opens B) :
+/-- For a proper open holomorphic surjection to a curve with preconnected regular fibers,
+pullback over an open is an equivalence linear over the holomorphic functions on that open.
+The source and base are in `Type` as required by the module-sheaf construction. -/
+@[expose] def curvePullbackEquivOn (U : Opens B) :
     L.moduleSheaf.val.obj (op U) ≃ₗ[(holomorphicStructureSheaf ℂ B).obj.obj (op U)]
       ((holomorphicPushforward hp).obj (L.pullback hp).moduleSheaf).val.obj (op U) :=
   LinearEquiv.ofBijective
@@ -47,24 +47,32 @@ def curvePullbackEquivOn (U : Opens B) :
           apply Subtype.ext
           rfl
       })
-    (by exact L.bijective_pullbackOn_curve e hp ho hs hpr hconn U)
+    (by exact L.bijective_pullbackOn_curve hp ho hs hpr hconn U)
 
-/-- The comparison map in the category of modules over the structure sheaf. -/
-def curvePullbackDirectImageIso :
+/-- For a proper open holomorphic surjection to a curve with preconnected regular fibers, the
+equivalence acts by the original pullback of sections in the chosen frames. -/
+theorem curvePullbackEquivOn_apply (U : Opens B) (s : L.sectionsOn U) :
+    L.curvePullbackEquivOn hp ho hs hpr hconn U s = L.pullbackOn hp U s := rfl
+
+/-- For a proper open holomorphic surjection to a curve with preconnected regular fibers, the
+line is the direct image of its pullback. Source and base are in `Type` as for module sheaves. -/
+@[expose] def curvePullbackDirectImageIso :
     L.moduleSheaf ≅ (holomorphicPushforward hp).obj (L.pullback hp).moduleSheaf :=
   (SheafOfModules.forget _).preimageIso
     (PresheafOfModules.isoMk
-      (fun U ↦ (L.curvePullbackEquivOn e hp ho hs hpr hconn (unop U)).toModuleIso) (by
+      (fun U ↦ (L.curvePullbackEquivOn hp ho hs hpr hconn (unop U)).toModuleIso) (by
         intro U V i
         ext s
         rfl
       ))
 
+/-- For a proper open holomorphic surjection to a curve with preconnected regular fibers, the
+direct-image comparison acts by the original pullback on every open. -/
 theorem curvePullbackDirectImageIso_hom_app (U : Opens B) (s : L.sectionsOn U) :
-    (L.curvePullbackDirectImageIso e hp ho hs hpr hconn).hom.val.app (op U) s =
+    (L.curvePullbackDirectImageIso hp ho hs hpr hconn).hom.val.app (op U) s =
       L.pullbackOn hp U s := by
   change (((SheafOfModules.forget _).map
-    (L.curvePullbackDirectImageIso e hp ho hs hpr hconn).hom).app (op U) s) = _
+    (L.curvePullbackDirectImageIso hp ho hs hpr hconn).hom).app (op U) s) = _
   simp only [curvePullbackDirectImageIso, Functor.preimageIso_hom, Functor.map_preimage]
   rfl
 

@@ -25,11 +25,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {L : LineCocycle E M ι} {u v : L.sections} {T H : HolomorphicFunction E M}
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {p : M → RiemannSphere}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ RiemannSphere} {b : RiemannSphere}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -41,7 +39,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [T2Space M] [ConnectedSpace M]
 
-include e ho hs hpr hconn h hK hA
+include ho hs hpr hconn h hK hA
 
 omit [ConnectedSpace M] in
 theorem kodairaDimension_le_one :
@@ -50,7 +48,7 @@ theorem kodairaDimension_le_one :
   apply kodairaDimension_le_of_plurigenus_bound 1
     (⌈rationalDegree (ratioDivisor ho hpr.isClosedMap hs h) d⌉₊ + 1)
   intro m
-  simpa using plurigenus_le_linear e hp ho hs hpr hconn h A hK hA m
+  simpa using plurigenus_le_linear hp ho hs hpr hconn h A hK hA m
 
 theorem kodairaDimension_of_positive_degree (hd : 0 < rationalDegree (ratioDivisor ho hpr.isClosedMap hs h) d) :
     kodairaDimension E M = 1 := by
@@ -59,8 +57,8 @@ theorem kodairaDimension_of_positive_degree (hd : 0 < rationalDegree (ratioDivis
     apply (kodairaDimension_pos_iff E M).mpr
     exact ⟨commonDenominator (ratioDivisor ho hpr.isClosedMap hs h),
       commonDenominator_pos _,
-      plurigenus_gt_one_of_positive_degree e hp ho hs hpr hconn h A hK hA hd⟩
-  apply le_antisymm (kodairaDimension_le_one e hp ho hs hpr hconn h A hK hA)
+      plurigenus_gt_one_of_positive_degree hp ho hs hpr hconn h A hK hA hd⟩
+  apply le_antisymm (kodairaDimension_le_one hp ho hs hpr hconn h A hK hA)
   cases he : kodairaDimension E M with
   | bot => simp [he] at hpos
   | coe z =>

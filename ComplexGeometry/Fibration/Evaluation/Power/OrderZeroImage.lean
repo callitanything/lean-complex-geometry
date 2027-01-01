@@ -20,10 +20,8 @@ variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -31,7 +29,7 @@ variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable {a : (A.pullback hp).Hom K} (ha : ∀ b, HasVerticalOrderAt hp a b 0)
 
-include e ho hs hpr hconn ha
+include ho hs hpr hconn ha
 
 theorem bijective_mapOn_of_vertical_order_zero (U : Opens B) :
     Bijective (a.mapOn (fiberTube hp.continuous U)) := by
@@ -50,13 +48,13 @@ theorem bijective_mapOn_of_vertical_order_zero (U : Opens B) :
   let aT := a.pullback (contMDiff_subtypeVal (U := fiberTube hp.continuous T))
   have he : ((R.homLine K).toOpen (fiberTube hp.continuous T) a) = w := by
     simpa only [pow_zero, one_smul] using hw
-  have hgen := bijective_smul_residual_on_tube (L := R.homLine K) e hp ho hs hpr hconn ht hres
+  have hgen := bijective_smul_residual_on_tube (L := R.homLine K) hp ho hs hpr hconn ht hres
   rw [← he] at hgen
   have hh : Bijective aT.mapSections := aT.bijective_mapSections_of_generator htriv hgen
   exact hh
 
 theorem isIso_directMap_of_vertical_order_zero : IsIso (directMap hp a) := by
-  exact isIso_directMap_of_tubes e hp ho hs hpr hconn a
-    (bijective_mapOn_of_vertical_order_zero e hp ho hs hpr hconn ha)
+  exact isIso_directMap_of_tubes hp ho hs hpr hconn a
+    (bijective_mapOn_of_vertical_order_zero hp ho hs hpr hconn ha)
 
 end ComplexGeometry.LineCocycle

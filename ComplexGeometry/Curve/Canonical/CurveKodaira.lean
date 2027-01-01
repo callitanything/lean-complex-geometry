@@ -22,10 +22,8 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -34,7 +32,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   [CompactSpace B] [T2Space M] [ConnectedSpace M]
 
-include e hconn hK in
+include hconn hK in
 theorem kodairaDimension_of_torsion_clearedLine
     (ht : (clearedLine A (ratioDivisor ho hpr.isClosedMap hs h)).IsTorsion) :
     kodairaDimension E M = 0 := by
@@ -43,8 +41,8 @@ theorem kodairaDimension_of_torsion_clearedLine
   apply (kodairaDimension_eq_zero_iff E M).mpr
   constructor
   · intro m hm
-    rw [plurigenus_of_torsion_clearedLine e hp ho hs hpr hconn h A hK ht m]
+    rw [plurigenus_of_torsion_clearedLine hp ho hs hpr hconn h A hK ht m]
     split <;> omega
-  · exact exists_positive_plurigenus_of_torsion_clearedLine e hp ho hs hpr hconn h A hK ht
+  · exact exists_positive_plurigenus_of_torsion_clearedLine hp ho hs hpr hconn h A hK ht
 
 end ComplexGeometry.LineCocycle

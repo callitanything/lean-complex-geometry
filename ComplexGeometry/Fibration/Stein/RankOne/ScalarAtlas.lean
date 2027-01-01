@@ -39,16 +39,14 @@ theorem exists_chart_of_scalar_slices (z : FiberComponentSpace p) :
 
 /-- The same quotient carries a Hausdorff topology and a complex curve
 atlas. Its projection is open and holomorphic, even over critical values. -/
-theorem exists_atlas_of_scalar_slices [SecondCountableTopology X]
-    {D : Type} [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
-    (e : E ≃ₗ[ℂ] D × ℂ) :
+theorem exists_atlas_of_scalar_slices :
     T2Space (FiberComponentSpace p) ∧ IsOpenMap (project p) ∧
       ∃ _ : ChartedSpace ℂ (FiberComponentSpace p),
         IsManifold 𝓘(ℂ) ∞ (FiberComponentSpace p) ∧
         ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (project p) := by
   have h := exists_chart_of_scalar_slices hp hs
   refine ⟨t2Space hp.isProperMap ?_,isOpenMap_of_curve_quotient_charts h,
-    exists_atlas_of_curve_quotient_charts h e (surjective_project p) (continuous_project p)⟩
+    exists_atlas_of_curve_quotient_charts h (surjective_project p) (continuous_project p)⟩
   intro b
   by_cases hb : b ∈ range p
   · obtain ⟨x,rfl⟩ := hb

@@ -37,7 +37,7 @@ theorem LatticePrimitives.exists_wedge_ne_zero_of_kodairaDimension_zero
   have hc (j : J) := (wedge_eq_zero_iff e (D.forms i) (D.forms j)).mp (hz j)
   obtain ⟨C,t,c,h,hT,hK,hC,hn,p,hp,hs,ho,hf,r,hr,he⟩ :=
     D.exists_period_curve u (hi.ne_zero i) hc
-  obtain ⟨A,hA⟩ := D.exists_curve_primitives u hp hs ho hr he
+  obtain ⟨A,hA⟩ := D.exists_curve_primitives hp hs ho hr he
   subst r
   have hlow := card_le_curveGenus (D.linearIndependent_of_comp A hp he hi)
   have hu := hm.curveGenus_le_one_of_kodairaDimension_zero hk hp hf

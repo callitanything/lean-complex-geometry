@@ -27,11 +27,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {L : LineCocycle E M ι} {u v : L.sections} {T H : HolomorphicFunction E M}
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {p : M → RiemannSphere}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ RiemannSphere} {b : RiemannSphere}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -41,18 +39,18 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {d : ℤ} (hA : A.picardClass = hyperplane.picardClass ^ d)
   (k : ℕ)
 
-include e hconn hK hA in
+include hconn hK hA in
 theorem plurigenus_eq_floor_degree :
     plurigenus E M k =
       ((k : ℤ) * d + degree (floorDivisor ho hpr.isClosedMap hs h k) + 1).toNat := by
-  rw [plurigenus_of_vertical e hp ho hs hpr hconn h A hK k,
+  rw [plurigenus_of_vertical hp ho hs hpr hconn h A hK k,
     finrank_power_tensor_divisor hA]
 
-include e hconn hK hA in
+include hconn hK hA in
 theorem plurigenus_eq_roundedDegree :
     plurigenus E M k =
       (roundedDegree (ratioDivisor ho hpr.isClosedMap hs h) d k + 1).toNat := by
-  rw [plurigenus_eq_floor_degree e hp ho hs hpr hconn h A hK hA k]
+  rw [plurigenus_eq_floor_degree hp ho hs hpr hconn h A hK hA k]
   rw [roundedDegree_of_eq_floor (ratioDivisor ho hpr.isClosedMap hs h) d k
     (floorDivisor ho hpr.isClosedMap hs h k)]
   intro b

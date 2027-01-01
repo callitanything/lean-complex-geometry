@@ -22,17 +22,15 @@ variable {E M B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ M] [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] {p : M → B}
 
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
-  (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
+variable (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
 
-variable [SecondCountableTopology M] [ConnectedSpace M] [T2Space M] [T2Space B]
+variable [ConnectedSpace M] [T2Space M] [T2Space B]
   [Nontrivial B] (hs : Surjective p) (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
   {ι : Type*} {A : LineCocycle ℂ B ι} {u v : A.sections} {b : B}
 
-include e hp hs hpr hconn
+include hp hs hpr hconn
 
 open LineCocycle
 
@@ -47,7 +45,7 @@ theorem coprime_gcd_of_presentations [Subsingleton (FirstHomology M)]
   obtain ⟨j⟩ := ‹Nonempty J›
   have hg : 0 < Finset.univ.gcd m :=
     Nat.pos_of_dvd_of_pos (Finset.gcd_dvd (Finset.mem_univ j)) (hm j)
-  exact coprime_of_section_roots e hp hs hpr hconn hg hu hv
+  exact coprime_of_section_roots hp hs hpr hconn hg hu hv
     hu'.hasSectionRoot_gcd hv'.hasSectionRoot_gcd
 
 end ComplexGeometry
