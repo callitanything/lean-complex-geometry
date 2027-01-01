@@ -78,6 +78,8 @@ For the [optional package](hrr/README.md#use-the-theorem), use `complex_geometry
 
 The [interface check](scripts/interface.py) starts from the [core list](Tests/interface.txt) and the [optional list](hrr/Tests/interface.txt). It includes the library definitions used in their types. The [core](Tests/interface.json) and [optional](hrr/Tests/interface.json) baselines record outstanding findings during the refactoring. Passing the check allows these recorded findings. See the [contribution guide](CONTRIBUTING.md) for details.
 
+With spare CPU and memory, use `--example-jobs 2 --overlap-interface` to start the interface check as soon as one example file passes. The interface check inherits the full thread budget while the remaining example keeps its half. All three checks must pass before replay can start.
+
 The optional `--replay` runs a single checker process over the core library. It can use substantially more memory than a regular build. An earlier run was stopped under memory pressure after the checker reached about 17 GiB of resident memory. A successful regular build does not imply that replay has run.
 
 ## Use of AI

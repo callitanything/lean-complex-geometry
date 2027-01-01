@@ -6,18 +6,47 @@ public import ComplexGeometryHRR.ChernWeil.ChernForm
 # Chern classes of a connection
 
 Let `∇` be a smooth complex linear connection on a smooth complex vector bundle `E` of rank `r` over
-a compact manifold. In a frame, let `Γ` be its connection matrix and `Ω = dΓ + Γ ∧ Γ` its curvature.
+a compact Hausdorff manifold. In a frame, let `Γ` be its connection matrix and `Ω = dΓ + Γ ∧ Γ` its curvature.
 The forms `tr ((i/2π Ω)^k)` do not depend on the frame and are closed. Newton's identities give the
 Chern forms `cₖ(∇)` of the connection. Their classes are the images of the topological Chern classes
-of `E`.
+of `E` in positive degree. The de Rham comparison uses a model and manifold in `Type`, and the
+finite-rank integral Chern class uses the same universe for the base and fibers.
 -/
 
-@[expose] public section
+public section
 noncomputable section
 namespace IndexInterop.ChernWeil
 open TauCeti ComplexGeometry ComplexGeometry.Singular AtiyahSinger AtiyahSinger.ComplexBundle Bundle
 open Filter TopologicalSpace
 open scoped Bundle Manifold ContDiff Topology
+
+section IntegralClass
+
+universe u
+
+variable {X : Type u} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+  (r : ℕ) (V : X → Type u) [∀ x, NormedAddCommGroup (V x)]
+  [∀ x, NormedSpace ℂ (V x)]
+  [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) V)]
+  [FiberBundle (EuclideanSpace ℂ (Fin r)) V]
+  [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) V]
+
+/-- The integral Chern class of a finite-rank complex vector bundle over a paracompact
+Hausdorff space. The continuous Hermitian metric used in its construction is chosen internally. -/
+@[expose] def integralChernClass (k : ℕ) : singularCohomology ℤ X (2 * k) := by
+  letI := modelTopology (EuclideanSpace ℂ (Fin r)) V
+  letI := isFiniteRank_model (EuclideanSpace ℂ (Fin r)) V
+  exact chernClass r V (Classical.choice (nonempty_continuousHermitianMetric V)) k
+
+/-- Over a paracompact Hausdorff space, the integral Chern class agrees with the class
+constructed using any continuous Hermitian metric on the original bundle. -/
+theorem integralChernClass_eq_chernClass
+    (h : @ContinuousHermitianMetric X _ V _ _
+      (modelTopology (EuclideanSpace ℂ (Fin r)) V)) (k : ℕ) :
+    integralChernClass r V k = chernClass r V h k :=
+  chernClass_metric_independent r V _ h k
+
+end IntegralClass
 
 /-- The first power of the curvature. -/
 theorem curvaturePower_one {F N B : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -43,7 +72,7 @@ variable (cov : CovariantDerivative 𝓘(ℝ, F) G E)
   [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
 
 /-- The form `tr ((i/2π Ω)^k)` on the domain of a frame, where `Ω` is the curvature matrix. -/
-def localPowerForm (e : Trivialization G (π G E))
+@[expose] def localPowerForm (e : Trivialization G (π G E))
     [MemTrivializationAtlas e] (k : ℕ) :
     SmoothForm 𝓘(ℝ, F) (frameDomain e) ℂ (2 * k) :=
   (Complex.I / (2 * Real.pi)) ^ k • SmoothForm.mapCoeff (realTrace G)
@@ -51,13 +80,13 @@ def localPowerForm (e : Trivialization G (π G E))
 
 /-- A closed form is the power sum of degree `2k` of the connection if it is `tr ((i/2π Ω)^k)` in
 every frame. -/
-def IsPowerForm (k : ℕ) (θ : complexClosedForms F M (2 * k)) : Prop :=
+@[expose] def IsPowerForm (k : ℕ) (θ : complexClosedForms F M (2 * k)) : Prop :=
   ∀ (e : Trivialization G (π G E))
     [MemTrivializationAtlas e], SmoothForm.mpullback (frameInclusion (F := F) e)
       (frameInclusion (F := F) e).contMDiff θ.val = localPowerForm cov e k
 
 /-- The trace form of the ambient connection of a direct summand. -/
-def summandPowerForm {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+@[expose] def summandPowerForm {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [FiniteDimensional ℂ V] (P : SmoothSummand (F := F) (G := G) E V)
     (hc : IsComplexLinear cov) (k : ℕ) :
     complexClosedForms F M (2 * k) :=
@@ -107,7 +136,7 @@ theorem existsUnique_isPowerForm (k : ℕ) : ∃! θ, IsPowerForm cov k θ := by
     h.unique cov (isPowerForm_summandPowerForm cov P hc k)⟩
 
 /-- The closed form that is `tr ((i/2π Ω)^k)` in every frame. -/
-def connectionPowerForm (k : ℕ) : complexClosedForms F M (2 * k) :=
+@[expose] def connectionPowerForm (k : ℕ) : complexClosedForms F M (2 * k) :=
   (existsUnique_isPowerForm cov hc k).choose
 
 /-- The defining property of the power sums. -/
@@ -118,7 +147,7 @@ theorem isPowerForm_connectionPowerForm (k : ℕ) :
 /-- The `k`-th Chern form of a connection. It is defined by Newton's identities from the power sums
 `tr ((i/2π Ω)^k)`. By `det_curvature_eq_connectionChernForm` it is the part of degree `2k` of
 `det (1 + i/2π Ω)` in every frame. -/
-def connectionChernForm (k : ℕ) : complexClosedForms F M (2 * k) :=
+@[expose] def connectionChernForm (k : ℕ) : complexClosedForms F M (2 * k) :=
   newtonForm (connectionPowerForm cov hc) k
 
 /-- The form of degree zero is the constant one. -/
@@ -158,7 +187,7 @@ variable {r : ℕ} {E : M → Type} [∀ x, NormedAddCommGroup (E x)] [∀ x, No
   [ContMDiffVectorBundle ∞ (EuclideanSpace ℂ (Fin r)) E 𝓘(ℝ, F)]
 
 /-- The embedding of a bundle given by a smooth direct summand. -/
-def SmoothSummand.embedding {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+@[expose] def SmoothSummand.embedding {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (P : SmoothSummand (F := F) (G := EuclideanSpace ℂ (Fin r)) E V) :
     BundleEmbedding (r := r) E V where
   toLinear := P.incl.toLinear
@@ -169,14 +198,12 @@ variable (cov : CovariantDerivative 𝓘(ℝ, F) (EuclideanSpace ℂ (Fin r)) E)
   [CovariantDerivative.ContMDiffCovariantDerivative cov ∞] [CompactSpace M]
   (hc : IsComplexLinear cov)
 
-/-- **Chern–Weil.** The class of the Chern form `cₖ(∇)` of a connection is the image of the
-topological Chern class `cₖ(E)` in cohomology with complex coefficients. The metric `h` enters only
-through the definition of `chernClass`, which does not depend on it. -/
-theorem deRhamSingular_connectionChernForm (h : letI := modelTopology (EuclideanSpace ℂ (Fin r)) E
-    ContinuousHermitianMetric E) {k : ℕ} (hk : k ≠ 0) :
+/-- **Chern–Weil.** On a compact Hausdorff manifold, the class of the Chern form of a smooth
+complex connection is the complex image of the integral Chern class in positive degree. -/
+theorem deRhamSingular_connectionChernForm {k : ℕ} (hk : k ≠ 0) :
     deRhamSingular F M (2 * k)
       (Submodule.Quotient.mk (connectionChernForm cov hc k)) =
-        complexClass (chernClass r E h k) := by
+        complexClass (integralChernClass r E k) := by
   obtain ⟨N, ⟨P⟩⟩ := exists_smoothSummand (F := F) (G := EuclideanSpace ℂ (Fin r)) E
   have hg : IsProjectionOnto P.embedding P.projection :=
     { apply_toLinear := fun x w ↦ congrArg (P.incl.toLinear x) (P.proj_incl x w)
@@ -193,17 +220,17 @@ theorem deRhamSingular_connectionChernForm (h : letI := modelTopology (Euclidean
       exact (evenDeRhamClass_connectionPowerForm cov hc P a.2).symm) hk
   have hi := congrArg (singularEvenCohomologyComponent ℂ M k) hn
   rw [complexChern, evenClass, singularEvenCohomologyComponent_of,
-    chernClass_metric_independent r E _ h] at hi
+    ← integralChernClass_eq_chernClass r E P.embedding.metric k] at hi
   exact (singularEvenCohomologyComponent_of ℂ k _).symm.trans hi
 
-/-- The periods of the Chern form `cₖ(∇)` are the values of the topological Chern class `cₖ(E)`. In
-particular they are integers. -/
-theorem period_connectionChernForm (h : letI := modelTopology (EuclideanSpace ℂ (Fin r)) E
-    ContinuousHermitianMetric E) {k : ℕ} (hk : k ≠ 0) (z : (chains M).cycles (2 * k)) :
+/-- For a smooth complex linear connection on a compact Hausdorff manifold, the period of a
+positive-degree Chern form over an integral cycle equals the evaluation of the corresponding
+integral Chern class on that cycle. -/
+theorem period_connectionChernForm {k : ℕ} (hk : k ≠ 0) (z : (chains M).cycles (2 * k)) :
     complexDeRhamPeriodEquiv F M (2 * k)
       (Submodule.Quotient.mk (connectionChernForm cov hc k)) (cycleClass z) =
-        (integralValue (chernClass r E h k) (cycleClass z) : ℂ) := by
-  rw [← cycleValue_deRhamSingular, deRhamSingular_connectionChernForm cov hc h hk,
+        (integralValue (integralChernClass r E k) (cycleClass z) : ℂ) := by
+  rw [← cycleValue_deRhamSingular, deRhamSingular_connectionChernForm cov hc hk,
     cycleValue_complexClass]
 
 end Comparison

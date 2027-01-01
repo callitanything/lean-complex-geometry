@@ -31,8 +31,9 @@ public import ComplexGeometryHRR.ChernWeil.DeterminantForm
   `threefold_riemannRoch_line` and `threefold_riemannRoch_twistedTangent`, in the same namespace,
   give formulas in Chern numbers for the structure sheaf, a locally free sheaf, a line bundle and
   the twisted tangent sheaf.
-* `IndexInterop.ChernWeil.deRhamSingular_connectionChernForm` identifies the de Rham classes of the
-  Chern forms of a connection with the topological Chern classes. The forms are the parts of
+* On a compact Hausdorff manifold, `IndexInterop.ChernWeil.deRhamSingular_connectionChernForm`
+  identifies the classes of the positive-degree Chern forms of a smooth complex linear connection
+  with the complex images of the integral Chern classes. The forms are the parts of
   `det (1 + i/2π Ω)`, by `IndexInterop.ChernWeil.det_curvature_eq_connectionChernForm`.
 * `IndexInterop.ChernWeil.period_weight_form` expresses the periods of the curvature form of a metric
   on a holomorphic line bundle by its first Chern class.

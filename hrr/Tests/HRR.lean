@@ -8,6 +8,24 @@ import ANNS.ChapterI.MonoUniversal
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
+section LineComparisonAssumptions
+
+open Bundle ComplexGeometry ComplexGeometry.Singular IndexInterop AtiyahSinger
+
+variable {X : Type} [TopologicalSpace X] {ι : Type*}
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E X]
+  (L : LineCocycle E X ι) [T2Space X] [ConnectedSpace X]
+  [LocallyCompactSpace X] [SecondCountableTopology X]
+
+example : indexChern L = (-lineSign) • L.firstChernLift := cocycle_chern L
+example : indexChern L = L.firstChernLift := index_chern_lift L
+
+section ExistingParacompact
+variable [ParacompactSpace X]
+example : indexChern L = L.firstChernLift := index_chern_lift L
+end ExistingParacompact
+end LineComparisonAssumptions
+
 /-! The characteristic number of the hyperplane line on the Riemann sphere.
 Compare with the separate calculation by divisors and the genus. -/
 
@@ -201,6 +219,25 @@ run_cmd do
             throwError "{decl} from {mod} depends on unexpected axiom {dep}"
       IO.println s!"checked-module {mod} {data.constNames.size}"
 
+section TopologicalIntegralChern
+
+open IndexInterop.ChernWeil AtiyahSinger AtiyahSinger.ComplexBundle Bundle
+universe u
+
+variable {X : Type u} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+  (r : ℕ) (E : X → Type u) [∀ x, NormedAddCommGroup (E x)]
+  [∀ x, NormedSpace ℂ (E x)]
+  [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) E)]
+  [FiberBundle (EuclideanSpace ℂ (Fin r)) E]
+  [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+
+example (h : @ContinuousHermitianMetric X _ E _ _
+    (modelTopology (EuclideanSpace ℂ (Fin r)) E)) (k : ℕ) :
+    integralChernClass r E k = chernClass r E h k :=
+  integralChernClass_eq_chernClass r E h k
+
+end TopologicalIntegralChern
+
 section ChernWeil
 
 open IndexInterop.ChernWeil AtiyahSinger AtiyahSinger.ComplexBundle Bundle ComplexGeometry
@@ -223,7 +260,84 @@ example {n r : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanSpac
     deRhamSingular (EuclideanSpace ℝ (Fin n)) M (2 * k) (Submodule.Quotient.mk
       (connectionChernForm cov (fun σ x hσ ↦ hc σ x hσ (Set.mem_univ x)) k)) =
         complexClass (chernClass r E h k) :=
-  deRhamSingular_connectionChernForm cov _ h hk
+  by
+    rw [← integralChernClass_eq_chernClass r E h k]
+    exact deRhamSingular_connectionChernForm cov _ hk
+
+/-- The comparison requires no choice of a Hermitian metric. -/
+example {n r : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M] [CompactSpace M]
+    (E : M → Type) [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) E)]
+    [FiberBundle (EuclideanSpace ℂ (Fin r)) E] [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+    [IsSmoothComplexBundle (n := n) (r := r) E]
+    (cov : CovariantDerivative 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℂ (Fin r)) E)
+    [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
+    (hc : IsComplexLinearConnectionOn (n := n) (r := r) E cov)
+    {k : ℕ} (hk : k ≠ 0) :
+    deRhamSingular (EuclideanSpace ℝ (Fin n)) M (2 * k) (Submodule.Quotient.mk
+      (connectionChernForm cov (fun σ x hσ ↦ hc σ x hσ (Set.mem_univ x)) k)) =
+        complexClass (integralChernClass r E k) :=
+  deRhamSingular_connectionChernForm cov _ hk
+
+/-- A period formula for an arbitrary continuous Hermitian metric. -/
+example {n r : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M] [CompactSpace M]
+    (E : M → Type) [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) E)]
+    [FiberBundle (EuclideanSpace ℂ (Fin r)) E] [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+    [IsSmoothComplexBundle (n := n) (r := r) E]
+    (cov : CovariantDerivative 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℂ (Fin r)) E)
+    [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
+    (hc : IsComplexLinearConnectionOn (n := n) (r := r) E cov)
+    (h : letI := modelTopology (EuclideanSpace ℂ (Fin r)) E; ContinuousHermitianMetric E)
+    {k : ℕ} (hk : k ≠ 0) (z : (ComplexGeometry.Singular.chains M).cycles (2 * k)) :
+    complexDeRhamPeriodEquiv (EuclideanSpace ℝ (Fin n)) M (2 * k)
+      (Submodule.Quotient.mk
+        (connectionChernForm cov (fun σ x hσ ↦ hc σ x hσ (Set.mem_univ x)) k))
+      (cycleClass z) =
+        (integralValue (chernClass r E h k)
+          (cycleClass z) : ℂ) :=
+  by
+    rw [← integralChernClass_eq_chernClass r E h k]
+    exact period_connectionChernForm cov _ hk z
+
+/-- The period formula requires no choice of a Hermitian metric. -/
+example {n r : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M] [CompactSpace M]
+    (E : M → Type) [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) E)]
+    [FiberBundle (EuclideanSpace ℂ (Fin r)) E] [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+    [IsSmoothComplexBundle (n := n) (r := r) E]
+    (cov : CovariantDerivative 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℂ (Fin r)) E)
+    [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
+    (hc : IsComplexLinearConnectionOn (n := n) (r := r) E cov)
+    {k : ℕ} (hk : k ≠ 0) (z : (ComplexGeometry.Singular.chains M).cycles (2 * k)) :
+    complexDeRhamPeriodEquiv (EuclideanSpace ℝ (Fin n)) M (2 * k)
+      (Submodule.Quotient.mk
+        (connectionChernForm cov (fun σ x hσ ↦ hc σ x hσ (Set.mem_univ x)) k))
+      (cycleClass z) =
+        (integralValue (integralChernClass r E k)
+          (cycleClass z) : ℂ) :=
+  period_connectionChernForm cov _ hk z
+
+/-- The metric-dependent formula is recovered for an arbitrary finite-dimensional real model. -/
+example {F M : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+    [T2Space M] [CompactSpace M] {r : ℕ} (E : M → Type)
+    [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) E)]
+    [FiberBundle (EuclideanSpace ℂ (Fin r)) E] [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+    [VectorBundle ℝ (EuclideanSpace ℂ (Fin r)) E]
+    [ContMDiffVectorBundle ∞ (EuclideanSpace ℂ (Fin r)) E 𝓘(ℝ, F)]
+    (cov : CovariantDerivative 𝓘(ℝ, F) (EuclideanSpace ℂ (Fin r)) E)
+    [CovariantDerivative.ContMDiffCovariantDerivative cov ∞] (hc : IsComplexLinear cov)
+    (h : @ContinuousHermitianMetric M _ E _ _
+      (modelTopology (EuclideanSpace ℂ (Fin r)) E)) {k : ℕ} (hk : k ≠ 0) :
+    deRhamSingular F M (2 * k) (Submodule.Quotient.mk (connectionChernForm cov hc k)) =
+      complexClass (chernClass r E h k) := by
+  rw [← integralChernClass_eq_chernClass r E h k]
+  exact deRhamSingular_connectionChernForm cov hc hk
 
 /-- A holomorphic line bundle on a compact manifold has a connection whose first Chern form is the
 curvature form of a metric divided by `2π`. -/
@@ -853,6 +967,8 @@ end ChernWeil
 #print axioms IndexInterop.ChernWeil.pullback_trace_ambientConnection
 #print axioms IndexInterop.ChernWeil.existsUnique_isPowerForm
 #print axioms IndexInterop.ChernWeil.connectionChernForm_one
+#print axioms IndexInterop.ChernWeil.integralChernClass
+#print axioms IndexInterop.ChernWeil.integralChernClass_eq_chernClass
 #print axioms IndexInterop.ChernWeil.deRhamSingular_connectionChernForm
 #print axioms IndexInterop.ChernWeil.period_connectionChernForm
 #print axioms IndexInterop.ChernWeil.succ_mul_detCoeff

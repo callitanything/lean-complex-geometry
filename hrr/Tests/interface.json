@@ -32,6 +32,8 @@
     "IndexInterop.ChernWeil.frameConnectionForm": "definition",
     "IndexInterop.ChernWeil.frameDomain": "definition",
     "IndexInterop.ChernWeil.frameInclusion": "definition",
+    "IndexInterop.ChernWeil.integralChernClass": "definition",
+    "IndexInterop.ChernWeil.integralChernClass_eq_chernClass": "theorem",
     "IndexInterop.ChernWeil.integralValue": "definition",
     "IndexInterop.ChernWeil.lineChernConnection": "definition",
     "IndexInterop.ChernWeil.lineFiberNormed": "definition",
@@ -46,6 +48,8 @@
     "IndexInterop.evenIntegral": "definition",
     "IndexInterop.evenIntegral_eq_of_coordinates": "theorem",
     "IndexInterop.indexChern": "definition",
+    "IndexInterop.index_chern_euler": "theorem",
+    "IndexInterop.index_chern_lift": "theorem",
     "IndexInterop.lineChern": "definition",
     "IndexInterop.lineChern_eq_firstChernLift": "theorem",
     "IndexInterop.lineSign": "definition",
@@ -79,22 +83,14 @@
       "IndexInterop.topChernNumber_eq_sum_bettiNumber",
       "IndexInterop.topChernNumber_zero"
     ],
-    "derivableInstance": [
-      "IndexInterop.cocycle_chern"
-    ],
-    "letBinding": [
-      "IndexInterop.ChernWeil.deRhamSingular_connectionChernForm",
-      "IndexInterop.ChernWeil.period_connectionChernForm"
-    ],
+    "derivableInstance": [],
+    "letBinding": [],
     "shortVendorName": [
       "IndexInterop.ChernWeil.period_weight_form",
       "IndexInterop.tangentSheafIso"
     ],
     "splitting": [],
     "undocumented": [
-      "IndexInterop.cocycle_chern",
-      "IndexInterop.cocycle_euler",
-      "IndexInterop.indexChern",
       "IndexInterop.lineSign"
     ],
     "unusedArgument": [],

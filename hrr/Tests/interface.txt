@@ -16,6 +16,8 @@ IndexInterop.ChernWeil.deRhamSingular_connectionChernForm
 IndexInterop.ChernWeil.deRhamSingular_connectionChernForm_line
 IndexInterop.ChernWeil.det_curvature_eq_connectionChernForm
 IndexInterop.ChernWeil.exists_firstChern_iff_mem_hodgePiece
+IndexInterop.ChernWeil.integralChernClass
+IndexInterop.ChernWeil.integralChernClass_eq_chernClass
 IndexInterop.ChernWeil.lineChernConnection
 IndexInterop.ChernWeil.period_complexCurvatureForm
 IndexInterop.ChernWeil.period_connectionChernForm
@@ -24,6 +26,8 @@ IndexInterop.cocycle_chern
 IndexInterop.cocycle_euler
 IndexInterop.evenIntegral_eq_of_coordinates
 IndexInterop.indexChern
+IndexInterop.index_chern_euler
+IndexInterop.index_chern_lift
 IndexInterop.lineChern_eq_firstChernLift
 IndexInterop.sheafChern_eq_of_coordinates
 IndexInterop.structureEulerChar_threefold
