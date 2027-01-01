@@ -881,6 +881,9 @@ public import ComplexGeometry.Fibration.DirectImage.RankOne.NormalizedImage
 public import ComplexGeometry.LineBundle.Section.OfBundle
 public import ComplexGeometry.LineBundle.Section.BundleComparison
 public import ComplexGeometry.LineBundle.Section.TotalSpaceComparison
+public import ComplexGeometry.LineBundle.Section.BundleFiberOperations
+public import ComplexGeometry.LineBundle.Section.BundleOperations
+public import ComplexGeometry.LineBundle.Section.BundlePullback
 public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
 public import ComplexGeometry.Curve.Canonical.OneFormDivisor
 public import ComplexGeometry.Curve.Trace.OpenDifferentialTrace

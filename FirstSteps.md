@@ -42,6 +42,8 @@ For a smaller import, use the module corresponding to the example you need. For 
 | A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
 | Comparing the section sheaves and cohomology of a line bundle | [ComplexGeometry.LineBundle.Section.BundleComparison](ComplexGeometry/LineBundle/Section/BundleComparison.lean) |
 | Recovering the total space of a line bundle | [ComplexGeometry.LineBundle.Section.TotalSpaceComparison](ComplexGeometry/LineBundle/Section/TotalSpaceComparison.lean) |
+| Tensor products and duals of the sheaves of line bundle sections | [ComplexGeometry.LineBundle.Section.BundleOperations](ComplexGeometry/LineBundle/Section/BundleOperations.lean) |
+| Pulling back a Mathlib line bundle | [ComplexGeometry.LineBundle.Section.BundlePullback](ComplexGeometry/LineBundle/Section/BundlePullback.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
 | Recognizing an elliptic fibration | [ComplexGeometry.Surface.Elliptic.RegularFiber](ComplexGeometry/Surface/Elliptic/RegularFiber.lean) |
 | Kodaira fiber types | [ComplexGeometry.Surface.Elliptic.FiberClassification](ComplexGeometry/Surface/Elliptic/FiberClassification.lean) |
@@ -411,12 +413,49 @@ example {ι : Type*} (L : LineCocycle E X ι) (q : ℕ) :
     moduleCohomology (BundleSections.moduleSheaf E ℂ L.bundleCore.Fiber) q ≃ₗ[ℂ]
       L.cohomology q :=
   L.cocycleCohomologyEquiv q
-end
 ```
 
 The same coefficients give a biholomorphic map of total spaces over the identity of `X`. The fourth example shows that it carries the graph of a section to the graph of the corresponding section of the glued bundle.
 
 If you start with a cocycle `L`, the last example compares the cohomology of its glued bundle with that of `L`. Use `L.sectionsEquiv` to turn a global section of `L` into a Mathlib section of this bundle. To go back from any of the linear equivalences above, use `.symm`. The comparisons require neither compactness nor the Hausdorff assumption. The finiteness theorem uses both.
+
+## Tensor products, duals and pullbacks of line bundles
+
+Keep the same bundle `V`. Suppose a local section $s$ has coefficient $a$ in the preferred frame at $x$. The section $s\otimes s$ then has coefficient $a^2$ in the tensor square of that frame. The first example computes this coefficient using the [isomorphism of sheaves](ComplexGeometry/LineBundle/Section/BundleOperations.lean).
+
+If the coefficient of $s$ is $1$, you can read off the coefficient of a dual section $u$ by evaluating $u$ on $s$. For a holomorphic map $f$, you can convert a section into cocycle form before or after [pullback](ComplexGeometry/LineBundle/Section/BundlePullback.lean). The last example uses a self-map to keep the notation short. The two manifolds may have different dimensions.
+
+```lean
+open HolomorphicModule Opposite TopologicalSpace
+
+example (U : Opens X) (s : onOpen (BundleSections.moduleSheaf E ℂ V) U)
+    (x : U) (a : ℂ) (ha : LineCocycle.bundleCoord V x.val
+      ((BundleSections.onOpenEquiv E ℂ V U s).val x) = a) :
+    (((LineCocycle.bundleTensorModuleIso E V V).hom.val.app (op U) (sectionTensor s s)) :
+      ((LineCocycle.ofBundle E V).tensor (LineCocycle.ofBundle E V)).sectionsOn U).val x = a ^ 2 := by
+  rw [LineCocycle.bundleTensorModuleIso_apply, ha, pow_two]
+
+example (U : Opens X) (s : onOpen (BundleSections.moduleSheaf E ℂ V) U)
+    (u : onOpen (moduleDual (BundleSections.moduleSheaf E ℂ V)) U) (x : U)
+    (hs : LineCocycle.bundleCoord V x.val ((BundleSections.onOpenEquiv E ℂ V U s).val x) = 1) :
+    (((LineCocycle.bundleDualModuleIso E V).hom.val.app (op U) u) :
+      ((LineCocycle.ofBundle E V).homLine (LineCocycle.trivial E X)).sectionsOn U).val x =
+        dualAt u le_rfl s x := by
+  have h := LineCocycle.bundleDualModuleIso_apply E V U U le_rfl s u x
+  rw [hs, mul_one] at h
+  exact h
+
+open scoped Bundle
+
+example (f : ContMDiffMap 𝓘(ℂ,E) 𝓘(ℂ,E) X X ∞)
+    (s : ContMDiffSection 𝓘(ℂ,E) ℂ ∞ V) :
+    (LineCocycle.ofBundlePullbackIso E V f).sectionsEquiv
+        (LineCocycle.ofBundleSectionsEquiv E (f *ᵖ V) (LineCocycle.pullbackBundleSections E V f s)) =
+      (LineCocycle.ofBundle E V).pullbackSections f.contMDiff
+        (LineCocycle.ofBundleSectionsEquiv E V s) :=
+  LineCocycle.ofBundlePullbackIso_sections E V f s
+end
+```
 
 ## Recognize an elliptic fibration
 

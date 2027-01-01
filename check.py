@@ -149,7 +149,7 @@ def check_axioms(modules, verbose):
           f"and {len(entries)} named axiom reports. Counts by library: {dict(totals)}", flush=True)
 
 
-def check_examples(jobs, *, overlap_interface=False):
+def check_examples(jobs, *, overlap_interface=None):
     if jobs == 1:
         for name in EXAMPLES:
             run("lake", "env", "lean", name)
@@ -157,15 +157,17 @@ def check_examples(jobs, *, overlap_interface=False):
     # Each process loads the full library. Share the requested thread budget
     # between them and keep the default of two threads per process in CI.
     threads = max(1, int(os.environ.get("LEAN_NUM_THREADS", "4")) // jobs)
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
+    # The interface checker only reads build artifacts. Its optional extra
+    # slot leaves the two example processes' thread counts unchanged.
+    workers = jobs + 1 if overlap_interface == "immediate" else jobs
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         results = [pool.submit(run, "lake", "env", "lean", name, threads=threads) for name in EXAMPLES]
-        if overlap_interface:
-            # Use the first free slot. A failed example must still fail the
-            # check, whichever file finishes first. Both examples and the
-            # interface checker only read the artifacts from the build.
+        if overlap_interface == "after-first":
+            # Require a successful example before reusing its slot.
             first = next(as_completed(results))
             first.result()
             results.remove(first)
+        if overlap_interface:
             results.append(pool.submit(check_interface, ROOT))
         for result in results:
             result.result()
@@ -179,8 +181,10 @@ def main():
     parser.add_argument("--timings", action="store_true", help="report elapsed time for each check stage")
     parser.add_argument("--example-jobs", type=int, choices=(1, 2), default=1,
                         help="run one example file at a time, or split LEAN_NUM_THREADS between two files")
-    parser.add_argument("--overlap-interface", action="store_true",
-                        help="with --example-jobs 2, start the interface audit when one example finishes")
+    parser.add_argument("--overlap-interface", nargs="?", const="after-first",
+                        choices=("after-first", "immediate"),
+                        help="with --example-jobs 2, start the interface audit after the first "
+                             "example passes or immediately alongside both examples")
     args = parser.parse_args()
     if args.overlap_interface and args.example_jobs != 2:
         parser.error("--overlap-interface requires --example-jobs 2")
@@ -195,7 +199,7 @@ def main():
         check_axioms(modules, args.verbose)
     if args.overlap_interface:
         with stage("ExamplesAndInterface", args.timings):
-            check_examples(args.example_jobs, overlap_interface=True)
+            check_examples(args.example_jobs, overlap_interface=args.overlap_interface)
     else:
         with stage("Examples", args.timings):
             check_examples(args.example_jobs)
