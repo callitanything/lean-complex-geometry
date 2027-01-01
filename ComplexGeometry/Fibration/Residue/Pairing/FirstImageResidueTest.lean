@@ -32,7 +32,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace IsDefiningSection
 
-variable [T2Space M] (hgen : Epi (principalPartsBoundary hj hs e he hd hp))
+variable [T2Space M] (hgen : Epi (principalPartsBoundary hj hs he hd hp))
 variable {κ : Type*} {R : LineCocycle ℂ B κ} (φ : R.moduleSheaf ≅ holomorphicFirstDirectImage hp)
 
 include φ in
@@ -42,7 +42,7 @@ theorem isIso_firstImageResidue_iff :
       (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
         (show (canonicalLine ℂ B).sectionsOn U from
           (principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0 := by
-  rw [isIso_iff_exists_ne_zero_app φ (principalPartsBoundary hj hs e he hd hp),
+  rw [isIso_iff_exists_ne_zero_app φ (principalPartsBoundary hj hs he hd hp),
     principalPartsBoundary_comp_firstImageResidue]
   rfl
 
@@ -53,7 +53,7 @@ theorem existsUnique_firstImageResidue
         (show (canonicalLine ℂ B).sectionsOn U from
           (principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0) :
     ∃! ψ : holomorphicFirstDirectImage hp ≅ (canonicalLine ℂ B).moduleSheaf,
-      principalPartsBoundary hj hs e he hd hp ≫ ψ.hom =
+      principalPartsBoundary hj hs he hd hp ≫ ψ.hom =
         principalPartsTrace hj hs e he hd hp hpr hf η := by
   have := (isIso_firstImageResidue_iff hj hs e he hd hp hpr hf η hgen φ).mpr ht
   refine ⟨asIso (firstImageResidue hj hs e he hd hp hpr hf η hgen),

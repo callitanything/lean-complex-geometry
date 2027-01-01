@@ -31,7 +31,7 @@ theorem IsDefiningSection.isPlaneEquation_fst (h : IsDefiningSection s S)
   have h₁ : IsRegularEquationAt (ℂ × ℂ) {z : ℂ × ℂ | z.1 = 0}
       (L.coeff s.val (L.indexAt (φ p)) ∘ φ) p :=
     (h.equation (L.mem_domain _)).comap hφ (hs.mono fun _ h' ↦ h'.symm)
-  exact ⟨hφ,h₁.associated (LinearEquiv.refl ℂ (ℂ × ℂ)) (isRegularEquationAt_fst p)⟩
+  exact ⟨hφ,h₁.associated (isRegularEquationAt_fst p)⟩
 
 end LineCocycle
 

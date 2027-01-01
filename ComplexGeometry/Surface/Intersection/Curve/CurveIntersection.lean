@@ -9,10 +9,11 @@ public import ComplexGeometry.Curve.Degree.Basic
 A line is evaluated on a parametrized curve by degree of its pullback.
 For a smooth effective divisor this specializes to intersection with the
 divisor. When the curve is the divisor itself, the normal quotient computes
-the same integer.
+the same integer. The source curve is in `Type` because line-bundle degree uses
+cohomology in that universe.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -32,7 +33,7 @@ namespace LineCocycle
 variable {ι κ : Type*} (L : LineCocycle E M ι) (K : LineCocycle E M κ)
 
 /-- Degree of the restriction of a line to a parametrized curve. -/
-def degreeOnCurve : ℤ := (L.pullback hi).degree
+@[expose] def degreeOnCurve : ℤ := (L.pullback hi).degree
 
 @[simp]
 theorem degreeOnCurve_tensor :
@@ -54,42 +55,44 @@ variable [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E]
   {S : Set M} (D : IsSmoothHypersurface ℂ E S) (e : E ≃ₗ[ℂ] ℂ × ℂ)
 
 /-- Intersection with a smooth effective divisor, allowing containment. -/
-def intersectionWith : ℤ := (D.line e).degreeOnCurve hi
+@[expose] def intersectionWith : ℤ := (D.line).degreeOnCurve hi
 
+/-- A line with a transverse defining section of the divisor computes its intersection number. -/
 theorem intersectionWith_eq {ι : Type*} {L : LineCocycle E M ι} {s : L.sections}
     (hs : LineCocycle.IsDefiningSection s S) :
-    D.intersectionWith hi e = L.degreeOnCurve hi := by
-  obtain ⟨d,_,_⟩ := D.existsUnique_iso e hs
+    D.intersectionWith hi = L.degreeOnCurve hi := by
+  obtain ⟨d,_,_⟩ := D.existsUnique_iso hs
   exact (d.pullback hi).degree_eq
-
-theorem intersectionWith_eq_of_equiv (e' : E ≃ₗ[ℂ] ℂ × ℂ) :
-    D.intersectionWith hi e = D.intersectionWith hi e' :=
-  D.intersectionWith_eq hi e (D.isDefiningSection e')
 
 variable (C : IsSmoothHypersurface ℂ E (range i))
 
-/-- The intersection of a smooth curve with its own divisor. -/
-def selfIntersection (_hemb : Topology.IsEmbedding i) : ℤ := C.intersectionWith hi e
+/-- The degree of the divisor line pulled back along the given parametrization. For an
+embedding this is the self-intersection of its image. A non-injective parametrization can
+include the multiplicity of the covering. -/
+@[expose] def selfIntersection : ℤ := C.intersectionWith hi
 
-variable (hemb : Topology.IsEmbedding i)
-  (hinj : ∀ x, Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) i x))
+variable (hinj : ∀ x, Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) i x))
 
 include hinj
 
+/-- For an immersed parametrization, self-intersection equals the normal-line degree. -/
 theorem selfIntersection_eq_degree_normal :
-    C.selfIntersection hi e hemb = (normalLine hi).degree :=
-  (C.normalIso e hi hinj).degree_eq.symm
+    C.selfIntersection hi = (normalLine hi).degree :=
+  (C.normalIso hi hinj).degree_eq.symm
 
 theorem selfIntersection_eq_degree_quotient {ι : Type*} {L : LineCocycle ℂ B ι}
-    (P : NormalProjection E i L) : C.selfIntersection hi e hemb = L.degree := by
-  rw [C.selfIntersection_eq_degree_normal hi e hemb hinj]
+    (P : NormalProjection E i L) : C.selfIntersection hi = L.degree := by
+  rw [C.selfIntersection_eq_degree_normal hi hinj]
+  obtain ⟨b⟩ := ‹ConnectedSpace B›.toNonempty
+  obtain ⟨e⟩ := C.nonempty_linearEquiv ⟨i b, mem_range_self b⟩
   exact ((normalLineProjection e hi hinj).comparisonIso P).degree_eq
 
+/-- The canonical degree plus the divisor degree equals the canonical degree of the curve. -/
 theorem adjunction_degree :
-    (canonicalLine E M).degreeOnCurve hi + C.selfIntersection hi e hemb =
+    (canonicalLine E M).degreeOnCurve hi + C.selfIntersection hi =
       (canonicalLine ℂ B).degree := by
   rw [selfIntersection,intersectionWith,← LineCocycle.degreeOnCurve_tensor]
-  exact (C.adjunction e hi hinj).degree_eq
+  exact (C.adjunction hi hinj).degree_eq
 
 end IsSmoothHypersurface
 

@@ -5562,7 +5562,6 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.degreeOnCurve_power
 #print axioms ComplexGeometry.IsSmoothHypersurface.intersectionWith
 #print axioms ComplexGeometry.IsSmoothHypersurface.intersectionWith_eq
-#print axioms ComplexGeometry.IsSmoothHypersurface.intersectionWith_eq_of_equiv
 #print axioms ComplexGeometry.IsSmoothHypersurface.selfIntersection
 #print axioms ComplexGeometry.IsSmoothHypersurface.selfIntersection_eq_degree_normal
 #print axioms ComplexGeometry.IsSmoothHypersurface.selfIntersection_eq_degree_quotient
@@ -5582,8 +5581,11 @@ run_cmd do
 #print axioms ComplexGeometry.IsSmoothHypersurface.canonicalSection_apply
 #print axioms ComplexGeometry.IsSmoothHypersurface.canonicalSection_surjective
 #print axioms ComplexGeometry.IsSmoothHypersurface.normalProjection
+#print axioms ComplexGeometry.IsSmoothHypersurface.normalProjection_project
 #print axioms ComplexGeometry.IsSmoothHypersurface.normalIso
-#print axioms ComplexGeometry.IsSmoothHypersurface.normalIso_apply
+#print axioms ComplexGeometry.IsSmoothHypersurface.normalIso_mul_eq
+#print axioms ComplexGeometry.IsSmoothHypersurface.adjunction_mul_eq
+#print axioms ComplexGeometry.IsSmoothHypersurface.adjunction_mul_normalIso
 #print axioms ComplexGeometry.IsSmoothHypersurface.normal_picardClass
 #print axioms ComplexGeometry.IsSmoothHypersurface.adjunction
 #print axioms ComplexGeometry.exists_definingSection_of_closedEmbedding
@@ -5596,7 +5598,12 @@ run_cmd do
 #print axioms ComplexGeometry.IsSmoothHypersurface.isDefiningSection
 #print axioms ComplexGeometry.IsSmoothHypersurface.canonicalSection_zero_iff
 #print axioms ComplexGeometry.IsSmoothHypersurface.existsUnique_iso
+#print axioms ComplexGeometry.IsSmoothHypersurface.picardClass_eq
 #print axioms ComplexGeometry.isSmoothHypersurface_iff_exists_definingSection
+#print axioms ComplexGeometry.isSmoothHypersurface_iff_exists_definingSection_of_finrank
+#print axioms ComplexGeometry.isSmoothHypersurface_iff_local_equations_of_finrank
+#print axioms ComplexGeometry.isSmoothHypersurface_of_closedEmbedding_of_finrank
+#print axioms ComplexGeometry.IsSmoothHypersurface.nonempty_linearEquiv
 #print axioms ComplexGeometry.IsSmoothHypersurface.normal_firstChern
 #print axioms ComplexGeometry.IsSmoothHypersurface.canonical_firstChern
 #print axioms ComplexGeometry.normal_rationalFirstChern_of_bettiNumber_eq_zero
@@ -5624,7 +5631,6 @@ run_cmd do
 #print axioms ComplexGeometry.IsSmoothHypersurface.intersectionOrder_eq_zero
 #print axioms ComplexGeometry.IsSmoothHypersurface.intersectionOrder_eq_top
 #print axioms ComplexGeometry.IsSmoothHypersurface.intersectionOrder_eq
-#print axioms ComplexGeometry.IsSmoothHypersurface.intersectionOrder_eq_of_equiv
 #print axioms ComplexGeometry.IsSmoothHypersurface.intersectionOrder_ne_top
 #print axioms ComplexGeometry.NormalProjection.comparison
 #print axioms ComplexGeometry.NormalProjection.comparison_ne_zero

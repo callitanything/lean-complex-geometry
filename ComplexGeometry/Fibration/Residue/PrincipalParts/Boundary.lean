@@ -44,35 +44,35 @@ def principalPartsBoundary :
     (holomorphicPushforward hp).obj
       ((holomorphicPushforward hj).obj (L.pullback hj).moduleSheaf) ⟶
       holomorphicFirstDirectImage hp :=
-  rightDerivedBoundary (hs.shortExact_principalPartsSequence hj e he hd) (holomorphicPushforward hp)
+  rightDerivedBoundary (hs.shortExact_principalPartsSequence hj he hd) (holomorphicPushforward hp)
 
 theorem pullbackUnit_comp_principalPartsBoundary :
     (holomorphicPushforward hp).map (L.pullbackUnit hj) ≫
-      principalPartsBoundary hj hs e he hd hp = 0 :=
-  map_comp_rightDerivedBoundary (hs.shortExact_principalPartsSequence hj e he hd)
+      principalPartsBoundary hj hs he hd hp = 0 :=
+  map_comp_rightDerivedBoundary (hs.shortExact_principalPartsSequence hj he hd)
     (holomorphicPushforward hp)
 
 theorem exact_principalPartsBoundary :
-    (ShortComplex.mk _ _ (pullbackUnit_comp_principalPartsBoundary hj hs e he hd hp)).Exact :=
-  map_exact_rightDerivedBoundary (hs.shortExact_principalPartsSequence hj e he hd)
+    (ShortComplex.mk _ _ (pullbackUnit_comp_principalPartsBoundary hj hs he hd hp)).Exact :=
+  map_exact_rightDerivedBoundary (hs.shortExact_principalPartsSequence hj he hd)
     (holomorphicPushforward hp)
 
 theorem exact_stalk_principalPartsBoundary (b : B) :
     Function.Exact (moduleStalkMap b ((holomorphicPushforward hp).map (L.pullbackUnit hj)))
-      (moduleStalkMap b (principalPartsBoundary hj hs e he hd hp)) :=
+      (moduleStalkMap b (principalPartsBoundary hj hs he hd hp)) :=
   exact_moduleStalkMap b (ShortComplex.mk _ _
-    (pullbackUnit_comp_principalPartsBoundary hj hs e he hd hp))
-    (exact_principalPartsBoundary hj hs e he hd hp)
+    (pullbackUnit_comp_principalPartsBoundary hj hs he hd hp))
+    (exact_principalPartsBoundary hj hs he hd hp)
 
 theorem epi_principalPartsBoundary_iff :
-    Epi (principalPartsBoundary hj hs e he hd hp) ↔
+    Epi (principalPartsBoundary hj hs he hd hp) ↔
       higherDirectImageMap hp 1 (principalPartsInclusion s) = 0 :=
-  epi_rightDerivedBoundary_iff (hs.shortExact_principalPartsSequence hj e he hd)
+  epi_rightDerivedBoundary_iff (hs.shortExact_principalPartsSequence hj he hd)
     (holomorphicPushforward hp)
 
 theorem epi_principalPartsBoundary (hz : IsZero (higherDirectImage hp L.moduleSheaf 1)) :
-    Epi (principalPartsBoundary hj hs e he hd hp) :=
-  (epi_principalPartsBoundary_iff hj hs e he hd hp).mpr (hz.eq_of_tgt _ _)
+    Epi (principalPartsBoundary hj hs he hd hp) :=
+  (epi_principalPartsBoundary_iff hj hs he hd hp).mpr (hz.eq_of_tgt _ _)
 
 end IsDefiningSection
 

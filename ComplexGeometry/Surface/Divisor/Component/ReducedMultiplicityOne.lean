@@ -20,14 +20,13 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   {ι : Type*} {L : LineCocycle E X ι} {s : L.sections} {S : Set X}
 
-theorem LineCocycle.IsDefiningSection.isReduced {F : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-    (hs : IsDefiningSection s S) (e : E ≃ₗ[ℂ] F × ℂ) : L.IsReducedSection s S := by
+theorem LineCocycle.IsDefiningSection.isReduced
+    (hs : IsDefiningSection s S) : L.IsReducedSection s S := by
   intro j x hx
   have h := hs.equation hx
   refine ⟨h.regular,h.frequently_ne_zero,h.eq_zero.mono fun _ he ↦ he.symm,?_⟩
   intro g hg hz
-  obtain ⟨u,hu,he⟩ := h.divides e hg hz
+  obtain ⟨u,hu,he⟩ := h.divides hg hz
   exact ⟨u,hu,he.mono fun y hy ↦ hy.trans (mul_comm _ _)⟩
 
 theorem LineCocycle.IsCompactDivisor.multiplicity_of_reduced (D : IsCompactDivisor s)

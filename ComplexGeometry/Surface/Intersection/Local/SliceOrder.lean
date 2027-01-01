@@ -30,7 +30,7 @@ variable (hγ : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ γ 0)
   (hq : ∀ᶠ y in 𝓝 (γ 0), s.val y = 0 → γ (z y) = y)
 
 include hγ hz hi hs hp hq in
-theorem analyticOrderAt_slice (e : E ≃ₗ[ℂ] ℂ × ℂ)
+theorem analyticOrderAt_slice
     (h : IsolatedCommonZeroAt s t (γ 0)) :
     analyticOrderAt (K.coeff t.val (K.indexAt (γ 0)) ∘ γ) 0 =
       (localIntersection s t (γ 0) : ℕ∞) := by
@@ -53,7 +53,7 @@ theorem analyticOrderAt_slice (e : E ≃ₗ[ℂ] ℂ × ℂ)
   let i : IntersectionAlgebra s t (γ 0) ≃ₐ[ℂ]
       ↥(holomorphicGerms ℂ (0 : ℂ)) ⧸ Ideal.span {ofFun hg} :=
     quotientRestriction (surjective_germ_of_slice hγ hz hi)
-      (germ_slice_eq_zero_iff hγ hz hi hs hp hq e) (sectionGerm t (γ 0))
+      (germ_slice_eq_zero_iff hγ hz hi hs hp hq) (sectionGerm t (γ 0))
   have hj : localIntersection s t (γ 0) = (curveOrderAt g 0).toNat :=
     i.toLinearEquiv.finrank_eq.trans (finrank_quotient_ofFun hg hn)
   rw [hj,ENat.natCast_toNat hn]

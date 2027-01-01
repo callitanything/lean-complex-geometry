@@ -41,6 +41,6 @@ theorem moduleEulerChar_product_slice {ι : Type*} (K : LineCocycle (E × ℂ) (
     (contMDiff_product_incl (F := E) (X := X) (D := ℂ) b).continuous.isClosedEmbedding
       (fun _ _ h ↦ congrArg Prod.fst h)
   exact (isDefiningSection_product_slice (E := E) (X := X) b).moduleEulerChar_divisorModule_eq
-    K (contMDiff_product_incl b) (LinearEquiv.refl _ _) he (injective_mfderiv_product_incl b)
+    K (contMDiff_product_incl b) he (injective_mfderiv_product_incl b)
 
 end ComplexGeometry

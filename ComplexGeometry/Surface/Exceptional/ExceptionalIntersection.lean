@@ -38,20 +38,18 @@ theorem canonical_degree :
   omega
 
 include C hd in
-theorem intersectionWith_self (e : E ≃ₗ[ℂ] ℂ × ℂ) :
-    (C.toIsEmbeddedRationalCurve.isSmoothHypersurface hd).intersectionWith C.holomorphic e = -1 :=
-  ((C.toIsEmbeddedRationalCurve.isSmoothHypersurface hd).intersectionWith_eq_of_equiv
-    C.holomorphic e _).trans ((C.toIsEmbeddedRationalCurve.exceptional_iff hd).mp C)
+theorem intersectionWith_self :
+    (C.toIsEmbeddedRationalCurve.isSmoothHypersurface hd).intersectionWith C.holomorphic = -1 :=
+  (C.toIsEmbeddedRationalCurve.exceptional_iff hd).mp C
 
 include C D hd in
-theorem intersectionWith_pos_of_mem (e : E ≃ₗ[ℂ] ℂ × ℂ)
+theorem intersectionWith_pos_of_mem
     (hne : range i ≠ range j) {x : X} (hx : x ∈ range i) (hy : x ∈ range j) :
-    0 < (C.toIsEmbeddedRationalCurve.isSmoothHypersurface hd).intersectionWith D.holomorphic e := by
+    0 < (C.toIsEmbeddedRationalCurve.isSmoothHypersurface hd).intersectionWith D.holomorphic := by
   have hn : ¬ range j ⊆ range i := fun h ↦
     hne (range_eq_of_subset_immersion C.holomorphic C.embedding C.immersion
       D.holomorphic D.immersion h).symm
-  exact ((C.toIsEmbeddedRationalCurve.isSmoothHypersurface hd).intersectionWith_pos_iff
-    e D.holomorphic hn).mpr ⟨x,hx,hy⟩
+  exact ((C.toIsEmbeddedRationalCurve.isSmoothHypersurface hd).intersectionWith_pos_iff D.holomorphic hn).mpr ⟨x,hx,hy⟩
 
 end IsExceptionalCurveOfFirstKind
 

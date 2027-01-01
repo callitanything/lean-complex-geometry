@@ -43,7 +43,7 @@ theorem IsEllipticFibration.genus_primitive
   let := isConnected_iff_connectedSpace.mp (f.connected b)
   have h' : IsDefiningSection (primitiveFiberSection f.holomorphic f.surjective b)
       (range (Subtype.val : ↥(p ⁻¹' {b}) → X)) := by rw [Subtype.range_coe]; exact h
-  have hg := h'.arithmeticGenus_eq_curveGenus f.dimension a.contMDiff_val
+  have hg := h'.arithmeticGenus_eq_curveGenus a.contMDiff_val
     Topology.IsEmbedding.subtypeVal a.injective_mfderiv_val
   rw [f.arithmeticGenus_primitive] at hg
   exact_mod_cast hg.symm

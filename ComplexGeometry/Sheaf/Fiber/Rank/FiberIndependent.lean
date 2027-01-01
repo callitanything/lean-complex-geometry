@@ -34,7 +34,7 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hi' : ∀ z : ↥(p ⁻¹' {b}), Injective
     (mfderiv 𝓘(ℂ, F) 𝓘(ℂ, E) (Subtype.val : ↥(p ⁻¹' {b}) → M) z))
 
-include e hd hi'
+include hd hi'
 
 variable {D : Opens B} (hb : b ∈ D)
 
@@ -63,7 +63,7 @@ theorem linearIndependent_smoothFiberValue (hs : HolomorphicModule.IsFreeTuple s
         exact holomorphicFirstGerm_const_smul hp b hb hi (c j) (s j)
       _ = 0 := hc
   have hl : localFiberValue hp b hb (∑ j, f j • s j) = 0 :=
-    (smoothFiberValue_eq_zero_iff hp b hi e hd hi' hb _).mp hz
+    (smoothFiberValue_eq_zero_iff hp b hi hd hi' hb _).mp hz
   exact coeff_zero_of_localFiberValue hp b hb hn hpr hs f hl i
 
 end ComplexGeometry

@@ -33,14 +33,14 @@ variable [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X]
 /-- Evaluation of the line of the exceptional divisor, with no
 compactness assumption on the ambient surface. -/
 def exceptionalDegree : IntegralHomology X 2 →ₗ[ℤ] ℤ :=
-  ((D.curve.isSmoothHypersurface (finrank_eq_two e)).line e.toLinearEquiv).chernPeriods
+  ((D.curve.isSmoothHypersurface (finrank_eq_two e)).line).chernPeriods
 
 @[simp] theorem exceptionalDegree_class : D.exceptionalDegree D.exceptionalClass = -1 := by
   let H := D.curve.isSmoothHypersurface (finrank_eq_two e)
   unfold exceptionalDegree exceptionalClass
   rw [LineCocycle.chernPeriods_curveClass]
-  change H.selfIntersection D.curve.holomorphic e.toLinearEquiv D.curve.embedding = -1
-  rw [H.selfIntersection_eq_degree_normal _ _ _ D.curve.immersion,
+  change H.selfIntersection D.curve.holomorphic = -1
+  rw [H.selfIntersection_eq_degree_normal _ D.curve.immersion,
     ← D.curve.selfIntersection_eq_degree_normal (finrank_eq_two e)]
   exact (D.curve.exceptional_iff (finrank_eq_two e)).mp D.exceptional
 

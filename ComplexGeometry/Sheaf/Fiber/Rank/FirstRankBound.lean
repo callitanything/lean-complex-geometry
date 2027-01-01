@@ -44,7 +44,7 @@ theorem linearIndependent_regularFiberValue (hs : HolomorphicModule.IsFreeTuple 
   let A := regularFiberAtlas e hp b hd
   let : ChartedSpace F ↥(p ⁻¹' {b}) := A.chartedSpace
   let : IsManifold 𝓘(ℂ, F) ∞ ↥(p ⁻¹' {b}) := A.isManifold
-  exact linearIndependent_smoothFiberValue hp b A.contMDiff_val e hd
+  exact linearIndependent_smoothFiberValue hp b A.contMDiff_val hd
     A.injective_mfderiv_val hb hn hpr hs
 
 theorem card_le_finrank_regularFiber (hs : HolomorphicModule.IsFreeTuple s) :

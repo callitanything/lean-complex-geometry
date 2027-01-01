@@ -26,15 +26,15 @@ namespace IsSmoothHypersurface
 variable {S : Set X} (hS : IsSmoothHypersurface ℂ E S) (hc : IsConnected S)
 
 include hc in
-theorem line_mem_riemannRochSubgroup (e : E ≃ₗ[ℂ] ℂ × ℂ) :
-    (hS.line e).picardClass ∈ PicardGroup.riemannRochSubgroup h := by
+theorem line_mem_riemannRochSubgroup :
+    (hS.line).picardClass ∈ PicardGroup.riemannRochSubgroup h := by
   let := hS.embeddedAtlas.chartedSpace
   let := hS.embeddedAtlas.isManifold
   let := isCompact_iff_compactSpace.mp hS.closed.isCompact
   let := isConnected_iff_connectedSpace.mp hc
-  have hd : IsDefiningSection (hS.canonicalSection e) (range (Subtype.val : S → X)) := by
+  have hd : IsDefiningSection (hS.canonicalSection) (range (Subtype.val : S → X)) := by
     rw [Subtype.range_coe]
-    exact hS.isDefiningSection e
+    exact hS.isDefiningSection
   exact hd.mem_riemannRochSubgroup h hS.embeddedAtlas.contMDiff_val
     Topology.IsEmbedding.subtypeVal hS.embeddedAtlas.injective_mfderiv_val
 

@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U : Opens B} {D : Set (fiberTube hp.continuous U)}
   (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D)
   {q : ∀ y, moduleStalk (quotient E X) y} {V : Opens U}
-  (t : Sec (hD.parts (contMDiff_tubeProjection hp U) e) V) (b : V)
+  (t : Sec (hD.parts (contMDiff_tubeProjection hp U)) V) (b : V)
   (hd : ∀ x, p x = b.val.val → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
   (ht : letI := hD.smooth.embeddedAtlas.chartedSpace
         ∀ y : D, tubeProjection hp.continuous U y.val = b.val →
@@ -34,8 +34,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
             (Subtype.val : D → fiberTube hp.continuous U)) y 1 ≠ 0)
   (h : letI := hD.smooth.embeddedAtlas.chartedSpace
        let j := hD.smooth.embeddedAtlas.contMDiff_val
-       IsLift (principalPartsInclusion (hD.smooth.canonicalSection e))
-         ((hD.smooth.line e).pullbackUnit j)
+       IsLift (principalPartsInclusion (hD.smooth.canonicalSection))
+         ((hD.smooth.line).pullbackUnit j)
          (V := fiberTube (contMDiff_tubeProjection hp U).continuous V) t q)
 
 include ht h in
@@ -68,8 +68,8 @@ theorem IsSmoothHorizontalCurve.hasResidueSum
     (F.injective_mfderiv_val x)
   have hdp (x) := surjective_mfderiv_tubeProjection hp (k x) (hd x.val x.property)
   have hc := tubeProjection_fiberToTube hp b.val
-  have ha := IsLift.hasResidueSum_trace (s := hD.smooth.canonicalSection e)
-    hk hD.smooth.embeddedAtlas.contMDiff_val (hD.defining e)
+  have ha := IsLift.hasResidueSum_trace (s := hD.smooth.canonicalSection)
+    hk hD.smooth.embeddedAtlas.contMDiff_val hD.defining
     hD.smooth.closed.isClosedEmbedding_subtypeVal hD.smooth.embeddedAtlas.injective_mfderiv_val
     g (isProperMap_tubeProjection hp.continuous hpr U) hD.finite_preimage e η V t b
     hc hi hdi hdp hr ht h

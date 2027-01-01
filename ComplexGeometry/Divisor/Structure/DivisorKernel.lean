@@ -30,14 +30,13 @@ theorem mem_range_contractSection_iff_dividesSection {U : Opens M} (t : K.sectio
   · rintro ⟨a,ha⟩
     exact ⟨a, (contractSection_mapOn s K U a).trans ha⟩
 
-variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M] {F : Type*}
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M]
 
-theorem IsDefiningSection.mem_range_contractSection_iff (e : E ≃ₗ[ℂ] F × ℂ)
+theorem IsDefiningSection.mem_range_contractSection_iff
     (h : IsDefiningSection s S) {U : Opens M} (t : K.sectionsOn U) :
     (∃ a : (L.homLine K).sectionsOn U, (contractSection s K).mapOn U a = t) ↔
       ∀ x : U, x.val ∈ S → t.val x = 0 := by
-  rw [mem_range_contractSection_iff_dividesSection, (h.toOpen U).dividesSection_iff e]
+  rw [mem_range_contractSection_iff_dividesSection, (h.toOpen U).dividesSection_iff]
   rfl
 
 end LineCocycle

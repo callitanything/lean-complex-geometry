@@ -47,8 +47,7 @@ theorem exists_maximal_dividing_power (s : L.sections) (t : K.sections)
 
 theorem IsDefiningSection.exists_quotient_of_finite_order
     [IsManifold 𝓘(ℂ,E) ∞ X] [FiniteDimensional ℂ E]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-    (e : E ≃ₗ[ℂ] F × ℂ) {S : Set X} (h : IsDefiningSection s S)
+    {S : Set X} (h : IsDefiningSection s S)
     {c : ℂ → X} (hc : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ c 0) (hz : c 0 ∈ S)
     (ht : K.orderAlong t c ≠ ⊤) :
     ∃ (n : ℕ) (u : (L.power n).Hom K), u.mapSections (L.powSection s n) = t ∧
@@ -56,7 +55,7 @@ theorem IsDefiningSection.exists_quotient_of_finite_order
   obtain ⟨n,⟨u,hu⟩,hmax⟩ := exists_maximal_dividing_power s t hc ((h.zero_iff _).mpr hz) ht
   refine ⟨n,u,hu,?_⟩
   by_contra! hv
-  have hs := (h.dividesSection_iff e).mpr hv
+  have hs := (h.dividesSection_iff).mpr hv
   exact (Nat.not_succ_le_self n) (hmax _ (dividesSection_powSection_succ hu hs))
 
 end LineCocycle

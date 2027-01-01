@@ -31,7 +31,7 @@ theorem eq_of_exceptional_curve {i : RiemannSphere → X}
   let := f.surjective.compactSpace f.holomorphic.continuous
   let := f.surjective.connectedSpace f.holomorphic.continuous
   obtain ⟨e,_⟩ := f.regular_genus
-  have hr := ((hi.isSmoothHypersurface f.dimension).isDefiningSection e).isReduced e
+  have hr := ((hi.isSmoothHypersurface f.dimension).isDefiningSection).isReduced
   have hS := hr.isAnalyticHypersurface
   have hc := (hi.isCurveNormalization.connectedSpace_iff_irreducible f.dimension hS).mp
     inferInstance

@@ -29,16 +29,16 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 open Classical in
 theorem intersectionWith_curveLift :
-    (smooth_strictTransform e a D).intersectionWith (contMDiff_curveLift e a hf hn) e.toLinearEquiv =
-      D.intersectionWith hf e.toLinearEquiv -
+    (smooth_strictTransform e a D).intersectionWith (contMDiff_curveLift e a hf hn) =
+      D.intersectionWith hf -
         if a ∈ S then CurveDivisor.degree (centerDivisor e a hf hn) else 0 := by
-  let s := D.canonicalSection e.toLinearEquiv
-  have hS : IsDefiningSection s S := D.isDefiningSection e.toLinearEquiv
+  let s := D.canonicalSection
+  have hS : IsDefiningSection s S := D.isDefiningSection
   have hs := (lt_of_le_of_lt (multiplicityAt_le_one_of_defining e a s hS)
     (by simp : (1 : ℕ∞) < ⊤)).ne
-  rw [(smooth_strictTransform e a D).intersectionWith_eq _ _
+  rw [(smooth_strictTransform e a D).intersectionWith_eq _
     (isDefiningSection_strictTransform e a s hs hS),
-    D.intersectionWith_eq _ _ hS,degreeOnCurve_strictTransformLine]
+    D.intersectionWith_eq _ hS,degreeOnCurve_strictTransformLine]
   split
   · rename_i h
     have hz := (hS.zero_iff a).mpr h
@@ -49,8 +49,8 @@ theorem intersectionWith_curveLift :
 open Classical in
 include he hd in
 theorem intersectionWith_strictTransform :
-    (smooth_strictTransform e a D).intersectionWith (contMDiff_curveLift e a hf hn) e.toLinearEquiv =
-      D.intersectionWith hf e.toLinearEquiv - if a ∈ S ∩ range f then 1 else 0 := by
+    (smooth_strictTransform e a D).intersectionWith (contMDiff_curveLift e a hf hn) =
+      D.intersectionWith hf - if a ∈ S ∩ range f then 1 else 0 := by
   rw [intersectionWith_curveLift e a hf hn D,centerDivisor_degree_of_embedding e a hf hn he hd]
   by_cases h : a ∈ S <;> simp [h]
 

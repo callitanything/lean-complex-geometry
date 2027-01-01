@@ -35,28 +35,28 @@ namespace IsDefiningSection
 
 attribute [local instance] preservesFiniteLimits_holomorphicPushforward
 
-variable [T2Space M] (hgen : Epi (principalPartsBoundary hj hs e he hd hp))
+variable [T2Space M] (hgen : Epi (principalPartsBoundary hj hs he hd hp))
 
 /-- Descent under the precise generation condition on the boundary. -/
 def firstImageResidue :
     holomorphicFirstDirectImage hp ⟶ (canonicalLine ℂ B).moduleSheaf := by
-  let h := hs.shortExact_principalPartsSequence hj e he hd
+  let h := hs.shortExact_principalPartsSequence hj he hd
   letI : Epi (rightDerivedBoundary h (holomorphicPushforward hp)) := hgen
   exact rightDerivedBoundaryDesc h (holomorphicPushforward hp)
     (principalPartsTrace hj hs e he hd hp hpr hf η)
     (pullbackUnit_comp_principalPartsTrace hj hs e he hd hp hpr hf η)
 
 theorem principalPartsBoundary_comp_firstImageResidue :
-    principalPartsBoundary hj hs e he hd hp ≫ firstImageResidue hj hs e he hd hp hpr hf η hgen =
+    principalPartsBoundary hj hs he hd hp ≫ firstImageResidue hj hs e he hd hp hpr hf η hgen =
       principalPartsTrace hj hs e he hd hp hpr hf η := by
-  let h := hs.shortExact_principalPartsSequence hj e he hd
+  let h := hs.shortExact_principalPartsSequence hj he hd
   let : Epi (rightDerivedBoundary h (holomorphicPushforward hp)) := hgen
   exact rightDerivedBoundary_desc h (holomorphicPushforward hp)
     (principalPartsTrace hj hs e he hd hp hpr hf η)
     (pullbackUnit_comp_principalPartsTrace hj hs e he hd hp hpr hf η)
 
 theorem principalPartsImage_comp_firstImageResidue :
-    principalPartsImage hj hs e he hd hp ≫ firstImageResidue hj hs e he hd hp hpr hf η hgen =
+    principalPartsImage hj hs he hd hp ≫ firstImageResidue hj hs e he hd hp hpr hf η hgen =
       quotientTrace hj hs e he hd hp hpr hf η := by
   rw [← cancel_epi (cokernel.π ((holomorphicPushforward hp).map (L.pullbackUnit hj))),
     ← Category.assoc, principalPartsImage_π, quotientTrace_π,
@@ -64,15 +64,15 @@ theorem principalPartsImage_comp_firstImageResidue :
 
 theorem firstImageResidue_unique (f : holomorphicFirstDirectImage hp ⟶
     (canonicalLine ℂ B).moduleSheaf)
-    (h : principalPartsBoundary hj hs e he hd hp ≫ f = principalPartsTrace hj hs e he hd hp hpr hf η) :
+    (h : principalPartsBoundary hj hs he hd hp ≫ f = principalPartsTrace hj hs e he hd hp hpr hf η) :
     f = firstImageResidue hj hs e he hd hp hpr hf η hgen := by
-  rw [← cancel_epi (principalPartsBoundary hj hs e he hd hp), h,
+  rw [← cancel_epi (principalPartsBoundary hj hs he hd hp), h,
     principalPartsBoundary_comp_firstImageResidue]
 
 theorem firstImageResidue_eq_zero_iff :
     firstImageResidue hj hs e he hd hp hpr hf η hgen = 0 ↔
       principalPartsTrace hj hs e he hd hp hpr hf η = 0 := by
-  rw [← cancel_epi (principalPartsBoundary hj hs e he hd hp),
+  rw [← cancel_epi (principalPartsBoundary hj hs he hd hp),
     principalPartsBoundary_comp_firstImageResidue, comp_zero]
 
 end IsDefiningSection

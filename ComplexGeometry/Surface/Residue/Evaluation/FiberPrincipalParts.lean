@@ -40,8 +40,8 @@ attribute [local instance] preservesFiniteLimits_holomorphicPushforward
 omit [T2Space M] [T2Space B] [IsManifold 𝓘(ℂ) ∞ B] in
 theorem surjective_stalk_principalPartsBoundary
     (hz : Subsingleton (moduleStalk (higherDirectImage hp L.moduleSheaf 1) b)) :
-    Surjective (moduleStalkMap b (principalPartsBoundary hj hs e he hd hp)) := by
-  let h := hs.shortExact_principalPartsSequence hj e he hd
+    Surjective (moduleStalkMap b (principalPartsBoundary hj hs he hd hp)) := by
+  let h := hs.shortExact_principalPartsSequence hj he hd
   have ha := exact_moduleStalkMap b
     (ShortComplex.mk _ _ (rightDerivedBoundary_comp_map h (holomorphicPushforward hp)))
     (rightDerivedBoundary_exact_map h (holomorphicPushforward hp))
@@ -52,17 +52,17 @@ include hpr hc hv
 /-- Generation by sections of the fixed horizontal divisor over a neighborhood
 of each point near the chosen base point. -/
 theorem eventually_surjective_principalPartsBoundary :
-    ∀ᶠ y in 𝓝 b, Surjective (moduleStalkMap y (principalPartsBoundary hj hs e he hd hp)) := by
+    ∀ᶠ y in 𝓝 b, Surjective (moduleStalkMap y (principalPartsBoundary hj hs he hd hp)) := by
   filter_upwards [eventually_subsingleton_imageStalk_of_subsingleton_fiberLine
     hp b L hc hpr 1 hv] with y hy
-  exact surjective_stalk_principalPartsBoundary hj hs e he hd hp y hy
+  exact surjective_stalk_principalPartsBoundary hj hs he hd hp y hy
 
 theorem exists_principalParts_of_fiber_vanishing
     (u : moduleStalk (holomorphicFirstDirectImage hp) b) :
     ∃ (U : Opens B) (hb : b ∈ U)
       (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
-      moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) (moduleGerm _ hb v) = u := by
-  have h := eventually_surjective_principalPartsBoundary hj hs e he hd hp hpr b hc hv
+      moduleStalkMap b (principalPartsBoundary hj hs he hd hp) (moduleGerm _ hb v) = u := by
+  have h := eventually_surjective_principalPartsBoundary hj hs he hd hp hpr b hc hv
   obtain ⟨v,hv'⟩ := h.self_of_nhds u
   obtain ⟨U,_,hb,t,rfl⟩ := exists_moduleGerm v (show b ∈ (⊤ : Opens B) from Set.mem_univ _)
   exact ⟨U,hb,t,hv'⟩

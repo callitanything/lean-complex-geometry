@@ -43,7 +43,7 @@ theorem IsDefiningSection.localIntersection_of_power_germ
       m * ((K.pullback hi).vanishingOrder (K.pullbackSections hi t) b).toNat := by
   have d : 2 ≤ finrank ℂ E := by rw [e.finrank_eq]; simp [finrank_prod]
   rw [LineCocycle.localIntersection_of_power_germ d h hw,
-    hs.localIntersection_eq_vanishingOrder hi he e hd h]
+    hs.localIntersection_eq_vanishingOrder hi he hd h]
 
 end LineCocycle
 

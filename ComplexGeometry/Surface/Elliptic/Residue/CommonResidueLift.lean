@@ -46,9 +46,9 @@ theorem exists_common_lift {T : Opens B} {b : B} (hb : b ∈ up a.U a.W)
     letI := a.horizontal.smooth.embeddedAtlas.chartedSpace
     let jD := a.horizontal.smooth.embeddedAtlas.contMDiff_val
     ∃ (V : Opens a.U) (i : up a.U V ≤ T) (j : V ≤ a.W), b ∈ up a.U V ∧
-      ∃ t : Sec (a.horizontal.parts q e) V,
-        IsLift (principalPartsInclusion (a.horizontal.smooth.canonicalSection e))
-          ((a.horizontal.smooth.line e).pullbackUnit jD)
+      ∃ t : Sec (a.horizontal.parts q) V,
+        IsLift (principalPartsInclusion (a.horizontal.smooth.canonicalSection))
+          ((a.horizontal.smooth.line).pullbackUnit jD)
           (V := fiberTube q.continuous V) t (sectionFamily (quotient E X) w) ∧
         ∀ x : V, (show (canonicalLine ℂ a.U).sectionsOn V from
           action (a.horizontal.trace q e g η) V t).val x =
@@ -57,8 +57,8 @@ theorem exists_common_lift {T : Opens B} {b : B} (hb : b ∈ up a.U a.W)
   let x := (upEquiv ℂ a.U a.W).symm ⟨b,hb⟩
   let := a.horizontal.smooth.embeddedAtlas.chartedSpace
   let := a.horizontal.smooth.embeddedAtlas.isManifold
-  have h := (a.horizontal.defining e).shortExact_principalPartsSequence
-    a.horizontal.smooth.embeddedAtlas.contMDiff_val e
+  have h := a.horizontal.defining.shortExact_principalPartsSequence
+    a.horizontal.smooth.embeddedAtlas.contMDiff_val
     a.horizontal.smooth.closed.isClosedEmbedding_subtypeVal
     a.horizontal.smooth.embeddedAtlas.injective_mfderiv_val
   obtain ⟨V,i,j,hx,t,hδ,hl⟩ :=

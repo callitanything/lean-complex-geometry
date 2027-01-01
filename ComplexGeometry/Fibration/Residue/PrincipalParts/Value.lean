@@ -38,21 +38,21 @@ variable [T2Space M] (b : B)
 residue germs even before proving that all classes are represented. -/
 theorem principalPartsTrace_congr {u v : moduleStalk ((holomorphicPushforward hp).obj
     ((holomorphicPushforward hj).obj (L.pullback hj).moduleSheaf)) b}
-    (h : moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) u =
-      moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) v) :
+    (h : moduleStalkMap b (principalPartsBoundary hj hs he hd hp) u =
+      moduleStalkMap b (principalPartsBoundary hj hs he hd hp) v) :
     moduleStalkMap b (principalPartsTrace hj hs e he hd hp hpr hf η) u =
       moduleStalkMap b (principalPartsTrace hj hs e he hd hp hpr hf η) v := by
   rw [← sub_eq_zero, ← map_sub,
-    exact_stalk_principalPartsBoundary hj hs e he hd hp b (u - v)] at h
+    exact_stalk_principalPartsBoundary hj hs he hd hp b (u - v)] at h
   obtain ⟨w,hw⟩ := h
   rw [← sub_eq_zero, ← map_sub, ← hw]
   exact moduleStalkMap_zero _ _ (pullbackUnit_comp_principalPartsTrace hj hs e he hd hp hpr hf η) w
 
-theorem firstImageResidue_germ (hgen : Epi (principalPartsBoundary hj hs e he hd hp))
+theorem firstImageResidue_germ (hgen : Epi (principalPartsBoundary hj hs he hd hp))
     {U : Opens B} (hb : b ∈ U)
     (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)) :
     moduleStalkMap b (firstImageResidue hj hs e he hd hp hpr hf η hgen)
-      (moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) (moduleGerm _ hb v)) =
+      (moduleStalkMap b (principalPartsBoundary hj hs he hd hp) (moduleGerm _ hb v)) =
     moduleGerm (canonicalLine ℂ B).moduleSheaf hb
       ((principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v) := by
   erw [← moduleStalkMap_comp, principalPartsBoundary_comp_firstImageResidue,

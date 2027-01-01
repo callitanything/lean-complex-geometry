@@ -41,10 +41,10 @@ include hpr hc hv
 
 omit [T2Space D] in
 theorem epi_principalPartsBoundary_of_fiber_vanishing :
-    Epi (principalPartsBoundary hj hs e he hd hp) := by
+    Epi (principalPartsBoundary hj hs he hd hp) := by
   apply epi_of_surjective_moduleStalkMap
   intro b
-  exact (eventually_surjective_principalPartsBoundary hj hs e he hd hp hpr b
+  exact (eventually_surjective_principalPartsBoundary hj hs he hd hp hpr b
     (hc b) (hv b)).self_of_nhds
 
 variable {κ : Type*} {R : LineCocycle ℂ B κ} (φ : R.moduleSheaf ≅ holomorphicFirstDirectImage hp)
@@ -57,7 +57,7 @@ theorem existsUnique_firstImageResidue_of_fibers
       ((canonicalLine E M).pullback hj).vanishingOrder ((canonicalLine E M).pullbackSections hj η) x <
         localMultiplicity (p ∘ j) x) :
     ∃! ψ : holomorphicFirstDirectImage hp ≅ (canonicalLine ℂ B).moduleSheaf,
-      principalPartsBoundary hj hs e he hd hp ≫ ψ.hom =
+      principalPartsBoundary hj hs he hd hp ≫ ψ.hom =
         principalPartsTrace hj hs e he hd hp hpr hf η := by
   have d : Module.finrank ℂ E = 2 := by rw [e.finrank_eq, Module.finrank_prod]; simp
   exact existsUnique_firstImageResidue_of_order hj hs e he hd hp hpr hf η φ

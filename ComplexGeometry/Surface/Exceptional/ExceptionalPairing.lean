@@ -33,7 +33,7 @@ variable (C : IsEmbeddedRationalCurve E i)
 theorem selfIntersection_eq_surfacePairing :
     C.selfIntersection h = surfacePairing X h (curveClass C.holomorphic) (curveClass C.holomorphic) :=
   (C.isSmoothHypersurface h).selfIntersection_eq_surfacePairing h C.holomorphic C.embedding
-    C.immersion (LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,h]))
+    C.immersion
 
 theorem exceptional_iff_square :
     IsExceptionalCurveOfFirstKind E i ↔

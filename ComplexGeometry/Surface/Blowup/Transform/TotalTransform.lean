@@ -29,11 +29,11 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {ι : Type*} {L : LineCocycle E X ι} (s : L.sections)
 
 abbrev exceptionalSection : (exceptionalLine e a).sections :=
-  (isSmoothHypersurface e a).canonicalSection e.toLinearEquiv
+  (isSmoothHypersurface e a).canonicalSection
 
 theorem isDefiningSection_exceptional :
     IsDefiningSection (exceptionalSection e a) (range (exceptional e a)) :=
-  (isSmoothHypersurface e a).isDefiningSection e.toLinearEquiv
+  (isSmoothHypersurface e a).isDefiningSection
 
 theorem exceptionalSection_zero_iff (p : PointBlowup e a) :
     (exceptionalSection e a).val p = 0 ↔ blowdown e a p = a := by

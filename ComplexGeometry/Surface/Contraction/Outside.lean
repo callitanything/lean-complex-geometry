@@ -70,7 +70,7 @@ theorem image_rep : D.rep '' {D.center}ᶜ = (range i)ᶜ := by
 theorem dense_image_rep : Dense (D.rep '' {D.center}ᶜ) := by
   let := e.symm.toLinearEquiv.finiteDimensional
   rw [D.image_rep]
-  have ht := (D.curve.isSmoothHypersurface (finrank_eq_two e)).isDefiningSection e.toLinearEquiv
+  have ht := (D.curve.isSmoothHypersurface (finrank_eq_two e)).isDefiningSection
   exact ht.dense_ne_zero.mono fun x hx ↦ mt (ht.zero_iff x).mpr hx
 
 end Contraction

@@ -39,7 +39,7 @@ theorem exists_exceptional_of_canonical_neg [PreconnectedSpace X]
     (by simp [Module.finrank_prod,hd])
   have C := isSmoothHypersurface_of_closedEmbedding e hi
     (hi.continuous.isClosedEmbedding he.injective) hdi
-  obtain ⟨hg,_,hk⟩ := C.genus_zero_of_canonical_neg hi he hdi e hm hs h
+  obtain ⟨hg,_,hk⟩ := C.genus_zero_of_canonical_neg hi hdi hm hs h
   obtain ⟨φ⟩ := (curveGenus_eq_zero_iff_sphere B).mp hg
   have A : IsEmbeddedRationalCurve E (i ∘ φ.symm) := by
     refine ⟨hi.comp φ.symm.contMDiff,he.comp φ.symm.toHomeomorph.isEmbedding,?_⟩

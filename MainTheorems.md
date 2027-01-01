@@ -4,7 +4,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
-- **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
+- **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Smooth hypersurfaces](#smooth-hypersurfaces-and-their-divisor-lines) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
 - **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Hard Lefschetz theorem](#the-hard-lefschetz-theorem) · [Lefschetz theorem on (1,1)-classes](#the-lefschetz-theorem-on-11-classes) · [Hodge index theorem](#the-hodge-index-theorem) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
@@ -224,6 +224,33 @@ $$
 The Lean statement uses maps from $L$ to $K_C$ on the left. See [`LineCocycle.serreDuality`](ComplexGeometry/Curve/SerreDuality/Basic.lean) and [naturality of the pairing](ComplexGeometry/Curve/SerreDuality/Naturality.lean). For $L=K_C$ the identity map gives the residue trace on $H^1(C,K_C)$. Its relation to integration is stated under [Serre duality on compact complex manifolds](#serre-duality-on-compact-complex-manifolds).
 
 ## Analytic sets and coherent sheaves on complex manifolds
+
+### Smooth hypersurfaces and their divisor lines
+
+For a closed smooth hypersurface $D$ in a complex manifold $X$, [the divisor line and its canonical section](ComplexGeometry/Divisor/Hypersurface/Cartier.lean) give the pair $(\mathcal O_X(D),s_D)$. The section vanishes simply along $D$. There is a unique isomorphism to any other such pair carrying $s_D$ to the given section. See the [example with the Picard group](FirstSteps.md#from-a-smooth-hypersurface-to-its-divisor-line).
+
+To start from a parametrization, use `isSmoothHypersurface_of_closedEmbedding_of_finrank` with a closed holomorphic embedding, injective differential and the codimension-one equality. To start from a section, `isSmoothHypersurface_iff_exists_definingSection_of_finrank` gives the characterization for finite-dimensional models of the specified dimensions.
+
+On a complex surface, let $i\colon B\to X$ be a holomorphic map from a curve. The [local order of contact](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) at $b$ is the vanishing order of $f\circ i$ for any regular local equation $f$ of $D$ at $i(b)$. It is zero away from $D$ and infinite exactly when $i$ maps a neighborhood of $b$ into $D$. The [graph example](FirstSteps.md#compute-the-order-of-contact) computes this order from an equation of a coordinate axis by using `isSmoothHypersurface_iff_local_equations_of_finrank` and `intersectionOrder_eq`.
+
+If $B$ is compact, Hausdorff and connected, the [intersection number](ComplexGeometry/Surface/Intersection/Curve/CurveIntersection.lean) is the degree of $i^*\mathcal O_X(D)$. Two cases are useful.
+
+- If $i(B)\nsubseteq D$, the [finite sum formula](ComplexGeometry/Surface/Intersection/Pairing/IntersectionDivisor.lean) computes this degree by adding up the local orders over $i^{-1}(D)$.
+- If $i$ embeds $B$ onto $D$, the degree is the self-intersection $D^2$. The [independence and symmetry formulas](ComplexGeometry/Surface/Intersection/Curve/CurveSymmetry.lean) use holomorphic embeddings with injective differential. A multiple cover can change the degree. For example, pulling back the divisor line of a projective line in $\mathbb P^2$ along a degree-$n$ map to that line gives degree $n$, while the line itself has self-intersection one.
+
+In any dimension, if $i\colon Y\to X$ is a holomorphic immersion of codimension one whose image $D$ is a closed smooth hypersurface modeled on the same space as $Y$, the [normal line and adjunction isomorphisms](ComplexGeometry/Divisor/Hypersurface/Adjunction.lean) give
+
+$$
+N_i \simeq i^*\mathcal O_X(D),\qquad i^*(K_X\otimes\mathcal O_X(D))\simeq K_Y.
+$$
+
+At $y\in Y$, the differential of $s_D$ at $i(y)$ maps the ambient tangent space onto the fiber of $\mathcal O_X(D)$ with kernel $di_y(T_yY)$. The formula `normalProjection_project` evaluates this quotient map without a splitting.
+
+For a compact connected Hausdorff curve embedded in a surface, taking degrees gives [the genus formula](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) $\deg(i^*K_X)+D^2=2g(D)-2$. See the [calculation for a curve of genus zero](FirstSteps.md#compute-a-self-intersection-by-adjunction).
+
+When $Y$ is nonempty, both isomorphisms use the same choice of a linear identification of the ambient model with the product of the hypersurface model and $\mathbb C$. Their coefficients in the preferred frames multiply to one (`adjunction_mul_normalIso`). Replacing an identification $e$ by $e'$ multiplies the adjunction coefficient by $\det(e'\circ e^{-1})$ and the normal coefficient by its reciprocal. The ratios of each coefficient at two points are independent of the choice (`adjunction_mul_eq`, `normalIso_mul_eq`). When $Y$ is empty, the two maps are uniquely determined.
+
+For the embedded case see Barth, Hulek, Peters and Van de Ven, [*Compact Complex Surfaces*](https://link.springer.com/book/10.1007/978-3-642-57739-0), second edition, Chapter I, Proposition 6.3 and Theorem 6.4 (p. 28). For intersection with a compact curve on a connected surface, see Chapter II, §10, equation (15) (p. 83).
 
 ### Remmert's theorem for maps proper on an analytic subset
 

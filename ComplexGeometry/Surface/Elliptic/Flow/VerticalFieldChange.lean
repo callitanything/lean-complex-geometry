@@ -38,7 +38,7 @@ theorem modelDifferential_verticalField (hi : p x ∈ R.domain i) :
       (modelDifferential E ℂ p x (V x)) = 0 := by
     apply tendsto_nhds_unique_of_frequently_eq hd.tendsto tendsto_const_nhds
     apply ((mem_closure_iff_frequently.mp
-      (dense_nonzero_vertical_form hp hs R U hU e x)).and_eventually he).mono
+      (dense_nonzero_vertical_form hp hs R U hU x)).and_eventually he).mono
     rintro y ⟨hu,hy⟩
     rw [verticalField_eq hp hs R U hU e hy hu,modelDifferential_verticalVector,map_zero]
   rw [tangentCoordChange_self (by simp)] at ht
@@ -52,7 +52,7 @@ theorem verticalField_change (hi : p x ∈ R.domain i) (hj : p x ∈ R.domain j)
   have hn := ((R.domain i).isOpen.inter (R.domain j).isOpen).mem_nhds
     (show p x ∈ _ from ⟨hi,hj⟩)
   have hf := ((R.regular i j (p x) ⟨hi,hj⟩).contMDiffAt hn).inv₀ (R.factor_ne_zero hi hj)
-  apply IsHolomorphicVectorFieldAt.eq_of_dense (dense_nonzero_vertical_form hp hs R U hU e)
+  apply IsHolomorphicVectorFieldAt.eq_of_dense (dense_nonzero_vertical_form hp hs R U hU)
     (holomorphic_verticalField hp hs R U hU e hj)
     ((holomorphic_verticalField hp hs R U hU e hi).smul (hf.comp x hp.contMDiffAt))
   filter_upwards [hp.continuous.continuousAt (x := x) |>.eventually hn] with y hy

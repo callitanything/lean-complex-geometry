@@ -33,30 +33,30 @@ namespace IsSmoothHorizontalCurve
 
 omit [TopologicalSpace B] [ChartedSpace ℂ B] in
 theorem defining :
-    IsDefiningSection (hD.smooth.canonicalSection e) (range (Subtype.val : D → X)) := by
+    IsDefiningSection (hD.smooth.canonicalSection) (range (Subtype.val : D → X)) := by
   rw [Subtype.range_coe]
-  exact hD.smooth.isDefiningSection e
+  exact hD.smooth.isDefiningSection
 
 /-- The boundary using the divisor line of the horizontal curve itself. -/
 def boundary :
     letI := hD.smooth.embeddedAtlas.chartedSpace
     let j := hD.smooth.embeddedAtlas.contMDiff_val
     (holomorphicPushforward hp).obj ((holomorphicPushforward j).obj
-      ((hD.smooth.line e).pullback j).moduleSheaf) ⟶ holomorphicFirstDirectImage hp := by
+      ((hD.smooth.line).pullback j).moduleSheaf) ⟶ holomorphicFirstDirectImage hp := by
   let := hD.smooth.embeddedAtlas.chartedSpace
   let := hD.smooth.embeddedAtlas.isManifold
-  exact principalPartsBoundary hD.smooth.embeddedAtlas.contMDiff_val (hD.defining e) e
+  exact principalPartsBoundary hD.smooth.embeddedAtlas.contMDiff_val hD.defining
     hD.smooth.closed.isClosedEmbedding_subtypeVal hD.smooth.embeddedAtlas.injective_mfderiv_val hp
 
 theorem eventually_surjective_boundary [T2Space X] [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
     (hpr : IsProperMap p) (hc : Dense {x | (fiberDivisorSection hp b).val x ≠ 0})
     (hv : Subsingleton (moduleCohomology
-      (divisorModule (fiberDivisorSection hp b) (hD.smooth.line e)) 1)) :
-    ∀ᶠ y in 𝓝 b, Surjective (moduleStalkMap y (hD.boundary hp e)) := by
+      (divisorModule (fiberDivisorSection hp b) (hD.smooth.line)) 1)) :
+    ∀ᶠ y in 𝓝 b, Surjective (moduleStalkMap y (hD.boundary hp)) := by
   let := hD.smooth.embeddedAtlas.chartedSpace
   let := hD.smooth.embeddedAtlas.isManifold
   exact eventually_surjective_principalPartsBoundary hD.smooth.embeddedAtlas.contMDiff_val
-    (hD.defining e) e hD.smooth.closed.isClosedEmbedding_subtypeVal
+    hD.defining hD.smooth.closed.isClosedEmbedding_subtypeVal
     hD.smooth.embeddedAtlas.injective_mfderiv_val hp hpr b hc hv
 
 end IsSmoothHorizontalCurve

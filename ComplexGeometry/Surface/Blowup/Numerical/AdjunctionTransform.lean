@@ -35,8 +35,8 @@ theorem LineCocycle.IsDefiningSection.adjunction_genus (h : finrank ℂ E = 2)
   have hD := hs.isSmoothHypersurface e
   rw [intersectionNumber_eq_degreeOnCurve h _ hi he hd hs,
     intersectionNumber_eq_degreeOnCurve h _ hi he hd hs,
-    ← hD.intersectionWith_eq hi e hs]
-  exact hD.adjunction_genus hi e he hd
+    ← hD.intersectionWith_eq hi hs]
+  exact hD.adjunction_genus hi hd
 
 end
 

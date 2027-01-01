@@ -40,7 +40,7 @@ theorem multipleFiberValues_subset_criticalValues :
       simp only [finrank_prod,finrank_pi,Fintype.card_fin,Module.finrank_self]
       omega)
   exact (show 1 < fiberMultiplicity hp hs b from hb).ne'
-    (fiberMultiplicity_regular hp hs e b hd)
+    (fiberMultiplicity_regular hp hs b hd)
 
 theorem finite_multipleFiberValues : (multipleFiberValues hp hs).Finite := by
   let : CompactSpace B := hs.compactSpace hp.continuous

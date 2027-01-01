@@ -64,7 +64,7 @@ theorem exists_saturated_field :
         D.R D.U D.correction D.e S (fun b ↦ (hr b).mp) (x := x) (D.R.mem_domain (p x))
       refine ⟨W,hW,hx,?_⟩
       filter_upwards [he] with y hy
-      exact fun ht ↦ hy (D.correction.ne_zero_of_regular D.e ((hr (p y)).mp ht)))
+      exact fun ht ↦ hy (D.correction.ne_zero_of_regular ((hr (p y)).mp ht)))
   refine ⟨V,hV,(finite_singular_fiber_supports f.holomorphic f.surjective S f.dimension).subset
     ?_,he⟩
   intro x hx

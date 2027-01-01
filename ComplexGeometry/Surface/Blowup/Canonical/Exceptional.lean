@@ -60,7 +60,7 @@ theorem image_lift :
 theorem dense_image_lift : Dense (lift e a '' {a}ᶜ) := by
   let := e.symm.toLinearEquiv.finiteDimensional
   rw [image_lift]
-  have ht := (isSmoothHypersurface e a).isDefiningSection e.toLinearEquiv
+  have ht := (isSmoothHypersurface e a).isDefiningSection
   exact ht.dense_ne_zero.mono fun x hx ↦ mt (ht.zero_iff x).mpr hx
 
 end PointBlowup

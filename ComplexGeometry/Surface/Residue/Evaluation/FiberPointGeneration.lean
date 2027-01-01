@@ -26,7 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hc : Dense {x | (fiberDivisorSection hp b).val x ≠ 0})
   (e : E ≃ₗ[ℂ] ℂ × ℂ)
 
-include hpr hc in
+include e hpr hc in
 /-- On a fixed surface a single number of points per component suffices.
 Only the intersection with the specified fiber enters the hypothesis. -/
 theorem exists_point_bound_principalPartsBoundary :
@@ -38,14 +38,14 @@ theorem exists_point_bound_principalPartsBoundary :
       ((p ∘ j) ⁻¹' {b}).Finite →
       (∀ C : ↥(divisorComponents (fiberDivisorSection hp b)),
         ∃ x : Fin n → X, Injective x ∧ ∀ r, x r ∈ C.val ∧ x r ∈ range j) →
-      ∀ᶠ z in 𝓝 b, Surjective (moduleStalkMap z (principalPartsBoundary hj hs e he hd hp)) := by
+      ∀ᶠ z in 𝓝 b, Surjective (moduleStalkMap z (principalPartsBoundary hj hs he hd hp)) := by
   have d : Module.finrank ℂ E = 2 := by rw [e.finrank_eq, Module.finrank_prod]; simp
   have hD : IsCompactDivisor (fiberDivisorSection hp b) :=
     ⟨hc,by rw [fiberDivisor_support]; exact hpr.isCompact_preimage isCompact_singleton⟩
   obtain ⟨n,hn,ht⟩ := IsCompactDivisor.exists_point_bound_cohomology_one.{0,u} hD d
   refine ⟨n,hn,?_⟩
   intro ι L s D _ _ _ j hj hs he hd hf hz
-  apply eventually_surjective_principalPartsBoundary hj hs e he hd hp hpr b hc
+  apply eventually_surjective_principalPartsBoundary hj hs he hd hp hpr b hc
   apply ht s
   · apply (hf.image j).subset
     rintro x ⟨hx,hx'⟩

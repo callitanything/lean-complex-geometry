@@ -26,12 +26,12 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (U : ((R.homLine (canonicalLine ℂ B)).pullback hp).Hom (canonicalLine E X))
   (hU : IsPrimitiveCorrection hp hs U) (e : E ≃ₗ[ℂ] ℂ × ℂ)
 
-include hU e in
+include hU in
 theorem dense_nonzero_vertical_form : Dense {x | U.val x ≠ 0} := by
   apply ((dense_regularValues_curve_of_isClosedMap hp hp.continuous.isClosedMap).preimage
     (isOpenMap_of_surjective_to_curve hp hs)).mono
   intro y hy
-  exact hU.ne_zero_of_regular e hy
+  exact hU.ne_zero_of_regular hy
 
 include hU in
 theorem exists_verticalField (i : κ) :
@@ -40,7 +40,7 @@ theorem exists_verticalField (i : κ) :
       (V x ≠ 0 ↔ Surjective (sectionDifferential (primitiveFiberSection hp hs (p x)) x)) ∧
       (U.val x ≠ 0 → V x = verticalVector hp R U e i x) := by
   apply exists_vectorField_of_chart_extensions ((R.domain i).isOpen.preimage hp.continuous)
-    (dense_nonzero_vertical_form hp hs R U hU e) (verticalVector hp R U e i)
+    (dense_nonzero_vertical_form hp hs R U hU) (verticalVector hp R U e i)
     (fun x v ↦ v ≠ 0 ↔ Surjective (sectionDifferential (primitiveFiberSection hp hs (p x)) x))
   intro x hx
   obtain ⟨W,hw,hx',he⟩ := exists_verticalVector_extension hp hs R U hU e (x := x) (i := i) hx
@@ -70,7 +70,7 @@ theorem verticalField_eq (hi : p x ∈ R.domain i) (hu : U.val x ≠ 0) :
 theorem verticalField_ne_zero_of_regular (hi : p x ∈ R.domain i)
     (hd : ∀ y, p y = p x → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p y)) :
     verticalField hp hs R U hU e i x ≠ 0 := by
-  rw [verticalField_eq hp hs R U hU e hi (hU.ne_zero_of_regular e hd)]
-  exact verticalVector_ne_zero hp R U e hi (hU.ne_zero_of_regular e hd) (hd x rfl)
+  rw [verticalField_eq hp hs R U hU e hi (hU.ne_zero_of_regular hd)]
+  exact verticalVector_ne_zero hp R U e hi (hU.ne_zero_of_regular hd) (hd x rfl)
 
 end ComplexGeometry

@@ -25,11 +25,11 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U : Opens B} {D : Set (fiberTube hp.continuous U)}
   (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D)
   {q : ∀ y, moduleStalk (quotient E X) y} {V : Opens U}
-  (t : Sec (hD.parts (contMDiff_tubeProjection hp U) e) V) (b : V)
+  (t : Sec (hD.parts (contMDiff_tubeProjection hp U)) V) (b : V)
   (h : letI := hD.smooth.embeddedAtlas.chartedSpace
        let j := hD.smooth.embeddedAtlas.contMDiff_val
-       IsLift (principalPartsInclusion (hD.smooth.canonicalSection e))
-         ((hD.smooth.line e).pullbackUnit j)
+       IsLift (principalPartsInclusion (hD.smooth.canonicalSection))
+         ((hD.smooth.line).pullbackUnit j)
          (V := fiberTube (contMDiff_tubeProjection hp U).continuous V) t q)
   {ι : Type*} {A : LineCocycle ℂ B ι}
   (φ : A.moduleSheaf ⟶ (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf)

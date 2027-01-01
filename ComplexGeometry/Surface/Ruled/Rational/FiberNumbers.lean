@@ -40,7 +40,7 @@ theorem sphere_fiber_numbers (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphe
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
   have hd : ∀ y, p y = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p y) :=
     fun y _ ↦ h.surjective_mfderiv y
-  have hr := (isDefiningSection_fiberDivisorSection h.1 b hd).isReduced e
+  have hr := (isDefiningSection_fiberDivisorSection h.1 b hd).isReduced
   have hc (c : B) : IsConnected (p ⁻¹' {c}) := by
     obtain ⟨x,hx⟩ := h.2.1 c
     exact ⟨⟨x,hx⟩,h.isPreconnected_fiber _⟩

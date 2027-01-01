@@ -32,13 +32,13 @@ include hinj
 
 theorem normal_firstChern :
     (normalLine hi).firstChern =
-      singularPullback ℤ (⟨i,hi.continuous⟩ : C(X,M)) 2 (h.line e).firstChern :=
-  (h.normalIso e hi hinj).firstChern_eq.trans ((h.line e).firstChern_pullback hi)
+      singularPullback ℤ (⟨i,hi.continuous⟩ : C(X,M)) 2 (h.line).firstChern :=
+  (h.normalIso hi hinj).firstChern_eq.trans ((h.line).firstChern_pullback hi)
 
 theorem canonical_firstChern :
     (canonicalLine F X).firstChern = singularPullback ℤ (⟨i,hi.continuous⟩ : C(X,M)) 2
-      ((canonicalLine E M).firstChern + (h.line e).firstChern) := by
-  rw [← (h.adjunction e hi hinj).firstChern_eq,LineCocycle.firstChern_pullback,
+      ((canonicalLine E M).firstChern + (h.line).firstChern) := by
+  rw [← (h.adjunction hi hinj).firstChern_eq,LineCocycle.firstChern_pullback,
     LineCocycle.firstChern_tensor]
 
 end IsSmoothHypersurface
@@ -48,16 +48,16 @@ include hi hinj e
 theorem normal_rationalFirstChern_of_bettiNumber_eq_zero (hemb : Topology.IsClosedEmbedding i)
     (hb : bettiNumber M 2 = 0) : (normalLine hi).rationalFirstChern = 0 := by
   have h := isSmoothHypersurface_of_closedEmbedding e hi hemb hinj
-  exact (h.normalIso e hi hinj).rationalFirstChern_eq.trans
-    ((h.line e).rationalFirstChern_pullback_eq_zero hi
-      ((h.line e).rationalFirstChern_eq_zero_of_bettiNumber_eq_zero hb))
+  exact (h.normalIso hi hinj).rationalFirstChern_eq.trans
+    ((h.line).rationalFirstChern_pullback_eq_zero hi
+      ((h.line).rationalFirstChern_eq_zero_of_bettiNumber_eq_zero hb))
 
 theorem hypersurface_rationalFirstChern_of_bettiNumber_eq_zero
     (hemb : Topology.IsClosedEmbedding i) (hb : bettiNumber M 2 = 0) :
     (canonicalLine F X).rationalFirstChern = 0 := by
   have h := isSmoothHypersurface_of_closedEmbedding e hi hemb hinj
-  let L := (canonicalLine E M).tensor (h.line e)
-  exact (h.adjunction e hi hinj).rationalFirstChern_eq.symm.trans
+  let L := (canonicalLine E M).tensor (h.line)
+  exact (h.adjunction hi hinj).rationalFirstChern_eq.symm.trans
     (L.rationalFirstChern_pullback_eq_zero hi
       (L.rationalFirstChern_eq_zero_of_bettiNumber_eq_zero hb))
 

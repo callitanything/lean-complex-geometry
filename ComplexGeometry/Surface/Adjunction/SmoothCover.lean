@@ -39,7 +39,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 theorem mem_monoid_of_smooth_cover
     (hG : ∀ (C : Set X), IsConnected C → ∀ hC : IsSmoothHypersurface ℂ E C,
-      (hC.line e).picardClass ∈ G)
+      (hC.line).picardClass ∈ G)
     (hd : Dense {x | s.val x ≠ 0}) (hz : HasSmoothCurveCover E {x | s.val x = 0}) :
     L.picardClass ∈ G := by
   classical
@@ -56,15 +56,14 @@ theorem mem_monoid_of_smooth_cover
     have hv := fun B (hb : B ∈ T) ↦ hT B (Finset.mem_insert_of_mem hb)
     have ht : IsClosed (⋃ B ∈ T, B) := isClosed_biUnion_finset (fun B h ↦ (hv B h).2.closed)
     rw [Finset.set_biUnion_insert] at hs
-    exact mem_monoid_of_adjoin_curve e G ht hc.1 hc.2 (hG C hc.1 hc.2)
+    exact mem_monoid_of_adjoin_curve G ht hc.1 hc.2 (hG C hc.1 hc.2)
       (fun h h' ↦ ih h hv h') hd hs
 
 theorem mem_riemannRochSubgroup_of_smooth_cover (h : finrank ℂ E = 2)
     (hd : Dense {x | s.val x ≠ 0}) (hz : HasSmoothCurveCover E {x | s.val x = 0}) :
     L.picardClass ∈ PicardGroup.riemannRochSubgroup h := by
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,h])
-  exact mem_monoid_of_smooth_cover e (PicardGroup.riemannRochSubgroup h).toSubmonoid
-    (fun _ hc hC ↦ hC.line_mem_riemannRochSubgroup h hc e) hd hz
+  exact mem_monoid_of_smooth_cover (PicardGroup.riemannRochSubgroup h).toSubmonoid
+    (fun _ hc hC ↦ hC.line_mem_riemannRochSubgroup h hc) hd hz
 
 end LineCocycle
 

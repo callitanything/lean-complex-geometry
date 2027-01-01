@@ -39,7 +39,7 @@ variable (e : E ≃ₗ[ℂ] F × ℂ) (he : Topology.IsClosedEmbedding i)
 variable [T2Space B]
 
 theorem divisorCohomologyEquiv_projection (q : ℕ) (x : K.cohomology q) :
-    hs.divisorCohomologyEquiv K hi e he hd q (moduleCohomologyMap q (divisorProjection s K) x) =
+    hs.divisorCohomologyEquiv K hi he hd q (moduleCohomologyMap q (divisorProjection s K) x) =
       K.finiteCohomologyPullback hi he.isClosedMap
         (fun y ↦ (finite_singleton y).preimage he.injective.injOn) q x := by
   apply (finiteDirectImageEquiv hi he.isClosedMap
@@ -47,13 +47,13 @@ theorem divisorCohomologyEquiv_projection (q : ℕ) (x : K.cohomology q) :
       (K.pullback hi).moduleSheaf q).injective
   rw [K.finiteDirectImageEquiv_pullback,divisorCohomologyEquiv,LinearEquiv.trans_apply,
     LinearEquiv.apply_symm_apply]
-  change moduleCohomologyMap q (hs.divisorModuleIso K hi e he hd).hom
+  change moduleCohomologyMap q (hs.divisorModuleIso K hi he hd).hom
     (moduleCohomologyMap q (divisorProjection s K) x) = _
   rw [← moduleCohomologyMap_comp,hs.divisorProjection_comp_divisorModuleIso_hom]
 
 theorem divisorCohomologyEquiv_projection_zero (x : K.cohomology 0) :
     (K.pullback hi).cohomologyZero
-      (hs.divisorCohomologyEquiv K hi e he hd 0 (moduleCohomologyMap 0 (divisorProjection s K) x)) =
+      (hs.divisorCohomologyEquiv K hi he hd 0 (moduleCohomologyMap 0 (divisorProjection s K) x)) =
     K.pullbackSections hi (K.cohomologyZero x) := by
   rw [hs.divisorCohomologyEquiv_projection,K.finiteCohomologyPullback_zero]
 

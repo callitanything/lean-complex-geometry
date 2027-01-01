@@ -33,7 +33,7 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hi' : ∀ z : ↥(p ⁻¹' {b}), Injective
     (mfderiv 𝓘(ℂ, F) 𝓘(ℂ, E) (Subtype.val : ↥(p ⁻¹' {b}) → M) z))
 
-include e hd hi'
+include hd hi'
 
 variable {D : Opens B} (hb : b ∈ D)
 
@@ -44,7 +44,7 @@ theorem exists_smoothFiberValue_iso :
         (s : HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) V),
         Sheaf.H.map u.hom 1 (localFiberValue hp b hv s) =
           (holomorphicFirstGerm hp hi (b := b) (fun z ↦ z.property)).app hv s := by
-  obtain ⟨u, hu⟩ := exists_fiberAdditiveSheafIso hp b hi e hd hi'
+  obtain ⟨u, hu⟩ := exists_fiberAdditiveSheafIso hp b hi hd hi'
   refine ⟨u, ?_⟩
   intro V hv s
   have h := evaluation_comp_fiber (holomorphicFunctionsMap hp).ringMap
@@ -60,7 +60,7 @@ theorem smoothFiberValue_eq_zero_iff
     (s : HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) D) :
     (holomorphicFirstGerm hp hi (b := b) (fun z ↦ z.property)).app hb s = 0 ↔
       localFiberValue hp b hb s = 0 := by
-  obtain ⟨u, hu⟩ := exists_fiberAdditiveSheafIso hp b hi e hd hi'
+  obtain ⟨u, hu⟩ := exists_fiberAdditiveSheafIso hp b hi hd hi'
   exact evaluation_iso_fiber_eq_zero_iff (holomorphicFunctionsMap hp).ringMap
     (injectiveResolution (SheafOfModules.unit (holomorphicStructureSheaf E M))) b
     (divisorRestrictionMap (fiberDivisorSection hp b) (p ⁻¹' {b})) hb s u

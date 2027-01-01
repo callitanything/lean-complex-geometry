@@ -26,7 +26,9 @@ variable {E M ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- A holomorphic section with simple zeros precisely on a given subset. -/
 structure IsDefiningSection (s : L.sections) (S : Set M) : Prop where
+  /-- The zero set of the section is the specified subset. -/
   zero_iff : ∀ x, s.val x = 0 ↔ x ∈ S
+  /-- The derivative is surjective at each zero. -/
   transverse : IsTransverseSection s
 
 namespace IsDefiningSection
@@ -45,6 +47,7 @@ theorem equation {j : ι} {x : M} (hx : x ∈ L.domain j) :
     have hz := (L.coeff_eq_zero_iff s.val hx).mp h
     exact (surjective_sectionDifferential_iff s hz hx).mp (hs.transverse x hz)
 
+/-- The complement of the zero set is dense. -/
 theorem dense_ne_zero : Dense {x | s.val x ≠ 0} := by
   intro x
   apply mem_closure_iff_frequently.mpr
@@ -67,16 +70,17 @@ variable [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   (e : E ≃ₗ[ℂ] F × ℂ)
 
-include e
-
+include e in
 theorem isSmoothHypersurface : IsSmoothHypersurface F E S :=
   (isSmoothHypersurface_iff_local_equations e).mpr fun x ↦ ⟨_,hs.equation (L.mem_domain x)⟩
 
+/-- Two transverse defining sections of the same subset determine a unique isomorphism
+of their lines carrying one section to the other. -/
 theorem existsUnique_iso (ht : IsDefiningSection t S) :
     ∃! d : L.Iso A, d.sectionsEquiv s = t := by
   have h : ∀ x, ∃ i j, x ∈ L.domain i ∧ x ∈ A.domain j ∧
       LocallyAssociatedAt E (L.coeff s.val i) (A.coeff t.val j) x := fun x ↦
-    ⟨_,_,L.mem_domain x,A.mem_domain x,(hs.equation (L.mem_domain x)).associated e
+    ⟨_,_,L.mem_domain x,A.mem_domain x,(hs.equation (L.mem_domain x)).associated
       (ht.equation (A.mem_domain x))⟩
   obtain ⟨d,hd⟩ := exists_iso_of_associated hs.dense_ne_zero h
   exact ⟨d,hd,fun _ hu ↦ hs.iso_eq (hu.trans hd.symm)⟩

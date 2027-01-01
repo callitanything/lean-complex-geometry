@@ -59,14 +59,12 @@ theorem fiberMultiplicity_pos (b : B) : 0 < fiberMultiplicity hp hs b := by
   obtain ⟨x,hx⟩ := hs b
   exact D.multiplicity_pos ⟨x,(fiberDivisorSection_zero_iff hp b x).mpr hx⟩
 
-theorem fiberMultiplicity_regular {F : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-    (e : E ≃ₗ[ℂ] F × ℂ) (b : B)
+theorem fiberMultiplicity_regular (b : B)
     (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
     fiberMultiplicity hp hs b = 1 := by
   let D := of_surjective_fiber hp b hs
   let := D.finite.fintype
-  exact D.multiplicity_of_reduced ((isDefiningSection_fiberDivisorSection hp b hd).isReduced e)
+  exact D.multiplicity_of_reduced ((isDefiningSection_fiberDivisorSection hp b hd).isReduced)
     (show (p ⁻¹' {b}).Nonempty from hs b)
 
 theorem primitiveFiberSection_zero_iff (b : B) (x : X) :

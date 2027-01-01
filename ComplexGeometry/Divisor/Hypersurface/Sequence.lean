@@ -50,7 +50,7 @@ variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
 variable (e : E ≃ₗ[ℂ] F × ℂ) (he : Topology.IsClosedEmbedding i)
   (hd : ∀ b, Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) i b))
 
-include e he hd in
+include he hd in
 theorem shortExact_restrictionSequence :
     (hs.restrictionSequence K hi).ShortExact := by
   refine ShortComplex.ShortExact.mk' ?_ (mono_contractSection_of_dense K hs.dense_ne_zero)
@@ -58,22 +58,24 @@ theorem shortExact_restrictionSequence :
   apply (Oka.Transfer.exact_iff _).2
   intro U t ht x hx
   change (K.pullbackUnit hi).val.app (op U) t = 0 at ht
-  obtain ⟨a,ha⟩ := (hs.mem_range_contractSection_iff e t).mpr
+  obtain ⟨a,ha⟩ := (hs.mem_range_contractSection_iff t).mpr
     ((K.pullbackUnit_eq_zero_iff hi t).mp ht)
   refine ⟨U, le_rfl, hx, a, ?_⟩
   change (contractSection s K).mapOn U a = _
   simpa only [Oka.Transfer.rst_id] using ha
 
+include he hd in
 /-- The quotient module represents the direct image of the restricted line. -/
 def divisorModuleIso :
     divisorModule s K ≅ (holomorphicPushforward hi).obj (K.pullback hi).moduleSheaf :=
   IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel _)
-    (hs.shortExact_restrictionSequence K hi e he hd).gIsCokernel
+    (hs.shortExact_restrictionSequence K hi he hd).gIsCokernel
 
+include he hd in
 theorem divisorProjection_comp_divisorModuleIso_hom :
-    divisorProjection s K ≫ (hs.divisorModuleIso K hi e he hd).hom = K.pullbackUnit hi := by
+    divisorProjection s K ≫ (hs.divisorModuleIso K hi he hd).hom = K.pullbackUnit hi := by
   apply IsColimit.comp_coconePointUniqueUpToIso_hom (cokernelIsCokernel _)
-    (hs.shortExact_restrictionSequence K hi e he hd).gIsCokernel WalkingParallelPair.one
+    (hs.shortExact_restrictionSequence K hi he hd).gIsCokernel WalkingParallelPair.one
 
 end IsDefiningSection
 

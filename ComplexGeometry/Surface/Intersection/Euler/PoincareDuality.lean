@@ -67,14 +67,14 @@ namespace IsSmoothHypersurface
 variable (C : IsSmoothHypersurface ℂ E (range i))
 
 theorem surfaceDuality_eulerClass :
-    surfaceDuality X (surface_finrank e) (C.line e).eulerClass =
+    surfaceDuality X (surface_finrank e) (C.line).eulerClass =
       IntegralHomology.map (⟨i,hi.continuous⟩ : C(B,X)) 2 (complexFundamentalClass B) :=
-  (C.isDefiningSection e).surfaceDuality_eulerClass hi he hd _
+  (C.isDefiningSection).surfaceDuality_eulerClass hi he hd _
 
 theorem surfaceDuality_firstChernLift [ConnectedSpace X] :
     surfaceDuality X (surface_finrank e)
-      (integralEvaluationEquiv X 2 (C.line e).firstChernLift) = curveClass hi :=
-  (C.isDefiningSection e).surfaceDuality_firstChernLift hi he hd _
+      (integralEvaluationEquiv X 2 (C.line).firstChernLift) = curveClass hi :=
+  (C.isDefiningSection).surfaceDuality_firstChernLift hi he hd _
 
 end IsSmoothHypersurface
 

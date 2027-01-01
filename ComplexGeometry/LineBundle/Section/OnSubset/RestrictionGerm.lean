@@ -49,8 +49,8 @@ variable {ι κ : Type*} {L : LineCocycle E M ι} {K : LineCocycle E M κ}
   {s : L.sections} (hs : IsDefiningSection s (range i))
   (e : E ≃ₗ[ℂ] F × ℂ) (he : Topology.IsEmbedding i)
 
-omit [IsManifold 𝓘(ℂ,F) ∞ B] in
-include hs e he in
+omit [IsManifold 𝓘(ℂ,F) ∞ B] [FiniteDimensional ℂ F] in
+include hs he in
 theorem pullback_eq_zero_iff (u : holomorphicGerms E (i b)) :
     holomorphicGerms.pullback (hi b) u = 0 ↔ sectionGerm s (i b) ∣ u := by
   have hz : holomorphicGerms.pullback (hi b) (sectionGerm s (i b)) = 0 := by
@@ -66,7 +66,7 @@ theorem pullback_eq_zero_iff (u : holomorphicGerms E (i b)) :
   have hh : ∀ᶠ z in 𝓝 b, f (i z) = 0 :=
     (ofFun_eq_iff (hf.comp b (hi b)) (contMDiffAt_const (c := (0 : ℂ)))).mp h
   rw [he.isInducing.nhds_eq_comap,eventually_comap] at hh
-  obtain ⟨g,hg,hfg⟩ := (hs.equation (L.mem_domain (i b))).divides e hf (by
+  obtain ⟨g,hg,hfg⟩ := (hs.equation (L.mem_domain (i b))).divides hf (by
     filter_upwards [hh] with y hy
     rintro ⟨z,rfl⟩
     exact hy z rfl)
@@ -81,7 +81,7 @@ def intersectionRestrictionEquiv
     IntersectionAlgebra s t (i b) ≃ₐ[ℂ]
       ↥(holomorphicGerms F b) ⧸ Ideal.span {sectionGerm (K.pullbackSections hi t) b} :=
   quotientRestriction (surjective_pullback_of_injective_mfderiv hi hd)
-    (hs.pullback_eq_zero_iff hi e he) (sectionGerm t (i b))
+    (hs.pullback_eq_zero_iff hi he) (sectionGerm t (i b))
 
 end LineCocycle.IsDefiningSection
 

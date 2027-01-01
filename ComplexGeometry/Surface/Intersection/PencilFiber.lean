@@ -41,7 +41,7 @@ theorem genus_one_of_canonical_degree_zero (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : B
     (regularFiberAtlas e hp b hd).genus = 1 := by
   have D := isCompactDivisor_of_connected_fibers hp b hp.continuous.isProperMap hc
   have hv : DividesSection (fiberDivisorSection hp b) u :=
-    ((isDefiningSection_fiberDivisorSection hp b hd).dividesSection_iff e).mpr hz
+    ((isDefiningSection_fiberDivisorSection hp b hd).dividesSection_iff).mpr hz
   have h : D.degree d (canonicalLine E M) = 0 := by
     rw [D.degree_eq_intersectionNumber]
     exact le_antisymm ((hK.intersection_le_of_divides (L.dense_nonzero hu) hv).trans hL.le)

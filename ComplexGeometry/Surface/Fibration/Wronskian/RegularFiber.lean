@@ -42,7 +42,7 @@ theorem finrank_add_fiber_le (d : finrank ℂ E = 2) {ι : Type*} (A : LineCocyc
   let L := ((line (point b)).pullback hp).tensor A
   have hj : Injective (L.pullbackSections T.contMDiff_val) :=
     (isDefiningSection_fiberDivisorSection hp b hr).injective_tensor_restriction
-      e T.contMDiff_val (fun x hx ↦ ⟨⟨x,hx⟩,rfl⟩) hn
+      T.contMDiff_val (fun x hx ↦ ⟨⟨x,hx⟩,rfl⟩) hn
   have := L.finiteDimensional_sections
   have := (L.wronskianLine hp).finiteDimensional_sections
   exact finrank_le_wronskianLine_add_one L hp (finBasisOfFinrankEq ℂ E d)

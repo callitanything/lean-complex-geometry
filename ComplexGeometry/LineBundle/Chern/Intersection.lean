@@ -47,22 +47,22 @@ include he hd
 theorem LineCocycle.degreeOnCurve_eq_cup_firstChernLift (L : LineCocycle E X ι) :
     L.degreeOnCurve hi =
       surfaceIntersectionForm X (surface_finrank e) (integralEvaluationEquiv X 2 L.firstChernLift)
-        (integralEvaluationEquiv X 2 (C.line e).firstChernLift) :=
+        (integralEvaluationEquiv X 2 (C.line).firstChernLift) :=
   (L.degreeOnCurve_eq_cup hi he hd e C).trans
     (surfaceIntersectionForm_firstChernLift _ _ _).symm
 
 namespace IsSmoothHypersurface
 
 theorem intersectionWith_eq_cup_firstChernLift {S : Set X} (D : IsSmoothHypersurface ℂ E S) :
-    D.intersectionWith hi e = surfaceIntersectionForm X (surface_finrank e)
-      (integralEvaluationEquiv X 2 (D.line e).firstChernLift)
-      (integralEvaluationEquiv X 2 (C.line e).firstChernLift) :=
-  (D.line e).degreeOnCurve_eq_cup_firstChernLift hi he hd e C
+    D.intersectionWith hi = surfaceIntersectionForm X (surface_finrank e)
+      (integralEvaluationEquiv X 2 (D.line).firstChernLift)
+      (integralEvaluationEquiv X 2 (C.line).firstChernLift) :=
+  (D.line).degreeOnCurve_eq_cup_firstChernLift hi he hd e C
 
 theorem selfIntersection_eq_cup_firstChernLift :
-    C.selfIntersection hi e he = surfaceIntersectionForm X (surface_finrank e)
-      (integralEvaluationEquiv X 2 (C.line e).firstChernLift)
-      (integralEvaluationEquiv X 2 (C.line e).firstChernLift) :=
+    C.selfIntersection hi = surfaceIntersectionForm X (surface_finrank e)
+      (integralEvaluationEquiv X 2 (C.line).firstChernLift)
+      (integralEvaluationEquiv X 2 (C.line).firstChernLift) :=
   C.intersectionWith_eq_cup_firstChernLift hi he hd e C
 
 end IsSmoothHypersurface

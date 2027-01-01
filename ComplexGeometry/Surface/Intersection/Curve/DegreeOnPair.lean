@@ -24,16 +24,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (C : IsSmoothHypersurface ℂ E (range i)) (D : IsSmoothHypersurface ℂ E (range j))
   (e : E ≃ₗ[ℂ] ℂ × ℂ) {ι : Type*} {L : LineCocycle E X ι} {s : L.sections}
 
-include C e in
+include C in
 theorem degreeOnCurve_nonneg_of_intersectionWith_nonneg
-    (h : 0 ≤ C.intersectionWith hi e) (hs : s ≠ 0) : 0 ≤ L.degreeOnCurve hi := by
+    (h : 0 ≤ C.intersectionWith hi) (hs : s ≠ 0) : 0 ≤ L.degreeOnCurve hi := by
   simpa using weighted_degreeOnCurve_nonneg (B := fun _ : Unit ↦ B) (i := fun _ ↦ i)
-    (fun _ ↦ hi) (fun _ ↦ C) e (fun _ ↦ 1) (fun _ ↦ by simpa using h) hs
+    (fun _ ↦ hi) (fun _ ↦ C) (fun _ ↦ 1) (fun _ ↦ by simpa using h) hs
 
-include C D e in
+include C D in
 theorem degreeOnCurve_add_nonneg
-    (hC : 0 ≤ C.intersectionWith hi e + C.intersectionWith hj e)
-    (hD : 0 ≤ D.intersectionWith hi e + D.intersectionWith hj e)
+    (hC : 0 ≤ C.intersectionWith hi + C.intersectionWith hj)
+    (hD : 0 ≤ D.intersectionWith hi + D.intersectionWith hj)
     (hs : s ≠ 0) : 0 ≤ L.degreeOnCurve hi + L.degreeOnCurve hj := by
   let f : Bool → B → X := fun b ↦ if b then i else j
   have hf (b : Bool) : ContMDiff 𝓘(ℂ) 𝓘(ℂ,E) ∞ (f b) := by
@@ -44,12 +44,12 @@ theorem degreeOnCurve_add_nonneg
     cases b
     · exact D
     · exact C
-  have h (a : Bool) : 0 ≤ ∑ b, ((1 : ℕ) : ℤ) * (A a).intersectionWith (hf b) e := by
+  have h (a : Bool) : 0 ≤ ∑ b, ((1 : ℕ) : ℤ) * (A a).intersectionWith (hf b) := by
     simp only [Fintype.sum_bool,Nat.cast_one,one_mul]
     cases a
     · exact hD
     · exact hC
-  have ht := weighted_degreeOnCurve_nonneg (B := fun _ ↦ B) (i := f) hf A e (fun _ ↦ 1) h hs
+  have ht := weighted_degreeOnCurve_nonneg (B := fun _ ↦ B) (i := f) hf A (fun _ ↦ 1) h hs
   simp only [Fintype.sum_bool,Nat.cast_one,one_mul] at ht
   exact ht
 

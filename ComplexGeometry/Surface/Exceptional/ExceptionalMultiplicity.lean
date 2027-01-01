@@ -63,7 +63,7 @@ theorem exists_quotient (hs : L.multiplicityAt s a ≠ ⊤) :
       ∃ x ∈ range (exceptional e a), u.val x ≠ 0 := by
   obtain ⟨d,h0,hd,ho⟩ := exists_arc_multiplicity e a s
   obtain ⟨n,u,hu,hv⟩ := (isDefiningSection_exceptional e a).exists_quotient_of_finite_order
-    e.toLinearEquiv hd h0 (ho.trans_ne hs)
+    hd h0 (ho.trans_ne hs)
   have hn : (L.multiplicityAt s a).toNat = n := by
     rw [multiplicityAt_eq_of_quotient e a s u hu hv,ENat.toNat_natCast]
   rw [hn]

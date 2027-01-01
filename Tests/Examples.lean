@@ -3643,9 +3643,9 @@ private theorem axis_smooth : IsSmoothHypersurface ℂ (ℂ × ℂ) axis :=
 example (n : ℕ) :
     let hi : ContMDiff 𝓘(ℂ) 𝓘(ℂ,ℂ × ℂ) ∞ (fun z : ℂ ↦ (z,z^n)) :=
       (contDiff_id.prodMk (contDiff_id.pow n)).contMDiff
-    axis_smooth.intersectionOrder (LinearEquiv.refl ℂ (ℂ × ℂ)) hi 0 = n := by
+    axis_smooth.intersectionOrder hi 0 = n := by
   intro hi
-  rw [axis_smooth.intersectionOrder_eq _ hi (axis_equation _)]
+  rw [axis_smooth.intersectionOrder_eq hi (axis_equation _)]
   change curveOrderAt (fun z : ℂ ↦ id z ^ n) 0 = _
   rw [curveOrderAt_pow contMDiffAt_id,curveOrderAt_model,analyticOrderAt_id]
   simp
@@ -3960,25 +3960,25 @@ variable {ι κ : Type*} {L : LineCocycle E M ι} {s : L.sections}
 include he hd in
 example : Epi (K.pullbackUnit hi) := K.epi_pullbackUnit hi he hd
 
-include hs e he hd in
+include hs he hd in
 example : divisorModule s K ≅ (holomorphicPushforward hi).obj (K.pullback hi).moduleSheaf :=
-  hs.divisorModuleIso K hi e he hd
+  hs.divisorModuleIso K hi he hd
 
 variable [T2Space B]
 
-include hs e he hd in
+include hs he hd in
 example (q : ℕ) : moduleCohomology (divisorModule s K) q ≃ₗ[ℂ] (K.pullback hi).cohomology q :=
-  hs.divisorCohomologyEquiv K hi e he hd q
+  hs.divisorCohomologyEquiv K hi he hd q
 
 example (x : K.cohomology 0) :
     (K.pullback hi).cohomologyZero
-      (hs.divisorCohomologyEquiv K hi e he hd 0 (moduleCohomologyMap 0 (divisorProjection s K) x)) =
+      (hs.divisorCohomologyEquiv K hi he hd 0 (moduleCohomologyMap 0 (divisorProjection s K) x)) =
     K.pullbackSections hi (K.cohomologyZero x) :=
-  hs.divisorCohomologyEquiv_projection_zero K hi e he hd x
+  hs.divisorCohomologyEquiv_projection_zero K hi he hd x
 
-include hs hi e he hd in
+include hs hi he hd in
 example : arithmeticGenus s = 1 - structureEulerChar F B :=
-  hs.arithmeticGenus_eq_one_sub hi e he hd
+  hs.arithmeticGenus_eq_one_sub hi he hd
 
 end SmoothDivisors
 
@@ -4460,29 +4460,29 @@ include hi he hd C
 
 example :
     (surfaceDuality X (surface_finrank e)).symm (curveClass hi) =
-      integralEvaluationEquiv X 2 (C.line e).firstChernLift :=
+      integralEvaluationEquiv X 2 (C.line).firstChernLift :=
   (surfaceDuality X _).symm_apply_eq.mpr (C.surfaceDuality_firstChernLift hi he hd e).symm
 
 example {S : Set X} (D : IsSmoothHypersurface ℂ E S) :
-    D.intersectionWith hi e =
-      surfaceIntersectionForm X (surface_finrank e) (C.line e).eulerClass (D.line e).eulerClass :=
+    D.intersectionWith hi =
+      surfaceIntersectionForm X (surface_finrank e) (C.line).eulerClass (D.line).eulerClass :=
   (C.intersectionWith_eq_cup hi he hd e D).trans (surfaceIntersectionForm_comm _ _ _)
 
 example :
     surfaceIntersectionForm X (surface_finrank e)
-      (integralEvaluationEquiv X 2 (C.line e).firstChernLift)
-      (integralEvaluationEquiv X 2 (C.line e).firstChernLift) =
+      (integralEvaluationEquiv X 2 (C.line).firstChernLift)
+      (integralEvaluationEquiv X 2 (C.line).firstChernLift) =
         (normalLine hi).degree :=
   (C.selfIntersection_eq_cup_firstChernLift hi he hd e).symm.trans
-    (C.selfIntersection_eq_degree_normal hi e he hd)
+    (C.selfIntersection_eq_degree_normal hi hd)
 
 example :
     surfaceIntersectionForm X (surface_finrank e)
-        ((canonicalLine E X).eulerClass + (C.line e).eulerClass) (C.line e).eulerClass =
+        ((canonicalLine E X).eulerClass + (C.line).eulerClass) (C.line).eulerClass =
       2 * (curveGenus B : ℤ) - 2 := by
   rw [map_add, LinearMap.add_apply, ← (canonicalLine E X).degreeOnCurve_eq_cup hi he hd e C,
     ← C.selfIntersection_eq_cup hi he hd e]
-  exact C.adjunction_genus hi e he hd
+  exact C.adjunction_genus hi hd
 
 end IntersectionOnSurface
 
@@ -4894,13 +4894,13 @@ example {b : B} (hb : f b = a) :
   centerOrder_eq_one_iff e a hf hn hb
 
 example :
-    (smooth_strictTransform e a D).intersectionWith (contMDiff_curveLift e a hf hn) e.toLinearEquiv =
-      D.intersectionWith hf e.toLinearEquiv - if a ∈ S ∩ range f then 1 else 0 :=
+    (smooth_strictTransform e a D).intersectionWith (contMDiff_curveLift e a hf hn) =
+      D.intersectionWith hf - if a ∈ S ∩ range f then 1 else 0 :=
   intersectionWith_strictTransform e a hf hn he hd D
 
 example (h : ¬ range f ⊆ S) (ha : a ∈ S ∩ range f) :
     Disjoint (strictTransformSet e a S) (strictTransformSet e a (range f)) ↔
-      D.intersectionWith hf e.toLinearEquiv = 1 :=
+      D.intersectionWith hf = 1 :=
   disjoint_strictTransformSet_iff e a hf hn he hd D h ha
 
 end TransformOfCurveTest
@@ -5215,12 +5215,12 @@ include e hd
 
 example : IntersectionAlgebra s t (i b) ≃ₐ[ℂ]
     ↥(holomorphicGerms ℂ b) ⧸ Ideal.span {sectionGerm (K.pullbackSections hi t) b} :=
-  hs.intersectionRestrictionEquiv hi e he hd t
+  hs.intersectionRestrictionEquiv hi he hd t
 
 example (h : IsolatedCommonZeroAt s t (i b)) :
     localIntersection s t (i b) =
       ((K.pullback hi).vanishingOrder (K.pullbackSections hi t) b).toNat :=
-  hs.localIntersection_eq_vanishingOrder hi he e hd h
+  hs.localIntersection_eq_vanishingOrder hi he hd h
 
 example [T1Space M] (h : IsolatedCommonZeroAt s t (i b)) (m : ℕ)
     (hw : ∃ v : holomorphicGerms E (i b), IsUnit v ∧
@@ -8287,7 +8287,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hc : IsConnected (p ⁻¹' {c}))
 
 example (hs : Surjective p) : fiberMultiplicity hp hs c = 1 :=
-  fiberMultiplicity_regular hp hs e c hd
+  fiberMultiplicity_regular hp hs c hd
 
 example (hs : Surjective p) : (multipleFiberValues hp hs).Finite :=
   finite_multipleFiberValues hp hs
@@ -9292,37 +9292,37 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hpr : IsProperMap p) (hf : ∀ b, ((p ∘ j) ⁻¹' {b}).Finite)
   (η : (canonicalLine E M).sections)
 
-include e he hd in
+include he hd in
 example : (hs.principalPartsSequence hj).ShortExact :=
-  hs.shortExact_principalPartsSequence hj e he hd
+  hs.shortExact_principalPartsSequence hj he hd
 
 example {U : Opens M} (g : HolomorphicFunction E U) (x : U) :
     ((principalPartsInclusion s).val.app (op U) g : L.sectionsOn U).val x =
       s.val x.val * g x :=
   principalPartsInclusion_apply s g x
 
-example : Mono (principalPartsImage hj hs e he hd hp) :=
-  mono_principalPartsImage hj hs e he hd hp
+example : Mono (principalPartsImage hj hs he hd hp) :=
+  mono_principalPartsImage hj hs he hd hp
 
-example : Epi (principalPartsBoundary hj hs e he hd hp) ↔
+example : Epi (principalPartsBoundary hj hs he hd hp) ↔
     higherDirectImageMap hp 1 (principalPartsInclusion s) = 0 :=
-  epi_principalPartsBoundary_iff hj hs e he hd hp
+  epi_principalPartsBoundary_iff hj hs he hd hp
 
 example (hz : IsZero (higherDirectImage hp L.moduleSheaf 1)) :
-    Epi (principalPartsBoundary hj hs e he hd hp) :=
-  epi_principalPartsBoundary hj hs e he hd hp hz
+    Epi (principalPartsBoundary hj hs he hd hp) :=
+  epi_principalPartsBoundary hj hs he hd hp hz
 
-variable [T2Space M] (hgen : Epi (principalPartsBoundary hj hs e he hd hp))
+variable [T2Space M] (hgen : Epi (principalPartsBoundary hj hs he hd hp))
 
 example (b : B) {u v : moduleStalk ((holomorphicPushforward hp).obj
     ((holomorphicPushforward hj).obj (L.pullback hj).moduleSheaf)) b}
-    (h : moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) u =
-      moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) v) :
+    (h : moduleStalkMap b (principalPartsBoundary hj hs he hd hp) u =
+      moduleStalkMap b (principalPartsBoundary hj hs he hd hp) v) :
     moduleStalkMap b (principalPartsTrace hj hs e he hd hp hpr hf η) u =
       moduleStalkMap b (principalPartsTrace hj hs e he hd hp hpr hf η) v :=
   principalPartsTrace_congr hj hs e he hd hp hpr hf η b h
 
-example : principalPartsBoundary hj hs e he hd hp ≫
+example : principalPartsBoundary hj hs he hd hp ≫
     firstImageResidue hj hs e he hd hp hpr hf η hgen = principalPartsTrace hj hs e he hd hp hpr hf η :=
   principalPartsBoundary_comp_firstImageResidue hj hs e he hd hp hpr hf η hgen
 
@@ -9330,8 +9330,8 @@ include hgen in
 example (b : B) (u : moduleStalk (holomorphicFirstDirectImage hp) b) :
     ∃ (U : Opens B) (hb : b ∈ U)
       (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
-      moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) (moduleGerm _ hb v) = u :=
-  exists_principalParts_of_epi hj hs e he hd hp b hgen u
+      moduleStalkMap b (principalPartsBoundary hj hs he hd hp) (moduleGerm _ hb v) = u :=
+  exists_principalParts_of_epi hj hs he hd hp b hgen u
 
 variable {κ : Type*} {R : LineCocycle ℂ B κ} (φ : R.moduleSheaf ≅ holomorphicFirstDirectImage hp)
 
@@ -9349,7 +9349,7 @@ example (ht : ∀ b : B, ∃ (U : Opens B) (hb : b ∈ U)
         (show (canonicalLine ℂ B).sectionsOn U from
           (principalPartsTrace hj hs e he hd hp hpr hf η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0) :
     ∃! ψ : holomorphicFirstDirectImage hp ≅ (canonicalLine ℂ B).moduleSheaf,
-      principalPartsBoundary hj hs e he hd hp ≫ ψ.hom =
+      principalPartsBoundary hj hs he hd hp ≫ ψ.hom =
         principalPartsTrace hj hs e he hd hp hpr hf η :=
   existsUnique_firstImageResidue hj hs e he hd hp hpr hf η hgen φ ht
 
@@ -9428,7 +9428,7 @@ variable [T2Space M] {κ : Type*} {R : LineCocycle ℂ B κ}
   (φ : R.moduleSheaf ≅ holomorphicFirstDirectImage hp)
 
 include φ in
-example (hgen : Epi (principalPartsBoundary hj hs e he hd hp)) :
+example (hgen : Epi (principalPartsBoundary hj hs he hd hp)) :
     IsIso (firstImageResidue hj hs e he hd hp hpr hf η hgen) ↔
     ∀ b, ∃ x, (p ∘ j) x = b ∧
       ((canonicalLine E M).pullback hj).vanishingOrder ((canonicalLine E M).pullbackSections hj η) x <
@@ -9441,7 +9441,7 @@ example (hv : IsZero (higherDirectImage hp L.moduleSheaf 1))
       ((canonicalLine E M).pullback hj).vanishingOrder ((canonicalLine E M).pullbackSections hj η) x <
         localMultiplicity (p ∘ j) x) :
     ∃! ψ : holomorphicFirstDirectImage hp ≅ (canonicalLine ℂ B).moduleSheaf,
-      principalPartsBoundary hj hs e he hd hp ≫ ψ.hom =
+      principalPartsBoundary hj hs he hd hp ≫ ψ.hom =
         principalPartsTrace hj hs e he hd hp hpr hf η :=
   existsUnique_firstImageResidue_of_order hj hs e he hd hp hpr hf η φ hv ht
 
@@ -9769,5 +9769,85 @@ example : Function.Bijective (L.pullbackOn hp U) := by
   exact L.bijective_pullbackOn_curve hp ho hs hpr hc U
 
 end EmptyCurveDescentTests
+
+section HypersurfaceDimensionExamples
+variable {E F M X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace M] [ChartedSpace E M]
+  [IsManifold 𝓘(ℂ,E) ∞ M] [TopologicalSpace X] [ChartedSpace F X]
+  [IsManifold 𝓘(ℂ,F) ∞ X] {i : X → M}
+  (d : Module.finrank ℂ E = Module.finrank ℂ F + 1)
+  (hi : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,E) ∞ i) (he : Topology.IsClosedEmbedding i)
+  (hd : ∀ x, Function.Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) i x))
+
+example : IsSmoothHypersurface F E (Set.range i) :=
+  isSmoothHypersurface_of_closedEmbedding_of_finrank d hi he hd
+
+example [FiniteDimensional ℂ F] {S : Set M} :
+    IsSmoothHypersurface F E S ↔
+      ∃ (L : LineCocycle E M M) (s : L.sections), LineCocycle.IsDefiningSection s S :=
+  isSmoothHypersurface_iff_exists_definingSection_of_finrank d
+
+example [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] [IsEmpty X]
+    (h : IsSmoothHypersurface F E (Set.range i)) :
+    (((canonicalLine E M).tensor h.line).pullback hi).Iso (canonicalLine F X) :=
+  h.adjunction hi hd
+
+example [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] [IsEmpty X]
+    (h : IsSmoothHypersurface F E (Set.range i)) :
+    (normalLine hi).Iso (h.line.pullback hi) :=
+  h.normalIso hi hd
+end HypersurfaceDimensionExamples
+
+section HypersurfaceCoefficientExamples
+variable {E F M X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [FiniteDimensional ℂ F] [TopologicalSpace M] [ChartedSpace E M]
+  [IsManifold 𝓘(ℂ,E) ∞ M] [TopologicalSpace X] [ChartedSpace F X]
+  [IsManifold 𝓘(ℂ,F) ∞ X] {i : X → M}
+  (h : IsSmoothHypersurface F E (Set.range i))
+  (hi : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,E) ∞ i)
+  (hd : ∀ x, Function.Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) i x))
+  (e : E ≃ₗ[ℂ] F × ℂ)
+
+example (x : X) :
+    (h.adjunction hi hd).hom.val x * (h.normalIso hi hd).hom.val x = 1 :=
+  h.adjunction_mul_normalIso hi hd x
+
+example (x : X) (v : E) :
+    ((normalLineProjection e hi hd).comparisonIso (h.normalProjection hi hd)).hom.val x *
+        (normalLineProjection e hi hd).project x v = LineCocycle.sectionDifferential h.canonicalSection (i x) v :=
+  (normalLineProjection e hi hd).comparisonIso_apply (h.normalProjection hi hd) x v
+end HypersurfaceCoefficientExamples
+
+section NormalProjectionDimensionExamples
+variable {E F M X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [TopologicalSpace X] [ChartedSpace F X] {i : X → M}
+  (h : IsSmoothHypersurface F E (Set.range i))
+  (hi : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,E) ∞ i)
+  (hd : ∀ x, Function.Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) i x))
+example (x : X) : (h.normalProjection hi hd).project x =
+    LineCocycle.sectionDifferential h.canonicalSection (i x) := h.normalProjection_project hi hd x
+end NormalProjectionDimensionExamples
+
+section HypersurfaceLocalEquationExamples
+variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  {S : Set M} (d : Module.finrank ℂ E = Module.finrank ℂ F + 1)
+example : IsSmoothHypersurface F E S ↔ ∀ x, ∃ f, IsRegularEquationAt E S f x :=
+  isSmoothHypersurface_iff_local_equations_of_finrank d
+end HypersurfaceLocalEquationExamples
+
+section HypersurfaceModelIndependenceExamples
+variable {E F G M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [NormedAddCommGroup G] [NormedSpace ℂ G] [TopologicalSpace M] [ChartedSpace E M]
+  [IsManifold 𝓘(ℂ,E) ∞ M] {S : Set M}
+  (h : IsSmoothHypersurface F E S) (h' : IsSmoothHypersurface G E S)
+example : h.line = h'.line := rfl
+example : h.canonicalSection = h'.canonicalSection := rfl
+end HypersurfaceModelIndependenceExamples
 
 end ComplexGeometry.Tests

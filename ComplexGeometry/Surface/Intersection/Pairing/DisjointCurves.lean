@@ -46,8 +46,8 @@ theorem surfacePairing_eq_zero_of_disjoint
   have hn : ¬ range j ⊆ range i := by
     obtain ⟨x,hx⟩ := range_nonempty j
     exact fun h ↦ disjoint_left.mp hdis (h hx) hx
-  rw [← C.intersectionWith_eq_surfacePairing h hi he hd e hj]
-  exact (C.intersectionWith_eq_zero_iff e hj hn).mpr hdis
+  rw [← C.intersectionWith_eq_surfacePairing h hi he hd hj]
+  exact (C.intersectionWith_eq_zero_iff hj hn).mpr hdis
 
 variable {I : Type*}
 

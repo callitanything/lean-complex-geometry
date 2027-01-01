@@ -39,8 +39,8 @@ theorem exists_lift {T : Opens B} {b : B} (hb : b ∈ up a.U a.W)
     let g := isProperMap_tubeProjection hp.continuous hpr a.U
     let η := canonicalOpenEquiv E (fiberTube hp.continuous a.U) (directApp hp φ.hom a.U a.s)
     ∃ (V : Opens a.U) (i : up a.U V ≤ T) (j : V ≤ a.W), b ∈ up a.U V ∧
-      ∃ t : Sec (a.horizontal.parts q e) V,
-        action (a.horizontal.boundary q e) V t =
+      ∃ t : Sec (a.horizontal.parts q) V,
+        action (a.horizontal.boundary q) V t =
           action (firstLineIso hp ρ a.U).hom V (R.restrictSections i r) ∧
         ∀ x : V, (show (canonicalLine ℂ a.U).sectionsOn V from
           action (a.horizontal.trace q e g η) V t).val x =

@@ -70,12 +70,12 @@ theorem isolatedCommonZeroAt_iff :
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M]
   (e : E ≃ₗ[ℂ] ℂ × ℂ) (hd : Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) i b))
 
-include hs he e hd in
+include hs he hd in
 theorem localIntersection_eq_vanishingOrder
     (h : IsolatedCommonZeroAt s t (i b)) :
     localIntersection s t (i b) =
       ((K.pullback hi).vanishingOrder (K.pullbackSections hi t) b).toNat := by
-  refine (hs.intersectionRestrictionEquiv hi e he hd t).toLinearEquiv.finrank_eq.trans ?_
+  refine (hs.intersectionRestrictionEquiv hi he hd t).toLinearEquiv.finrank_eq.trans ?_
   exact holomorphicGerms.finrank_quotient_ofFun
     ((K.pullback hi).mem_sections_iff_at_index.mp (K.pullbackSections hi t).property b)
     ((hs.isolatedCommonZeroAt_iff hi he).mp h)
