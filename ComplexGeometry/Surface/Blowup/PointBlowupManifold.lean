@@ -36,14 +36,18 @@ instance : IsManifold 𝓘(ℂ, E) ∞ (PointBlowup e a) := by
   obtain ⟨j, rfl⟩ := hv
   simpa using contDiffOn_transition e a i j
 
+omit [T1Space X] in
 theorem contMDiff_blowdown : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ (blowdown e a) := by
+  let : T1Space X := ChartedSpace.t1Space E X
   intro p
   rw [contMDiffAt_iff_source]
   exact (contMDiffAt_base_patch e a (j := patchIndex e a p)
     ((chartAt E p).map_source (mem_chart_source E p))).contMDiffWithinAt
 
+omit [T1Space X] in
 theorem contMDiffAt_direction_on {p : PointBlowup e a} (hp : p.base ∈ (centeredChart e a).source) :
     ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ) ∞ PointReplacement.direction p := by
+  let : T1Space X := ChartedSpace.t1Space E X
   rw [contMDiffAt_iff_source]
   have hh : ((chartAt E p).symm (chartAt E p p)).base ∈ (centeredChart e a).source := by
     rwa [(chartAt E p).left_inv (mem_chart_source E p)]

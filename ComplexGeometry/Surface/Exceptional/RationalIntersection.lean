@@ -11,7 +11,7 @@ For a smooth rational curve the divisor degree and the line in the
 definition of an exceptional curve give equivalent tests.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Module Set
 open scoped ContDiff Manifold
@@ -22,7 +22,7 @@ open RiemannSphere
 open scoped ComplexGeometry.RiemannSphere
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-  [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
   [T2Space M] {i : RiemannSphere → M}
 
 namespace IsEmbeddedRationalCurve
@@ -30,15 +30,20 @@ namespace IsEmbeddedRationalCurve
 variable (C : IsEmbeddedRationalCurve E i) (hd : finrank ℂ E = 2)
 
 include C hd in
+/-- An embedded rational curve in a Hausdorff complex surface is a smooth hypersurface. -/
 theorem isSmoothHypersurface : IsSmoothHypersurface ℂ E (range i) :=
-  isSmoothHypersurface_of_closedEmbedding
-    (LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,hd]))
+  isSmoothHypersurface_of_closedEmbedding_of_finrank (by simpa using hd)
     C.holomorphic (C.holomorphic.continuous.isClosedEmbedding C.embedding.injective) C.immersion
 
-/-- Degree of the line of this curve restricted to the same curve. -/
-def selfIntersection : ℤ :=
-  (C.isSmoothHypersurface hd).selfIntersection C.holomorphic
+/-- Degree of the divisor line of an embedded rational curve restricted to that curve. -/
+@[expose] def selfIntersection : ℤ := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ hd
+  exact (C.isSmoothHypersurface hd).selfIntersection C.holomorphic
 
+variable [FiniteDimensional ℂ E]
+
+/-- The self-intersection equals the degree of the normal line. The finite-dimensional
+model instance required by the normal line follows from the dimension hypothesis. -/
 theorem selfIntersection_eq_degree_normal :
     C.selfIntersection hd = (normalLine C.holomorphic).degree :=
   (C.isSmoothHypersurface hd).selfIntersection_eq_degree_normal C.holomorphic C.immersion
@@ -71,6 +76,8 @@ theorem exceptional_iff_negative :
   omega
 
 end IsEmbeddedRationalCurve
+
+variable [FiniteDimensional ℂ E]
 
 theorem isMinimalSurface_iff_selfIntersection (hd : finrank ℂ E = 2) :
     IsMinimalSurface E M ↔ ∀ (i : RiemannSphere → M) (C : IsEmbeddedRationalCurve E i),

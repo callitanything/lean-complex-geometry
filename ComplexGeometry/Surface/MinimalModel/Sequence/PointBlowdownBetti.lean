@@ -7,7 +7,7 @@ public import ComplexGeometry.Surface.Contraction.Descent.Decrease
 # Betti numbers for arbitrary point blow-downs
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -39,6 +39,9 @@ theorem PointBlowup.bettiNumbers [CompactSpace Y] (e : E ≃L[ℂ] ℂ × ℂ) (
     D.compact_bettiNumber_two.trans (congrArg (· + 1)
       (bettiNumber_eq_of_homeomorph φ.toHomeomorph 2))⟩
 
+/-- A point blow-down with compact source and Hausdorff complex-manifold target preserves
+the first Betti number and lowers the second by one. The spaces are in `Type` as required
+by the Betti number comparison. -/
 theorem IsPointBlowdown.bettiNumbers [CompactSpace X] {p : X → Y} (hp : IsPointBlowdown E p) :
     firstBettiNumber X = firstBettiNumber Y ∧ bettiNumber X 2 = bettiNumber Y 2 + 1 := by
   have hm := hp.isModificationOffFinite

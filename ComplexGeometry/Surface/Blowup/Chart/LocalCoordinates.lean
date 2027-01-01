@@ -24,6 +24,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (c : Bool)
 
+omit [T1Space X] in
 theorem contMDiffAt_coord {p : PointBlowup e a} (hp : p ∈ (coord e a c).source) :
     ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) ∞ (coord e a c) p := by
   have hx := (contMDiffAt_centeredChart e a hp.1).comp p (contMDiff_blowdown e a p)

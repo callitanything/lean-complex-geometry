@@ -21,9 +21,9 @@ namespace PointBlowup
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] (e : E ≃L[ℂ] ℂ × ℂ) (a : X)
-  [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T1Space X] [IsManifold 𝓘(ℂ,E) ∞ X]
 
-omit [T2Space X] in
+omit [T1Space X] in
 def centeredCoordinates :
     PartialDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,ℂ × ℂ) X (ℂ × ℂ) ∞ where
   toPartialEquiv := (centeredChart e a).toPartialEquiv
@@ -32,16 +32,16 @@ def centeredCoordinates :
   contMDiffOn_toFun := fun _ hx ↦ (contMDiffAt_centeredChart e a hx).contMDiffWithinAt
   contMDiffOn_invFun := fun _ hz ↦ (contMDiffAt_centeredChart_symm e a hz).contMDiffWithinAt
 
-omit [T2Space X] in
+omit [T1Space X] in
 theorem isLocalDiffeomorphAt_centeredChart_symm :
     IsLocalDiffeomorphAt 𝓘(ℂ,ℂ × ℂ) 𝓘(ℂ,E) ∞ (centeredChart e a).symm 0 :=
   (centeredCoordinates e a).symm.isLocalDiffeomorphAt _ _ _ (zero_mem_centeredChart_target e a)
 
-omit [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X] in
+omit [T1Space X] [IsManifold 𝓘(ℂ,E) ∞ X] in
 theorem centeredChart_symm_zero : (centeredChart e a).symm 0 = a :=
   (centeredChart_symm_eq e a (zero_mem_centeredChart_target e a)).mpr rfl
 
-omit [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X] in
+omit [T1Space X] [IsManifold 𝓘(ℂ,E) ∞ X] in
 theorem exists_exceptional_chart {p : PointBlowup e a} (hp : blowdown e a p = a) :
     ∃ (c : Bool) (z : ℂ), (0,z) ∈ (coord e a c).target ∧ (coord e a c).symm (0,z) = p := by
   let c := index p.direction

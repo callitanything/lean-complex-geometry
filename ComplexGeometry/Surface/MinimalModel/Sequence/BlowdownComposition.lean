@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {X Y Z : Type w}
 variable {m n : ℕ} {p : X → Y} {q : Y → Z}
 
 omit [IsManifold 𝓘(ℂ,E) ∞ X] [IsManifold 𝓘(ℂ,E) ∞ Y] [IsManifold 𝓘(ℂ,E) ∞ Z]
-  [T2Space X] [T2Space Y] in
+  [T2Space X] [T2Space Y] [T2Space Z] in
 theorem IsPointBlowdown.comp_equiv (hq : IsPointBlowdown E q)
     (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ Y) : IsPointBlowdown E (q ∘ φ) := by
   obtain ⟨e,a,ψ,h⟩ := hq

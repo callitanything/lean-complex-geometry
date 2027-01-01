@@ -21,11 +21,23 @@ namespace PointBlowup
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] (e : E ≃L[ℂ] ℂ × ℂ) (a : X)
-variable [T2Space X] [IsManifold 𝓘(ℂ, E) ∞ X]
+variable [T1Space X] [IsManifold 𝓘(ℂ, E) ∞ X]
 
-omit [IsManifold 𝓘(ℂ, E) ∞ X] in
-theorem isClosedEmbedding_exceptional : Topology.IsClosedEmbedding (exceptional e a) :=
-  (continuous_exceptional e a).isClosedEmbedding (injective_exceptional e a)
+omit [T1Space X] [IsManifold 𝓘(ℂ, E) ∞ X] in
+theorem isClosedEmbedding_exceptional : Topology.IsClosedEmbedding (exceptional e a) := by
+  let : T1Space X := ChartedSpace.t1Space E X
+  refine ⟨Topology.IsEmbedding.mk' _ (injective_exceptional e a) (fun q ↦ ?_), ?_⟩
+  · apply le_antisymm
+    · have h := (PointReplacement.continuousAt_direction
+        (p := exceptional e a q) (mem_centeredChart_source e a)).tendsto
+      have hc := h.comp (tendsto_comap : Tendsto (exceptional e a)
+        (comap (exceptional e a) (𝓝 (exceptional e a q))) (𝓝 (exceptional e a q)))
+      have hi : Tendsto id (comap (exceptional e a) (𝓝 (exceptional e a q))) (𝓝 q) := by
+        simpa only [Function.comp_def, PointReplacement.direction_exceptional, Function.id_def] using hc
+      exact tendsto_id'.mp hi
+    · exact ((continuous_exceptional e a).continuousAt (x := q)).tendsto.le_comap
+  · rw [range_exceptional]
+    exact isClosed_singleton.preimage (continuous_blowdown e a)
 
 theorem injective_mfderiv_exceptional (q : RiemannSphere) :
     Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ, E) (exceptional e a) q) := by
@@ -48,7 +60,7 @@ theorem isSmoothHypersurface : IsSmoothHypersurface ℂ E (range (exceptional e 
   exact isSmoothHypersurface_of_closedEmbedding e.toLinearEquiv (contMDiff_exceptional e a)
     (isClosedEmbedding_exceptional e a) (injective_mfderiv_exceptional e a)
 
-omit [T2Space X] [IsManifold 𝓘(ℂ, E) ∞ X] in
+omit [T1Space X] [IsManifold 𝓘(ℂ, E) ∞ X] in
 theorem image_lift :
     lift e a '' {a}ᶜ = (range (exceptional e a))ᶜ := by
   rw [range_exceptional]

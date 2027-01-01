@@ -40,8 +40,13 @@ theorem canonicalSquare_eq_of_equiv (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ 
   rw [canonicalSquare,canonicalSquare,← h.intersectionNumber_left,← h.intersectionNumber_right]
   exact (IsModificationOffFinite.of_equiv φ).intersectionNumber_pullback hd _ _
 
+omit [FiniteDimensional ℂ E] in
+/-- For a point blow-down between compact Hausdorff complex surfaces, the canonical square
+of the source is one less than that of the target. The model and both surfaces are in
+`Type`, as required by `canonicalSquare`. -/
 theorem IsPointBlowdown.canonicalSquare_eq (hp : IsPointBlowdown E p) :
     canonicalSquare X hd = canonicalSquare Y hd - 1 := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ hd
   obtain ⟨e,a,φ,_⟩ := hp
   rw [canonicalSquare_eq_of_equiv hd φ]
   exact PointBlowup.canonical_square e a

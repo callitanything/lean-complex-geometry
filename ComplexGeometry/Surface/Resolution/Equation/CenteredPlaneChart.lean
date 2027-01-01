@@ -21,6 +21,7 @@ namespace PointBlowup
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] (e : E ≃L[ℂ] ℂ × ℂ) (a : X)
 
+/-- The preferred chart at `a`, translated to send `a` to the origin and expressed in the coordinates `e`. -/
 def centeredChart : OpenPartialHomeomorph X (ℂ × ℂ) :=
   (chartAt E a).transHomeomorph ((Homeomorph.subRight (chartAt E a a)).trans e.toHomeomorph)
 

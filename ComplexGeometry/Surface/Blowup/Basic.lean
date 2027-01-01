@@ -28,8 +28,10 @@ abbrev PointBlowup :=
 
 namespace PointBlowup
 
+/-- The projection from the point blow-up to its original space. -/
 abbrev blowdown : PointBlowup e a → X := PointReplacement.base
 
+/-- The parametrized exceptional fiber over the center. -/
 abbrev exceptional : RiemannSphere → PointBlowup e a := PointReplacement.exceptional
 
 /-- The inverse off the center, with an arbitrary value at the center. -/
@@ -41,6 +43,7 @@ theorem surjective_blowdown : Surjective (blowdown e a) :=
 theorem injective_exceptional : Injective (exceptional e a) :=
   PointReplacement.injective_exceptional
 
+/-- The exceptional curve is exactly the fiber of the projection over the center. -/
 theorem range_exceptional : range (exceptional e a) = blowdown e a ⁻¹' {a} :=
   PointReplacement.range_exceptional
 
