@@ -52,6 +52,7 @@ theorem IsEnriquesSurface.algebraicDimension_eq_two_of_cases (h : IsEnriquesSurf
   · exact (h.algebraicDimension_ne_one ha).elim
   exact ha
 
+omit [ConnectedSpace X] in
 /-- Among the allowed dimensions of a compact surface, even first Betti
 number in dimension two excludes that dimension for class VII. -/
 theorem IsClassVII.algebraicDimension_cases_of_periods (h : IsClassVII E X)

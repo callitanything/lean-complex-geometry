@@ -32,7 +32,7 @@ theorem algebraicDimension_eq_two_of_plane
   rw [← PointBlowup.algebraicDimension_eq u (pencilCenter e)]
   exact (isRuledSurface_pointBlowup e u).algebraicDimension_eq_two
 
-omit [CompactSpace X] in
+omit [CompactSpace X] [ConnectedSpace X] in
 theorem IsRationalSurface.algebraicDimension_eq_two (h : IsRationalSurface E X) :
     algebraicDimension E X = 2 := by
   obtain ⟨hX,Y,t,c,a,hT,hK,hC,⟨Z,t',c',a',ht,hk,hc,f,g,hf,hg⟩,⟨e⟩⟩ := h

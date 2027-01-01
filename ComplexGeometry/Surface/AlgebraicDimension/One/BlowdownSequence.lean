@@ -35,7 +35,7 @@ theorem existsUnique_descend_of_pointBlowdown (hπ : IsPointBlowdown E π) :
 biholomorphism at its end. -/
 theorem existsUnique_descend_of_blowdownSequence {n : ℕ} (hπ : IsBlowdownSequence E n π) :
     ∃! q : Y → B, IsEllipticFibration E q ∧ q ∘ π = p := by
-  revert hK hC p
+  revert hK hC p f ha
   induction hπ with
   | equiv φ =>
     intro hK hC p f ha

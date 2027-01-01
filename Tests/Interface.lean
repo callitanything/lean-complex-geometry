@@ -111,12 +111,6 @@ def isLinearEquiv (t : Expr) : Option (Expr × Expr) :=
   else if t.isAppOf ``ContinuousLinearEquiv && args.size > 11 then some (args[8]!, args[11]!)
   else none
 
-def occurs (x b : Expr) (ys : Array Expr) : MetaM Bool := do
-  if b.containsFVar x.fvarId! then return true
-  for y in ys do
-    if (← inferType y).containsFVar x.fvarId! then return true
-  return false
-
 /-- Build a candidate only when its type-class prerequisites can be synthesized. -/
 def candidate? (c : Name) (args : Array Expr) : MetaM (Option Expr) := do
   try return some (← mkAppM c args)
@@ -170,15 +164,24 @@ def examine (env : Environment) (n : Name) (c : ConstantInfo) : MetaM Report := 
     if c.isTheorem then
       for x in xs do
         r := { r with binders := r.binders.push (← x.fvarId!.getUserName).toString }
-    let body? := value?.map fun v => v.beta xs
+    -- Earlier binders cannot depend on later ones. A single traversal of all domains
+    -- and the result suffices, including when the expression has shared subterms.
+    let mut statement := Lean.collectFVars {} b
+    for x in xs do
+      statement := Lean.collectFVars statement (← inferType x)
+    let mut bodyVars? : Option FVarIdSet := none
     for i in [0:xs.size] do
       let x := xs[i]!
       let t ← inferType x
       let bi ← x.fvarId!.getBinderInfo
-      let inStatement ← occurs x b (xs.extract (i+1) xs.size)
+      let inStatement := statement.fvarSet.contains x.fvarId!
       let prop ← isProp t
-      if let some body := body? then
-        if !inStatement && !body.containsFVar x.fvarId! then r := { r with unusedArgument := true }
+      if !inStatement && !r.unusedArgument then
+        if let some v := value? then
+          if bodyVars?.isNone then
+            bodyVars? := some (Lean.collectFVars {} (v.beta xs)).fvarSet
+          if let some vars := bodyVars? then
+            unless vars.contains x.fvarId! do r := { r with unusedArgument := true }
       if !prop && !bi.isInstImplicit then
         if let some (_, f) := isLinearEquiv t then
           if let .forallE _ domain body _ := f.consumeMData then
@@ -245,14 +248,15 @@ run_cmd liftTermElabM do
     for (n, c) in coreDecls do
       if c.isTheorem then continue
       unless (← isInstance n) do allowed := allowed.insert n
-  -- Interleave declarations over four workers and restore the original order.
+  -- Interleave declarations and restore the original order.
+  let width := 8
   let ctx ← readThe Meta.Context
   let cancelTk? := (← readThe Core.Context).cancelTk?
   let indexed := decls.zipIdx
   let mut tasks : Array (Task (Except Exception (Array (Nat × Name × Report)))) := #[]
-  for i in [0:4] do
+  for i in [0:width] do
     let chunk : Array ((Name × ConstantInfo) × Nat) :=
-      indexed.filter fun (_, j) => j % 4 == i
+      indexed.filter fun (_, j) => j % width == i
     if chunk.isEmpty then continue
     let worker : Array ((Name × ConstantInfo) × Nat) →
         EIO Exception (Array (Nat × Name × Report)) ←

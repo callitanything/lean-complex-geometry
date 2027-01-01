@@ -16111,4 +16111,69 @@ end BundleCoordinates
 
 end TypedDolbeaultTests
 
+section ManifoldAssumptions
+
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+
+-- Algebraic dimension is defined without a connectedness assumption.
+example : Cardinal := algebraicDimension E M
+
+-- Reproduce the earlier connected definition in the same environment.
+private def legacyAlgebraicDimension [ConnectedSpace M] : Cardinal :=
+  Algebra.trdeg ℂ (meromorphicFunctions E M)
+
+example [ConnectedSpace M] : algebraicDimension E M = legacyAlgebraicDimension (E := E) (M := M) := rfl
+
+-- Positive algebraic dimension provides transcendental and nonconstant meromorphic functions.
+example (h : algebraicDimension E M ≠ 0) :
+    ∃ f : meromorphicFunctions E M, Transcendental ℂ f :=
+  exists_transcendental_meromorphicFunction E M h
+
+example (h : algebraicDimension E M ≠ 0) :
+    ∃ f : meromorphicFunctions E M, ∀ c : ℂ, f ≠ algebraMap ℂ (meromorphicFunctions E M) c :=
+  exists_nonconstant_meromorphicFunction E M h
+
+-- The dimension bound holds without a connectedness assumption.
+example [CompactSpace M] [T2Space M] :
+    algebraicDimension E M ≤ (finrank ℂ E : Cardinal) := algebraicDimension_le_finrank E M
+
+-- Integration of smooth two-forms requires compactness but no Hausdorff assumption.
+example [CompactSpace M] (h : finrank ℂ E = 2) :
+    LinearMap.BilinForm ℝ (TauCeti.SmoothForm 𝓘(ℝ, E) M ℝ 2) :=
+  SurfaceAnalysis.Pointwise.integrated M h
+
+-- The Lefschetz theorem derives paracompactness from its other assumptions.
+example [T2Space M] [SigmaCompactSpace M] (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2)
+    (h : integralDeRhamClass E a ∈ hodgePiece E M 2 1 1) :
+    ∃ L : LineCocycle E M M,
+      @LineCocycle.firstChern E M M _ _ _ _ _
+        (paracompactSpace_of_sigmaCompact_complexManifold E) L = a := lefschetz_one_one a h
+
+example [T2Space M] [SigmaCompactSpace M] (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2)
+    (φ : complexClosedForms E M 2)
+    (hφ : (TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M).typeProjection 0 2 φ.val = 0)
+    (h : deRhamClass E M 2 φ = integralDeRhamClass E a) :
+    ∃ L : LineCocycle E M M,
+      @LineCocycle.firstChern E M M _ _ _ _ _
+        (paracompactSpace_of_sigmaCompact_complexManifold E) L = a :=
+  exists_firstChern_of_typeProjection_eq_zero a φ hφ h
+
+-- Existing callers may retain their paracompactness instance and the original conclusion.
+example [T2Space M] [SigmaCompactSpace M] [ParacompactSpace M]
+    (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2)
+    (h : integralDeRhamClass E a ∈ hodgePiece E M 2 1 1) :
+    ∃ L : LineCocycle E M M, L.firstChern = a := lefschetz_one_one a h
+
+example [T2Space M] [SigmaCompactSpace M] [ParacompactSpace M]
+    (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2) (φ : complexClosedForms E M 2)
+    (hφ : (TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M).typeProjection 0 2 φ.val = 0)
+    (h : deRhamClass E M 2 φ = integralDeRhamClass E a) :
+    ∃ L : LineCocycle E M M, L.firstChern = a :=
+  exists_firstChern_of_typeProjection_eq_zero a φ hφ h
+
+end ManifoldAssumptions
+
 end ComplexGeometry.Tests

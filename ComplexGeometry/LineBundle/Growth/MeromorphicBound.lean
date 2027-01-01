@@ -36,9 +36,10 @@ theorem exists_power_lower_of_independent_functions [CompactSpace M] [T2Space M]
     simpa [w] using hs i
   exact ⟨L, finrank_power_lower_of_independent_ratios w hw (he.symm ▸ h)⟩
 
-variable (E M) [CompactSpace M] [T2Space M] [ConnectedSpace M]
+variable (E M) [CompactSpace M] [T2Space M]
 
-/-- The dimension bound by simultaneous clearing of denominators. -/
+/-- On a compact Hausdorff complex manifold, the algebraic dimension is at most the complex
+dimension. The proof clears denominators simultaneously. -/
 theorem algebraicDimension_le_finrank :
     algebraicDimension E M ≤ (finrank ℂ E : Cardinal) := by
   apply trdeg_le_nat_of_not_algebraicIndependent

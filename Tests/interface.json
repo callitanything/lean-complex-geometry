@@ -213,10 +213,13 @@
     "ComplexGeometry.SurfaceAnalysis.Curvature.Weight.u": "definition",
     "ComplexGeometry.SurfaceAnalysis.Curvature.weight_exists": "theorem",
     "ComplexGeometry.SurfaceAnalysis.Pointwise.integrated": "definition",
+    "ComplexGeometry.SurfaceAnalysis.Pointwise.integrated_apply": "theorem",
     "ComplexGeometry.SurfaceAnalysis.Pointwise.surfaceOrientation": "definition",
     "ComplexGeometry.SurfaceClass": "inductive",
     "ComplexGeometry.SurfaceClass.Matches": "definition",
     "ComplexGeometry.algebraicDimension": "definition",
+    "ComplexGeometry.algebraicDimension_eq_zero_iff": "theorem",
+    "ComplexGeometry.algebraicDimension_le_finrank": "theorem",
     "ComplexGeometry.bettiNumber": "definition",
     "ComplexGeometry.bettiNumber_eq_sum_hodgeNumber": "theorem",
     "ComplexGeometry.canonicalLine": "definition",
@@ -286,6 +289,7 @@
     "ComplexGeometry.hodge_index": "theorem",
     "ComplexGeometry.holomorphicCohomology": "definition",
     "ComplexGeometry.holomorphicFirstDirectImage": "definition",
+    "ComplexGeometry.holomorphicGerms": "definition",
     "ComplexGeometry.holomorphicPushforward": "definition",
     "ComplexGeometry.holomorphicStructureSheaf": "definition",
     "ComplexGeometry.integralDeRhamClass": "definition",
@@ -295,6 +299,8 @@
     "ComplexGeometry.lefschetz_decomposition": "theorem",
     "ComplexGeometry.lefschetz_one_one": "theorem",
     "ComplexGeometry.mem_hodgePiece": "theorem",
+    "ComplexGeometry.meromorphicFunctions": "definition",
+    "ComplexGeometry.meromorphicGerms": "definition",
     "ComplexGeometry.modelCoordinates": "definition",
     "ComplexGeometry.moduleCohomology": "definition",
     "ComplexGeometry.moduleCohomologyMap": "definition",
@@ -308,6 +314,7 @@
     "ComplexGeometry.multipleFiberSection": "definition",
     "ComplexGeometry.multipleFiberValues": "definition",
     "ComplexGeometry.oneOneIntersectionForm": "definition",
+    "ComplexGeometry.paracompactSpace_of_sigmaCompact_complexManifold": "theorem",
     "ComplexGeometry.pluricanonicalPullback": "definition",
     "ComplexGeometry.plurigenus": "definition",
     "ComplexGeometry.realHodgePiece": "definition",
@@ -360,10 +367,7 @@
       "ComplexGeometry.SerreDuality.serrePairing_eq_trace",
       "ComplexGeometry.SerreDuality.serrePairing_integral"
     ],
-    "derivableInstance": [
-      "ComplexGeometry.exists_firstChern_of_typeProjection_eq_zero",
-      "ComplexGeometry.lefschetz_one_one"
-    ],
+    "derivableInstance": [],
     "letBinding": [
       "ComplexGeometry.HermitianMetric.bundle_decomposition",
       "ComplexGeometry.HermitianMetric.presentation_decomposition",
@@ -456,8 +460,6 @@
       "ComplexGeometry.SurfaceAnalysis.Curvature.Weight.form_apply",
       "ComplexGeometry.SurfaceAnalysis.Curvature.Weight.u",
       "ComplexGeometry.SurfaceAnalysis.Curvature.weight_exists",
-      "ComplexGeometry.SurfaceAnalysis.Pointwise.integrated",
-      "ComplexGeometry.SurfaceAnalysis.Pointwise.surfaceOrientation",
       "ComplexGeometry.classLefschetz_apply",
       "ComplexGeometry.ellipticDegree_eq_sum",
       "ComplexGeometry.firstBettiNumber_eq_two_mul_curveGenus",
@@ -466,10 +468,7 @@
       "ComplexGeometry.regularFiberSectionDimension",
       "ComplexGeometry.regularFiber_surface_invariants"
     ],
-    "unusedArgument": [
-      "ComplexGeometry.SurfaceAnalysis.Pointwise.integrated",
-      "ComplexGeometry.algebraicDimension"
-    ],
+    "unusedArgument": [],
     "unusedData": []
   },
   "internalLimits": {

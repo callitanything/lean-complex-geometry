@@ -14214,6 +14214,8 @@ run_cmd do
 #print axioms ComplexGeometry.SurfaceAnalysis.Potentials.smooth_pair
 #print axioms ComplexGeometry.SurfaceAnalysis.Potentials.defect_pair
 #print axioms ComplexGeometry.SurfaceAnalysis.Pointwise.integrated
+#print axioms ComplexGeometry.SurfaceAnalysis.Pointwise.integrated_apply
+#print axioms ComplexGeometry.SurfaceAnalysis.Pointwise.surfaceOrientation
 #print axioms ComplexGeometry.SurfaceAnalysis.Pointwise.integrated_comm
 #print axioms ComplexGeometry.SurfaceAnalysis.Pointwise.integrated_square
 #print axioms ComplexGeometry.SurfaceAnalysis.Pointwise.integrated_exact
@@ -16870,6 +16872,7 @@ run_cmd do
 #print axioms ComplexGeometry.Singular.exists_local_data
 #print axioms ComplexGeometry.FormComparison.exists_delBar_eq_near
 #print axioms ComplexGeometry.Singular.singularToHolomorphic_eq_zero
+#print axioms ComplexGeometry.paracompactSpace_of_sigmaCompact_complexManifold
 #print axioms ComplexGeometry.exists_firstChern_of_typeProjection_eq_zero
 #print axioms ComplexGeometry.lefschetz_one_one
 #print axioms ComplexGeometry.Singular.transition_deriv

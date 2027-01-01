@@ -50,7 +50,7 @@ theorem meromorphicEquiv_apply (u : meromorphicFunctions E Y) :
   rfl
 
 include hp in
-theorem algebraicDimension_eq [ConnectedSpace Y] :
+theorem algebraicDimension_eq :
     algebraicDimension E X = algebraicDimension E Y := by
   let e := hp.meromorphicEquiv d
   exact le_antisymm (trdeg_le_of_injective e.symm.toAlgHom e.symm.injective)

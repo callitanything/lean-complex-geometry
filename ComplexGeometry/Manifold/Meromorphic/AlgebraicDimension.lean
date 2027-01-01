@@ -5,7 +5,9 @@ public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
-# Algebraic dimension of a connected complex manifold
+# Algebraic dimension of a complex manifold
+
+On connected manifolds the meromorphic function algebra is a field.
 -/
 
 @[expose] public noncomputable section
@@ -21,9 +23,10 @@ variable (E : Type*) (M : Type v) [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℂ,E) ∞ M]
 
-/-- Transcendence degree of the meromorphic function field over the complex
-constants. The cardinal-valued definition also applies to noncompact spaces. -/
-def algebraicDimension [ConnectedSpace M] : Cardinal.{v} :=
+/-- Transcendence degree of the algebra of meromorphic functions over the complex constants.
+On a connected manifold this algebra is a field. The cardinal-valued definition also applies to
+noncompact or disconnected spaces. -/
+def algebraicDimension : Cardinal.{v} :=
   Algebra.trdeg ℂ (meromorphicFunctions E M)
 
 variable [ConnectedSpace M]
@@ -32,6 +35,8 @@ theorem meromorphicFunctions.injective_constants :
     Injective (algebraMap ℂ (meromorphicFunctions E M)) :=
   (algebraMap ℂ (meromorphicFunctions E M)).injective
 
+/-- On a connected complex manifold, algebraic dimension zero means every meromorphic function
+is constant. -/
 theorem algebraicDimension_eq_zero_iff :
     algebraicDimension E M = 0 ↔ Surjective (algebraMap ℂ (meromorphicFunctions E M)) := by
   rw [algebraicDimension, trdeg_eq_zero_iff]
@@ -44,6 +49,7 @@ theorem algebraicDimension_eq_zero_iff :
     obtain ⟨c, rfl⟩ := h u
     exact isAlgebraic_algebraMap _
 
+omit [ConnectedSpace M] in
 theorem exists_transcendental_meromorphicFunction (h : algebraicDimension E M ≠ 0) :
     ∃ f : meromorphicFunctions E M, Transcendental ℂ f := by
   by_contra hn
@@ -51,6 +57,7 @@ theorem exists_transcendental_meromorphicFunction (h : algebraicDimension E M �
   rw [algebraicDimension, trdeg_eq_zero_iff]
   exact ⟨fun f ↦ Classical.byContradiction fun hf ↦ hn ⟨f, hf⟩⟩
 
+omit [ConnectedSpace M] in
 theorem exists_nonconstant_meromorphicFunction (h : algebraicDimension E M ≠ 0) :
     ∃ f : meromorphicFunctions E M, ∀ c : ℂ, f ≠ algebraMap ℂ (meromorphicFunctions E M) c := by
   obtain ⟨f, hf⟩ := exists_transcendental_meromorphicFunction E M h

@@ -16,7 +16,7 @@ namespace ComplexGeometry.SurfaceAnalysis.Pointwise
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
-  [IsManifold 𝓘(ℂ,E) ∞ M] [T2Space M] [CompactSpace M]
+  [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M]
 
 local notation "J" => 𝓘(ℝ,E)
 local notation "Two" => SmoothForm J M ℝ 2
@@ -24,12 +24,19 @@ set_option maxHeartbeats 940000
 set_option backward.isDefEq.respectTransparency false
 variable (h : finrank ℂ E = 2)
 
+/-- The real bilinear pairing obtained by integrating `β ∧ γ` in the complex orientation.
+The model has complex dimension two, so the wedge is a top-degree real form. The manifold is
+compact. The model and manifold lie in `Type`, matching the real and singular cohomology comparison
+used for the intersection pairing. -/
 def integrated (M : Type) [TopologicalSpace M] [ChartedSpace E M]
-    [IsManifold 𝓘(ℂ,E) ∞ M] [T2Space M] [CompactSpace M] (h : finrank ℂ E = 2) :
+    [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M] (h : finrank ℂ E = 2) :
     LinearMap.BilinForm ℝ (SmoothForm J M ℝ 2) :=
   LinearMap.compr₂ (SmoothForm.wedge (I:=J) (M:=M) (k:=2) (l:=2))
     (SmoothForm.integralTopFormₗ (surfaceOrientation E M h))
 
+/-- On a compact complex surface, the pairing of real two-forms equals the integral of their
+wedge in the complex orientation. The model has complex dimension two. No Hausdorff assumption is
+required. -/
 theorem integrated_apply (β γ : Two) :
     integrated M h β γ = integralTopForm (surfaceOrientation E M h) (RoughForm.wedge β.val γ.val) := by
   rw [integrated, LinearMap.compr₂_apply, SmoothForm.integralTopFormₗ_apply, SmoothForm.coe_wedge]
@@ -40,6 +47,8 @@ theorem integrated_comm (β γ : Two) : integrated M h β γ = integrated M h γ
 theorem integrated_square (β : Two) :
     integrated M h β β = integralTopForm (surfaceOrientation E M h) (surfaceSquare E β.val) := by
   rw [integrated_apply,square_wedge]
+
+variable [T2Space M]
 
 theorem integrated_exact {β γ : Two} (η : SmoothForm J M ℝ 1)
     (hβ : β.val = mextDeriv η.val) (hγ : mextDeriv γ.val = 0) :

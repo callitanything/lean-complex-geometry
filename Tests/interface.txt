@@ -92,6 +92,9 @@ ComplexGeometry.SurfaceAnalysis.Curvature.Weight
 ComplexGeometry.SurfaceAnalysis.Curvature.Weight.closed
 ComplexGeometry.SurfaceAnalysis.Curvature.Weight.form_apply
 ComplexGeometry.SurfaceAnalysis.Curvature.weight_exists
+ComplexGeometry.SurfaceAnalysis.Pointwise.integrated_apply
+ComplexGeometry.algebraicDimension_eq_zero_iff
+ComplexGeometry.algebraicDimension_le_finrank
 ComplexGeometry.bettiNumber_eq_sum_hodgeNumber
 ComplexGeometry.canonicalLine
 ComplexGeometry.classLefschetz
@@ -150,6 +153,7 @@ ComplexGeometry.lefschetz_one_one
 ComplexGeometry.mem_hodgePiece
 ComplexGeometry.moduleCohomology
 ComplexGeometry.moduleEulerChar
+ComplexGeometry.paracompactSpace_of_sigmaCompact_complexManifold
 ComplexGeometry.regularFiber_surface_invariants
 ComplexGeometry.surfaceRealIntersectionForm_eq_integrated
 ComplexGeometry.typedDelBar_of_closed
