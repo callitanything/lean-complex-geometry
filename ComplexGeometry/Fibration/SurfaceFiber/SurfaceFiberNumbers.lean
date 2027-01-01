@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Fibration.Divisor.FiberEulerNumber
 public import ComplexGeometry.Fibration.SurfaceFiber.MinimalFiber
+public import ComplexGeometry.Topology.Betti.Euler
 
 /-!
 # Regular surface fibers when the total space has second Betti number zero
@@ -17,29 +18,64 @@ open scoped Manifold ContDiff
 
 namespace ComplexGeometry
 
+/-- The four vanishing and minimality properties of a complex surface, with its chosen model.
+The model and surface are in `Type` as in the tangent Euler-class comparison. -/
+structure RegularFiberSurfaceInvariants (F Z : Type) [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [FiniteDimensional ℂ F] [TopologicalSpace Z] [ChartedSpace F Z]
+    [IsManifold 𝓘(ℂ, F) ∞ Z] [T2Space Z] [ParacompactSpace Z]
+    (hF : finrank ℂ F = 2) : Prop where
+  /-- The surface contains no exceptional curve of the first kind. -/
+  minimal : IsMinimalSurface F Z
+  /-- The rational first Chern class of the canonical line vanishes. -/
+  canonicalFirstChern : (canonicalLine F Z).rationalFirstChern = 0
+  /-- The Euler class of the complex tangent bundle vanishes. -/
+  tangentEuler : complexEulerClass F (TangentSpace 𝓘(ℂ, F) : Z → Type) (r := 1) hF = 0
+  /-- The alternating Betti-number Euler characteristic vanishes. -/
+  topologicalEuler : topologicalEulerChar Z = 0
+
 variable {E F M : Type} {B : Type*}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
   [TopologicalSpace B] [T1Space B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
 
+omit [FiniteDimensional ℂ E] in
+/-- For a holomorphic map from a compact Hausdorff complex manifold of dimension $r + 2$
+with second Betti number zero to a complex curve with closed points, the topological Euler
+characteristic of every regular fiber is zero. The model and total space are in `Type` as
+in the characteristic-class comparison. -/
+theorem regularFiber_topologicalEulerChar_eq_zero {r : ℕ} (hd : finrank ℂ E = r + 2)
+    {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hb : bettiNumber M 2 = 0) : topologicalEulerChar ↥(p ⁻¹' {b}) = 0 := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ
+    (by omega : finrank ℂ E = (r + 1) + 1)
+  let := regularFiber_finiteCWType hp b hy (fiberModelEquiv hd)
+  rw [topologicalEulerChar_eq_eulerChar]
+  exact regularFiber_eulerChar_eq_zero_of_bettiNumber_eq_zero hp b hy hd hb
+
+/-- For a holomorphic map from a compact Hausdorff complex threefold with vanishing second
+Betti number to a complex curve with closed points, every regular fiber is minimal and its
+two characteristic classes and topological Euler characteristic vanish.
+The complex structure uses the chosen model splitting.
+The model and total space are in `Type` to match the characteristic-class comparison. -/
 theorem regularFiber_surface_invariants (e : E ≃ₗ[ℂ] F × ℂ) (hF : finrank ℂ F = 2)
     {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
     (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
     (hb : bettiNumber M 2 = 0) :
-    let A := regularFiberAtlas e hp b hy
-    letI := A.chartedSpace
-    letI := A.isManifold
-    letI := paracompactSpace_fiber hp.continuous b
-    letI := regularFiber_finiteCWType hp b hy e
-    IsMinimalSurface F ↥(p ⁻¹' {b}) ∧
-      (canonicalLine F ↥(p ⁻¹' {b})).rationalFirstChern = 0 ∧
-      complexEulerClass F (TangentSpace 𝓘(ℂ,F) : ↥(p ⁻¹' {b}) → Type) (r := 1) hF = 0 ∧
-      eulerChar ↥(p ⁻¹' {b}) = 0 := by
+    @RegularFiberSurfaceInvariants F ↥(p ⁻¹' {b}) _ _ _ _
+      (regularFiberAtlas e hp b hy).chartedSpace (regularFiberAtlas e hp b hy).isManifold _
+      (paracompactSpace_fiber hp.continuous b) hF := by
+  let A := regularFiberAtlas e hp b hy
+  let := A.chartedSpace
+  let := A.isManifold
+  let := paracompactSpace_fiber hp.continuous b
   have hD : finrank ℂ E = 3 := by rw [e.finrank_eq, finrank_prod, hF, finrank_self]
-  exact ⟨regularFiber_isMinimal_of_bettiNumber_eq_zero e hp b hy hF hb,
+  refine ⟨regularFiber_isMinimal_of_bettiNumber_eq_zero e hp b hy hF hb,
     regularFiber_rationalFirstChern_of_bettiNumber_eq_zero e hp b hy hb,
     regularFiber_tangentEuler_eq_zero_of_bettiNumber_eq_zero (r := 1) hF e hp b hy hb,
-    regularFiber_eulerChar_eq_zero_of_bettiNumber_eq_zero hp b hy (r := 1) hD hb⟩
+    ?_⟩
+  exact regularFiber_topologicalEulerChar_eq_zero hD hp b hy hb
+
 
 end ComplexGeometry

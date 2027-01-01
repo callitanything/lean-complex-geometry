@@ -19,7 +19,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
 ```
 
-For a smaller import, use the module corresponding to the example you need. For the Mathlib line bundle example, import the last two modules together and write `open scoped Manifold ContDiff` without the extra scope for complex differential forms.
+For a smaller import, use the module corresponding to the example you need. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In that example and the elliptic fibration example, `open scoped Manifold ContDiff` suffices.
 
 | Topic | Module |
 |---|---|
@@ -31,6 +31,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Forms with bundle coefficients | [ComplexGeometry.Manifold.Hermitian.Bundle](ComplexGeometry/Manifold/Hermitian/Bundle.lean) |
 | A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
+| Kodaira fiber types | [ComplexGeometry.Surface.Elliptic.FiberClassification](ComplexGeometry/Surface/Elliptic/FiberClassification.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -188,5 +189,22 @@ example (V : X → Type) [TopologicalSpace (TotalSpace ℂ V)]
     (q : ℕ) : FiniteDimensional ℂ ((LineCocycle.ofBundle E V).cohomology q) :=
   (LineCocycle.ofBundle E V).finiteDimensional_cohomology q
 ```
+
+## Recognize a multiple fiber
+
+Suppose `f` is a relatively minimal elliptic fibration and the fiber over `b` has multiplicity greater than one. Its multiplicity is the greatest common divisor of its component weights. You can read it as `f.fiberMultiplicity b` without enumerating the components. The Kodaira type must be $I_n$ for some $n\geq 0$. This includes $I_0$ for smooth elliptic support.
+
+```lean
+example [PreconnectedSpace X] {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] {p : X → B}
+    (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p)
+    (b : B) (hmult : 1 < f.fiberMultiplicity b) :
+    ∃! t : KodairaFiberType, f.FiberGeometry b t ∧ ∃ n, t = .I n := by
+  obtain ⟨t, ht⟩ := f.fiberGeometry_exists b hm
+  exact ⟨t, ⟨ht, f.fiberGeometry_multiple b hm hmult ht⟩,
+    fun _ hu ↦ f.fiberGeometry_unique b hu.1 ht⟩
+```
+
+Use `f.kodaira_fiber_classification b hm` for the [full statement](MainTheorems.md#kodaira-fiber-types), including the component weights and the geometry of reducible fibers.
 
 See the [theorem guide](MainTheorems.md) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.

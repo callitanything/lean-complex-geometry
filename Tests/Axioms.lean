@@ -5747,6 +5747,12 @@ run_cmd do
 #print axioms ComplexGeometry.regularFiber_finiteCWType
 #print axioms ComplexGeometry.fiberModelEquiv
 #print axioms ComplexGeometry.regularFiber_eulerChar_eq_zero_of_bettiNumber_eq_zero
+#print axioms ComplexGeometry.RegularFiberSurfaceInvariants
+#print axioms ComplexGeometry.RegularFiberSurfaceInvariants.minimal
+#print axioms ComplexGeometry.RegularFiberSurfaceInvariants.canonicalFirstChern
+#print axioms ComplexGeometry.RegularFiberSurfaceInvariants.tangentEuler
+#print axioms ComplexGeometry.RegularFiberSurfaceInvariants.topologicalEuler
+#print axioms ComplexGeometry.regularFiber_topologicalEulerChar_eq_zero
 #print axioms ComplexGeometry.regularFiber_surface_invariants
 #print axioms ComplexGeometry.Singular.chartBoundary
 #print axioms ComplexGeometry.Singular.chartBoundary_localOrientation
@@ -11413,6 +11419,8 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.directSectionsEquiv_apply
 #print axioms ComplexGeometry.LineCocycle.elliptic_formula_of_directImage
 #print axioms ComplexGeometry.LineCocycle.elliptic_formula_of_firstImage
+#print axioms ComplexGeometry.LineCocycle.homCanonical
+#print axioms ComplexGeometry.IsEllipticFibration.exists_elliptic_dual_formula
 #print axioms ComplexGeometry.LineCocycle.exists_elliptic_dual_formula
 #print axioms ComplexGeometry.elliptic_image_nonvanishing
 #print axioms ComplexGeometry.LineCocycle.elliptic_pullback_duality
@@ -15961,6 +15969,12 @@ run_cmd do
 #print axioms ComplexGeometry.IsEllipticFibration.fiberGeometry_unique
 #print axioms ComplexGeometry.IsEllipticFibration.fiberGeometry_multiple
 #print axioms ComplexGeometry.IsEllipticFibration.fiberGeometry_exists
+#print axioms ComplexGeometry.IsEllipticFibration.isCompactFiberDivisor
+#print axioms ComplexGeometry.IsEllipticFibration.fiberMultiplicity
+#print axioms ComplexGeometry.IsEllipticFibration.fiberPrimitiveWeight
+#print axioms ComplexGeometry.IsEllipticFibration.fiberMultiplicity_pos
+#print axioms ComplexGeometry.IsEllipticFibration.fiberWeight_eq_mul_primitiveWeight
+#print axioms ComplexGeometry.IsEllipticFibration.fiberMultiplicity_eq
 #print axioms ComplexGeometry.IsEllipticFibration.kodaira_fiber_classification
 
 #print axioms ComplexGeometry.IsCurveNormalization.genus_one_local_models
@@ -16456,6 +16470,7 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.IntegralFlatFrames.exists_shear_puncturedPlane_holomorphic_cover
 #print axioms ComplexGeometry.IsClassVII.hasPuncturedCover_of_unique_irreducible_curve
 #print axioms ComplexGeometry.IsCompactComplexSurface.algebraicDimension_ne_two_of_bettiNumber_eq_zero
+#print axioms ComplexGeometry.IsCompactComplexSurface.nontrivial_model
 #print axioms ComplexGeometry.IsClassVII.hasPuncturedCover_of_curve
 
 #print axioms ComplexGeometry.sphereFractionMap_infinity_expression_of_identity

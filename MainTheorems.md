@@ -36,7 +36,7 @@ The proof treats algebraic dimensions [zero](ComplexGeometry/Surface/AlgebraicDi
 
 Let $X$ be a compact connected complex surface of [class VII](ComplexGeometry/Surface/Classification/Basic.lean), so $\kappa(X)=-\infty$ and $b_1(X)=1$. If $b_2(X)=0$ and $X$ contains a compact analytic curve, then $X$ is a Hopf surface.
 
-[`IsClassVII.hasPuncturedCover_of_curve`](ComplexGeometry/Surface/AlgebraicDimension/ClassVIICurveCover.lean) takes any nonempty [analytic hypersurface](ComplexGeometry/AnalyticSet/Hypersurface/Basic.lean). It may be singular or reducible. The conclusion [`HasPuncturedCover`](ComplexGeometry/Manifold/PuncturedSpace/PuncturedProjection.lean) gives a surjective, locally biholomorphic covering map from $\mathbb C^2\setminus\lbrace 0\rbrace$ to $X$.
+[`IsClassVII.hasPuncturedCover_of_curve`](ComplexGeometry/Surface/AlgebraicDimension/ClassVIICurveCover.lean) takes any nonempty [analytic hypersurface](ComplexGeometry/AnalyticSet/Hypersurface/Basic.lean). It may be singular or reducible. The class VII hypothesis supplies the surface dimension, compactness, connectedness and Hausdorff property. The conclusion [`HasPuncturedCover`](ComplexGeometry/Manifold/PuncturedSpace/PuncturedProjection.lean) gives a surjective, locally biholomorphic covering map from $\mathbb C^2\setminus\lbrace 0\rbrace$ to $X$.
 
 Algebraic dimension two would give a line bundle with positive self-intersection, impossible when $b_2=0$. In [algebraic dimension one](ComplexGeometry/Surface/AlgebraicDimension/One/ClassVIIPunctured.lean), the proof uses the elliptic fibration and its multiple fibers. In algebraic dimension zero, [two distinct irreducible curves](ComplexGeometry/Surface/AlgebraicDimension/Zero/TwoCurveCover.lean) give local equations for both coordinates of the covering construction. With [only one irreducible curve](ComplexGeometry/Surface/AlgebraicDimension/Zero/OneCurveCover.lean), the proof obtains the second coordinate by solving a Čech coboundary equation.
 
@@ -95,6 +95,12 @@ $$
 
 for **every sufficiently large** $m$. The linear and quadratic cases characterize [properly elliptic surfaces](ComplexGeometry/Surface/Classification/PolynomialGrowth.lean) and [surfaces of general type](ComplexGeometry/Surface/Classification/PositiveDimension.lean), respectively.
 
+## Regular surface fibers
+
+Suppose $p:M\to B$ is a holomorphic map from a compact Hausdorff complex threefold with $b_2(M)=0$ to a complex curve with closed points. At a regular value $b$, [`regularFiber_surface_invariants`](ComplexGeometry/Fibration/SurfaceFiber/SurfaceFiberNumbers.lean) gives minimality of the fiber, vanishing of the rational first Chern class of its canonical line and of the Euler class of its tangent bundle, and zero topological Euler characteristic. The first three conclusions use a splitting of the model space to give the regular fiber its complex structure. The regularity condition holds even for $b$ outside the image of $p$, when the fiber is empty.
+
+For the Euler characteristic alone, use `regularFiber_topologicalEulerChar_eq_zero hd hp b hy hb`. Here `hd` gives the complex dimension of $M$ as $r+2$ for any natural number $r$, `hp` gives holomorphicity, `hy` gives surjectivity of the derivative along the fiber, and `hb` gives $b_2(M)=0$. No model splitting or proof of finite CW type is needed.
+
 ## Relatively minimal elliptic surfaces
 
 ### Kodaira fiber types
@@ -102,6 +108,8 @@ for **every sufficiently large** $m$. The linear and quadratic cases characteriz
 Let $p:X\to B$ be a [relatively minimal](ComplexGeometry/Surface/MinimalModel/RelativeMinimality.lean) [elliptic fibration](ComplexGeometry/Surface/Elliptic/Basic.lean) from a compact connected Hausdorff complex surface to a Hausdorff complex curve. Each fiber divisor has a unique [Kodaira type](ComplexGeometry/Surface/Elliptic/FiberType.lean) and a positive multiplicity $m$, the greatest common divisor of its component multiplicities. A section of $p$ is not required.
 
 [`IsEllipticFibration.kodaira_fiber_classification`](ComplexGeometry/Surface/Elliptic/FiberClassification.lean) describes the reduced support, its singularities and the primitive component weights. Each component has multiplicity $m$ times its primitive weight. For example, two components can meet in two transverse points (type $I_2$) or be tangent at a single point (type $III$). If $m\gt 1$, the type is $I_n$ for some $n\ge 0$, including $I_0$ for a smooth elliptic support.
+
+For an elliptic fibration `f`, use `f.fiberMultiplicity b` for $m$ and `f.fiberPrimitiveWeight b i` for the primitive weight of component $i$. The formulas `f.fiberMultiplicity_pos b` and `f.fiberWeight_eq_mul_primitiveWeight b i` give positivity and the component weight formula on a preconnected total space, even without compactness or relative minimality. The [multiple fiber example](FirstSteps.md#recognize-a-multiple-fiber) derives the type restriction without choosing an enumeration of the components.
 
 ### Canonical bundle formula for relatively minimal compact elliptic surfaces
 
@@ -113,7 +121,9 @@ K_X\simeq p^*(K_B\otimes R^\vee)\otimes
 \qquad \deg R=-\chi(\mathcal O_X).
 $$
 
-[`LineCocycle.exists_elliptic_dual_formula`](ComplexGeometry/Surface/Elliptic/Canonical/BundleFormula.lean) also computes the direct images of all nonnegative powers of the canonical bundle and the dimensions of their spaces of global sections. See Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter V, Theorem 12.1 and Proposition 12.2. The [twelfth-power tests](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) over a genus-zero base take $\chi(\mathcal O_X)\ge 0$ as an input. The [Euler bound](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) supplies it here.
+Given an elliptic fibration `f` and relative minimality `hm`, [`f.exists_elliptic_dual_formula hm`](ComplexGeometry/Surface/Elliptic/Canonical/FibrationFormula.lean) also computes the direct images of all nonnegative powers of the canonical bundle and the dimensions of their spaces of global sections. The line $K_B\otimes R^\vee$ is `R.homCanonical`. The theorem chooses a regular fiber in the proof. If you start with a specific regular fiber, use [`LineCocycle.exists_elliptic_dual_formula`](ComplexGeometry/Surface/Elliptic/Canonical/BundleFormula.lean).
+
+See Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter V, Theorem 12.1 and Proposition 12.2. The [twelfth-power tests](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) over a genus-zero base take $\chi(\mathcal O_X)\ge 0$ as an input. The [Euler bound](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) supplies it here.
 
 The [residue pairing](ComplexGeometry/Surface/Elliptic/DirectImage/ImageDuality.lean) identifies $p_*K_X$ with $K_B\otimes R^\vee$. The proof then computes the contribution of each multiple fiber to the evaluation map.
 

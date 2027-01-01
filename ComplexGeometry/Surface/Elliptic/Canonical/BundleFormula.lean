@@ -8,7 +8,7 @@ public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
 # Canonical bundle formula in terms of the first higher direct image
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -16,6 +16,11 @@ open scoped ContDiff Manifold Topology
 namespace ComplexGeometry
 
 open Module LineCocycle CategoryTheory CurveDivisor
+
+/-- The dual of a line bundle tensored with the canonical line of the base curve. -/
+abbrev LineCocycle.homCanonical {B κ : Type*} [TopologicalSpace B] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ) ∞ B] (R : LineCocycle ℂ B κ) :=
+  R.homLine (canonicalLine ℂ B)
 
 variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
@@ -49,22 +54,24 @@ theorem LineCocycle.elliptic_formula_of_firstImage {κ : Type*} {R : LineCocycle
 
 /-- Canonical line, all direct images of its nonnegative powers, and all
 plurigenera in terms of the first higher direct image and the geometric
-multiple fibers. The two degrees use the same presentation. -/
+multiple fibers. The fibration is relatively minimal and the specified regular fiber is connected
+and has genus one. The base is a compact connected Hausdorff curve and the total space is a compact
+preconnected Hausdorff surface. The model, surface, and curve are in `Type` as in the higher direct
+image comparison. -/
 theorem LineCocycle.exists_elliptic_dual_formula :
     ∃ (hs : Surjective p) (R : LineCocycle ℂ B B),
       Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage hp) ∧
       structureEulerChar E X = -R.degree ∧
-      let A := R.homLine (canonicalLine ℂ B)
-      A.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
-      ∃ (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf)
-        (ψ : ((A.pullback hp).tensor (multipleFiberLine hp hs)).Iso (canonicalLine E X)),
+      R.homCanonical.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
+      ∃ (φ : R.homCanonical.moduleSheaf ≅ (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf)
+        (ψ : ((R.homCanonical.pullback hp).tensor (multipleFiberLine hp hs)).Iso (canonicalLine E X)),
         ψ.toHomLine.sectionsEquiv (multipleFiberSection hp hs) = evaluationHom hp φ.hom ∧
         (∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b
           (multipleFiberCorrection hp hs b)) ∧
-        ∀ k : ℕ, Nonempty ((roundedLine A (multipleFiberCorrection hp hs) k).moduleSheaf ≅
+        ∀ k : ℕ, Nonempty ((roundedLine R.homCanonical (multipleFiberCorrection hp hs) k).moduleSheaf ≅
           (holomorphicPushforward hp).obj ((canonicalLine E X).power k).moduleSheaf) ∧
           plurigenus E X k =
-            finrank ℂ (roundedLine A (multipleFiberCorrection hp hs) k).sections := by
+            finrank ℂ (roundedLine R.homCanonical (multipleFiberCorrection hp hs) k).sections := by
   have hpr := hp.continuous.isProperMap
   have hconn (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   have hs : Surjective p := fun b ↦ (hconn b).nonempty
