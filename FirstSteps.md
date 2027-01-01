@@ -53,6 +53,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Blow up a point | [ComplexGeometry.Surface.Blowup.AtPoint](ComplexGeometry/Surface/Blowup/AtPoint.lean), [ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdownBetti.lean), [ComplexGeometry.Surface.MinimalModel.CanonicalSquare](ComplexGeometry/Surface/MinimalModel/CanonicalSquare.lean) |
 | Integrate a top-degree class | [ComplexGeometry.Sheaf.Duality.TopTrace](ComplexGeometry/Sheaf/Duality/TopTrace.lean) |
 | Pair classes of complementary degrees | [ComplexGeometry.Sheaf.Duality.TopPairing](ComplexGeometry/Sheaf/Duality/TopPairing.lean) |
+| Evaluate the pairing on forms | [ComplexGeometry.Sheaf.Duality.BundleEvaluation](ComplexGeometry/Sheaf/Duality/BundleEvaluation.lean) |
 | Recover a class for a line bundle | [ComplexGeometry.Sheaf.Duality.LineTopPairing](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean) |
 | Riemann sphere examples | [ComplexGeometry.Curve.Sphere.Residue.TopLogForm](ComplexGeometry/Curve/Sphere/Residue/TopLogForm.lean) |
 
@@ -646,6 +647,46 @@ end
 ```
 
 In the second example, a class that pairs to zero with every class of the complementary degree vanishes. Neither example requires a choice of coordinates, a metric, or representatives.
+
+## Evaluate the pairing on forms
+
+Let $V$ be the bundle obtained from the local frames of `N`. Use a closed form `v` with values in $V$ and a closed form `w` with values in its dual. Contract the coefficients by evaluation, keeping `v` on the left. For $q+\ell=n$, the integral of $v\wedge w$ depends only on the two classes. Here is how to compute it and how to prove that it vanishes when the first class is zero.
+
+```lean
+section
+open SerreDuality
+variable {r q l : ℕ} (N : SheafOfModules.{0} (holomorphicStructureSheaf E X))
+  (hf : HolomorphicModule.HasLocalFrames N r)
+  (v : bundleDolbeaultCycles E X N hf 0 q)
+  (w : dualBundleDolbeaultCycles E X N hf (Module.finrank ℂ E) l)
+
+example (h : q + l = Module.finrank ℂ E) :
+    bundleSerreIntegral E X N hf v w =
+      topPairing E X rfl N hf h
+        (bundleDolbeaultZeroEquiv E X N hf q (bundleDolbeaultClass E X N hf 0 q v))
+        (dualBundleDolbeaultSheafEquiv E X N hf l
+          (dualBundleDolbeaultClass E X N hf (Module.finrank ℂ E) l w)) :=
+  (topPairing_bundleDolbeault E X N hf h v w).symm
+
+example (h : q + l = Module.finrank ℂ E) :
+    bundleSerreIntegral E X N hf v w =
+      integralTopForm E X rfl (bundleEvaluationTopForm E X N hf h v w) :=
+  bundleSerreIntegral_eq_integralTopForm E X N hf h v w
+
+example (h : q + l = Module.finrank ℂ E) (hv : bundleDolbeaultClass E X N hf 0 q v = 0) :
+    bundleSerreIntegral E X N hf v w = 0 := by
+  rw [← topPairing_bundleDolbeault E X N hf h, hv, LinearEquiv.map_zero,
+    LinearMap.map_zero, LinearMap.zero_apply]
+
+example (hne : q + l ≠ Module.finrank ℂ E) :
+    bundleSerreIntegral E X N hf v w = 0 :=
+  bundleSerreIntegral_eq_zero E X N hf hne v w
+end
+```
+
+The first equality uses the sheaf cohomology classes. The second uses the smooth top form obtained by evaluation. For an exact `v`, `bundleDolbeaultClass_eq_zero_iff` supplies `hv` in the third example. The last example covers degrees outside the pairing.
+
+If you start with the dual sheaf `moduleDual N`, use `hf.moduleDual` for its local frames. The bundle recovered from those frames also gives classes in $H^\ell(X,\Omega_X^n\otimes N^\vee)$. The map `SerreDuality.dualBundleRecoveredEquiv E X N hf l` takes the class of `w` to this presentation. Its inverse takes a class in the other direction. These maps compare classes through sheaf cohomology.
 
 ## Recover a class for a line bundle
 

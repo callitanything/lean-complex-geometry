@@ -1,5 +1,6 @@
 import ComplexGeometry
 import ComplexGeometry.Manifold.Submersion.Kernel
+import ComplexGeometry.Sheaf.Duality.IntegralDegree
 import ComplexGeometry.Sheaf.Duality.IntegralIndependence
 import ComplexGeometry.Sheaf.Duality.TopTraceCoordinates
 import ComplexGeometry.Curve.Sphere.Residue.TopLogFormDisplay
@@ -17096,3 +17097,30 @@ run_cmd do
 #print axioms ComplexGeometry.HermitianMetric.bundleHarmonicCoordinatesEquiv
 #print axioms ComplexGeometry.HermitianMetric.bundleHarmonicCoordinatesEquiv_apply
 #print axioms ComplexGeometry.HermitianMetric.bundleHarmonicCoordinatesEquiv_unique
+
+#print axioms ComplexGeometry.SerreDuality.bundleEvaluationTopForm
+#print axioms ComplexGeometry.SerreDuality.bundleEvaluationTopForm_eq_coordinates
+#print axioms ComplexGeometry.SerreDuality.bundleSerreIntegral
+#print axioms ComplexGeometry.SerreDuality.bundleSerreIntegral_change_coordinates
+#print axioms ComplexGeometry.SerreDuality.bundleSerreIntegral_eq
+#print axioms ComplexGeometry.SerreDuality.bundleSerreIntegral_eq_integralTopForm
+#print axioms ComplexGeometry.SerreDuality.bundleSerreIntegral_eq_of_classes
+#print axioms ComplexGeometry.SerreDuality.bundleSerreIntegral_eq_zero
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultBoundaries
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultBoundaries_zero
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultClass
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultClass_eq_zero_iff
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultClass_surjective
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultCohomology
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultCoordinatesEquiv
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultCoordinatesEquiv_apply
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultCoordinatesEquiv_unique
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultCycles
+#print axioms ComplexGeometry.SerreDuality.dualBundleDolbeaultSheafEquiv
+#print axioms ComplexGeometry.SerreDuality.dualBundleRecoveredEquiv
+#print axioms ComplexGeometry.SerreDuality.dualBundleRecoveredEquiv_apply
+#print axioms ComplexGeometry.SerreDuality.dualBundleRecoveredEquiv_unique
+#print axioms ComplexGeometry.SerreDuality.topPairing_bundleDolbeault
+#print axioms ComplexGeometry.SerreDuality.topPairing_bundleDolbeault_eq_topTrace
+#print axioms ComplexGeometry.SerreDuality.topPairing_bundleDolbeault_recoveredDual
+#print axioms ComplexGeometry.SerreDuality.serreFormIntegral_eq_zero

@@ -16769,4 +16769,52 @@ example (d : Module.finrank ℂ E = 2) (ha : algebraicDimension E X ≤ 1)
 
 end CurveImageWithoutConnectedBase
 
+namespace SerreBundleEvaluationCoordinateExamples
+
+open SerreDuality ANNSComparison HolomorphicModule
+open ANNS.ChapterIII.ComplexGeometry HolBundle HolBundle.Presentation
+
+section OldCoordinates
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] {n r q l : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
+  (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) (hf : HasLocalFrames N r)
+  (G : Fundamental.Metric (pure E M e)) (h : q + l = n)
+  (v : closedDolbeaultForms (framedBundle E M e N hf).data 0 q)
+  (w : closedDolbeaultForms (Dual.bundle (framedBundle E M e N hf).data).data n l)
+example : serrePairing E M e N hf h (dolbeaultEquiv E M e N hf q (dolbeaultClass v))
+    (dualDolbeaultEquiv E M e N hf l (dolbeaultClass w)) = serreFormIntegral G v w :=
+  serrePairing_integral E M e N hf G h v w
+example (z : Dolbeault.Dol (Line.trivial (coordinateAtlas E M e)).data n n) :
+    canonicalTrace E M e (canonicalDolbeaultEquiv E M e n z) = dolbeaultTrace G z :=
+  canonicalTrace_dolbeault E M e G z
+end OldCoordinates
+
+section CoordinateChange
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] {r s q l : ℕ}
+  (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
+  (hf : HasLocalFrames N r) (hf' : HasLocalFrames N s)
+  (e : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ)) (G : Fundamental.Metric (pure E M e))
+  (v : bundleDolbeaultCycles E M N hf 0 q)
+  (w : dualBundleDolbeaultCycles E M N hf (Module.finrank ℂ E) l)
+  (v' : closedDolbeaultForms (framedBundle E M e N hf').data 0 q)
+  (w' : closedDolbeaultForms (Dual.bundle (framedBundle E M e N hf').data).data
+    (Module.finrank ℂ E) l)
+  (hv : dolbeaultEquiv E M (modelCoordinates E) N hf q (dolbeaultClass v) =
+    dolbeaultEquiv E M e N hf' q (dolbeaultClass v'))
+  (hw : dualDolbeaultEquiv E M (modelCoordinates E) N hf l (dolbeaultClass w) =
+    dualDolbeaultEquiv E M e N hf' l (dolbeaultClass w'))
+example : LinearMap.det ((modelCoordinates E).toContinuousLinearMap ∘L e.symm.toContinuousLinearMap).toLinearMap *
+    serreFormIntegral G v' w' = bundleSerreIntegral E M N hf v w :=
+  bundleSerreIntegral_change_coordinates E M N hf hf' e G v w v' w' hv hw
+example (z : dualBundleDolbeaultCohomology E M N hf (Module.finrank ℂ E) l) :
+    (dualBundleDolbeaultCoordinatesEquiv E M N hf hf' e l).symm
+      (dualBundleDolbeaultCoordinatesEquiv E M N hf hf' e l z) = z :=
+  (dualBundleDolbeaultCoordinatesEquiv E M N hf hf' e l).symm_apply_apply z
+end CoordinateChange
+
+end SerreBundleEvaluationCoordinateExamples
+
 end ComplexGeometry.Tests
