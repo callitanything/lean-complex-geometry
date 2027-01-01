@@ -10029,4 +10029,59 @@ end CoordinateComparison
 
 end SerreTopPairingExamples
 
+namespace SerreTopLineExamples
+
+open SerreDuality ANNSComparison FormComparison LineCocycle HolomorphicModule
+open CategoryTheory TopologicalSpace Filter
+open scoped Topology Real ComplexConjugate
+
+section Line
+variable (E M : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) {ι : Type*} (L : LineCocycle E M ι)
+
+-- The coefficient and section comparisons need no compactness or Hausdorff assumption.
+example (y : moduleCohomology (HolomorphicForm.coefficientSheaf n (moduleDual L.moduleSheaf)) 0) :
+    lineTopSectionsEquiv E M e L y =
+      (L.homLine (canonicalLine E M)).cohomologyZero (lineTopCohomologyEquiv E M e L 0 y) :=
+  lineTopSectionsEquiv_apply E M e L y
+
+variable [T2Space M] [CompactSpace M]
+
+example (x : L.cohomology n) (s : (L.homLine (canonicalLine E M)).sections) :
+    L.topCohomologyEquiv e x s = (-1 : ℂ) ^ n *
+      topDualityEquiv E M (e.toLinearEquiv.finrank_eq.trans (Module.finrank_fin_fun ℂ))
+        L.moduleSheaf L.hasLocalFrames (Nat.add_zero n) x ((lineTopSectionsEquiv E M e L).symm s) :=
+  topCohomologyEquiv_eq_topDuality E M e L x s
+end Line
+
+section Sphere
+open ComplexGeometry.RiemannSphere
+-- Use the normed-field topology used by the sphere charts.
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+variable (χ : ℝ → ℝ) (hs : ContDiff ℝ ∞ χ)
+    (h₀ : ∀ᶠ t in 𝓝 (0 : ℝ), χ t = 1) (h₁ : ∀ t : ℝ, 1 ≤ t → χ t = 0)
+
+example (z u v : ℂ) :
+    (topLogForm χ hs h₀ h₁).val.val (↑z : RiemannSphere) ![u,v] =
+      -((deriv χ (‖z‖ ^ 2) : ℝ) : ℂ) * (conj u * v - conj v * u) :=
+  topLogForm_apply χ hs h₀ h₁ z u v
+
+example : integralTopForm ℂ RiemannSphere (Module.finrank_self ℂ) (topLogForm χ hs h₀ h₁) =
+      2 * Real.pi * Complex.I := by
+  have h := integralTopForm_topLogForm χ hs h₀ h₁
+  rw [h]
+
+example : (topLogForm χ hs h₀ h₁).val.val infinity = 0 := topLogForm_infinity χ hs h₀ h₁
+example (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) :
+    moduleCohomologyMap 1 (HolomorphicForm.topIso RiemannSphere (coordinateBasis e)).hom
+      (typedDolbeaultClass ℂ RiemannSphere 1 1
+        (toTopCycle ℂ RiemannSphere (Module.finrank_self ℂ) (topLogForm χ hs h₀ h₁))) =
+      -((e 1 0)⁻¹ • sphereLogClass) := by
+  have h := topLogForm_class_coordinates e χ hs h₀ h₁
+  rw [h]
+end Sphere
+
+end SerreTopLineExamples
+
 end ComplexGeometry.Tests

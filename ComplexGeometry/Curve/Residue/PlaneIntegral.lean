@@ -29,7 +29,7 @@ theorem extDeriv_dz (F : ℂ → ℂ) (z : ℂ) :
   rw [TauCeti.extDeriv_smul_dzForm_apply,Wirtinger.Db,show I • (1 : ℂ) = I from mul_one I]
   linear_combination (-(fderiv ℝ F z I)) * I_mul_I
 
-theorem integral_Db_eq_residue (hz₀ : z₀ ∈ ball c R)
+private theorem integral_Db_eq_residue (hz₀ : z₀ ∈ ball c R)
     (hfa : ∀ z ∈ closedBall c R, z ≠ z₀ → AnalyticAt ℂ f z)
     (hχ : ∀ z ∈ closedBall c R, ContDiffAt ℝ 1 χ z) (hχz₀ : χ =ᶠ[𝓝 z₀] 1)
     (hχR : ∀ z ∈ sphere c R, χ z = 0) :
@@ -43,7 +43,7 @@ variable (e : ℂ ≃L[ℂ] (Fin 1 → ℂ))
 theorem apply_one_ne_zero : e 1 0 ≠ 0 := fun h ↦ one_ne_zero (e.injective (funext fun i ↦ by
   rw [Subsingleton.elim i 0,h,map_zero,Pi.zero_apply]))
 
-theorem symm_coordinates (w : H 1) : e.symm w = (e 1 0)⁻¹ * w 0 := by
+private theorem symm_coordinates (w : H 1) : e.symm w = (e 1 0)⁻¹ * w 0 := by
   have hc := apply_one_ne_zero e
   apply e.injective
   rw [e.apply_symm_apply]

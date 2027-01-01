@@ -45,8 +45,10 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Blow up a point | [ComplexGeometry.Surface.Blowup.AtPoint](ComplexGeometry/Surface/Blowup/AtPoint.lean), [ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdownBetti.lean), [ComplexGeometry.Surface.MinimalModel.CanonicalSquare](ComplexGeometry/Surface/MinimalModel/CanonicalSquare.lean) |
 | Integrate a top-degree class | [ComplexGeometry.Sheaf.Duality.TopTrace](ComplexGeometry/Sheaf/Duality/TopTrace.lean) |
 | Pair classes of complementary degrees | [ComplexGeometry.Sheaf.Duality.TopPairing](ComplexGeometry/Sheaf/Duality/TopPairing.lean) |
+| Recover a class for a line bundle | [ComplexGeometry.Sheaf.Duality.LineTopPairing](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean) |
+| Riemann sphere examples | [ComplexGeometry.Curve.Sphere.Residue.TopLogForm](ComplexGeometry/Curve/Sphere/Residue/TopLogForm.lean) |
 
-The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
+The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details.
 
 ## From a closed form to sheaf cohomology
 
@@ -521,3 +523,79 @@ end
 ```
 
 In the second example, a class that pairs to zero with every class of the complementary degree vanishes. Neither example requires a choice of coordinates, a metric, or representatives.
+
+## Recover a class for a line bundle
+
+For a holomorphic line bundle `L`, use `L.hasLocalFrames` to supply local frames of rank one. Every linear functional on $H^0(X,\Omega_X^n\otimes L^\vee)$ comes from a unique class in $H^n(X,L)$. Apply the inverse of the duality isomorphism to find that class.
+
+```lean
+section
+variable {n : ℕ} (d : Module.finrank ℂ E = n) {ι : Type*} (L : LineCocycle E X ι)
+
+example (f : Module.Dual ℂ (moduleCohomology
+    (HolomorphicForm.coefficientSheaf n (moduleDual L.moduleSheaf)) 0)) :
+    ∃! x : L.cohomology n,
+      SerreDuality.topDualityEquiv E X d L.moduleSheaf L.hasLocalFrames (Nat.add_zero n) x = f := by
+  let D := SerreDuality.topDualityEquiv E X d L.moduleSheaf L.hasLocalFrames (Nat.add_zero n)
+  exact ⟨D.symm f, D.apply_symm_apply f, fun x hx => D.injective (hx.trans (D.apply_symm_apply f).symm)⟩
+end
+```
+
+If your input is a global section of $\mathcal{H}om(L,K_X)$, use the inverse of `SerreDuality.lineTopSectionsEquiv` to recover the class with top-form coefficients. The [comparison with canonical-line duality](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean) records the choice of basis and the sign $(-1)^n$.
+
+For the presentation by the canonical line, the dimension formula uses only the equality of the degrees. If you want a particular isomorphism to the dual of $H^\ell(X,\mathcal{H}om(L,K_X))$, `modelCoordinates E` supplies a fixed basis. This basis can be arbitrary even on $\mathbb C^n$.
+
+```lean
+section
+variable {ι : Type*} (L : LineCocycle E X ι) {q l : ℕ} (h : q + l = Module.finrank ℂ E)
+
+example : Module.finrank ℂ (L.cohomology q) =
+    Module.finrank ℂ ((L.homLine (canonicalLine E X)).cohomology l) :=
+  L.finrank_serre h
+
+example : L.cohomology q ≃ₗ[ℂ]
+    Module.Dual ℂ ((L.homLine (canonicalLine E X)).cohomology l) :=
+  L.serreCohomologyEquiv (modelCoordinates E) h
+end
+```
+
+Changing the basis can rescale the last map. For a normalization independent of the basis, keep the second input in $H^\ell(X,\Omega_X^n\otimes L^\vee)$ and use `topDualityEquiv`.
+
+## Check the sign of the residue on the sphere
+
+The principal part $dz/z$ at zero determines a class in $H^1(\mathbb P^1,K)$ with residue trace one. Transport it back to $H^1(\mathbb P^1,\Omega^1)$ to get an integral trace of $-2\pi i$. A cutoff $\rho(z)=\chi(|z|^2)$ gives a smooth representative of the **negative** of this class. In the affine chart the ordered vectors $(1,i)$ give the density $-2i\chi'(|z|^2)$. The form $-\bar\partial\rho\wedge dz/z$ therefore has integral $2\pi i$.
+
+```lean
+section
+open Filter SerreDuality
+open scoped RiemannSphere Topology
+
+example :
+    topTrace ℂ RiemannSphere (Module.finrank_self ℂ)
+      ((curveTopCohomologyEquiv RiemannSphere 1).symm RiemannSphere.sphereLogClass) =
+        -(2 * Real.pi * Complex.I) := by
+  rw [topTrace_eq_serreTrace, LinearEquiv.apply_symm_apply,
+    RiemannSphere.serreTrace_sphereLogClass, mul_one]
+
+example (χ : ℝ → ℝ) (hs : ContDiff ℝ ∞ χ)
+    (h₀ : ∀ᶠ t in 𝓝 (0 : ℝ), χ t = 1) (h₁ : ∀ t : ℝ, 1 ≤ t → χ t = 0) :
+    integralTopForm ℂ RiemannSphere (Module.finrank_self ℂ)
+      (RiemannSphere.topLogForm χ hs h₀ h₁) = 2 * Real.pi * Complex.I := by
+  have h := RiemannSphere.integralTopForm_topLogForm χ hs h₀ h₁
+  rw [h]
+
+example (χ : ℝ → ℝ) (hs : ContDiff ℝ ∞ χ)
+    (h₀ : ∀ᶠ t in 𝓝 (0 : ℝ), χ t = 1) (h₁ : ∀ t : ℝ, 1 ≤ t → χ t = 0) (z : ℂ) :
+    (RiemannSphere.topLogForm χ hs h₀ h₁).val.val (↑z : RiemannSphere) ![(1 : ℂ), Complex.I] =
+      -2 * Complex.I * ((deriv χ (‖z‖ ^ 2) : ℝ) : ℂ) := by
+  rw [RiemannSphere.topLogForm_apply]
+  simp only [map_one, Complex.conj_I, one_mul, mul_one, sub_neg_eq_add]
+  ring
+end
+```
+
+The hypotheses on $\chi$ make the form vanish near zero and near infinity. The identity `RiemannSphere.topLogForm_class_eq` expresses the class directly in terms of `sphereLogClass` and shows why all such cutoffs give the same cohomology class.
+
+For a given linear coordinate `e`, import [TopLogFormCoordinates](ComplexGeometry/Curve/Sphere/Residue/TopLogFormCoordinates.lean) or the package root. Use `have h := RiemannSphere.topLogForm_class_coordinates e χ hs h₀ h₁` followed by `rw [h]` to compute the class on the canonical line. Stating the equality first lets Lean perform this rewrite within its default heartbeat limit.
+
+The guide starts with `module`. If you use `import ComplexGeometry` in a file without `module` and the integral example times out, place `attribute [-instance] CommCStarAlgebra.toNormedCommRing` just after `section` in the sphere example. This lets Lean use the normed field structure used by the sphere charts.

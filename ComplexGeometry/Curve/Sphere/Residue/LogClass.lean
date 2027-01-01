@@ -75,6 +75,8 @@ theorem residuePairing_logPrincipalPart :
   rw [logPrincipalPart,LocalPrincipalPart.residuePairing_mk,hg,mul_one,
     meromorphicGerms.residue_coordinate_inv]
 
+/-- The logarithmic class is normalized to have residue trace one, as $dz/z$ has
+residue one at the origin in the standard coordinate. -/
 theorem serreTrace_sphereLogClass : serreTrace RiemannSphere sphereLogClass = 1 := by
   classical
   refine (serreTrace_mittagLeffler differentialDivisor differentialIso _).trans ?_
