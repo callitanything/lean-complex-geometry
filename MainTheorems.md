@@ -26,9 +26,9 @@ The [numerical tests](ComplexGeometry/Surface/Classification/Table/Numbers.lean)
 | Properly elliptic | $1$ | None |
 | General type | $2$ | None |
 
-For any minimal model $M$, [`MinimalModel.hasClass_iff_matches`](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) equates [membership](ComplexGeometry/Surface/Classification/Table/Membership.lean) with the conditions in the table. The [two Kodaira types](ComplexGeometry/Surface/Classification/Table/KodairaSurfaces.lean) share a row. The table gives the invariants needed to recognize the class. It omits the other numerical columns of Table 10.
+For any minimal model $M$, [`MinimalModel.hasClass_iff_matches`](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) equates [membership](ComplexGeometry/Surface/Classification/Table/Membership.lean) with the conditions in the table. The [two Kodaira types](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) share a row. To distinguish them when $\kappa(X)=0$, use `M.isPrimaryKodairaSurface_iff` for $b_1(X)=3$ and `M.isSecondaryKodairaSurface_iff` for $b_1(X)=1$. See the [examples using the invariants of the original surface](FirstSteps.md#identify-a-kodaira-surface). The table omits the other numerical columns of Table 10.
 
-[Rationality](ComplexGeometry/Surface/Classification/Table/Negative.lean) is witnessed by a common smooth modification of the model and the projective plane. A holomorphic $\mathbb P^1$-bundle over a genus-zero curve falls in the rational row. See the [construction of the common modification](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) in the algebraic dimension two case. The ruled row requires positive base genus. The [transition maps](ComplexGeometry/Curve/Sphere/Automorphism/Transition.lean) locally have holomorphic fractional linear representatives.
+[Rationality](ComplexGeometry/Surface/Classification/Table/Negative.lean) is witnessed by a common smooth modification of the model and the projective plane. For a holomorphic $\mathbb P^1$-bundle over a compact connected curve, the total space is rational exactly when the base has genus zero. For a [sphere bundle](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) `h` with compact connected Hausdorff total space, `h.isRationalSurface_of_genus_zero hg` takes a proof `hg` that the base has genus zero. The proof derives the dimension of the model and the Hausdorff property of the base from the bundle, then uses the algebraic dimension and Serre duality. See the [application to a ruling](FirstSteps.md#recognize-a-rational-ruled-surface). The ruled row requires positive base genus. The [transition maps](ComplexGeometry/Curve/Sphere/Automorphism/Transition.lean) locally have holomorphic fractional linear representatives.
 
 The proof treats algebraic dimensions [zero](ComplexGeometry/Surface/AlgebraicDimension/Zero/Classification.lean), [one](#compact-complex-surfaces-of-algebraic-dimension-one) and [two](ComplexGeometry/Surface/AlgebraicDimension/Two/KodairaDimension.lean) separately. In algebraic dimension zero the minimal model is of class VII, a K3 surface or a complex torus.
 
@@ -123,7 +123,7 @@ $$
 
 Given an elliptic fibration `f` and relative minimality `hm`, [`f.exists_elliptic_dual_formula hm`](ComplexGeometry/Surface/Elliptic/Canonical/FibrationFormula.lean) also computes the direct images of all nonnegative powers of the canonical bundle and the dimensions of their spaces of global sections. The line $K_B\otimes R^\vee$ is `R.homCanonical`. The theorem chooses a regular fiber in the proof. If you start with a specific regular fiber, use [`LineCocycle.exists_elliptic_dual_formula`](ComplexGeometry/Surface/Elliptic/Canonical/BundleFormula.lean).
 
-See Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter V, Theorem 12.1 and Proposition 12.2. The [twelfth-power tests](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) over a genus-zero base take $\chi(\mathcal O_X)\ge 0$ as an input. The [Euler bound](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) supplies it here.
+See Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter V, Theorem 12.1 and Proposition 12.2.
 
 The [residue pairing](ComplexGeometry/Surface/Elliptic/DirectImage/ImageDuality.lean) identifies $p_*K_X$ with $K_B\otimes R^\vee$. The proof then computes the contribution of each multiple fiber to the evaluation map.
 
@@ -138,6 +138,16 @@ $$
 Then $\kappa(X)=1$ exactly when $d\gt 0$, and $\kappa(X)=0$ exactly when $K_X$ is torsion. Neither criterion assumes a sign for $\chi(\mathcal O_X)$.
 
 See [`ellipticDegree_eq_sum`](ComplexGeometry/Surface/Elliptic/KodairaDimension/Degree.lean) and the [two Kodaira dimension criteria](ComplexGeometry/Surface/Elliptic/KodairaDimension/KodairaCriteria.lean).
+
+When the base has genus zero, the [twelfth power of the canonical line](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) already distinguishes the three cases. For an elliptic fibration `f`, relative minimality `hm` and genus zero `hb`, use the following equivalences. Properness and surjectivity of the fibration imply that the base is Hausdorff. The proof supplies a regular fiber and the [Euler bound](ComplexGeometry/Surface/Elliptic/Discriminant/EulerBound.lean) from the fibration.
+
+| $\kappa(X)$ | Criterion | Application |
+|---|---|---|
+| $-\infty$ | $P_{12}(X)=0$ | `f.kodairaDimension_eq_bot_iff_plurigenus_twelve hm hb` |
+| $0$ | $K_X^{\otimes 12}$ is trivial | `f.kodairaDimension_eq_zero_iff_twelfth_power hm hb` |
+| $1$ | A nonzero section of $K_X^{\otimes 12}$ vanishes somewhere | `f.kodairaDimension_eq_one_iff_twelfth_vanishing hm hb` |
+
+For a proper holomorphic map from a connected Hausdorff complex surface to a connected Hausdorff curve, [`IsEllipticFibration.of_regularFiber`](ComplexGeometry/Surface/Elliptic/RegularFiber.lean) constructs `f` from a choice of linear coordinates on the model and a connected regular fiber of genus one. [Apply the vanishing test](FirstSteps.md#test-the-twelfth-plurigenus) with `f` itself.
 
 ### Euler characteristic and local triviality of a relatively minimal compact elliptic surface
 

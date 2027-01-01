@@ -24,7 +24,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
 /-- Geometric assembly for BHPV VI.1.1, with the two remaining
-dimension classifications and the top cohomology bound as inputs.
+dimension classifications as inputs.
 Class uniqueness includes all ten rows. The last clause concerns
 only the eight rows outside the rational and ruled cases. -/
 theorem ten_classes_and_comparison_of_cases (d : finrank ℂ E = 2)
@@ -40,10 +40,7 @@ theorem ten_classes_and_comparison_of_cases (d : finrank ℂ E = 2)
         (IsK3Surface E M.Space ∨ IsEnriquesSurface E M.Space ∨
           IsBiellipticSurface E M.Space ∨ IsComplexTorus E M.Space)) ∨
       (kodairaDimension E X = 1 ∧ IsProperlyEllipticSurface E M.Space) ∨
-      (kodairaDimension E X = 2 ∧ IsSurfaceOfGeneralType E M.Space))
-    (htop : ∀ (M : MinimalModel E X) (J : LineCocycle E M.Space M.Space),
-      Module.finrank ℂ (J.cohomology 2) ≤
-      Module.finrank ℂ (J.homLine (canonicalLine E M.Space)).sections) :
+      (kodairaDimension E X = 2 ∧ IsSurfaceOfGeneralType E M.Space)) :
     (∃ M : MinimalModel E X, ∃ c, M.HasClass c) ∧
       (∃! c : SurfaceClass, ∀ M : MinimalModel E X, M.HasClass c) ∧
       (∀ M : MinimalModel E X, ∀ c : SurfaceClass,
@@ -53,7 +50,7 @@ theorem ten_classes_and_comparison_of_cases (d : finrank ℂ E = 2)
         c ≠ .rational → c ≠ .ruled →
         M.steps = N.steps ∧ ∃! φ : M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ N.Space,
           ∀ x, φ (M.projection x) = N.projection x) := by
-  have he (M : MinimalModel E X) := M.exists_hasClass_of_cases (h₀ M) (h₂ M) (htop M)
+  have he (M : MinimalModel E X) := M.exists_hasClass_of_cases (h₀ M) (h₂ M)
   obtain ⟨hs,hc,hr⟩ := ten_classes_of_membership d he
   exact ⟨hs,hc,hr,fun M N _ h hn hu ↦ M.comparison_of_hasClass_of_cases N (h₂ M) h hn hu⟩
 

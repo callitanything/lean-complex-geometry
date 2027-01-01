@@ -1178,18 +1178,21 @@ example {k : ℕ} (hk : 0 < k) {f : X → ℂ} (hf : f ∈ canonicalPower E X (k
     (hf' : f ≠ 0) {x : X} (hx : f x = 0) : kodairaDimension E X = 1 :=
   kodairaDimension_eq_one_of_elliptic_vanishing hp e c hd hc hg hm hk hf hf' hx
 
-example (hb : curveGenus B = 0) (hχ : 0 ≤ structureEulerChar E X) :
-    kodairaDimension E X = 0 ↔ ((canonicalLine E X).power 12).IsTrivial :=
-  kodairaDimension_eq_zero_iff_twelfth_power_of_elliptic hp e c hd hc hg hm hb hχ
+example (hb : curveGenus B = 0) :
+    kodairaDimension E X = 0 ↔ ((canonicalLine E X).power 12).IsTrivial := by
+  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap e c hd hc hg
+  exact f.kodairaDimension_eq_zero_iff_twelfth_power hm hb
 
-example (hb : curveGenus B = 0) (hχ : 0 ≤ structureEulerChar E X) :
-    kodairaDimension E X = ⊥ ↔ plurigenus E X 12 = 0 :=
-  kodairaDimension_eq_bot_iff_plurigenus_twelve_of_elliptic hp e c hd hc hg hm hb hχ
+example (hb : curveGenus B = 0) :
+    kodairaDimension E X = ⊥ ↔ plurigenus E X 12 = 0 := by
+  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap e c hd hc hg
+  exact f.kodairaDimension_eq_bot_iff_plurigenus_twelve hm hb
 
-example (hb : curveGenus B = 0) (hχ : 0 ≤ structureEulerChar E X) :
+example (hb : curveGenus B = 0) :
     kodairaDimension E X = 1 ↔
-      ∃ f ∈ canonicalPower E X 12, f ≠ 0 ∧ ∃ x, f x = 0 :=
-  kodairaDimension_eq_one_iff_twelfth_vanishing_of_elliptic hp e c hd hc hg hm hb hχ
+      ∃ f ∈ canonicalPower E X 12, f ≠ 0 ∧ ∃ x, f x = 0 := by
+  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap e c hd hc hg
+  exact f.kodairaDimension_eq_one_iff_twelfth_vanishing hm hb
 
 example (hb : curveGenus B = 0) (hχ : structureEulerChar E X = 0)
     (hl : (multipleFiberList hp hs).Perm [2, 4, 4]) : canonicalOrder E X = 4 := by
@@ -9468,9 +9471,9 @@ example (M : MinimalModel E X) (h : M.HasClass .enriques) :
   (show kodairaDimension E X = 0 ∧ firstBettiNumber X = 0 ∧ firstPluricanonicalDegree E X = 2
     from M.matches_of_hasClass h).2
 
-example (M : MinimalModel E X) (he : ∃ c, M.HasClass c) :
+example (M : MinimalModel E X) :
     IsSecondaryKodairaSurface E M.Space ↔ kodairaDimension E X = 0 ∧ firstBettiNumber X = 1 :=
-  (M.kodaira_surface_recognition he).2
+  M.isSecondaryKodairaSurface_iff
 
 example (M : MinimalModel E X) (he : ∃ c, M.HasClass c) :
     M.HasClass .properlyElliptic ↔ kodairaDimension E X = 1 :=
@@ -9696,11 +9699,8 @@ example (d : finrank ℂ E = 2)
     IsRationalSurface E X :=
   isRationalSurface_of_triple_on_modification d hπ hu b h
 
-example {g : ℕ} (h : IsRuledSurface E X g) (ha : algebraicDimension E X = 2)
-    (hne : ¬ ∃ J : LineCocycle E X X, finrank ℂ (J.homLine (canonicalLine E X)).sections <
-      finrank ℂ (J.cohomology 2)) :
-    IsRationalSurface E X ↔ g = 0 :=
-  h.isRationalSurface_iff_genus_zero ha hne
+example {g : ℕ} (h : IsRuledSurface E X g) : IsRationalSurface E X ↔ g = 0 :=
+  h.isRationalSurface_iff_genus_zero
 
 end
 
@@ -9731,10 +9731,8 @@ example (h₀ : algebraicDimension E M.Space = 0 →
           IsBiellipticSurface E M.Space ∨ IsComplexTorus E M.Space)) ∨
       (kodairaDimension E X = 1 ∧ IsProperlyEllipticSurface E M.Space) ∨
       (kodairaDimension E X = 2 ∧ IsSurfaceOfGeneralType E M.Space))
-    (htop : ∀ J : LineCocycle E M.Space M.Space, Module.finrank ℂ (J.cohomology 2) ≤
-      Module.finrank ℂ (J.homLine (canonicalLine E M.Space)).sections) :
-    ∃ c, M.HasClass c :=
-  M.exists_hasClass_of_cases h₀ h₂ htop
+    : ∃ c, M.HasClass c :=
+  M.exists_hasClass_of_cases h₀ h₂
 
 example (N : MinimalModel E X) (hM : ∃ c, M.HasClass c) (hN : ∃ c, N.HasClass c) :
     M.HasClass .rational ↔ N.HasClass .rational :=
@@ -9846,9 +9844,7 @@ example (d : finrank ℂ E = 2)
           IsBiellipticSurface E M.Space ∨ IsComplexTorus E M.Space)) ∨
       (kodairaDimension E X = 1 ∧ IsProperlyEllipticSurface E M.Space) ∨
       (kodairaDimension E X = 2 ∧ IsSurfaceOfGeneralType E M.Space))
-    (htop : ∀ (M : MinimalModel E X) (J : LineCocycle E M.Space M.Space),
-      Module.finrank ℂ (J.cohomology 2) ≤
-      Module.finrank ℂ (J.homLine (canonicalLine E M.Space)).sections) :
+    :
     (∃ M : MinimalModel E X, ∃ c, M.HasClass c) ∧
       (∃! c : SurfaceClass, ∀ M : MinimalModel E X, M.HasClass c) ∧
       (∀ M : MinimalModel E X, ∀ c : SurfaceClass,
@@ -9858,7 +9854,7 @@ example (d : finrank ℂ E = 2)
         c ≠ .rational → c ≠ .ruled →
         M.steps = N.steps ∧ ∃! φ : M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ N.Space,
           ∀ x, φ (M.projection x) = N.projection x) :=
-  ten_classes_and_comparison_of_cases d h₀ h₂ htop
+  ten_classes_and_comparison_of_cases d h₀ h₂
 
 end
 
@@ -10000,10 +9996,10 @@ example : IsBiellipticSurface E M.Space ↔ kodairaDimension E X = 0 ∧ firstBe
   M.hasClass_iff_matches .bielliptic
 
 example : IsPrimaryKodairaSurface E M.Space ↔ kodairaDimension E X = 0 ∧ firstBettiNumber X = 3 :=
-  (M.kodaira_surface_recognition M.exists_hasClass).1
+  M.isPrimaryKodairaSurface_iff
 
 example : IsSecondaryKodairaSurface E M.Space ↔ kodairaDimension E X = 0 ∧ firstBettiNumber X = 1 :=
-  (M.kodaira_surface_recognition M.exists_hasClass).2
+  M.isSecondaryKodairaSurface_iff
 
 example : IsK3Surface E M.Space ↔ kodairaDimension E X = 0 ∧ firstBettiNumber X = 0 ∧
     firstPluricanonicalDegree E X = 1 :=
@@ -16494,5 +16490,49 @@ example {r : ℕ} (hd : finrank ℂ E = r + 2) {p : M → B}
   regularFiber_topologicalEulerChar_eq_zero hd hp b hy hb
 
 end RegularFiberEulerWithoutFiniteDimensional
+
+section Stage1fApplications
+
+open Function LineCocycle
+open scoped RiemannSphere
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X]
+
+example {g : ℕ} (h : IsRuledSurface E X g) : IsRationalSurface E X ↔ g = 0 :=
+  h.isRationalSurface_iff_genus_zero
+
+section SphereBundle
+variable [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  {p : X → B}
+example (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p) (hg : curveGenus B = 0) :
+    IsRationalSurface E X := h.isRationalSurface_of_genus_zero hg
+end SphereBundle
+
+section KodairaPair
+variable [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+example (M : MinimalModel E X) :
+    (IsPrimaryKodairaSurface E M.Space ↔ kodairaDimension E X = 0 ∧ firstBettiNumber X = 3) ∧
+    (IsSecondaryKodairaSurface E M.Space ↔ kodairaDimension E X = 0 ∧ firstBettiNumber X = 1) :=
+  ⟨M.isPrimaryKodairaSurface_iff, M.isSecondaryKodairaSurface_iff⟩
+end KodairaPair
+
+section TwelfthPower
+variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [PreconnectedSpace X]
+  {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  {p : X → B}
+example (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p) (hb : curveGenus B = 0) :
+    (kodairaDimension E X = 0 ↔ ((canonicalLine E X).power 12).IsTrivial) ∧
+    (kodairaDimension E X = ⊥ ↔ plurigenus E X 12 = 0) ∧
+    (kodairaDimension E X = 1 ↔ ∃ g ∈ canonicalPower E X 12, g ≠ 0 ∧ ∃ x, g x = 0) :=
+  ⟨f.kodairaDimension_eq_zero_iff_twelfth_power hm hb,
+    f.kodairaDimension_eq_bot_iff_plurigenus_twelve hm hb,
+    f.kodairaDimension_eq_one_iff_twelfth_vanishing hm hb⟩
+end TwelfthPower
+
+end Stage1fApplications
 
 end ComplexGeometry.Tests

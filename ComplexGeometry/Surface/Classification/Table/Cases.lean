@@ -37,7 +37,7 @@ theorem exists_hasClass_of_algebraicDimension_one (ha : algebraicDimension E X =
 /-- The geometric assembly for a chosen minimal model. The two
 classification inputs concern the model in algebraic dimension zero
 and the original surface with its chosen model in dimension two.
-The cohomological bound is used only for rationality of a ruling. -/
+The genus-zero ruled case uses the rationality theorem for sphere bundles. -/
 theorem exists_hasClass_of_cases
     (h₀ : algebraicDimension E M.Space = 0 →
       IsClassVII E M.Space ∨ IsK3Surface E M.Space ∨ IsComplexTorus E M.Space)
@@ -51,9 +51,7 @@ theorem exists_hasClass_of_cases
         (IsK3Surface E M.Space ∨ IsEnriquesSurface E M.Space ∨
           IsBiellipticSurface E M.Space ∨ IsComplexTorus E M.Space)) ∨
       (kodairaDimension E X = 1 ∧ IsProperlyEllipticSurface E M.Space) ∨
-      (kodairaDimension E X = 2 ∧ IsSurfaceOfGeneralType E M.Space))
-    (htop : ∀ J : LineCocycle E M.Space M.Space, Module.finrank ℂ (J.cohomology 2) ≤
-      Module.finrank ℂ (J.homLine (canonicalLine E M.Space)).sections) :
+      (kodairaDimension E X = 2 ∧ IsSurfaceOfGeneralType E M.Space)) :
     ∃ c, M.HasClass c := by
   have hX : IsCompactComplexSurface E X := ⟨inferInstance,inferInstance,inferInstance,inferInstance,M.finrank⟩
   rcases hX.algebraicDimension_cases with ha|ha|ha
@@ -62,7 +60,6 @@ theorem exists_hasClass_of_cases
     · exact ⟨.k3,h⟩
     · exact ⟨.torus,h⟩
   · exact M.exists_hasClass_of_algebraicDimension_one ha
-  · exact M.exists_hasClass_of_algebraic_cases ha (h₂ ha)
-      (fun ⟨J,hJ⟩ ↦ (htop J).not_gt hJ)
+  · exact M.exists_hasClass_of_algebraic_cases (h₂ ha)
 
 end ComplexGeometry.MinimalModel
