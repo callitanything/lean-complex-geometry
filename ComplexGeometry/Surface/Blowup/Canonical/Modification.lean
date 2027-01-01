@@ -21,8 +21,10 @@ namespace PointBlowup
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] (e : E ≃L[ℂ] ℂ × ℂ) (a : X)
-variable [T2Space X] [IsManifold 𝓘(ℂ, E) ∞ X]
+section Away
+variable [T1Space X] [IsManifold 𝓘(ℂ, E) ∞ X]
 
+/-- Away from the center, blowdown is a biholomorphism onto the complement. -/
 def awayDiffeomorph : PartialDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) (PointBlowup e a) X ∞ where
   toPartialEquiv := (away e a).toPartialEquiv
   open_source := (away e a).open_source
@@ -37,6 +39,10 @@ theorem isLocalDiffeomorphAt_blowdown {p : PointBlowup e a} (hp : p.base ≠ a) 
 theorem isLocalDiffeomorphOn_lift :
     IsLocalDiffeomorphOn 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ (lift e a) {a}ᶜ :=
   fun x ↦ (awayDiffeomorph e a).symm.isLocalDiffeomorphAt _ _ _ x.property
+
+end Away
+
+variable [T2Space X] [IsManifold 𝓘(ℂ, E) ∞ X]
 
 omit [T2Space X] [IsManifold 𝓘(ℂ, E) ∞ X] in
 include e in

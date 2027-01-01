@@ -163,6 +163,14 @@ The map is a [holomorphic fiber bundle with a fixed elliptic curve as fiber](Com
 
 ## Minimal models of compact complex surfaces
 
+### Blowing up a point
+
+For a point $a$ on a Hausdorff complex surface $X$, the [blow-up](ComplexGeometry/Surface/Blowup/AtPoint.lean) $\pi\colon\widetilde X\to X$ is a proper surjective holomorphic map. The fiber over $a$ is a smooth rational curve of self-intersection $-1$. Away from that fiber, $\pi$ is a biholomorphism onto $X\setminus\{a\}$. These statements hold for noncompact surfaces as well.
+
+For two choices of linear coordinates `e` and `e'`, [`PointBlowup.coordinateEquiv e e' a`](ComplexGeometry/Surface/Blowup/CoordinateComparison.lean) is the unique biholomorphism over $X$ between the two blow-ups. It identifies the exceptional curves as subsets. The parametrization by the projective line can depend on the coordinates.
+
+For compact $X$, the [first Betti number is unchanged and the second increases by one](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdownBetti.lean). The [canonical square](ComplexGeometry/Surface/MinimalModel/CanonicalSquare.lean) decreases by one. The [examples](FirstSteps.md#blow-up-a-point) derive these numerical formulas from the point blowdown and show how to pass to a coordinate model.
+
 ### Existence by contraction of exceptional curves
 
 Every compact complex surface admits a finite sequence of point blowdowns to a minimal surface. Each step lowers the second Betti number by one. The composite preserves the first Betti number, the canonical ring and all plurigenera.

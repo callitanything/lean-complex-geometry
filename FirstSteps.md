@@ -42,6 +42,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Smooth hypersurfaces and their divisor lines | [ComplexGeometry.Divisor.Hypersurface.Adjunction](ComplexGeometry/Divisor/Hypersurface/Adjunction.lean) |
 | Self-intersection and genus | [ComplexGeometry.Surface.Adjunction.AdjunctionGenus](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) |
 | Local order of contact | [ComplexGeometry.Surface.Intersection.Local.LocalIntersection](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) |
+| Blow up a point | [ComplexGeometry.Surface.Blowup.AtPoint](ComplexGeometry/Surface/Blowup/AtPoint.lean), [ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdownBetti.lean), [ComplexGeometry.Surface.MinimalModel.CanonicalSquare](ComplexGeometry/Surface/MinimalModel/CanonicalSquare.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -421,4 +422,46 @@ example (n : ℕ) :
   simp
 
 end ContactExample
+```
+
+## Blow up a point
+
+Given `a : X` and a proof `d` that the complex dimension of `X` is two, use [`BlowupAt d a`](ComplexGeometry/Surface/Blowup/AtPoint.lean) for the new surface. Its projection `BlowupAt.blowdown d a` is a [point blowdown](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdown.lean). The fiber over `a` is the image of `BlowupAt.exceptional d a`. Its self-intersection is $-1$. On a compact Hausdorff surface, the second Betti number increases by one and the canonical square decreases by one.
+
+```lean
+example (d : Module.finrank ℂ E = 2) (a : X) :
+    IsPointBlowdown E (BlowupAt.blowdown d a) :=
+  BlowupAt.isPointBlowdown d a
+
+example (d : Module.finrank ℂ E = 2) (a : X) :
+    (BlowupAt.isEmbeddedRationalCurve d a).selfIntersection d = -1 :=
+  BlowupAt.selfIntersection d a
+
+example (d : Module.finrank ℂ E = 2) (a : X) :
+    firstBettiNumber (BlowupAt d a) = firstBettiNumber X :=
+  (BlowupAt.isPointBlowdown d a).bettiNumbers.1
+
+example (d : Module.finrank ℂ E = 2) (a : X) :
+    bettiNumber (BlowupAt d a) 2 = bettiNumber X 2 + 1 :=
+  (BlowupAt.isPointBlowdown d a).bettiNumbers.2
+
+example (d : Module.finrank ℂ E = 2) (a : X) :
+    canonicalSquare (BlowupAt d a) d = canonicalSquare X d - 1 :=
+  (BlowupAt.isPointBlowdown d a).canonicalSquare_eq d
+```
+
+Among these examples, the Betti number and canonical square formulas assume compactness. If you start from a map `p : Y → X` known to be a point blowdown, you can recover the center and identify `Y` with the blow-up of `X` at that point. If you already work with a coordinate system `e`, use [the comparison over the base](MainTheorems.md#blowing-up-a-point) to move a point to the coordinate model while preserving its projection.
+
+```lean
+example {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y]
+    {p : Y → X} (hp : IsPointBlowdown E p) :
+    ∃ (a : X) (φ : Y ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ BlowupAt hp.finrank_eq_two a),
+      ∀ y, BlowupAt.blowdown hp.finrank_eq_two a (φ y) = p y :=
+  (isPointBlowdown_iff_exists_blowupAt p hp.finrank_eq_two).mp hp
+
+example (d : Module.finrank ℂ E = 2) (a : X)
+    (e : E ≃L[ℂ] ℂ × ℂ) (x : BlowupAt d a) :
+    PointBlowup.blowdown e a (BlowupAt.coordinateEquiv d a e x) =
+      BlowupAt.blowdown d a x :=
+  BlowupAt.coordinateEquiv_blowdown d a e x
 ```

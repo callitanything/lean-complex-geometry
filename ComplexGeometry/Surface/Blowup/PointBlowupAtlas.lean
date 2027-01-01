@@ -21,6 +21,7 @@ namespace PointBlowup
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] (e : E ≃L[ℂ] ℂ × ℂ) (a : X)
+section ChartConstruction
 variable [T1Space X]
 
 def patch : X ⊕ Bool → OpenPartialHomeomorph (PointBlowup e a) E
@@ -49,11 +50,18 @@ theorem mem_patch (p : PointBlowup e a) : p ∈ (patch e a (patchIndex e a p)).s
   · rw [patchIndex_away e a h]
     exact ⟨h,mem_chart_source E p.base⟩
 
-instance : ChartedSpace E (PointBlowup e a) where
-  atlas := range (patch e a)
-  chartAt p := patch e a (patchIndex e a p)
-  mem_chart_source := mem_patch e a
-  chart_mem_atlas p := ⟨patchIndex e a p,rfl⟩
+end ChartConstruction
+
+instance : ChartedSpace E (PointBlowup e a) := by
+  let : T1Space X := ChartedSpace.t1Space E X
+  exact {
+    atlas := range (patch e a)
+    chartAt p := patch e a (patchIndex e a p)
+    mem_chart_source := mem_patch e a
+    chart_mem_atlas p := ⟨patchIndex e a p,rfl⟩ }
+
+section ChartProperties
+variable [T1Space X]
 
 theorem chartAt_exceptional (q : RiemannSphere) :
     chartAt E (exceptional e a q) = patch e a (.inr (index q)) :=
@@ -71,6 +79,8 @@ theorem patch_inr_symm (c : Bool) (v : E) :
 
 theorem patch_inr_target {c : Bool} {v : E} :
     v ∈ (patch e a (.inr c)).target ↔ e v ∈ (coord e a c).target := Iff.rfl
+
+end ChartProperties
 
 end PointBlowup
 

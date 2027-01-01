@@ -9850,4 +9850,59 @@ example : h.line = h'.line := rfl
 example : h.canonicalSection = h'.canonicalSection := rfl
 end HypersurfaceModelIndependenceExamples
 
+namespace PointBlowupInterfaceTests
+
+open Function
+open scoped ComplexGeometry.RiemannSphere
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] (d : finrank ℂ E = 2) (a : X)
+example : Surjective (BlowupAt.blowdown d a) := BlowupAt.surjective_blowdown d a
+example : IsProperMap (BlowupAt.blowdown d a) := BlowupAt.isProperMap_blowdown d a
+example : IsPointBlowdown E (BlowupAt.blowdown d a) := BlowupAt.isPointBlowdown d a
+example : range (BlowupAt.exceptional d a) = BlowupAt.blowdown d a ⁻¹' {a} :=
+  BlowupAt.range_exceptional d a
+example [ConnectedSpace X] : ConnectedSpace (BlowupAt d a) := inferInstance
+example [IsManifold 𝓘(ℂ,E) ∞ X] :
+    (BlowupAt.awayDiffeomorph d a).source = BlowupAt.blowdown d a ⁻¹' {a}ᶜ :=
+  BlowupAt.awayDiffeomorph_source d a
+example [IsManifold 𝓘(ℂ,E) ∞ X] :
+    IsEmbeddedRationalCurve E (BlowupAt.exceptional d a) := BlowupAt.isEmbeddedRationalCurve d a
+example [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X] :
+    (BlowupAt.isEmbeddedRationalCurve d a).selfIntersection d = -1 := BlowupAt.selfIntersection d a
+example [T2Space X] [CompactSpace X] [IsManifold 𝓘(ℂ,E) ∞ X] :
+    bettiNumber (BlowupAt d a) 2 = bettiNumber X 2 + 1 :=
+  (BlowupAt.isPointBlowdown d a).bettiNumbers.2
+example [T2Space X] [CompactSpace X] [IsManifold 𝓘(ℂ,E) ∞ X] :
+    canonicalSquare (BlowupAt d a) d = canonicalSquare X d - 1 :=
+  (BlowupAt.isPointBlowdown d a).canonicalSquare_eq d
+variable [IsManifold 𝓘(ℂ,E) ∞ X] (e e' e'' : E ≃L[ℂ] ℂ × ℂ)
+example (p : BlowupAt d a) :
+    PointBlowup.blowdown e a (BlowupAt.coordinateEquiv d a e p) = BlowupAt.blowdown d a p :=
+  BlowupAt.coordinateEquiv_blowdown d a e p
+example : BlowupAt.coordinateEquiv d a e '' range (BlowupAt.exceptional d a) =
+    range (PointBlowup.exceptional e a) := BlowupAt.coordinateEquiv_exceptional d a e
+example : (PointBlowup.coordinateEquiv e e' a).trans (PointBlowup.coordinateEquiv e' e'' a) =
+    PointBlowup.coordinateEquiv e e'' a := by
+  apply PointBlowup.coordinateEquiv_unique
+  intro p
+  change PointBlowup.blowdown e'' a (PointBlowup.coordinateEquiv e' e'' a
+    (PointBlowup.coordinateEquiv e e' a p)) = _
+  rw [PointBlowup.coordinateEquiv_blowdown, PointBlowup.coordinateEquiv_blowdown]
+example : (PointBlowup.coordinateEquiv e e' a).symm = PointBlowup.coordinateEquiv e' e a := by
+  apply PointBlowup.coordinateEquiv_unique
+  intro p
+  have h := PointBlowup.coordinateEquiv_blowdown e e' a ((PointBlowup.coordinateEquiv e e' a).symm p)
+  simpa using h.symm
+
+example {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y] (p : Y → X)
+    (hp : IsPointBlowdown E p) : finrank ℂ E = 2 := hp.finrank_eq_two
+
+example {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y] (p : Y → X)
+    (hp : IsPointBlowdown E p) :
+    ∃ (b : X) (φ : Y ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ BlowupAt d b),
+      ∀ y, BlowupAt.blowdown d b (φ y) = p y :=
+  (isPointBlowdown_iff_exists_blowupAt p d).mp hp
+
+end PointBlowupInterfaceTests
+
 end ComplexGeometry.Tests

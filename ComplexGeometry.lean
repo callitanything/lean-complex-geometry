@@ -2998,6 +2998,7 @@ public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
 public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
 public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
 public import ComplexGeometry.Surface.Blowup.Basic
+public import ComplexGeometry.Surface.Blowup.AtPoint
 public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
 public import ComplexGeometry.Surface.Blowup.PointBlowupCharts
 public import ComplexGeometry.Surface.Blowup.PointBlowupManifold

@@ -27,7 +27,6 @@ variable (D : Contraction e i)
 theorem param_coordinate {y : D.Space} (hy : D.rep y ∈ D.localMap.target) :
     D.param (D.coordinate y) = y := by
   rw [coordinate,D.param_base]
-  change D.project (D.localMap (D.localMap.symm (D.rep y))) = y
   rw [show D.localMap (D.localMap.symm (D.rep y)) = D.rep y from D.localMap.right_inv hy,
     D.project_rep]
 

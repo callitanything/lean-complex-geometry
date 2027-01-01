@@ -7,7 +7,7 @@ public import ComplexGeometry.Surface.Contraction.Exceptional
 # A single point blow-down up to biholomorphism
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -36,19 +36,19 @@ theorem PointBlowup.blowdown_eq_iff (e : E ≃L[ℂ] ℂ × ℂ) (a : Y) (p q : 
     · rfl
     · exact (show p.base = a from hp).trans (show q.base = a from hq).symm
 
-variable [T2Space Y]
-
 /-- A map identified over the target with the projection from an actual
 point blow-up. The point and the linear coordinates are existential. -/
-def IsPointBlowdown (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
+@[expose] def IsPointBlowdown (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     {X Y : Type*} [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y]
-    [ChartedSpace E Y] [T2Space Y] (p : X → Y) : Prop :=
+    [ChartedSpace E Y] (p : X → Y) : Prop :=
   ∃ (e : E ≃L[ℂ] ℂ × ℂ) (a : Y) (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ PointBlowup e a),
     ∀ x, blowdown e a (φ x) = p x
 
 theorem PointBlowup.isPointBlowdown (e : E ≃L[ℂ] ℂ × ℂ) (a : Y) :
     IsPointBlowdown E (blowdown e a) :=
   ⟨e,a,Diffeomorph.refl _ _ _,fun _ ↦ rfl⟩
+
+variable [T2Space Y]
 
 theorem Contraction.isPointBlowdown [T2Space X] [IsManifold 𝓘(ℂ,E) ∞ X]
     {e : E ≃L[ℂ] ℂ × ℂ} {i : RiemannSphere → X} (D : Contraction e i) :
