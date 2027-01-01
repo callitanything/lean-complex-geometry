@@ -73,6 +73,8 @@
     "ComplexGeometry.HermitianMetric.typedDelBar": "definition",
     "ComplexGeometry.HermitianMetric.typedDelBar_typedDelBar": "theorem",
     "ComplexGeometry.HolomorphicDeRham.cotangent": "definition",
+    "ComplexGeometry.HolomorphicDeRham.eulerChar_eq": "theorem",
+    "ComplexGeometry.HolomorphicDeRham.eulerChar_eq_two_structure": "theorem",
     "ComplexGeometry.HolomorphicForm.coefficientSheaf": "definition",
     "ComplexGeometry.HolomorphicForm.moduleSheaf": "definition",
     "ComplexGeometry.HolomorphicFunction": "definition",
@@ -94,6 +96,8 @@
     "ComplexGeometry.IsEllipticFibration.kodaira_fiber_classification": "theorem",
     "ComplexGeometry.IsEllipticSurface": "definition",
     "ComplexGeometry.IsEmbeddedRationalCurve": "inductive",
+    "ComplexGeometry.IsEnriquesSurface": "definition",
+    "ComplexGeometry.IsEnriquesSurface.eulerChar_eq_twelve_iff": "theorem",
     "ComplexGeometry.IsHodgeDecomposition": "inductive",
     "ComplexGeometry.IsHodgeDecomposition.disjointExactCoexact": "field",
     "ComplexGeometry.IsHodgeDecomposition.exactOrthogonalCoexact": "field",
@@ -105,6 +109,7 @@
     "ComplexGeometry.IsInoueSurface.hasExpandingCover": "theorem",
     "ComplexGeometry.IsInoueSurface.isClassVII": "theorem",
     "ComplexGeometry.IsK3Surface": "definition",
+    "ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour_iff": "theorem",
     "ComplexGeometry.IsKodairaSurface": "definition",
     "ComplexGeometry.IsMinimalSurface": "inductive",
     "ComplexGeometry.IsMinimalSurface.recognition_of_algebraicDimension_one": "theorem",
@@ -236,6 +241,7 @@
     "ComplexGeometry.bettiNumber": "definition",
     "ComplexGeometry.bettiNumber_eq_sum_hodgeNumber": "theorem",
     "ComplexGeometry.canonicalLine": "definition",
+    "ComplexGeometry.canonicalOrder": "definition",
     "ComplexGeometry.canonicalPower": "definition",
     "ComplexGeometry.canonicalRing": "definition",
     "ComplexGeometry.canonicalRingPullback": "definition",
@@ -267,6 +273,8 @@
     "ComplexGeometry.ellipticDegree": "definition",
     "ComplexGeometry.ellipticDegree_eq_sum": "theorem",
     "ComplexGeometry.enriques_kodaira_classification": "theorem",
+    "ComplexGeometry.eulerChar_eq_add_two_iff": "theorem",
+    "ComplexGeometry.eulerChar_zero_iff_of_kodaira_zero": "theorem",
     "ComplexGeometry.even_finrank_integralHomology": "theorem",
     "ComplexGeometry.exists_firstChern_of_typeProjection_eq_zero": "theorem",
     "ComplexGeometry.exists_minimalModel": "theorem",
@@ -340,6 +348,9 @@
     "ComplexGeometry.surfaceRealIntersectionForm": "definition",
     "ComplexGeometry.surfaceRealIntersectionForm_eq_integrated": "theorem",
     "ComplexGeometry.tangentSheaf": "definition",
+    "ComplexGeometry.topologicalEulerChar": "definition",
+    "ComplexGeometry.topologicalEulerChar_eq_eulerChar": "theorem",
+    "ComplexGeometry.topologicalEulerChar_eq_sum_bettiNumber": "theorem",
     "ComplexGeometry.typedDelBar_of_closed": "theorem",
     "ComplexGeometry.typedDolbeaultBoundaries": "definition",
     "ComplexGeometry.typedDolbeaultBoundaries_zero": "theorem",
@@ -351,7 +362,9 @@
     "ComplexGeometry.typedDolbeaultCycles": "definition",
     "ComplexGeometry.typedDolbeaultEquiv": "definition",
     "ComplexGeometry.typedDolbeaultEquiv_class": "theorem",
-    "ComplexGeometry.zero_euler_iff": "theorem"
+    "ComplexGeometry.zero_euler_iff": "theorem",
+    "ComplexGeometry.zero_euler_kodaira_bot_iff": "theorem",
+    "ComplexGeometry.zero_euler_kodaira_zero_iff": "theorem"
   },
   "findings": {
     "coordinate": [
@@ -386,8 +399,7 @@
       "ComplexGeometry.IsClassVII.hasPuncturedCover_of_curve",
       "ComplexGeometry.IsEllipticFibration.kodaira_fiber_classification",
       "ComplexGeometry.LineCocycle.exists_elliptic_dual_formula",
-      "ComplexGeometry.regularFiber_surface_invariants",
-      "ComplexGeometry.zero_euler_iff"
+      "ComplexGeometry.regularFiber_surface_invariants"
     ],
     "shortVendorName": [
       "ComplexGeometry.ANNSComparison.FormSheaf.wedgeCycle",

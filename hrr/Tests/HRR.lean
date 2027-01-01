@@ -102,7 +102,7 @@ open scoped RiemannSphere in
 example (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) :
     evenIntegral ℂ RiemannSphere e (tangentChern ℂ RiemannSphere e 1) = 2 := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, ℂ)) RiemannSphere
-  rw [topChernNumber_eq_eulerChar ℂ RiemannSphere e]
+  rw [topChernNumber_eq_eulerChar ℂ RiemannSphere e, topologicalEulerChar_eq_eulerChar]
   have h : TauCeti.eulerChar RiemannSphere = 2 :=
     (eulerChar_onePoint (V := ℂ)).trans (by rw [Complex.finrank_real_complex]; norm_num)
   rw [h]
@@ -135,7 +135,8 @@ example (N : SheafOfModules.{0} (holomorphicStructureSheaf E X)) {r : ℕ}
 example [DiscreteTopology X] [Finite X] (e : E ≃L[ℂ] (Fin 0 → ℂ)) :
     evenIntegral E X e (tangentChern E X e 0) = Nat.card X := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
-  rw [topChernNumber_eq_eulerChar E X e, eulerChar_of_discreteTopology]
+  rw [topChernNumber_eq_eulerChar E X e, topologicalEulerChar_eq_eulerChar,
+    eulerChar_of_discreteTopology]
   norm_num
 
 -- On a surface the theorem behind the Noether formula concerns the same integral and class.
@@ -149,6 +150,33 @@ example (e : E ≃L[ℂ] (Fin 2 → ℂ)) :
   rfl
 
 end TopChernNumber
+
+section TopologicalEulerInterface
+
+open ComplexGeometry Module TauCeti
+open scoped Manifold ContDiff
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+
+-- Noether's formula does not require connectedness.
+example [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] (d : finrank ℂ E = 2) :
+    topologicalEulerChar X = 12 * structureEulerChar E X - canonicalSquare X d :=
+  eq_sub_iff_add_eq.mpr ((add_comm _ _).trans (noether_formula X d))
+
+example (h : IsK3Surface E X) : topologicalEulerChar X = 24 := h.eulerChar_eq_twentyFour
+example (h : IsEnriquesSurface E X) : topologicalEulerChar X = 12 := h.eulerChar_eq_twelve
+example (h : IsK3Surface E X) : bettiNumber X 2 = 22 := h.secondBetti_eq_twentyTwo
+example (h : IsEnriquesSurface E X) : bettiNumber X 2 = 10 := h.secondBetti_eq_ten
+
+-- The finite CW formulation follows by rewriting the characteristic.
+example [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] [FiniteCWType X]
+    (d : finrank ℂ E = 2) :
+    canonicalSquare X d + TauCeti.eulerChar X = 12 * structureEulerChar E X := by
+  rw [← topologicalEulerChar_eq_eulerChar]
+  exact noether_formula X d
+
+end TopologicalEulerInterface
 
 /-!
 # Trust boundary of the compiled library
@@ -811,6 +839,7 @@ end ChernWeil
 #print axioms IndexInterop.evenIntegral_eq_pairing_of_model
 #print axioms IndexInterop.evenIntegral_eq_of_coordinates
 #print axioms IndexInterop.tangentChern_eq_of_coordinates
+#print axioms IndexInterop.topChernNumber_zero
 #print axioms IndexInterop.topChernNumber_eq_eulerChar
 #print axioms IndexInterop.topChernNumber_eq_sum_bettiNumber
 #print axioms IndexInterop.orientationSign_curve

@@ -1,6 +1,11 @@
 {
   "public": {
+    "ComplexGeometry.IsEnriquesSurface.eulerChar_eq_twelve": "theorem",
+    "ComplexGeometry.IsEnriquesSurface.secondBetti_eq_ten": "theorem",
+    "ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour": "theorem",
+    "ComplexGeometry.IsK3Surface.secondBetti_eq_twentyTwo": "theorem",
     "ComplexGeometry.chernCharacterToddNumber": "definition",
+    "ComplexGeometry.eulerChar_of_torsion_of_firstBetti_zero": "theorem",
     "ComplexGeometry.hirzebruchRiemannRoch": "theorem",
     "ComplexGeometry.hirzebruchRiemannRoch_sum": "theorem",
     "ComplexGeometry.noether_formula": "theorem",
@@ -54,7 +59,8 @@
     "IndexInterop.threefold_riemannRoch_sheaf": "theorem",
     "IndexInterop.threefold_riemannRoch_twistedTangent": "theorem",
     "IndexInterop.topChernNumber_eq_eulerChar": "theorem",
-    "IndexInterop.topChernNumber_eq_sum_bettiNumber": "theorem"
+    "IndexInterop.topChernNumber_eq_sum_bettiNumber": "theorem",
+    "IndexInterop.topChernNumber_zero": "theorem"
   },
   "findings": {
     "coordinate": [
@@ -70,16 +76,15 @@
       "IndexInterop.threefold_riemannRoch_sheaf",
       "IndexInterop.threefold_riemannRoch_twistedTangent",
       "IndexInterop.topChernNumber_eq_eulerChar",
-      "IndexInterop.topChernNumber_eq_sum_bettiNumber"
+      "IndexInterop.topChernNumber_eq_sum_bettiNumber",
+      "IndexInterop.topChernNumber_zero"
     ],
     "derivableInstance": [
       "IndexInterop.cocycle_chern"
     ],
     "letBinding": [
-      "ComplexGeometry.noether_formula",
       "IndexInterop.ChernWeil.deRhamSingular_connectionChernForm",
-      "IndexInterop.ChernWeil.period_connectionChernForm",
-      "IndexInterop.topChernNumber_eq_eulerChar"
+      "IndexInterop.ChernWeil.period_connectionChernForm"
     ],
     "shortVendorName": [
       "IndexInterop.ChernWeil.period_weight_form",
@@ -111,6 +116,8 @@
     "ComplexGeometry.ComplexDeRham",
     "ComplexGeometry.HolomorphicModule.HasLocalFrames",
     "ComplexGeometry.IntegralHomology",
+    "ComplexGeometry.IsEnriquesSurface",
+    "ComplexGeometry.IsK3Surface",
     "ComplexGeometry.LineCocycle",
     "ComplexGeometry.LineCocycle.bundleCore",
     "ComplexGeometry.LineCocycle.chernPeriods",
@@ -125,11 +132,13 @@
     "ComplexGeometry.SurfaceAnalysis.Curvature.Weight",
     "ComplexGeometry.SurfaceAnalysis.Curvature.Weight.form",
     "ComplexGeometry.bettiNumber",
+    "ComplexGeometry.canonicalOrder",
     "ComplexGeometry.canonicalSquare",
     "ComplexGeometry.complexClosedForms",
     "ComplexGeometry.complexDeRhamPeriodEquiv",
     "ComplexGeometry.complexExactForms",
     "ComplexGeometry.deRhamPeriodEquiv",
+    "ComplexGeometry.firstBettiNumber",
     "ComplexGeometry.hodgePiece",
     "ComplexGeometry.holomorphicStructureSheaf",
     "ComplexGeometry.integralDeRhamClass",
@@ -137,6 +146,7 @@
     "ComplexGeometry.moduleEulerChar",
     "ComplexGeometry.moduleTensor",
     "ComplexGeometry.structureEulerChar",
-    "ComplexGeometry.tangentSheaf"
+    "ComplexGeometry.tangentSheaf",
+    "ComplexGeometry.topologicalEulerChar"
   ]
 }

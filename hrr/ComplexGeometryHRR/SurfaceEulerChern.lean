@@ -72,6 +72,7 @@ theorem surface_euler_eq_second_chern :
   have dim : Module.finrank ℂ E = 2 := by
     simpa using e.toLinearEquiv.finrank_eq
   have he := HolomorphicDeRham.eulerChar_eq_two_structure (E := E) (X := X) dim
+  rw [topologicalEulerChar_eq_eulerChar] at he
   have heQ := congrArg (Int.cast : ℤ → ℚ) he
   push_cast at heQ
   change (2 : ℕ) • compactManifoldCohomologyIntegral (interleavedOrientation b)

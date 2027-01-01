@@ -37,6 +37,33 @@ The [characteristic number](ComplexGeometryHRR/SheafCharacteristicNumber.lean) u
 - The [complex orientation](ComplexGeometryHRR/HolomorphicOrientation.lean) uses [consecutive real and imaginary parts](ComplexGeometryHRR/InterleavedBasis.lean). In dimension two the [comparison with the core](ComplexGeometryHRR/SurfaceOrientationComparison.lean) identifies the fundamental classes and the integral of two first Chern classes with the surface intersection number. On a compact connected curve, [`integral_line_degree`](ComplexGeometryHRR/CurveConvention.lean) shows that the integral of the first Chern class is the degree. It uses the negative of TauCeti's homological orientation, whose fundamental class is [`curveFundamentalClass`](../ComplexGeometry/Topology/Orientation/Curve/CurveFundamentalClass.lean).
 - On a complex line the Thom class evaluates to $+1$ on the [positive triangle](vendor/AtiyahSinger/Topology/ComplexOrientationClass.lean) with vertices $-1-i,1,i$. For a line cocycle `L`, [`index_chern_euler` and `index_chern_lift`](ComplexGeometryHRR/LineConvention.lean) compare conventions. The index library's first Chern class is `-L.eulerClass` and, under the stated topological hypotheses, `L.firstChernLift`.
 
+### Noether's formula on a surface
+
+For a compact Hausdorff complex surface `X`, let `d` witness that the complex dimension is two. The [topological Euler characteristic](../ComplexGeometry/Topology/Betti/Euler.lean) is the alternating sum of the Betti numbers. [Noether's formula](ComplexGeometryHRR/NoetherFormula.lean) expresses it in terms of the structure sheaf and the self-intersection of the canonical bundle.
+
+~~~lean
+module
+import ComplexGeometryHRR
+
+open ComplexGeometry
+open scoped Manifold ContDiff
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+
+example [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] (d : Module.finrank ℂ E = 2) :
+    topologicalEulerChar X = 12 * structureEulerChar E X - canonicalSquare X d :=
+  eq_sub_iff_add_eq.mpr ((add_comm _ _).trans (noether_formula X d))
+
+example (h : IsK3Surface E X) : topologicalEulerChar X = 24 :=
+  h.eulerChar_eq_twentyFour
+
+example (h : IsEnriquesSurface E X) : topologicalEulerChar X = 12 :=
+  h.eulerChar_eq_twelve
+~~~
+
+The first example allows disconnected surfaces. In the last two examples, `h` supplies the surface conditions, including the dimension. If you already have a `TauCeti.FiniteCWType X` instance, use `rw [topologicalEulerChar_eq_eulerChar]` to recover the formula in terms of `TauCeti.eulerChar X`.
+
 ### Threefolds
 
 On a compact complex threefold [`threefold_riemannRoch_sheaf`](ComplexGeometryHRR/ThreefoldRiemannRoch.lean) expresses the Euler characteristic of a locally free sheaf by Chern numbers. There are separate formulas for the [structure sheaf](ComplexGeometryHRR/ChernNumber.lean), a [line bundle](ComplexGeometryHRR/ThreefoldLine.lean) and the [twisted tangent sheaf](ComplexGeometryHRR/ThreefoldTangent.lean). Supply linear coordinates `e : E ≃L[ℂ] (Fin 3 → ℂ)` on the model space. The [guide](../MainTheorems.md#hirzebruchriemannroch-and-noethers-formula) states the formulas. The integral and the Chern classes in them do not depend on the choice of `e`.
@@ -54,7 +81,7 @@ Products are taken in the ring `SingularEvenCohomology ℚ X`, and `evenIntegral
 
 ### The top Chern number
 
-[`topChernNumber_eq_eulerChar`](ComplexGeometryHRR/TopChernNumber.lean) states $\int_X c_n(T_X)=e(X)$ on a compact complex manifold of any dimension $n$. The index library and TauCeti orient $\mathbb C^n$ in the same way but choose generators of local homology that differ by a sign [`orientationSign`](ComplexGeometryHRR/OrientationSign.lean). In complex dimension $n\geq 1$ it is `orientationSign (2 * n - 1)`. Its [values](ComplexGeometryHRR/OrientationSignValues.lean) are $-1$ for $n=1$ and $1$ for $n=2$. It is not computed for $n\geq 3$. The Euler classes and the fundamental classes both change by it, so it cancels.
+[`topChernNumber_eq_eulerChar`](ComplexGeometryHRR/TopChernNumber.lean) states $\int_X c_n(T_X)=e(X)$ on a compact complex manifold of any dimension $n$. The right side is `topologicalEulerChar X`, as in Noether’s formula. The index library and TauCeti orient $\mathbb C^n$ in the same way but choose generators of local homology that differ by a sign [`orientationSign`](ComplexGeometryHRR/OrientationSign.lean). In complex dimension $n\geq 1$ it is `orientationSign (2 * n - 1)`. Its [values](ComplexGeometryHRR/OrientationSignValues.lean) are $-1$ for $n=1$ and $1$ for $n=2$. It is not computed for $n\geq 3$. The Euler classes and the fundamental classes both change by it, so it cancels.
 
 ~~~lean
 import ComplexGeometryHRR
