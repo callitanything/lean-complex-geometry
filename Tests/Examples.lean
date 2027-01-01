@@ -10131,4 +10131,70 @@ end Index
 
 end HarmonicRepresentativeExamples
 
+namespace BundleDolbeaultExamples
+
+open HolomorphicModule
+
+section Zero
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
+  {r s n : ℕ} (hf : HasLocalFrames N r) (hf' : HasLocalFrames N s)
+  (e : E ≃L[ℂ] (Fin n → ℂ)) (q : ℕ)
+example : Nonempty (BundleMetric E M N hf) := BundleMetric.nonempty E M N hf
+example : FiniteDimensional ℂ (moduleCohomology N q) :=
+  ANNSComparison.finiteDimensional_cohomology E M N hf q
+example (h : Module.finrank ℂ E < q) : Subsingleton (moduleCohomology N q) :=
+  ANNSComparison.subsingleton_cohomology E M N hf h
+example (v : bundleDolbeaultCohomology E M N hf 0 q) :
+    (bundleDolbeaultZeroCoordinatesEquiv E M N hf hf' e q).symm
+      (bundleDolbeaultZeroCoordinatesEquiv E M N hf hf' e q v) = v :=
+  (bundleDolbeaultZeroCoordinatesEquiv E M N hf hf' e q).symm_apply_apply v
+end Zero
+
+section Quotient
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) {r : ℕ}
+  (hf : HasLocalFrames N r) (p q : ℕ)
+example : bundleDolbeaultBoundaries E M N hf p 0 = ⊥ :=
+  bundleDolbeaultBoundaries_zero E M N hf p
+example (v : bundleDolbeaultCycles E M N hf p q) :
+    bundleDolbeaultClass E M N hf p q v = 0 ↔
+      v ∈ bundleDolbeaultBoundaries E M N hf p q :=
+  bundleDolbeaultClass_eq_zero_iff E M N hf p q v
+end Quotient
+
+section General
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] {N : SheafOfModules.{0} (holomorphicStructureSheaf E M)}
+  {r s n : ℕ} (hf : HasLocalFrames N r) (hf' : HasLocalFrames N s)
+  (e : E ≃L[ℂ] (Fin n → ℂ)) (g : HermitianMetric E M) (h : BundleMetric E M N hf)
+  (p q : ℕ)
+example : bundleDolbeaultCoordinatesEquiv E M N hf hf' e 0 q =
+    bundleDolbeaultZeroCoordinatesEquiv E M N hf hf' e q :=
+  bundleDolbeaultCoordinatesEquiv_zero E M N hf hf' e q
+example (v : bundleDolbeaultCycles E M N hf p q) :
+    g.bundleHarmonicDolbeaultEquiv hf h p q
+      ((g.bundleHarmonicDolbeaultEquiv hf h p q).symm (bundleDolbeaultClass E M N hf p q v)) =
+        bundleDolbeaultClass E M N hf p q v :=
+  (g.bundleHarmonicDolbeaultEquiv hf h p q).apply_symm_apply _
+example [MeasurableSpace M] [BorelSpace M] : FiniteDimensional ℂ (g.bundleHarmonicForms hf h p q) :=
+  (g.bundle_decomposition hf h p q).finiteDimensional
+end General
+
+section EmptyFrames
+variable (E M : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] [IsEmpty M]
+  (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) (p q : ℕ)
+example : bundleDolbeaultCohomology E M N (r := 0) (fun x ↦ isEmptyElim x) p q ≃ₗ[ℂ]
+    bundleDolbeaultCohomology E M N (r := 1) (fun x ↦ isEmptyElim x) p q :=
+  (bundleDolbeaultSheafEquiv E M N (r := 0) (fun x ↦ isEmptyElim x) p q).trans
+    (bundleDolbeaultSheafEquiv E M N (r := 1) (fun x ↦ isEmptyElim x) p q).symm
+end EmptyFrames
+
+end BundleDolbeaultExamples
+
 end ComplexGeometry.Tests

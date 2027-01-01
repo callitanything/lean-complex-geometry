@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 import ComplexGeometry.Manifold.Hermitian.BundleCoordinatesInternal
 public import ComplexGeometry.Manifold.Hermitian.Decomposition
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle
+public import ComplexGeometry.Sheaf.Dolbeault.Bundle
 
 /-!
 # The orthogonal decomposition for forms with values in a bundle
@@ -52,11 +52,15 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   (g : HermitianMetric E M)
   [CompactSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M]
-  {N : SheafOfModules.{0} (holomorphicStructureSheaf E M)} {r : ℕ} (hf : HasFrames E M N r)
-  (h : (framedBundle E M (modelCoordinates E) N hf).data.Metric)
+  {N : SheafOfModules.{0} (holomorphicStructureSheaf E M)} {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r)
+  (h : BundleMetric E M N hf)
 
 local notation "𝐞" => modelCoordinates E
 local notation "𝐧" => Module.finrank ℂ E
+
+/-- Harmonic bundle-valued forms for the metrics on the manifold and bundle. -/
+abbrev bundleHarmonicForms (p q : ℕ) : Submodule ℂ (bundleForms E M N hf p q) :=
+  Hodge.harmonic g.toFundamental h p q
 
 
 section Presentation

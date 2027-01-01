@@ -5169,6 +5169,7 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Frame
 public import ComplexGeometry.Manifold.Hermitian.Pointwise
 public import ComplexGeometry.Manifold.Hermitian.OfForm
 public import ComplexGeometry.Manifold.Hermitian.Bundle
+public import ComplexGeometry.Manifold.Hermitian.BundleHarmonicCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Existence
 public import ComplexGeometry.Manifold.Hermitian.Del
 public import ComplexGeometry.Manifold.Hermitian.TotalForm

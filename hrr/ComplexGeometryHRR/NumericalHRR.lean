@@ -48,8 +48,7 @@ theorem hirzebruchRiemannRoch_sum :
     ((∑ q ∈ Finset.range (finrank ℂ E + 1),
       (-1 : ℤ) ^ q * finrank ℂ (moduleCohomology N q) : ℤ) : ℚ) =
         chernCharacterToddNumber N hf := by
-  let e : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
   rw [← hirzebruchRiemannRoch, moduleEulerChar_eq_sum (n := finrank ℂ E + 1)
-    (fun _ hq ↦ ANNSComparison.subsingleton_cohomology E X e N hf hq)]
+    (fun _ hq ↦ ANNSComparison.subsingleton_cohomology E X N hf hq)]
 
 end ComplexGeometry
