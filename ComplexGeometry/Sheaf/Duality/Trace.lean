@@ -12,7 +12,7 @@ the canonical line. The duality pairing is the trace of the product `v ∧ w` of
 forms, contracted by evaluation, with the form in the bundle on the left.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Module TopologicalSpace IsManifold CategoryTheory
 open scoped ContDiff Manifold
@@ -31,7 +31,7 @@ variable {X : Type} [TopologicalSpace X] {A : Atlas X} {n r : ℕ}
 
 /-- A form of type `(n,n)` as a closed form. In dimension `n` its derivative
 has type `(n,n+1)` and vanishes. -/
-def topForm (b : A.Pure n) (f : (Line.trivial A).data.Form ⊤ n n) :
+@[expose] def topForm (b : A.Pure n) (f : (Line.trivial A).data.Form ⊤ n n) :
     closedDolbeaultForms (Line.trivial A).data n n :=
   ⟨f,Hodge.form_excess b (.inr (Nat.lt_succ_self n)) _⟩
 
@@ -42,7 +42,7 @@ variable [T2Space X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
 
 /-- Integration on classes of scalar forms of type `(n,n)`. It is the pairing
 with the constant function one. -/
-def formTrace : Dolbeault.Dol (Line.trivial A).data n n →ₗ[ℂ] ℂ :=
+@[expose] def formTrace : Dolbeault.Dol (Line.trivial A).data n n →ₗ[ℂ] ℂ :=
   (ScalarForm.multiply A).pairingDol g 0 0 n n
     (dolbeaultClass ⟨ScalarForm.unitForm A ⊤,ScalarForm.dbar_unitForm ⊤⟩)
 
@@ -65,6 +65,33 @@ theorem pairingDol_eq_formTrace (h : q + l = n) (v : closedDolbeaultForms B.data
 
 end Forms
 
+/-- The integral trace of a Dolbeault class of top-degree scalar forms on a compact Hausdorff
+space. A pure atlas and its metric are supplied. The Borel structure is used internally. The space
+lies in `Type` because the atlas construction uses that universe. -/
+@[expose] def dolbeaultTrace {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+    {A : Atlas X} {n : ℕ} {b : A.Pure n} (g : Fundamental.Metric b) :
+    Dolbeault.Dol (Line.trivial A).data n n →ₗ[ℂ] ℂ :=
+  let := borel X
+  let : BorelSpace X := ⟨rfl⟩
+  formTrace g
+
+/-- On a compact Hausdorff space with any Borel measurable structure, the integral trace
+agrees with `formTrace`. -/
+theorem dolbeaultTrace_eq_formTrace {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+    [MeasurableSpace X] [BorelSpace X] {A : Atlas X} {n : ℕ} {b : A.Pure n}
+    (g : Fundamental.Metric b) : dolbeaultTrace g = formTrace g := by
+  have h : ‹MeasurableSpace X› = borel X := BorelSpace.measurable_eq
+  cases h
+  rfl
+
+/-- On a compact Hausdorff space, the integral trace does not depend on the metric. -/
+theorem dolbeaultTrace_independent {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+    {A : Atlas X} {n : ℕ} {b : A.Pure n} (g G : Fundamental.Metric b) :
+    dolbeaultTrace g = dolbeaultTrace G := by
+  let := borel X
+  let : BorelSpace X := ⟨rfl⟩
+  exact formTrace_independent g G
+
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 variable (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 variable [T2Space M] [CompactSpace M] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
@@ -74,23 +101,22 @@ forms of type `(n,n)` for the complex orientation. No power of `2πi` enters. It
 is defined with the coordinates `e`. A change of `e` should multiply it by a
 determinant. This is proved only on compact connected curves, where
 `canonicalTrace_eq_serreTrace` gives `-2πi e(1)` times the residue trace. -/
-def canonicalTrace : (canonicalLine E M).cohomology n →ₗ[ℂ] ℂ :=
+@[expose] def canonicalTrace : (canonicalLine E M).cohomology n →ₗ[ℂ] ℂ :=
   let := borel M
   let : BorelSpace M := ⟨rfl⟩
   (formTrace (Tangent.Hermitian.choose (ANNSComparison.pure E M e))).comp
     (canonicalDolbeaultEquiv E M e n).symm.toLinearMap
 
-/-- The trace on classes of forms may be computed with any metric. -/
+/-- On a compact Hausdorff complex manifold, the trace on classes of forms may be computed with
+any metric in the fixed linear coordinates `e`. -/
 theorem canonicalTrace_dolbeault (g : Fundamental.Metric (ANNSComparison.pure E M e))
     (w : Dolbeault.Dol (Line.trivial (coordinateAtlas E M e)).data n n) :
-    let := borel M
-    let : BorelSpace M := ⟨rfl⟩
     canonicalTrace E M e (canonicalDolbeaultEquiv E M e n w) =
-      formTrace (A := coordinateAtlas E M e) g w := by
+      dolbeaultTrace g w := by
   let := borel M
   let : BorelSpace M := ⟨rfl⟩
   change formTrace (A := coordinateAtlas E M e) _ ((canonicalDolbeaultEquiv E M e n).symm
-    (canonicalDolbeaultEquiv E M e n w)) = _
+    (canonicalDolbeaultEquiv E M e n w)) = formTrace g w
   rw [LinearEquiv.symm_apply_apply,
     formTrace_independent (Tangent.Hermitian.choose (ANNSComparison.pure E M e)) g]
 

@@ -19,7 +19,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
 ```
 
-For a smaller import, use the module corresponding to the example you need. For just the line bundle example import the last two modules together and write `open scoped Manifold ContDiff` without the extra scope for complex differential forms.
+For a smaller import, use the module corresponding to the example you need. For the Mathlib line bundle example, import the last two modules together and write `open scoped Manifold ContDiff` without the extra scope for complex differential forms.
 
 | Topic | Module |
 |---|---|
@@ -27,6 +27,8 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Hodge pieces and Hodge numbers | [ComplexGeometry.Manifold.Hermitian.Hodge](ComplexGeometry/Manifold/Hermitian/Hodge.lean) |
 | Integral classes of type $(1,1)$ | [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) |
 | Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
+| Hodge index theorem | [ComplexGeometry.Surface.Intersection.HodgeIndex.Index](ComplexGeometry/Surface/Intersection/HodgeIndex/Index.lean) |
+| Forms with bundle coefficients | [ComplexGeometry.Manifold.Hermitian.Bundle](ComplexGeometry/Manifold/Hermitian/Bundle.lean) |
 | A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
 
@@ -146,6 +148,33 @@ example {g : HermitianMetric E X} (hg : g.IsKahler)
   rw [hr] at h
   exact h
 ```
+
+## Hodge index theorem
+
+On a compact connected Hausdorff Kähler surface, the intersection form on the real classes of type $(1,1)$ has one positive direction. To read off the positive index, supply a proof that a Kähler metric exists and take the first part of `hodge_index`.
+
+```lean
+example [ConnectedSpace X] (hE : Module.finrank ℂ E = 2)
+    (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
+    sigPos (oneOneIntersectionForm X hE).toQuadraticMap = 1 :=
+  (hodge_index hE hK).1
+```
+
+## Forms with bundle coefficients
+
+Given local frames `hf` of a locally free sheaf, `framedBundle` constructs its bundle. Supply a Hermitian metric `g` on the manifold and a metric `h` on this bundle. The harmonic subspace depends on the metrics. Use the Borel measurable space on `X` and select `.finiteDimensional` from the decomposition to prove finiteness.
+
+```lean
+open ComplexGeometry.ANNSComparison ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation in
+example [MeasurableSpace X] [BorelSpace X] {r : ℕ}
+    {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)} (hf : HasFrames E X N r)
+    (g : HermitianMetric E X)
+    (h : (framedBundle E X (modelCoordinates E) N hf).data.Metric) (p q : ℕ) :
+    FiniteDimensional ℂ (Hodge.harmonic g.toFundamental h p q) :=
+  (g.bundle_decomposition hf h p q).finiteDimensional
+```
+
+Use `.isCompl` to split a form into a harmonic part and a sum of exact and coexact forms. The property `.disjointExactCoexact` makes the latter splitting unique. All [six properties](MainTheorems.md#hermitian-metrics-and-the-decomposition-of-forms) are available by name.
 
 ## From a Mathlib line bundle to its cohomology
 

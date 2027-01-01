@@ -12,7 +12,7 @@ where `v` has values in the bundle and `w` in the dual bundle. The isomorphism
 `serreDualityEquiv` integrates `w ∧ v`. The two differ by `(-1)^q`.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Module TopologicalSpace IsManifold CategoryTheory
 open scoped ContDiff Manifold
@@ -45,6 +45,30 @@ abbrev dolbeaultClass {V : X → Type} [∀ x, AddCommGroup (V x)] [∀ x, Modul
 
 end Forms
 
+/-- The integral of the evaluation pairing of closed bundle-valued forms on a sigma-compact space.
+The pure atlas and supplied metric determine the integral. The bundle-valued form is on the left.
+The Borel structure is used internally. The integral takes the `(n,n)` component and is zero
+when `q + l ≠ n`. The Bochner integral is zero when the integrand is not integrable. The space lies
+in `Type` because the atlas construction uses that universe. -/
+@[expose] def serreFormIntegral {X : Type} [TopologicalSpace X] [SigmaCompactSpace X]
+    {A : Atlas X} {n r q l : ℕ} {b : A.Pure n} {B : HolBundle.Object A r}
+    (g : Fundamental.Metric b) (v : closedDolbeaultForms B.data 0 q)
+    (w : closedDolbeaultForms (Dual.bundle B.data).data n l) : ℂ :=
+  let := borel X
+  let : BorelSpace X := ⟨rfl⟩
+  (Partners.evaluation B.data).flip.integrate g v.val w.val
+
+/-- On a compact Hausdorff space, the integral of the evaluation pairing does not depend on the
+metric. -/
+theorem serreFormIntegral_independent {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+    {A : Atlas X} {n r q l : ℕ} {b : A.Pure n} {B : HolBundle.Object A r}
+    (g G : Fundamental.Metric b) (v : closedDolbeaultForms B.data 0 q)
+    (w : closedDolbeaultForms (Dual.bundle B.data).data n l) :
+    serreFormIntegral g v w = serreFormIntegral G v w := by
+  let := borel X
+  let : BorelSpace X := ⟨rfl⟩
+  exact (Partners.evaluation B.data).flip.integrate_independent g G v.val w.val
+
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 variable (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 variable [T2Space M] [CompactSpace M] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
@@ -54,7 +78,7 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) {r : ℕ} (hf 
 factor `(-1)^q` exchanges the two forms in the integral that defines
 `serreDualityEquiv`. The pairing is defined with the coordinates `e`. Its
 dependence on them is not proved here. -/
-def serrePairing {q l : ℕ} (h : q + l = n) : moduleCohomology N q →ₗ[ℂ]
+@[expose] def serrePairing {q l : ℕ} (h : q + l = n) : moduleCohomology N q →ₗ[ℂ]
     moduleCohomology (dualCoefficients E M N) l →ₗ[ℂ] ℂ :=
   (-1 : ℂ) ^ q • (serreDualityEquiv E M e N hf h).toLinearMap
 
@@ -64,7 +88,7 @@ theorem serrePairing_apply {q l : ℕ} (h : q + l = n) (x : moduleCohomology N q
 
 /-- Holomorphic forms of type `(n,0)` with values in the dual bundle are sections
 of `K ⊗ N^∨`. -/
-def dualFormCoefficients : FormCoefficients E M e (Dual.bundle (framedBundle E M e N hf).data)
+@[expose] def dualFormCoefficients : FormCoefficients E M e (Dual.bundle (framedBundle E M e N hf).data)
     (dualCoefficients E M N) n :=
   (twistBundleIso E M e N).symm ≪≫
     Serre.twistSheaf (ANNSComparison.pure E M e) (framedBundleIso E M e N hf)
@@ -72,7 +96,7 @@ def dualFormCoefficients : FormCoefficients E M e (Dual.bundle (framedBundle E M
 /-- Classes of forms of type `(n,l)` with values in the dual of the bundle recovered
 from `N`. The comparison with `bundleDolbeaultEquiv` for `moduleDual N`, which uses
 the bundle recovered from the dual frames, is not proved here. -/
-def dualDolbeaultEquiv (l : ℕ) :
+@[expose] def dualDolbeaultEquiv (l : ℕ) :
     Dolbeault.Dol (Dual.bundle (framedBundle E M e N hf).data).data n l ≃ₗ[ℂ]
       moduleCohomology (dualCoefficients E M N) l :=
   formDolbeaultEquiv E M e (dualFormCoefficients E M e N hf) l
@@ -154,18 +178,18 @@ theorem serrePairing_dolbeault (g : Fundamental.Metric (ANNSComparison.pure E M 
     g v w).symm
   exact congrArg₂ (· * ·) hs.symm (serreDualityEquiv_dolbeault E M e N hf g h v w)
 
-/-- The value on representatives is the integral of `v ∧ w`, with the form in the
-bundle on the left. -/
+/-- On a compact Hausdorff complex manifold, the value on representatives is the integral of
+`v ∧ w`, with the form in the bundle on the left. Local frames are supplied and `q + l = n`. -/
 theorem serrePairing_integral (g : Fundamental.Metric (ANNSComparison.pure E M e)) {q l : ℕ}
     (h : q + l = n)
     (v : closedDolbeaultForms (framedBundle E M e N hf).data 0 q)
     (w : closedDolbeaultForms (Dual.bundle (framedBundle E M e N hf).data).data n l) :
-    let := borel M
-    let : BorelSpace M := ⟨rfl⟩
     serrePairing E M e N hf h (dolbeaultEquiv E M e N hf q (dolbeaultClass v))
       (dualDolbeaultEquiv E M e N hf l (dolbeaultClass w)) =
-      (Partners.evaluation (framedBundle E M e N hf).data).flip.integrate g v.val w.val :=
-  serrePairing_dolbeault E M e N hf g h _ _
+      serreFormIntegral g v w := by
+  let := borel M
+  let : BorelSpace M := ⟨rfl⟩
+  exact serrePairing_dolbeault E M e N hf g h _ _
 
 include hf in
 theorem finiteDimensional_dualCoefficients (l : ℕ) :

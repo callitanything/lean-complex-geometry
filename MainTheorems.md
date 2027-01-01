@@ -311,7 +311,9 @@ $$
 A^{p,q}(X)=\mathcal H^{p,q}\oplus\bar\partial A^{p,q-1}(X)\oplus\bar\partial^*A^{p,q+1}(X)
 $$
 
-with $\mathcal H^{p,q}$ finite-dimensional. For $q=0$ the second summand is zero. [Harmonic forms](ComplexGeometry/Manifold/Hermitian/InnerProduct.lean) are those with $\bar\partial\varphi=0$ and $\bar\partial^*\varphi=0$. For $q=0$ the second condition is absent. The metric need not be Kähler. The statement for scalar forms does not ask for linear coordinates on the model space. Its definitions use one [fixed choice](ComplexGeometry/Manifold/Hermitian/ModelCoordinates.lean), which does not appear in the formula above for the pointwise inner product. [`bundle_decomposition`](ComplexGeometry/Manifold/Hermitian/Bundle.lean) is the same statement for forms with values in the bundle of a locally free sheaf of fixed finite rank. The bundle is built with these fixed coordinates and carries a chosen metric.
+with $\mathcal H^{p,q}$ finite-dimensional. For $q=0$ the second summand is zero. [Harmonic forms](ComplexGeometry/Manifold/Hermitian/InnerProduct.lean) are those with $\bar\partial\varphi=0$ and $\bar\partial^*\varphi=0$. For $q=0$ the second condition is absent. The metric need not be Kähler. The statement for scalar forms does not ask for linear coordinates on the model space. Its definitions use one [fixed choice](ComplexGeometry/Manifold/Hermitian/ModelCoordinates.lean), which does not appear in the formula above for the pointwise inner product.
+
+For bundle-valued forms, [`presentation_decomposition`](ComplexGeometry/Manifold/Hermitian/Bundle.lean) uses the Borel measurable space on $X$, a Hermitian metric on $X$, and a metric on a bundle presented in the fixed coordinates. For a locally free sheaf of fixed finite rank, `bundle_decomposition` applies this result to the bundle recovered from local frames. Both return a proof `d` of `BundleHodgeDecomposition`, the instance of `IsHodgeDecomposition` for the bundle and its $L^2$ orthogonality relation. Use `d.finiteDimensional` for finiteness, `d.isCompl` for the harmonic complement of the sum of the two images, and `d.disjointExactCoexact` for their trivial intersection. The three orthogonality statements are `d.harmonicOrthogonalExact`, `d.harmonicOrthogonalCoexact`, and `d.exactOrthogonalCoexact`. See the [example](FirstSteps.md#forms-with-bundle-coefficients).
 
 ### Kähler identities
 
@@ -348,6 +350,8 @@ b_k(X)=\sum_{p+q=k}h^{p,q},\qquad h^{p,q}=h^{q,p}.
 $$
 
 Hence the odd Betti numbers are even by `even_finrank_integralHomology`, and $b_1(X)=2\dim H^1(X,\mathcal O_X)$ by `firstBettiNumber_eq_twice_irregularity`.
+
+For any compact Hausdorff smooth complex curve $C$ modeled on $\mathbb C$, [`firstBettiNumber_eq_two_mul_curveGenus`](ComplexGeometry/Curve/Topology/CurveBetti.lean) gives $b_1(C)=2g$ with $g=\dim_{\mathbb C} H^1(C,\mathcal O_C)$ (`curveGenus_eq_finrank_holomorphicCohomology`). The formula allows disconnected curves. The criterion that a curve of genus zero is the Riemann sphere requires connectedness.
 
 For the classical statements, see Daniel Huybrechts, [*Complex Geometry: An Introduction*](https://link.springer.com/book/10.1007/b137952) (2005), Definition 2.6.20 and Corollary 2.6.21 on p. 109 for Dolbeault cohomology, and Corollary 3.2.12 on p. 129 for the Hodge decomposition and conjugation. The book states the Dolbeault comparison without compactness. The comparison here assumes compactness. For Hodge numbers and their symmetry, see Definition 2.2.23 on p. 73 and the Hodge diamond on p. 138.
 
@@ -395,7 +399,7 @@ $$
 (1,\,h^{1,1}-1).
 $$
 
-In particular it is nondegenerate there. If $b\in H^{1,1}(X,\mathbb R)$ has $b^2>0$, then $a^2<0$ for every nonzero $a\in H^{1,1}(X,\mathbb R)$ with $a\cdot b=0$, by `intersectionForm_neg_of_orthogonal` in the same file.
+In particular the form is nondegenerate on this subspace. Both `hodge_index` and the following negativity statement take a proof of existence of a Kähler metric. If $b\in H^{1,1}(X,\mathbb R)$ has $b^2>0$, then $a^2<0$ for every nonzero $a\in H^{1,1}(X,\mathbb R)$ with $a\cdot b=0$, by `intersectionForm_neg_of_orthogonal` in the same file.
 
 The intersection form is the topological one, the cup product evaluated on the fundamental class of the complex orientation, by [`deRhamIntersectionForm_eq_surfaceRealIntersectionForm`](ComplexGeometry/Surface/Intersection/Pairing/DeRham.lean). On every compact connected Hausdorff complex surface, with or without a Kähler metric, it is given on closed real two-forms by
 
@@ -485,9 +489,9 @@ $$
 
 See [`SerreDuality.serreDualityEquiv`](ComplexGeometry/Sheaf/Duality/Bundle.lean). It uses a choice of linear coordinates on the model space. The equality of dimensions `finrank_serreDuality` in the same file does not mention this choice.
 
-The corresponding pairing [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is perfect in both variables. Let $E$ be the holomorphic vector bundle [constructed from the local frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) of $\mathcal F$. If closed forms $v$ of type $(0,q)$ with values in $E$ and $w$ of type $(n,\ell)$ with values in $E^\vee$ represent the two classes, then `serrePairing_integral` gives its value as $\int_X v\wedge w$, where the values are paired by evaluation. The isomorphism above integrates $w\wedge v$, so the pairing is $(-1)^q$ times it.
+The corresponding pairing [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is perfect in both variables. Let $E$ be the holomorphic vector bundle [constructed from the local frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) of $\mathcal F$. If closed forms $v$ of type $(0,q)$ with values in $E$ and $w$ of type $(n,\ell)$ with values in $E^\vee$ represent the two classes, then `serrePairing_integral` gives its value as $\int_X v\wedge w$, where the values are paired by evaluation. The isomorphism above integrates $w\wedge v$, so the pairing is $(-1)^q$ times it. The integral in the pairing is `SerreDuality.serreFormIntegral g v w`. One may use any Hermitian metric `g` on the chosen atlas by `serreFormIntegral_independent`.
 
-Integration of forms of type $(n,n)$ also defines a linear map [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) from $H^n(X,K_X)$ to $\mathbb C$. Its values do not depend on the Hermitian metric used to compute them (`canonicalTrace_dolbeault`). The map is defined with the chosen linear coordinates. For $v$ and $w$ as above, `serrePairing_eq_trace` shows that the pairing is the trace of the class of $v\wedge w$, contracted by evaluation.
+Integration of forms of type $(n,n)$ also defines a linear map [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) from $H^n(X,K_X)$ to $\mathbb C$. On a Dolbeault class `u`, the formula `canonicalTrace_dolbeault` computes the trace as `SerreDuality.dolbeaultTrace g u`. The map `dolbeaultTrace g` is independent of the metric by `dolbeaultTrace_independent`. Both integrals use the Borel measurable space internally. If the measurable space on $X$ is already specified and Borel, `dolbeaultTrace_eq_formTrace` identifies the trace with `formTrace g` for that structure. The comparison with sheaf cohomology uses the chosen linear coordinates. For $v$ and $w$ as above, `serrePairing_eq_trace` shows that the pairing is the trace of the class of $v\wedge w$, contracted by evaluation.
 
 The pairing is also a cup product. By [`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean) it is the composite, without a sign, of the cup product
 

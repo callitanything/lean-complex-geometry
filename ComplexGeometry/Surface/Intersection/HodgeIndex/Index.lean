@@ -6,11 +6,11 @@ public import ComplexGeometry.Algebra.QuadraticForm.Signature
 /-!
 # The Hodge index theorem
 
-On a compact connected Kähler surface the intersection form on the real classes of type `(1, 1)` is
+On a compact Hausdorff connected Kähler surface the intersection form on the real classes of type `(1, 1)` is
 nondegenerate of signature `(1, h^{1,1} - 1)`.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -24,14 +24,15 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 
 variable (X) in
 /-- The intersection form on the real classes of type `(1, 1)`. -/
-def oneOneIntersectionForm : LinearMap.BilinForm ℝ (realHodgePiece E X 2 1) :=
+@[expose] def oneOneIntersectionForm : LinearMap.BilinForm ℝ (realHodgePiece E X 2 1) :=
   (deRhamIntersectionForm X hE).domRestrict₁₂ _ _
 
-/-- **The Hodge index theorem.** The intersection form of a compact connected Kähler surface on the
-real classes of type `(1, 1)` has signature `(1, h^{1,1} - 1)`. -/
-theorem hodge_index [ConnectedSpace X] {g : HermitianMetric E X} (hg : g.IsKahler) :
+/-- **The Hodge index theorem.** The intersection form of a compact connected Hausdorff Kähler
+surface on the real classes of type `(1, 1)` has signature `(1, h^{1,1} - 1)`. -/
+theorem hodge_index [ConnectedSpace X] (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
     sigPos (oneOneIntersectionForm X hE).toQuadraticMap = 1 ∧
       sigNeg (oneOneIntersectionForm X hE).toQuadraticMap + 1 = hodgeNumber E X 1 1 := by
+  obtain ⟨g, hg⟩ := hK
   have := finite_realHodgePiece (E := E) (M := X) 2 1
   rw [← finrank_realHodgePiece ⟨g, hg⟩ (show 1 + 1 = 2 from rfl)]
   refine signature_of_neg_on_orthogonal (oneOneIntersectionForm X hE)
@@ -39,14 +40,16 @@ theorem hodge_index [ConnectedSpace X] {g : HermitianMetric E X} (hg : g.IsKahle
     (intersectionForm_realClass_pos hE hg) fun a ho hne ↦ ?_
   exact intersectionForm_neg hE hg a.property ho fun h ↦ hne (Subtype.ext h)
 
-/-- The index theorem for an arbitrary class of positive square on a compact connected Kähler
-surface. If a real class `b` of type `(1, 1)` has positive square, then the intersection form is
-negative on the nonzero real classes of type `(1, 1)` orthogonal to `b`. -/
-theorem intersectionForm_neg_of_orthogonal [ConnectedSpace X] {g : HermitianMetric E X}
-    (hg : g.IsKahler) {a b : deRhamCohomology 𝓘(ℝ, E) X 2} (ha : a ∈ realHodgePiece E X 2 1)
-    (hb : b ∈ realHodgePiece E X 2 1) (hb₀ : 0 < deRhamIntersectionForm X hE b b)
+/-- The index theorem for an arbitrary class of positive square on a compact connected
+Hausdorff Kähler surface. If a real class `b` of type `(1, 1)` has positive square, the intersection
+form is negative on the nonzero real classes of type `(1, 1)` orthogonal to `b`. -/
+theorem intersectionForm_neg_of_orthogonal [ConnectedSpace X]
+    (hK : ∃ g : HermitianMetric E X, g.IsKahler) {a b : deRhamCohomology 𝓘(ℝ, E) X 2}
+    (ha : a ∈ realHodgePiece E X 2 1) (hb : b ∈ realHodgePiece E X 2 1)
+    (hb₀ : 0 < deRhamIntersectionForm X hE b b)
     (ho : deRhamIntersectionForm X hE a b = 0) (hne : a ≠ 0) :
     deRhamIntersectionForm X hE a a < 0 := by
+  obtain ⟨g, hg⟩ := hK
   let Q := deRhamIntersectionForm X hE
   let s := Q b hg.realClass
   let t := Q a hg.realClass
