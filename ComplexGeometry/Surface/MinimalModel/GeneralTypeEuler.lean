@@ -36,6 +36,7 @@ theorem MinimalModel.steps_le_eulerChar_of_generalType
   have hn := M.minimal.eulerChar_nonneg_of_small_irregularity
     (M.isSurfaceOfGeneralType_iff.mpr h) hq
   have he := M.eulerChar_eq
+  rw [topologicalEulerChar_eq_eulerChar X, topologicalEulerChar_eq_eulerChar M.Space] at he
   omega
 
 theorem IsSurfaceOfGeneralType.small_irregularity_euler_alternative

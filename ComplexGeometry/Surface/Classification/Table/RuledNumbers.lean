@@ -39,7 +39,8 @@ theorem numbers_of_ruled_model {g : ℕ} (h : IsRuledSurface E M.Space g) :
     norm_num
   · rw [M.canonicalSquare_eq] at hk
     omega
-  · rw [M.eulerChar_eq,he]
+  · rw [← topologicalEulerChar_eq_eulerChar X, M.eulerChar_eq,
+      topologicalEulerChar_eq_eulerChar M.Space,he]
 
 theorem numbers_of_ruled_class (h : M.HasClass .ruled) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X

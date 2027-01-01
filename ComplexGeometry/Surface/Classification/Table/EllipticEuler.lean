@@ -68,7 +68,8 @@ theorem eulerChar_of_elliptic_model (h : IsEllipticSurface E M.Space) :
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
   obtain ⟨B,_,_,_,_,_,_,_,p,f⟩ := h.2
   obtain ⟨hle,he⟩ := f.eulerChar_nonneg_and_eq_zero_iff (M.minimal.isRelativelyMinimal p)
-  rw [M.eulerChar_eq, M.structureEulerChar_eq]
+  rw [← topologicalEulerChar_eq_eulerChar X, M.eulerChar_eq,
+    topologicalEulerChar_eq_eulerChar M.Space, M.structureEulerChar_eq]
   omega
 
 theorem eulerChar_of_properlyElliptic_class (h : M.HasClass .properlyElliptic) :

@@ -40,7 +40,8 @@ theorem surfaceMultiplier_eq_one : surfaceMultiplier = 1 := by
   obtain ⟨hb1,hb2⟩ := PointBlowup.bettiNumbers e a
   have htop : bettiNumber ProjectivePlane 2 ≠ ⊤ := bettiNumber_ne_top_of_finiteCW _ _
   have he : eulerChar Y = eulerChar ProjectivePlane + 1 := by
-    rw [surface_eulerChar (M := Y) d, surface_eulerChar (M := ProjectivePlane) d, hb1, hb2,
+    rw [← topologicalEulerChar_eq_eulerChar Y, ← topologicalEulerChar_eq_eulerChar ProjectivePlane,
+      surface_eulerChar (M := Y) d, surface_eulerChar (M := ProjectivePlane) d, hb1, hb2,
       ENat.toNat_add htop (by simp : (1 : ℕ∞) ≠ ⊤), ENat.toNat_one]
     push_cast
     omega

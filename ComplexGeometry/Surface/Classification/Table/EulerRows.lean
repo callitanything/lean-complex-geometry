@@ -43,6 +43,7 @@ theorem eulerChar_eq_steps_of_bundle_classes
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
   change eulerChar X = M.steps
-  rw [M.eulerChar_eq,M.eulerChar_zero_of_bundle_classes h,zero_add]
+  rw [← topologicalEulerChar_eq_eulerChar X, M.eulerChar_eq,
+    topologicalEulerChar_eq_eulerChar M.Space, M.eulerChar_zero_of_bundle_classes h,zero_add]
 
 end ComplexGeometry.MinimalModel

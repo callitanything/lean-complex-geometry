@@ -48,7 +48,7 @@ theorem IsMinimalSurface.small_irregularity_of_eulerChar_nonpos
   have h₁ : firstBettiNumber X = 2 := le_antisymm (by simpa [hq'] using hu) hb
   refine ⟨hq',h₁,?_⟩
   change eulerChar X ≤ 0 at he
-  rw [surface_eulerChar hm.dimension,h₁] at he
+  rw [← topologicalEulerChar_eq_eulerChar X, surface_eulerChar hm.dimension,h₁] at he
   norm_num at he
   have hc : ((bettiNumber X 2).toNat : ℕ∞) ≤ ((2 : ℕ) : ℕ∞) := Nat.cast_le.mpr he
   simpa [ENat.natCast_toNat (bettiNumber_ne_top_of_finiteCW X 2)] using hc

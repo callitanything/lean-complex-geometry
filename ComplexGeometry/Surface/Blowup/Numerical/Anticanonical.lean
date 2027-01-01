@@ -38,7 +38,8 @@ theorem exists_orthogonal_anticanonical_pair
   refine ⟨A,B,hAB,?_⟩
   dsimp only [K] at he
   rw [hK] at he
-  unfold canonicalSquare structureEulerChar at *
+  rw [canonicalSquare_eq_intersectionNumber]
+  unfold structureEulerChar at *
   omega
 
 end ComplexGeometry.PointBlowup

@@ -58,7 +58,7 @@ theorem canonicalSquare_of_sphere
   simp only [intersectionNumber_tensor_left,intersectionNumber_tensor_right,
     intersectionNumber_power_left,intersectionNumber_power_right,
     intersectionNumber_comm d A (canonicalLine E X)] at he
-  unfold canonicalSquare
+  rw [canonicalSquare_eq_intersectionNumber]
   omega
 
 end ComplexGeometry.IsHolomorphicFiberBundle

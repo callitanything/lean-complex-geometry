@@ -36,6 +36,7 @@ theorem IsSurfaceOfGeneralType.model_of_eulerChar_nonpos (h : IsSurfaceOfGeneral
   obtain ⟨M⟩ := nonempty_minimalModel (X := X) h.1.dimension
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
   have hχ := M.eulerChar_eq
+  rw [topologicalEulerChar_eq_eulerChar X, topologicalEulerChar_eq_eulerChar M.Space] at hχ
   rw [M.finrank_holomorphicCohomology_eq 1] at hq
   exact .inr ⟨M,M.isSurfaceOfGeneralType_iff.mpr h,hq,by omega⟩
 

@@ -10115,8 +10115,10 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 
 example (h : IsClassVII E X) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    eulerChar X = 0 ↔ bettiNumber X 2 = 0 :=
-  h.eulerChar_eq_zero_iff
+    eulerChar X = 0 ↔ bettiNumber X 2 = 0 := by
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  rw [← topologicalEulerChar_eq_eulerChar X]
+  exact h.eulerChar_eq_zero_iff
 
 example (hb : firstBettiNumber X = 0) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
@@ -10127,8 +10129,11 @@ example :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
     canonicalSquare X M.finrank + eulerChar X =
-      canonicalSquare M.Space M.finrank + eulerChar M.Space :=
-  M.canonicalSquare_add_eulerChar
+      canonicalSquare M.Space M.finrank + eulerChar M.Space := by
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
+  rw [← topologicalEulerChar_eq_eulerChar X, ← topologicalEulerChar_eq_eulerChar M.Space]
+  exact M.canonicalSquare_add_eulerChar
 
 example (ho : Odd (firstBettiNumber X).toNat) {ι : Type*} (L : LineCocycle E X ι)
     (hp : 0 < L.intersectionNumber M.finrank L →
@@ -10826,20 +10831,46 @@ example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) {ι : Type*} (L : LineCoc
       (L.pullback φ.contMDiff).holomorphicEulerChar = L.holomorphicEulerChar :=
   ⟨L.orderOf_pullback_diffeomorph φ, L.holomorphicEulerChar_pullback_diffeomorph φ⟩
 
+example (hφ : Nonempty (X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y)) :
+    canonicalSquare X hE + topologicalEulerChar X = 12 * structureEulerChar E X ↔
+      canonicalSquare Y hF + topologicalEulerChar Y = 12 * structureEulerChar F Y :=
+  noether_eq_iff_of_diffeomorph hE hF hφ
+
 example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,F)) Y
     canonicalSquare X hE + eulerChar X = 12 * structureEulerChar E X ↔
       canonicalSquare Y hF + eulerChar Y = 12 * structureEulerChar F Y :=
-  noether_eq_iff_of_diffeomorph hE hF φ
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,F)) Y
+    rw [← topologicalEulerChar_eq_eulerChar X, ← topologicalEulerChar_eq_eulerChar Y]
+    exact noether_eq_iff_of_diffeomorph hE hF ⟨φ⟩
 
 example (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p) (hc : ∀ y, Nat.card {x : X // p x = y} = 2) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,F)) Y
     eulerChar X = 2 * eulerChar Y := by
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,F)) Y
+  rw [← topologicalEulerChar_eq_eulerChar X, ← topologicalEulerChar_eq_eulerChar Y]
   simpa using eulerChar_of_localDiffeomorph hp (by decide : 0 < 2) hc
 
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
+example (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
+    {n : ℕ} (hn : 0 < n) (hc : ∀ y, Nat.card {x : X // p x = y} = n) :
+    topologicalEulerChar X = n * topologicalEulerChar Y :=
+  eulerChar_of_localDiffeomorph hp hn hc
+
 variable [ConnectedSpace X] [ConnectedSpace Y]
+
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] [ConnectedSpace X] in
+example (hp : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ p)
+    {n : ℕ} (hn : 0 < n) (hc : ∀ y, Nat.card {x : X // p x = y} = n)
+    (hχ : structureEulerChar E X = n * structureEulerChar F Y) :
+    canonicalSquare X hE + topologicalEulerChar X = 12 * structureEulerChar E X ↔
+      canonicalSquare Y hF + topologicalEulerChar Y = 12 * structureEulerChar F Y :=
+  noether_eq_iff_of_localDiffeomorph hE hF hp hn hc hχ
 
 example (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,F)⟯ Y) :
     canonicalOrder E X = canonicalOrder F Y ∧
@@ -10859,7 +10890,11 @@ example (M : MinimalModel E X) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
     canonicalSquare X M.finrank + eulerChar X = 12 * structureEulerChar E X ↔
       canonicalSquare M.Space M.finrank + eulerChar M.Space = 12 * structureEulerChar E M.Space :=
-  M.noether_eq_iff
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
+    rw [← topologicalEulerChar_eq_eulerChar X, ← topologicalEulerChar_eq_eulerChar M.Space]
+    exact M.noether_eq_iff
 
 end
 
@@ -10885,7 +10920,12 @@ example (ha : algebraicDimension E X = 2) :
     canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
         12 * structureEulerChar E (L.Root s hn hs) ↔
       canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
-  Root.noether_eq_iff_of_algebraicDimension_two d ha
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (L.Root s hn hs)
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    rw [← topologicalEulerChar_eq_eulerChar (L.Root s hn hs),
+      ← topologicalEulerChar_eq_eulerChar X]
+    exact Root.noether_eq_iff_of_algebraicDimension_two d ha
 
 example (hL : L.firstChern = 0) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (L.Root s hn hs)
@@ -10893,7 +10933,12 @@ example (hL : L.firstChern = 0) :
     canonicalSquare (L.Root s hn hs) d + eulerChar (L.Root s hn hs) =
         12 * structureEulerChar E (L.Root s hn hs) ↔
       canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X :=
-  Root.noether_eq_iff_of_firstChern_eq_zero d hL
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (L.Root s hn hs)
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    rw [← topologicalEulerChar_eq_eulerChar (L.Root s hn hs),
+      ← topologicalEulerChar_eq_eulerChar X]
+    exact Root.noether_eq_iff_of_firstChern_eq_zero d hL
 
 end
 
@@ -16534,5 +16579,42 @@ example (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p) (hb : curve
 end TwelfthPower
 
 end Stage1fApplications
+
+section Stage2aEulerApplications
+
+open Module TauCeti
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+
+example (h : IsClassVII E X) :
+    topologicalEulerChar X = (bettiNumber X 2).toNat ∧ 0 ≤ topologicalEulerChar X ∧
+      (topologicalEulerChar X = 0 ↔ bettiNumber X 2 = 0) :=
+  ⟨h.eulerChar_eq_secondBetti, h.eulerChar_nonneg, h.eulerChar_eq_zero_iff⟩
+
+example [T2Space X] [CompactSpace X] [FiniteDimensional ℂ E] (d : finrank ℂ E = 2) :
+    canonicalSquare X d = (canonicalLine E X).intersectionNumber d (canonicalLine E X) := rfl
+
+example [T2Space X] [CompactSpace X] [ConnectedSpace X] (d : finrank ℂ E = 2) :
+    topologicalEulerChar X = 2 - 2 * ((firstBettiNumber X).toNat : ℤ) +
+      ((bettiNumber X 2).toNat : ℤ) := surface_eulerChar d
+
+example [T2Space X] [CompactSpace X] [ConnectedSpace X]
+    [FiniteDimensional ℂ E] (d : finrank ℂ E = 2) :
+    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    eulerChar X = 2 - 2 * ((firstBettiNumber X).toNat : ℤ) +
+      ((bettiNumber X 2).toNat : ℤ) := by
+  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  change eulerChar X = _
+  rw [← topologicalEulerChar_eq_eulerChar X]
+  exact surface_eulerChar d
+
+example [T2Space X] [CompactSpace X] [ConnectedSpace X] (M : MinimalModel E X) :
+    topologicalEulerChar X = topologicalEulerChar M.Space + M.steps ∧
+      canonicalSquare X M.finrank + topologicalEulerChar X =
+        canonicalSquare M.Space M.finrank + topologicalEulerChar M.Space :=
+  ⟨M.eulerChar_eq, M.canonicalSquare_add_eulerChar⟩
+
+end Stage2aEulerApplications
 
 end ComplexGeometry.Tests
