@@ -10244,4 +10244,70 @@ end GeneralDegree
 
 end SerreBundleEvaluationExamples
 
+namespace BundleSectionsExamples
+
+open Bundle HolomorphicModule TopologicalSpace
+open scoped Bundle
+
+section General
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
+  (F : Type) {M : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [TopologicalSpace M] [ChartedSpace E M]
+  (V : M → Type) [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)]
+  [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)] [FiberBundle F V] [VectorBundle ℂ F V]
+  {U W : Opens M}
+
+example (s : ∀ x : U, V x.val) (hs : BundleSections.Regular E F V U s) :
+    BundleSections.sectionsOn E F V U := ⟨s, (BundleSections.mem_sectionsOn_iff E F V U s).mpr hs⟩
+example (h : U ≤ W) (s : onOpen (BundleSections.moduleSheaf E F V) W) (x : U) :
+    (BundleSections.onOpenEquiv E F V U (HolomorphicModule.restrict (BundleSections.moduleSheaf E F V) h s)).val x =
+      (BundleSections.onOpenEquiv E F V W s).val ⟨x.val, h x.property⟩ :=
+  BundleSections.onOpenEquiv_restrict E F V h s x
+example (g : HolomorphicFunction E U) (s : onOpen (BundleSections.moduleSheaf E F V) U) (x : U) :
+    (BundleSections.onOpenEquiv E F V U (g • s)).val x =
+      g x • (BundleSections.onOpenEquiv E F V U s).val x :=
+  BundleSections.onOpenEquiv_smul E F V U g s x
+example (s : ContMDiffSection 𝓘(ℂ,E) F ∞ V) :
+    BundleSections.cohomologyZero E F V ((BundleSections.cohomologyZero E F V).symm s) = s :=
+  (BundleSections.cohomologyZero E F V).apply_symm_apply s
+example [FiniteDimensional ℂ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℂ,E)] :
+    HasLocalFrames (BundleSections.moduleSheaf E F V) (Module.finrank ℂ F) :=
+  BundleSections.hasLocalFrames E F V
+example [FiniteDimensional ℂ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℂ,E)]
+    [IsManifold 𝓘(ℂ,E) ∞ M] [T2Space M] [CompactSpace M] :
+    FiniteDimensional ℂ (moduleCohomology (BundleSections.moduleSheaf E F V) 0) :=
+  BundleSections.finiteDimensional_cohomologyZero E F V
+example [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℂ,E)]
+    [IsManifold 𝓘(ℂ,E) ∞ M] [T2Space M] [CompactSpace M] (q : ℕ) :
+    FiniteDimensional ℂ (moduleCohomology (BundleSections.moduleSheaf E F V) q) :=
+  ANNSComparison.finiteDimensional_cohomology E M (BundleSections.moduleSheaf E F V)
+    (BundleSections.hasLocalFrames E F V) q
+
+example (x : moduleCohomology (BundleSections.moduleSheaf E F V) 0) (p : M) :
+    BundleSections.cohomologyZero E F V x p =
+      (BundleSections.onOpenEquiv E F V ⊤ (moduleCohomologyZero (BundleSections.moduleSheaf E F V) x)).val
+        ⟨p, trivial⟩ := BundleSections.cohomologyZero_apply E F V x p
+end General
+
+example : HasLocalFrames
+    (BundleSections.moduleSheaf ℂ (Fin 0 → ℂ) (Bundle.Trivial ℂ (Fin 0 → ℂ))) 0 := by
+  simpa using BundleSections.hasLocalFrames ℂ (Fin 0 → ℂ) (Bundle.Trivial ℂ (Fin 0 → ℂ))
+
+example : HasLocalFrames
+    (BundleSections.moduleSheaf ℂ (Fin 1 → ℂ) (Bundle.Trivial ℂ (Fin 1 → ℂ))) 1 := by
+  simpa using BundleSections.hasLocalFrames ℂ (Fin 1 → ℂ) (Bundle.Trivial ℂ (Fin 1 → ℂ))
+
+-- The class represented by the constant unit section evaluates to one.
+example : ∃ u : moduleCohomology (BundleSections.moduleSheaf ℂ ℂ (Bundle.Trivial ℂ ℂ)) 0,
+    BundleSections.cohomologyZero ℂ ℂ (Bundle.Trivial ℂ ℂ) u (0 : ℂ) = 1 := by
+  let s : ContMDiffSection 𝓘(ℂ) ℂ ∞ (Bundle.Trivial ℂ ℂ) := ⟨fun _ ↦ 1, by
+    intro x
+    apply (contMDiffAt_section_iff x).mpr
+    simpa using (contMDiffAt_const : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ (fun _ : ℂ ↦ (1 : ℂ)) x)⟩
+  refine ⟨(BundleSections.cohomologyZero ℂ ℂ (Bundle.Trivial ℂ ℂ)).symm s, ?_⟩
+  rw [LinearEquiv.apply_symm_apply]
+  rfl
+
+end BundleSectionsExamples
+
 end ComplexGeometry.Tests

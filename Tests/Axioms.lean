@@ -17124,3 +17124,25 @@ run_cmd do
 #print axioms ComplexGeometry.SerreDuality.topPairing_bundleDolbeault_eq_topTrace
 #print axioms ComplexGeometry.SerreDuality.topPairing_bundleDolbeault_recoveredDual
 #print axioms ComplexGeometry.SerreDuality.serreFormIntegral_eq_zero
+
+#print axioms ComplexGeometry.BundleSections.Regular
+#print axioms ComplexGeometry.BundleSections.sectionsOn
+#print axioms ComplexGeometry.BundleSections.mem_sectionsOn_iff
+#print axioms ComplexGeometry.BundleSections.sectionsOn_add_apply
+#print axioms ComplexGeometry.BundleSections.restrictSections
+#print axioms ComplexGeometry.BundleSections.restrictSections_apply
+#print axioms ComplexGeometry.BundleSections.regular_smul
+#print axioms ComplexGeometry.BundleSections.holomorphicSMul
+#print axioms ComplexGeometry.BundleSections.holomorphicSMul_apply
+#print axioms ComplexGeometry.BundleSections.holomorphicModule
+#print axioms ComplexGeometry.BundleSections.moduleSheaf
+#print axioms ComplexGeometry.BundleSections.onOpenEquiv
+#print axioms ComplexGeometry.BundleSections.onOpenEquiv_restrict
+#print axioms ComplexGeometry.BundleSections.onOpenEquiv_smul
+#print axioms ComplexGeometry.BundleSections.hasLocalFrames
+#print axioms ComplexGeometry.BundleSections.sectionsTopEquiv
+#print axioms ComplexGeometry.BundleSections.sectionsTopEquiv_apply
+#print axioms ComplexGeometry.BundleSections.sectionsTopEquiv_symm_apply
+#print axioms ComplexGeometry.BundleSections.cohomologyZero
+#print axioms ComplexGeometry.BundleSections.cohomologyZero_apply
+#print axioms ComplexGeometry.BundleSections.finiteDimensional_cohomologyZero

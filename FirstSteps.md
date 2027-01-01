@@ -19,7 +19,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
 ```
 
-For a smaller import, use the module corresponding to the example you need. For the index on the sphere, import the index, genus, Euler characteristic, and local frame modules. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In the examples on bundle-valued classes, the index, Mathlib line bundles, and subsequent surfaces, `open scoped Manifold ContDiff` suffices.
+For a smaller import, use the module corresponding to the example you need. For the index on the sphere, import the index, genus, Euler characteristic, and local frame modules. For a Mathlib vector bundle, import the sections module and add the finiteness module for the example in arbitrary degree. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In the examples on Mathlib vector bundles, bundle-valued classes, the index, Mathlib line bundles, and subsequent surfaces, `open scoped Manifold ContDiff` suffices.
 
 | Topic | Module |
 |---|---|
@@ -29,6 +29,8 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Integral classes of type $(1,1)$ | [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) |
 | Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
 | Hodge index theorem | [ComplexGeometry.Surface.Intersection.HodgeIndex.Index](ComplexGeometry/Surface/Intersection/HodgeIndex/Index.lean) |
+| From a Mathlib vector bundle to its sheaf | [ComplexGeometry.Sheaf.Bundle.Sections](ComplexGeometry/Sheaf/Bundle/Sections.lean) |
+| Cohomology of locally free sheaves | [ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Dolbeault.lean) |
 | Bundle-valued forms, classes, and the comparison at $p=0$ | [ComplexGeometry.Sheaf.Dolbeault.Bundle](ComplexGeometry/Sheaf/Dolbeault/Bundle.lean) |
 | Bundle-valued classes in any bidegree | [ComplexGeometry.Sheaf.Dolbeault.BundleComparison](ComplexGeometry/Sheaf/Dolbeault/BundleComparison.lean) |
 | Harmonic representatives for bundles | [ComplexGeometry.Manifold.Hermitian.BundleHarmonic](ComplexGeometry/Manifold/Hermitian/BundleHarmonic.lean) |
@@ -223,6 +225,48 @@ example [ConnectedSpace X] (hE : Module.finrank ℂ E = 2)
     (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
     sigPos (oneOneIntersectionForm X hE).toQuadraticMap = 1 :=
   (hodge_index hE hK).1
+```
+
+## From a Mathlib vector bundle to its sheaf of sections
+
+Suppose `V` is a holomorphic vector bundle with model fiber `F`. For an open set $U$ in the base, a section assigns each $x\in U$ a value in $V_x$ and defines a holomorphic map to the total space. The sheaf of these sections is an $\mathcal O_X$-module. When `F` is finite-dimensional, `BundleSections.hasLocalFrames` gives local frames of rank $\dim_{\mathbb C} F$ from the bundle structure.
+
+```lean
+section
+open Bundle
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  (V : X → Type) [TopologicalSpace (TotalSpace F V)]
+  [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [FiberBundle F V] [VectorBundle ℂ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℂ, E)]
+
+example (U : TopologicalSpace.Opens X) (s : HolomorphicModule.onOpen
+    (BundleSections.moduleSheaf E F V) U) (x : U) : V x.val :=
+  (BundleSections.onOpenEquiv E F V U s).val x
+
+example : moduleCohomology (BundleSections.moduleSheaf E F V) 0 ≃ₗ[ℂ] ContMDiffSection 𝓘(ℂ, E) F ∞ V :=
+  BundleSections.cohomologyZero E F V
+
+variable [FiniteDimensional ℂ F]
+
+example : HolomorphicModule.HasLocalFrames (BundleSections.moduleSheaf E F V) (Module.finrank ℂ F) :=
+  BundleSections.hasLocalFrames E F V
+
+example (q : ℕ) : FiniteDimensional ℂ (moduleCohomology (BundleSections.moduleSheaf E F V) q) :=
+  ANNSComparison.finiteDimensional_cohomology E X _ (BundleSections.hasLocalFrames E F V) q
+end
+```
+
+Only the finiteness example uses compactness and the Hausdorff assumption. For $H^0$ alone, `BundleSections.finiteDimensional_cohomologyZero E F V` drops the finite-dimensionality assumption on the base model. For restriction and multiplication by a holomorphic function, use `BundleSections.onOpenEquiv_restrict` and `BundleSections.onOpenEquiv_smul`. For a bundle modeled on the complex line, [`LineCocycle.ofBundle`](#from-a-mathlib-line-bundle-to-its-cohomology) also gives access to the results stated for line bundles.
+
+For example, the tangent bundle uses the manifold model `E` as its fiber model. For $q=0$ this comparison returns an actual holomorphic vector field, which you can evaluate at a point.
+
+```lean
+section
+open Bundle
+example (s : moduleCohomology (BundleSections.moduleSheaf E E (TangentSpace 𝓘(ℂ, E) : X → Type)) 0)
+    (x : X) : TangentSpace 𝓘(ℂ, E) x :=
+  (BundleSections.cohomologyZero E E (TangentSpace 𝓘(ℂ, E) : X → Type) s) x
+end
 ```
 
 ## Take the class of a bundle-valued form
