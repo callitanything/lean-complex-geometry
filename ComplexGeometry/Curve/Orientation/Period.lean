@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Chern.PointChernEvaluation
 public import ComplexGeometry.Curve.Orientation.PointPeriod
-public import TauCeti.Geometry.Manifold.DeRham.Integration.Bijective
+public import ComplexGeometry.Manifold.OneForm.Cohomology.TopIntegral
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Positivity
 
 /-!
@@ -27,38 +27,15 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 /-- A closed two-form with integral zero on a compact connected curve is exact. -/
 theorem deRhamClass_eq_zero_of_integral_eq_zero (σ : closedForms 𝓘(ℝ,ℂ) B 2)
     (h : integralTopForm (realOrientation B) σ.val.val = 0) :
-    deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ = 0 := by
-  let τ : compactlySupportedClosedForms 𝓘(ℝ,ℂ) B 2 :=
-    ⟨σ.val, (mem_compactlySupportedClosedForms _).mpr
-      ⟨(mem_compactlySupportedForms _).mpr (isClosed_tsupport _).isCompact, σ.property⟩⟩
-  have hz : compactlySupportedDeRhamCohomology.mk 𝓘(ℝ,ℂ) 2 τ = 0 := by
-    apply compactlySupportedDeRhamCohomology.injective_integral (realOrientation B)
-    rw [compactlySupportedDeRhamCohomology.integral_mk, map_zero]
-    exact h
-  rw [compactlySupportedDeRhamCohomology.mk_eq_zero_iff,
-    exactCompactlySupportedForms_succ] at hz
-  obtain ⟨η, -, hη⟩ := hz
-  rw [deRhamCohomology.mk_eq_zero_iff, exactForms_succ]
-  exact ⟨η, hη⟩
-
-private theorem eq_smul_of_ker {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W]
-    [Module ℝ W] (S : Submodule ℝ V) (J : V →ₗ[ℝ] ℝ) (q : S →ₗ[ℝ] W)
-    (hk : ∀ v : S, J v = 0 → q v = 0) {τ : S} (h : J τ = 1) (σ : S) : q σ = J σ • q τ := by
-  have hz := hk (σ - J σ • τ) (by
-    rw [Submodule.coe_sub, Submodule.coe_smul, map_sub, map_smul, h, smul_eq_mul, mul_one,
-      sub_self])
-  rwa [map_sub, map_smul, sub_eq_zero] at hz
+    deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ = 0 :=
+  topClass_eq_zero_of_integral_eq_zero _ σ h
 
 /-- The class of a closed two-form is determined by its integral. -/
 theorem deRhamClass_eq_integral_smul {σ τ : closedForms 𝓘(ℝ,ℂ) B 2}
     (h : integralTopForm (realOrientation B) τ.val.val = 1) :
     deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ =
-      integralTopForm (realOrientation B) σ.val.val • deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 τ := by
-  have hJ (η : SmoothForm 𝓘(ℝ,ℂ) B ℝ 2) :=
-    SmoothForm.integralTopFormₗ_apply (realOrientation B) η
-  rw [← hJ] at h ⊢
-  exact eq_smul_of_ker (closedForms 𝓘(ℝ,ℂ) B 2) _ (deRhamCohomology.mk 𝓘(ℝ,ℂ) 2)
-    (fun η hη ↦ deRhamClass_eq_zero_of_integral_eq_zero η ((hJ η.val).symm.trans hη)) h σ
+      integralTopForm (realOrientation B) σ.val.val • deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 τ :=
+  topClass_eq_integral_smul _ h
 
 /-- **The orientation of the fundamental class.** The period of a closed two-form on the
 fundamental class is its integral for the complex orientation. -/

@@ -15937,4 +15937,62 @@ example [LocallyCompactSpace M] [SecondCountableTopology M]
 
 end OneOneTests
 
+namespace IndexTests
+
+open SurfaceAnalysis.Pointwise HermitianMetric TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X]
+  [ConnectedSpace X] (hE : finrank ℂ E = 2)
+
+/-- The positive and the negative part of the signature add up to the dimension of the space of real
+classes of type `(1, 1)`. -/
+example {g : HermitianMetric E X} (hg : g.IsKahler) :
+    sigPos (oneOneIntersectionForm X hE).toQuadraticMap +
+      sigNeg (oneOneIntersectionForm X hE).toQuadraticMap =
+        finrank ℝ (realHodgePiece E X 2 1) := by
+  obtain ⟨h₁, h₂⟩ := hodge_index hE hg
+  rw [finrank_realHodgePiece hg (show 1 + 1 = 2 from rfl), ← h₂, h₁, add_comm]
+
+/-- If `h^{1,1} = 1`, then the intersection form has no negative part on the real classes of type
+`(1, 1)`. -/
+example {g : HermitianMetric E X} (hg : g.IsKahler) (h : hodgeNumber E X 1 1 = 1) :
+    sigNeg (oneOneIntersectionForm X hE).toQuadraticMap = 0 := by
+  have := (hodge_index hE hg).2
+  omega
+
+/-- The topological intersection form of two closed forms is the integral of their product. -/
+example (σ τ : closedForms 𝓘(ℝ, E) X 2) :
+    surfaceRealIntersectionForm X hE
+        (deRhamRestriction E 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 σ))
+        (deRhamRestriction E 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 τ)) =
+      integralTopForm (surfaceOrientation E X hE) (RoughForm.wedge σ.val.val τ.val.val) :=
+  (surfaceRealIntersectionForm_eq_integrated hE σ τ).trans (integrated_apply hE σ.val τ.val)
+
+/-- The intersection number of two line bundles from closed forms with the periods of their first
+Chern classes. -/
+example {ι κ : Type} (L : LineCocycle E X ι) (K : LineCocycle E X κ)
+    (σ τ : closedForms 𝓘(ℝ, E) X 2)
+    (hσ : ∀ c, deRhamPeriodEquiv E X 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 σ) c = L.chernPeriods c)
+    (hτ : ∀ c, deRhamPeriodEquiv E X 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 τ) c = K.chernPeriods c) :
+    integrated X hE σ.val τ.val = L.intersectionNumber hE K := by
+  rw [← deRhamIntersectionForm_mk]
+  exact period_product_eq_intersectionNumber hE L K _ _ hσ hτ
+
+/-- On the real classes of type `(1, 1)` orthogonal to a class of positive square, only zero has
+square zero. -/
+example {g : HermitianMetric E X} (hg : g.IsKahler) {a b : deRhamCohomology 𝓘(ℝ, E) X 2}
+    (ha : a ∈ realHodgePiece E X 2 1) (hb : b ∈ realHodgePiece E X 2 1)
+    (hb₀ : 0 < deRhamIntersectionForm X hE b b) (ho : deRhamIntersectionForm X hE a b = 0)
+    (h : deRhamIntersectionForm X hE a a = 0) : a = 0 :=
+  by_contra fun hne ↦ (intersectionForm_neg_of_orthogonal hE hg ha hb hb₀ ho hne).ne h
+
+/-- A closed four-form with integral zero has period zero on the fundamental class. -/
+example (σ : closedForms 𝓘(ℝ, E) X 4)
+    (h : integralTopForm (surfaceOrientation E X hE) σ.val.val = 0) :
+    deRhamPeriodEquiv E X 4 (deRhamCohomology.mk 𝓘(ℝ, E) 4 σ) (surfaceFundamentalClass X hE) = 0 :=
+  (deRhamPeriod_surfaceFundamentalClass hE σ).trans h
+
+end IndexTests
+
 end ComplexGeometry.Tests
