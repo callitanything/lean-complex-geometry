@@ -207,6 +207,8 @@ $$
 
 The proof uses point blowups to [resolve the support of the strict transform](ComplexGeometry/Surface/Resolution/DivisorResolution.lean) and descends the formula while keeping track of multiplicities.
 
+An [effective divisor](FirstSteps.md#describe-an-effective-divisor) can be specified by local equations or by a line bundle and a section with dense nonzero locus. Passing to local equations and back recovers the pair up to a unique isomorphism preserving the section. The formula for the arithmetic genus of $D+D'$ also covers the case $D=D'$. For a [double line in the projective plane](Tests/SurfaceExamples.lean), the equality $H^2=1$ gives $p_a(2H)=2p_a(H)$.
+
 See [`LineCocycle.arithmeticGenus_adjunction`](ComplexGeometry/Surface/Adjunction/ArithmeticAdjunction.lean).
 
 ## Line bundles on compact Riemann surfaces

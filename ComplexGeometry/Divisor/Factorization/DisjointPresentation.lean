@@ -6,7 +6,7 @@ public import ComplexGeometry.LineBundle.Section.OnSubset.Association
 # Combining factorizations with disjoint support
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -37,8 +37,6 @@ theorem associated_weighted_at_factor {j : J} {x : X}
   · refine Eventually.of_forall fun y ↦ ?_
     exact (coeff_weightedTensor L s m (fun i ↦ (L i).indexAt x) y).trans
       (Finset.prod_erase_mul Finset.univ (fun i ↦ g i y) (Finset.mem_univ j)).symm
-
-variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
 
 /-- Combine pointwise factorizations supported on disjoint divisors.
 The list may be empty, and zero weights are allowed. -/

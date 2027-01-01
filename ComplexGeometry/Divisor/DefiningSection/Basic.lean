@@ -2,8 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
 public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
-public import ComplexGeometry.LineBundle.Section.AssociatedSections
-import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.LineBundle.Section.AssociatedIso
 
 /-!
 # Defining sections of smooth hypersurfaces
@@ -57,14 +56,7 @@ theorem dense_ne_zero : Dense {x | s.val x ≠ 0} := by
   exact mt (L.coeff_eq_zero_iff s.val hy.2).mpr hy.1
 
 theorem iso_eq {e d : L.Iso A} (h : e.sectionsEquiv s = d.sectionsEquiv s) : e = d := by
-  have hh : e.hom = d.hom := by
-    apply eq_of_dense hs.dense_ne_zero
-    intro x hx
-    apply mul_right_cancel₀ hx
-    exact congrArg (fun u : A.sections ↦ u.val x) h
-  cases e
-  cases d
-  congr
+  exact iso_eq_of_dense hs.dense_ne_zero h
 
 variable [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
@@ -82,8 +74,7 @@ theorem existsUnique_iso (ht : IsDefiningSection t S) :
       LocallyAssociatedAt E (L.coeff s.val i) (A.coeff t.val j) x := fun x ↦
     ⟨_,_,L.mem_domain x,A.mem_domain x,(hs.equation (L.mem_domain x)).associated
       (ht.equation (A.mem_domain x))⟩
-  obtain ⟨d,hd⟩ := exists_iso_of_associated hs.dense_ne_zero h
-  exact ⟨d,hd,fun _ hu ↦ hs.iso_eq (hu.trans hd.symm)⟩
+  exact (existsUnique_iso_iff_locallyAssociated hs.dense_ne_zero).2 h
 
 end IsDefiningSection
 

@@ -1110,6 +1110,28 @@ example : D.line.orderAlong D.canonicalSection id = (2 : ℕ) := by
   rw [he, analyticOrderAt_pow analyticAt_id]
   simp
 
+example : (CartierEquations.ofSection D.line D.canonicalSection D.dense_ne_zero).equation false 0 = 0 := by
+  rw [CartierEquations.ofSection_canonicalSection_equation (D := D) (by trivial)]
+  simp [D, scale]
+
+example : (CartierEquations.ofSection D.line D.canonicalSection D.dense_ne_zero).factor false true 0 = 2 := by
+  rw [CartierEquations.ofSection_factor D.line D.canonicalSection D.dense_ne_zero (by trivial) (by trivial)]
+  apply D.factor_eq (by trivial) (by trivial) (u := fun _ ↦ 2) continuousAt_const
+  filter_upwards with z
+  simp [D, scale]
+
+example (z : ℂ) :
+    (CartierEquations.ofSection (D.line.tensor D.line)
+      (D.line.tensorSections D.line D.canonicalSection D.canonicalSection)
+      (LineCocycle.dense_nonzero_tensorSections D.dense_ne_zero D.dense_ne_zero)).equation
+        (false, false) z = z ^ 4 := by
+  rw [CartierEquations.ofSection_equation]
+  change (D.line.tensor D.line).coeff (D.canonicalSection.val * D.canonicalSection.val)
+    (false, false) z = z ^ 4
+  rw [LineCocycle.tensor_coeff_mul, D.coeff_canonicalSection (by trivial)]
+  simp [D, scale]
+  ring
+
 end DoubleZero
 
 namespace Germs
@@ -10573,5 +10595,53 @@ example (B : Type v) [TopologicalSpace B] [ChartedSpace ℂ B]
   firstBettiNumber_eq_zero_iff_sphere (B := B)
 
 end SmallManifoldExamples
+
+section CartierSectionComparison
+
+variable {E M ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M]
+  (L : LineCocycle E M ι) (A : LineCocycle E M κ)
+  (s : L.sections) (t : A.sections) (hs : Dense {x | s.val x ≠ 0})
+
+example : ∃! e : L.Iso (CartierEquations.ofSection L s hs).line,
+    e.sectionsEquiv s = (CartierEquations.ofSection L s hs).canonicalSection :=
+  CartierEquations.existsUnique_ofSection_iso L s hs
+
+example (v : L.sections) (x : M) :
+    ((CartierEquations.ofSectionIso L s hs).sectionsEquiv v).val x = v.val x := by
+  rw [LineCocycle.Iso.sectionsEquiv_apply, CartierEquations.ofSectionIso_apply, one_mul]
+
+example : (∃! e : L.Iso A, e.sectionsEquiv s = t) ↔
+    ∀ x, ∃ i j, x ∈ L.domain i ∧ x ∈ A.domain j ∧
+      LocallyAssociatedAt E (L.coeff s.val i) (A.coeff t.val j) x :=
+  LineCocycle.existsUnique_iso_iff_locallyAssociated hs
+
+example (D : CartierEquations E M ι) {i : ι} {x : M} (hx : x ∈ D.domain i) :
+    (CartierEquations.ofSection D.line D.canonicalSection D.dense_ne_zero).equation i x =
+      D.equation i x :=
+  CartierEquations.ofSection_canonicalSection_equation D hx
+
+example [IsEmpty M] : ∃! e : L.Iso A, e.sectionsEquiv s = t := by
+  have hd : Dense {x | s.val x ≠ 0} := by
+    intro x
+    exact isEmptyElim x
+  apply (LineCocycle.existsUnique_iso_iff_locallyAssociated hd).2
+  intro x
+  exact isEmptyElim x
+
+end CartierSectionComparison
+
+section CartierSmoothComparison
+
+variable {F E M ι : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  {S : Set M} (h : IsSmoothHypersurface F E S) {L : LineCocycle E M ι}
+  {s : L.sections} (hs : LineCocycle.IsDefiningSection s S)
+
+example : ∃! e : h.line.Iso L, e.sectionsEquiv h.canonicalSection = s :=
+  h.existsUnique_iso hs
+
+end CartierSmoothComparison
 
 end ComplexGeometry.Tests

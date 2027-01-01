@@ -443,6 +443,7 @@ public import ComplexGeometry.Divisor.Arc.ArcOrderSum
 public import ComplexGeometry.Divisor.Arc.ArcQuotient
 public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
 public import ComplexGeometry.LineBundle.Section.AssociatedSections
+public import ComplexGeometry.LineBundle.Section.AssociatedIso
 public import ComplexGeometry.LineBundle.Section.BoundedCoefficients
 public import ComplexGeometry.Surface.Adjunction.Branch.BranchAdjunction
 public import ComplexGeometry.Surface.Adjunction.Branch.BranchAdjunctionZeros
@@ -468,6 +469,7 @@ public import ComplexGeometry.Fibration.Canonical.CanonicalOrderMultiple
 public import ComplexGeometry.LineBundle.Canonical.CanonicalProduct
 public import ComplexGeometry.LineBundle.Root.Canonical.CanonicalRoot
 public import ComplexGeometry.Divisor.Equation.CartierEquations
+public import ComplexGeometry.Divisor.Equation.Section
 public import ComplexGeometry.LineBundle.Chern.Comparison
 public import ComplexGeometry.LineBundle.Chern.Difference
 public import ComplexGeometry.LineBundle.Chern.Exponent
@@ -1632,6 +1634,7 @@ public import ComplexGeometry.Curve.Sphere.LocalMultiplicity
 public import ComplexGeometry.AnalyticSet.Period.LinePeriod
 public import ComplexGeometry.Manifold.Derivative.LinearDeterminant
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociationRegular
 public import ComplexGeometry.AnalyticSet.Equation.LocalFactorization
 public import ComplexGeometry.Manifold.Flow.Local.LocalFiberFlow
 public import ComplexGeometry.Manifold.Derivative.LocalInverse

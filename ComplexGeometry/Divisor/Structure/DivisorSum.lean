@@ -6,7 +6,7 @@ public import ComplexGeometry.Divisor.Structure.DivisorEuler
 # Euler characteristics for sums of effective divisors
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -15,10 +15,13 @@ namespace ComplexGeometry
 
 namespace LineCocycle
 
-variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+section DenseNonzero
+
+variable {E M ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] {L : LineCocycle E M ι} {K : LineCocycle E M κ}
   {s : L.sections} {t : K.sections}
 
+/-- The tensor product of sections with dense nonzero loci has dense nonzero locus. -/
 theorem dense_nonzero_tensorSections (hs : Dense {x | s.val x ≠ 0})
     (ht : Dense {x | t.val x ≠ 0}) :
     Dense {x | (L.tensorSections K s t).val x ≠ 0} := by
@@ -26,6 +29,12 @@ theorem dense_nonzero_tensorSections (hs : Dense {x | s.val x ≠ 0})
   intro x hx
   rw [mem_ofPred_eq, tensorSections_apply]
   exact mul_ne_zero hx.1 hx.2
+
+end DenseNonzero
+
+variable {E ι κ : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] {L : LineCocycle E M ι} {K : LineCocycle E M κ}
+  {s : L.sections} {t : K.sections}
 
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M] [T2Space M] [CompactSpace M]
 
