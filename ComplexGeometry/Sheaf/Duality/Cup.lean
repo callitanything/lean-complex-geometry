@@ -9,10 +9,12 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Cup
 
 The pairing of Serre duality is the cup product `H^q(N) × H^l(K ⊗ N^∨) → H^n(N ⊗ (K ⊗ N^∨))`,
 followed by the evaluation with values in `K` and the trace by integration. The
-class of `N` is on the left everywhere and no sign occurs.
+class of `N` is on the left everywhere and no sign occurs. This order of the two
+forms agrees with Demailly VI (7.3) and Huybrechts §4.1.
+The manifold lies in `Type` as required by the sheaf cohomology construction.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open TopologicalSpace IsManifold CategoryTheory
 open scoped ContDiff Manifold
@@ -29,26 +31,29 @@ variable (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ
 variable [T2Space M] [CompactSpace M] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
 variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) {r : ℕ} (hf : HasLocalFrames N r)
 
-/-- The evaluation of the cup product of the classes of closed forms `v` and `w` is
-the class of `v ∧ w`. -/
-theorem dualEvaluation_cup [IsTensorExact N] {q l : ℕ} (h : q + l = n)
+/-- On a compact Hausdorff complex manifold, evaluation of the cup product of classes of
+closed forms is the class of their wedge product. Local frames supply tensor exactness. -/
+theorem dualEvaluation_cup {q l : ℕ} (h : q + l = n)
     (v : closedDolbeaultForms (framedBundle E M e N hf).data 0 q)
     (w : closedDolbeaultForms (Dual.bundle (framedBundle E M e N hf).data).data n l) :
     moduleCohomologyMap n (dualEvaluation N (canonicalLine E M).moduleSheaf)
-      (moduleCup h (dolbeaultEquiv E M e N hf q (dolbeaultClass v))
+      (@moduleCup E _ _ M _ _ N _ q l n hf.isTensorExact h (dolbeaultEquiv E M e N hf q (dolbeaultClass v))
         (dualDolbeaultEquiv E M e N hf l (dolbeaultClass w))) =
       canonicalDolbeaultEquiv E M e n (dolbeaultClass (FormSheaf.wedgeCycle
         (Partners.evaluation (framedBundle E M e N hf).data) v w h)) :=
-  FormSheaf.encodedEquiv_cup (Partners.evaluation (framedBundle E M e N hf).data) _ _ _ _ _ _ _
-    (dualEvaluation_reading E M e N hf) v w h
+  by
+    let := hf.isTensorExact
+    exact FormSheaf.encodedEquiv_cup (Partners.evaluation (framedBundle E M e N hf).data) _ _ _ _ _ _ _
+      (dualEvaluation_reading E M e N hf) v w h
 
 /-- The pairing of Serre duality is the cup product, followed by the evaluation and
-the trace. The exactness hypothesis follows from `hf`. -/
-theorem serrePairing_eq_cup [IsTensorExact N] {q l : ℕ} (h : q + l = n) (x : moduleCohomology N q)
+the trace on a compact Hausdorff complex manifold. Local frames supply tensor exactness. -/
+theorem serrePairing_eq_cup {q l : ℕ} (h : q + l = n) (x : moduleCohomology N q)
     (y : moduleCohomology (dualCoefficients E M N) l) :
     serrePairing E M e N hf h x y = canonicalTrace E M e
       (moduleCohomologyMap n (dualEvaluation N (canonicalLine E M).moduleSheaf)
-        (moduleCup h x y)) := by
+        (@moduleCup E _ _ M _ _ N _ q l n hf.isTensorExact h x y)) := by
+  let := hf.isTensorExact
   obtain ⟨x',rfl⟩ := (dolbeaultEquiv E M e N hf q).surjective x
   obtain ⟨y',rfl⟩ := (dualDolbeaultEquiv E M e N hf l).surjective y
   obtain ⟨v,rfl⟩ := Submodule.Quotient.mk_surjective _ x'

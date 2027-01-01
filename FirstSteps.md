@@ -44,6 +44,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Local order of contact | [ComplexGeometry.Surface.Intersection.Local.LocalIntersection](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) |
 | Blow up a point | [ComplexGeometry.Surface.Blowup.AtPoint](ComplexGeometry/Surface/Blowup/AtPoint.lean), [ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdownBetti.lean), [ComplexGeometry.Surface.MinimalModel.CanonicalSquare](ComplexGeometry/Surface/MinimalModel/CanonicalSquare.lean) |
 | Integrate a top-degree class | [ComplexGeometry.Sheaf.Duality.TopTrace](ComplexGeometry/Sheaf/Duality/TopTrace.lean) |
+| Pair classes of complementary degrees | [ComplexGeometry.Sheaf.Duality.TopPairing](ComplexGeometry/Sheaf/Duality/TopPairing.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -492,3 +493,31 @@ example {n : ℕ} (d : Module.finrank ℂ E = n) (φ ψ : FormComparison.typedFo
 The [comparison with the canonical line](MainTheorems.md#serre-duality-on-compact-complex-manifolds) accounts for the determinant of a change of basis. No choice of linear coordinates or metric is an input to these examples.
 
 For a compact connected curve, [compare the trace with residues](Conventions.md#compare-the-trace-with-residues) in two coordinate systems.
+
+## Pair classes of complementary degrees
+
+Suppose `N` is a sheaf of holomorphic modules with local frames of rank $r$. To evaluate the Serre pairing, supply a class of degree $q$ in `N` and a class of degree $\ell$ in $\Omega_X^n\otimes N^\vee$, where $n$ is the complex dimension. The proof `h` records the relation $q+\ell=n$. The duality isomorphism sends the first class to the functional obtained by fixing it in this pairing.
+
+```lean
+section
+variable {n r q l : ℕ} (d : Module.finrank ℂ E = n)
+  (N : SheafOfModules.{0} (holomorphicStructureSheaf E X))
+  (hf : HolomorphicModule.HasLocalFrames N r) (h : q + l = n)
+
+example (x : moduleCohomology N q)
+    (y : moduleCohomology (HolomorphicForm.coefficientSheaf n (moduleDual N)) l) :
+    SerreDuality.topDualityEquiv E X d N hf h x y =
+      SerreDuality.topPairing E X d N hf h x y :=
+  SerreDuality.topDualityEquiv_apply E X d N hf h x y
+
+example (x : moduleCohomology N q)
+    (hx : ∀ y, SerreDuality.topPairing E X d N hf h x y = 0) : x = 0 := by
+  apply (SerreDuality.topDualityEquiv E X d N hf h).injective
+  rw [map_zero]
+  apply LinearMap.ext
+  intro y
+  exact (SerreDuality.topDualityEquiv_apply E X d N hf h x y).trans (hx y)
+end
+```
+
+In the second example, a class that pairs to zero with every class of the complementary degree vanishes. Neither example requires a choice of coordinates, a metric, or representatives.
