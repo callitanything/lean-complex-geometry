@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
-public import ComplexGeometry.Manifold.Hermitian.HodgeDolbeault
+public import ComplexGeometry.Manifold.Hermitian.Hodge
 
 /-!
 # The `∂∂̄`-lemma

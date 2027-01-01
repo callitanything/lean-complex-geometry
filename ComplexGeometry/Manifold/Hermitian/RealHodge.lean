@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.HodgeNumbers
+public import ComplexGeometry.Manifold.Hermitian.Hodge
 public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ClassProduct
 
 /-!
@@ -103,14 +103,14 @@ private theorem complexify_re_add_self (a : ComplexDeRham E M k) :
   exact Prod.ext rfl ((add_zero _).trans (add_neg_cancel _).symm)
 
 /-- The real and imaginary parts of a class of type `(p, p)` have type `(p, p)`. -/
-theorem parts_mem_realHodgePiece (h : p + p = k) {a : ComplexDeRham E M k}
+theorem parts_mem_realHodgePiece {a : ComplexDeRham E M k}
     (ha : a ∈ hodgePiece E M k p p) :
     (complexDeRhamParts E M k a).1 ∈ realHodgePiece E M k p ∧
       (complexDeRhamParts E M k a).2 ∈ realHodgePiece E M k p := by
   have hre {b : ComplexDeRham E M k} (hb : b ∈ hodgePiece E M k p p) :
       (complexDeRhamParts E M k b).1 ∈ realHodgePiece E M k p := by
     have h₂ := Submodule.smul_mem (hodgePiece E M k p p) (2⁻¹ : ℂ)
-      (Submodule.add_mem _ hb ((conjDeRham_mem_hodgePiece h).mpr hb))
+      (Submodule.add_mem _ hb ((conjDeRham_mem_hodgePiece).mpr hb))
     rw [← complexify_re_add_self, ← two_smul ℂ, smul_smul, inv_mul_cancel₀ two_ne_zero,
       one_smul] at h₂
     exact h₂
@@ -195,11 +195,11 @@ theorem complexify_product [T2Space M] [SigmaCompactSpace M]
 variable [FiniteDimensional ℂ E] [T2Space M] [CompactSpace M] {g : HermitianMetric E M}
 
 /-- The real and imaginary parts identify `H^{p,p}` with pairs of real classes of type `(p, p)`. -/
-private def realPartsEquiv (h : p + p = k) :
+private def realPartsEquiv :
     (hodgePiece E M k p p).restrictScalars ℝ ≃ₗ[ℝ]
       realHodgePiece E M k p × realHodgePiece E M k p :=
-  { toFun := fun a ↦ (⟨_, (parts_mem_realHodgePiece h a.property).1⟩,
-      ⟨_, (parts_mem_realHodgePiece h a.property).2⟩)
+  { toFun := fun a ↦ (⟨_, (parts_mem_realHodgePiece a.property).1⟩,
+      ⟨_, (parts_mem_realHodgePiece a.property).2⟩)
     map_add' := fun a b ↦ Prod.ext
       (Subtype.ext (congrArg Prod.fst
         (LinearEquiv.map_add (complexDeRhamParts E M k) a.val b.val)))
@@ -217,26 +217,28 @@ private def realPartsEquiv (h : p + p = k) :
       (Subtype.ext (congrArg Prod.fst (complexDeRhamParts_ofParts w.1.val w.2.val)))
       (Subtype.ext (congrArg Prod.snd (complexDeRhamParts_ofParts w.1.val w.2.val))) }
 
-/-- On a compact Kähler manifold the space of real classes of type `(p, p)` is
+/-- On a compact Hausdorff complex manifold the space of real classes of type `(p, p)` is
 finite-dimensional. -/
-theorem finite_realHodgePiece (hg : g.IsKahler) (h : p + p = k) :
-    Module.Finite ℝ (realHodgePiece E M k p) := by
-  have := finite_hodgePiece hg h
-  have : Module.Finite ℝ ((hodgePiece E M k p p).restrictScalars ℝ) :=
-    Module.Finite.trans ℂ (hodgePiece E M k p p)
-  have := Module.Finite.equiv (realPartsEquiv (E := E) (M := M) h)
-  exact Module.Finite.of_surjective
-    (LinearMap.fst ℝ (realHodgePiece E M k p) (realHodgePiece E M k p)) LinearMap.fst_surjective
+theorem finite_realHodgePiece (k p : ℕ) : Module.Finite ℝ (realHodgePiece E M k p) := by
+  have := finite_complexDeRham E M k
+  have : Module.Finite ℝ (ComplexDeRham E M k) := Module.Finite.trans ℂ _
+  have : Module.Finite ℝ
+      (TauCeti.deRhamCohomology 𝓘(ℝ, E) M k × TauCeti.deRhamCohomology 𝓘(ℝ, E) M k) :=
+    Module.Finite.equiv (complexDeRhamParts E M k)
+  have : Module.Finite ℝ (TauCeti.deRhamCohomology 𝓘(ℝ, E) M k) :=
+    Module.Finite.of_surjective (LinearMap.fst ℝ _ (TauCeti.deRhamCohomology 𝓘(ℝ, E) M k))
+      Prod.fst_surjective
+  infer_instance
 
 /-- On a compact Kähler manifold the space of real classes of type `(p, p)` has dimension
 `h^{p,p}`. -/
-theorem finrank_realHodgePiece (hg : g.IsKahler) (h : p + p = k) :
+theorem finrank_realHodgePiece (hK : ∃ g : HermitianMetric E M, g.IsKahler) (h : p + p = k) :
     finrank ℝ (realHodgePiece E M k p) = hodgeNumber E M p p := by
-  have := finite_realHodgePiece hg h
+  have := finite_realHodgePiece (E := E) (M := M) k p
   have h₂ : finrank ℝ ((hodgePiece E M k p p).restrictScalars ℝ) =
       2 * finrank ℂ (hodgePiece E M k p p) := finrank_real_of_complex (hodgePiece E M k p p)
-  have h₃ := (realPartsEquiv (E := E) (M := M) h).finrank_eq
-  rw [h₂, finrank_hodgePiece hg h, finrank_prod] at h₃
+  have h₃ := (realPartsEquiv (E := E) (M := M) (k := k) (p := p)).finrank_eq
+  rw [h₂, finrank_hodgePiece hK h, finrank_prod] at h₃
   omega
 
 end ComplexGeometry

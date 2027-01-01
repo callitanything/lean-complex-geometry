@@ -13,6 +13,8 @@ import tomllib
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import sources  # noqa: E402
+sys.path.insert(0, str(ROOT.parent / "scripts"))
+from interface import check_interface  # noqa: E402
 
 # The intermediate targets keep independent memory-intensive modules apart.
 # Lake follows their actual imports. An empty target list builds the whole
@@ -194,6 +196,7 @@ def main():
         run("build", "ComplexGeometryHRR", "+ComplexGeometryHRR.LineExamples",
             "+ComplexGeometryHRR.NumericalHRRExamples", "+ComplexGeometry", "+ANNS.ChapterI.MonoUniversal")
         audit_modules(project | index, run(*audit, "Tests/HRR.lean", audit=True), "HRR")
+        check_interface(ROOT, hrr=True)
         if args.if_ready:
             args.if_ready.touch(exist_ok=False)
 

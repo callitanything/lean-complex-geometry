@@ -1,0 +1,149 @@
+# First steps with complex manifolds
+
+After [building the library](README.md#getting-started), copy the Lean blocks below into one file in order. Check the file with `lake env lean MyExample.lean`. The examples use the core package. The [optional package](hrr/README.md#use-the-theorem) also provides `ComplexGeometryHRR` for Riemann–Roch and Noether’s formula.
+
+## Set up the manifold
+
+Use `E` for the model vector space and `X` for the manifold. The complex dimension is `Module.finrank ℂ E`. The charted space and manifold assumptions are Mathlib classes. Use `Type` for both spaces because the sheaf and cohomology constructions here use universe level zero.
+
+```lean
+module
+import ComplexGeometry
+noncomputable section
+
+open ComplexGeometry
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [TopologicalSpace X] [ChartedSpace E X]
+  [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
+```
+
+For a smaller import, use the module corresponding to the example you need. For just the line bundle example import the last two modules together and write `open scoped Manifold ContDiff` without the extra scope for complex differential forms.
+
+| Topic | Module |
+|---|---|
+| Scalar Dolbeault cohomology | [ComplexGeometry.Manifold.Hermitian.Dolbeault](ComplexGeometry/Manifold/Hermitian/Dolbeault.lean) |
+| Hodge pieces and Hodge numbers | [ComplexGeometry.Manifold.Hermitian.Hodge](ComplexGeometry/Manifold/Hermitian/Hodge.lean) |
+| Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
+| A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
+| Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
+
+The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
+
+## From a closed form to sheaf cohomology
+
+For a compact Hausdorff complex manifold, `typedDolbeaultEquiv E X p q` identifies the quotient of $\bar\partial$-closed smooth $(p,q)$-forms by $\bar\partial$-exact forms with $H^q(X,\Omega_X^p)$. The map takes no metric or choice of coordinates. The operator is `HermitianMetric.typedDelBar E X p q` and its kernel is `typedDolbeaultCycles E X p q`.
+
+```lean
+example (p q : ℕ) (φ : typedDolbeaultCycles E X p q) :
+    typedDolbeaultEquiv E X p q (typedDolbeaultClassOf E X p q φ) =
+      typedDolbeaultClass E X p q φ :=
+  typedDolbeaultEquiv_class φ
+
+example (p q : ℕ) (φ : FormComparison.typedForms E X p q)
+    (hφ : HermitianMetric.typedDelBar E X p q φ = 0) :
+    typedDolbeaultCycles E X p q :=
+  ⟨φ, hφ⟩
+
+example (p : ℕ) (φ : FormComparison.typedForms E X p 0)
+    (hφ : HermitianMetric.typedDelBar E X p 0 φ = 0) :
+    typedDolbeaultEquiv E X p 0
+        (typedDolbeaultClassOf E X p 0 ⟨φ, hφ⟩) =
+      typedDolbeaultClass E X p 0 ⟨φ, hφ⟩ :=
+  typedDolbeaultEquiv_class ⟨φ, hφ⟩
+
+example (p : ℕ) : typedDolbeaultBoundaries E X p 0 = ⊥ :=
+  typedDolbeaultBoundaries_zero
+```
+
+To apply the formula to a form and a proof of closedness, use `⟨φ, hφ⟩` as in the degree-zero example. Use `typedDolbeaultClassOf` for the quotient class and `typedDolbeaultClass` for the corresponding sheaf cohomology class. In degree zero there are no incoming boundaries. Here is the comparison in bidegree $(1,0)$ on the Riemann sphere.
+
+```lean
+open scoped RiemannSphere in
+example : typedDolbeaultCohomology ℂ RiemannSphere 1 0 ≃ₗ[ℂ]
+    moduleCohomology (HolomorphicForm.moduleSheaf ℂ RiemannSphere 1) 0 :=
+  typedDolbeaultEquiv ℂ RiemannSphere 1 0
+```
+
+## Hodge pieces and the Kähler class
+
+`hodgePiece E X k p q` is a complex subspace of `ComplexDeRham E X k`. It vanishes unless $p+q=k$. To compare it with sheaf cohomology, give a proof that a Kähler metric exists. If a metric `g` and `hg : g.IsKahler` are already available, use `⟨g, hg⟩` for that proof.
+
+```lean
+example (k p q : ℕ) (h : p + q ≠ k) : hodgePiece E X k p q = ⊥ :=
+  hodgePiece_eq_bot_of_ne h
+
+example (p q : ℕ) :
+    hodgeNumber E X p q =
+      Module.finrank ℂ (moduleCohomology (HolomorphicForm.moduleSheaf E X p) q) := rfl
+
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler) (p q : ℕ) :
+    hodgePiece E X (p + q) p q ≃ₗ[ℂ]
+      moduleCohomology (HolomorphicForm.moduleSheaf E X p) q :=
+  hodgePieceEquiv hK
+
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler) (k : ℕ) :
+    DirectSum.IsInternal
+      fun pq : Finset.antidiagonal k ↦ hodgePiece E X k pq.val.1 pq.val.2 :=
+  hodge_decomposition hK k
+
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler) (p q : ℕ) :
+    hodgeNumber E X p q = hodgeNumber E X q p :=
+  hodgeNumber_symm hK p q
+```
+
+To recover a component of a de Rham class, apply the inverse of `hodgeEquiv` and evaluate at an index in the antidiagonal. For a total degree written as a numeral, specify the bidegree explicitly so that Lean need not infer the summands from their sum.
+
+```lean
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler) (a : ComplexDeRham E X 2) :
+    hodgePiece E X 2 1 1 :=
+  (hodgeEquiv hK 2).symm a ⟨(1, 1), Finset.mem_antidiagonal.mpr rfl⟩
+
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
+    hodgePiece E X 2 1 1 ≃ₗ[ℂ]
+      moduleCohomology (HolomorphicForm.moduleSheaf E X 1) 1 :=
+  hodgePieceEquiv (p := 1) (q := 1) hK
+```
+
+## Hard Lefschetz
+
+For hard Lefschetz the map depends on the class `hg.kahlerClass`. Each application of `classLefschetz` raises the degree by two. With $n=\dim_{\mathbb C} E$ and $k\le n$, Lean writes the target degree as `k + 2 * (n - k)`. To express it as `2 * n - k`, use the arithmetic identity below.
+
+```lean
+example {g : HermitianMetric E X} (hg : g.IsKahler) {k : ℕ}
+    (hk : k ≤ Module.finrank ℂ E) :
+    Function.Bijective (Lefschetz.iterate (classLefschetz hg.kahlerClass)
+      k (Module.finrank ℂ E - k)) :=
+  hard_lefschetz hg hk
+
+example {n k : ℕ} (hk : k ≤ n) : k + 2 * (n - k) = 2 * n - k := by omega
+```
+
+On a surface the map in degree one takes values in degree three. Rewrite the number of iterations in the theorem before using the result.
+
+```lean
+example {g : HermitianMetric E X} (hg : g.IsKahler)
+    (hn : Module.finrank ℂ E = 2) :
+    Function.Bijective (Lefschetz.iterate (classLefschetz hg.kahlerClass) 1 1 :
+      ComplexDeRham E X 1 →ₗ[ℂ] ComplexDeRham E X 3) := by
+  have h := hard_lefschetz hg (k := 1) (by omega)
+  have hr : Module.finrank ℂ E - 1 = 1 := by omega
+  rw [hr] at h
+  exact h
+```
+
+## From a Mathlib line bundle to its cohomology
+
+For a holomorphic bundle `V` with model fiber `ℂ`, `LineCocycle.ofBundle E V` uses the preferred trivializations. Its type is `LineCocycle E X X`, with the last `X` indexing the open cover. For a cocycle `L`, `L.cohomology q` abbreviates `moduleCohomology L.moduleSheaf q`. The equivalence `L.cohomologyZero` identifies degree zero with global sections.
+
+```lean
+open Bundle in
+example (V : X → Type) [TopologicalSpace (TotalSpace ℂ V)]
+    [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+    [FiberBundle ℂ V] [VectorBundle ℂ ℂ V] [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℂ, E)]
+    (q : ℕ) : FiniteDimensional ℂ ((LineCocycle.ofBundle E V).cohomology q) :=
+  (LineCocycle.ofBundle E V).finiteDimensional_cohomology q
+```
+
+See the [theorem guide](MainTheorems.md) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.

@@ -48,6 +48,7 @@ theorem constantMetric_M (x : M) : (constantMetric E M).M (pointDisplay 𝐞 x) 
   refine Eq.trans ?_ (one_value hz).symm
   simp
 
+omit [FiniteDimensional ℂ E] in
 theorem onForms_one {D : Opens (H 𝐧)} : onForms D .hol (scalar D 1) = 0 := by
   have h (i : Fin 𝐧) : partialOp (direction D) .hol i (1 : Scalar D) = 0 := by
     refine scalar_ext fun z hz ↦ ?_

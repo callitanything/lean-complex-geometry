@@ -5162,9 +5162,7 @@ public import ComplexGeometry.Manifold.Hermitian.Operators
 public import ComplexGeometry.Manifold.Hermitian.Adjoint
 public import ComplexGeometry.Manifold.Hermitian.KahlerIdentities
 public import ComplexGeometry.Manifold.Hermitian.HarmonicForms
-public import ComplexGeometry.Manifold.Hermitian.HodgeDecomposition
-public import ComplexGeometry.Manifold.Hermitian.HodgeDolbeault
-public import ComplexGeometry.Manifold.Hermitian.HodgeNumbers
+public import ComplexGeometry.Manifold.Hermitian.Hodge
 public import ComplexGeometry.Manifold.Hermitian.DelDelBar
 public import ComplexGeometry.Algebra.LinearMap.LefschetzOperator
 public import ComplexGeometry.Manifold.Hermitian.Lefschetz

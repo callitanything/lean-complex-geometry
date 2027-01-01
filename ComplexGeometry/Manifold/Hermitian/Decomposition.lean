@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
+import ComplexGeometry.Manifold.Hermitian.BundleCoordinatesInternal
 public import ComplexGeometry.Manifold.Hermitian.Coordinates
 public import ANNS.ChapterIII.CompactDolbeaultHodge
 public import ANNS.ChapterIII.BundleBaseChange
@@ -101,6 +102,7 @@ def delBarAdjoint : typedForms E M p (q + 1) →ₗ[ℂ] typedForms E M p q :=
   (formEquiv 𝐞 p q).toLinearMap ∘ₗ Hodge.dagger g.toFundamental (constantMetric E M) p q ∘ₗ
     (formEquiv 𝐞 p (q + 1)).symm.toLinearMap
 
+
 section Adjoint
 variable {V : M → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
   [TopologicalSpace (Bundle.TotalSpace (H r) V)]
@@ -108,7 +110,7 @@ variable {V : M → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
 
 omit [T2Space M] in
 theorem compact_mixed (v : P.MixedForm ⊤) : Hodge.Compact v :=
-  ⟨Set.univ, isCompact_univ, fun _ _ h ↦ (h trivial).elim⟩
+  compact_mixed_of_coordinates 𝐞 v
 
 variable [MeasurableSpace M] [BorelSpace M]
 
@@ -117,11 +119,7 @@ theorem l2_dbar (G : Fundamental.Metric (pure E M 𝐞)) (h : P.Metric)
     (u : P.Form ⊤ p q) (w : P.Form ⊤ p (q + 1)) :
     Hodge.l2 G h (P.asMixed ⊤ p (q + 1) (P.dbar ⊤ p q u)) (P.asMixed ⊤ p (q + 1) w) =
       Hodge.l2 G h (P.asMixed ⊤ p q u) (P.asMixed ⊤ p q (Hodge.dagger G h p q w)) := by
-  have hk := Hodge.anti_formal G h (P.asMixed ⊤ p (q + 1) w) (P.asMixed ⊤ p q u)
-    (Or.inl (compact_mixed _))
-  rw [← Hodge.dagger_mixed] at hk
-  rw [Hodge.l2_symm, Hodge.l2_symm G h (P.asMixed ⊤ p q u)]
-  exact congrArg _ hk.symm
+  exact l2_dbar_of_coordinates 𝐞 G h u w
 
 end Adjoint
 
