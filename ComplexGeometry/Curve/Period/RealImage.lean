@@ -8,7 +8,7 @@ public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 # Real cohomology maps onto the first cohomology of the structure sheaf of a curve
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -20,10 +20,6 @@ open Module
 variable (B : Type) [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   [T2Space B] [CompactSpace B] [ConnectedSpace B]
 
-omit [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [CompactSpace B] [ConnectedSpace B] in
-theorem curveGenus_eq_finrank_holomorphicCohomology :
-    curveGenus B = finrank ℂ (holomorphicCohomology ℂ B 1) :=
-  (moduleCohomologyEquiv 1 (LineCocycle.trivialModuleIso ℂ B)).finrank_eq
 
 theorem realPeriodImage_eq_top_curve :
     realPeriodImage ℂ B 1 = ⊤ := by

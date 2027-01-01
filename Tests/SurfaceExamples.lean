@@ -15945,20 +15945,33 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X]
   [ConnectedSpace X] (hE : finrank ℂ E = 2)
 
+-- Both Hodge index conclusions can be used with existence of a Kähler metric alone.
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
+    sigPos (oneOneIntersectionForm X hE).toQuadraticMap = 1 ∧
+      sigNeg (oneOneIntersectionForm X hE).toQuadraticMap + 1 = hodgeNumber E X 1 1 :=
+  hodge_index hE hK
+
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler)
+    {a b : deRhamCohomology 𝓘(ℝ, E) X 2} (ha : a ∈ realHodgePiece E X 2 1)
+    (hb : b ∈ realHodgePiece E X 2 1) (hb₀ : 0 < deRhamIntersectionForm X hE b b)
+    (ho : deRhamIntersectionForm X hE a b = 0) (hne : a ≠ 0) :
+    deRhamIntersectionForm X hE a a < 0 :=
+  intersectionForm_neg_of_orthogonal hE hK ha hb hb₀ ho hne
+
 /-- The positive and the negative part of the signature add up to the dimension of the space of real
 classes of type `(1, 1)`. -/
 example {g : HermitianMetric E X} (hg : g.IsKahler) :
     sigPos (oneOneIntersectionForm X hE).toQuadraticMap +
       sigNeg (oneOneIntersectionForm X hE).toQuadraticMap =
         finrank ℝ (realHodgePiece E X 2 1) := by
-  obtain ⟨h₁, h₂⟩ := hodge_index hE hg
+  obtain ⟨h₁, h₂⟩ := hodge_index hE ⟨g, hg⟩
   rw [finrank_realHodgePiece ⟨g, hg⟩ (show 1 + 1 = 2 from rfl), ← h₂, h₁, add_comm]
 
 /-- If `h^{1,1} = 1`, then the intersection form has no negative part on the real classes of type
 `(1, 1)`. -/
 example {g : HermitianMetric E X} (hg : g.IsKahler) (h : hodgeNumber E X 1 1 = 1) :
     sigNeg (oneOneIntersectionForm X hE).toQuadraticMap = 0 := by
-  have := (hodge_index hE hg).2
+  have := (hodge_index hE ⟨g, hg⟩).2
   omega
 
 /-- The topological intersection form of two closed forms is the integral of their product. -/
@@ -15985,7 +15998,7 @@ example {g : HermitianMetric E X} (hg : g.IsKahler) {a b : deRhamCohomology 𝓘
     (ha : a ∈ realHodgePiece E X 2 1) (hb : b ∈ realHodgePiece E X 2 1)
     (hb₀ : 0 < deRhamIntersectionForm X hE b b) (ho : deRhamIntersectionForm X hE a b = 0)
     (h : deRhamIntersectionForm X hE a a = 0) : a = 0 :=
-  by_contra fun hne ↦ (intersectionForm_neg_of_orthogonal hE hg ha hb hb₀ ho hne).ne h
+  by_contra fun hne ↦ (intersectionForm_neg_of_orthogonal hE ⟨g, hg⟩ ha hb hb₀ ho hne).ne h
 
 /-- A closed four-form with integral zero has period zero on the fundamental class. -/
 example (σ : closedForms 𝓘(ℝ, E) X 4)
@@ -16107,6 +16120,39 @@ variable {N : SheafOfModules.{0} (holomorphicStructureSheaf E M)} (hf : HasFrame
 example (p q : ℕ) : FiniteDimensional ℂ (Hodge.harmonic (g.toFundamentalInCoordinates e) hN p q) :=
   (bundle_decomposition_of_coordinates (e := e) hf (g.toFundamentalInCoordinates e) hN p q).1
 
+section FixedBundleDecomposition
+
+variable {P₀ : Presentation (coordinateAtlas E M (modelCoordinates E)) V r} (h₀ : P₀.Metric)
+
+-- Recover all six assertions of the presentation decomposition in their original order.
+example (p q : ℕ) :
+    FiniteDimensional ℂ (Hodge.harmonic g.toFundamental h₀ p q) ∧
+      IsCompl (Hodge.harmonic g.toFundamental h₀ p q)
+        (Hodge.exactForms P₀ p q ⊔ Hodge.coexactForms g.toFundamental h₀ p q) ∧
+      Disjoint (Hodge.exactForms P₀ p q) (Hodge.coexactForms g.toFundamental h₀ p q) ∧
+      Hodge.Orthogonal g.toFundamental h₀ p q (Hodge.harmonic g.toFundamental h₀ p q)
+        (Hodge.exactForms P₀ p q) ∧
+      Hodge.Orthogonal g.toFundamental h₀ p q (Hodge.harmonic g.toFundamental h₀ p q)
+        (Hodge.coexactForms g.toFundamental h₀ p q) ∧
+      Hodge.Orthogonal g.toFundamental h₀ p q (Hodge.exactForms P₀ p q)
+        (Hodge.coexactForms g.toFundamental h₀ p q) := by
+  let d := presentation_decomposition g h₀ p q
+  exact ⟨d.finiteDimensional, d.isCompl, d.disjointExactCoexact, d.harmonicOrthogonalExact,
+    d.harmonicOrthogonalCoexact, d.exactOrthogonalCoexact⟩
+
+variable (hfixed : (framedBundle E M (modelCoordinates E) N hf).data.Metric)
+
+-- The same named properties are available for the bundle recovered from local frames.
+example (p q : ℕ) : FiniteDimensional ℂ (Hodge.harmonic g.toFundamental hfixed p q) :=
+  (bundle_decomposition g hf hfixed p q).finiteDimensional
+
+example (p q : ℕ) : IsCompl (Hodge.harmonic g.toFundamental hfixed p q)
+    (Hodge.exactForms (framedBundle E M (modelCoordinates E) N hf).data p q ⊔
+      Hodge.coexactForms g.toFundamental hfixed p q) :=
+  (bundle_decomposition g hf hfixed p q).isCompl
+
+end FixedBundleDecomposition
+
 end BundleCoordinates
 
 end TypedDolbeaultTests
@@ -16175,5 +16221,60 @@ example [T2Space M] [SigmaCompactSpace M] [ParacompactSpace M]
   exists_firstChern_of_typeProjection_eq_zero a φ hφ h
 
 end ManifoldAssumptions
+
+section SerreFormInterface
+
+open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry HolBundle HolBundle.Presentation
+open SerreDuality TopologicalSpace
+
+variable {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+  {A : Atlas X} {n r q l : ℕ} {b : A.Pure n} {B : HolBundle.Object A r}
+  (g G : Fundamental.Metric b)
+
+-- The linear trace agrees with the original trace for any Borel measurable structure.
+example [MeasurableSpace X] [BorelSpace X] : dolbeaultTrace g = formTrace g :=
+  dolbeaultTrace_eq_formTrace g
+
+example : dolbeaultTrace g = dolbeaultTrace G := dolbeaultTrace_independent g G
+
+variable (v : closedDolbeaultForms B.data 0 q)
+  (w : closedDolbeaultForms (Dual.bundle B.data).data n l)
+
+-- The representative integral retains the original order and evaluation of the forms.
+example :
+    let := borel X
+    let : BorelSpace X := ⟨rfl⟩
+    serreFormIntegral g v w = (Partners.evaluation B.data).flip.integrate g v.val w.val := rfl
+
+example : serreFormIntegral g v w = serreFormIntegral G v w :=
+  serreFormIntegral_independent g G v w
+
+end SerreFormInterface
+
+section SerreIntegralSigmaCompact
+
+open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry HolBundle HolBundle.Presentation
+open SerreDuality
+
+variable {X : Type} [TopologicalSpace X] [SigmaCompactSpace X] {A : Atlas X}
+  {n r q l : ℕ} {b : A.Pure n} {B : HolBundle.Object A r} (g : Fundamental.Metric b)
+  (v : closedDolbeaultForms B.data 0 q) (w : closedDolbeaultForms (Dual.bundle B.data).data n l)
+
+-- The representative integral itself needs only sigma-compactness.
+example : ℂ := serreFormIntegral g v w
+
+end SerreIntegralSigmaCompact
+
+section CurveBettiWithoutConnectedness
+
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+variable (B : Type) [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [CompactSpace B] [T2Space B]
+
+example : firstBettiNumber B = ((2 * curveGenus B : ℕ) : ℕ∞) :=
+  firstBettiNumber_eq_two_mul_curveGenus B
+
+end CurveBettiWithoutConnectedness
 
 end ComplexGeometry.Tests
