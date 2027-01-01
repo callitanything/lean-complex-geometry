@@ -1884,6 +1884,14 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.eventually_arcCoeff_ne_zero
 #print axioms ComplexGeometry.LineCocycle.eventually_nonzero_on_fibers_of_arc
 #print axioms ComplexGeometry.LineCocycle.HasMinimalArcOrder.extend_coefficient
+#print axioms ComplexGeometry.EmbeddedAtlas.restrictedSections
+#print axioms ComplexGeometry.EmbeddedAtlas.restrictedSections_eq
+#print axioms ComplexGeometry.regularFiberSections
+#print axioms ComplexGeometry.regularFiberSections_eq
+#print axioms ComplexGeometry.regularFiberSections_eq_bot_of_isEmpty
+#print axioms ComplexGeometry.regularFiberSectionDimension_eq_finrank
+#print axioms ComplexGeometry.regularFiberSections_finiteDimensional
+#print axioms ComplexGeometry.regularFiberSectionDimension_pos_iff
 #print axioms ComplexGeometry.regularFiberSectionDimension
 #print axioms ComplexGeometry.regularFiberSectionDimension_eq
 #print axioms ComplexGeometry.regularFiberSectionDimension_canonical

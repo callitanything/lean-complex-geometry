@@ -21,7 +21,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [T2Space X]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
   [PreconnectedSpace X] (hpr : IsProperMap p)
-  [ConnectedSpace B] [CompactSpace B] [Nontrivial B] (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
+  [ConnectedSpace B] [CompactSpace B] (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
   (hc : IsConnected (p ⁻¹' {c}))
 

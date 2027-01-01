@@ -40,7 +40,7 @@ theorem IsDefiningSection.isTrivial_pullback_of_disjoint_section {s : L.sections
   have hab : a = b := (hsσ a).symm.trans ((congrArg p ha).trans (hsρ b))
   exact h b ((congrArg σ hab).symm.trans ha)
 
-variable [T2Space M] [T2Space B] [PreconnectedSpace M] [Nontrivial B]
+variable [T2Space M] [PreconnectedSpace M]
   (hpr : IsProperMap p)
   (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
   (hf : ∀ b : B, ∃ i : RiemannSphere → M, IsEmbeddedRationalCurve E i ∧

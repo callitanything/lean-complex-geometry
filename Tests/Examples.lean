@@ -1374,7 +1374,7 @@ example [T2Space Y] [CompactSpace Y] [ConnectedSpace Y] :
       (holomorphicPushforward (projection Y)).obj (trivial Total (Y × ℂ)).moduleSheaf) := by
   let e := LinearEquiv.refl ℂ Total
   have hpr : IsProperMap (Prod.snd : Y × ℂ → ℂ) := isProperMap_snd_of_compactSpace
-  apply exists_directImageLine_off_discrete e (projection Y) hpr
+  apply exists_directImageLine_off_discrete (projection Y) hpr
     (isClosed_singleton (x := (0 : ℂ))) (Set.finite_singleton _).isDiscrete
     (fun _ _ x _ ↦ surjective_mfderiv_product_snd x)
   intro b _
@@ -1384,6 +1384,7 @@ example [T2Space Y] [CompactSpace Y] [ConnectedSpace Y] :
   let := isConnected_iff_connectedSpace.mp (connected_fibers Y b)
   let : CompactSpace ↥((Prod.snd : Y × ℂ → ℂ) ⁻¹' {b}) :=
     isCompact_iff_compactSpace.mp (hpr.isCompact_preimage isCompact_singleton)
+  rw [regularFiberSectionDimension_eq_finrank, regularFiberSections_eq _ _ _ _ C]
   exact (isTrivial_trivial Surface ↥((Prod.snd : Y × ℂ → ℂ) ⁻¹' {b})).finrank_eq_one
 
 open LineCocycle CategoryTheory in
@@ -9513,7 +9514,7 @@ variable {F Y : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensio
   {ι : Type} (L : LineCocycle F Y ι)
 
 private theorem regularSectionDimension_product (b : ℂ) :
-    regularFiberSectionDimension (LinearEquiv.refl ℂ (F × ℂ))
+    regularFiberSectionDimension
       (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ))
       (L.pullback (contMDiff_product_fst (F := F) (D := ℂ) (X := Y) (B := ℂ))) b
       (fun x _ ↦ surjective_mfderiv_product_snd x) = finrank ℂ L.sections := by
@@ -9524,6 +9525,7 @@ private theorem regularSectionDimension_product (b : ℂ) :
   let := A.isManifold
   let φ := productFiberEquiv F ℂ Y b
   obtain ⟨u,_⟩ := L.exists_cohomologyEquiv_of_equiv φ
+  rw [regularFiberSectionDimension_eq_finrank, regularFiberSections_eq _ _ _ _ A]
   exact ((L.pullback φ.contMDiff).cohomologyZero.symm.trans
     ((u 0).symm.trans L.cohomologyZero)).finrank_eq
 
@@ -9531,7 +9533,7 @@ private theorem regularSectionDimension_product (b : ℂ) :
 -- For a line from the first factor it is everything or empty.
 example :
     let K := L.pullback (contMDiff_product_fst (F := F) (D := ℂ) (X := Y) (B := ℂ))
-    let S := {b : ℂ | ∃ hd, 1 ≤ regularFiberSectionDimension (LinearEquiv.refl ℂ (F × ℂ))
+    let S := {b : ℂ | ∃ hd, 1 ≤ regularFiberSectionDimension
       (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ)) K b hd}
     S = univ ∨ S = ∅ := by
   intro K S
@@ -9543,13 +9545,13 @@ example :
       h.trans_eq (regularSectionDimension_product L b).symm⟩)
 
 -- The generic dimension of the theorem is the dimension on the factor.
-example [CompactSpace Y] [PreconnectedSpace Y] :
+example [CompactSpace Y] :
     ∀ᶠ b : ℂ in codiscrete ℂ, ∀ hd,
-      regularFiberSectionDimension (LinearEquiv.refl ℂ (F × ℂ))
+      regularFiberSectionDimension
         (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ))
         (L.pullback (contMDiff_product_fst (F := F) (D := ℂ) (X := Y) (B := ℂ))) b hd =
           finrank ℂ L.sections := by
-  obtain ⟨r,_,h⟩ := exists_generic_regularFiberSectionDimension (LinearEquiv.refl ℂ (F × ℂ))
+  obtain ⟨r,_,h⟩ := exists_generic_regularFiberSectionDimension
     (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := ℂ))
     (L.pullback (contMDiff_product_fst (F := F) (D := ℂ) (X := Y) (B := ℂ)))
     isProperMap_snd_of_compactSpace
@@ -9564,7 +9566,7 @@ end Products
 example {ι : Type} (L : LineCocycle ℂ ℂ ι) (hp : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (fun z : ℂ ↦ z ^ 2)) :
     (¬ ∀ x : ℂ, x ^ 2 = 0 → Surjective (mfderiv 𝓘(ℂ) 𝓘(ℂ) (fun z : ℂ ↦ z ^ 2) x)) ∧
       ∃ r : ℕ, ∀ᶠ b in codiscrete ℂ, ∀ hd,
-        regularFiberSectionDimension (LinearEquiv.uniqueProd (R := ℂ) (M := ℂ) (M₂ := PUnit)).symm
+        regularFiberSectionDimension
           hp L b hd = r := by
   constructor
   · intro h
@@ -9582,15 +9584,14 @@ example {ι : Type} (L : LineCocycle ℂ ℂ ι) (hp : ContMDiff 𝓘(ℂ) 𝓘(
         comap_norm_atTop, Metric.cobounded_eq_cocompact]
       simpa only [comp_def, norm_pow] using
         (tendsto_pow_atTop two_ne_zero).comp (tendsto_norm_cocompact_atTop (E := ℂ))
-    obtain ⟨r,_,h⟩ := exists_generic_regularFiberSectionDimension
-      (LinearEquiv.uniqueProd (R := ℂ) (M := ℂ) (M₂ := PUnit)).symm hp L hpr
+    obtain ⟨r,_,h⟩ := exists_generic_regularFiberSectionDimension hp L hpr
     exact ⟨r,h⟩
 
 variable {E F M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
-  [PreconnectedSpace M] [PreconnectedSpace B] {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
+  [PreconnectedSpace B] {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
 
 include hpr
@@ -9609,17 +9610,78 @@ example (b : B) (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(�
       1 ≤ finrank ℂ (canonicalPower F ↥(p ⁻¹' {c}) 12)}
     IsClosed S ∧ IsDiscrete S := by
   have hz := (regularFiberSectionDimension_canonical e hp 12 b hd).trans h
-  simpa only [regularFiberSectionDimension_canonical] using
-    closed_discrete_regularFiberSections_of_eq_zero e hp ((canonicalLine E M).power 12) hpr hd hz
+  simpa only [regularFiberSectionDimension_canonical e hp 12] using
+    closed_discrete_regularFiberSections_of_eq_zero hp ((canonicalLine E M).power 12) hpr hd hz
 
 -- One regular fiber without sections makes the generic dimension zero.
 example {ι : Type} (L : LineCocycle E M ι) (b : B)
     (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
-    (h : regularFiberSectionDimension e hp L b hd = 0) :
-    ∀ᶠ c in codiscrete B, ∀ hc, regularFiberSectionDimension e hp L c hc = 0 := by
-  obtain ⟨r,hr,he⟩ := exists_generic_regularFiberSectionDimension e hp L hpr
+    (h : regularFiberSectionDimension hp L b hd = 0) :
+    ∀ᶠ c in codiscrete B, ∀ hc, regularFiberSectionDimension hp L c hc = 0 := by
+  obtain ⟨r,hr,he⟩ := exists_generic_regularFiberSectionDimension hp L hpr
   have hr0 : r = 0 := Nat.le_zero.mp ((hr b hd).trans_eq h)
   simpa only [hr0] using he
+
+omit hpr
+
+section SectionSpaces
+
+variable {E D F M B ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup D] [NormedSpace ℂ D]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M]
+  [TopologicalSpace B] [ChartedSpace D B] [IsManifold 𝓘(ℂ, D) ∞ B]
+  {p : M → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, D) ∞ p)
+  (L : LineCocycle E M ι) (b : B)
+  (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, D) p x))
+
+example (hc : IsCompact (p ⁻¹' {b})) :
+    1 ≤ regularFiberSectionDimension hp L b hd ↔
+      ∃ s : regularFiberSections hp L b hd, s ≠ 0 :=
+  regularFiberSectionDimension_pos_iff hp L b hd hc
+
+example (h : ∀ x, p x ≠ b) : regularFiberSections hp L b hd = ⊥ :=
+  regularFiberSections_eq_bot_of_isEmpty hp L b hd h
+
+example [FiniteDimensional ℂ D] (e : E ≃ₗ[ℂ] F × D) :
+    regularFiberSections hp L b hd = (regularFiberAtlas e hp b hd).restrictedSections L :=
+  regularFiberSections_eq hp L b hd (regularFiberAtlas e hp b hd)
+
+end SectionSpaces
+
+section EmptyBaseDirectImage
+
+open CategoryTheory LineCocycle
+variable {E M B ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+  [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M] [PreconnectedSpace M]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [IsEmpty B]
+  {p : M → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
+  (hpr : IsProperMap p) (L : LineCocycle E M ι)
+
+include hpr in
+example : ∃ A : LineCocycle ℂ B B, Nonempty
+    (A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf) := by
+  apply exists_directImageLine_of_regular_rank_one hp hpr
+  intro b
+  exact isEmptyElim b
+
+end EmptyBaseDirectImage
+
+section EmptyRegularSectionFiber
+
+private theorem emptySectionFiber_regular (x : Fin 0 → ℂ) (hx : (0 : ℂ) = 1) :
+    Surjective (mfderiv 𝓘(ℂ, Fin 0 → ℂ) 𝓘(ℂ) (fun _ : Fin 0 → ℂ ↦ (0 : ℂ)) x) := by
+  exact (zero_ne_one hx).elim
+
+example {ι : Type} (L : LineCocycle (Fin 0 → ℂ) (Fin 0 → ℂ) ι) :
+    regularFiberSectionDimension (contMDiff_const : ContMDiff 𝓘(ℂ, Fin 0 → ℂ) 𝓘(ℂ) ∞
+      (fun _ : Fin 0 → ℂ ↦ (0 : ℂ))) L 1 emptySectionFiber_regular = 0 := by
+  apply regularFiberSectionDimension_eq_zero_of_isEmpty
+  intro x hx
+  exact zero_ne_one hx
+
+end EmptyRegularSectionFiber
 
 end RegularSectionJumpTests
 

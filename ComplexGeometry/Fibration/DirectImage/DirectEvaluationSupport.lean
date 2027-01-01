@@ -24,7 +24,7 @@ variable {E F ι : Type*} {M B : Type}
   {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {L : LineCocycle E M ι} (hpr : IsProperMap p)
-  [T2Space M] [T2Space B] [PreconnectedSpace M] [Nontrivial B]
+  [T2Space M] [PreconnectedSpace M]
   {S : Set B} (hc : IsClosed S) (hS : IsDiscrete S)
   (hd : ∀ b ∉ S, ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
   (hconn : ∀ b ∉ S, IsConnected (p ⁻¹' {b}))
@@ -36,10 +36,10 @@ theorem exists_effective_factor_off_discrete (hn : Sᶜ.Nonempty) :
       v ≠ 0 ∧ (∀ x, v.val x = 0 → p x ∈ S) ∧
       L.picardClass = (A.pullback hp).picardClass * K.picardClass := by
   have hr : ∀ b, ∀ hb : b ∉ S,
-      regularFiberSectionDimension e hp L b (hd b hb) = 1 := by
+      regularFiberSectionDimension hp L b (hd b hb) = 1 := by
     intro b hb
     exact (ht b hb).dimension_eq_one e hp (hpr.isCompact_preimage isCompact_singleton) (hconn b hb)
-  obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_off_discrete e hp hpr hc hS hd hr
+  obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_off_discrete hp hpr hc hS hd hr
   let v := evaluationHom hp φ.hom
   have hne : ∀ x, p x ∉ S → v.val x ≠ 0 := by
     intro x hx

@@ -27,9 +27,10 @@ variable {E F ι : Type*} {M B : Type}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {L : LineCocycle E M ι} {b : B} {U : Opens B} {c : ℂ → M}
 
+include e in
 theorem exists_punctured_frame_of_arc
     (hr : ∀ᶠ a in 𝓝[≠] b, ∃ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFiberSectionDimension e hp L a hd = 1)
+      regularFiberSectionDimension hp L a hd = 1)
     (hc : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, E) ∞ c 0)
     (h0 : p (c 0) = b) (hU : b ∈ U) (hm : Filter.map (p ∘ c) (𝓝[≠] 0) = 𝓝[≠] b)
     {s : L.sectionsOn (fiberTube hp.continuous U)} (hn : curveOrderAt (L.arcCoeff s c) 0 ≠ ⊤) :
@@ -39,7 +40,7 @@ theorem exists_punctured_frame_of_arc
   classical
   have hnear : ∀ᶠ a in 𝓝 b, a ≠ b →
       (∃ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-        regularFiberSectionDimension e hp L a hd = 1) ∧
+        regularFiberSectionDimension hp L a hd = 1) ∧
       (∃ x : fiberTube hp.continuous U, p x.val = a ∧ s.val x ≠ 0) := by
     simpa only [mem_compl_iff, mem_singleton_iff] using
       (eventually_nhdsWithin_iff.mp (hr.and (eventually_nonzero_on_fibers_of_arc hc h0 hU hm hn)))
@@ -50,7 +51,7 @@ theorem exists_punctured_frame_of_arc
   intro W j hbW
   have hreg (a : W) : ∃ hd : ∀ x, p x = a.val →
       Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFiberSectionDimension e hp L a.val hd = 1 :=
+      regularFiberSectionDimension hp L a.val hd = 1 :=
     (hS (j a.property).1 (fun he ↦ hbW (he ▸ a.property))).1
   let hd : ∀ (a : W) (x : M), p x = a.val →
       Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x) := fun a ↦ (hreg a).choose
@@ -59,7 +60,10 @@ theorem exists_punctured_frame_of_arc
       letI := A.isManifold
       Module.finrank ℂ (L.pullback A.contMDiff_val).sections = 1 := by
     intro a
-    exact (hreg a).choose_spec
+    have hh := (hreg a).choose_spec
+    rw [regularFiberSectionDimension_eq_finrank,
+      regularFiberSections_eq hp L a.val (hd a) (regularFiberAtlas e hp a.val (hd a))] at hh
+    exact hh
   apply isDirectFrame_of_ne_zero_on_fibers e hp hd hdim
   intro a
   have ha : a.val ≠ b := fun he ↦ hbW (he ▸ a.property)

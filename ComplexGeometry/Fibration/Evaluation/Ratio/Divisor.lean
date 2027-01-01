@@ -38,7 +38,7 @@ theorem existsUnique_ratioDivisor_of_evaluation {κ : Type*} {A : LineCocycle �
     (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf) :
     ∃! Q : Function.locallyFinsupp B ℚ, ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b) := by
   have hr := generic_rank_one_of_trivial_restriction e hp hpr ht
-  have hsur : Surjective p := surjective_of_generic_rank_one e hp hpr hr
+  have hsur : Surjective p := surjective_of_generic_rank_one hp hpr.isClosedMap hr
   have ho : IsOpenMap p := isOpenMap_of_surjective_to_curve hp hsur
   exact (existsUnique_ratioDivisor_iff hp ho hpr hsur).mpr
     (eventually_evaluationHom_ne_zero e hp hpr φ ht)
@@ -47,7 +47,7 @@ theorem exists_directImageLine_with_ratios :
     ∃ (A : LineCocycle ℂ B B) (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf),
       ∃! Q : Function.locallyFinsupp B ℚ, ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b) := by
   have hr := generic_rank_one_of_trivial_restriction e hp hpr ht
-  obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_of_generic_rank_one e hp hpr hr
+  obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_of_generic_rank_one hp hpr hr
   exact ⟨A, φ, existsUnique_ratioDivisor_of_evaluation e hp hpr ht φ⟩
 
 end ComplexGeometry.LineCocycle

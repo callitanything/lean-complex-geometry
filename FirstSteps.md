@@ -38,6 +38,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Kodaira surfaces | [ComplexGeometry.Surface.Classification.EnriquesKodaira](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) |
 | Euler numbers and point contractions | [ComplexGeometry.Surface.MinimalModel.NoetherTransfer](ComplexGeometry/Surface/MinimalModel/NoetherTransfer.lean) |
 | Descending sections to a curve | [ComplexGeometry.Fibration.DirectImage.CurveDirectImage](ComplexGeometry/Fibration/DirectImage/CurveDirectImage.lean) |
+| Vanishing on regular fibers | [ComplexGeometry.Fibration.BaseChange.RegularSectionJump](ComplexGeometry/Fibration/BaseChange/RegularSectionJump.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -310,4 +311,33 @@ example {B ι : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘
 
 Here `fiberTube hp.continuous U` is the full inverse image of `U`. This example also works if you omit `[CompactSpace X]` and `[T2Space X]` from the setup. Use `(L.curvePullbackEquivOn hp ho hs hpr hc U).symm t` to get the descended section itself. The linear equivalences on opens assemble into the sheaf isomorphism `L.curvePullbackDirectImageIso hp ho hs hpr hc`. Its action on sections is given by `L.curvePullbackDirectImageIso_hom_app`.
 
-See the [theorem guide](MainTheorems.md#descent-of-functions-and-line-bundle-sections-to-a-curve) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.
+## Vanishing on a regular fiber
+
+Let `p` be a proper holomorphic map to a curve and let `L` be a line bundle on the total space. Assume both spaces are Hausdorff and the base is preconnected. The total space may be disconnected. If there are no nonzero sections on one regular fiber, the same holds on every regular fiber outside a closed discrete subset of the base.
+
+```lean
+open Filter in
+example {B ι : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [PreconnectedSpace B]
+    {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
+    (L : LineCocycle E X ι) (b : B)
+    (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (h : ∀ s : regularFiberSections hp L b hd, s = 0) :
+    ∀ᶠ c in Filter.codiscrete B, ∀ hc, ∀ s : regularFiberSections hp L c hc, s = 0 := by
+  obtain ⟨r, lower, generic⟩ := exists_generic_regularFiberSectionDimension hp L hpr
+  filter_upwards [generic] with c hdim
+  intro hc s
+  by_contra hs
+  have hpos := (regularFiberSectionDimension_pos_iff hp L c hc
+    (hpr.isCompact_preimage isCompact_singleton)).mpr ⟨s, hs⟩
+  have hr : 1 ≤ r := hpos.trans_eq (hdim hc)
+  obtain ⟨t, ht⟩ := (regularFiberSectionDimension_pos_iff hp L b hd
+    (hpr.isCompact_preimage isCompact_singleton)).mp (hr.trans (lower b hd))
+  exact ht (h t)
+```
+
+Use `regularFiberSections hp L b hd` for the section space. The theorem `regularFiberSections_eq` identifies it with the sections computed using any embedded atlas on that fiber. For noncompact fibers, remember that `Module.finrank` returns zero if the space is infinite-dimensional. Here properness makes each fiber compact. On a compact Hausdorff fiber, [`regularFiberSections_finiteDimensional`](ComplexGeometry/Fibration/DirectImage/Frame/RegularFiberDimension.lean) gives finite dimensionality. Use `regularFiberSectionDimension_pos_iff` to pass between positive dimension and existence of a nonzero section.
+
+The hypothesis `hd` says that the differential is surjective at every point over `b`. An empty fiber satisfies it and has section dimension zero. The generic dimension `r` is a lower bound on every regular fiber. A nonzero section at a value `c` where the dimension equals `r` would force a nonzero section at `b`. Use `closed_discrete_regularFiberSections_of_eq_zero` to work with the exceptional set itself. This result concerns regular fibers and makes no assertion about the dimension on a singular fiber.
+
+See the [theorem guide](MainTheorems.md) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.

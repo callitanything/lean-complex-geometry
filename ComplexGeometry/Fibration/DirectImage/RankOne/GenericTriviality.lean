@@ -35,7 +35,7 @@ theorem generic_rank_one_of_trivial_restriction
     (ht : ∀ᶠ b in Filter.codiscrete B, ∃ hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
       IsConnected (p ⁻¹' {b}) ∧ L.IsTrivialOnRegularFiber e hp b hd) :
     ∀ᶠ b in Filter.codiscrete B, ∃ hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFiberSectionDimension e hp L b hd = 1 := by
+      regularFiberSectionDimension hp L b hd = 1 := by
   filter_upwards [ht] with b hb
   obtain ⟨hd, hconn, htriv⟩ := hb
   exact ⟨hd, htriv.dimension_eq_one e hp (hpr.isCompact_preimage isCompact_singleton) hconn⟩

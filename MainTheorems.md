@@ -249,6 +249,14 @@ For instance, to test $g$ on an open set $U\subseteq\mathbb C$, test $z\mapsto g
 
 Why does descent still assume openness? On $\mathbb P^1\sqcup\mathbb P^1$, take the identity on the first copy and a constant map on the second, both with target $\mathbb P^1$. The map is proper and surjective. Every regular fiber is a single point, but a function taking different constant values on the two copies cannot descend.
 
+### Sections on regular fibers
+
+Let $p\colon X\to B$ be a proper holomorphic map from a finite-dimensional Hausdorff complex manifold to a Hausdorff complex curve. Assume the base is preconnected. Fix a holomorphic line bundle $L$ on $X$. There is a lower bound for [the section dimensions on the regular fibers](ComplexGeometry/Fibration/DirectImage/Frame/RegularFiberDimension.lean). The [jump theorem](ComplexGeometry/Fibration/BaseChange/RegularSectionJump.lean) says that this bound is attained at every regular value outside a closed discrete subset of $B$. The [vanishing example](FirstSteps.md#vanishing-on-a-regular-fiber) starts with just one regular fiber that has no nonzero sections.
+
+Now assume $X$ is preconnected. For this second result, $B$ can be any complex curve. Suppose that outside a closed discrete subset every value is regular and every fiber has section dimension one. Then the [direct image is a line bundle](ComplexGeometry/Fibration/DirectImage/RankOne/GenericDirectLine.lean) on **all** of $B$. No condition on the dimension at the exceptional values is needed. The rank condition forces surjectivity, and properness then implies that the base is Hausdorff.
+
+The assumption on $X$ in the direct image theorem matters. For the map from $\mathbb P^1\sqcup\mathbb P^1$ above, the trivial line bundle has a one-dimensional space of sections on every regular fiber. But the second component contributes a nonzero section of the direct image supported at just one point. Such a section cannot occur in a line bundle.
+
 ### Stein factorization over a curve
 
 Let $p\colon X\to B$ be a proper holomorphic surjection from a connected Hausdorff complex manifold of finite dimension to a complex curve. Properness and surjectivity imply that $B$ is Hausdorff. Then $p=r\circ q$ for proper holomorphic surjections $q\colon X\to C$ and $r\colon C\to B$ through a connected Hausdorff complex curve. The fibers of $q$ are connected. Each fiber of $r$ is finite, and its cardinality is the number of connected components of the corresponding fiber of $p$. See [`exists_stein_factorization_curve`](ComplexGeometry/Fibration/Stein/Factorization.lean).

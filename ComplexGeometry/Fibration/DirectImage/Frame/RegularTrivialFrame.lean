@@ -25,7 +25,7 @@ variable {E F : Type*} {X B : Type}
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   (e : E ≃ₗ[ℂ] F × ℂ) {p : X → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [T2Space X] [T2Space B] [PreconnectedSpace X] [Nontrivial B]
+  [T2Space X] [PreconnectedSpace X]
   {ι : Type*} {L : LineCocycle E X ι}
   (hpr : IsProperMap p)
   (ht : ∀ a : B, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
@@ -36,7 +36,7 @@ theorem exists_directFrame_ne_zero_of_regular_trivial (b : B) :
     ∃ U : Opens B, b ∈ U ∧ ∃ s : L.sectionsOn (fiberTube hp.continuous U),
       IsDirectFrame hp s ∧ ∀ y : fiberTube hp.continuous U,
         (∀ x, p x = p y.val → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) → s.val y ≠ 0 := by
-  obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_of_regular_rank_one e hp hpr
+  obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_of_regular_rank_one hp hpr
     (fun a hd ↦ (ht a hd).2.dimension_eq_one e hp
       (hpr.isCompact_preimage isCompact_singleton) (ht a hd).1)
   let U := A.domain (A.indexAt b)
