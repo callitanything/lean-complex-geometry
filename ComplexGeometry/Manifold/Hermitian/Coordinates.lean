@@ -42,37 +42,56 @@ theorem complexFundamentalForm_apply (x : M) (v w : E) :
   rw [complexFundamentalForm, TauCeti.SmoothForm.coe_mapCoeff, TauCeti.RoughForm.mapCoeff_apply]
   exact congrArg Complex.ofReal (g.fundamentalForm_apply x v w)
 
-/-- The fundamental form has type `(1, 1)`. -/
-theorem isOfType_complexFundamentalForm : g.complexFundamentalForm.IsOfType J₀ 1 1 := by
+omit [FiniteDimensional ℂ E] in
+/-- A real two-form that is invariant under multiplication by `i` has type `(1, 1)`. -/
+theorem isOfType_one_one_of_invariant (θ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℝ 2)
+    (hI : ∀ (x : M) (v w : E),
+      θ.val x ![(Complex.I • v : E), (Complex.I • w : E)] = θ.val x ![v, w]) :
+    (TauCeti.SmoothForm.mapCoeff Complex.ofRealCLM θ).IsOfType
+      (TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M) 1 1 := by
+  let J := TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M
   refine TauCeti.SmoothForm.isOfType_iff_forall.mpr ⟨rfl, fun x ↦ ?_⟩
   refine ContinuousAlternatingMap.isOfType_iff.mpr ⟨rfl, ContinuousAlternatingMap.ext fun v ↦ ?_⟩
   rw [ContinuousLinearMap.alternatingDerivation_apply, Fin.sum_univ_two]
-  let F : E [⋀^Fin 2]→L[ℝ] ℂ := g.complexFundamentalForm.val x
+  let F : E [⋀^Fin 2]→L[ℝ] ℂ := (TauCeti.SmoothForm.mapCoeff Complex.ofRealCLM θ).val x
+  have hF (a b : E) : F ![a, b] = (θ.val x ![a, b] : ℂ) := by
+    change (TauCeti.SmoothForm.mapCoeff Complex.ofRealCLM θ).val x ![a, b] = _
+    rw [TauCeti.SmoothForm.coe_mapCoeff]
+    exact TauCeti.RoughForm.mapCoeff_apply _ _ x _
   let a : E := v 0
   let b : E := v 1
-  have h₀ : Function.update v 0 ((J₀).toEndomorphism x (v 0)) = ![(Complex.I • a : E), b] := by
+  have h₀ : Function.update v 0 (J.toEndomorphism x (v 0)) = ![(Complex.I • a : E), b] := by
     funext i
     fin_cases i
     · exact TauCeti.SmoothAlmostComplexStructure.ofComplexManifold_apply x a
     · rfl
-  have h₁ : Function.update v 1 ((J₀).toEndomorphism x (v 1)) = ![a, (Complex.I • b : E)] := by
+  have h₁ : Function.update v 1 (J.toEndomorphism x (v 1)) = ![a, (Complex.I • b : E)] := by
     funext i
     fin_cases i
     · rfl
     · exact TauCeti.SmoothAlmostComplexStructure.ofComplexManifold_apply x b
   have hs : F ![(Complex.I • a : E), b] + F ![a, (Complex.I • b : E)] = 0 := by
-    rw [show F ![(Complex.I • a : E), b] = _ from g.complexFundamentalForm_apply x _ _,
-      show F ![a, (Complex.I • b : E)] = _ from g.complexFundamentalForm_apply x _ _, g.inner_I,
-      smul_smul, Complex.I_mul_I, neg_one_smul]
-    have hn : g.inner x (-a : E) b = -g.inner x a b := by
-      rw [show g.inner x (-a : E) = -g.inner x a from map_neg (g.inner x) a]
-      rfl
-    rw [hn]
+    have h := hI x a (Complex.I • b : E)
+    rw [smul_smul, Complex.I_mul_I, neg_one_smul] at h
+    have hn : θ.val x ![(Complex.I • a : E), (-b : E)] = -θ.val x ![(Complex.I • a : E), b] := by
+      have hu (c : E) : Function.update ![(Complex.I • a : E), b] 1 c =
+          ![(Complex.I • a : E), c] := by
+        funext i
+        fin_cases i <;> rfl
+      have h₂ := (θ.val x).map_update_smul ![(Complex.I • a : E), b] 1 (-1 : ℝ) b
+      rw [hu, hu, neg_one_smul, neg_one_smul] at h₂
+      exact h₂
+    rw [hF, hF, ← h, hn]
     push_cast
     ring
   refine (congrArg₂ (fun u w ↦ F u + F w) h₀ h₁).trans (hs.trans ?_)
   rw [sub_self, zero_mul, zero_smul]
   rfl
+
+/-- The fundamental form has type `(1, 1)`. -/
+theorem isOfType_complexFundamentalForm : g.complexFundamentalForm.IsOfType J₀ 1 1 :=
+  isOfType_one_one_of_invariant g.fundamentalForm fun x v w ↦ by
+    rw [g.fundamentalForm_apply, g.fundamentalForm_apply, g.inner_I]
 
 /-- The fundamental form in coordinate displays. -/
 def displayFundamentalForm : (trivialData E M e).Form ⊤ 1 1 :=

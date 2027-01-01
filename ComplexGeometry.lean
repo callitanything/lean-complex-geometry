@@ -5168,3 +5168,12 @@ public import ComplexGeometry.Manifold.Hermitian.DelDelBar
 public import ComplexGeometry.Algebra.LinearMap.LefschetzOperator
 public import ComplexGeometry.Manifold.Hermitian.Lefschetz
 public import ComplexGeometry.Manifold.Hermitian.HardLefschetz
+public import ComplexGeometry.Topology.Cohomology.CechDeRham.SmoothCocycle
+public import ComplexGeometry.Topology.Cohomology.CechDeRham.TotalPrimitive
+public import ComplexGeometry.Topology.Cohomology.CechDeRham.Periods
+public import ComplexGeometry.Topology.Cohomology.CechDeRham.LocalData
+public import ComplexGeometry.Topology.Cohomology.CechDeRham.Primitive
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.LocalDelBar
+public import ComplexGeometry.Topology.Cohomology.CechDeRham.Correction
+public import ComplexGeometry.Topology.Cohomology.CechDeRham.HolomorphicImage
+public import ComplexGeometry.LineBundle.Chern.OneOneClass

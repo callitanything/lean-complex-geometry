@@ -15896,8 +15896,8 @@ example (hE : finrank ℂ E = 2) : Function.Bijective (classLefschetz hg.kahlerC
   rw [hE] at h
   exact h
 
--- On a compact Kähler surface a class of degree two is the sum of a primitive class and a multiple of
--- the Kähler class by a class of degree zero.
+-- On a compact Kähler surface a class of degree two is the sum of a primitive class and a multiple
+-- of the Kähler class by a class of degree zero.
 example (hE : finrank ℂ E = 2) (a : ComplexDeRham E M 2) : ∃ p : ComplexDeRham E M 2,
     classLefschetz hg.kahlerClass 2 p = 0 ∧
       ∃ c : ComplexDeRham E M 0, a = p + classLefschetz hg.kahlerClass 0 c := by
@@ -15908,5 +15908,33 @@ example (hE : finrank ℂ E = 2) (a : ComplexDeRham E M 2) : ∃ p : ComplexDeRh
   exact ⟨p, hp, c, hs.symm⟩
 
 end HodgeTests
+
+section OneOneTests
+
+open scoped TauCeti.ComplexManifold
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M] [T2Space M]
+
+-- The sum of two integral classes of type `(1, 1)` is the first Chern class of a line bundle.
+example (a b : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2)
+    (ha : integralDeRhamClass E a ∈ hodgePiece E M 2 1 1)
+    (hb : integralDeRhamClass E b ∈ hodgePiece E M 2 1 1) :
+    ∃ L : LineCocycle E M M, L.firstChern = a + b := by
+  refine lefschetz_one_one _ ?_
+  rw [integralDeRhamClass_add]
+  exact Submodule.add_mem _ ha hb
+
+omit [CompactSpace M] in
+-- The manifold need not be compact: if the de Rham class of an integral class contains a closed form
+-- of type `(2, 0)`, then the integral class is the first Chern class of a line bundle.
+example [LocallyCompactSpace M] [SecondCountableTopology M]
+    (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2) (φ : complexClosedForms E M 2)
+    (hφ : φ.val.IsOfType (SmoothAlmostComplexStructure.ofComplexManifold E M) 2 0)
+    (h : deRhamClass E M 2 φ = integralDeRhamClass E a) :
+    ∃ L : LineCocycle E M M, L.firstChern = a :=
+  exists_firstChern_of_typeProjection_eq_zero a φ (hφ.typeProjection_of_ne (by simp)) h
+
+end OneOneTests
 
 end ComplexGeometry.Tests

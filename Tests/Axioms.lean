@@ -16843,3 +16843,11 @@ run_cmd do
 #print axioms ComplexGeometry.HermitianMetric.eq_zero_of_delBar_exact_one
 #print axioms ComplexGeometry.HermitianMetric.eq_zero_of_del_exact_one
 #print axioms ComplexGeometry.HermitianMetric.eq_zero_of_exact_one
+#print axioms ComplexGeometry.Singular.exists_closedForm_of_faceSum_eq_zero
+#print axioms ComplexGeometry.Singular.exists_faceSum_of_periods_eq
+#print axioms ComplexGeometry.Singular.exists_local_data
+#print axioms ComplexGeometry.FormComparison.exists_delBar_eq_near
+#print axioms ComplexGeometry.Singular.singularToHolomorphic_eq_zero
+#print axioms ComplexGeometry.exists_firstChern_of_typeProjection_eq_zero
+#print axioms ComplexGeometry.lefschetz_one_one
+#print axioms ComplexGeometry.Singular.transition_deriv

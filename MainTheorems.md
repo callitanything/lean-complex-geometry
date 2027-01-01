@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Hard Lefschetz theorem](#the-hard-lefschetz-theorem) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Hard Lefschetz theorem](#the-hard-lefschetz-theorem) · [Lefschetz theorem on (1,1)-classes](#the-lefschetz-theorem-on-11-classes) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -364,6 +364,20 @@ H^k_{\mathrm{dR}}(X,\mathbb C)=\bigoplus_{0\le2i\le k}P^{k-2i}\,\kappa^i.
 $$
 
 Neither statement mentions coordinates, and both depend on the metric only through $\kappa$. The product with $\kappa$ sends $H^{p,q}(X)$ to $H^{p+1,q+1}(X)$ by `classLefschetz_mem_hodgePiece`. The decomposition of $P^k$ by types and the description of $P^k$ as the kernel of the adjoint of the product with $\kappa$ are not stated.
+
+### The Lefschetz theorem on (1,1)-classes
+
+Let $X$ be a Hausdorff complex manifold that is $\sigma$-compact, for example compact, and let $a\in H^2(X,\mathbb Z)$. Its class in $H^2_{\mathrm{dR}}(X,\mathbb C)$ is [`integralDeRhamClass`](ComplexGeometry/LineBundle/Chern/OneOneClass.lean), the class whose periods are the values of $a$ on integral homology. If this class contains a closed form of type $(1,1)$, then [`lefschetz_one_one`](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) gives a holomorphic line bundle $L$ with
+
+$$
+c_1(L)=a,
+$$
+
+where $c_1(L)$ is the class of the exponential sequence. The theorem `exists_firstChern_of_typeProjection_eq_zero` in the same file needs only a closed form whose component of type $(0,2)$ is zero. No metric is used. The space $H^{1,1}(X)$ of the classes that contain a closed form of type $(1,1)$ is defined for every complex manifold, as in [Hodge decomposition](#hodge-decomposition). It is a direct summand of $H^2_{\mathrm{dR}}(X,\mathbb C)$ if $X$ is compact and has a Kähler metric.
+
+If $X$ is compact and connected, then $a$ is the first Chern class of a holomorphic line bundle exactly when its de Rham class is in $H^{1,1}(X)$. This is [`exists_firstChern_iff_mem_hodgePiece`](hrr/ComplexGeometryHRR/ChernWeil/ChernType.lean) in the optional package, in the namespace `IndexInterop.ChernWeil`.
+
+The proof uses a statement on real forms. If the periods of a closed two-form are the values of the class of a Čech cocycle $c$ of an arbitrary open cover, then [`exists_local_data`](ComplexGeometry/Topology/Cohomology/CechDeRham/LocalData.lean) gives primitives $\alpha_i$ of the form on the members of the cover and functions on the intersections whose differences at the ends of smooth paths are the integrals of $\alpha_j-\alpha_i$. The coboundary of these functions is $-c$.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 

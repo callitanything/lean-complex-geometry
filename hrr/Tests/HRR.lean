@@ -220,6 +220,17 @@ example (a : SurfaceAnalysis.Curvature.Weight RiemannSphere.hyperplane) :
     LineCocycle.chernPeriods_curveFundamentalClass, RiemannSphere.degree_hyperplane] at h
   simpa using h
 
+/-- On the Riemann sphere every integral class of degree two has type `(1, 1)`. -/
+example (c : ANNS.AlgebraicTopology.SingularCohomology RiemannSphere ℤ 2) :
+    integralDeRhamClass ℂ c ∈ hodgePiece ℂ RiemannSphere 2 1 1 := by
+  have h₀ : Subsingleton (moduleCohomology (HolomorphicForm.moduleSheaf ℂ RiemannSphere 0) 2) :=
+    ComplexGeometry.ANNSComparison.subsingleton_holomorphicForm_cohomology ℂ RiemannSphere
+      (Or.inr (by simp))
+  have h : Subsingleton (holomorphicCohomology ℂ RiemannSphere 2) :=
+    (moduleCohomologyEquiv (q := 2) (HolomorphicForm.zeroIso ℂ RiemannSphere)).toEquiv.subsingleton
+  obtain ⟨L, hL⟩ := LineCocycle.surjective_firstChern ℂ RiemannSphere h c
+  exact (exists_firstChern_iff_mem_hodgePiece c).mp ⟨L, hL⟩
+
 end ChernWeil
 
 #print axioms IndexInterop.absolute_transport
@@ -822,3 +833,5 @@ end ChernWeil
 #print axioms IndexInterop.ChernWeil.connectionChernForm_lineChernConnection
 #print axioms IndexInterop.ChernWeil.deRhamSingular_connectionChernForm_line
 #print axioms IndexInterop.ChernWeil.period_weight_form
+#print axioms IndexInterop.ChernWeil.integralDeRhamClass_firstChern_mem_hodgePiece
+#print axioms IndexInterop.ChernWeil.exists_firstChern_iff_mem_hodgePiece

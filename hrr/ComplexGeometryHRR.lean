@@ -12,6 +12,7 @@ public import ComplexGeometryHRR.TopChernNumber
 public import ComplexGeometryHRR.OrientationSignValues
 public import ComplexGeometryHRR.SheafChernCoordinates
 public import ComplexGeometryHRR.ChernWeil.LineClass
+public import ComplexGeometryHRR.ChernWeil.ChernType
 public import ComplexGeometryHRR.ChernWeil.DeterminantForm
 
 /-!
@@ -35,4 +36,7 @@ public import ComplexGeometryHRR.ChernWeil.DeterminantForm
   `det (1 + i/2π Ω)`, by `IndexInterop.ChernWeil.det_curvature_eq_connectionChernForm`.
 * `IndexInterop.ChernWeil.period_weight_form` expresses the periods of the curvature form of a metric
   on a holomorphic line bundle by its first Chern class.
+* On a compact connected complex manifold
+  `IndexInterop.ChernWeil.exists_firstChern_iff_mem_hodgePiece` characterizes the first
+  Chern classes of holomorphic line bundles as the integral classes of type `(1, 1)`.
 -/
