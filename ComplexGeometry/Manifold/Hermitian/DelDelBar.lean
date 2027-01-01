@@ -291,4 +291,30 @@ theorem _root_.ComplexGeometry.exists_typed_potential {φ : TauCeti.SmoothForm �
     isOfType_typeProjection (by have := hφ.add_eq; omega) u, ?_⟩
   rw [← delBar_component, ← del_component, ← h, hφ.typeProjection_self]
 
+/-- **The `∂∂̄`-lemma in degree one, for `∂̄`-exact forms.** On a compact Kähler manifold a closed
+one-form of type `(1, 0)` or `(0, 1)` which is exact for `∂̄` is zero. -/
+theorem eq_zero_of_delBar_exact_one {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1}
+    (hφ : φ.IsOfType J₀ p q) (hc : φ ∈ complexClosedForms E M 1)
+    {f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0} (hf : φ = (J₀).delBar f) : φ = 0 := by
+  have h := del_eq_zero_of_closed hφ hc
+  rw [hf] at h ⊢
+  exact delBar_eq_zero_of_function hg h
+
+/-- **The `∂∂̄`-lemma in degree one, for `∂`-exact forms.** On a compact Kähler manifold a closed
+one-form of type `(1, 0)` or `(0, 1)` which is exact for `∂` is zero. -/
+theorem eq_zero_of_del_exact_one {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1}
+    (hφ : φ.IsOfType J₀ p q) (hc : φ ∈ complexClosedForms E M 1)
+    {f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0} (hf : φ = (J₀).del f) : φ = 0 := by
+  have h := eq_zero_of_delBar_exact_one hg (isOfType_conjForm hφ) (conjClosed ⟨φ, hc⟩).property
+    (f := conjForm f) (by rw [hf, delBar_conjForm])
+  rw [← conjForm_conjForm φ, h]
+  exact map_zero (TauCeti.SmoothForm.mapCoeff _)
+
+/-- **The `∂∂̄`-lemma in degree one, for `d`-exact forms.** On a compact Kähler manifold an exact
+one-form of type `(1, 0)` or `(0, 1)` is zero. -/
+theorem eq_zero_of_exact_one {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1}
+    (hφ : φ.IsOfType J₀ p q) (hx : φ ∈ complexExactForms E M 1) : φ = 0 := by
+  obtain ⟨f, hf⟩ := exists_delBar_of_exact hg hφ hx
+  exact eq_zero_of_delBar_exact_one hg hφ (closed_of_exact hx) hf
+
 end ComplexGeometry.HermitianMetric

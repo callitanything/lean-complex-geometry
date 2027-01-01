@@ -16829,3 +16829,17 @@ run_cmd do
 #print axioms ComplexGeometry.HermitianMetric.del_delBar_of_exact
 #print axioms ComplexGeometry.even_finrank_integralHomology
 #print axioms ComplexGeometry.exists_typed_potential
+#print axioms ComplexGeometry.Lefschetz.iterate_injective
+#print axioms ComplexGeometry.Lefschetz.isInternal_primitivePiece
+#print axioms ComplexGeometry.HermitianMetric.lefschetz_eq_wedge
+#print axioms ComplexGeometry.HermitianMetric.lefschetz_commutator
+#print axioms ComplexGeometry.HermitianMetric.lefschetz_mem_harmonic
+#print axioms ComplexGeometry.HermitianMetric.lefschetzAdjoint_mem_harmonic
+#print axioms ComplexGeometry.HermitianMetric.harmonicClass_bijective
+#print axioms ComplexGeometry.hard_lefschetz
+#print axioms ComplexGeometry.lefschetz_decomposition
+#print axioms ComplexGeometry.classLefschetz_mem_hodgePiece
+#print axioms ComplexGeometry.Lefschetz.primitivePiece_add
+#print axioms ComplexGeometry.HermitianMetric.eq_zero_of_delBar_exact_one
+#print axioms ComplexGeometry.HermitianMetric.eq_zero_of_del_exact_one
+#print axioms ComplexGeometry.HermitianMetric.eq_zero_of_exact_one

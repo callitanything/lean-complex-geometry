@@ -15882,6 +15882,31 @@ example (h : finrank ℤ (IntegralHomology M 1) = 1 ∨ finrank ℤ (IntegralHom
     rw [h] at this
     exact absurd this (by decide)
 
+-- Below the middle degree the Betti numbers of a compact Kähler manifold satisfy `b_k ≤ b_(k+2)`.
+example {k : ℕ} (hk : k + 1 ≤ finrank ℂ E) :
+    finrank ℤ (IntegralHomology M k) ≤ finrank ℤ (IntegralHomology M (k + 2)) := by
+  have := finite_complexDeRham hg (k + 2)
+  rw [← finrank_complexDeRham_eq_finrank_integralHomology hg,
+    ← finrank_complexDeRham_eq_finrank_integralHomology hg]
+  exact LinearMap.finrank_le_finrank_of_injective (lefschetz_injective hg (r := 1) hk)
+
+-- On a compact Kähler surface the product with the Kähler class is bijective from `H^1` to `H^3`.
+example (hE : finrank ℂ E = 2) : Function.Bijective (classLefschetz hg.kahlerClass 1) := by
+  have h := hard_lefschetz hg (k := 1) (by omega)
+  rw [hE] at h
+  exact h
+
+-- On a compact Kähler surface a class of degree two is the sum of a primitive class and a multiple of
+-- the Kähler class by a class of degree zero.
+example (hE : finrank ℂ E = 2) (a : ComplexDeRham E M 2) : ∃ p : ComplexDeRham E M 2,
+    classLefschetz hg.kahlerClass 2 p = 0 ∧
+      ∃ c : ComplexDeRham E M 0, a = p + classLefschetz hg.kahlerClass 0 c := by
+  have h := Lefschetz.isCompl_primitive (k := 0) (fun _ ↦ hard_lefschetz hg) hE.ge
+  obtain ⟨p, hp, _, ⟨c, rfl⟩, hs⟩ := Submodule.mem_sup.mp
+    (h.sup_eq_top.ge (Submodule.mem_top (x := a)))
+  rw [Lefschetz.primitive, hE] at hp
+  exact ⟨p, hp, c, hs.symm⟩
+
 end HodgeTests
 
 end ComplexGeometry.Tests

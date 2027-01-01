@@ -5165,3 +5165,6 @@ public import ComplexGeometry.Manifold.Hermitian.HodgeDecomposition
 public import ComplexGeometry.Manifold.Hermitian.HodgeDolbeault
 public import ComplexGeometry.Manifold.Hermitian.HodgeNumbers
 public import ComplexGeometry.Manifold.Hermitian.DelDelBar
+public import ComplexGeometry.Algebra.LinearMap.LefschetzOperator
+public import ComplexGeometry.Manifold.Hermitian.Lefschetz
+public import ComplexGeometry.Manifold.Hermitian.HardLefschetz

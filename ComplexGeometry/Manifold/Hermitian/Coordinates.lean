@@ -171,12 +171,15 @@ theorem toSmoothForm_displayFundamentalForm :
     toSmoothForm e (g.displayFundamentalForm e) = g.complexFundamentalForm :=
   congrArg Subtype.val ((formEquiv e 1 1).apply_symm_apply _)
 
-theorem isKahler_iff_complex :
-    g.IsKahler ↔ ∀ x, TauCeti.mextDeriv g.complexFundamentalForm.val x = 0 := by
-  have h : TauCeti.mextDerivₗ 𝓘(ℝ, E) 2 g.complexFundamentalForm =
+theorem mextDeriv_complexFundamentalForm :
+    TauCeti.mextDerivₗ 𝓘(ℝ, E) 2 g.complexFundamentalForm =
       TauCeti.SmoothForm.mapCoeff Complex.ofRealCLM
         (TauCeti.mextDerivₗ 𝓘(ℝ, E) 2 g.fundamentalForm) :=
-    TauCeti.SmoothForm.mextDerivₗ_mapCoeff _ _
+  TauCeti.SmoothForm.mextDerivₗ_mapCoeff _ _
+
+theorem isKahler_iff_complex :
+    g.IsKahler ↔ ∀ x, TauCeti.mextDeriv g.complexFundamentalForm.val x = 0 := by
+  have h := g.mextDeriv_complexFundamentalForm
   have h₀ (x : M) : TauCeti.mextDeriv g.complexFundamentalForm.val x =
       (TauCeti.mextDerivₗ 𝓘(ℝ, E) 2 g.complexFundamentalForm).val x :=
     (congrFun (TauCeti.mextDerivₗ_apply _ _ _) x).symm

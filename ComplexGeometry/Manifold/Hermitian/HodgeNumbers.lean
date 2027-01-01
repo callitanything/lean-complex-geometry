@@ -91,10 +91,10 @@ theorem finrank_complexDeRham (k : ℕ) : finrank ℂ (ComplexDeRham E M k) =
   exact Finset.sum_congr rfl fun pq _ ↦
     finrank_hodgePiece hg (Finset.mem_antidiagonal.mp pq.property)
 
-/-- The rank of integral homology of degree `k` is the sum of the Hodge numbers `h^{p,q}` with
-`p + q = k`. -/
-theorem finrank_integralHomology_eq_sum_hodgeNumber (k : ℕ) : finrank ℤ (IntegralHomology M k) =
-    ∑ pq ∈ Finset.antidiagonal k, hodgeNumber E M pq.1 pq.2 := by
+/-- On a compact Kähler manifold the dimension of complex de Rham cohomology is the rank of integral
+homology. -/
+theorem finrank_complexDeRham_eq_finrank_integralHomology (k : ℕ) :
+    finrank ℂ (ComplexDeRham E M k) = finrank ℤ (IntegralHomology M k) := by
   have := finite_complexDeRham hg k
   have hR : Module.Finite ℝ (ComplexDeRham E M k) := Module.Finite.trans ℂ _
   let P := complexDeRhamParts E M k
@@ -106,8 +106,14 @@ theorem finrank_integralHomology_eq_sum_hodgeNumber (k : ℕ) : finrank ℤ (Int
       Prod.fst_surjective
   have h := P.finrank_eq
   rw [finrank_prod, finrank_real_of_complex, ← two_mul] at h
-  rw [← finrank_deRhamCohomology E M k, ← finrank_complexDeRham hg]
+  rw [← finrank_deRhamCohomology E M k]
   omega
+
+/-- The rank of integral homology of degree `k` is the sum of the Hodge numbers `h^{p,q}` with
+`p + q = k`. -/
+theorem finrank_integralHomology_eq_sum_hodgeNumber (k : ℕ) : finrank ℤ (IntegralHomology M k) =
+    ∑ pq ∈ Finset.antidiagonal k, hodgeNumber E M pq.1 pq.2 := by
+  rw [← finrank_complexDeRham_eq_finrank_integralHomology hg, finrank_complexDeRham hg]
 
 /-- **Betti numbers and Hodge numbers.** The Betti number of degree `k` is the sum of the Hodge
 numbers `h^{p,q}` with `p + q = k`. -/
