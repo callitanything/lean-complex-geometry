@@ -2,6 +2,7 @@ import ComplexGeometry
 import ComplexGeometry.Manifold.Submersion.Kernel
 import ComplexGeometry.Sheaf.Duality.IntegralIndependence
 import ComplexGeometry.Sheaf.Duality.TopTraceCoordinates
+import ComplexGeometry.Curve.Sphere.Residue.TopLogFormDisplay
 import ANNS.ChapterI.MonoUniversal
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
@@ -16839,6 +16840,36 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.serreTrace_mittagLeffler
 #print axioms ComplexGeometry.SerreDuality.canonicalTrace_eq_serreTrace
 #print axioms ComplexGeometry.RiemannSphere.exists_logForm
+#print axioms ComplexGeometry.SerreDuality.lineTopCoefficientsIso
+#print axioms ComplexGeometry.SerreDuality.lineTopCohomologyEquiv
+#print axioms ComplexGeometry.SerreDuality.lineTopSectionsEquiv
+#print axioms ComplexGeometry.SerreDuality.lineTopCoefficientsIso_eq
+#print axioms ComplexGeometry.SerreDuality.lineTopCohomologyEquiv_apply
+#print axioms ComplexGeometry.SerreDuality.lineTopSectionsEquiv_apply
+#print axioms ComplexGeometry.SerreDuality.topDualityEquiv_line
+#print axioms ComplexGeometry.SerreDuality.topCohomologyEquiv_eq_topDuality
+#print axioms ComplexGeometry.SerreDuality.serreCohomologyEquiv_line_change
+#print axioms ComplexGeometry.SerreDuality.topCohomologyEquiv_line_change
+#print axioms ComplexGeometry.SerreDuality.curveTopIso
+#print axioms ComplexGeometry.SerreDuality.curveTopIso_eq
+#print axioms ComplexGeometry.SerreDuality.curveTopIso_hom_app
+#print axioms ComplexGeometry.SerreDuality.curveTopCohomologyEquiv
+#print axioms ComplexGeometry.SerreDuality.curveTopCohomologyEquiv_apply
+#print axioms ComplexGeometry.SerreDuality.topTrace_eq_serreTrace
+#print axioms ComplexGeometry.RiemannSphere.puncturedDisc
+#print axioms ComplexGeometry.RiemannSphere.mem_puncturedDisc
+#print axioms ComplexGeometry.RiemannSphere.logSection
+#print axioms ComplexGeometry.RiemannSphere.coeff_logSection
+#print axioms ComplexGeometry.RiemannSphere.eq_smul_sphereLogClass
+#print axioms ComplexGeometry.RiemannSphere.topLogForm
+#print axioms ComplexGeometry.RiemannSphere.topLogForm_apply
+#print axioms ComplexGeometry.RiemannSphere.topLogForm_infinity
+#print axioms ComplexGeometry.RiemannSphere.topLogForm_unique
+#print axioms ComplexGeometry.RiemannSphere.topLogForm_class
+#print axioms ComplexGeometry.RiemannSphere.topLogForm_class_eq
+#print axioms ComplexGeometry.RiemannSphere.integralTopForm_topLogForm
+#print axioms ComplexGeometry.RiemannSphere.topLogForm_class_coordinates
+#print axioms ComplexGeometry.RiemannSphere.formEquiv_eq_topLogForm
 #print axioms ComplexGeometry.Singular.realValues_cohomologyBoundary
 #print axioms ComplexGeometry.Singular.evalSingular_homologyBoundary
 #print axioms ComplexGeometry.deRhamPeriodEquiv_of_primitives

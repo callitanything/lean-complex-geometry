@@ -5082,6 +5082,8 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
 public import ComplexGeometry.Sheaf.Duality.Trace
 public import ComplexGeometry.Sheaf.Duality.TopTrace
 public import ComplexGeometry.Sheaf.Duality.TopPairing
+public import ComplexGeometry.Sheaf.Duality.LineTopPairing
+public import ComplexGeometry.Sheaf.Duality.LinePairingCoordinates
 public import ComplexGeometry.Sheaf.Duality.PairingCoordinates
 public import ComplexGeometry.Sheaf.Duality.CanonicalTraceCoordinates
 import ComplexGeometry.Sheaf.Duality.TopTraceCoordinates
@@ -5126,7 +5128,12 @@ public import ComplexGeometry.Curve.Residue.Trace.Cutoff
 public import ComplexGeometry.Curve.Residue.Trace.Connecting
 public import ComplexGeometry.Curve.Residue.Trace.MittagLeffler
 public import ComplexGeometry.Curve.Residue.Trace.Residue
-public import ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass
+public import ComplexGeometry.Curve.Residue.Trace.TopTrace
+public import ComplexGeometry.Curve.Sphere.Residue.TopLogForm
+public import ComplexGeometry.Curve.Sphere.Residue.TopLogFormCoordinates
+import ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass
+import ComplexGeometry.Curve.Sphere.Residue.TopLogFormValue
+import ComplexGeometry.Curve.Sphere.Residue.TopLogFormDisplay
 public import ComplexGeometry.Topology.Cohomology.Real.RealChain
 public import ComplexGeometry.Topology.Homology.MayerVietoris.Evaluation
 public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamConnecting

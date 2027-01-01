@@ -29,7 +29,7 @@ set_option backward.isDefEq.respectTransparency.types false
 variable (M : Type) [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℂ) ∞ M]
 variable (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) {M}
 
-theorem domain_coordinateDisc {p : M} {R : ℝ} (hR : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target) :
+private theorem domain_coordinateDisc {p : M} {R : ℝ} (hR : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target) :
     ((show Opens (ComplexTangent.H 1) from (chartDisplay M e p (coordinateDisc p R)).domain) :
       Set (ComplexTangent.H 1)) =
       e.symm ⁻¹' ball (chartAt ℂ p p) R := by

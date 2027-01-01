@@ -57,16 +57,25 @@ A connection on a complex vector bundle is $d+\Gamma$ in a frame, its curvature 
 | [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is $\int_X v\wedge w$, with $v$ of type $(0,q)$ with values in the bundle on the left. It is the cup product, followed by evaluation and the trace, without a sign ([`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean)) | The same order in D VI (7.3) and H §4.1 | None |
 | [`serreDualityEquiv`](ComplexGeometry/Sheaf/Duality/Bundle.lean), from $H^q(X,\mathcal F)$ to the dual of $H^{n-q}(X,K_X\otimes\mathcal F^\vee)$, integrates $w\wedge v$ | H 4.1.16 has the same direction | $(-1)^q$ times the isomorphism is the map given by `serrePairing` |
 
+For a line bundle $L$ and a basis given by $e$, write $J_e^\ell$ for [`lineTopCohomologyEquiv`](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean), from cohomology with coefficients $\Omega_X^n\otimes L^\vee$ to cohomology with coefficients $\mathcal{H}om(L,K_X)$. For $q+\ell=n$,
+
+$$
+\mathrm{topDualityEquiv}(x)(y)
+=(-1)^q\,\mathrm{serreCohomologyEquiv}_e(x)(J_e^\ell y).
+$$
+
+For $q=n$, compose $J_e^0$ with the identification of degree zero with global sections. To evaluate `topCohomologyEquiv` on a section $s$, apply `topDualityEquiv` to the inverse image of $s$ and multiply by $(-1)^n$. If the canonical-valued input stays fixed, [change of coordinates](ComplexGeometry/Sheaf/Duality/LinePairingCoordinates.lean) contributes the same determinant as for the trace.
+
 ## Curves
 
 | Convention of the library | In the books | Translation |
 |---|---|---|
 | [`LineCocycle.serreDuality`](ComplexGeometry/Curve/SerreDuality/Basic.lean) is an isomorphism from maps $L\to K_C$ to the dual of $H^1(C,L)$ | B II.6.1 pairs $H^1(\mathcal F)\otimes H^0(\mathcal F^\vee\otimes\omega_C)\to\mathbb C$ | Transpose of the pairing |
-| [`LineCocycle.serreTrace`](ComplexGeometry/Curve/SerreDuality/Naturality.lean) on $H^1(C,K_C)$ is the residue. [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) is integration of forms of type $(1,1)$, without a power of $2\pi i$ | B II §5 defines the trace by integration | For the standard coordinate, `serreTrace` is $-\tfrac1{2\pi i}$ times `canonicalTrace`. For a linear coordinate $e$ the factor is $-\tfrac1{2\pi i\,e(1)}$ ([`canonicalTrace_eq_serreTrace`](ComplexGeometry/Curve/Residue/Trace/Residue.lean)). The minus sign is that of the Dolbeault comparison for $q=1$, stated in the table on cup products. On the Riemann sphere the form $-\bar\partial\rho\wedge dz/z$ has integral $2\pi i$. For the standard coordinate its class is minus the class of $dz/z$, which has residue trace one ([`exists_logForm`](ComplexGeometry/Curve/Sphere/Residue/DolbeaultClass.lean)) |
+| [`LineCocycle.serreTrace`](ComplexGeometry/Curve/SerreDuality/Naturality.lean) on $H^1(C,K_C)$ is the residue. [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) is integration of forms of type $(1,1)$, without a power of $2\pi i$ | B II §5 defines the trace by integration | For the standard coordinate, `serreTrace` is $-\tfrac1{2\pi i}$ times `canonicalTrace`. For a linear coordinate $e$ the factor is $-\tfrac1{2\pi i\,e(1)}$ ([`canonicalTrace_eq_serreTrace`](ComplexGeometry/Curve/Residue/Trace/Residue.lean)). The minus sign is that of the Dolbeault comparison for $q=1$, stated in the table on cup products. On the Riemann sphere the form $-\bar\partial\rho\wedge dz/z$ has integral $2\pi i$. For the standard coordinate its class is minus the class of $dz/z$, which has residue trace one ([`topLogForm_class`](ComplexGeometry/Curve/Sphere/Residue/TopLogForm.lean)) |
 
 ### Compare the trace with residues
 
-For a compact connected Riemann surface, the trace on the canonical line in coordinates $e$ equals $-2\pi i\, e(1)$ times the residue trace. Here $e(1)$ denotes the single component `e 1 0`. The comparison below checks the direction of the determinant by applying the formula in two coordinate systems to the same class. Use the following imports in a separate file. Doubling the coordinate doubles the trace on that class.
+Let $C$ be a compact connected Hausdorff Riemann surface. Under [evaluation on $1$](ComplexGeometry/Curve/Residue/Trace/TopTrace.lean), the integral trace on $H^1(C,\Omega_C^1)$ is $-2\pi i$ times the residue trace on $H^1(C,K_C)$. In general, the trace on the canonical line in coordinates $e$ equals $-2\pi i\, e(1)$ times the residue trace. Here $e(1)$ denotes the single component `e 1 0`. The comparison below checks the direction of the determinant by applying the formula in two coordinate systems to the same class. Use the following imports in a separate file. Doubling the coordinate doubles the trace on that class.
 
 ```lean
 module

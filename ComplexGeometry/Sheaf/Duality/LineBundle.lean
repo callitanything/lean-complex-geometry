@@ -91,7 +91,7 @@ theorem multiplyOn_dualLineIso {U V : Opens M} (b : (canonicalLine E M).sections
 
 /-- The first comparison of coefficients on a product, as an internal
 homomorphism. -/
-theorem twistBundleIso_line_pure (U : Opens M)
+private theorem twistBundleIso_line_pure (U : Opens M)
     (w : (Tangent.omega (ANNSComparison.pure E M e) n).val.obj (op U))
     (f : (InternalHom.dual (X := (coordinateAtlas E M e).object.space.toRingedSpace)
       (changeBase E M e L.moduleSheaf)).val.obj (op U)) :
@@ -129,7 +129,7 @@ private theorem trans_symm_comp {C : Type*} [Category* C] {A B D F : C} (a : A �
     (c : F ≅ D) : (a ≪≫ b ≪≫ c.symm).hom ≫ c.hom = a.hom ≫ b.hom := by simp
 
 /-- The earlier comparison of coefficients, before the last identification. -/
-theorem twistIso_match : (SheafMatch.twistIso E M e L).hom ≫
+private theorem twistIso_match : (SheafMatch.twistIso E M e L).hom ≫
     (SheafMatch.iso E M e L (canonicalLine E M)).hom =
       (InternalHom.pairing (X := (coordinateAtlas E M e).object.space.toRingedSpace)
         (changeBase E M e L.moduleSheaf)).app (Tangent.omega (ANNSComparison.pure E M e) n) ≫
@@ -175,7 +175,7 @@ def twistLineGroup (l : ℕ) : Serre.Group (coordinateAtlas E M e)
     (Serre.twist (ANNSComparison.pure E M e) (changeBase E M e L.moduleSheaf)) l ≃ₗ[ℂ]
       (L.homLine (canonicalLine E M)).cohomology l := groupDualLine E M e L l
 
-theorem twistLineGroup_apply (l : ℕ) (x : Serre.Group (coordinateAtlas E M e)
+private theorem twistLineGroup_apply (l : ℕ) (x : Serre.Group (coordinateAtlas E M e)
       (Serre.twist (ANNSComparison.pure E M e) (changeBase E M e L.moduleSheaf)) l) :
     twistLineGroup E M e L l x = Sheaf.H.map ((SheafOfModules.toSheaf _).map
       (SheafMatch.twistIso E M e L).hom) l (Underlying.compare _ l x) :=
