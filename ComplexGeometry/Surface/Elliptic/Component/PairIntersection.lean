@@ -45,7 +45,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace IsEllipticFibration
 
-omit [T2Space B] [T2Space X] in
+omit [FiniteDimensional ℂ E] [T2Space B] [T2Space X] in
 include f in
 private theorem compact_connected_base : CompactSpace B ∧ ConnectedSpace B := by
   have hc : IsPreconnected (univ : Set B) :=

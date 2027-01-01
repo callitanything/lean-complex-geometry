@@ -61,7 +61,7 @@ theorem IsEllipticFibration.comp_blowdownSequence [PreconnectedSpace B] (h : IsE
   have hc : IsConnected ((p ∘ π) ⁻¹' {b}) := he.symm ▸
     (h.connected b).image σ (hσ.contMDiffOn.continuousOn.mono hs)
   obtain ⟨e,_⟩ := h.regular_genus
-  apply IsEllipticFibration.of_regularFiber hp hpr e b hd hc
+  apply IsEllipticFibration.of_regularFiber hp hpr h.dimension b hd hc
   obtain ⟨c,hc'⟩ := exists_ne b
   obtain ⟨y,rfl⟩ := h.surjective c
   have : PreconnectedSpace Y := preconnectedSpace_iff_univ.mpr

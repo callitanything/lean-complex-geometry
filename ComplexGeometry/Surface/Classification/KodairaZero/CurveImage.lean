@@ -57,11 +57,12 @@ theorem IsMinimalSurface.curveGenus_le_one_of_kodairaDimension_zero :
     omega
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod, d])
   have f : IsEllipticFibration E p := by
-    refine ⟨hp, hp.continuous.isProperMap, inferInstance, hc, e, fun b hd ↦ ?_⟩
+    refine ⟨hp, hp.continuous.isProperMap, inferInstance, hc, d, fun b hd ↦ ?_⟩
     let D := isCompactDivisor_of_connected_fibers hp b hp.continuous.isProperMap hc
     have ha := D.fiber_arithmeticGenus hp b d
     rw [D.degree_eq_intersectionNumber, hf,
       arithmeticGenus_fiber_of_one_regularFiber hp b hp.continuous.isProperMap e b hd (hc b)] at ha
+    change (regularFiberAtlas e hp b hd).genus = 1
     omega
   exact hg.ne (f.genus_one_and_submersion_of_ne_one (hm.isRelativelyMinimal p)
     (by omega) (by simp [hk])).1.symm

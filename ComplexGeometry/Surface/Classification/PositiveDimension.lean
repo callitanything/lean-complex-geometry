@@ -31,6 +31,7 @@ theorem IsCompactComplexSurface.classification_of_kodairaDimension_pos
   · exact Or.inl (h.isProperlyEllipticSurface_of_kodairaDimension_one he)
   · exact Or.inr ⟨h,he⟩
 
+omit [FiniteDimensional ℂ E] in
 theorem IsProperlyEllipticSurface.not_generalType (h : IsProperlyEllipticSurface E M) :
     ¬ IsSurfaceOfGeneralType E M := by
   intro hg

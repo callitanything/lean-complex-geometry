@@ -31,7 +31,7 @@ include hp d ho
 theorem isEllipticFibration_of_canonicalOrder_pos (hc : ∀ b, IsConnected (p ⁻¹' {b})) :
     IsEllipticFibration E p := by
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
-  exact ⟨hp,hp.continuous.isProperMap,inferInstance,hc,e,
+  exact ⟨hp,hp.continuous.isProperMap,inferInstance,hc,d,
     genus_regularFiber_eq_one_of_canonicalOrder_pos hp ho hc e⟩
 
 /-- The connected factor gives an elliptic fibration even when the

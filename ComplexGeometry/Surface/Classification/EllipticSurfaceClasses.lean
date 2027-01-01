@@ -22,18 +22,20 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include f
 
-omit [T2Space B] in
+omit [FiniteDimensional ℂ E] [T2Space B] in
 theorem compactComplexSurface : IsCompactComplexSurface E X := by
   obtain ⟨b⟩ := f.nonempty
   obtain ⟨x,_⟩ := f.surjective b
   let : ConnectedSpace X := { toNonempty := ⟨x⟩ }
   exact ⟨inferInstance,inferInstance,inferInstance,inferInstance,f.dimension⟩
 
+omit [FiniteDimensional ℂ E] in
 theorem ellipticSurface : IsEllipticSurface E X := by
   obtain ⟨_,_,_⟩ := f.base_properties
   exact ⟨f.compactComplexSurface,B,inferInstance,inferInstance,inferInstance,
     inferInstance,inferInstance,inferInstance,inferInstance,p,f⟩
 
+omit [FiniteDimensional ℂ E] in
 theorem properlyElliptic_iff :
     IsProperlyEllipticSurface E X ↔ kodairaDimension E X = 1 :=
   and_iff_right f.ellipticSurface

@@ -1070,7 +1070,7 @@ example : ∃ (hs : Function.Surjective p) (R : LineCocycle ℂ B B),
     ∀ k : ℕ, Nonempty ((roundedLine A (multipleFiberCorrection hp hs) k).moduleSheaf ≅
       (holomorphicPushforward hp).obj ((canonicalLine E X).power k).moduleSheaf) ∧
       plurigenus E X k = finrank ℂ (roundedLine A (multipleFiberCorrection hp hs) k).sections := by
-  obtain ⟨hs,R,hR,hχ,hA,_,_,_,_,h⟩ := exists_elliptic_dual_formula hp e c hd hc hg hm
+  obtain ⟨hs,R,hR,hχ,hA,_,_,_,_,h⟩ := exists_elliptic_dual_formula hp (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg hm
   exact ⟨hs,R,hR,hχ,hA,h⟩
 
 end EllipticDualFormulaTests
@@ -1180,18 +1180,18 @@ example {k : ℕ} (hk : 0 < k) {f : X → ℂ} (hf : f ∈ canonicalPower E X (k
 
 example (hb : curveGenus B = 0) :
     kodairaDimension E X = 0 ↔ ((canonicalLine E X).power 12).IsTrivial := by
-  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap e c hd hc hg
+  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg
   exact f.kodairaDimension_eq_zero_iff_twelfth_power hm hb
 
 example (hb : curveGenus B = 0) :
     kodairaDimension E X = ⊥ ↔ plurigenus E X 12 = 0 := by
-  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap e c hd hc hg
+  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg
   exact f.kodairaDimension_eq_bot_iff_plurigenus_twelve hm hb
 
 example (hb : curveGenus B = 0) :
     kodairaDimension E X = 1 ↔
       ∃ f ∈ canonicalPower E X 12, f ≠ 0 ∧ ∃ x, f x = 0 := by
-  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap e c hd hc hg
+  let f := IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg
   exact f.kodairaDimension_eq_one_iff_twelfth_vanishing hm hb
 
 example (hb : curveGenus B = 0) (hχ : structureEulerChar E X = 0)
@@ -1661,7 +1661,7 @@ example (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
     (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
     (hc : IsConnected (p ⁻¹' {b})) (hg : (regularFiberAtlas e hp b hd).genus = 1) :
     IsEllipticFibration E p :=
-  IsEllipticFibration.of_regularFiber hp hpr e b hd hc hg
+  IsEllipticFibration.of_regularFiber hp hpr (by simpa [finrank_prod] using e.finrank_eq) b hd hc hg
 
 include ha h in
 example : IsRelativelyMinimal E p ↔ IsMinimalSurface E X :=
@@ -16412,11 +16412,12 @@ example : let A := regularFiberAtlas e hp b hy
       (canonicalLine F ↥(p ⁻¹' {b})).rationalFirstChern = 0 ∧
       complexEulerClass F (TangentSpace 𝓘(ℂ,F) : ↥(p ⁻¹' {b}) → Type) (r := 1) hF = 0 ∧
       topologicalEulerChar ↥(p ⁻¹' {b}) = 0 := by
-  let A := regularFiberAtlas e hp b hy
+  have hD : finrank ℂ E = 3 := by simpa [finrank_prod, hF] using e.finrank_eq
+  let A := regularSurfaceFiberAtlas hD hF hp b hy
   let := A.chartedSpace
   let := A.isManifold
   let := paracompactSpace_fiber hp.continuous b
-  let z := regularFiber_surface_invariants e hF hp b hy hb
+  let z := regularFiber_surface_invariants hD hF hp b hy hb
   exact ⟨z.minimal, z.canonicalFirstChern, z.tangentEuler, z.topologicalEuler⟩
 
 end Fiber
@@ -16516,7 +16517,7 @@ example :
           (holomorphicPushforward hp).obj ((canonicalLine E X).power k).moduleSheaf) ∧
           plurigenus E X k =
             finrank ℂ (roundedLine A (multipleFiberCorrection hp hs) k).sections :=
-  LineCocycle.exists_elliptic_dual_formula hp e c hd hc hg hm
+  LineCocycle.exists_elliptic_dual_formula hp (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg hm
 
 end RawDual
 
@@ -16616,5 +16617,107 @@ example [T2Space X] [CompactSpace X] [ConnectedSpace X] (M : MinimalModel E X) :
   ⟨M.eulerChar_eq, M.canonicalSquare_add_eulerChar⟩
 
 end Stage2aEulerApplications
+
+section RegularFiberDimensionTests
+
+open scoped TauCeti.ComplexManifold
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [TopologicalSpace X] [ChartedSpace E X]
+  [IsManifold 𝓘(ℂ,E) ∞ X] [TopologicalSpace B] [ChartedSpace ℂ B]
+  [IsManifold 𝓘(ℂ) ∞ B] {p : X → B}
+
+omit [FiniteDimensional ℂ E] in
+example (d : finrank ℂ E = 2) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    EmbeddedAtlas ℂ E (p ⁻¹' {b}) := regularCurveFiberAtlas d hp b hd
+
+omit [FiniteDimensional ℂ E] in
+example (f : IsEllipticFibration E p) : IsEllipticFibration E p :=
+  ⟨f.holomorphic, f.proper, f.nonempty, f.connected, f.dimension,
+    fun b hd ↦ f.regularFiber_genus_eq_one b hd⟩
+
+omit [FiniteDimensional ℂ E] in
+example (f : IsEllipticFibration E p) (b : B)
+    (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    (regularCurveFiberAtlas f.dimension f.holomorphic b hd).genus = 1 :=
+  f.regularFiber_genus_eq_one b hd
+
+omit [FiniteDimensional ℂ E] in
+example [T2Space X] [T2Space B] [PreconnectedSpace X] [PreconnectedSpace B]
+    (d : finrank ℂ E = 2) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
+    (b : B) (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hc : IsConnected (p ⁻¹' {b})) (hg : (regularCurveFiberAtlas d hp b hd).genus = 1) :
+    IsEllipticFibration E p := IsEllipticFibration.of_regularFiber hp hpr d b hd hc hg
+
+example (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p) (hn : Nonempty B)
+    (hc : ∀ b, IsConnected (p ⁻¹' {b})) (e : E ≃ₗ[ℂ] ℂ × ℂ)
+    (hg : ∀ b (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)),
+      (regularFiberAtlas e hp b hd).genus = 1) : IsEllipticFibration E p :=
+  ⟨hp, hpr, hn, hc, (by simpa [finrank_prod] using e.finrank_eq), fun b hd ↦ hg b hd⟩
+
+example [T2Space X] [CompactSpace X] [PreconnectedSpace X] [T2Space B] [CompactSpace B]
+    [ConnectedSpace B] [Nontrivial B] (d : finrank ℂ E = 2)
+    (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hc : IsConnected (p ⁻¹' {b})) (hg : (regularCurveFiberAtlas d hp b hd).genus = 1)
+    (hm : IsRelativelyMinimal E p) :
+    ∃ R : LineCocycle ℂ B B, Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage hp) := by
+  obtain ⟨_,R,hR,_⟩ := LineCocycle.exists_elliptic_dual_formula hp d b hd hc hg hm
+  exact ⟨R,hR⟩
+
+omit [FiniteDimensional ℂ E] in
+example {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (d : finrank ℂ E = 3) (hF : finrank ℂ F = 2)
+    (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    EmbeddedAtlas F E (p ⁻¹' {b}) := regularSurfaceFiberAtlas d hF hp b hd
+
+omit [FiniteDimensional ℂ E] in
+example {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [T2Space X] [CompactSpace X] [T1Space B] (d : finrank ℂ E = 3)
+    (hF : finrank ℂ F = 2) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hb : bettiNumber X 2 = 0) :
+    @RegularFiberSurfaceInvariants F ↥(p ⁻¹' {b}) _ _ (Module.finite_of_finrank_eq_succ hF) _
+      (regularSurfaceFiberAtlas d hF hp b hd).chartedSpace
+      (regularSurfaceFiberAtlas d hF hp b hd).isManifold _
+      (paracompactSpace_fiber hp.continuous b) hF :=
+  regularFiber_surface_invariants d hF hp b hd hb
+
+example [T2Space X] [CompactSpace X] [T1Space B] (d : finrank ℂ E = 3)
+    (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hd : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hb : bettiNumber X 2 = 0) :
+    let A := regularSurfaceFiberAtlas (F := ℂ × ℂ) d (by simp [finrank_prod]) hp b hd
+    letI := A.chartedSpace
+    letI := A.isManifold
+    letI := paracompactSpace_fiber hp.continuous b
+    IsMinimalSurface (ℂ × ℂ) ↥(p ⁻¹' {b}) := by
+  have hF : finrank ℂ (ℂ × ℂ) = 2 := by simp [finrank_prod]
+  let A := regularSurfaceFiberAtlas (F := ℂ × ℂ) d hF hp b hd
+  let := A.chartedSpace
+  let := A.isManifold
+  let := paracompactSpace_fiber hp.continuous b
+  exact (regularFiber_surface_invariants (F := ℂ × ℂ) d hF hp b hd hb).minimal
+
+end RegularFiberDimensionTests
+
+section EmptyRegularFiberTests
+
+private def emptyFiberMap : ℂ × ℂ → ℂ := fun _ => 0
+private theorem emptyFiberMap_smooth : ContMDiff 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ) ∞ emptyFiberMap :=
+  contMDiff_const
+private theorem emptyFiberMap_regular (x : ℂ × ℂ) (hx : emptyFiberMap x = 1) :
+    Function.Surjective (mfderiv 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ) emptyFiberMap x) := by
+  simp [emptyFiberMap] at hx
+
+example : EmbeddedAtlas ℂ (ℂ × ℂ) (emptyFiberMap ⁻¹' {1}) :=
+  regularCurveFiberAtlas (by simp [finrank_prod]) emptyFiberMap_smooth 1 emptyFiberMap_regular
+
+example : regularCurveFiberAtlas (by simp [finrank_prod]) emptyFiberMap_smooth 1
+    emptyFiberMap_regular = regularFiberAtlas (LinearEquiv.refl ℂ (ℂ × ℂ))
+      emptyFiberMap_smooth 1 emptyFiberMap_regular := rfl
+
+end EmptyRegularFiberTests
 
 end ComplexGeometry.Tests

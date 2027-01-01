@@ -37,7 +37,7 @@ theorem plurigenus_bounds_of_elliptic (k : ℕ) :
     let n := roundedDegree (multipleFiberCorrection hp hs) d k
     (n + 1 - curveGenus B).toNat ≤ plurigenus E X k ∧
       plurigenus E X k ≤ (n + 1).toNat := by
-  obtain ⟨_,R,_,_,hdeg,_,_,_,_,hP⟩ := exists_elliptic_dual_formula hp e c hd hc hg hm
+  obtain ⟨_,R,_,_,hdeg,_,_,_,_,hP⟩ := exists_elliptic_dual_formula hp (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg hm
   have h := finrank_roundedLine_bounds (R.homLine (canonicalLine ℂ B))
     (multipleFiberCorrection hp hs) k
   rw [hdeg,← (hP k).2] at h
@@ -57,7 +57,7 @@ theorem plurigenus_of_elliptic_genus_zero (hb : curveGenus B = 0) (k : ℕ) :
 theorem canonicalOrder_of_elliptic_genus_zero
     (hb : curveGenus B = 0) (hz : ellipticDegree hp hs = 0) :
     canonicalOrder E X = commonDenominator (multipleFiberCorrection hp hs) := by
-  obtain ⟨_,R,⟨ρ⟩,_,hdeg,_⟩ := exists_elliptic_dual_formula hp e c hd hc hg hm
+  obtain ⟨_,R,⟨ρ⟩,_,hdeg,_⟩ := exists_elliptic_dual_formula hp (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg hm
   let L := R.homLine (canonicalLine ℂ B)
   let Q := multipleFiberCorrection hp hs
   have h : rationalDegree Q L.degree = 0 :=

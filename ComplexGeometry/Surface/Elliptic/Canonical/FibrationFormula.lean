@@ -50,7 +50,7 @@ theorem exists_elliptic_dual_formula :
             finrank ℂ (roundedLine R.homCanonical (multipleFiberCorrection h.holomorphic h.surjective) k).sections := by
   obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFiber
   obtain ⟨hs,R,hR,hχ,hdeg,φ,ψ,he,hprop,hP⟩ :=
-    LineCocycle.exists_elliptic_dual_formula h.holomorphic e c hd hc hg hm
+    LineCocycle.exists_elliptic_dual_formula h.holomorphic h.dimension c hd hc hg hm
   exact ⟨R,hR,hχ,hdeg,φ,ψ,he,hprop,hP⟩
 
 /-- For a relatively minimal elliptic fibration on a compact preconnected Hausdorff surface over

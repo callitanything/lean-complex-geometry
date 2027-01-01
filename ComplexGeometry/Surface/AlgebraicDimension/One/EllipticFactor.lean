@@ -31,7 +31,7 @@ theorem isEllipticFibration_of_algebraicDimension_le_one
     (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hc : ∀ b, IsConnected (p ⁻¹' {b})) :
     IsEllipticFibration E p := by
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
-  exact ⟨hp,hp.continuous.isProperMap,inferInstance,hc,e,
+  exact ⟨hp,hp.continuous.isProperMap,inferInstance,hc,d,
     fun b ↦ genus_regularFiber_eq_one_of_algebraicDimension_le_one hp b ha hc e⟩
 
 omit [CompactSpace B] in
