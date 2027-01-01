@@ -10371,4 +10371,83 @@ example (x : M) (w : (LineCocycle.ofBundle E V).bundleCore.Fiber x) :
 
 end LineBundleTotalSpaceComparison
 
+section LineBundleOperationsComparison
+
+open Bundle TopologicalSpace CategoryTheory Opposite HolomorphicModule
+open scoped Bundle TensorProduct
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M]
+  (V W : M → Type)
+  [TopologicalSpace (TotalSpace ℂ V)] [∀ x, TopologicalSpace (V x)]
+  [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)] [FiberBundle ℂ V] [VectorBundle ℂ ℂ V]
+  [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℂ,E)]
+  [TopologicalSpace (TotalSpace ℂ W)] [∀ x, TopologicalSpace (W x)]
+  [∀ x, AddCommGroup (W x)] [∀ x, Module ℂ (W x)] [FiberBundle ℂ W] [VectorBundle ℂ ℂ W]
+  [ContMDiffVectorBundle ∞ ℂ W 𝓘(ℂ,E)]
+
+example (U : Opens M) (s : onOpen (BundleSections.moduleSheaf E ℂ V) U)
+    (t : onOpen (BundleSections.moduleSheaf E ℂ W) U) (x : U) :
+    (((LineCocycle.bundleTensorModuleIso E V W).hom.val.app (op U) (sectionTensor s t)) :
+      ((LineCocycle.ofBundle E V).tensor (LineCocycle.ofBundle E W)).sectionsOn U).val x =
+        LineCocycle.bundleTensorFiberEquiv E V W x.val
+          (((BundleSections.onOpenEquiv E ℂ V U s).val x) ⊗ₜ[ℂ]
+            ((BundleSections.onOpenEquiv E ℂ W U t).val x)) :=
+  LineCocycle.bundleTensorModuleIso_apply_fiber E V W U s t x
+
+example (U P : Opens M) (h : P ≤ U)
+    (a : onOpen (BundleSections.moduleSheaf E ℂ V) P)
+    (u : onOpen (moduleDual (BundleSections.moduleSheaf E ℂ V)) U) (x : P) :
+    (LineCocycle.bundleDualFiberEquiv E V x.val).symm
+        (((LineCocycle.bundleDualModuleIso E V).hom.val.app (op U) u :
+          ((LineCocycle.ofBundle E V).homLine (LineCocycle.trivial E M)).sectionsOn U).val
+            (Opens.inclusion h x))
+      ((BundleSections.onOpenEquiv E ℂ V P a).val x) = dualAt u h a x :=
+  LineCocycle.bundleDualModuleIso_apply_fiber E V U P h a u x
+
+section Pullback
+variable {F N : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [TopologicalSpace N] [ChartedSpace F N] (f : ContMDiffMap 𝓘(ℂ,F) 𝓘(ℂ,E) N M ∞)
+
+example (x : N) : (LineCocycle.pullbackAddCommGroup E V f x).toAddCommMonoid =
+    (inferInstance : AddCommMonoid ((f *ᵖ V) x)) := by rfl
+
+example (s : ContMDiffSection 𝓘(ℂ,E) ℂ ∞ V) :
+    (LineCocycle.ofBundlePullbackIso E V f).sectionsEquiv
+      (LineCocycle.ofBundleSectionsEquiv F (f *ᵖ V)
+        (LineCocycle.pullbackBundleSections E V f s)) =
+    (LineCocycle.ofBundle E V).pullbackSections f.contMDiff (LineCocycle.ofBundleSectionsEquiv E V s) :=
+  LineCocycle.ofBundlePullbackIso_sections E V f s
+end Pullback
+
+section TensorFiber
+variable [∀ x : M, TopologicalSpace
+    ((LineCocycle.ofBundle E V).bundleCore.Fiber x ⊗[ℂ]
+      (LineCocycle.ofBundle E W).bundleCore.Fiber x)]
+  [∀ x : M, IsModuleTopology ℂ
+    ((LineCocycle.ofBundle E V).bundleCore.Fiber x ⊗[ℂ]
+      (LineCocycle.ofBundle E W).bundleCore.Fiber x)]
+example (x : M) (v : V x) (w : W x) :
+    ((LineCocycle.ofBundle E V).tensorBundleEquiv (LineCocycle.ofBundle E W) x).symm
+      (LineCocycle.bundleCoord V x v ⊗ₜ[ℂ] LineCocycle.bundleCoord W x w) =
+        LineCocycle.bundleTensorFiberEquiv E V W x (v ⊗ₜ[ℂ] w) := by
+  rw [LineCocycle.tensorBundleEquiv_symm_tmul, LineCocycle.bundleTensorFiberEquiv_tmul]
+end TensorFiber
+
+section ConcretePullbacks
+local notation "TV" => Bundle.Trivial ℂ ℂ
+private def identityCurve : ContMDiffMap 𝓘(ℂ) 𝓘(ℂ) ℂ ℂ ∞ := ⟨id, contMDiff_id⟩
+private def constantCurve : ContMDiffMap 𝓘(ℂ) 𝓘(ℂ) ℂ ℂ ∞ := ⟨fun _ ↦ 0, contMDiff_const⟩
+example (s : ContMDiffSection 𝓘(ℂ) ℂ ∞ TV) (x : ℂ) :
+    LineCocycle.pullbackBundleSections ℂ TV identityCurve s x = s x := by
+  rw [LineCocycle.pullbackBundleSections_apply]
+  rfl
+example (s : ContMDiffSection 𝓘(ℂ) ℂ ∞ TV) (x : ℂ) :
+    LineCocycle.pullbackBundleSections ℂ TV constantCurve s x = s 0 := by
+  rw [LineCocycle.pullbackBundleSections_apply]
+  rfl
+end ConcretePullbacks
+
+end LineBundleOperationsComparison
+
 end ComplexGeometry.Tests

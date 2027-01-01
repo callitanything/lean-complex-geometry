@@ -312,6 +312,12 @@ For a line bundle $V$ with model fiber $\mathbb C$, the [comparison of section s
 
 The [biholomorphism of total spaces](ComplexGeometry/LineBundle/Section/TotalSpaceComparison.lean) from $V$ to the bundle glued from its cocycle preserves the projection to $X$. On each fiber it is the complex-linear isomorphism given by the preferred frame. The inverse reconstructs the vector from its coefficient. The total spaces may lie in larger universes than those used for sheaf cohomology.
 
+For two line bundles $V,W$ with sheaves of sections $\mathcal V,\mathcal W$, [the tensor comparison](ComplexGeometry/LineBundle/Section/BundleOperations.lean) identifies $\mathcal V\otimes_{\mathcal O_X}\mathcal W$ with the section sheaf of the tensor product of their cocycles. On pure tensors it multiplies the two scalar coefficients. The dual comparison identifies $\mathcal V^\vee$ with the section sheaf of the cocycle for maps from $V$ to the trivial line. The product of the dual coefficient and the coefficient of a section recovers their evaluation, also after restricting to a smaller open set.
+
+The [fiber maps](ComplexGeometry/LineBundle/Section/BundleFiberOperations.lean) act on the algebraic tensor product $V_x\otimes_{\mathbb C} W_x$ and on the dual $V_x^*$. The tensor map takes $v\otimes w$ to the product of the preferred coefficients. The dual map sends $\varphi$ to its value on the vector with coefficient $1$. These are linear identifications on each fiber.
+
+For a holomorphic map $f$ into $X$, [the pullback comparison](ComplexGeometry/LineBundle/Section/BundlePullback.lean) identifies the cocycle of the pullback bundle with the pullback of the cocycle. On sections the pullback takes the value $s(f(x))$ at $x$. See [the three calculations](FirstSteps.md#tensor-products-duals-and-pullbacks-of-line-bundles).
+
 ### Comparing sheaf cohomology with ANNS
 
 For a complex manifold $X$ of dimension $n$, choose complex linear coordinates on its model space. In `ANNSComparison`, [`coordinateAtlas` and `pure`](ComplexGeometry/Sheaf/Comparison/ANNS/Atlas.lean) give an ANNS atlas of pure dimension $n$. The same file proves that the two notions of holomorphic function agree. The resulting isomorphism `structureIso` of sheaves of rings preserves complex constants.

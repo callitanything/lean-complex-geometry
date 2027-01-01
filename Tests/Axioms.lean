@@ -17175,3 +17175,22 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.ofBundleTotalDiffeomorph_add
 #print axioms ComplexGeometry.LineCocycle.ofBundleTotalDiffeomorph_smul
 #print axioms ComplexGeometry.LineCocycle.ofBundleTotalDiffeomorph_section
+
+#print axioms ComplexGeometry.LineCocycle.bundleTensorFiberEquiv
+#print axioms ComplexGeometry.LineCocycle.bundleTensorFiberEquiv_tmul
+#print axioms ComplexGeometry.LineCocycle.bundleDualFiberEquiv
+#print axioms ComplexGeometry.LineCocycle.bundleDualFiberEquiv_apply
+#print axioms ComplexGeometry.LineCocycle.bundleDualFiberEquiv_evaluate
+#print axioms ComplexGeometry.LineCocycle.bundleTensorModuleIso
+#print axioms ComplexGeometry.LineCocycle.bundleTensorModuleIso_apply
+#print axioms ComplexGeometry.LineCocycle.bundleTensorModuleIso_apply_fiber
+#print axioms ComplexGeometry.LineCocycle.bundleDualModuleIso
+#print axioms ComplexGeometry.LineCocycle.bundleDualModuleIso_apply
+#print axioms ComplexGeometry.LineCocycle.bundleDualModuleIso_apply_fiber
+#print axioms ComplexGeometry.LineCocycle.pullbackAddCommGroup
+#print axioms ComplexGeometry.LineCocycle.ofBundlePullbackIso
+#print axioms ComplexGeometry.LineCocycle.bundleCoord_pullback
+#print axioms ComplexGeometry.LineCocycle.ofBundlePullbackIso_apply
+#print axioms ComplexGeometry.LineCocycle.pullbackBundleSections
+#print axioms ComplexGeometry.LineCocycle.pullbackBundleSections_apply
+#print axioms ComplexGeometry.LineCocycle.ofBundlePullbackIso_sections
