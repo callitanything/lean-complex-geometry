@@ -10,10 +10,11 @@ public import ComplexGeometry.LineBundle.Tensor.ModuleTensor
 In top degree `Ωⁿ ⊗ N` is the tensor product of the canonical module and
 `N`. For a line bundle `L` it is the module of `K ⊗ L`. Both isomorphisms
 evaluate a form on a chosen basis of the model space. A change of basis
-multiplies them by the determinant in `topEquiv_change`.
+multiplies them by the determinant in `topEquiv_change`. The model and manifold lie in
+`Type` as required by the sheaf of holomorphic forms.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open CategoryTheory TopologicalSpace IsManifold Opposite Module
 open scoped Manifold ContDiff
@@ -30,9 +31,11 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   (e : Basis (Fin n) ℂ E) (N : SheafOfModules.{0} (holomorphicStructureSheaf E X)) {U : Opens X}
 
 /-- Top forms with coefficients in `N`, by evaluation on the basis. -/
-def coefficientTopIso : coefficientSheaf n N ≅ moduleTensor (canonicalLine E X).moduleSheaf N :=
+@[expose] def coefficientTopIso : coefficientSheaf n N ≅ moduleTensor (canonicalLine E X).moduleSheaf N :=
   moduleTensorIso (topIso X e) (Iso.refl N)
 
+/-- Evaluation on top forms with coefficients sends a pure tensor to the tensor of its value
+and the coefficient section. -/
 theorem coefficientTopIso_formTensor (w : sections E n U) (b : onOpen N U) :
     (coefficientTopIso e N).hom.val.app (op U) (formTensor w b) =
       sectionTensor (A := (canonicalLine E X).moduleSheaf) (topSectionsEquiv e U w) b :=
@@ -43,7 +46,7 @@ theorem coefficientTopIso_formTensor (w : sections E n U) (b : onOpen N U) :
 variable {ι : Type*} (L : LineCocycle E X ι)
 
 /-- Top forms with values in a line bundle are sections of `K ⊗ L`. -/
-def coefficientLineIso : coefficientSheaf n L.moduleSheaf ≅
+@[expose] def coefficientLineIso : coefficientSheaf n L.moduleSheaf ≅
     ((canonicalLine E X).tensor L).moduleSheaf :=
   coefficientTopIso e L.moduleSheaf ≪≫ (canonicalLine E X).tensorModuleIso L
 

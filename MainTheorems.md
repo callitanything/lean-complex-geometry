@@ -384,7 +384,7 @@ $$
 
 It follows that $\partial^2=0$, $\bar\partial^2=0$ and $\partial\bar\partial+\bar\partial\partial=0$. The wedge product of forms of types $(p,q)$ and $(p',q')$ has [type $(p+p',q+q')$](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Wedge.lean).
 
-The Dolbeault theorems above and the Serre duality theorems below describe forms by their coordinates in charts. [`formEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Global.lean) identifies the forms of type $(p,q)$ with values in the trivial line bundle, in that description, with the smooth forms of type $(p,q)$ on $X$. The identification [commutes with $\bar\partial$](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Differential.lean). At each point, the product of the coordinates of two forms corresponds to [the wedge product of their values](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Wedge.lean).
+The Dolbeault and Serre duality comparisons with ANNS use forms described in charts. [`formEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Global.lean) identifies the forms of type $(p,q)$ with values in the trivial line bundle, in that description, with the smooth forms of type $(p,q)$ on $X$. The identification [commutes with $\bar\partial$](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Differential.lean). At each point, the product of the coordinates of two forms corresponds to [the wedge product of their values](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Wedge.lean).
 
 ### Hermitian metrics and the decomposition of forms
 
@@ -570,7 +570,18 @@ For a line cocycle `L`, [`IndexInterop.index_chern_euler`](hrr/ComplexGeometryHR
 
 ### Serre duality on compact complex manifolds
 
-Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$ and $\mathcal F$ an $\mathcal O_X$-module with [local frames of fixed finite rank](ComplexGeometry/Sheaf/Module/Rank/LocalFrames.lean). Write $\mathcal F^\vee=\mathcal{H}om(\mathcal F,\mathcal O_X)$. For $q+\ell=n$ there is a complex linear isomorphism
+Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$ and $\mathcal F$ an $\mathcal O_X$-module with [local frames of fixed finite rank](ComplexGeometry/Sheaf/Module/Rank/LocalFrames.lean). Write $\mathcal F^\vee=\mathcal{H}om(\mathcal F,\mathcal O_X)$. For $q+\ell=n$, take the cup product of two classes in the indicated order, evaluate the dual, and apply the trace on top forms. This gives a perfect pairing
+
+$$
+H^q(X,\mathcal F)\times H^\ell(X,\Omega_X^n\otimes\mathcal F^\vee)
+\longrightarrow H^n(X,\Omega_X^n)\longrightarrow\mathbb C.
+$$
+
+Use [`SerreDuality.topPairing`](ComplexGeometry/Sheaf/Duality/TopPairing.lean) to evaluate it and `SerreDuality.topDualityEquiv` to obtain the isomorphism from the first space to the linear dual of the second. Its value on $x,y$ is the pairing itself. Local frames supply the exactness needed for the cup product. The formulas `topPairing_eq_of_frames` and `topDualityEquiv_eq_of_frames` show that changing the frames leaves both maps unchanged. The [examples](FirstSteps.md#pair-classes-of-complementary-degrees) use this isomorphism to test vanishing.
+
+#### Comparison using the canonical line
+
+In the presentation by the canonical line, the duality isomorphism has the form
 
 $$
 H^q(X,\mathcal F) \simeq H^\ell(X,K_X\otimes\mathcal F^\vee)^\vee.
@@ -600,7 +611,15 @@ $$
 
 For example, doubling a coordinate on a curve doubles $T_e$. On a class of top forms, evaluation by $j_{e'}$ contributes the compensating factor.
 
-The pairing is also a cup product. By [`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean) it is the composite, without a sign, of the cup product
+For the second argument, let $J_e=H^\ell(j_e\otimes\mathrm{id})$. The map on coefficients is [`HolomorphicForm.coefficientTopIso`](ComplexGeometry/Sheaf/HolomorphicForm/CanonicalCoefficients.lean). Write $P$ for `topPairing`, $P_e$ for `serrePairing`, and $D_e$ for `serreDualityEquiv`. The comparisons `topPairing_eq_serrePairing` and `topDualityEquiv_eq_serreDualityEquiv` give
+
+$$
+P(x,y)=P_e(x,J_e y)=(-1)^q D_e(x)(J_e y).
+$$
+
+If we fix a class $z$ with canonical-line coefficients and change $e$ to $e'$, the same [determinant formula](ComplexGeometry/Sheaf/Duality/PairingCoordinates.lean) as for $T_e$ holds for both $P_e(x,z)$ and $D_e(x)(z)$. The factor cancels when we also transport the class by $J_{e'}$.
+
+The canonical-line pairing is also a cup product. By [`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean) it is the composite, without a sign, of the cup product
 
 $$
 H^q(X,\mathcal F)\times H^\ell(X,K_X\otimes\mathcal F^\vee)\to H^n(X,\mathcal F\otimes(K_X\otimes\mathcal F^\vee)),
@@ -614,7 +633,7 @@ $$
 H^q(X,L) \simeq H^\ell(X,\mathcal{H}om(L,K_X))^\vee,
 $$
 
-and [the two isomorphisms agree](ComplexGeometry/Sheaf/Duality/LineBundle.lean) after identifying $K_X\otimes L^\vee$ with $\mathcal{H}om(L,K_X)$. In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$ (`topCohomologyEquiv`). For $q\gt n$, $H^q(X,L)=0$.
+and [the two isomorphisms with canonical-line coefficients agree](ComplexGeometry/Sheaf/Duality/LineBundle.lean) after identifying $K_X\otimes L^\vee$ with $\mathcal{H}om(L,K_X)$. In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$ (`topCohomologyEquiv`). For $q\gt n$, $H^q(X,L)=0$.
 
 The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. For the comparison of integrals in arbitrary linear coordinates, import `ComplexGeometry.Sheaf.Duality.TopTraceCoordinates`. Its formula `integralTopForm_eq_coordinates` uses the inverse of the comparison of typed forms with scalar forms in those coordinates.
 

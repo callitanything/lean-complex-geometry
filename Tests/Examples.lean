@@ -9965,4 +9965,68 @@ example {n : ℕ} (e e' : E ≃L[ℂ] (Fin n → ℂ))
 
 end SerreTraceCoordinateExamples
 
+namespace SerreTopPairingExamples
+
+open SerreDuality ANNSComparison HolomorphicModule CategoryTheory TopologicalSpace
+
+
+variable (E M : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] {n : ℕ} (d : Module.finrank ℂ E = n)
+  (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) {r r' : ℕ}
+  (hf : HasLocalFrames N r) (hf' : HasLocalFrames N r')
+
+example {q l : ℕ} (h : q + l = n) (x : moduleCohomology N q)
+    (y : moduleCohomology (HolomorphicForm.coefficientSheaf n (moduleDual N)) l) :
+    topDualityEquiv E M d N hf h x y = topPairing E M d N hf h x y :=
+  topDualityEquiv_apply E M d N hf h x y
+
+example {q l : ℕ} (h : q + l = n) :
+    topPairing E M d N hf h = topPairing E M d N hf' h :=
+  topPairing_eq_of_frames E M d N hf hf' h
+
+example (d : Module.finrank ℂ E = 1) (e : E ≃L[ℂ] (Fin 1 → ℂ))
+    (x : moduleCohomology N 1)
+    (y : moduleCohomology (HolomorphicForm.coefficientSheaf 1 (moduleDual N)) 0) :
+    topDualityEquiv E M d N hf (by omega : 1 + 0 = 1) x y =
+      -serreDualityEquiv E M e N hf (by omega : 1 + 0 = 1) x
+        (moduleCohomologyEquiv 0
+          (HolomorphicForm.coefficientTopIso (coordinateBasis e) (moduleDual N)) y) := by
+  have hd : d = e.toLinearEquiv.finrank_eq.trans (Module.finrank_fin_fun ℂ) := Subsingleton.elim _ _
+  rw [hd]
+  simpa using topDualityEquiv_eq_serreDualityEquiv E M N hf (by omega : 1 + 0 = 1) e x y
+
+example {q l : ℕ} (h : q + l = n) (e : E ≃L[ℂ] (Fin n → ℂ))
+    (x : moduleCohomology N q) (y : moduleCohomology (dualCoefficients E M N) l) :
+    serrePairing E M e N hf h x y =
+      topPairing E M d N hf h x
+        ((moduleCohomologyEquiv l (HolomorphicForm.coefficientTopIso (coordinateBasis e) (moduleDual N))).symm y) := by
+  have hd : d = e.toLinearEquiv.finrank_eq.trans (Module.finrank_fin_fun ℂ) := Subsingleton.elim _ _
+  rw [hd, topPairing_eq_serrePairing]
+  change _ = serrePairing E M e N hf h x
+    ((moduleCohomologyEquiv l (HolomorphicForm.coefficientTopIso (coordinateBasis e) (moduleDual N)))
+        ((moduleCohomologyEquiv l (HolomorphicForm.coefficientTopIso (coordinateBasis e) (moduleDual N))).symm y))
+  rw [LinearEquiv.apply_symm_apply]
+
+example [IsEmpty M] {q l : ℕ} (h : q + l = n) :
+    topDualityEquiv E M d N (r := 0) (fun x ↦ isEmptyElim x) h =
+      topDualityEquiv E M d N (r := 1) (fun x ↦ isEmptyElim x) h :=
+  topDualityEquiv_eq_of_frames E M d N (r := 0) (fun x ↦ isEmptyElim x)
+    (r' := 1) (fun x ↦ isEmptyElim x) h
+
+section CoordinateComparison
+variable (V : Type*) [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+  (X : Type) [TopologicalSpace X] [ChartedSpace V X] [IsManifold 𝓘(ℂ,V) ∞ X]
+  [T2Space X] [CompactSpace X] {m : ℕ} (e e' : V ≃L[ℂ] (Fin m → ℂ))
+  (A : SheafOfModules.{0} (holomorphicStructureSheaf V X)) {s : ℕ} (ha : HasLocalFrames A s)
+
+example {q l : ℕ} (h : q + l = m) (x : moduleCohomology A q)
+    (y : moduleCohomology (dualCoefficients V X A) l) :
+    LinearMap.det (e.toContinuousLinearMap ∘L e'.symm.toContinuousLinearMap).toLinearMap *
+      serreDualityEquiv V X e' A ha h x y = serreDualityEquiv V X e A ha h x y :=
+  serreDualityEquiv_change V X e e' A ha h x y
+end CoordinateComparison
+
+end SerreTopPairingExamples
+
 end ComplexGeometry.Tests
