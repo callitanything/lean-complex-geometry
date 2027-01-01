@@ -11,7 +11,7 @@ Regularity is imposed only on the fixed-frame coefficients. The factors
 are constrained only on the overlaps on which they have meaning.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Set TopologicalSpace
 open scoped Manifold ContDiff
@@ -41,7 +41,7 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (L : LineCocycle E M ι) {i j : ι} {x : M}
 
 /-- The complex line with one global frame. -/
-def trivial (E M : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
+@[expose] def trivial (E M : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [TopologicalSpace M] [ChartedSpace E M] : LineCocycle E M Unit where
   domain _ := ⊤
   indexAt _ := ()
@@ -71,24 +71,27 @@ theorem factor_inv (hi : x ∈ L.domain i) (hj : x ∈ L.domain j) :
   simpa [mul_comm] using h
 
 /-- Coefficient of a section in a fixed frame. -/
-def coeff (s : M → ℂ) (i : ι) (x : M) : ℂ := L.factor (L.indexAt x) i x * s x
+@[expose] def coeff (s : M → ℂ) (i : ι) (x : M) : ℂ := L.factor (L.indexAt x) i x * s x
 
+/-- The coefficient in the preferred frame is the stored pointwise value. -/
 @[simp]
 theorem coeff_indexAt (s : M → ℂ) (x : M) : L.coeff s (L.indexAt x) x = s x := by
   simp [coeff, L.self _ _ (L.mem_domain x)]
 
+/-- On an overlap, coefficients change by the transition factor. -/
 theorem coeff_change (s : M → ℂ) (hi : x ∈ L.domain i) (hj : x ∈ L.domain j) :
     L.coeff s j x = L.factor i j x * L.coeff s i x := by
   unfold coeff
   rw [L.comp (L.indexAt x) i j x (L.mem_domain x) hi hj]
   ring
 
+/-- On a frame domain, the coefficient and the stored value vanish together. -/
 theorem coeff_eq_zero_iff (s : M → ℂ) (hi : x ∈ L.domain i) :
     L.coeff s i x = 0 ↔ s x = 0 := by
   simp [coeff, L.factor_ne_zero (L.mem_domain x) hi]
 
 /-- Holomorphic sections in the preferred frames. -/
-def sections : Submodule ℂ (M → ℂ) where
+@[expose] def sections : Submodule ℂ (M → ℂ) where
   carrier := {s | ∀ i, ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ) ∞ (L.coeff s i) (L.domain i)}
   add_mem' := by
     intro s t hs ht
@@ -115,6 +118,7 @@ def sections : Submodule ℂ (M → ℂ) where
     rw [he]
     exact contMDiffOn_const.mul (hs i)
 
+/-- A section is characterized by holomorphic coefficients on all frame domains. -/
 theorem mem_sections_iff {s : M → ℂ} :
     s ∈ L.sections ↔ ∀ i, ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ) ∞ (L.coeff s i) (L.domain i) := by
   rfl

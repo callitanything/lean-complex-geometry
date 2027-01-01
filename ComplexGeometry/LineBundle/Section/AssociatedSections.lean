@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Divisor.Arc.ArcOrder
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
-import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociationRegular
 
 /-!
 # Comparing sections by their local equations
@@ -49,7 +49,27 @@ theorem orderAlong_eq_of_mem_domain (s : L.sections) {c : ℂ → M}
   change curveOrderAt (L.coeff s.val j ∘ c) 0 = _
   rw [← curveOrderAt_model, curveOrderAt_congr hh, curveOrderAt_mul ha' hs', hz, zero_add]
 
-variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
+private theorem divides_of_associated (hs : Dense {x | s.val x ≠ 0})
+    (h : ∀ x, LocallyAssociatedAt E (L.coeff s.val (L.indexAt x))
+      (A.coeff u.val (A.indexAt x)) x) : DividesSection s u := by
+  apply dividesSection_of_local hs
+  intro x
+  obtain ⟨g,hg,_,he⟩ := h x
+  refine ⟨g, ?_, he⟩
+  let i := L.indexAt x
+  let j := A.indexAt x
+  let V : Set M := (L.domain i) ∩ (A.domain j)
+  have hV : IsOpen V := (L.domain i).isOpen.inter (A.domain j).isOpen
+  have hx : x ∈ V := ⟨L.mem_domain x,A.mem_domain x⟩
+  apply LocallyAssociatedAt.eventually_regular_multiplier hV hx ?_ ?_ hg he
+  · intro y hy
+    apply ((mem_closure_iff_frequently.mp (hs y)).and_eventually
+      ((L.domain i).isOpen.mem_nhds hy.1)).mono
+    intro z hz
+    exact (L.coeff_eq_zero_iff s.val hz.2).not.mpr hz.1
+  · intro y hy
+    exact (locallyAssociatedAt_coeff L s.val hy.1 (L.mem_domain y)).trans
+      ((h y).trans (locallyAssociatedAt_coeff A u.val (A.mem_domain y) hy.2))
 
 theorem exists_iso_of_associated (hs : Dense {x | s.val x ≠ 0})
     (h : ∀ x, ∃ i j, x ∈ L.domain i ∧ x ∈ A.domain j ∧
@@ -68,16 +88,8 @@ theorem exists_iso_of_associated (hs : Dense {x | s.val x ≠ 0})
       simpa only [L.coeff_indexAt, A.coeff_indexAt, mem_ofPred_eq] using hh.symm
     rw [he]
     exact hs
-  have hsu : DividesSection s u := by
-    apply dividesSection_of_local hs
-    intro x
-    obtain ⟨g, hg, hne, he⟩ := hx x
-    exact ⟨g, eventually_contMDiffAt_scalar hg, he⟩
-  have hus : DividesSection u s := by
-    apply dividesSection_of_local hu
-    intro x
-    obtain ⟨g, hg, hne, he⟩ := (hx x).symm
-    exact ⟨g, eventually_contMDiffAt_scalar hg, he⟩
+  have hsu : DividesSection s u := divides_of_associated hs hx
+  have hus : DividesSection u s := divides_of_associated hu (fun x ↦ (hx x).symm)
   exact hsu.exists_iso hus hs
 
 end ComplexGeometry.LineCocycle

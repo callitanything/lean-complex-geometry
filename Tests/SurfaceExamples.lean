@@ -10398,6 +10398,33 @@ example (M : MinimalModel E X) (h : Nonempty (M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(
 
 end
 
+section ProjectivePlaneDoubleLine
+open TauCeti Module LineCocycle ProjectivePlane
+open scoped TauCeti.ComplexManifold ProjectivePlane
+
+example :
+    let e := Diffeomorph.refl 𝓘(ℂ,ℂ × ℂ) ProjectivePlane ∞
+    let L := hyperplane.pullback e.contMDiff
+    let s := coordinate e 1
+    let d := ProjectivePlane.surface.dimension
+    arithmeticGenus (L.tensorSections L s s) = 2 * arithmeticGenus s ∧
+      2 * arithmeticGenus s - 2 = (canonicalLine (ℂ × ℂ) ProjectivePlane).intersectionNumber d L + 1 := by
+  intro e L s d
+  have hs : Dense {x | s.val x ≠ 0} := L.dense_nonzero (coordinate_ne_zero e 1)
+  have hi : L.intersectionNumber d L = 1 := hyperplane_square e d
+  have ha : arithmeticGenus (L.tensorSections L s s) =
+      arithmeticGenus s + arithmeticGenus s + L.intersectionNumber d L - 1 :=
+    arithmeticGenus_add d hs hs
+  have hadj : 2 * arithmeticGenus s - 2 =
+      (canonicalLine (ℂ × ℂ) ProjectivePlane).intersectionNumber d L + L.intersectionNumber d L :=
+    arithmeticGenus_adjunction d hs
+  rw [hi] at ha hadj
+  constructor
+  · omega
+  · exact hadj
+
+end ProjectivePlaneDoubleLine
+
 section
 open scoped ProjectivePlane TauCeti.ComplexManifold
 

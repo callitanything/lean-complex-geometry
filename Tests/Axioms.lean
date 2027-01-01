@@ -17230,3 +17230,24 @@ run_cmd do
 #print axioms ComplexGeometry.SmallManifoldModel.t2Space
 #print axioms ComplexGeometry.SmallManifoldModel.connectedSpace
 #print axioms ComplexGeometry.SmallManifoldModel.isEmpty
+
+#print axioms ComplexGeometry.CartierEquations.domain
+#print axioms ComplexGeometry.CartierEquations.indexAt
+#print axioms ComplexGeometry.CartierEquations.mem_domain
+#print axioms ComplexGeometry.CartierEquations.equation
+#print axioms ComplexGeometry.CartierEquations.regular
+#print axioms ComplexGeometry.CartierEquations.nonzero
+#print axioms ComplexGeometry.CartierEquations.agree
+#print axioms ComplexGeometry.CartierEquations.ofSection
+#print axioms ComplexGeometry.CartierEquations.ofSection_equation
+#print axioms ComplexGeometry.CartierEquations.ofSection_factor
+#print axioms ComplexGeometry.CartierEquations.ofSection_canonicalSection_apply
+#print axioms ComplexGeometry.CartierEquations.ofSection_canonicalSection_equation
+#print axioms ComplexGeometry.CartierEquations.ofSectionIso
+#print axioms ComplexGeometry.CartierEquations.ofSectionIso_apply
+#print axioms ComplexGeometry.CartierEquations.ofSectionIso_sections
+#print axioms ComplexGeometry.CartierEquations.existsUnique_ofSection_iso
+#print axioms ComplexGeometry.LineCocycle.iso_eq_of_dense
+#print axioms ComplexGeometry.LineCocycle.existsUnique_iso_iff_locallyAssociated
+#print axioms ComplexGeometry.eventually_continuousAt_of_contMDiffAt_scalar
+#print axioms ComplexGeometry.LocallyAssociatedAt.eventually_regular_multiplier

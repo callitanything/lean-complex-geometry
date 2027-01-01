@@ -24,8 +24,7 @@ variable {F E M : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 open LineCocycle
 
-variable [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E]
-
+/-- Regular local equations define a transverse canonical section with the given zero set. -/
 theorem CartierEquations.isDefiningSection {ι : Type*} (D : CartierEquations E M ι)
     (h : ∀ i x, x ∈ D.domain i → IsRegularEquationAt E S (D.equation i) x) :
     IsDefiningSection D.canonicalSection S := by
@@ -41,6 +40,8 @@ theorem CartierEquations.isDefiningSection {ι : Type*} (D : CartierEquations E 
   change Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) (D.line.coeff D.canonicalSection.val i) x)
   rw [hd]
   exact hi.surjective hx
+
+variable [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E]
 
 namespace IsSmoothHypersurface
 

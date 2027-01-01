@@ -10,7 +10,7 @@ A section of a tensor product is allowed to have arbitrary local
 coefficients subject to the transition rule.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Set TopologicalSpace
 open scoped Manifold ContDiff Topology
@@ -23,7 +23,7 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {κ : Type*} (K : LineCocycle E M κ)
 
 /-- Common refinement and product multipliers. -/
-def tensor : LineCocycle E M (ι × κ) where
+@[expose] def tensor : LineCocycle E M (ι × κ) where
   domain i := L.domain i.1 ⊓ K.domain i.2
   indexAt x := (L.indexAt x, K.indexAt x)
   mem_domain x := ⟨L.mem_domain x, K.mem_domain x⟩
@@ -42,13 +42,14 @@ def tensor : LineCocycle E M (ι × κ) where
       K.comp i.2 j.2 k.2 x hi.2 hj.2 hk.2]
     ring
 
+/-- The tensor-product coefficient is the product of the two coefficients. -/
 theorem tensor_coeff_mul (s t : M → ℂ) (i : ι) (j : κ) (x : M) :
     (L.tensor K).coeff (s * t) (i, j) x = L.coeff s i x * K.coeff t j x := by
   simp [coeff, tensor]
   ring
 
 /-- The map on sections induced by tensoring, in the preferred frames. -/
-def tensorSections : L.sections →ₗ[ℂ] K.sections →ₗ[ℂ] (L.tensor K).sections where
+@[expose] def tensorSections : L.sections →ₗ[ℂ] K.sections →ₗ[ℂ] (L.tensor K).sections where
   toFun s :=
     { toFun := fun t ↦ ⟨s.val * t.val, by
         apply (L.tensor K).mem_sections_iff.mpr
@@ -86,13 +87,14 @@ def tensorSections : L.sections →ₗ[ℂ] K.sections →ₗ[ℂ] (L.tensor K).
     funext x
     simp [Pi.mul_apply]
 
+/-- Tensoring sections multiplies their preferred-frame values pointwise. -/
 @[simp]
 theorem tensorSections_apply (s : L.sections) (t : K.sections) (x : M) :
     (L.tensorSections K s t).val x = s.val x * t.val x := by
   rfl
 
 /-- An integral tensor power. Negative degrees use the dual. -/
-def power (m : ℤ) : LineCocycle E M ι where
+@[expose] def power (m : ℤ) : LineCocycle E M ι where
   domain := L.domain
   indexAt := L.indexAt
   mem_domain := L.mem_domain

@@ -55,6 +55,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Euler numbers and point contractions | [ComplexGeometry.Surface.MinimalModel.NoetherTransfer](ComplexGeometry/Surface/MinimalModel/NoetherTransfer.lean) |
 | Descending sections to a curve | [ComplexGeometry.Fibration.DirectImage.CurveDirectImage](ComplexGeometry/Fibration/DirectImage/CurveDirectImage.lean) |
 | Vanishing on regular fibers | [ComplexGeometry.Fibration.BaseChange.RegularSectionJump](ComplexGeometry/Fibration/BaseChange/RegularSectionJump.lean) |
+| Effective divisors and arithmetic adjunction | [ComplexGeometry.Divisor.Equation.Section](ComplexGeometry/Divisor/Equation/Section.lean) and [ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction](ComplexGeometry/Surface/Adjunction/ArithmeticAdjunction.lean) |
 | Smooth hypersurfaces and their divisor lines | [ComplexGeometry.Divisor.Hypersurface.Adjunction](ComplexGeometry/Divisor/Hypersurface/Adjunction.lean) |
 | Self-intersection and genus | [ComplexGeometry.Surface.Adjunction.AdjunctionGenus](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) |
 | Local order of contact | [ComplexGeometry.Surface.Intersection.Local.LocalIntersection](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) |
@@ -679,6 +680,62 @@ example {B ι : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
 Use `regularFiberSections hp L b hd` for the section space. The theorem `regularFiberSections_eq` identifies it with the sections computed using any embedded atlas on that fiber. For noncompact fibers, remember that `Module.finrank` returns zero if the space is infinite-dimensional. Here properness makes each fiber compact. On a compact Hausdorff fiber, [`regularFiberSections_finiteDimensional`](ComplexGeometry/Fibration/DirectImage/Frame/RegularFiberDimension.lean) gives finite dimensionality. Use `regularFiberSectionDimension_pos_iff` to pass between positive dimension and existence of a nonzero section.
 
 The hypothesis `hd` says that the differential is surjective at every point over `b`. An empty fiber satisfies it and has section dimension zero. The generic dimension `r` is a lower bound on every regular fiber. A nonzero section at a value `c` where the dimension equals `r` would force a nonzero section at `b`. Use `closed_discrete_regularFiberSections_of_eq_zero` to work with the exceptional set itself. This result concerns regular fibers and makes no assertion about the dimension on a singular fiber.
+
+## Describe an effective divisor
+
+An effective Cartier divisor can be given by a line bundle `L` and a section `s` whose nonzero locus is dense. On a disconnected manifold, the condition `s ≠ 0` alone allows the section to vanish identically on a component. Keep the multiplicities by using the local equations of `s`.
+
+To go in the other direction, start with `D : CartierEquations E X ι`. Its line bundle is `D.line`. The coefficients of its canonical section recover the equations on each member of the cover.
+
+```lean
+section
+variable {ι : Type*} (D : CartierEquations E X ι)
+
+example (i : ι) (x : X) (hx : x ∈ D.domain i) :
+    D.line.coeff D.canonicalSection.val i x = D.equation i x :=
+  D.coeff_canonicalSection hx
+
+example : Dense {x | D.canonicalSection.val x ≠ 0} :=
+  D.dense_ne_zero
+
+example (i : ι) (x : X) (hx : x ∈ D.domain i) :
+    (CartierEquations.ofSection D.line D.canonicalSection D.dense_ne_zero).equation i x =
+      D.equation i x :=
+  D.ofSection_canonicalSection_equation hx
+
+variable (L : LineCocycle E X ι) (s : L.sections) (hs : Dense {x | s.val x ≠ 0})
+
+example (i : ι) (x : X) :
+    (CartierEquations.ofSection L s hs).equation i x = L.coeff s.val i x :=
+  CartierEquations.ofSection_equation L s hs i x
+
+example : ∃! e : L.Iso (CartierEquations.ofSection L s hs).line,
+    e.sectionsEquiv s = (CartierEquations.ofSection L s hs).canonicalSection :=
+  CartierEquations.existsUnique_ofSection_iso L s hs
+end
+```
+
+The constructions above work on a charted space, even with an infinite-dimensional model. They need neither compactness nor the Hausdorff condition.
+
+Use `LineCocycle.existsUnique_iso_iff_locallyAssociated` to compare two pairs. They give the same divisor exactly when their local equations differ by holomorphic units. The isomorphism of line bundles carrying one section to the other is then unique. At a common zero you can use `D.factor_eq` to compute the transition from the relation on a neighborhood. For example, the multiplier taking $z^2$ to $2z^2$ at zero is $2$.
+
+On a compact Hausdorff complex surface, arithmetic adjunction applies to the whole divisor, including multiplicities. Tensoring two sections adds their divisors. The formula also applies to two copies of the same divisor.
+
+```lean
+section
+open LineCocycle
+variable {ι : Type*} (D : CartierEquations E X ι) (d : Module.finrank ℂ E = 2)
+
+example : 2 * arithmeticGenus D.canonicalSection - 2 =
+    (canonicalLine E X).intersectionNumber d D.line + D.line.intersectionNumber d D.line :=
+  arithmeticGenus_adjunction d D.dense_ne_zero
+
+example : arithmeticGenus (D.line.tensorSections D.line D.canonicalSection D.canonicalSection) =
+    arithmeticGenus D.canonicalSection + arithmeticGenus D.canonicalSection +
+      D.line.intersectionNumber d D.line - 1 :=
+  arithmeticGenus_add d D.dense_ne_zero D.dense_ne_zero
+end
+```
 
 ## From a smooth hypersurface to its divisor line
 

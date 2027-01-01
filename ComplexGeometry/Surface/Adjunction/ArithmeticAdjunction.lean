@@ -7,7 +7,7 @@ public import ComplexGeometry.Surface.Adjunction.MultipleDivisorGenus
 # Arithmetic adjunction for arbitrary effective divisors on compact surfaces
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -54,6 +54,7 @@ theorem arithmeticGenus_add (hs : Dense {x | s.val x ≠ 0}) (ht : Dense {x | t.
       arithmeticGenus s + arithmeticGenus t + L.intersectionNumber h K - 1 :=
   arithmeticGenus_add_of_mem h hs ht (mem_riemannRochSubgroup_of_section h ht)
 
+/-- The arithmetic genus of a multiple effective divisor, including multiplicities. -/
 theorem arithmeticGenus_multiple (hs : Dense {x | s.val x ≠ 0}) (n : ℕ) :
     2 * arithmeticGenus (L.powSection s n) =
       2 + n * (2 * arithmeticGenus s - 2) +

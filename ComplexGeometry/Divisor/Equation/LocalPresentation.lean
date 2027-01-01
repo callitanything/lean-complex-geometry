@@ -38,8 +38,6 @@ theorem dense_weightedSection (m : J → ℕ) (hs : ∀ j, Dense {x | (s j).val 
   intro j hj
   exact pow_ne_zero _ (hx j (Finset.mem_univ j))
 
-variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
-
 theorem presents_of_local (hs : ∀ j, Dense {x | (s j).val x ≠ 0})
     (h : ∀ x, ∃ (i : ∀ j, ι j) (k : κ), (∀ j, x ∈ (L j).domain (i j)) ∧
       x ∈ A.domain k ∧ LocallyAssociatedAt E

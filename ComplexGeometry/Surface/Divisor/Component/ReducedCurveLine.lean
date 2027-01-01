@@ -8,7 +8,7 @@ public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 # Divisor line and numerical invariants of a reduced curve
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -29,18 +29,20 @@ namespace IsAnalyticHypersurface
 variable (h : IsAnalyticHypersurface E S)
 
 /-- The line of the reduced divisor with the given support. -/
-def reducedLine : LineCocycle E X X := h.exists_reduced_section.choose
+@[expose] def reducedLine : LineCocycle E X X := h.exists_reduced_section.choose
 
-def reducedSection : h.reducedLine.sections := h.exists_reduced_section.choose_spec.choose
+@[expose] def reducedSection : h.reducedLine.sections := h.exists_reduced_section.choose_spec.choose
 
 theorem isReduced_reducedSection : h.reducedLine.IsReducedSection h.reducedSection S :=
   h.exists_reduced_section.choose_spec.choose_spec
 
-def arithmeticGenus : ℤ := LineCocycle.arithmeticGenus h.reducedSection
+/-- The arithmetic genus of the reduced divisor with this support. A section with
+the same support and nonreduced multiplicities can have a different arithmetic genus. -/
+@[expose] def arithmeticGenus : ℤ := LineCocycle.arithmeticGenus h.reducedSection
 
 variable [CompactSpace X] [T2Space X] (d : finrank ℂ E = 2)
 
-def intersectionNumber (k : IsAnalyticHypersurface E T) : ℤ :=
+@[expose] def intersectionNumber (k : IsAnalyticHypersurface E T) : ℤ :=
   h.reducedLine.intersectionNumber d k.reducedLine
 
 include d in
