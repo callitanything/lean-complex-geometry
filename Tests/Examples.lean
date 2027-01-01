@@ -10084,4 +10084,51 @@ end Sphere
 
 end SerreTopLineExamples
 
+namespace HarmonicRepresentativeExamples
+
+open ANNSComparison FormComparison HolomorphicModule
+open ANNS.ChapterIII.ComplexGeometry HolBundle.Presentation CategoryTheory TopologicalSpace
+
+section Scalar
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] (g : HermitianMetric E M)
+
+example (p : ℕ) (u : moduleCohomology (HolomorphicForm.moduleSheaf E M p) 0) :
+    typedDolbeaultClass E M p 0
+      ⟨((g.harmonicDolbeaultEquiv p 0).symm u).val,
+        g.typedDelBar_of_harmonic ((g.harmonicDolbeaultEquiv p 0).symm u).property⟩ = u := by
+  rw [← g.harmonicDolbeaultEquiv_apply, LinearEquiv.apply_symm_apply]
+
+example (p q : ℕ) :
+    g.scalarLineHarmonicForms (HermitianMetric.constantMetric E M) p q = g.harmonicForms p q :=
+  g.scalarLineHarmonicForms_constant p q
+
+example (h : HermitianMetric.ScalarLineMetric E M) (p q : ℕ)
+    (v : g.scalarLineHarmonicForms h p q) : (g.scalarLineCycle h p q v).val = v.val :=
+  g.scalarLineCycle_apply h p q v
+
+example (h : HermitianMetric.ScalarLineMetric E M) (p q : ℕ)
+    (v : g.scalarLineHarmonicForms h p q) :
+    g.scalarLineHarmonicEquiv h p q v = typedDolbeaultClass E M p q (g.scalarLineCycle h p q v) :=
+  g.scalarLineHarmonicEquiv_apply h p q v
+end Scalar
+
+section Index
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
+  {r r' : ℕ} (hf : HasLocalFrames N r) (hf' : HasLocalFrames N r')
+
+example (N' : SheafOfModules.{0} (holomorphicStructureSheaf E M))
+    (hN' : HasLocalFrames N' r') (hi : Nonempty (N ≅ N')) :
+    dolbeaultOperatorIndex E M N hf = dolbeaultOperatorIndex E M N' hN' :=
+  dolbeaultOperatorIndex_eq_of_iso E M N hf N' hN' hi
+
+example : dolbeaultOperatorIndex E M N hf = dolbeaultOperatorIndex E M N hf' :=
+  dolbeaultOperatorIndex_eq_of_iso E M N hf N hf' ⟨Iso.refl N⟩
+end Index
+
+end HarmonicRepresentativeExamples
+
 end ComplexGeometry.Tests

@@ -15524,7 +15524,6 @@ run_cmd do
 #print axioms ComplexGeometry.DolIndex.cokernel_finite
 #print axioms ComplexGeometry.DolIndex.index_eq_sum
 #print axioms ComplexGeometry.DolIndex.operator_form
-#print axioms ComplexGeometry.ANNSComparison.dolbeault_index_eq_eulerChar
 
 -- Finite products of smooth forms.
 #print axioms ComplexGeometry.DolFinite.restrictProduct
@@ -16633,7 +16632,6 @@ run_cmd do
 #print axioms ComplexGeometry.ANNSComparison.scalarDolbeaultEquiv
 #print axioms ComplexGeometry.ANNSComparison.finiteDimensional_holomorphicForm_cohomology
 #print axioms ComplexGeometry.ANNSComparison.subsingleton_holomorphicForm_cohomology
-#print axioms ComplexGeometry.ANNSComparison.existsUnique_scalarHarmonic
 
 #print axioms ComplexGeometry.ANNSComparison.tensorUnit_pure
 #print axioms ComplexGeometry.ANNSComparison.omegaUnit_value
@@ -16738,6 +16736,28 @@ run_cmd do
 #print axioms ComplexGeometry.ANNSComparison.coordinateBasis_apply
 #print axioms ComplexGeometry.SerreDuality.scalarIntegral_relabel
 #print axioms ComplexGeometry.SerreDuality.topTrace
+#print axioms ComplexGeometry.HermitianMetric.typedDelBar_of_harmonic
+#print axioms ComplexGeometry.HermitianMetric.constantMetric
+#print axioms ComplexGeometry.HermitianMetric.harmonicDolbeaultEquiv
+#print axioms ComplexGeometry.HermitianMetric.harmonicDolbeaultEquiv_apply
+#print axioms ComplexGeometry.HermitianMetric.existsUnique_harmonicDolbeault
+#print axioms ComplexGeometry.HermitianMetric.ScalarLineMetric
+#print axioms ComplexGeometry.HermitianMetric.scalarLineHarmonicForms
+#print axioms ComplexGeometry.HermitianMetric.scalarLineHarmonicForms_constant
+#print axioms ComplexGeometry.HermitianMetric.scalarLineHarmonicEquiv
+#print axioms ComplexGeometry.HermitianMetric.scalarLineCycle
+#print axioms ComplexGeometry.HermitianMetric.scalarLineCycle_apply
+#print axioms ComplexGeometry.HermitianMetric.scalarLineHarmonicEquiv_apply
+#print axioms ComplexGeometry.HermitianMetric.scalarMetricComparison
+#print axioms ComplexGeometry.HermitianMetric.scalarMetricComparison_apply
+#print axioms ComplexGeometry.HermitianMetric.scalarMetricComparison_unique
+#print axioms ComplexGeometry.HermitianMetric.scalarHarmonicCoordinatesEquiv
+#print axioms ComplexGeometry.HermitianMetric.scalarHarmonicCoordinatesEquiv_apply
+#print axioms ComplexGeometry.HermitianMetric.scalarHarmonicCoordinatesEquiv_unique
+#print axioms ComplexGeometry.dolbeaultOperatorIndex
+#print axioms ComplexGeometry.dolbeaultOperatorIndex_eq_eulerChar
+#print axioms ComplexGeometry.dolbeaultOperatorIndex_eq_operator
+#print axioms ComplexGeometry.dolbeaultOperatorIndex_eq_of_iso
 #print axioms ComplexGeometry.HolomorphicForm.coefficientTopIso
 #print axioms ComplexGeometry.SerreDuality.topPairing
 #print axioms ComplexGeometry.SerreDuality.topPairing_eq_cup

@@ -9365,10 +9365,12 @@ example (e0 : E ≃L[ℂ] (Fin 0 → ℂ)) (h0 : HolomorphicModule.HasLocalFrame
   subsingleton_cohomology E X e0 N h0 (by decide)
 
 example : (FrechetOperator.operator (DolIndex.complex g h 0)).index = moduleEulerChar N :=
-  dolbeault_index_eq_eulerChar E X e N hf g h
+  (dolbeaultOperatorIndex_eq_operator E X N hf e g h).symm.trans
+    (dolbeaultOperatorIndex_eq_eulerChar E X N hf)
 
 example : (DolFinite.finiteFormOperator g h 0).index = moduleEulerChar N := by
-  rw [DolFinite.finiteFormOperator_index, dolbeault_index_eq_eulerChar E X e N hf g h]
+  rw [DolFinite.finiteFormOperator_index, ← dolbeaultOperatorIndex_eq_operator E X N hf e g h,
+    dolbeaultOperatorIndex_eq_eulerChar]
 
 example (hn : n = 0) : DolFinite.finiteOperator g h 0 = 0 :=
   DolFinite.finiteOperator_dim_zero g h 0 hn
@@ -9376,7 +9378,8 @@ example (hn : n = 0) : DolFinite.finiteOperator g h 0 = 0 :=
 example (e0 : E ≃L[ℂ] (Fin 0 → ℂ)) (h0 : HolomorphicModule.HasLocalFrames N 0)
     (g0 : Fundamental.Metric (pure E X e0)) (k0 : (framedBundle E X e0 N h0).data.Metric) :
     (FrechetOperator.operator (DolIndex.complex g0 k0 0)).index = moduleEulerChar N :=
-  dolbeault_index_eq_eulerChar E X e0 N h0 g0 k0
+  (dolbeaultOperatorIndex_eq_operator E X N h0 e0 g0 k0).symm.trans
+    (dolbeaultOperatorIndex_eq_eulerChar E X N h0)
 
 end
 
@@ -15017,7 +15020,21 @@ example (g : Fundamental.Metric (pure E X e))
     (u : moduleCohomology (HolomorphicForm.moduleSheaf E X p) q) :
     ∃! v : Hodge.harmonic g h p q,
       scalarDolbeaultEquiv E X e p q (Hodge.harmonicToClass g h p q v) = u :=
-  existsUnique_scalarHarmonic E X e p q g h u
+  by
+    let gm : HermitianMetric E X := Classical.choice (HermitianMetric.nonempty (E := E) (M := X))
+    let w := (gm.harmonicDolbeaultEquiv p q).symm u
+    refine ⟨gm.scalarHarmonicCoordinatesEquiv e g h p q w, ?_, ?_⟩
+    · change scalarDolbeaultEquiv E X e p q
+        (Hodge.harmonicToClass g h p q (gm.scalarHarmonicCoordinatesEquiv e g h p q w)) = u
+      rw [gm.scalarHarmonicCoordinatesEquiv_apply, ← gm.harmonicDolbeaultEquiv_apply]
+      exact (gm.harmonicDolbeaultEquiv p q).apply_symm_apply u
+    · intro v hv
+      apply (formHarmonicEquiv E X e g h (scalarFormCoefficients E X e p) q).injective
+      change scalarDolbeaultEquiv E X e p q (Hodge.harmonicToClass g h p q v) =
+        scalarDolbeaultEquiv E X e p q
+          (Hodge.harmonicToClass g h p q (gm.scalarHarmonicCoordinatesEquiv e g h p q w))
+      rw [hv, gm.scalarHarmonicCoordinatesEquiv_apply, ← gm.harmonicDolbeaultEquiv_apply]
+      exact ((gm.harmonicDolbeaultEquiv p q).apply_symm_apply u).symm
 
 -- The coefficients at p = 0 are the functions themselves.
 open Opposite in
