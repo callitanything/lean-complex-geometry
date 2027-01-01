@@ -879,6 +879,8 @@ public import ComplexGeometry.Curve.Normalization.Uniqueness
 public import ComplexGeometry.Curve.Normalization.UniversalProperty
 public import ComplexGeometry.Fibration.DirectImage.RankOne.NormalizedImage
 public import ComplexGeometry.LineBundle.Section.OfBundle
+public import ComplexGeometry.LineBundle.Section.BundleComparison
+public import ComplexGeometry.LineBundle.Section.TotalSpaceComparison
 public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
 public import ComplexGeometry.Curve.Canonical.OneFormDivisor
 public import ComplexGeometry.Curve.Trace.OpenDifferentialTrace

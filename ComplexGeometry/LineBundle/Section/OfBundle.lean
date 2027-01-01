@@ -124,6 +124,7 @@ def ofBundleSectionsEquiv :
     funext x
     exact map_smul (bundleCoord V x) c (s x)
 
+/-- The section comparison evaluates in the preferred frame at each point. -/
 @[simp]
 theorem ofBundleSectionsEquiv_apply (s : ContMDiffSection 𝓘(ℂ, E) ℂ ∞ V) (x : M) :
     (ofBundleSectionsEquiv E V s).val x = bundleCoord V x (s x) := by
