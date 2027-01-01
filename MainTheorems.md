@@ -58,7 +58,9 @@ The [cotangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/Coherence.lean) is
 
 ## Compact complex surfaces of algebraic dimension one
 
-Let $X$ be a compact connected complex surface. Its [algebraic dimension](ComplexGeometry/Manifold/Meromorphic/AlgebraicDimension.lean) is the transcendence degree of its field of meromorphic functions over $\mathbb C$. Assume $a(X)=1$.
+For a complex manifold $X$, [`algebraicDimension`](ComplexGeometry/Manifold/Meromorphic/AlgebraicDimension.lean) is the transcendence degree over $\mathbb C$ of the algebra of meromorphic functions. On a connected manifold this algebra is a field, and `algebraicDimension_eq_zero_iff` characterizes dimension zero by the constancy of all meromorphic functions. For compact Hausdorff $X$, [`algebraicDimension_le_finrank`](ComplexGeometry/LineBundle/Growth/MeromorphicBound.lean) bounds the algebraic dimension by the complex dimension, even when $X$ is disconnected.
+
+Now let $X$ be a compact connected complex surface with $a(X)=1$.
 
 ### Existence and descent of the elliptic fibration
 

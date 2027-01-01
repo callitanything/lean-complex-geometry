@@ -25,6 +25,7 @@ local notation "J" => 𝓘(ℝ,E)
 set_option maxHeartbeats 850000
 set_option backward.isDefEq.respectTransparency false
 
+/-- The complex orientation of a complex surface, indexed by its real dimension four. -/
 def surfaceOrientation (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] (M : Type*) [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℂ,E) 1 M] (h : finrank ℂ E = 2) :

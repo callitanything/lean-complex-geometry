@@ -23,6 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℂ,E) ∞ Y] [T2Space Y]
   [ConnectedSpace X] [ConnectedSpace Y] {p : X → Y}
 
+omit [ConnectedSpace Y] in
 theorem IsPointBlowdown.algebraicDimension_eq (h : IsPointBlowdown E p) :
     algebraicDimension E X = algebraicDimension E Y := by
   apply h.isModificationOffFinite.algebraicDimension_eq

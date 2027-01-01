@@ -24,12 +24,14 @@ variable [ConnectedSpace M] (S : IsCompactComplexSurface E M)
 
 include S
 
+omit [ConnectedSpace M] in
 theorem IsCompactComplexSurface.algebraicDimension_le_two :
     algebraicDimension E M ≤ 2 := by
   have := S.compact
   have := S.hausdorff
   simpa [S.dimension] using algebraicDimension_le_finrank E M
 
+omit [ConnectedSpace M] in
 /-- The three values in the case distinction by algebraic dimension. -/
 theorem IsCompactComplexSurface.algebraicDimension_cases :
     algebraicDimension E M = 0 ∨ algebraicDimension E M = 1 ∨ algebraicDimension E M = 2 := by

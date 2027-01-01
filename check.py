@@ -154,9 +154,11 @@ def check_examples(jobs):
         for name in EXAMPLES:
             run("lake", "env", "lean", name)
         return
-    # Each process loads the full library. Bound both levels of parallelism.
+    # Each process loads the full library. Share the requested thread budget
+    # between them and keep the default of two threads per process in CI.
+    threads = max(1, int(os.environ.get("LEAN_NUM_THREADS", "4")) // jobs)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        results = [pool.submit(run, "lake", "env", "lean", name, threads=2) for name in EXAMPLES]
+        results = [pool.submit(run, "lake", "env", "lean", name, threads=threads) for name in EXAMPLES]
         for result in results:
             result.result()
 
@@ -168,7 +170,7 @@ def main():
     parser.add_argument("--verbose", action="store_true", help="show each module and axiom report")
     parser.add_argument("--timings", action="store_true", help="report elapsed time for each check stage")
     parser.add_argument("--example-jobs", type=int, choices=(1, 2), default=1,
-                        help="run one example file at a time, or two with two Lean threads each")
+                        help="run one example file at a time, or split LEAN_NUM_THREADS between two files")
     args = parser.parse_args()
     with stage("Inventory", args.timings):
         modules, mathlib = inventory()

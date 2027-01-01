@@ -25,6 +25,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 |---|---|
 | Scalar Dolbeault cohomology | [ComplexGeometry.Manifold.Hermitian.Dolbeault](ComplexGeometry/Manifold/Hermitian/Dolbeault.lean) |
 | Hodge pieces and Hodge numbers | [ComplexGeometry.Manifold.Hermitian.Hodge](ComplexGeometry/Manifold/Hermitian/Hodge.lean) |
+| Integral classes of type $(1,1)$ | [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) |
 | Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
 | A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
@@ -105,6 +106,19 @@ example (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
       moduleCohomology (HolomorphicForm.moduleSheaf E X 1) 1 :=
   hodgePieceEquiv (p := 1) (q := 1) hK
 ```
+
+## From an integral class to a line bundle
+
+For an integral class `a` of degree two, `integralDeRhamClass E a` is the complex de Rham class with the same periods. If this class has a closed representative of type $(1,1)$, the Lefschetz theorem gives a holomorphic line bundle with first Chern class `a`. No Kähler metric is needed.
+
+```lean
+example (a : ANNS.AlgebraicTopology.SingularCohomology X ℤ 2)
+    (h : integralDeRhamClass E a ∈ hodgePiece E X 2 1 1) :
+    ∃ L : LineCocycle E X X, L.firstChern = a :=
+  lefschetz_one_one a h
+```
+
+In this example compactness and the Hausdorff property give Lean the paracompactness instance needed to write `L.firstChern`. The theorem itself also applies to a Hausdorff space with `[SigmaCompactSpace X]`. In that setting use `obtain ⟨L, hL⟩ := lefschetz_one_one a h` in your proof. To write `L.firstChern` explicitly inside the proof, first add `have : ParacompactSpace X := paracompactSpace_of_sigmaCompact_complexManifold E`.
 
 ## Hard Lefschetz
 
