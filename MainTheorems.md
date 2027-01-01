@@ -302,6 +302,12 @@ If $X$ is compact and $\mathcal F$ is coherent, then $H^q(X,\mathcal F)$ is fini
 
 See [`IsCoherent.finiteDimensional_cohomology`](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean).
 
+### Holomorphic sections of a Mathlib vector bundle
+
+For a holomorphic vector bundle $V$ on $X$ with model fiber $F$, [`BundleSections.moduleSheaf`](ComplexGeometry/Sheaf/Bundle/Sections.lean) gives the $\mathcal O_X$-module $\mathcal V$ of holomorphic sections. On any open set, restriction and multiplication by holomorphic functions act pointwise. The complex-linear isomorphism `BundleSections.cohomologyZero` identifies $H^0(X,\mathcal V)$ with Mathlib's `ContMDiffSection` for the complex model.
+
+When $F$ is finite-dimensional, `BundleSections.hasLocalFrames` gives local frames of rank $\dim_{\mathbb C}F$. These constructions need no compactness or separation assumptions on $X$. If $X$ is a compact Hausdorff complex manifold, `BundleSections.finiteDimensional_cohomologyZero` gives finite-dimensionality in degree zero even when the base model has no finite-dimensionality hypothesis. If the base model is also finite-dimensional, the [finiteness theorem](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Dolbeault.lean) then applies in every degree. See [the examples with a vector bundle and the tangent bundle](FirstSteps.md#from-a-mathlib-vector-bundle-to-its-sheaf-of-sections).
+
 ### Comparing sheaf cohomology with ANNS
 
 For a complex manifold $X$ of dimension $n$, choose complex linear coordinates on its model space. In `ANNSComparison`, [`coordinateAtlas` and `pure`](ComplexGeometry/Sheaf/Comparison/ANNS/Atlas.lean) give an ANNS atlas of pure dimension $n$. The same file proves that the two notions of holomorphic function agree. The resulting isomorphism `structureIso` of sheaves of rings preserves complex constants.

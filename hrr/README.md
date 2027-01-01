@@ -37,6 +37,34 @@ The [characteristic number](ComplexGeometryHRR/SheafCharacteristicNumber.lean) u
 - The [complex orientation](ComplexGeometryHRR/HolomorphicOrientation.lean) uses [consecutive real and imaginary parts](ComplexGeometryHRR/InterleavedBasis.lean). In dimension two the [comparison with the core](ComplexGeometryHRR/SurfaceOrientationComparison.lean) identifies the fundamental classes and the integral of two first Chern classes with the surface intersection number. On a compact connected curve, [`integral_line_degree`](ComplexGeometryHRR/CurveConvention.lean) shows that the integral of the first Chern class is the degree. It uses the negative of TauCeti's homological orientation, whose fundamental class is [`curveFundamentalClass`](../ComplexGeometry/Topology/Orientation/Curve/CurveFundamentalClass.lean).
 - On a complex line the Thom class evaluates to $+1$ on the [positive triangle](vendor/AtiyahSinger/Topology/ComplexOrientationClass.lean) with vertices $-1-i,1,i$. For a line cocycle `L`, [`index_chern_euler` and `index_chern_lift`](ComplexGeometryHRR/LineConvention.lean) compare conventions. The index library's first Chern class is `-L.eulerClass` and, under the stated topological hypotheses, `L.firstChernLift`.
 
+### Start from a Mathlib vector bundle
+
+Suppose `V` is a holomorphic vector bundle with finite-dimensional model fiber `F` on a compact Hausdorff complex manifold. Use its [sheaf of holomorphic sections](../ComplexGeometry/Sheaf/Bundle/Sections.lean) and the local frames from its bundle structure. You can apply the finite sum formula directly.
+
+~~~lean
+module
+import ComplexGeometryHRR
+import ComplexGeometry.Sheaf.Bundle.Sections
+
+open Bundle ComplexGeometry Module
+open scoped Manifold ContDiff
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
+  {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  (V : X → Type) [TopologicalSpace (TotalSpace F V)]
+  [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [FiberBundle F V] [VectorBundle ℂ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℂ, E)]
+
+example :
+    ((∑ q ∈ Finset.range (finrank ℂ E + 1),
+      (-1 : ℤ) ^ q * finrank ℂ (moduleCohomology (BundleSections.moduleSheaf E F V) q) : ℤ) : ℚ) =
+      chernCharacterToddNumber _ (BundleSections.hasLocalFrames E F V) :=
+  hirzebruchRiemannRoch_sum _ (BundleSections.hasLocalFrames E F V)
+~~~
+
+The characteristic number on the right uses the sheaf of sections. In degree zero, `BundleSections.cohomologyZero E F V` identifies the cohomology group on the left with the holomorphic sections of `V`.
+
 ### Noether's formula on a surface
 
 For a compact Hausdorff complex surface `X`, let `d` witness that the complex dimension is two. The [topological Euler characteristic](../ComplexGeometry/Topology/Betti/Euler.lean) is the alternating sum of the Betti numbers. [Noether's formula](ComplexGeometryHRR/NoetherFormula.lean) expresses it in terms of the structure sheaf and the self-intersection of the canonical bundle.
