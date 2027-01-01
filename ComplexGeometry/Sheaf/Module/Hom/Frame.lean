@@ -130,6 +130,7 @@ theorem isFreeTuple_dualFrame [DecidableEq I] (hs : IsFreeTuple s) : IsFreeTuple
     rw [funext (sum_smul_dualFrame hs e)]
     exact (frameHomEquiv (unitModule E X) hs e).symm.bijective⟩
 
+/-- The dual of a locally framed module has local frames of the same rank. -/
 theorem HasLocalFrames.moduleDual {r : ℕ} (hf : HasLocalFrames N r) :
     HasLocalFrames (moduleDual N) r := fun x ↦ by
   obtain ⟨U,hx,s,hs⟩ := hf x

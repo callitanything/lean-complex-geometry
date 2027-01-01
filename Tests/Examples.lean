@@ -10197,4 +10197,51 @@ end EmptyFrames
 
 end BundleDolbeaultExamples
 
+namespace SerreBundleEvaluationExamples
+
+open SerreDuality HolomorphicModule
+
+section GeneralUniverse
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
+  {r q l : ℕ} (hf : HasLocalFrames N r)
+  (v v' : bundleDolbeaultCycles E M N hf 0 q)
+  (w w' : dualBundleDolbeaultCycles E M N hf (Module.finrank ℂ E) l)
+example (hne : q + l ≠ Module.finrank ℂ E) : bundleSerreIntegral E M N hf v w = 0 :=
+  bundleSerreIntegral_eq_zero E M N hf hne v w
+example (hv : bundleDolbeaultClass E M N hf 0 q v = bundleDolbeaultClass E M N hf 0 q v')
+    (hw : dualBundleDolbeaultClass E M N hf (Module.finrank ℂ E) l w =
+      dualBundleDolbeaultClass E M N hf (Module.finrank ℂ E) l w') :
+    bundleSerreIntegral E M N hf v w = bundleSerreIntegral E M N hf v' w' :=
+  bundleSerreIntegral_eq_of_classes E M N hf v v' w w' hv hw
+example : dualBundleDolbeaultClass E M N hf (Module.finrank ℂ E) l w = 0 ↔
+    w ∈ dualBundleDolbeaultBoundaries E M N hf (Module.finrank ℂ E) l :=
+  dualBundleDolbeaultClass_eq_zero_iff E M N hf _ _ w
+end GeneralUniverse
+
+section GeneralDegree
+variable (E M : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [T2Space M] [CompactSpace M] (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
+  {r q l : ℕ} (hf : HasLocalFrames N r) (h : q + l = Module.finrank ℂ E)
+  (v : bundleDolbeaultCycles E M N hf 0 q)
+  (w : dualBundleDolbeaultCycles E M N hf (Module.finrank ℂ E) l)
+example : bundleSerreIntegral E M N hf v w =
+    integralTopForm E M rfl (bundleEvaluationTopForm E M N hf h v w) :=
+  bundleSerreIntegral_eq_integralTopForm E M N hf h v w
+example : topPairing E M rfl N hf h
+    (bundleDolbeaultZeroEquiv E M N hf q (bundleDolbeaultClass E M N hf 0 q v))
+    (dualBundleDolbeaultSheafEquiv E M N hf l
+      (dualBundleDolbeaultClass E M N hf (Module.finrank ℂ E) l w)) =
+    topTrace E M rfl (typedDolbeaultClass E M _ _
+      (toTopCycle E M rfl (bundleEvaluationTopForm E M N hf h v w))) :=
+  topPairing_bundleDolbeault_eq_topTrace E M N hf h v w
+example (z : dualBundleDolbeaultCohomology E M N hf (Module.finrank ℂ E) l) :
+    (dualBundleRecoveredEquiv E M N hf l).symm (dualBundleRecoveredEquiv E M N hf l z) = z :=
+  (dualBundleRecoveredEquiv E M N hf l).symm_apply_apply z
+end GeneralDegree
+
+end SerreBundleEvaluationExamples
+
 end ComplexGeometry.Tests

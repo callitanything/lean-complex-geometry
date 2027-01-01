@@ -581,6 +581,18 @@ $$
 
 Use [`SerreDuality.topPairing`](ComplexGeometry/Sheaf/Duality/TopPairing.lean) to evaluate it and `SerreDuality.topDualityEquiv` to obtain the isomorphism from the first space to the linear dual of the second. Its value on $x,y$ is the pairing itself. Local frames supply the exactness needed for the cup product. The formulas `topPairing_eq_of_frames` and `topDualityEquiv_eq_of_frames` show that changing the frames leaves both maps unchanged. The [examples](FirstSteps.md#pair-classes-of-complementary-degrees) use this isomorphism to test vanishing.
 
+#### Evaluation on closed forms
+
+Let $V$ be the bundle recovered from the local frames of $\mathcal F$. Take a closed $(0,q)$-form $v$ with values in $V$ and a closed $(n,\ell)$-form $w$ with values in $V^\vee$. The maps `bundleDolbeaultZeroEquiv` and `SerreDuality.dualBundleDolbeaultSheafEquiv` send their Dolbeault classes to the two cohomology groups above. Then [`topPairing_bundleDolbeault`](ComplexGeometry/Sheaf/Duality/BundleEvaluation.lean) gives
+
+$$
+\langle [v],[w]\rangle = \int_X \operatorname{ev}(v\wedge w).
+$$
+
+Use [`SerreDuality.bundleSerreIntegral`](FirstSteps.md#evaluate-the-pairing-on-forms) for the right side. It takes the two closed forms, with the bundle-valued form on the left. This formula requires no choice of metric or coordinates. The theorem `bundleSerreIntegral_eq_integralTopForm` also expresses the result as the integral of a smooth top form. By `topPairing_bundleDolbeault_eq_topTrace`, the pairing is the trace of its Dolbeault class. The integral depends only on the two classes in all degrees (`bundleSerreIntegral_eq_of_classes`), and it vanishes when $q+\ell\ne n$ (`bundleSerreIntegral_eq_zero`).
+
+One can instead recover a bundle from the dual frames of $\mathcal F^\vee$. The comparison `dualBundleRecoveredEquiv` carries the class of $w$ to a class in that presentation. The equality of their images in $H^\ell(X,\Omega_X^n\otimes\mathcal F^\vee)$ characterizes this linear map uniquely. The comparison is at the level of cohomology.
+
 #### Comparison using the canonical line
 
 In the presentation by the canonical line, the duality isomorphism has the form
@@ -619,7 +631,14 @@ $$
 P(x,y)=P_e(x,J_e y)=(-1)^q D_e(x)(J_e y).
 $$
 
-If we fix a class $z$ with canonical-line coefficients and change $e$ to $e'$, the same [determinant formula](ComplexGeometry/Sheaf/Duality/PairingCoordinates.lean) as for $T_e$ holds for both $P_e(x,z)$ and $D_e(x)(z)$. The factor cancels when we also transport the class by $J_{e'}$.
+If we fix a class $z$ with canonical-line coefficients and change $e$ to $e'$, the same [determinant formula](ComplexGeometry/Sheaf/Duality/PairingCoordinates.lean) as for $T_e$ holds for both $P_e(x,z)$ and $D_e(x)(z)$. For Dolbeault representatives in model coordinates $e_0$ and in any coordinates $e$, [`bundleSerreIntegral_change_coordinates`](ComplexGeometry/Sheaf/Duality/BundleEvaluationCoordinates.lean) gives
+
+$$
+\det_{\mathbb C}(e_0\circ e^{-1})\int_X\operatorname{ev}(v_e\wedge w_e)
+=\int_X\operatorname{ev}(v_{e_0}\wedge w_{e_0}).
+$$
+
+Here both pairs represent the same $x\in H^q(X,\mathcal F)$ and $z\in H^\ell(X,K_X\otimes\mathcal F^\vee)$. The two computations may use different metrics and local frames. If $q+\ell\ne n$, both integrals vanish. For $q+\ell=n$, fix $y$ with top-form coefficients and use $J_e y$ in each coordinate system. The determinant then cancels and both values are $P(x,y)$.
 
 The canonical-line pairing is also a cup product. By [`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean) it is the composite, without a sign, of the cup product
 

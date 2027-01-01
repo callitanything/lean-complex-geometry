@@ -5082,6 +5082,9 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
 public import ComplexGeometry.Sheaf.Duality.Trace
 public import ComplexGeometry.Sheaf.Duality.TopTrace
 public import ComplexGeometry.Sheaf.Duality.TopPairing
+import ComplexGeometry.Sheaf.Duality.IntegralDegree
+public import ComplexGeometry.Sheaf.Duality.BundleEvaluation
+public import ComplexGeometry.Sheaf.Duality.BundleEvaluationCoordinates
 public import ComplexGeometry.Sheaf.Duality.LineTopPairing
 public import ComplexGeometry.Sheaf.Duality.LinePairingCoordinates
 public import ComplexGeometry.Sheaf.Duality.PairingCoordinates

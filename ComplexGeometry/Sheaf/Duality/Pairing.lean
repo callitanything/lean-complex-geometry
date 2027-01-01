@@ -94,8 +94,9 @@ of `K ⊗ N^∨`. -/
     Serre.twistSheaf (ANNSComparison.pure E M e) (framedBundleIso E M e N hf)
 
 /-- Classes of forms of type `(n,l)` with values in the dual of the bundle recovered
-from `N`. The comparison with `bundleDolbeaultEquiv` for `moduleDual N`, which uses
-the bundle recovered from the dual frames, is not proved here. -/
+from `N`. `dualBundleRecoveredEquiv` compares the associated classes with those of
+the bundle recovered from the dual frames through sheaf cohomology. An isomorphism
+of the two bundles is not constructed. -/
 @[expose] def dualDolbeaultEquiv (l : ℕ) :
     Dolbeault.Dol (Dual.bundle (framedBundle E M e N hf).data).data n l ≃ₗ[ℂ]
       moduleCohomology (dualCoefficients E M N) l :=
