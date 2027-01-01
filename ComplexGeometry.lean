@@ -2104,6 +2104,7 @@ public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCover
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrameRank
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrameComparison
 public import ComplexGeometry.Sheaf.Module.Local.GeneratorRelations
 public import ComplexGeometry.Sheaf.Module.Local.GeneratorRemoval
 public import ComplexGeometry.Sheaf.InverseImage.Germ.GermDescent

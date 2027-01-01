@@ -318,6 +318,12 @@ The [fiber maps](ComplexGeometry/LineBundle/Section/BundleFiberOperations.lean) 
 
 For a holomorphic map $f$ into $X$, [the pullback comparison](ComplexGeometry/LineBundle/Section/BundlePullback.lean) identifies the cocycle of the pullback bundle with the pullback of the cocycle. On sections the pullback takes the value $s(f(x))$ at $x$. See [the three calculations](FirstSteps.md#tensor-products-duals-and-pullbacks-of-line-bundles).
 
+### Local frames of fixed rank
+
+For a sheaf $N$ of modules over $\mathcal O_X$, [local frames of rank $r$](ComplexGeometry/Sheaf/Module/Rank/LocalFrameComparison.lean) are equivalent to Mathlib local generator data for which every map from a free sheaf is an isomorphism and every indexing set is equivalent to `Fin r`. This equivalence already holds on a charted space. Isomorphic sheaves have local frames of the same rank. On a finite-dimensional Hausdorff complex manifold, `HasLocalFrames.isCoherent_of_manifold` gives coherence without a compactness assumption.
+
+On a finite-dimensional complex manifold, the [criterion using fibers](ComplexGeometry/Sheaf/Module/Rank/LocalFrameComparison.lean) lets you give separate proofs that $N$ is locally free and of finite type. The remaining condition is that the complex dimension of $N_x/\mathfrak m_x N_x$ equals $r$ for every point $x$. On a preconnected manifold with a specified point, one fiber suffices. On the empty manifold every finite rank works. See [the examples](FirstSteps.md#check-the-rank-of-a-locally-free-sheaf).
+
 ### Comparing sheaf cohomology with ANNS
 
 For a complex manifold $X$ of dimension $n$, choose complex linear coordinates on its model space. In `ANNSComparison`, [`coordinateAtlas` and `pure`](ComplexGeometry/Sheaf/Comparison/ANNS/Atlas.lean) give an ANNS atlas of pure dimension $n$. The same file proves that the two notions of holomorphic function agree. The resulting isomorphism `structureIso` of sheaves of rings preserves complex constants.

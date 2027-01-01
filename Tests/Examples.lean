@@ -10450,4 +10450,76 @@ end ConcretePullbacks
 
 end LineBundleOperationsComparison
 
+section LocalFrameComparisonExamples
+
+open CategoryTheory TopologicalSpace HolomorphicModule
+open scoped Bundle
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {X : Type} [TopologicalSpace X] [ChartedSpace E X]
+  {N P : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {r : ℕ}
+
+example (h : HasLocallyFreeDataOfRank N r) : N.IsLocallyFree :=
+  h.hasLocalFrames.isLocallyFree
+
+example (h : HasLocallyFreeDataOfRank N r) (he : Nonempty (N ≅ P)) : HasLocalFrames P r :=
+  h.hasLocalFrames.of_iso he
+
+example [IsEmpty X] (r : ℕ) : HasLocallyFreeDataOfRank N r := by
+  apply HasLocalFrames.hasLocallyFreeDataOfRank
+  intro x
+  exact isEmptyElim x
+
+example : HasLocallyFreeDataOfRank
+    (BundleSections.moduleSheaf ℂ (Fin 0 → ℂ) (Bundle.Trivial ℂ (Fin 0 → ℂ))) 0 := by
+  apply HasLocalFrames.hasLocallyFreeDataOfRank
+  simpa using BundleSections.hasLocalFrames ℂ (Fin 0 → ℂ) (Bundle.Trivial ℂ (Fin 0 → ℂ))
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+    (h : N.IsFiniteType) (x : X) : FiniteDimensional ℂ (moduleFiber N x) :=
+  finiteDimensional_moduleFiber_of_isFiniteType h x
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
+    (h : HasLocallyFreeDataOfRank N r) : IsCoherent N :=
+  h.hasLocalFrames.isCoherent_of_manifold
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] [CompactSpace X]
+    (h : HasLocallyFreeDataOfRank N r) (q : ℕ) :
+    FiniteDimensional ℂ (moduleCohomology N q) :=
+  ANNSComparison.finiteDimensional_cohomology E X N h.hasLocalFrames q
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+    (hl : N.IsLocallyFree) (hf : N.IsFiniteType)
+    (hr : ∀ x, Module.finrank ℂ (moduleFiber N x) = r) : HasLocalFrames N r :=
+  hasLocalFrames_of_isLocallyFree_of_isFiniteType_of_finrank hl hf hr
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [PreconnectedSpace X]
+    (hl : N.IsLocallyFree) (hc : IsCoherent N) (x : X) :
+    HasLocalFrames N (Module.finrank ℂ (moduleFiber N x)) :=
+  hasLocalFrames_of_isLocallyFree_of_isFiniteType_at hl hc.isFiniteType x
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [IsEmpty X]
+    (r : ℕ) : N.IsLocallyFree ∧ N.IsFiniteType ∧
+      ∀ x : X, Module.finrank ℂ (moduleFiber N x) = r := by
+  apply hasLocalFrames_iff_locallyFree_finiteType_finrank.mp
+  intro x
+  exact isEmptyElim x
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+    (h : HasLocalFrames N r) : N.IsLocallyFree ∧ N.IsFiniteType ∧
+      ∀ x : X, Module.finrank ℂ (moduleFiber N x) = r :=
+  hasLocalFrames_iff_locallyFree_finiteType_finrank.mp h
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [PreconnectedSpace X]
+    (hl : N.IsLocallyFree) (hc : IsCoherent N) (x : X)
+    (hr : Module.finrank ℂ (moduleFiber N x) = r) : HasLocalFrames N r :=
+  (hasLocalFrames_iff_locallyFree_finiteType_finrank_at x).mpr ⟨hl, hc.isFiniteType, hr⟩
+
+example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+    (hl : N.IsLocallyFree) (hf : N.IsFiniteType) :
+    IsLocallyConstant (fun x : X ↦ Module.finrank ℂ (moduleFiber N x)) :=
+  isLocallyConstant_finrank_moduleFiber_of_isLocallyFree_of_isFiniteType hl hf
+
+end LocalFrameComparisonExamples
+
 end ComplexGeometry.Tests

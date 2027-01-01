@@ -30,6 +30,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
 | Hodge index theorem | [ComplexGeometry.Surface.Intersection.HodgeIndex.Index](ComplexGeometry/Surface/Intersection/HodgeIndex/Index.lean) |
 | From a Mathlib vector bundle to its sheaf | [ComplexGeometry.Sheaf.Bundle.Sections](ComplexGeometry/Sheaf/Bundle/Sections.lean) |
+| Local frames of fixed rank | [ComplexGeometry.Sheaf.Module.Rank.LocalFrameComparison](ComplexGeometry/Sheaf/Module/Rank/LocalFrameComparison.lean) |
 | Cohomology of locally free sheaves | [ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Dolbeault.lean) |
 | Bundle-valued forms, classes, and the comparison at $p=0$ | [ComplexGeometry.Sheaf.Dolbeault.Bundle](ComplexGeometry/Sheaf/Dolbeault/Bundle.lean) |
 | Bundle-valued classes in any bidegree | [ComplexGeometry.Sheaf.Dolbeault.BundleComparison](ComplexGeometry/Sheaf/Dolbeault/BundleComparison.lean) |
@@ -284,6 +285,41 @@ example (s : moduleCohomology (BundleSections.moduleSheaf E E (TangentSpace 𝓘
   (BundleSections.cohomologyZero E E (TangentSpace 𝓘(ℂ, E) : X → Type) s) x
 end
 ```
+
+## Check the rank of a locally free sheaf
+
+Suppose you already have a sheaf of modules $N$. To use the bundle results below, you need local bases of the same finite size $r$ around every point. Mathlib's `N.IsLocallyFree` allows an infinite basis and different ranks on different components.
+
+If you have Mathlib local generators that give bases indexed by types equivalent to `Fin r` on every open of the cover, use `HasLocallyFreeDataOfRank.hasLocalFrames`. If you have separate proofs of local freeness and finite type on a finite-dimensional complex manifold, check the dimension of each fiber $N_x/\mathfrak m_x N_x$. For a coherent sheaf, `hc.isFiniteType` supplies the second proof from `hc : IsCoherent N`. On a connected manifold you can check one fiber.
+
+```lean
+section
+open HolomorphicModule
+variable {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {r : ℕ}
+
+example (q : N.LocalGeneratorsData.{0}) (hq : q.IsLocallyFreeData)
+    (hr : ∀ i, Nonempty ((q.generators i).I ≃ Fin r)) :
+    HasLocalFrames N r :=
+  HasLocallyFreeDataOfRank.hasLocalFrames ⟨q, hq, hr⟩
+
+example (hl : N.IsLocallyFree) (ht : N.IsFiniteType)
+    (hr : ∀ x : X, Module.finrank ℂ (moduleFiber N x) = r) (q : ℕ) :
+    FiniteDimensional ℂ (moduleCohomology N q) :=
+  ANNSComparison.finiteDimensional_cohomology E X N
+    (hasLocalFrames_of_isLocallyFree_of_isFiniteType_of_finrank hl ht hr) q
+
+example (hf : HasLocalFrames N r) (x : X) :
+    Module.finrank ℂ (moduleFiber N x) = r :=
+  hf.finrank_moduleFiber x
+
+example [PreconnectedSpace X] (x : X) (hl : N.IsLocallyFree) (ht : N.IsFiniteType) :
+    HasLocalFrames N (Module.finrank ℂ (moduleFiber N x)) :=
+  hasLocalFrames_of_isLocallyFree_of_isFiniteType_at hl ht x
+end
+```
+
+In these examples only cohomology finiteness uses compactness and the Hausdorff assumption. On the empty manifold, the condition on all fibers is vacuous and every finite rank works.
+
 
 ## Take the class of a bundle-valued form
 
