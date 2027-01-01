@@ -578,9 +578,27 @@ $$
 
 See [`SerreDuality.serreDualityEquiv`](ComplexGeometry/Sheaf/Duality/Bundle.lean). It uses a choice of linear coordinates on the model space. The equality of dimensions `finrank_serreDuality` in the same file does not mention this choice.
 
-The corresponding pairing [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is perfect in both variables. Let $E$ be the holomorphic vector bundle [constructed from the local frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) of $\mathcal F$. If closed forms $v$ of type $(0,q)$ with values in $E$ and $w$ of type $(n,\ell)$ with values in $E^\vee$ represent the two classes, then `serrePairing_integral` gives its value as $\int_X v\wedge w$, where the values are paired by evaluation. The isomorphism above integrates $w\wedge v$, so the pairing is $(-1)^q$ times it. The integral in the pairing is `SerreDuality.serreFormIntegral g v w`. One may use any Hermitian metric `g` on the chosen atlas by `serreFormIntegral_independent`.
+The corresponding pairing [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is perfect in both variables. Let $V$ be the holomorphic vector bundle [constructed from the local frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean) of $\mathcal F$. If closed forms $v$ of type $(0,q)$ with values in $V$ and $w$ of type $(n,\ell)$ with values in $V^\vee$ represent the two classes, then `serrePairing_integral` gives its value as $\int_X v\wedge w$, where the values are paired by evaluation. The isomorphism above integrates $w\wedge v$, so the pairing is $(-1)^q$ times it. The integral in the pairing is `SerreDuality.serreFormIntegral g v w`. One may use any Hermitian metric `g` on the chosen atlas by `serreFormIntegral_independent`.
 
-Integration of forms of type $(n,n)$ also defines a linear map [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) from $H^n(X,K_X)$ to $\mathbb C$. On a Dolbeault class `u`, the formula `canonicalTrace_dolbeault` computes the trace as `SerreDuality.dolbeaultTrace g u`. The map `dolbeaultTrace g` is independent of the metric by `dolbeaultTrace_independent`. Both integrals use the Borel measurable space internally. If the measurable space on $X$ is already specified and Borel, `dolbeaultTrace_eq_formTrace` identifies the trace with `formTrace g` for that structure. The comparison with sheaf cohomology uses the chosen linear coordinates. For $v$ and $w$ as above, `serrePairing_eq_trace` shows that the pairing is the trace of the class of $v\wedge w$, contracted by evaluation.
+For top holomorphic forms, integration gives the linear map
+
+$$
+\operatorname{Tr}_X:H^n(X,\Omega_X^n)\longrightarrow\mathbb C.
+$$
+
+Use [`SerreDuality.topTrace E X d`](ComplexGeometry/Sheaf/Duality/TopTrace.lean) with `d : Module.finrank ℂ E = n`, where $E$ is the model vector space of $X$. This map requires no choice of metric or coordinates. For linear coordinates $e:E\to\mathbb C^n$, write $j_e:\Omega_X^n\simeq K_X$ for [evaluation on the basis induced by $e$](ComplexGeometry/Sheaf/HolomorphicForm/TopDegree.lean). The formula `topTrace_eq_canonicalTrace` gives $\operatorname{Tr}_X(x)=T_e(H^n(j_e)(x))$ in every such coordinate system.
+
+For a smooth form $\varphi$ of type $(n,n)$ use `SerreDuality.integralTopForm E X d`. The form is automatically $\bar\partial$-closed. The [worked example](FirstSteps.md#integrate-a-top-degree-class) uses `topTrace_typedDolbeaultClass` to prove that two forms differing by a $\bar\partial$-exact form have the same integral.
+
+Here $T_e:H^n(X,K_X)\to\mathbb C$ is the map [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean). On a Dolbeault class `u`, the formula `canonicalTrace_dolbeault` computes the trace as `SerreDuality.dolbeaultTrace g u`. The map `dolbeaultTrace g` is independent of the metric by `dolbeaultTrace_independent`. Both integrals use the Borel measurable space internally. If the measurable space on $X$ is already specified and Borel, `dolbeaultTrace_eq_formTrace` identifies the trace with `formTrace g` for that structure. The comparison with sheaf cohomology uses the chosen linear coordinates. For $v$ and $w$ as above, `serrePairing_eq_trace` shows that the pairing is the trace of the class of $v\wedge w$, contracted by evaluation.
+
+For the cohomology of the canonical line, fix a class $x$ and change coordinates from $e$ to $e'$. Then [`canonicalTrace_change`](ComplexGeometry/Sheaf/Duality/CanonicalTraceCoordinates.lean) gives
+
+$$
+\det_{\mathbb C}(e\circ {e'}^{-1})\,T_{e'}(x)=T_e(x).
+$$
+
+For example, doubling a coordinate on a curve doubles $T_e$. On a class of top forms, evaluation by $j_{e'}$ contributes the compensating factor.
 
 The pairing is also a cup product. By [`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean) it is the composite, without a sign, of the cup product
 
@@ -598,7 +616,7 @@ $$
 
 and [the two isomorphisms agree](ComplexGeometry/Sheaf/Duality/LineBundle.lean) after identifying $K_X\otimes L^\vee$ with $\mathcal{H}om(L,K_X)$. In particular, $H^n(X,L)$ is dual to the space of holomorphic maps of line bundles from $L$ to $K_X$ (`topCohomologyEquiv`). For $q\gt n$, $H^q(X,L)=0$.
 
-The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. In general dimension the library does not yet prove how the isomorphism, the pairing and the trace change with the chosen coordinates.
+The construction transports [Serre duality in ANNS](vendor/ANNS/ChapterIII/SerreSheafDuality.lean) through the comparison maps above. For the comparison of integrals in arbitrary linear coordinates, import `ComplexGeometry.Sheaf.Duality.TopTraceCoordinates`. Its formula `integralTopForm_eq_coordinates` uses the inverse of the comparison of typed forms with scalar forms in those coordinates.
 
 On a compact connected Riemann surface $C$, let $e:\mathbb C\to\mathbb C^1$ be the chosen linear coordinate. By [`canonicalTrace_eq_serreTrace`](ComplexGeometry/Curve/Residue/Trace/Residue.lean), the trace by integration on $H^1(C,K_C)$ is $-2\pi i\,e(1)$ times the [residue trace](ComplexGeometry/Curve/SerreDuality/Naturality.lean). For the standard coordinate $e(1)=1$, so the residue trace is $-\tfrac1{2\pi i}$ times integration. The minus sign comes from the [comparison of Dolbeault classes with connecting maps](Conventions.md#cup-products-and-serre-duality) in degree one.
 

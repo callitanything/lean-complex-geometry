@@ -18,7 +18,7 @@ value at each point. This identifies the forms of type `(p, q)` with the smooth 
 differential forms of type `(p, q)`.
 -/
 
-@[expose] public section
+public section
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -30,7 +30,9 @@ open ANNS.ChapterIII.Bidegree.WithFrame ANNS.ChapterIII.ComplexGeometry
 open ComplexGeometry.ANNSComparison TopologicalSpace HolBundle.Presentation
 open scoped Manifold ContDiff Topology TauCeti.ComplexManifold
 
-variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+section UniverseGeneral
+
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
 
@@ -39,7 +41,7 @@ abbrev trivialData := ScalarForm.trivialLine (coordinateAtlas E M e)
 
 variable {E M} in
 /-- The preferred chart at a point with the constant frame. -/
-def pointDisplay (x : M) : (trivialData E M e).Display :=
+@[expose] def pointDisplay (x : M) : (trivialData E M e).Display :=
   (trivialData E M e).display ((coordinateAtlas E M e).chart x)
     ((coordinateAtlas E M e).admits_chart x) ((trivialData E M e).localFrame ())
 
@@ -69,7 +71,7 @@ theorem tangentCoordChange_cancel {x y : M} (hy : y ∈ (chartAt E x).source) (u
 
 /-- The alternating form at a point of a form of type `(p, q)`, read in the preferred chart at that
 point. It is meaningful only on the domain of the form and is zero elsewhere. -/
-def value (v : (trivialData E M e).Form U p q) (x : M) : E [⋀^Fin (p + q)]→L[ℝ] ℂ :=
+@[expose] def value (v : (trivialData E M e).Form U p q) (x : M) : E [⋀^Fin (p + q)]→L[ℝ] ℂ :=
   (realize (n := n) (p + q) (Form.point v (pointDisplay e x) x 0)).compContinuousLinearMap
     (e.toContinuousLinearMap.restrictScalars ℝ)
 
@@ -123,6 +125,13 @@ theorem value_injective {v v' : (trivialData E M e).Form U p q}
     have hw := congrArg (fun φ : E [⋀^Fin (p + q)]→L[ℝ] ℂ ↦ φ (e.symm ∘ w)) (h x hu)
     simpa [value, Function.comp_def] using hw
   rw [hj]
+
+end UniverseGeneral
+
+variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+  {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
+variable {E M} {U : Opens M} {p q : ℕ}
 
 omit [FiniteDimensional ℂ E] in
 /-- The form of an element of type `(p, q)` on a tangent space has type `(p, q)`. -/
@@ -192,7 +201,7 @@ theorem isSmoothForm_value (v : (trivialData E M e).Form ⊤ p q) :
     (funext fun i ↦ congrArg e (hT (w i)))
 
 /-- A form of type `(p, q)` as a smooth differential form. -/
-def toSmoothForm (v : (trivialData E M e).Form ⊤ p q) :
+@[expose] def toSmoothForm (v : (trivialData E M e).Form ⊤ p q) :
     TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (p + q) :=
   ⟨fun x ↦ value e v x, (isSmoothForm_value e v).mem_smoothBundleForms⟩
 
@@ -339,7 +348,7 @@ theorem isOfType_add {k : ℕ} {φ ψ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k}
 
 variable (E M p q) in
 /-- The smooth complex-valued forms of type `(p, q)`. -/
-def typedForms : Submodule ℂ (TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (p + q)) where
+@[expose] def typedForms : Submodule ℂ (TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (p + q)) where
   carrier := {φ | φ.IsOfType (TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M) p q}
   zero_mem' := TauCeti.SmoothForm.isOfType_zero_iff.mpr rfl
   add_mem' h h' := isOfType_add h h'
@@ -353,7 +362,7 @@ instance : AddCommGroup (typedForms E M p q) := Submodule.addCommGroup (typedFor
 variable (p q) in
 /-- **Forms in coordinate displays and smooth forms.** The forms of type `(p, q)` with values in the
 trivial line bundle are the smooth complex-valued forms of type `(p, q)`. -/
-def formEquiv : (trivialData E M e).Form ⊤ p q ≃ₗ[ℂ] typedForms E M p q :=
+@[expose] def formEquiv : (trivialData E M e).Form ⊤ p q ≃ₗ[ℂ] typedForms E M p q :=
   LinearEquiv.ofBijective
     { toFun := fun v ↦ ⟨toSmoothForm e v, isOfType_toSmoothForm e v⟩
       map_add' := fun v w ↦ Subtype.ext (Subtype.ext (funext fun x ↦ value_add e v w x))

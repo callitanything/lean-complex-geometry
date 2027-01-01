@@ -16,7 +16,7 @@ Hence the isomorphism between Dolbeault classes and the cohomology of the sheaf 
 does not depend on the choice.
 -/
 
-@[expose] public section
+public section
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -27,7 +27,12 @@ open ANNS.ChapterIII.Bidegree.Frame
 open ComplexGeometry.ANNSComparison TopologicalSpace HolBundle HolBundle.Presentation
 open scoped Manifold ContDiff Topology TauCeti.ComplexManifold
 
-variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+open CategoryTheory Opposite ANNSComparison.FormSheaf
+open ANNS.ChapterIII.Bidegree.WithFrame (includeHol includeHol_pure fromCoordinates)
+
+section GeneralModel
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   {M : Type} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   {n m : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (e' : E ≃L[ℂ] (Fin m → ℂ))
 
@@ -57,7 +62,7 @@ theorem good_of_good {f : M → H 1} {x : M} (h : (coordinateAtlas E M e').Good 
     (good_iff E M e _ x).mpr ((good_iff E M e' _ x).mp (Atlas.good_pi.mp h i))
 
 /-- A frame of the trivial line bundle, for other linear coordinates. -/
-def relabelFrame {T : Opens M} (f : (trivialData E M e').Frame T) :
+@[expose] def relabelFrame {T : Opens M} (f : (trivialData E M e').Frame T) :
     (trivialData E M e).Frame T where
   basis := f.basis
   sections j := by
@@ -66,7 +71,7 @@ def relabelFrame {T : Opens M} (f : (trivialData E M e').Frame T) :
     exact ProductBundle.good_iff.mpr (good_of_good e e' (ProductBundle.good_iff.mp h))
 
 /-- A display, for other linear coordinates. -/
-def relabelDisplay (a : (trivialData E M e').Display) : (trivialData E M e).Display where
+@[expose] def relabelDisplay (a : (trivialData E M e').Display) : (trivialData E M e).Display where
   chart := a.chart
   admitted := admits_of_admits e e' a.admitted
   T := a.T
@@ -78,7 +83,7 @@ def relabelDisplay (a : (trivialData E M e').Display) : (trivialData E M e).Disp
 variable {U : Opens M} {p q : ℕ}
 
 /-- The same form, read in the displays for other linear coordinates. -/
-def relabel : (trivialData E M e).Form U p q →ₗ[ℂ] (trivialData E M e').Form U p q where
+@[expose] def relabel : (trivialData E M e).Form U p q →ₗ[ℂ] (trivialData E M e').Form U p q where
   toFun v := ⟨fun a ↦ v.val ⟨relabelDisplay e e' a.val, a.property⟩,
     fun a b ha hb h ↦ Form.change v (relabelDisplay e e' a) (relabelDisplay e e' b) ha hb h,
     fun a ha i ↦ Form.degree v (relabelDisplay e e' a) ha i⟩
@@ -125,12 +130,112 @@ theorem value_relabel (v : (trivialData E M e).Form U p q) {x : M} (hx : x ∈ U
   rw [hd.fderiv]
   exact congrArg e (e'.symm_apply_apply (w i))
 
-open CategoryTheory Opposite ANNSComparison.FormSheaf
-open ANNS.ChapterIII.Bidegree.WithFrame (includeHol includeHol_pure fromCoordinates)
+-- The lemmas below are stated for an arbitrary section `y`. Comparing the section of a holomorphic
+-- form with its underlying form by `rfl` makes the kernel unfold the sheaf isomorphism without end.
+/-- The form underlying a section of the sheaf of closed forms. -/
+@[expose] def sectionForm (y : (closedFormSheaf E M e (trivialData E M e) p q).val.obj (op U)) :
+    (trivialData E M e).Form U p q :=
+  (show closedSubmodule (trivialData E M e) p q U from y).val
+
+/-- The values of a form multiplied by a holomorphic function. -/
+theorem value_smul_function (f : HolomorphicFunction E U) (v : (trivialData E M e).Form U p q)
+    {x : M} (hx : x ∈ U) :
+    value e (show (trivialData E M e).Form U p q from f • (show HolomorphicModule.onOpen
+      (smoothFormSheaf E M e (trivialData E M e) p q) U from v)) x = f ⟨x, hx⟩ • value e v x := by
+  have h := point_smul ((structureIso E M e).inv.hom.app (op U) f) v (pointDisplay e x)
+    (mem_pointDisplay e (mem_chart_source E x)) hx 0
+  refine (congrArg (fun w ↦ (realize (n := n) (p + q) w).compContinuousLinearMap
+    (e.toContinuousLinearMap.restrictScalars ℝ)) h).trans ?_
+  rw [map_smul]
+  have hf : ((structureIso E M e).inv.hom.app (op U) f).val ⟨x, hx⟩ = f ⟨x, hx⟩ :=
+    holomorphicGerms.extend_apply f hx
+  rw [hf]
+  rfl
+
+variable (E M p q) in
+/-- The change of linear coordinates on the sheaf of smooth forms. -/
+@[expose] def relabelSmooth : smoothFormSheaf E M e (trivialData E M e) p q ⟶
+    smoothFormSheaf E M e' (trivialData E M e') p q :=
+  HolomorphicModule.ofSections _ (fun U ↦
+    { toFun := fun v : (trivialData E M e).Form U p q ↦ relabel e e' v
+      map_add' := fun _ _ ↦ rfl
+      map_smul' := fun f v ↦ value_injective e' fun x hx ↦ by
+        refine (value_relabel e e' _ hx).trans ((value_smul_function e f v hx).trans ?_)
+        refine Eq.trans ?_ (value_smul_function e' f _ hx).symm
+        rw [value_relabel e e' v hx] }) fun _ _ ↦ rfl
+
+variable (E M p q) in
+/-- The change of linear coordinates on the sheaf of closed forms. -/
+@[expose] def relabelClosed : closedFormSheaf E M e (trivialData E M e) p q ⟶
+    closedFormSheaf E M e' (trivialData E M e') p q :=
+  HolomorphicModule.ofSections _ (fun U ↦
+    { toFun := fun v : closedSubmodule (trivialData E M e) p q U ↦
+        (⟨relabel e e' v.val, (dbar_relabel e e' v.val).trans
+          ((congrArg (relabel e e') v.property).trans (map_zero _))⟩ :
+            closedSubmodule (trivialData E M e') p q U)
+      map_add' := fun _ _ ↦ rfl
+      map_smul' := fun f v ↦ Subtype.ext
+        (((relabelSmooth E M e e' p q).val.app (op U)).hom.map_smul f v.val) }) fun _ _ ↦ rfl
+
+theorem sectionForm_injective
+    {y z : (closedFormSheaf E M e (trivialData E M e) p q).val.obj (op U)}
+    (h : sectionForm e y = sectionForm e z) : y = z :=
+  Subtype.ext (p := fun v ↦ v ∈ closedSubmodule (trivialData E M e) p q U) h
+
+theorem sectionForm_relabelClosed
+    (y : (closedFormSheaf E M e (trivialData E M e) p q).val.obj (op U)) :
+    sectionForm e' ((relabelClosed E M e e' p q).val.app (op U) y) =
+      relabel e e' (sectionForm e y) := rfl
+
+omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] in
+/-- A composite of maps of modules is determined by its values on sections. -/
+theorem comp_eq_of_app {A B C : SheafOfModules.{0} (holomorphicStructureSheaf E M)} (f : A ⟶ B)
+    (g : B ⟶ C) (h : A ⟶ C) (H : ∀ (U : Opens M) (s : A.val.obj (op U)),
+      g.val.app (op U) (f.val.app (op U) s) = h.val.app (op U) s) : f ≫ g = h := by
+  apply SheafOfModules.hom_ext
+  apply PresheafOfModules.hom_ext
+  intro V
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  exact H (unop V)
+
+theorem map_closedClass (c : ANNS.NonnegativeCohomology.cycles ((trivialData E M e).dbar ⊤ p) q)
+    (c' : ANNS.NonnegativeCohomology.cycles ((trivialData E M e').dbar ⊤ p) q)
+    (h : relabel e e' c.val = c'.val) :
+    moduleCohomologyMap 0 (relabelClosed E M e e' p q)
+      (closedClass E M e (trivialData E M e) p q c) =
+        closedClass E M e' (trivialData E M e') p q c' := by
+  apply (moduleCohomologyZero _).injective
+  refine (moduleCohomologyZero_naturality _ _).trans ?_
+  refine (congrArg ((relabelClosed E M e e' p q).val.app (op ⊤))
+    ((moduleCohomologyZero (closedFormSheaf E M e (trivialData E M e) p q)).apply_symm_apply
+      (⟨c.val, c.property⟩ : closedSubmodule (trivialData E M e) p q ⊤))).trans ?_
+  refine Eq.trans ?_ ((moduleCohomologyZero (closedFormSheaf E M e' (trivialData E M e') p q)
+    ).apply_symm_apply (⟨c'.val, c'.property⟩ : closedSubmodule (trivialData E M e') p q ⊤)).symm
+  exact Subtype.ext h
+theorem map_closedIterate (y : moduleCohomology (closedFormSheaf E M e (trivialData E M e) p q) 0) :
+    moduleCohomologyMap q (relabelClosed E M e e' p 0)
+      (closedIterate E M e (trivialData E M e) p q y) =
+        closedIterate E M e' (trivialData E M e') p q
+          (moduleCohomologyMap 0 (relabelClosed E M e e' p q) y) :=
+  moduleIterate_naturality (shortExact E M e (trivialData E M e) p)
+    (shortExact E M e' (trivialData E M e') p) (relabelClosed E M e e' p)
+    (relabelSmooth E M e e' p) (fun _ ↦ rfl) (fun _ ↦ rfl) q 0 q (Nat.zero_add q) y
+
+
+end GeneralModel
+
+section HolomorphicForms
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+  {n m : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (e' : E ≃L[ℂ] (Fin m → ℂ))
+
+variable {U : Opens M} {p q : ℕ}
 
 omit [FiniteDimensional ℂ E] in
 /-- The value of a holomorphic covector of degree `p` on `p` tangent vectors. -/
-theorem evaluate_includeHol (w : ⋀[ℂ]^p (Module.Dual ℂ (H n))) (v : Fin p → E) :
+private theorem evaluate_includeHol (w : ⋀[ℂ]^p (Module.Dual ℂ (H n))) (v : Fin p → E) :
     evaluate (fun i ↦ e (v i))
       (includeHol n p (exteriorPower.map p (covectorPack n).toLinearMap w)) =
         formModelEquiv E e p w v := by
@@ -157,16 +262,9 @@ theorem evaluate_includeHol (w : ⋀[ℂ]^p (Module.Dual ℂ (H n))) (v : Fin p 
 
 variable (E M p) in
 /-- Holomorphic forms as closed forms. -/
-def closedFormIso : HolomorphicForm.moduleSheaf E M p ≅
+@[expose] def closedFormIso : HolomorphicForm.moduleSheaf E M p ≅
     closedFormSheaf E M e (trivialData E M e) p 0 :=
   coefficientIso E M e (Tangent.omegaEncoding (pure E M e) p _) (scalarFormCoefficients E M e p)
-
--- The lemmas below are stated for an arbitrary section `y`. Comparing the section of a holomorphic
--- form with its underlying form by `rfl` makes the kernel unfold the sheaf isomorphism without end.
-/-- The form underlying a section of the sheaf of closed forms. -/
-def sectionForm (y : (closedFormSheaf E M e (trivialData E M e) p q).val.obj (op U)) :
-    (trivialData E M e).Form U p q :=
-  (show closedSubmodule (trivialData E M e) p q U from y).val
 
 /-- The closed form of a holomorphic form has the same values. -/
 theorem value_closedFormIso (s : (HolomorphicForm.moduleSheaf E M p).val.obj (op U)) {x : M}
@@ -196,103 +294,27 @@ theorem value_closedFormIso (s : (HolomorphicForm.moduleSheaf E M p).val.obj (op
   refine (congrArg (evaluate fun i ↦ e (v i)) h₄).trans ?_
   rw [evaluate_includeHol, h₃]
 
-/-- The values of a form multiplied by a holomorphic function. -/
-theorem value_smul_function (f : HolomorphicFunction E U) (v : (trivialData E M e).Form U p q)
-    {x : M} (hx : x ∈ U) :
-    value e (show (trivialData E M e).Form U p q from f • (show HolomorphicModule.onOpen
-      (smoothFormSheaf E M e (trivialData E M e) p q) U from v)) x = f ⟨x, hx⟩ • value e v x := by
-  have h := point_smul ((structureIso E M e).inv.hom.app (op U) f) v (pointDisplay e x)
-    (mem_pointDisplay e (mem_chart_source E x)) hx 0
-  refine (congrArg (fun w ↦ (realize (n := n) (p + q) w).compContinuousLinearMap
-    (e.toContinuousLinearMap.restrictScalars ℝ)) h).trans ?_
-  rw [map_smul]
-  have hf : ((structureIso E M e).inv.hom.app (op U) f).val ⟨x, hx⟩ = f ⟨x, hx⟩ :=
-    holomorphicGerms.extend_apply f hx
-  rw [hf]
-  rfl
-
-variable (E M p q) in
-/-- The change of linear coordinates on the sheaf of smooth forms. -/
-def relabelSmooth : smoothFormSheaf E M e (trivialData E M e) p q ⟶
-    smoothFormSheaf E M e' (trivialData E M e') p q :=
-  HolomorphicModule.ofSections _ (fun U ↦
-    { toFun := fun v : (trivialData E M e).Form U p q ↦ relabel e e' v
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun f v ↦ value_injective e' fun x hx ↦ by
-        refine (value_relabel e e' _ hx).trans ((value_smul_function e f v hx).trans ?_)
-        refine Eq.trans ?_ (value_smul_function e' f _ hx).symm
-        rw [value_relabel e e' v hx] }) fun _ _ ↦ rfl
-
-variable (E M p q) in
-/-- The change of linear coordinates on the sheaf of closed forms. -/
-def relabelClosed : closedFormSheaf E M e (trivialData E M e) p q ⟶
-    closedFormSheaf E M e' (trivialData E M e') p q :=
-  HolomorphicModule.ofSections _ (fun U ↦
-    { toFun := fun v : closedSubmodule (trivialData E M e) p q U ↦
-        (⟨relabel e e' v.val, (dbar_relabel e e' v.val).trans
-          ((congrArg (relabel e e') v.property).trans (map_zero _))⟩ :
-            closedSubmodule (trivialData E M e') p q U)
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun f v ↦ Subtype.ext
-        (((relabelSmooth E M e e' p q).val.app (op U)).hom.map_smul f v.val) }) fun _ _ ↦ rfl
-
-theorem sectionForm_injective
-    {y z : (closedFormSheaf E M e (trivialData E M e) p q).val.obj (op U)}
-    (h : sectionForm e y = sectionForm e z) : y = z :=
-  Subtype.ext (p := fun v ↦ v ∈ closedSubmodule (trivialData E M e) p q U) h
-
-theorem sectionForm_relabelClosed
-    (y : (closedFormSheaf E M e (trivialData E M e) p q).val.obj (op U)) :
-    sectionForm e' ((relabelClosed E M e e' p q).val.app (op U) y) =
-      relabel e e' (sectionForm e y) := rfl
-
-theorem relabel_closedFormIso (s : (HolomorphicForm.moduleSheaf E M p).val.obj (op U)) :
+private theorem relabel_closedFormIso (s : (HolomorphicForm.moduleSheaf E M p).val.obj (op U)) :
     relabel e e' (sectionForm e ((closedFormIso E M e p).hom.val.app (op U) s)) =
       sectionForm e' ((closedFormIso E M e' p).hom.val.app (op U) s) :=
   value_injective e' fun _ hx ↦ (value_relabel e e' _ hx).trans
     (ContinuousAlternatingMap.ext fun v ↦ (value_closedFormIso e s hx v).trans
       (value_closedFormIso e' s hx v).symm)
 
-theorem relabelClosed_closedFormIso (s : (HolomorphicForm.moduleSheaf E M p).val.obj (op U)) :
+private theorem relabelClosed_closedFormIso (s : (HolomorphicForm.moduleSheaf E M p).val.obj (op U)) :
     (relabelClosed E M e e' p 0).val.app (op U) ((closedFormIso E M e p).hom.val.app (op U) s) =
       (closedFormIso E M e' p).hom.val.app (op U) s :=
   sectionForm_injective e' ((sectionForm_relabelClosed e e' _).trans (relabel_closedFormIso e e' s))
-
-omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] in
-/-- A composite of maps of modules is determined by its values on sections. -/
-theorem comp_eq_of_app {A B C : SheafOfModules.{0} (holomorphicStructureSheaf E M)} (f : A ⟶ B)
-    (g : B ⟶ C) (h : A ⟶ C) (H : ∀ (U : Opens M) (s : A.val.obj (op U)),
-      g.val.app (op U) (f.val.app (op U) s) = h.val.app (op U) s) : f ≫ g = h := by
-  apply SheafOfModules.hom_ext
-  apply PresheafOfModules.hom_ext
-  intro V
-  apply ModuleCat.hom_ext
-  apply LinearMap.ext
-  exact H (unop V)
 
 /-- The change of linear coordinates is the identity on holomorphic forms. -/
 theorem closedFormIso_relabel :
     (closedFormIso E M e p).hom ≫ relabelClosed E M e e' p 0 = (closedFormIso E M e' p).hom :=
   comp_eq_of_app _ _ _ fun _ s ↦ relabelClosed_closedFormIso e e' s
 
-theorem map_closedClass (c : ANNS.NonnegativeCohomology.cycles ((trivialData E M e).dbar ⊤ p) q)
-    (c' : ANNS.NonnegativeCohomology.cycles ((trivialData E M e').dbar ⊤ p) q)
-    (h : relabel e e' c.val = c'.val) :
-    moduleCohomologyMap 0 (relabelClosed E M e e' p q)
-      (closedClass E M e (trivialData E M e) p q c) =
-        closedClass E M e' (trivialData E M e') p q c' := by
-  apply (moduleCohomologyZero _).injective
-  refine (moduleCohomologyZero_naturality _ _).trans ?_
-  refine (congrArg ((relabelClosed E M e e' p q).val.app (op ⊤))
-    ((moduleCohomologyZero (closedFormSheaf E M e (trivialData E M e) p q)).apply_symm_apply
-      (⟨c.val, c.property⟩ : closedSubmodule (trivialData E M e) p q ⊤))).trans ?_
-  refine Eq.trans ?_ ((moduleCohomologyZero (closedFormSheaf E M e' (trivialData E M e') p q)
-    ).apply_symm_apply (⟨c'.val, c'.property⟩ : closedSubmodule (trivialData E M e') p q ⊤)).symm
-  exact Subtype.ext h
 variable [T2Space M] [CompactSpace M]
 
 /-- The image of a Dolbeault class in the cohomology of closed forms. -/
-theorem map_scalarDolbeaultEquiv
+private theorem map_scalarDolbeaultEquiv
     (c : ANNS.NonnegativeCohomology.cycles ((trivialData E M e).dbar ⊤ p) q) :
     moduleCohomologyMap q (closedFormIso E M e p).hom
       (scalarDolbeaultEquiv E M e p q (ANNS.NonnegativeCohomology.classOf _
@@ -301,16 +323,6 @@ theorem map_scalarDolbeaultEquiv
         (closedClass E M e (trivialData E M e) p q c) :=
   encodedEquiv_classOf E M e (Tangent.omegaEncoding (pure E M e) p _)
     (scalarFormCoefficients E M e p) q c
-
-omit [T2Space M] [CompactSpace M] in
-theorem map_closedIterate (y : moduleCohomology (closedFormSheaf E M e (trivialData E M e) p q) 0) :
-    moduleCohomologyMap q (relabelClosed E M e e' p 0)
-      (closedIterate E M e (trivialData E M e) p q y) =
-        closedIterate E M e' (trivialData E M e') p q
-          (moduleCohomologyMap 0 (relabelClosed E M e e' p q) y) :=
-  moduleIterate_naturality (shortExact E M e (trivialData E M e) p)
-    (shortExact E M e' (trivialData E M e') p) (relabelClosed E M e e' p)
-    (relabelSmooth E M e e' p) (fun _ ↦ rfl) (fun _ ↦ rfl) q 0 q (Nat.zero_add q) y
 
 /-- **Independence of linear coordinates.** A closed form, read in two linear
 coordinate systems, has the same class in the cohomology of the sheaf of holomorphic forms. -/
@@ -327,5 +339,7 @@ theorem scalarDolbeaultEquiv_relabel
   refine (congrArg (fun k ↦ moduleCohomologyMap q k _) (closedFormIso_relabel e e').symm).trans ?_
   refine (moduleCohomologyMap_comp q _ _ _).trans ?_
   rw [map_scalarDolbeaultEquiv, map_zsmul, map_closedIterate, map_closedClass e e' c c' h]
+
+end HolomorphicForms
 
 end ComplexGeometry.FormComparison

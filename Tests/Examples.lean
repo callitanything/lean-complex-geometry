@@ -9905,4 +9905,64 @@ example {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y] (p : Y → X)
 
 end PointBlowupInterfaceTests
 
+namespace SerreTopTraceExamples
+
+open SerreDuality ANNSComparison FormComparison HermitianMetric
+
+variable (E M : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+example {n : ℕ} (d : Module.finrank ℂ E = n) (φ : typedForms E M n n) :
+    typedDelBar E M n n φ = 0 := typedDelBar_top E M d φ
+
+example {n : ℕ} (d : Module.finrank ℂ E = n) (φ : typedForms E M n n) :
+    topTrace E M d (typedDolbeaultClass E M n n (toTopCycle E M d φ)) =
+      integralTopForm E M d φ := by
+  simpa only [toTopCycle_apply] using topTrace_typedDolbeaultClass E M d (toTopCycle E M d φ)
+
+example (d : Module.finrank ℂ E = 0) (φ : typedForms E M 0 0) :
+    topTrace E M d (typedDolbeaultClass E M 0 0 (toTopCycle E M d φ)) =
+      integralTopForm E M d φ := by
+  simpa only [toTopCycle_apply] using topTrace_typedDolbeaultClass E M d (toTopCycle E M d φ)
+
+example {n : ℕ} (d : Module.finrank ℂ E = n) (e : E ≃L[ℂ] (Fin n → ℂ))
+    (x : moduleCohomology (HolomorphicForm.moduleSheaf E M n) n) :
+    topTrace E M d x = canonicalTrace E M e
+      (moduleCohomologyMap n (HolomorphicForm.topIso M (coordinateBasis e)).hom x) := by
+  -- Align the dimension proofs before reducing the definition of the trace.
+  have hd : d = e.toLinearEquiv.finrank_eq.trans (Module.finrank_fin_fun ℂ) := Subsingleton.elim _ _
+  rw [hd]
+  exact topTrace_eq_canonicalTrace E M e x
+
+-- Every class on an empty manifold has the zero form as a representative.
+example [IsEmpty M] {n : ℕ} (d : Module.finrank ℂ E = n)
+    (x : moduleCohomology (HolomorphicForm.moduleSheaf E M n) n) :
+    topTrace E M d x = 0 := by
+  obtain ⟨c, rfl⟩ := (typedDolbeaultEquiv E M n n).surjective x
+  obtain ⟨φ, rfl⟩ := (typedDolbeaultBoundaries E M n n).mkQ_surjective c
+  have hz : φ = 0 := Subtype.ext (Subtype.ext (Subtype.ext (funext fun y ↦ isEmptyElim y)))
+  change topTrace E M d (typedDolbeaultClass E M n n φ) = 0
+  rw [hz, (typedDolbeaultClass E M n n).map_zero, (topTrace E M d).map_zero]
+
+end SerreTopTraceExamples
+
+namespace SerreTraceCoordinateExamples
+
+open SerreDuality
+
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+-- A determinant-one transition preserves the functional on the canonical line.
+example {n : ℕ} (e e' : E ≃L[ℂ] (Fin n → ℂ))
+    (h : LinearMap.det (e.toContinuousLinearMap ∘L e'.symm.toContinuousLinearMap).toLinearMap = 1) :
+    canonicalTrace E M e' = canonicalTrace E M e := by
+  apply LinearMap.ext
+  intro x
+  simpa only [h, one_mul] using canonicalTrace_change E M e e' x
+
+end SerreTraceCoordinateExamples
+
 end ComplexGeometry.Tests

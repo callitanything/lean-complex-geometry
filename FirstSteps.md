@@ -43,6 +43,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Self-intersection and genus | [ComplexGeometry.Surface.Adjunction.AdjunctionGenus](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) |
 | Local order of contact | [ComplexGeometry.Surface.Intersection.Local.LocalIntersection](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) |
 | Blow up a point | [ComplexGeometry.Surface.Blowup.AtPoint](ComplexGeometry/Surface/Blowup/AtPoint.lean), [ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdownBetti.lean), [ComplexGeometry.Surface.MinimalModel.CanonicalSquare](ComplexGeometry/Surface/MinimalModel/CanonicalSquare.lean) |
+| Integrate a top-degree class | [ComplexGeometry.Sheaf.Duality.TopTrace](ComplexGeometry/Sheaf/Duality/TopTrace.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -465,3 +466,29 @@ example (d : Module.finrank ℂ E = 2) (a : X)
       BlowupAt.blowdown d a x :=
   BlowupAt.coordinateEquiv_blowdown d a e x
 ```
+
+## Integrate a top-degree class
+
+On a compact Hausdorff complex manifold of dimension $n$, the [Serre trace](ComplexGeometry/Sheaf/Duality/TopTrace.lean) takes a class in $H^n(X,\Omega_X^n)$ to a complex number. It uses the complex orientation. You can apply the trace to a class or integrate a representative of type $(n,n)$. All forms of this type are $\bar\partial$-closed. The last example shows that adding a $\bar\partial$-exact form does not change the integral.
+
+```lean
+example {n : ℕ} (d : Module.finrank ℂ E = n) :
+    moduleCohomology (HolomorphicForm.moduleSheaf E X n) n →ₗ[ℂ] ℂ :=
+  SerreDuality.topTrace E X d
+
+example {n : ℕ} (d : Module.finrank ℂ E = n)
+    (φ : FormComparison.typedForms E X n n) : ℂ :=
+  SerreDuality.integralTopForm E X d φ
+
+example {n : ℕ} (d : Module.finrank ℂ E = n) (φ ψ : FormComparison.typedForms E X n n)
+    (h : φ - ψ ∈ HermitianMetric.delBarRange E X n n) :
+    SerreDuality.integralTopForm E X d φ = SerreDuality.integralTopForm E X d ψ := by
+  let f := SerreDuality.toTopCycle E X d
+  have heq := typedDolbeaultClass_eq (φ := f φ) (ψ := f ψ) h
+  simpa only [SerreDuality.topTrace_typedDolbeaultClass, f, SerreDuality.toTopCycle_apply]
+    using congrArg (SerreDuality.topTrace E X d) heq
+```
+
+The [comparison with the canonical line](MainTheorems.md#serre-duality-on-compact-complex-manifolds) accounts for the determinant of a change of basis. No choice of linear coordinates or metric is an input to these examples.
+
+For a compact connected curve, [compare the trace with residues](Conventions.md#compare-the-trace-with-residues) in two coordinate systems.

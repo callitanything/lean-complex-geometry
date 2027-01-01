@@ -12,7 +12,7 @@ for the canonical line, when top forms are evaluated on the basis given by
 the coordinates. The constant is one.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open scoped ContDiff Manifold
 open ANNS.ChapterIII.ComplexGeometry ANNS.ChapterIII.ComplexTangent
@@ -30,8 +30,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
 
 /-- The basis whose coordinates under `e` are the standard ones. -/
-def coordinateBasis : Basis (Fin n) ℂ E := (Pi.basisFun ℂ (Fin n)).map e.symm.toLinearEquiv
+@[expose] def coordinateBasis : Basis (Fin n) ℂ E := (Pi.basisFun ℂ (Fin n)).map e.symm.toLinearEquiv
 
+/-- The image of a coordinate basis vector is the corresponding standard basis vector. -/
 theorem coordinateBasis_apply (i : Fin n) : e (coordinateBasis e i) = Pi.single i 1 := by
   rw [coordinateBasis,Basis.map_apply,Pi.basisFun_apply]
   exact e.apply_symm_apply _
@@ -71,7 +72,7 @@ end Model
 
 section Match
 
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable {E : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   {n r : ℕ} {e : E ≃L[ℂ] (Fin n → ℂ)} {ι : Type*} {L : LineCocycle E M ι} {V : M → Type}
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]

@@ -52,6 +52,7 @@ A connection on a complex vector bundle is $d+\Gamma$ in a frame, its curvature 
 | Integration of forms sends $\varphi\wedge\psi$ to the singular cup product, without a sign ([`deRhamHom_wedge`](ComplexGeometry/Topology/Cohomology/DeRhamCup/Comparison.lean)). Here $(dx\wedge dy)(v,w)=dx(v)dy(w)-dx(w)dy(v)$, the cup product is $(a\cup b)(\sigma)=a(\sigma_{[0,\dots,k]})\,b(\sigma_{[k,\dots,k+l]})$, and the coboundary of $a$ is $a\circ\partial$ | Not compared with a book | A cup product or a coboundary defined with an extra sign changes the formula |
 | [`moduleCup`](ComplexGeometry/Sheaf/Cohomology/Cup/Basic.lean) satisfies $\delta x\cup y=\delta(x\cup y)$ and $x\cup\delta y=(-1)^p\delta(x\cup y)$ for $x$ of degree $p$ | The same rules in D IV (8.5) and (8.5′) | None. The product by composition of extensions is $(-1)^{pq}$ times `moduleCup` |
 | On a compact manifold the Dolbeault comparisons are $(-1)^{q(q+1)/2}$ times the composite of $q$ connecting maps ([`encodedEquiv_classOf`](ComplexGeometry/Sheaf/Comparison/ANNS/FormSheaf/Coefficients.lean)). For closed $v$ of type $(0,q)$ and $w$ of type $(k,\ell)$, the evaluation of the cup product of their classes is the class of $v\wedge w$, without a sign, when the evaluation of the coefficients is the contraction of holomorphic forms ([`encodedEquiv_cup`](ComplexGeometry/Sheaf/Comparison/ANNS/FormSheaf/Cup.lean)) | D IV (6.2) is the composite without the factor. For de Rham cohomology D multiplies it by $(-1)^{q(q-1)/2}$, and then cup products become wedge products (D IV (8.10)) | Multiply by $(-1)^{q(q+1)/2}$ in degree $q$. For $q=1$, the class of a $\bar\partial$-closed form of type $(p,1)$, for example $(0,1)$, is $-1$ times its image under the connecting map. With the composite itself, the product rule has the factor $(-1)^{q\ell}$ |
+| [`topTrace`](ComplexGeometry/Sheaf/Duality/TopTrace.lean) integrates classes in $H^n(X,\Omega_X^n)$ on a compact Hausdorff complex manifold of dimension $n$, with the complex orientation | See the trace conventions for curves below | In linear coordinates $e$ on the model space, let $j_e$ evaluate top forms on the inverse image of the standard basis. By `topTrace_eq_canonicalTrace`, apply $H^n(j_e)$ to the class before using the trace on $H^n(X,K_X)$. At a fixed class $x$ of that line, `canonicalTrace_change` gives $\det(e\circ {e'}^{-1})\,T_{e'}(x)=T_e(x)$ where $T_e$ denotes `canonicalTrace E X e` |
 | [`serrePairing`](ComplexGeometry/Sheaf/Duality/Pairing.lean) is $\int_X v\wedge w$, with $v$ of type $(0,q)$ with values in the bundle on the left. It is the cup product, followed by evaluation and the trace, without a sign ([`serrePairing_eq_cup`](ComplexGeometry/Sheaf/Duality/Cup.lean)) | The same order in D VI (7.3) and H §4.1 | None |
 | [`serreDualityEquiv`](ComplexGeometry/Sheaf/Duality/Bundle.lean), from $H^q(X,\mathcal F)$ to the dual of $H^{n-q}(X,K_X\otimes\mathcal F^\vee)$, integrates $w\wedge v$ | H 4.1.16 has the same direction | $(-1)^q$ times the isomorphism is the map given by `serrePairing` |
 
@@ -61,6 +62,30 @@ A connection on a complex vector bundle is $d+\Gamma$ in a frame, its curvature 
 |---|---|---|
 | [`LineCocycle.serreDuality`](ComplexGeometry/Curve/SerreDuality/Basic.lean) is an isomorphism from maps $L\to K_C$ to the dual of $H^1(C,L)$ | B II.6.1 pairs $H^1(\mathcal F)\otimes H^0(\mathcal F^\vee\otimes\omega_C)\to\mathbb C$ | Transpose of the pairing |
 | [`LineCocycle.serreTrace`](ComplexGeometry/Curve/SerreDuality/Naturality.lean) on $H^1(C,K_C)$ is the residue. [`canonicalTrace`](ComplexGeometry/Sheaf/Duality/Trace.lean) is integration of forms of type $(1,1)$, without a power of $2\pi i$ | B II §5 defines the trace by integration | For the standard coordinate, `serreTrace` is $-\tfrac1{2\pi i}$ times `canonicalTrace`. For a linear coordinate $e$ the factor is $-\tfrac1{2\pi i\,e(1)}$ ([`canonicalTrace_eq_serreTrace`](ComplexGeometry/Curve/Residue/Trace/Residue.lean)). The minus sign is that of the Dolbeault comparison for $q=1$, stated in the table on cup products. On the Riemann sphere the form $-\bar\partial\rho\wedge dz/z$ has integral $2\pi i$. For the standard coordinate its class is minus the class of $dz/z$, which has residue trace one ([`exists_logForm`](ComplexGeometry/Curve/Sphere/Residue/DolbeaultClass.lean)) |
+
+### Compare the trace with residues
+
+For a compact connected Riemann surface, the trace on the canonical line in coordinates $e$ equals $-2\pi i\, e(1)$ times the residue trace. Here $e(1)$ denotes the single component `e 1 0`. The comparison below checks the direction of the determinant by applying the formula in two coordinate systems to the same class. Use the following imports in a separate file. Doubling the coordinate doubles the trace on that class.
+
+```lean
+module
+import ComplexGeometry.Sheaf.Duality.CanonicalTraceCoordinates
+import ComplexGeometry.Curve.Residue.Trace.Residue
+
+open ComplexGeometry ComplexGeometry.SerreDuality ComplexGeometry.LineCocycle
+open scoped Manifold ContDiff
+
+variable (M : Type) [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℂ) ∞ M]
+  [T2Space M] [CompactSpace M] [ConnectedSpace M]
+
+example (e e' : ℂ ≃L[ℂ] (Fin 1 → ℂ)) (x : (canonicalLine ℂ M).cohomology 1) :
+    LinearMap.det (e.toContinuousLinearMap ∘L e'.symm.toContinuousLinearMap).toLinearMap *
+      ((-(2 * Real.pi * Complex.I * e' 1 0)) • serreTrace M) x =
+        ((-(2 * Real.pi * Complex.I * e 1 0)) • serreTrace M) x := by
+  have h := canonicalTrace_change ℂ M e e' x
+  rw [canonicalTrace_eq_serreTrace e, canonicalTrace_eq_serreTrace e'] at h
+  exact h
+```
 
 ## Surfaces
 

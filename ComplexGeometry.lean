@@ -5080,6 +5080,9 @@ public import ComplexGeometry.Sheaf.Duality.Pairing
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseForm
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
 public import ComplexGeometry.Sheaf.Duality.Trace
+public import ComplexGeometry.Sheaf.Duality.TopTrace
+public import ComplexGeometry.Sheaf.Duality.CanonicalTraceCoordinates
+import ComplexGeometry.Sheaf.Duality.TopTraceCoordinates
 public import ComplexGeometry.Sheaf.Module.Tensor.Exact
 public import ComplexGeometry.Sheaf.Cohomology.ModuleExt
 public import ComplexGeometry.Sheaf.Module.Tensor.Assoc
