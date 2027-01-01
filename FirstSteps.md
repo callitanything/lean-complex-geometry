@@ -37,6 +37,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Harmonic representatives for bundles | [ComplexGeometry.Manifold.Hermitian.BundleHarmonic](ComplexGeometry/Manifold/Hermitian/BundleHarmonic.lean) |
 | Orthogonal decomposition for bundles | [ComplexGeometry.Manifold.Hermitian.Bundle](ComplexGeometry/Manifold/Hermitian/Bundle.lean) |
 | Dolbeault operator index and its finite sum | [ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Index](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) and [ComplexGeometry.Sheaf.Dolbeault.Bundle](ComplexGeometry/Sheaf/Dolbeault/Bundle.lean) |
+| Small models and the sphere criterion | [ComplexGeometry.Manifold.Chart.SmallModel](ComplexGeometry/Manifold/Chart/SmallModel.lean), [ComplexGeometry.Curve.Topology.CurveBetti](ComplexGeometry/Curve/Topology/CurveBetti.lean) |
 | Genus of the sphere | [ComplexGeometry.Curve.Topology.CurveBetti](ComplexGeometry/Curve/Topology/CurveBetti.lean) |
 | Euler characteristic of a curve | [ComplexGeometry.Curve.Degree.CurveEulerChar](ComplexGeometry/Curve/Degree/CurveEulerChar.lean) |
 | Local frames of a line bundle | [ComplexGeometry.LineBundle.Sheaf.LocalFrames](ComplexGeometry/LineBundle/Sheaf/LocalFrames.lean) |
@@ -65,6 +66,49 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Riemann sphere examples | [ComplexGeometry.Curve.Sphere.Residue.TopLogForm](ComplexGeometry/Curve/Sphere/Residue/TopLogForm.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details.
+
+## Apply a theorem stated in `Type`
+
+Some sheaf constructions take a manifold in `Type`. When your manifold lives in a larger universe, a finite-dimensional model and $\sigma$-compactness let you work with a biholomorphic copy in `Type`. The model and the space may start in different universes. For the first Betti number there is a comparison across universes.
+
+```lean
+section
+universe u v
+variable {P : Type u} [NormedAddCommGroup P] [NormedSpace ℂ P]
+  [FiniteDimensional ℂ P] {Y : Type v} [TopologicalSpace Y]
+  [ChartedSpace P Y] [IsManifold 𝓘(ℂ, P) ∞ Y] [SigmaCompactSpace Y]
+
+example : SmallManifoldModel P Y (Fin (Module.finrank ℂ P) → ℂ) :=
+  standardSmallManifoldModel
+
+example {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [FiniteDimensional ℂ F] (hd : Module.finrank ℂ P = Module.finrank ℂ F) :
+    SmallManifoldModel P Y F :=
+  smallManifoldModel hd
+
+example {D : Type v} [TopologicalSpace D] [ChartedSpace ℂ D]
+    [CompactSpace D] [T2Space D] (A B : SmallManifoldModel ℂ D ℂ) :
+    curveGenus A.carrier = curveGenus B.carrier := by
+  let := A.compactSpace
+  let := A.t2Space
+  let := B.compactSpace
+  let := B.t2Space
+  have h := firstBettiNumber_eq_of_homeomorph A.carrier (A.comparison B).toHomeomorph
+  rw [firstBettiNumber_eq_two_mul_curveGenus A.carrier,
+      firstBettiNumber_eq_two_mul_curveGenus B.carrier] at h
+  exact Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2) (ENat.natCast_inj.mp h)
+
+open scoped RiemannSphere in
+example (C : Type v) [TopologicalSpace C] [ChartedSpace ℂ C]
+    [IsManifold 𝓘(ℂ, ℂ) ∞ C] [CompactSpace C] [T2Space C] [ConnectedSpace C]
+    (h : firstBettiNumber C = 0) : Nonempty (C ≃ₘ⟮𝓘(ℂ, ℂ), 𝓘(ℂ, ℂ)⟯ RiemannSphere) :=
+  (firstBettiNumber_eq_zero_iff_sphere C).mp h
+end
+```
+
+For `A : SmallManifoldModel P Y F`, the space `A.carrier` belongs to `Type` and `A.equiv` maps it biholomorphically to `Y`. When `P` is already in `Type`, take `F` to be `P` and use `rfl` for `hd`. Use `A.compactSpace`, `A.t2Space` or `A.connectedSpace` to supply the corresponding hypothesis on the small copy.
+
+The two small copies have the same genus because each has first Betti number twice its genus. This argument allows disconnected curves. The last example uses the sphere criterion directly on `C`. It transfers the first Betti number and composes the biholomorphisms. Other quantities, such as the cohomology of a given sheaf, need their own comparison.
 
 ## From a closed form to sheaf cohomology
 

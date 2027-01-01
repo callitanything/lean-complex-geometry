@@ -3226,6 +3226,7 @@ public import ComplexGeometry.Surface.Intersection.Curve.ZeroBetti
 public import ComplexGeometry.Topology.Lattice.AffineCocycle
 public import ComplexGeometry.Topology.Plane.AxisSlitCover
 public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Betti.Universe
 public import ComplexGeometry.Topology.Betti.BettiCharacter
 public import ComplexGeometry.Topology.Betti.BettiDuality
 public import ComplexGeometry.Topology.Betti.Euler
@@ -4392,6 +4393,7 @@ public import ComplexGeometry.LineBundle.Canonical.JacobianRegular
 public import ComplexGeometry.Manifold.Modification.SingletonCriterion
 public import ComplexGeometry.Surface.Divisor.Component.ModificationCriterion
 public import ComplexGeometry.Manifold.Chart.RechartEquiv
+public import ComplexGeometry.Manifold.Chart.SmallModel
 public import ComplexGeometry.Surface.ProjectivePlane.NetModification
 public import ComplexGeometry.Surface.ProjectivePlane.RationalNet
 public import ComplexGeometry.Surface.Ruled.Rational.RationalRuling
