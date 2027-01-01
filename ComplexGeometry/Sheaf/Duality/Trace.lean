@@ -98,9 +98,9 @@ variable [T2Space M] [CompactSpace M] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)
 
 /-- The trace on the top cohomology of the canonical line, by integration of
 forms of type `(n,n)` for the complex orientation. No power of `2πi` enters. It
-is defined with the coordinates `e`. A change of `e` should multiply it by a
-determinant. This is proved only on compact connected curves, where
-`canonicalTrace_eq_serreTrace` gives `-2πi e(1)` times the residue trace. -/
+is defined with the coordinates `e`. A change of coordinates acts by a determinant, as shown by
+`canonicalTrace_change`. On compact connected curves, `canonicalTrace_eq_serreTrace` gives
+`-2πi e(1)` times the residue trace. -/
 @[expose] def canonicalTrace : (canonicalLine E M).cohomology n →ₗ[ℂ] ℂ :=
   let := borel M
   let : BorelSpace M := ⟨rfl⟩

@@ -1,5 +1,7 @@
 import ComplexGeometry
 import ComplexGeometry.Manifold.Submersion.Kernel
+import ComplexGeometry.Sheaf.Duality.IntegralIndependence
+import ComplexGeometry.Sheaf.Duality.TopTraceCoordinates
 import ANNS.ChapterI.MonoUniversal
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
@@ -16729,6 +16731,21 @@ run_cmd do
 #print axioms ComplexGeometry.SerreDuality.dolbeaultTrace
 #print axioms ComplexGeometry.SerreDuality.dolbeaultTrace_eq_formTrace
 #print axioms ComplexGeometry.SerreDuality.dolbeaultTrace_independent
+#print axioms ComplexGeometry.SerreDuality.canonicalTrace
+#print axioms ComplexGeometry.SerreDuality.canonicalTrace_change
+#print axioms ComplexGeometry.ANNSComparison.coordinateBasis
+#print axioms ComplexGeometry.ANNSComparison.coordinateBasis_apply
+#print axioms ComplexGeometry.SerreDuality.scalarIntegral_relabel
+#print axioms ComplexGeometry.SerreDuality.topTrace
+#print axioms ComplexGeometry.SerreDuality.topTrace_eq_canonicalTrace
+#print axioms ComplexGeometry.SerreDuality.topTrace_dolbeault
+#print axioms ComplexGeometry.SerreDuality.typedDelBar_top
+#print axioms ComplexGeometry.SerreDuality.toTopCycle
+#print axioms ComplexGeometry.SerreDuality.toTopCycle_apply
+#print axioms ComplexGeometry.SerreDuality.integralTopForm
+#print axioms ComplexGeometry.SerreDuality.topTrace_typedDolbeaultClass
+#print axioms ComplexGeometry.SerreDuality.scalarFormIntegral
+#print axioms ComplexGeometry.SerreDuality.integralTopForm_eq_coordinates
 #print axioms ComplexGeometry.SerreDuality.canonicalTrace_dolbeault
 #print axioms ComplexGeometry.SerreDuality.canonicalTrace_toForm
 #print axioms ComplexGeometry.SerreDuality.serrePairing_eq_trace
