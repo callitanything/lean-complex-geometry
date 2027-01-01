@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Lefschetz
-public import ComplexGeometry.Manifold.Hermitian.HodgeNumbers
+public import ComplexGeometry.Manifold.Hermitian.Hodge
 public import ComplexGeometry.Manifold.Topology.ComplexDuality
 public import ComplexGeometry.Topology.Betti.BettiDuality
 public import ComplexGeometry.Algebra.LinearMap.LefschetzOperator
@@ -174,12 +174,13 @@ theorem subsingleton_complexDeRham {k : ℕ} (hk : 2 * finrank ℂ E < k) :
 
 include hg
 
-/-- On a compact Kähler manifold of dimension `n` the dimensions in degrees `k`
+omit hg in
+/-- On a compact complex manifold of dimension `n` the dimensions in degrees `k`
 and `2 * n - k` agree. -/
 theorem finrank_complexDeRham_dual {k l : ℕ} (h : k + l = 2 * finrank ℂ E) :
     finrank ℂ (ComplexDeRham E M k) = finrank ℂ (ComplexDeRham E M l) := by
-  rw [finrank_complexDeRham_eq_finrank_integralHomology hg,
-    finrank_complexDeRham_eq_finrank_integralHomology hg]
+  rw [finrank_complexDeRham_eq_finrank_integralHomology (E := E) (M := M),
+    finrank_complexDeRham_eq_finrank_integralHomology (E := E) (M := M)]
   rcases hn : finrank ℂ E with _ | r
   · rw [show k = 0 by omega, show l = 0 by omega]
   · rw [← bettiNumber_toNat, ← bettiNumber_toNat, bettiNumber_dual
@@ -196,10 +197,10 @@ theorem lefschetz_injective {k r : ℕ} (h : k + r ≤ finrank ℂ E) :
 theorem hard_lefschetz {k : ℕ} (hk : k ≤ finrank ℂ E) : Function.Bijective
     (Lefschetz.iterate (classLefschetz hg.kahlerClass) k (finrank ℂ E - k)) := by
   have hi := lefschetz_injective hg (k := k) (r := finrank ℂ E - k) (by omega)
-  have := finite_complexDeRham hg k
-  have := finite_complexDeRham hg (k + 2 * (finrank ℂ E - k))
+  have := finite_complexDeRham E M k
+  have := finite_complexDeRham E M (k + 2 * (finrank ℂ E - k))
   exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    (finrank_complexDeRham_dual hg (by omega))).mp hi⟩
+    (finrank_complexDeRham_dual (E := E) (M := M) (by omega))).mp hi⟩
 
 /-- **The Lefschetz decomposition.** For `k ≤ n` the cohomology of degree `k` is the direct sum of
 the images of the primitive classes of degrees `k - 2 * i` under the powers `κ ^ i`. -/

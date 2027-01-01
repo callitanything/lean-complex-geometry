@@ -2,7 +2,7 @@
 
 This Lean 4 library formalizes the classification of compact complex surfaces and theorems on complex manifolds of arbitrary dimension. It builds on Mathlib.
 
-[Theorem statements and proofs](MainTheorems.md) · [Conventions](Conventions.md) · [Related topics](RelatedTopics.md) · [Getting started](#getting-started) · [Using the library](#using-the-library) · [Contributing](CONTRIBUTING.md)
+[Theorem statements and proofs](MainTheorems.md) · [Conventions](Conventions.md) · [Related topics](RelatedTopics.md) · [Getting started](#getting-started) · [First examples](FirstSteps.md) · [Using the library](#using-the-library) · [Contributing](CONTRIBUTING.md)
 
 ## Selected results
 
@@ -36,17 +36,18 @@ With elan, Git and Python 3.11 or later installed, run the following command fro
 python3 -I check.py --cache
 ```
 
-This fetches the Mathlib cache, builds the core, audits axioms and checks examples. Use `python3 -I check.py` for subsequent checks or `lake build` for an incremental build. Add `--timings` to the checker to see the time spent in each stage.
+This fetches the Mathlib cache, builds the core, audits axioms, checks examples, and compares the public interface with its recorded baseline. Use `python3 -I check.py` for subsequent checks or `lake build` for an incremental build. Add `--timings` to the checker to see the time spent in each stage.
 
-After the first build, try these declarations in a Lean file in the package. For individual imports, see the [module guide](MIGRATION.md#explore-the-library).
+After the first build, try these declarations in a Lean file in the package. For complete examples with manifold variables, Dolbeault classes, and Hodge numbers, see [First steps](FirstSteps.md). For individual imports, see the [module guide](MIGRATION.md#explore-the-library).
 
 ```lean
+module
 import ComplexGeometry
 open ComplexGeometry
 
 #check enriques_kodaira_classification
 #check IsEllipticFibration.kodaira_fiber_classification
-#check ANNSComparison.dolbeaultEquiv
+#check typedDolbeaultEquiv
 #check IsCoherent.higherDirectImage
 ```
 
@@ -74,6 +75,8 @@ For the [optional package](hrr/README.md#use-the-theorem), use `complex_geometry
 ## Verification
 
 [check.py](check.py) builds the core library, checks the module inventory, runs [examples](Tests/Examples.lean) and [surface examples](Tests/SurfaceExamples.lean), and [audits declarations](Tests/Axioms.lean) for transitive axioms. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Add `--verbose` to inspect named reports or `--replay` to run the toolchain's `leanchecker` on every local core module. The two example files run in sequence by default. Pass `--example-jobs 2` to run them concurrently with two Lean threads each, as in CI. The examples include a concrete torus, a scalar Hopf surface and a punctured coordinate domain in complex dimension three.
+
+The [interface check](scripts/interface.py) starts from the [core list](Tests/interface.txt) and the [optional list](hrr/Tests/interface.txt). It includes the library definitions used in their types. The [core](Tests/interface.json) and [optional](hrr/Tests/interface.json) baselines record outstanding findings during the refactoring. Passing the check allows these recorded findings. See the [contribution guide](CONTRIBUTING.md) for details.
 
 The optional `--replay` runs a single checker process over the core library. It can use substantially more memory than a regular build. An earlier run was stopped under memory pressure after the checker reached about 17 GiB of resident memory. A successful regular build does not imply that replay has run.
 

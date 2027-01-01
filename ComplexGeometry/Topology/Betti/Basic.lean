@@ -25,6 +25,7 @@ variable (X : Type u) [TopologicalSpace X]
 /-- The rank of integral singular homology in degree `n`. -/
 def bettiNumber (n : ℕ) : ℕ∞ := Cardinal.toENat (Module.rank ℤ (IntegralHomology X n))
 
+/-- The first Betti number is the rank of integral singular homology in degree one. -/
 abbrev firstBettiNumber : ℕ∞ := bettiNumber X 1
 
 theorem bettiNumber_eq_rank_rat_tensor (n : ℕ) :

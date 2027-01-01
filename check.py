@@ -20,6 +20,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from interface import check_interface  # noqa: E402
 from libraries import ADAPTED, AXIOMS, IMPORTED, LIBRARIES, PROJECTS, VENDORED  # noqa: E402
 
 EXAMPLES = ("Tests/Examples.lean", "Tests/SurfaceExamples.lean")
@@ -115,7 +116,7 @@ def inventory():
     if expected != registered:
         raise SystemExit("Unregistered Lean sources in vendor/")
     tests = {p.relative_to(ROOT).as_posix() for p in (ROOT / "Tests").rglob("*.lean")}
-    expected = {"Tests/Axioms.lean", *EXAMPLES}
+    expected = {"Tests/Axioms.lean", "Tests/Interface.lean", *EXAMPLES}
     if tests != expected:
         raise SystemExit(f"Unexpected test inventory, difference: {sorted(tests ^ expected)}")
     for name in sorted(tests):
@@ -180,6 +181,8 @@ def main():
         check_axioms(modules, args.verbose)
     with stage("Examples", args.timings):
         check_examples(args.example_jobs)
+    with stage("Interface", args.timings):
+        check_interface(ROOT)
     if args.replay:
         with stage("Replay", args.timings):
             replay = run("lake", "env", "leanchecker", "--verbose", *LIBRARIES,

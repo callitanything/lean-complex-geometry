@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
+import ComplexGeometry.Manifold.Hermitian.BundleCoordinatesInternal
 public import ComplexGeometry.Manifold.Hermitian.Decomposition
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle
 
@@ -38,6 +39,7 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 local notation "𝐞" => modelCoordinates E
 local notation "𝐧" => Module.finrank ℂ E
 
+
 section Presentation
 
 variable {V : M → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
@@ -53,9 +55,7 @@ theorem presentation_decomposition (p q : ℕ) :
       Hodge.Orthogonal G h p q (Hodge.harmonic G h p q) (Hodge.exactForms P p q) ∧
       Hodge.Orthogonal G h p q (Hodge.harmonic G h p q) (Hodge.coexactForms G h p q) ∧
       Hodge.Orthogonal G h p q (Hodge.exactForms P p q) (Hodge.coexactForms G h p q) := by
-  intro G
-  obtain ⟨h₀, h₁, h₂, h₃, h₄, h₅, -⟩ := Hodge.theorem_2_120 G h p q
-  exact ⟨h₀, h₁, h₂, h₃, h₄, h₅⟩
+  exact presentation_decomposition_of_coordinates 𝐞 g.toFundamental h p q
 
 end Presentation
 
@@ -70,7 +70,7 @@ theorem bundle_decomposition (p q : ℕ) :
       Hodge.Orthogonal G h p q (Hodge.harmonic G h p q) (Hodge.exactForms P p q) ∧
       Hodge.Orthogonal G h p q (Hodge.harmonic G h p q) (Hodge.coexactForms G h p q) ∧
       Hodge.Orthogonal G h p q (Hodge.exactForms P p q) (Hodge.coexactForms G h p q) :=
-  g.presentation_decomposition h p q
+  bundle_decomposition_of_coordinates (e := 𝐞) hf g.toFundamental h p q
 
 omit [CompactSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M] in
 /-- By definition, scalar harmonic forms correspond under `formEquiv` to the harmonic forms with

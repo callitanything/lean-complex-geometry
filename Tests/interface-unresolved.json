@@ -1,0 +1,156 @@
+[
+  {
+    "binder": 8,
+    "instance": "CategoryTheory.Injective M",
+    "name": "ComplexGeometry.HolomorphicOpen.injective_obj",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "807543993"
+  },
+  {
+    "binder": 6,
+    "instance": "CategoryTheory.Injective M",
+    "name": "ComplexGeometry.HolomorphicOpen.injective_restrictScalars",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "3368699236"
+  },
+  {
+    "binder": 10,
+    "instance": "CategoryTheory.HasExt C",
+    "name": "ComplexGeometry.NineDiagram.extClass_anticomm",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "2101873679"
+  },
+  {
+    "binder": 33,
+    "instance": "CategoryTheory.Injective (H.obj T.X₂)",
+    "name": "ComplexGeometry.RightBoundary.exists_maps_lift_sub",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "403484071"
+  },
+  {
+    "binder": 30,
+    "instance": "CategoryTheory.Injective (H.obj S.X₂)",
+    "name": "ComplexGeometry.RightBoundary.exists_sequenceIso",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "3960094371"
+  },
+  {
+    "binder": 30,
+    "instance": "CategoryTheory.Injective (H.obj S.X₂)",
+    "name": "ComplexGeometry.RightBoundary.sequenceIso",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "3960094371"
+  },
+  {
+    "binder": 32,
+    "instance": "CategoryTheory.Injective (H.obj T.X₂)",
+    "name": "ComplexGeometry.RightBoundary.sequenceIso_boundary",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "4162128773"
+  },
+  {
+    "binder": 30,
+    "instance": "CategoryTheory.Injective (H.obj S.X₂)",
+    "name": "ComplexGeometry.RightBoundary.sequenceIso_hom",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "3960094371"
+  },
+  {
+    "binder": 31,
+    "instance": "CategoryTheory.Injective (H.obj S.X₂)",
+    "name": "ComplexGeometry.RightBoundary.unique_firstIso",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "2403429574"
+  },
+  {
+    "binder": 6,
+    "instance": "IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ (TauCeti.CoordinateSpace n)) (↑⊤) (TauCeti.CoordinateSpace n)\n  fun x => TangentSpace (modelWithCornersSelf ℝ (TauCeti.CoordinateSpace n)) x",
+    "name": "ComplexGeometry.SurfaceAnalysis.defect_deformation",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "3158962556"
+  },
+  {
+    "binder": 6,
+    "instance": "IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ (TauCeti.CoordinateSpace n)) (↑⊤) (TauCeti.CoordinateSpace n)\n  fun x => TangentSpace (modelWithCornersSelf ℝ (TauCeti.CoordinateSpace n)) x",
+    "name": "ComplexGeometry.SurfaceAnalysis.kernel_forms",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "3158962556"
+  },
+  {
+    "binder": 6,
+    "instance": "IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ (TauCeti.CoordinateSpace n)) (↑⊤) (TauCeti.CoordinateSpace n)\n  fun x => TangentSpace (modelWithCornersSelf ℝ (TauCeti.CoordinateSpace n)) x",
+    "name": "ComplexGeometry.SurfaceAnalysis.kernel_on_sections",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "3158962556"
+  },
+  {
+    "binder": 6,
+    "instance": "IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ (TauCeti.CoordinateSpace n)) (↑⊤) (TauCeti.CoordinateSpace n)\n  fun x => TangentSpace (modelWithCornersSelf ℝ (TauCeti.CoordinateSpace n)) x",
+    "name": "ComplexGeometry.SurfaceAnalysis.laplace_composite",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "3158962556"
+  },
+  {
+    "binder": 11,
+    "instance": "Module.IsTorsionFree ℤ (ComplexGeometry.FirstHomology Y)",
+    "name": "ComplexGeometry.canonicalOrder_eq_one_of_firstBettiNumber_eq_zero",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "1239097318"
+  },
+  {
+    "binder": 15,
+    "instance": "FiniteDimensional ℂ (((c : ι) → ↥(ComplexGeometry.holomorphicGerms ℂ (b c))) ⧸ j.toLinearMap.range)",
+    "name": "ComplexGeometry.holomorphicGerms.finrank_pair_eq_sum_curveOrder",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "515701452"
+  },
+  {
+    "binder": 10,
+    "instance": "FiniteDimensional ℂ (((j : ι) → ↥(ComplexGeometry.holomorphicGerms ℂ (y j))) ⧸ f.toLinearMap.range)",
+    "name": "ComplexGeometry.holomorphicGerms.mem_range_of_parameter_pow_dvd",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "4091050012"
+  },
+  {
+    "binder": 4,
+    "instance": "CategoryTheory.HasExt (CategoryTheory.Sheaf J AddCommGrpCat)",
+    "name": "ComplexGeometry.sheafComp",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "1601797787"
+  },
+  {
+    "binder": 4,
+    "instance": "CategoryTheory.HasExt (CategoryTheory.Sheaf J AddCommGrpCat)",
+    "name": "ComplexGeometry.sheafComp_assoc",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "1601797787"
+  },
+  {
+    "binder": 4,
+    "instance": "CategoryTheory.HasExt (CategoryTheory.Sheaf J AddCommGrpCat)",
+    "name": "ComplexGeometry.sheafExt",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "1601797787"
+  },
+  {
+    "binder": 7,
+    "instance": "CategoryTheory.Injective A",
+    "name": "ComplexGeometry.subsingleton_moduleCohomology_of_injective",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "2689677894"
+  },
+  {
+    "binder": 15,
+    "instance": "CategoryTheory.Injective A",
+    "name": "ComplexGeometry.subsingleton_moduleCohomology_pushforward_of_injective",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "1184860506"
+  },
+  {
+    "binder": 3,
+    "instance": "Module.IsTorsionFree ℤ (ComplexGeometry.IntegralHomology X n)",
+    "name": "ComplexGeometry.subsingleton_of_bettiNumber_eq_zero",
+    "reason": "typeclass heartbeat timeout",
+    "typeHash": "510246920"
+  }
+]

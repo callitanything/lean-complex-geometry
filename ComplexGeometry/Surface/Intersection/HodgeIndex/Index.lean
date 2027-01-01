@@ -32,8 +32,8 @@ real classes of type `(1, 1)` has signature `(1, h^{1,1} - 1)`. -/
 theorem hodge_index [ConnectedSpace X] {g : HermitianMetric E X} (hg : g.IsKahler) :
     sigPos (oneOneIntersectionForm X hE).toQuadraticMap = 1 ∧
       sigNeg (oneOneIntersectionForm X hE).toQuadraticMap + 1 = hodgeNumber E X 1 1 := by
-  have := finite_realHodgePiece hg (show 1 + 1 = 2 from rfl)
-  rw [← finrank_realHodgePiece hg (show 1 + 1 = 2 from rfl)]
+  have := finite_realHodgePiece (E := E) (M := X) 2 1
+  rw [← finrank_realHodgePiece ⟨g, hg⟩ (show 1 + 1 = 2 from rfl)]
   refine signature_of_neg_on_orthogonal (oneOneIntersectionForm X hE)
     (v := ⟨hg.realClass, realClass_mem_realHodgePiece hg⟩)
     (intersectionForm_realClass_pos hE hg) fun a ho hne ↦ ?_

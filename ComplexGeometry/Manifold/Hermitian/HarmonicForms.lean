@@ -105,6 +105,7 @@ theorem mem_harmonic_of_laplacian {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k
 section Typed
 
 omit [CompactSpace M] [T2Space M] in
+/-- The typed `∂̄` operator squares to zero. -/
 theorem typedDelBar_typedDelBar (φ : typedForms E M p q) :
     typedDelBar E M p (q + 1) (typedDelBar E M p q φ) = 0 := Subtype.ext (delBar_delBar φ.val)
 

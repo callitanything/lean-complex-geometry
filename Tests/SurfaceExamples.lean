@@ -15854,11 +15854,11 @@ include hg
 
 -- The third Betti number of a compact Kähler manifold is `2 (h^{0,3} + h^{1,2})`.
 example : bettiNumber M 3 = ((2 * (hodgeNumber E M 0 3 + hodgeNumber E M 1 2) : ℕ) : ℕ∞) := by
-  rw [bettiNumber_eq_sum_hodgeNumber hg]
+  rw [bettiNumber_eq_sum_hodgeNumber ⟨g, hg⟩]
   congr 1
   change hodgeNumber E M 0 3 + (hodgeNumber E M 1 2 + (hodgeNumber E M 2 1 +
     (hodgeNumber E M 3 0 + 0))) = _
-  rw [hodgeNumber_symm hg 2 1, hodgeNumber_symm hg 3 0]
+  rw [hodgeNumber_symm ⟨g, hg⟩ 2 1, hodgeNumber_symm ⟨g, hg⟩ 3 0]
   ring
 
 -- An exact form of type `(1, 1)` is `∂∂̄f` for a function `f`.
@@ -15875,19 +15875,19 @@ example (h : finrank ℤ (IntegralHomology M 1) = 1 ∨ finrank ℤ (IntegralHom
     ¬ ∃ g : HermitianMetric E M, g.IsKahler := by
   rintro ⟨g, hg⟩
   rcases h with h | h
-  · have := even_finrank_integralHomology hg (k := 1) (by decide)
+  · have := even_finrank_integralHomology ⟨g, hg⟩ (k := 1) (by decide)
     rw [h] at this
     exact absurd this (by decide)
-  · have := even_finrank_integralHomology hg (k := 3) (by decide)
+  · have := even_finrank_integralHomology ⟨g, hg⟩ (k := 3) (by decide)
     rw [h] at this
     exact absurd this (by decide)
 
 -- Below the middle degree the Betti numbers of a compact Kähler manifold satisfy `b_k ≤ b_(k+2)`.
 example {k : ℕ} (hk : k + 1 ≤ finrank ℂ E) :
     finrank ℤ (IntegralHomology M k) ≤ finrank ℤ (IntegralHomology M (k + 2)) := by
-  have := finite_complexDeRham hg (k + 2)
-  rw [← finrank_complexDeRham_eq_finrank_integralHomology hg,
-    ← finrank_complexDeRham_eq_finrank_integralHomology hg]
+  have := finite_complexDeRham E M (k + 2)
+  rw [← finrank_complexDeRham_eq_finrank_integralHomology (E := E) (M := M),
+    ← finrank_complexDeRham_eq_finrank_integralHomology (E := E) (M := M)]
   exact LinearMap.finrank_le_finrank_of_injective (lefschetz_injective hg (r := 1) hk)
 
 -- On a compact Kähler surface the product with the Kähler class is bijective from `H^1` to `H^3`.
@@ -15952,7 +15952,7 @@ example {g : HermitianMetric E X} (hg : g.IsKahler) :
       sigNeg (oneOneIntersectionForm X hE).toQuadraticMap =
         finrank ℝ (realHodgePiece E X 2 1) := by
   obtain ⟨h₁, h₂⟩ := hodge_index hE hg
-  rw [finrank_realHodgePiece hg (show 1 + 1 = 2 from rfl), ← h₂, h₁, add_comm]
+  rw [finrank_realHodgePiece ⟨g, hg⟩ (show 1 + 1 = 2 from rfl), ← h₂, h₁, add_comm]
 
 /-- If `h^{1,1} = 1`, then the intersection form has no negative part on the real classes of type
 `(1, 1)`. -/
@@ -15994,5 +15994,121 @@ example (σ : closedForms 𝓘(ℝ, E) X 4)
   (deRhamPeriod_surfaceFundamentalClass hE σ).trans h
 
 end IndexTests
+
+section AlgebraicDolbeaultTests
+
+open HermitianMetric FormComparison
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] {p q : ℕ}
+
+-- These quotient facts need no compactness, Hausdorff condition, or metric.
+example : typedDolbeaultBoundaries E M p 0 = ⊥ := typedDolbeaultBoundaries_zero
+example (ψ : typedForms E M p q) :
+    typedDolbeaultClassOf E M p (q + 1)
+      ⟨typedDelBar E M p q ψ, typedDelBar_typedDelBar ψ⟩ = 0 := typedDolbeaultClassOf_exact ψ
+
+end AlgebraicDolbeaultTests
+
+section TypedDolbeaultTests
+
+open HermitianMetric FormComparison
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [CompactSpace M] [T2Space M]
+  {p q : ℕ}
+
+-- Finiteness of complex de Rham cohomology and Hodge pieces requires no Kähler metric.
+example (k : ℕ) : Module.Finite ℂ (ComplexDeRham E M k) := finite_complexDeRham E M k
+example (k p q : ℕ) : Module.Finite ℂ (hodgePiece E M k p q) := finite_hodgePiece E M k p q
+example (k p : ℕ) : Module.Finite ℝ (realHodgePiece E M k p) :=
+  finite_realHodgePiece (E := E) (M := M) k p
+
+example (k : ℕ) : finrank ℂ (ComplexDeRham E M k) =
+    finrank ℤ (IntegralHomology M k) :=
+  finrank_complexDeRham_eq_finrank_integralHomology k
+example {k l : ℕ} (h : k + l = 2 * finrank ℂ E) :
+    finrank ℂ (ComplexDeRham E M k) = finrank ℂ (ComplexDeRham E M l) :=
+  finrank_complexDeRham_dual h
+
+-- A bidegree whose sum differs from the total degree gives the zero Hodge piece.
+example : hodgePiece E M 3 1 0 = ⊥ := hodgePiece_eq_bot_of_ne (by decide)
+
+-- Conjugation exchanges Hodge types even when their sum differs from the total degree.
+example (a : ComplexDeRham E M 3) :
+    conjDeRham a ∈ hodgePiece E M 3 0 1 ↔ a ∈ hodgePiece E M 3 1 0 :=
+  conjDeRham_mem_hodgePiece
+
+-- A closed typed form represents its Dolbeault class in sheaf cohomology.
+example (φ : typedDolbeaultCycles E M p q) :
+    typedDolbeaultEquiv E M p q (typedDolbeaultClassOf E M p q φ) =
+      typedDolbeaultClass E M p q φ := typedDolbeaultEquiv_class φ
+
+-- In degree zero there are no boundaries from a negative degree.
+example : typedDolbeaultBoundaries E M p 0 = ⊥ := typedDolbeaultBoundaries_zero
+
+-- Every exact form represents zero in the quotient.
+example (ψ : typedForms E M p q) :
+    typedDolbeaultClassOf E M p (q + 1)
+      ⟨typedDelBar E M p q ψ, typedDelBar_typedDelBar ψ⟩ = 0 := typedDolbeaultClassOf_exact ψ
+
+-- The Hodge isomorphism has the same value for any witnesses of a Kähler metric.
+example (h₁ h₂ : ∃ g : HermitianMetric E M, g.IsKahler)
+    (φ : typedForms E M p q) (hc : φ.val ∈ complexClosedForms E M (p + q)) :
+    hodgePieceEquiv h₁ ⟨_, class_mem_hodgePiece φ hc⟩ =
+      hodgePieceEquiv h₂ ⟨_, class_mem_hodgePiece φ hc⟩ := by
+  rw [hodgePieceEquiv_class]
+
+-- The Hodge isomorphism sends a representative directly to its Dolbeault class.
+example (hK : ∃ g : HermitianMetric E M, g.IsKahler)
+    (φ : typedForms E M p q) (hc : φ.val ∈ complexClosedForms E M (p + q)) :
+    hodgePieceEquiv hK ⟨_, class_mem_hodgePiece φ hc⟩ =
+      typedDolbeaultClass E M p q ⟨φ, typedDelBar_of_closed hc⟩ :=
+  hodgePieceEquiv_class hK φ hc
+
+-- The direct-sum map is the sum of the inclusions of its pieces.
+example (hK : ∃ g : HermitianMetric E M, g.IsKahler) (k : ℕ)
+    (a : DirectSum (Finset.antidiagonal k)
+      (fun pq ↦ hodgePiece E M k pq.val.1 pq.val.2)) :
+    hodgeEquiv hK k a = (DirectSum.coeLinearMap
+      fun pq : Finset.antidiagonal k ↦ hodgePiece E M k pq.val.1 pq.val.2) a :=
+  hodgeEquiv_apply hK k a
+
+-- The direct-sum map is independent of the witness of a Kähler metric.
+example (h₁ h₂ : ∃ g : HermitianMetric E M, g.IsKahler) (k : ℕ)
+    (a : DirectSum (Finset.antidiagonal k)
+      (fun pq ↦ hodgePiece E M k pq.val.1 pq.val.2)) :
+    hodgeEquiv h₁ k a = hodgeEquiv h₂ k a := by
+  simp only [hodgeEquiv_apply]
+
+section BundleCoordinates
+
+open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ANNSComparison HolBundle HolBundle.Presentation
+
+variable [MeasurableSpace M] [BorelSpace M]
+  {n r : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (g : HermitianMetric E M)
+  {V : M → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [TopologicalSpace (_root_.Bundle.TotalSpace (ComplexTangent.H r) V)]
+  {P : Presentation (coordinateAtlas E M e) V r} (h : P.Metric)
+
+-- The fixed presentation uses the same metric as the arbitrary-coordinate construction.
+example : g.toFundamentalInCoordinates (modelCoordinates E) = g.toFundamental := rfl
+
+-- An arbitrary presentation and the metric induced by g satisfy the bundle decomposition.
+example (p q : ℕ) : FiniteDimensional ℂ (Hodge.harmonic (g.toFundamentalInCoordinates e) h p q) :=
+  (presentation_decomposition_of_coordinates e (g.toFundamentalInCoordinates e) h p q).1
+
+variable {N : SheafOfModules.{0} (holomorphicStructureSheaf E M)} (hf : HasFrames E M N r)
+  (hN : (framedBundle E M e N hf).data.Metric)
+
+-- The same arbitrary-coordinate specialization works for a bundle recovered from frames.
+example (p q : ℕ) : FiniteDimensional ℂ (Hodge.harmonic (g.toFundamentalInCoordinates e) hN p q) :=
+  (bundle_decomposition_of_coordinates (e := e) hf (g.toFundamentalInCoordinates e) hN p q).1
+
+end BundleCoordinates
+
+end TypedDolbeaultTests
 
 end ComplexGeometry.Tests

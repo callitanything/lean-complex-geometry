@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Topology.Cohomology.CechDeRham.HolomorphicImage
 public import ComplexGeometry.LineBundle.Chern.Lifting
-public import ComplexGeometry.Manifold.Hermitian.HodgeDecomposition
+public import ComplexGeometry.Manifold.Hermitian.Hodge
 
 /-!
 # Integral classes of type `(1, 1)`

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
-public import ComplexGeometry.Manifold.Hermitian.HodgeDecomposition
+public import ComplexGeometry.Manifold.Hermitian.Hodge
 public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ClassProduct
 
 /-!

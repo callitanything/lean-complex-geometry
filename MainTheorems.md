@@ -329,19 +329,25 @@ For one-forms the first two identities read $\Lambda\bar\partial\varphi=-i\parti
 
 ### Hodge decomposition
 
-For a complex manifold $X$ let $H^{p,q}(X)\subseteq H^{p+q}_{\mathrm{dR}}(X,\mathbb C)$ be the space of classes that contain a closed form of type $(p,q)$. [This definition](ComplexGeometry/Manifold/Hermitian/HodgeDecomposition.lean) uses neither a metric nor coordinates, and complex conjugation exchanges $H^{p,q}(X)$ and $H^{q,p}(X)$. Suppose that $X$ is compact and Hausdorff and has a Kähler metric. Then [`hodge_decomposition`](ComplexGeometry/Manifold/Hermitian/HodgeDecomposition.lean) proves
+For a complex manifold $X$ let $H^{p,q}(X)\subseteq H^{p+q}_{\mathrm{dR}}(X,\mathbb C)$ be the space of classes that contain a closed form of type $(p,q)$. [This definition](ComplexGeometry/Manifold/Hermitian/Hodge.lean) uses neither a metric nor coordinates, and complex conjugation exchanges $H^{p,q}(X)$ and $H^{q,p}(X)$. Suppose that $X$ is compact and Hausdorff and has a Kähler metric. Then [`hodge_decomposition`](ComplexGeometry/Manifold/Hermitian/Hodge.lean) proves
 
 $$
 H^k_{\mathrm{dR}}(X,\mathbb C)=\bigoplus_{p+q=k}H^{p,q}(X).
 $$
 
-On such a manifold [`hodgePieceEquiv`](ComplexGeometry/Manifold/Hermitian/HodgeDolbeault.lean) is an isomorphism $H^{p,q}(X)\simeq H^q(X,\Omega_X^p)$. It sends the class of a closed form of type $(p,q)$ to the Dolbeault class of the same form, so it does not depend on the metric. The Dolbeault class is the same in all linear coordinates on the model space, by `typedDolbeaultClass_eq_of_coordinates` in the same file. For the [Hodge numbers](ComplexGeometry/Manifold/Hermitian/HodgeNumbers.lean) $h^{p,q}=\dim H^q(X,\Omega_X^p)$, the theorems `bettiNumber_eq_sum_hodgeNumber` and `hodgeNumber_symm` give
+On such a manifold [`hodgePieceEquiv`](ComplexGeometry/Manifold/Hermitian/Hodge.lean) is an isomorphism $H^{p,q}(X)\simeq H^q(X,\Omega_X^p)$. It sends the class of a closed form of type $(p,q)$ to the Dolbeault class of the same form, so it does not depend on the metric.
+
+On any compact Hausdorff complex manifold, [`typedDolbeaultEquiv`](ComplexGeometry/Manifold/Hermitian/Dolbeault.lean) identifies the quotient of $\bar\partial$-closed smooth $(p,q)$-forms by $\bar\partial$-exact forms with $H^q(X,\Omega_X^p)$. It sends the class of a closed form to `typedDolbeaultClass`. This class is the same in all linear coordinates on the model space. The comparison requires no Kähler metric.
+
+Suppose again that the compact Hausdorff complex manifold $X$ admits a Kähler metric. For the [Hodge numbers](ComplexGeometry/Manifold/Hermitian/Hodge.lean) $h^{p,q}=\dim H^q(X,\Omega_X^p)$, the theorems `bettiNumber_eq_sum_hodgeNumber` and `hodgeNumber_symm` give
 
 $$
 b_k(X)=\sum_{p+q=k}h^{p,q},\qquad h^{p,q}=h^{q,p}.
 $$
 
 Hence the odd Betti numbers are even by `even_finrank_integralHomology`, and $b_1(X)=2\dim H^1(X,\mathcal O_X)$ by `firstBettiNumber_eq_twice_irregularity`.
+
+For the classical statements, see Daniel Huybrechts, [*Complex Geometry: An Introduction*](https://link.springer.com/book/10.1007/b137952) (2005), Definition 2.6.20 and Corollary 2.6.21 on p. 109 for Dolbeault cohomology, and Corollary 3.2.12 on p. 129 for the Hodge decomposition and conjugation. The book states the Dolbeault comparison without compactness. The comparison here assumes compactness. For Hodge numbers and their symmetry, see Definition 2.2.23 on p. 73 and the Hodge diamond on p. 138.
 
 ### The del-delbar lemma
 
