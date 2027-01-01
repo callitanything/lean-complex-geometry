@@ -39,6 +39,7 @@ theorem eulerChar_nonpos_iff_of_localDiffeomorph
     exact (Nat.card_congr e.symm).trans (Nat.card_fin _)
   change eulerChar Y ≤ 0 ↔ eulerChar X ≤ 0
   have he := eulerChar_of_localDiffeomorph hp hn hc
+  rw [topologicalEulerChar_eq_eulerChar Y, topologicalEulerChar_eq_eulerChar X] at he
   rw [he]
   have hh : (0 : ℤ) < n := Int.natCast_pos.mpr hn
   exact ⟨fun h ↦ le_of_not_gt (fun hx ↦ h.not_gt (mul_pos hh hx)),

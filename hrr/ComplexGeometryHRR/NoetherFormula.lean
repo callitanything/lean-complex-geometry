@@ -17,11 +17,13 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensiona
 
 namespace ComplexGeometry
 
+omit [FiniteDimensional ℂ E] in
 /-- Noether's formula on a compact Hausdorff complex surface, in the integral normalization of
 the surface intersection pairing. Connectedness is not required. The model and manifold lie in
 `Type`, matching the current canonical-square construction. -/
 theorem noether_formula (d : finrank ℂ E = 2) :
     canonicalSquare X d + topologicalEulerChar X = 12 * structureEulerChar E X := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ d
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
   rw [topologicalEulerChar_eq_eulerChar]
   have h := IndexInterop.canonical_intersection_scaled X d

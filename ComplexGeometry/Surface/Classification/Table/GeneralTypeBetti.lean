@@ -43,7 +43,7 @@ theorem IsMinimalSurface.eulerChar_lower_bound_of_generalType :
   change _ ≤ eulerChar X
   have hp := ENat.toNat_pos (hm.secondBetti_pos_of_generalType h).ne'
     (bettiNumber_ne_top_of_finiteCW X 2)
-  rw [surface_eulerChar hm.dimension]
+  rw [← topologicalEulerChar_eq_eulerChar X, surface_eulerChar hm.dimension]
   omega
 
 include hm h in
@@ -56,13 +56,14 @@ theorem IsMinimalSurface.three_le_eulerChar_of_irregularity_zero
   have hb : firstBettiNumber X = 0 := le_bot_iff.mp hu
   simpa [hb] using hm.eulerChar_lower_bound_of_generalType h
 
+omit [FiniteDimensional ℂ E] in
 theorem eulerChar_eq_zero_iff_secondBetti_of_firstBetti_two (d : finrank ℂ E = 2)
     (hb : firstBettiNumber X = 2) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     eulerChar X = 0 ↔ bettiNumber X 2 = 2 := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
   change eulerChar X = 0 ↔ _
-  rw [surface_eulerChar d,hb,ENat.toNat_ofNat]
+  rw [← topologicalEulerChar_eq_eulerChar X, surface_eulerChar d,hb,ENat.toNat_ofNat]
   constructor
   · intro he
     have hh : (bettiNumber X 2).toNat = 2 := by

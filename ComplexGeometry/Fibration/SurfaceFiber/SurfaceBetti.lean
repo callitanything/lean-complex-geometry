@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
 public import ComplexGeometry.Surface.Fibration.Divisor.FiberEulerNumber
+public import ComplexGeometry.Topology.Betti.Euler
 
 /-!
 # Second Betti numbers of connected smooth surface fibers
@@ -18,12 +19,16 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace M] [T2Space M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
   [CompactSpace M]
 
+omit [FiniteDimensional ℂ E] in
+/-- The Euler characteristic of a compact connected Hausdorff complex surface is the alternating
+sum of its Betti numbers. The model and surface are in `Type` as in the four-manifold comparison. -/
 theorem surface_eulerChar [ConnectedSpace M] (hd : finrank ℂ E = 2) :
-    letI := ComplexManifold.finiteCWType M 𝓘(ℂ,E) (n := ∞) (by simp)
-    eulerChar M = 2 - 2 * ((firstBettiNumber M).toNat : ℤ) +
-      ((bettiNumber M 2).toNat : ℤ) :=
-  letI := ComplexManifold.finiteCWType M 𝓘(ℂ,E) (n := ∞) (by simp)
-  eulerChar_eq_bettiNumbers_four (complexFundamentalOrientation M (r := 1) hd)
+    topologicalEulerChar M = 2 - 2 * ((firstBettiNumber M).toNat : ℤ) +
+      ((bettiNumber M 2).toNat : ℤ) := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ hd
+  let := ComplexManifold.finiteCWType M 𝓘(ℂ,E) (n := ∞) (by simp)
+  rw [topologicalEulerChar_eq_eulerChar]
+  exact eulerChar_eq_bettiNumbers_four (complexFundamentalOrientation M (r := 1) hd)
     (real_dimension_of_complex (r := 1) hd)
 
 variable {B : Type*} [TopologicalSpace B] [T1Space B] [ChartedSpace ℂ B]

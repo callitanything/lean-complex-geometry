@@ -36,7 +36,8 @@ theorem numbers_of_plane_or_rational_model
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
   obtain ⟨hχ,h₀⟩ := numbers_of_plane_or_rational_ruling M.finrank h
   refine ⟨M.structureEulerChar_eq.trans hχ,?_⟩
-  rw [M.steps_eq,M.eulerChar_eq]
+  rw [M.steps_eq, ← topologicalEulerChar_eq_eulerChar X, M.eulerChar_eq,
+    topologicalEulerChar_eq_eulerChar M.Space]
   rcases h₀ with ⟨hb,hk,he⟩|⟨hb,hk,he⟩
   · rw [hb,he]
     rw [M.canonicalSquare_eq] at hk

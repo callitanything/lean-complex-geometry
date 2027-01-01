@@ -35,6 +35,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Rational ruled surfaces | [ComplexGeometry.Surface.Ruled.Rational.RationalRuling](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) |
 | The twelfth plurigenus | [ComplexGeometry.Surface.Elliptic.KodairaDimension.TwelfthPower](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) |
 | Kodaira surfaces | [ComplexGeometry.Surface.Classification.EnriquesKodaira](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) |
+| Euler numbers and point contractions | [ComplexGeometry.Surface.MinimalModel.NoetherTransfer](ComplexGeometry/Surface/MinimalModel/NoetherTransfer.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -244,6 +245,23 @@ example [ConnectedSpace X] (M : MinimalModel E X) (h : kodairaDimension E X = 0)
 example [ConnectedSpace X] (M : MinimalModel E X) (h : kodairaDimension E X = 0)
     (hb : firstBettiNumber X = 1) : IsSecondaryKodairaSurface E M.Space :=
   M.isSecondaryKodairaSurface_iff.mpr ⟨h, hb⟩
+```
+
+## Count point contractions
+
+For a minimal model `M` of a compact connected Hausdorff complex surface `X`, each point contraction lowers the topological Euler characteristic by one. The [difference of the Euler numbers](MainTheorems.md#euler-numbers-of-compact-complex-surfaces) counts the contractions. Both numbers use the same definition in terms of Betti numbers. If you have [Noether's identity](hrr/README.md#noethers-formula-on-a-surface) for the original surface, the second example transfers it to the minimal model.
+
+```lean
+example [ConnectedSpace X] (M : MinimalModel E X) :
+    topologicalEulerChar X - topologicalEulerChar M.Space = (M.steps : ℤ) := by
+  rw [M.eulerChar_eq]
+  omega
+
+example [ConnectedSpace X] (M : MinimalModel E X)
+    (h : canonicalSquare X M.finrank + topologicalEulerChar X = 12 * structureEulerChar E X) :
+    canonicalSquare M.Space M.finrank + topologicalEulerChar M.Space =
+      12 * structureEulerChar E M.Space :=
+  M.noether_eq_iff.mp h
 ```
 
 See the [theorem guide](MainTheorems.md) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.

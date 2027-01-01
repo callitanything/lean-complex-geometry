@@ -44,7 +44,7 @@ theorem zero_euler_cases_of_hasClass (d : finrank ℂ E = 2)
   cases c <;> simp only [SurfaceClass.Matches] at hh
   · exact (hb hh.2).elim
   · have hv : IsClassVII E X := hc
-    exact Or.inr (Or.inr (Or.inr ⟨hv,hv.eulerChar_eq_zero_iff.mp he⟩))
+    exact Or.inr (Or.inr (Or.inr ⟨hv,hv.eulerChar_eq_zero_iff.mp ((topologicalEulerChar_eq_eulerChar X).trans he)⟩))
   · obtain ⟨g,_,hg⟩ := (show ∃ g : ℕ, 0 < g ∧ IsRuledSurface E X g from hc)
     exact (hg.canonical_rationalFirstChern_ne_zero hK).elim
   · exact (hb hh.2.1).elim

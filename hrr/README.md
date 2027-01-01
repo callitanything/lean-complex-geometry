@@ -51,9 +51,16 @@ open scoped Manifold ContDiff
 variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
 
-example [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] (d : Module.finrank ℂ E = 2) :
+example [T2Space X] [CompactSpace X] (d : Module.finrank ℂ E = 2) :
     topologicalEulerChar X = 12 * structureEulerChar E X - canonicalSquare X d :=
   eq_sub_iff_add_eq.mpr ((add_comm _ _).trans (noether_formula X d))
+
+example [T2Space X] [CompactSpace X] [ConnectedSpace X] (d : Module.finrank ℂ E = 2) :
+    ((bettiNumber X 2).toNat : ℤ) =
+      12 * structureEulerChar E X - canonicalSquare X d - 2 + 2 * ((firstBettiNumber X).toNat : ℤ) := by
+  have h := noether_formula X d
+  rw [surface_eulerChar d] at h
+  omega
 
 example (h : IsK3Surface E X) : topologicalEulerChar X = 24 :=
   h.eulerChar_eq_twentyFour
@@ -62,7 +69,7 @@ example (h : IsEnriquesSurface E X) : topologicalEulerChar X = 12 :=
   h.eulerChar_eq_twelve
 ~~~
 
-The first example allows disconnected surfaces. In the last two examples, `h` supplies the surface conditions, including the dimension. If you already have a `TauCeti.FiniteCWType X` instance, use `rw [topologicalEulerChar_eq_eulerChar]` to recover the formula in terms of `TauCeti.eulerChar X`.
+The first example allows disconnected surfaces. For a connected surface the second example uses $e(X)=2-2b_1(X)+b_2(X)$ to compute the second Betti number. The dimension proof `d` supplies finite dimensionality in both examples. In the last two examples, `h` supplies the surface conditions, including the dimension. If you already have a `TauCeti.FiniteCWType X` instance, use `rw [topologicalEulerChar_eq_eulerChar]` to recover the formula in terms of `TauCeti.eulerChar X`.
 
 ### Threefolds
 

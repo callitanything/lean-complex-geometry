@@ -7,7 +7,7 @@ public import ComplexGeometry.Surface.MinimalModel.Reduction
 # The canonical square and the number of point contractions
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -15,17 +15,24 @@ open scoped ContDiff Manifold Topology
 namespace ComplexGeometry
 
 open LineCocycle Module
-variable {E X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable {E X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
   [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℂ,E) ∞ Y] [T2Space Y]
   [hx : CompactSpace X] (hd : finrank ℂ E = 2)
 
 variable (X) in
-/-- The self-intersection of the canonical line. -/
-def canonicalSquare : ℤ :=
-  (canonicalLine E X).intersectionNumber hd (canonicalLine E X)
+/-- The self-intersection of the canonical line of a compact Hausdorff complex surface. The model
+and surface are in `Type` as in the underlying intersection pairing. -/
+@[expose] def canonicalSquare : ℤ := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ hd
+  exact (canonicalLine E X).intersectionNumber hd (canonicalLine E X)
 
-variable [hy : CompactSpace Y] {p : X → Y}
+/-- On a compact Hausdorff complex surface, the canonical square is the self-intersection of
+its canonical line. The model and surface are in `Type` as in the intersection pairing. -/
+theorem canonicalSquare_eq_intersectionNumber [FiniteDimensional ℂ E] :
+    canonicalSquare X hd = (canonicalLine E X).intersectionNumber hd (canonicalLine E X) := rfl
+
+variable [FiniteDimensional ℂ E] [hy : CompactSpace Y] {p : X → Y}
 
 theorem canonicalSquare_eq_of_equiv (φ : X ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ Y) :
     canonicalSquare X hd = canonicalSquare Y hd := by

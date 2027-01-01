@@ -30,7 +30,6 @@ theorem eulerChar_eq_add_two_iff (d : finrank ℂ E = 2) (hb : firstBettiNumber 
     topologicalEulerChar X = k + 2 ↔ bettiNumber X 2 = (k : ℕ∞) := by
   let : FiniteDimensional ℂ E := Module.finite_of_finrank_pos (by rw [d]; decide)
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-  rw [topologicalEulerChar_eq_eulerChar]
   rw [surface_eulerChar d, hb, ENat.toNat_zero]
   constructor
   · intro he

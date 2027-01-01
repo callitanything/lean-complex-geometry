@@ -42,7 +42,13 @@ Algebraic dimension two would give a line bundle with positive self-intersection
 
 ## Euler numbers of compact complex surfaces
 
-Let $e(X)$ denote the [topological Euler characteristic](ComplexGeometry/Topology/Betti/Euler.lean) `topologicalEulerChar X` and $\chi(\mathcal F)$ the holomorphic Euler characteristic of a coherent sheaf. For a compact connected complex surface $X$, a [minimal model](ComplexGeometry/Surface/Classification/Table/EulerCharacteristic.lean) $X\to Y$ obtained by $r$ point contractions satisfies $e(X)=e(Y)+r$. The Lean statement of `MinimalModel.eulerChar_eq` uses `TauCeti.eulerChar` on the two spaces. Given their finite CW type instances, rewrite both sides with `← topologicalEulerChar_eq_eulerChar` to use the Betti number formula.
+Let $e(X)$ denote the [topological Euler characteristic](ComplexGeometry/Topology/Betti/Euler.lean) `topologicalEulerChar X` and $\chi(\mathcal F)$ the holomorphic Euler characteristic of a coherent sheaf. For a compact connected Hausdorff complex surface $X$, a [minimal model](ComplexGeometry/Surface/Classification/Table/EulerCharacteristic.lean) $X\to Y$ obtained by $r$ point contractions satisfies $e(X)=e(Y)+r$. Use `M.eulerChar_eq` directly with `topologicalEulerChar`. The equality `M.canonicalSquare_add_eulerChar` states that $K^2+e$ is unchanged by these contractions. In the core package, [`M.noether_eq_iff`](ComplexGeometry/Surface/MinimalModel/NoetherTransfer.lean) transfers Noether's identity in either direction. The [optional package](#hirzebruchriemannroch-and-noethers-formula) proves the identity itself.
+
+The [surface formula](ComplexGeometry/Fibration/SurfaceFiber/SurfaceBetti.lean) `surface_eulerChar d` gives $e(X)=2-2b_1(X)+b_2(X)$ for a compact connected Hausdorff complex surface of dimension two. In class VII, `h.eulerChar_eq_secondBetti` gives $e(X)=b_2(X)$ since $b_1(X)=1$. Use [`h.eulerChar_eq_zero_iff`](ComplexGeometry/Surface/Classification/Table/EulerBetti.lean) to pass directly between $e(X)=0$ and $b_2(X)=0$. See [how to count contractions](FirstSteps.md#count-point-contractions).
+
+For a [finite unramified covering](ComplexGeometry/Surface/Cover/CharacteristicNumbers.lean) $p:X\to Y$ of compact Hausdorff complex manifolds with constant positive degree $n$, `eulerChar_of_localDiffeomorph` gives $e(X)=n e(Y)$ in every dimension. For biholomorphic surfaces, `noether_eq_iff_of_diffeomorph` transfers Noether's identity. The theorem only needs the existence of a biholomorphism. Given a specific map `φ`, supply `⟨φ⟩`. For a finite unramified covering of surfaces with connected target, `noether_eq_iff_of_localDiffeomorph` also requires $\chi(\mathcal O_X)=n\chi(\mathcal O_Y)$.
+
+The following bounds and vanishing criteria hold for compact connected Hausdorff complex surfaces.
 
 - In [general type](ComplexGeometry/Surface/Fibration/Period/GeneralType.lean), $e(X)\gt r$, including when $X$ is nonminimal.
 - For a [relatively minimal elliptic fibration](ComplexGeometry/Surface/Classification/Table/EllipticEuler.lean) on $X$, $e(X)\ge 0$. It vanishes exactly when $\chi(\mathcal O_X)=0$, equivalently when every fiber has smooth support. Multiple fibers are allowed.
@@ -473,7 +479,7 @@ $$
 K_X^2+e(X)=12\chi(X,\mathcal O_X).
 $$
 
-Here $K_X^2$ is the self-intersection of the canonical bundle. In Lean, `noether_formula X d` uses the dimension proof `d : Module.finrank ℂ E = 2`. The [surface examples](hrr/README.md#noethers-formula-on-a-surface) show how to solve for `topologicalEulerChar X`. For connected surfaces the [applications](hrr/ComplexGeometryHRR/SurfaceTorsionRows.lean) give $(e,b_2)=(24,22)$ for K3 surfaces and $(12,10)$ for Enriques surfaces.
+Here $K_X^2$ is the [self-intersection of the canonical bundle](ComplexGeometry/Surface/MinimalModel/CanonicalSquare.lean). With `[FiniteDimensional ℂ E]` in scope, use `rw [canonicalSquare_eq_intersectionNumber]` to express it as an intersection number before applying `omega`. In Lean, `noether_formula X d` uses the dimension proof `d : Module.finrank ℂ E = 2`. The [surface examples](hrr/README.md#noethers-formula-on-a-surface) show how to solve for `topologicalEulerChar X` and, for connected surfaces, the second Betti number. The dimension proof supplies finite dimensionality. The formulas require no finite CW type input. For connected surfaces the [applications](hrr/ComplexGeometryHRR/SurfaceTorsionRows.lean) give $(e,b_2)=(24,22)$ for K3 surfaces and $(12,10)$ for Enriques surfaces.
 
 ### Chern forms of a connection
 

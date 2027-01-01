@@ -7930,6 +7930,7 @@ run_cmd do
 #print axioms ComplexGeometry.PointBlowup.adjunction_transformLine
 #print axioms ComplexGeometry.PointBlowup.adjunction_strictTransformLine
 #print axioms ComplexGeometry.canonicalSquare
+#print axioms ComplexGeometry.canonicalSquare_eq_intersectionNumber
 #print axioms ComplexGeometry.canonicalSquare_eq_of_equiv
 #print axioms ComplexGeometry.IsPointBlowdown.canonicalSquare_eq
 #print axioms ComplexGeometry.IsBlowdownSequence.canonicalSquare_eq

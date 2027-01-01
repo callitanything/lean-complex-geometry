@@ -7,7 +7,7 @@ public import ComplexGeometry.Surface.MinimalModel.Cohomology
 # Transfer of Noether's equality to an arbitrary minimal model
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -23,17 +23,14 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
   (M : MinimalModel E X)
 
-/-- The topological contribution from each exceptional curve cancels the
-change in the canonical square. -/
+omit [FiniteDimensional ℂ E] in
+/-- On a compact connected Hausdorff complex surface, Noether's equality holds on the surface
+exactly when it holds on its minimal model. The model and surface lie in `Type` as in the
+canonical-square comparison. -/
 theorem noether_eq_iff :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
-    canonicalSquare X M.finrank + eulerChar X = 12 * structureEulerChar E X ↔
-      canonicalSquare M.Space M.finrank + eulerChar M.Space = 12 * structureEulerChar E M.Space := by
-  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
-  change canonicalSquare X M.finrank + eulerChar X = 12 * structureEulerChar E X ↔
-    canonicalSquare M.Space M.finrank + eulerChar M.Space = 12 * structureEulerChar E M.Space
+    canonicalSquare X M.finrank + topologicalEulerChar X = 12 * structureEulerChar E X ↔
+      canonicalSquare M.Space M.finrank + topologicalEulerChar M.Space =
+        12 * structureEulerChar E M.Space := by
   rw [M.canonicalSquare_add_eulerChar, M.structureEulerChar_eq]
 
 end ComplexGeometry.MinimalModel

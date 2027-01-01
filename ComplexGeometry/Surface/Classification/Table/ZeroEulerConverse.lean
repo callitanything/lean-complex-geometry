@@ -42,7 +42,9 @@ theorem vanishing_of_zero_euler_cases (d : finrank ℂ E = 2)
       · exact hs.canonicalOrder_pos
     exact ⟨rationalFirstChern_eq_zero_of_canonicalOrder_pos hn,
       hk.eulerChar_eq_zero,hk.kodairaDimension_eq_zero.le⟩
-  · exact ⟨(canonicalLine E X).rationalFirstChern_eq_zero_of_bettiNumber_eq_zero h₂,
-      hv.eulerChar_eq_zero_iff.mpr h₂,hv.2.1.le.trans bot_le⟩
+  · let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    exact ⟨(canonicalLine E X).rationalFirstChern_eq_zero_of_bettiNumber_eq_zero h₂,
+      (topologicalEulerChar_eq_eulerChar X).symm.trans (hv.eulerChar_eq_zero_iff.mpr h₂),
+      hv.2.1.le.trans bot_le⟩
 
 end ComplexGeometry

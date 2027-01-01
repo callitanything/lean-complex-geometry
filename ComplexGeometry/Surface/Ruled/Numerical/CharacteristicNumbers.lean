@@ -32,7 +32,8 @@ theorem IsHolomorphicFiberBundle.eulerChar_of_sphere
     eulerChar X = 4 * (1 - (curveGenus B : ℤ)) := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
   change eulerChar X = _
-  rw [surface_eulerChar d,h.secondBettiNumber_eq_two_of_sphere d,h.firstBettiNumber_eq_of_sphere,
+  rw [← topologicalEulerChar_eq_eulerChar X, surface_eulerChar d,
+    h.secondBettiNumber_eq_two_of_sphere d,h.firstBettiNumber_eq_of_sphere,
     firstBettiNumber_eq_two_mul_curveGenus,ENat.toNat_natCast]
   norm_num
   omega

@@ -59,7 +59,8 @@ theorem secondBetti_component_of_k3 (h : IsEnriquesSurface E X)
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (component a)
   have he : eulerChar (component a) = 2 * eulerChar X := a.eulerChar_component_enriques h
-  rw [surface_eulerChar h.1.dimension, surface_eulerChar h.1.dimension, h.2.1,
+  rw [← topologicalEulerChar_eq_eulerChar (component a), ← topologicalEulerChar_eq_eulerChar X,
+    surface_eulerChar h.1.dimension, surface_eulerChar h.1.dimension, h.2.1,
     hk.firstBettiNumber_eq_zero, ENat.toNat_zero] at he
   have hnat : (bettiNumber (component a) 2).toNat = 2 * (bettiNumber X 2).toNat + 2 := by
     omega

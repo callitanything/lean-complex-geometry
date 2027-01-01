@@ -178,7 +178,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
 
 -- Noether's formula does not require connectedness.
-example [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] (d : finrank ℂ E = 2) :
+example [T2Space X] [CompactSpace X] (d : finrank ℂ E = 2) :
     topologicalEulerChar X = 12 * structureEulerChar E X - canonicalSquare X d :=
   eq_sub_iff_add_eq.mpr ((add_comm _ _).trans (noether_formula X d))
 
@@ -188,7 +188,7 @@ example (h : IsK3Surface E X) : bettiNumber X 2 = 22 := h.secondBetti_eq_twentyT
 example (h : IsEnriquesSurface E X) : bettiNumber X 2 = 10 := h.secondBetti_eq_ten
 
 -- The finite CW formulation follows by rewriting the characteristic.
-example [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] [FiniteCWType X]
+example [T2Space X] [CompactSpace X] [FiniteCWType X]
     (d : finrank ℂ E = 2) :
     canonicalSquare X d + TauCeti.eulerChar X = 12 * structureEulerChar E X := by
   rw [← topologicalEulerChar_eq_eulerChar]

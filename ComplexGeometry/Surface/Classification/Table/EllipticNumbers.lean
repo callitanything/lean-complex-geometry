@@ -37,7 +37,9 @@ theorem numbers_of_elliptic_model (h : IsEllipticSurface E M.Space)
     (M.structureEulerChar_eq.symm.trans hχ)
   have hk := h.canonicalSquare_eq_zero M.minimal
   rw [M.canonicalSquare_eq] at hk
-  exact ⟨eq_neg_of_add_eq_zero_left hk,M.eulerChar_eq.trans (by rw [he,zero_add])⟩
+  have heuler := M.eulerChar_eq
+  rw [topologicalEulerChar_eq_eulerChar X, topologicalEulerChar_eq_eulerChar M.Space] at heuler
+  exact ⟨eq_neg_of_add_eq_zero_left hk,heuler.trans (by rw [he,zero_add])⟩
 
 theorem numbers_of_properlyElliptic_class (h : M.HasClass .properlyElliptic)
     (hχ : structureEulerChar E X = 0) :

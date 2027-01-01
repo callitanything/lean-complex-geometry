@@ -87,6 +87,7 @@ theorem MinimalModel.steps_lt_eulerChar_of_generalType (M : MinimalModel E X)
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) M.Space
   have hp := M.minimal.eulerChar_pos_of_generalType (M.isSurfaceOfGeneralType_iff.mpr h)
   have he := M.eulerChar_eq
+  rw [topologicalEulerChar_eq_eulerChar X, topologicalEulerChar_eq_eulerChar M.Space] at he
   omega
 
 /-- The topological Euler number is positive, including on a nonminimal surface. -/

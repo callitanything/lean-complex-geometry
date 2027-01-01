@@ -51,7 +51,7 @@ theorem characteristic_numbers_of_plane (d : finrank ℂ E = 2) :
   rw [hb.canonicalSquare_eq d] at hk
   refine ⟨h₁',h₂',by simpa using hc,by norm_num at hk; omega,?_⟩
   change eulerChar X = 3
-  rw [surface_eulerChar d,h₁',h₂']
+  rw [← topologicalEulerChar_eq_eulerChar X, surface_eulerChar d,h₁',h₂']
   norm_num
 
 theorem characteristic_numbers :
