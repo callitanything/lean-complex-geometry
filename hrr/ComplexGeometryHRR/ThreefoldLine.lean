@@ -4,7 +4,7 @@ public import ComplexGeometryHRR.LineConvention
 public import ComplexGeometryHRR.LinePresentation
 public import ComplexGeometryHRR.ThreefoldRiemannRoch
 
-@[expose] public section
+public section
 
 /-!
 # Riemann–Roch for line bundles on complex threefolds
@@ -28,7 +28,7 @@ variable (X : Type) [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ
 /-- The rational first Chern class of a line cocycle, in the ring of even cohomology. It is
 defined by the class `indexChern` of the index library. On a connected manifold it is the image
 of `LineCocycle.firstChern`, by `lineChern_eq_firstChernLift`. -/
-def lineChern : SingularEvenCohomology ℚ X :=
+@[expose] def lineChern : SingularEvenCohomology ℚ X :=
   singularEvenCohomologyOf ℚ X 1 (singularCohomologyRationalization X 2 (indexChern L))
 
 omit [IsManifold 𝓘(ℂ, E) ∞ X] in
@@ -49,25 +49,5 @@ theorem lineChern_eq_zero [ConnectedSpace X] (hL : L.IsContinuouslyTrivial) :
   exact (congrArg (singularEvenCohomologyOf ℚ X 1)
     (map_zero (singularCohomologyRationalization X 2).hom)).trans (map_zero _)
 
-/-- The first Chern class of the sheaf of sections is that of the line. -/
-theorem sheafChern_one_line {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) :
-    sheafChern E X e L.moduleSheaf L.hasLocalFrames 1 = lineChern E X L :=
-  bundleChern_one_eq_indexChern E X e L _
-    (framedBundleIso E X e L.moduleSheaf L.hasLocalFrames)
-
-/-- **Riemann–Roch for a line bundle on a threefold**, with the denominator cleared. The manifold
-need not be connected. If it is, `lineChern` is the class of the exponential sequence, by
-`lineChern_eq_firstChernLift`. -/
-theorem threefold_riemannRoch_line (e : E ≃L[ℂ] (Fin 3 → ℂ)) :
-    24 * (L.holomorphicEulerChar : ℚ) = evenIntegral E X e
-      (4 * lineChern E X L ^ 3 + 6 * tangentChern E X e 1 * lineChern E X L ^ 2 +
-        2 * (tangentChern E X e 1 ^ 2 + tangentChern E X e 2) * lineChern E X L +
-        tangentChern E X e 1 * tangentChern E X e 2) := by
-  have h := threefold_riemannRoch_rankOne E X L.moduleSheaf L.hasLocalFrames e _
-    (framedBundleIso E X e L.moduleSheaf L.hasLocalFrames)
-  have hc : bundleChern (framedBundle E X e L.moduleSheaf L.hasLocalFrames).data 1 =
-      lineChern E X L := sheafChern_one_line E X L e
-  rw [hc] at h
-  exact h
 
 end IndexInterop

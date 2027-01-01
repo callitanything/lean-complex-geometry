@@ -8,6 +8,7 @@ public import ComplexGeometryHRR.SurfaceOrientationComparison
 public import ComplexGeometryHRR.ThreefoldRiemannRoch
 public import ComplexGeometryHRR.ThreefoldLine
 public import ComplexGeometryHRR.ThreefoldTangent
+public import ComplexGeometryHRR.Threefold
 public import ComplexGeometryHRR.TopChernNumber
 public import ComplexGeometryHRR.OrientationSignValues
 public import ComplexGeometryHRR.SheafChernCoordinates
@@ -27,10 +28,10 @@ public import ComplexGeometryHRR.ChernWeil.DeterminantForm
   tangent bundle with the topological Euler characteristic in every dimension.
 * `ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour` and
   `ComplexGeometry.IsEnriquesSurface.eulerChar_eq_twelve` give two applications.
-* On threefolds `IndexInterop.threefold_riemannRoch_structure`, `threefold_riemannRoch_sheaf`,
+* On threefolds `IndexInterop.structureEulerChar_threefold`, `threefold_riemannRoch_sheaf`,
   `threefold_riemannRoch_line` and `threefold_riemannRoch_twistedTangent`, in the same namespace,
   give formulas in Chern numbers for the structure sheaf, a locally free sheaf, a line bundle and
-  the twisted tangent sheaf.
+  the twisted tangent sheaf. Each formula requires a proof that the model has complex dimension three.
 * On a compact Hausdorff manifold, `IndexInterop.ChernWeil.deRhamSingular_connectionChernForm`
   identifies the classes of the positive-degree Chern forms of a smooth complex linear connection
   with the complex images of the integral Chern classes. The forms are the parts of

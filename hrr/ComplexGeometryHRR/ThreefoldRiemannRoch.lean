@@ -5,7 +5,7 @@ public import ComplexGeometryHRR.BundleChern
 public import ComplexGeometryHRR.ChernNumber
 public import ComplexGeometryHRR.ToddSeries
 
-@[expose] public section
+public section
 
 /-!
 # Riemann–Roch on complex threefolds
@@ -43,7 +43,7 @@ theorem threefold_identity {Y : Type} [TopologicalSpace Y]
         2 * (t₁ ^ 2 + t₂) * c₁ + s * (t₁ * t₂) := by
   linear_combination 4 * e₃ + s * f₃ + 2 * c₁ * f₂ + 12 * h₂ * f₁ + 6 * t₁ * e₂
 
-variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [hE : FiniteDimensional ℂ E]
 variable (X : Type) [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
   [T2Space X] [CompactSpace X]
 variable {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
@@ -57,7 +57,7 @@ local notation "HT" => (TangentSpace 𝓘(ℂ, H n) : X → Type)
 
 /-- The classes of the tangent bundle in the formulas are those of the holomorphic bundle. -/
 theorem bundleChern_tangent (k : ℕ) :
-    bundleChern (Tangent.bundle (pure E X e)).data k = tangentChern E X e k := by
+    bundleChern (Tangent.bundle (pure E X e)).data k = tangentChernInCoordinates E X e k := by
   let b := pure E X e
   let := b.charted
   let := b.complex 1
@@ -66,7 +66,7 @@ theorem bundleChern_tangent (k : ℕ) :
 include hf hP in
 /-- Hirzebruch–Riemann–Roch with the products written in the ring of even cohomology. -/
 theorem euler_eq_evenIntegral :
-    (moduleEulerChar N : ℚ) = evenIntegral E X e
+    (moduleEulerChar N : ℚ) = evenIntegralInCoordinates E X e
       (∑ i ∈ Finset.antidiagonal n,
         classCharacter (coefficient_class P) i.1 * tangentTodd E X e i.2) := by
   refine (euler_eq_actual_bundle_characteristic_number E X e N hf P hP).trans ?_
@@ -82,7 +82,7 @@ theorem euler_eq_evenIntegral :
         singularEvenCohomologyOf ℚ X n (cupSeries u t n) :=
     (singularEvenCohomologyOf_cupSeries u t n).symm
   rw [h]
-  unfold evenIntegral
+  unfold evenIntegralInCoordinates
   simp only [LinearMap.comp_apply, singularEvenCohomologyComponent_of]
   rfl
 
@@ -94,11 +94,11 @@ the rank of the local frames of the sheaf. -/
 theorem threefold_riemannRoch (e : E ≃L[ℂ] (Fin 3 → ℂ))
     (P : HolBundle.Presentation (coordinateAtlas E X e) V s)
     (hP : changeBase E X e N ≅ P.sheaf) :
-    24 * (moduleEulerChar N : ℚ) = evenIntegral E X e
+    24 * (moduleEulerChar N : ℚ) = evenIntegralInCoordinates E X e
       (4 * (bundleChern P 1 ^ 3 - 3 * bundleChern P 1 * bundleChern P 2 + 3 * bundleChern P 3) +
-        6 * tangentChern E X e 1 * (bundleChern P 1 ^ 2 - 2 * bundleChern P 2) +
-        2 * (tangentChern E X e 1 ^ 2 + tangentChern E X e 2) * bundleChern P 1 +
-        s * (tangentChern E X e 1 * tangentChern E X e 2)) := by
+        6 * tangentChernInCoordinates E X e 1 * (bundleChern P 1 ^ 2 - 2 * bundleChern P 2) +
+        2 * (tangentChernInCoordinates E X e 1 ^ 2 + tangentChernInCoordinates E X e 2) * bundleChern P 1 +
+        s * (tangentChernInCoordinates E X e 1 * tangentChernInCoordinates E X e 2)) := by
   obtain ⟨h₀, h₁, h₂, h₃⟩ := classCharacter_bundle P
   obtain ⟨t₀, t₁, t₂⟩ := tangentTodd_low E X e
   have t₃ := twentyFour_mul_tangentTodd_three E X e
@@ -121,10 +121,10 @@ theorem threefold_riemannRoch_rankOne {V : X → Type} [∀ x, AddCommGroup (V x
     [∀ x, Module ℂ (V x)] [TopologicalSpace (TotalSpace (H 1) V)] (e : E ≃L[ℂ] (Fin 3 → ℂ))
     (P : HolBundle.Presentation (coordinateAtlas E X e) V 1)
     (hP : changeBase E X e N ≅ P.sheaf) :
-    24 * (moduleEulerChar N : ℚ) = evenIntegral E X e
-      (4 * bundleChern P 1 ^ 3 + 6 * tangentChern E X e 1 * bundleChern P 1 ^ 2 +
-        2 * (tangentChern E X e 1 ^ 2 + tangentChern E X e 2) * bundleChern P 1 +
-        tangentChern E X e 1 * tangentChern E X e 2) := by
+    24 * (moduleEulerChar N : ℚ) = evenIntegralInCoordinates E X e
+      (4 * bundleChern P 1 ^ 3 + 6 * tangentChernInCoordinates E X e 1 * bundleChern P 1 ^ 2 +
+        2 * (tangentChernInCoordinates E X e 1 ^ 2 + tangentChernInCoordinates E X e 2) * bundleChern P 1 +
+        tangentChernInCoordinates E X e 1 * tangentChernInCoordinates E X e 2) := by
   rw [threefold_riemannRoch E X N hf e P hP, bundleChern_eq_zero P (k := 2) (by norm_num),
     bundleChern_eq_zero P (k := 3) (by norm_num), Nat.cast_one, one_mul, mul_zero, mul_zero,
     mul_zero, sub_zero, sub_zero, add_zero]
@@ -132,23 +132,18 @@ theorem threefold_riemannRoch_rankOne {V : X → Type} [∀ x, AddCommGroup (V x
 /-- The Chern classes of a locally free sheaf are those of the bundle recovered from its local
 frames in the coordinates `e`. By `sheafChern_eq_bundleChern` they do not depend on the local
 frames. Nor do they depend on `e`, by `sheafChern_eq_of_coordinates`. -/
-def sheafChern (k : ℕ) : SingularEvenCohomology ℚ X := bundleChern (framedBundle E X e N hf).data k
+@[expose] def sheafChernInCoordinates (k : ℕ) : SingularEvenCohomology ℚ X := bundleChern (framedBundle E X e N hf).data k
+
+/-- The rational Chern class of weight `k` of a locally free sheaf on a compact Hausdorff
+complex manifold, as an element of even cohomology. -/
+@[expose] def sheafChern (k : ℕ) : SingularEvenCohomology ℚ X :=
+  sheafChernInCoordinates E X (modelCoordinates E) N hf k
 
 include hP in
 /-- The classes of the sheaf are those of any bundle with this sheaf of sections. In particular
 they do not depend on the local frames. -/
-theorem sheafChern_eq_bundleChern (k : ℕ) : sheafChern E X e N hf k = bundleChern P k :=
+theorem sheafChern_eq_bundleChern (k : ℕ) : sheafChernInCoordinates E X e N hf k = bundleChern P k :=
   bundleChern_eq_of_sheafIso _ P ((framedBundleIso E X e N hf).symm.trans hP) k
 
-omit hP in
-/-- Riemann–Roch on threefolds with the sheaf and its local frames as the only data. -/
-theorem threefold_riemannRoch_sheaf (e : E ≃L[ℂ] (Fin 3 → ℂ)) :
-    24 * (moduleEulerChar N : ℚ) = evenIntegral E X e
-      (4 * (sheafChern E X e N hf 1 ^ 3 - 3 * sheafChern E X e N hf 1 * sheafChern E X e N hf 2 +
-          3 * sheafChern E X e N hf 3) +
-        6 * tangentChern E X e 1 * (sheafChern E X e N hf 1 ^ 2 - 2 * sheafChern E X e N hf 2) +
-        2 * (tangentChern E X e 1 ^ 2 + tangentChern E X e 2) * sheafChern E X e N hf 1 +
-        r * (tangentChern E X e 1 * tangentChern E X e 2)) :=
-  threefold_riemannRoch E X N hf e _ (framedBundleIso E X e N hf)
 
 end IndexInterop

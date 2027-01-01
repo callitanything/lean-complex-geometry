@@ -4,7 +4,7 @@ public import ComplexGeometryHRR.ChernNumber
 public import ComplexGeometryHRR.EulerComparison
 public import ComplexGeometryHRR.FundamentalComparison
 
-@[expose] public section
+public section
 
 /-!
 # The integral on a compact complex manifold
@@ -26,7 +26,7 @@ variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ))
 
 /-- The real coordinates with consecutive real and imaginary parts. -/
-def realCoordinates : E ≃L[ℝ] EuclideanSpace ℝ (Fin (n * 2)) :=
+@[expose] def realCoordinates : E ≃L[ℝ] EuclideanSpace ℝ (Fin (n * 2)) :=
   (e.restrictScalars' ℝ).trans (toComplex n).symm
 
 variable {E} in
@@ -112,7 +112,7 @@ theorem evenIntegral_eq_pairing_of_model {F : Type} [NormedAddCommGroup F] [Norm
     (hf : ∀ x : X, chartAt F x = (chartAt E x).transHomeomorph f.toHomeomorph)
     (e : E ≃L[ℂ] (Fin (r + 1) → ℂ)) (d : finrank ℂ F = r + 1)
     (a : singularCohomology ℚ X (2 * (r + 1))) :
-    evenIntegral E X e (singularEvenCohomologyOf ℚ X (r + 1) a) =
+    evenIntegralInCoordinates E X e (singularEvenCohomologyOf ℚ X (r + 1) a) =
       (orientationSign (2 * r + 1) : ℚ) * pairing ℚ (2 * r + 2) a
         (singularHomologyRationalization X (2 * r + 2)
           ((complexFundamentalOrientation (E := F) X (r := r) d).fundamentalClass
@@ -141,14 +141,14 @@ theorem evenIntegral_eq_pairing_of_model {F : Type} [NormedAddCommGroup F] [Norm
     ordinaryDegree_symm _ _ a
   rw [hd] at h
   refine Eq.trans ?_ h
-  unfold evenIntegral
+  unfold evenIntegralInCoordinates
   simp only [LinearMap.comp_apply, singularEvenCohomologyComponent_of]
 
 variable {E} in
 /-- The integral as an evaluation on the fundamental class, in the given charts. -/
 theorem evenIntegral_eq_pairing (e : E ≃L[ℂ] (Fin (r + 1) → ℂ)) (d : finrank ℂ E = r + 1)
     (a : singularCohomology ℚ X (2 * (r + 1))) :
-    evenIntegral E X e (singularEvenCohomologyOf ℚ X (r + 1) a) =
+    evenIntegralInCoordinates E X e (singularEvenCohomologyOf ℚ X (r + 1) a) =
       (orientationSign (2 * r + 1) : ℚ) * pairing ℚ (2 * r + 2) a
         (singularHomologyRationalization X (2 * r + 2)
           ((complexFundamentalOrientation X (r := r) d).fundamentalClass
@@ -158,17 +158,24 @@ theorem evenIntegral_eq_pairing (e : E ≃L[ℂ] (Fin (r + 1) → ℂ)) (d : fin
 
 /-- The integral does not depend on the coordinates of the model space. -/
 theorem evenIntegral_eq_of_coordinates (e e' : E ≃L[ℂ] (Fin n → ℂ)) :
-    evenIntegral E X e = evenIntegral E X e' := by
+    evenIntegralInCoordinates E X e = evenIntegralInCoordinates E X e' := by
   cases n with
   | zero => rw [show e = e' from ContinuousLinearEquiv.ext (funext fun _ ↦ Subsingleton.elim _ _)]
   | succ r =>
     have d : finrank ℂ E = r + 1 := e.toLinearEquiv.finrank_eq.trans (by simp)
     refine LinearMap.ext fun a ↦ ?_
-    have h (f : E ≃L[ℂ] (Fin (r + 1) → ℂ)) : evenIntegral E X f a =
-        evenIntegral E X f (singularEvenCohomologyOf ℚ X (r + 1)
+    have h (f : E ≃L[ℂ] (Fin (r + 1) → ℂ)) : evenIntegralInCoordinates E X f a =
+        evenIntegralInCoordinates E X f (singularEvenCohomologyOf ℚ X (r + 1)
           (singularEvenCohomologyComponent ℚ X (r + 1) a)) := by
-      unfold evenIntegral
+      unfold evenIntegralInCoordinates
       simp only [LinearMap.comp_apply, singularEvenCohomologyComponent_of]
     rw [h e, h e', evenIntegral_eq_pairing X e d, evenIntegral_eq_pairing X e' d]
+
+/-- The integral computed in any model coordinates equals the ordinary integral. -/
+theorem evenIntegral_eq_inCoordinates (e : E ≃L[ℂ] (Fin n → ℂ)) :
+    evenIntegral E X = evenIntegralInCoordinates E X e := by
+  have hn : finrank ℂ E = n := e.toLinearEquiv.finrank_eq.trans (by simp)
+  subst n
+  exact evenIntegral_eq_of_coordinates E X (modelCoordinates E) e
 
 end IndexInterop

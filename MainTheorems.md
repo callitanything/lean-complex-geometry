@@ -505,13 +505,13 @@ $$
 
 The [characteristic number](hrr/ComplexGeometryHRR/SheafCharacteristicNumber.lean) integrates the degree $2n$ component in rational cohomology, with the real and imaginary coordinates paired in complex order. The theorem needs neither a chosen metric nor a Kähler hypothesis. [`hirzebruchRiemannRoch`](hrr/ComplexGeometryHRR/NumericalHRR.lean) uses `moduleEulerChar` on the left.
 
-For a compact complex threefold $X$, write $t_i=c_i(T_X)$. For the sheaf $\mathcal F$ above, of rank $r$ and with Chern classes $c_i$, [`threefold_riemannRoch_sheaf`](hrr/ComplexGeometryHRR/ThreefoldRiemannRoch.lean) gives
+For a compact complex threefold $X$, write $t_i=c_i(T_X)$. For the sheaf $\mathcal F$ above, of rank $r$ and with Chern classes $c_i$, [`threefold_riemannRoch_sheaf`](hrr/ComplexGeometryHRR/Threefold.lean) gives
 
 $$
 24\,\chi(X,\mathcal F)=\int_X 4(c_1^3-3c_1c_2+3c_3)+6t_1(c_1^2-2c_2)+2(t_1^2+t_2)c_1+r\,t_1t_2.
 $$
 
-In particular $\chi(X,\mathcal O_X)=\frac{1}{24}\int_X t_1t_2$ by [`structureEulerChar_threefold`](hrr/ComplexGeometryHRR/ChernNumber.lean). For a holomorphic line bundle $L$ with $\ell=c_1(L)$,
+In particular $\chi(X,\mathcal O_X)=\frac{1}{24}\int_X t_1t_2$ by [`structureEulerChar_threefold`](hrr/ComplexGeometryHRR/Threefold.lean). For a holomorphic line bundle $L$ with $\ell=c_1(L)$,
 
 $$
 \begin{aligned}
@@ -520,9 +520,11 @@ $$
 \end{aligned}
 $$
 
-See [`threefold_riemannRoch_line`](hrr/ComplexGeometryHRR/ThreefoldLine.lean) and [`threefold_riemannRoch_twistedTangent`](hrr/ComplexGeometryHRR/ThreefoldTangent.lean). The formulas are in the namespace `IndexInterop`. Here $\ell$ is the rational image of minus the [Euler class](ComplexGeometry/LineBundle/Euler/LineEulerClass.lean) of $L$. On a connected threefold it is the class of the exponential sequence, by `lineChern_eq_firstChernLift`. This comparison is not proved for disconnected threefolds. The [tangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/TangentSheaf.lean) is the dual of the sheaf of holomorphic one-forms, and [`tangentSheafIso`](hrr/ComplexGeometryHRR/TangentSheafIso.lean) identifies it with the sheaf of sections of the holomorphic tangent bundle.
+The [two formulas](hrr/ComplexGeometryHRR/Threefold.lean) are `threefold_riemannRoch_line` and `threefold_riemannRoch_twistedTangent` in `IndexInterop`. Here $\ell$ is the rational image of minus the [Euler class](ComplexGeometry/LineBundle/Euler/LineEulerClass.lean) of $L$. On a connected threefold it also equals the rational image of the integral class from the exponential sequence, by `lineChern_eq_firstChernLift`. This comparison is not proved for disconnected threefolds. The [tangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/TangentSheaf.lean) is the dual of the sheaf of holomorphic one-forms. It has local frames of rank $\dim X$. Its Chern classes agree with those of the tangent bundle by `sheafChern_tangent`.
 
-The statements are written in linear coordinates on the model space, and nothing in them depends on this choice. This is [`evenIntegral_eq_of_coordinates`](hrr/ComplexGeometryHRR/IntegralComparison.lean) for the integral, [`tangentChern_eq_of_coordinates`](hrr/ComplexGeometryHRR/TopChernNumber.lean) for the classes $t_i$ and [`sheafChern_eq_of_coordinates`](hrr/ComplexGeometryHRR/SheafChernCoordinates.lean) for the classes $c_i$ of $\mathcal F$. The class $\ell$ is defined without coordinates. Hence each Chern number, such as $\int_X t_1^3$, is an invariant of $X$ and $\mathcal F$.
+For an explicit comparison with the ANNS sheaves of sections, import [`ComplexGeometryHRR.TangentSheafIso`](hrr/ComplexGeometryHRR/TangentSheafIso.lean). Use `IndexInterop.tangentSheafIso` for the tangent sheaf and `IndexInterop.twistedTangentIso` after tensoring it with a line bundle. Both isomorphisms take a linear coordinate system. They work in any dimension and require no compactness assumption.
+
+The formulas use the dimension of the model space. For computations in explicit coordinates, the [integral](hrr/ComplexGeometryHRR/IntegralComparison.lean), the [tangent Chern classes](hrr/ComplexGeometryHRR/TopChernNumber.lean) and the [Chern classes of the sheaf](hrr/ComplexGeometryHRR/SheafChernCoordinates.lean) agree with the corresponding constructions in every linear coordinate system. For example, when $t_1=0$ in rational cohomology, the [formula for the structure sheaf](hrr/README.md#threefolds) gives $\chi(X,\mathcal O_X)=0$.
 
 On a compact complex manifold $X$ of any dimension $n$, connected or not, [`topChernNumber_eq_eulerChar`](hrr/ComplexGeometryHRR/TopChernNumber.lean) proves
 

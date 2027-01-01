@@ -48,7 +48,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 include hf in
 /-- Linearly related charts give isomorphic tangent bundles. -/
-theorem nonempty_tangentIso :
+private theorem nonempty_tangentIso :
     letI := modelTopology H₁ (TangentSpace 𝓘(ℂ, H₁) : X → Type)
     letI := modelTopology H₂ (TangentSpace 𝓘(ℂ, H₂) : X → Type)
     Nonempty (AtiyahSinger.ComplexBundle.Iso (TangentSpace 𝓘(ℂ, H₁) : X → Type)
@@ -100,7 +100,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The Chern classes of the tangent bundle do not depend on the coordinates of the model. -/
 theorem tangentChern_eq_of_coordinates (e e' : E ≃L[ℂ] (Fin n → ℂ)) (k : ℕ) :
-    tangentChern E X e k = tangentChern E X e' k := by
+    tangentChernInCoordinates E X e k = tangentChernInCoordinates E X e' k := by
   let b := pure E X e
   let b' := pure E X e'
   exact @evenChern_tangent_eq X _ (H n) (H n) _ _ _ _ _ _ b.charted (b.complex 1) b'.charted
@@ -108,6 +108,13 @@ theorem tangentChern_eq_of_coordinates (e e' : E ≃L[ℂ] (Fin n → ℂ)) (k :
       (transHomeomorph_symm_trans (chartAt E x) e e').symm) _ _
     (tangentHermitian b (Tangent.Hermitian.choose b))
     (tangentHermitian b' (Tangent.Hermitian.choose b')) k
+
+/-- The tangent Chern class computed in any model coordinates equals the ordinary class. -/
+theorem tangentChern_eq_inCoordinates (e : E ≃L[ℂ] (Fin n → ℂ)) (k : ℕ) :
+    tangentChern E X k = tangentChernInCoordinates E X e k := by
+  have hn : finrank ℂ E = n := e.toLinearEquiv.finrank_eq.trans (by simp)
+  subst n
+  exact tangentChern_eq_of_coordinates E X (modelCoordinates E) e k
 
 /-- The pairing with a homology class commutes with integer multiples of the cohomology class. -/
 theorem pairing_zsmul {Y : Type} [TopologicalSpace Y] (k : ℕ) (s : ℤ)
@@ -132,10 +139,10 @@ set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The top Chern number in positive dimension, with charts in a model that carries an inner
 product. -/
-theorem topChernNumber_of_model {r : ℕ} (e : E ≃L[ℂ] (Fin (r + 1) → ℂ)) (f : E ≃L[ℂ] F)
+private theorem topChernNumber_of_model {r : ℕ} (e : E ≃L[ℂ] (Fin (r + 1) → ℂ)) (f : E ≃L[ℂ] F)
     (hf : ∀ x : X, chartAt F x = (chartAt E x).transHomeomorph f.toHomeomorph) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, F)) X
-    evenIntegral E X e (tangentChern E X e (r + 1)) = (TauCeti.eulerChar X : ℚ) := by
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e (r + 1)) = (TauCeti.eulerChar X : ℚ) := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, F)) X
   have d : finrank ℂ F = r + 1 := (f.symm.trans e).toLinearEquiv.finrank_eq.trans (by simp)
   let b := pure E X e
@@ -148,7 +155,7 @@ theorem topChernNumber_of_model {r : ℕ} (e : E ≃L[ℂ] (Fin (r + 1) → ℂ)
   have hr (x : X) : finrank ℂ (TangentSpace 𝓘(ℂ, H (r + 1)) x) = r + 1 :=
     (finrank_fintype_fun_eq_card ℂ).trans (Fintype.card_fin _)
   let c := h.complexCohomologyEulerClass (r + 1) hr
-  have ht : tangentChern E X e (r + 1) = singularEvenCohomologyOf ℚ X (r + 1) c :=
+  have ht : tangentChernInCoordinates E X e (r + 1) = singularEvenCohomologyOf ℚ X (r + 1) c :=
     evenChern_top (TangentSpace 𝓘(ℂ, H (r + 1)) : X → Type) h (r + 1) hr
   rw [ht, evenIntegral_eq_pairing_of_model X f hf e d]
   let f' : H (r + 1) ≃L[ℂ] F := e.symm.trans f
@@ -181,22 +188,22 @@ end Model
 is the topological Euler characteristic. The supplied coordinate equivalence is used for the
 Chern-number construction. The model and manifold lie in `Type`, matching the current Chern-number
 construction. -/
-theorem topChernNumber_zero (e : E ≃L[ℂ] (Fin 0 → ℂ)) :
-    evenIntegral E X e (tangentChern E X e 0) = (topologicalEulerChar X : ℚ) := by
+private theorem topChernNumber_zeroInCoordinates (e : E ≃L[ℂ] (Fin 0 → ℂ)) :
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e 0) = (topologicalEulerChar X : ℚ) := by
   let : FiniteCWType X := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
   rw [topologicalEulerChar_eq_eulerChar]
   have : Subsingleton E := e.toEquiv.subsingleton
   rw [HolomorphicDeRham.eulerChar_eq_structure_of_subsingleton E X,
-    structureEulerChar_eq_evenIntegral E X e, (tangentTodd_low E X e).1, tangentChern_zero]
+    structureEulerChar_eq_evenIntegral E X e, (tangentTodd_low E X e).1, tangentChern_zeroInCoordinates]
 
 /-- **The top Chern number is the Euler characteristic.** On a compact Hausdorff complex manifold
 `X` of any dimension `n`, connected or not, the integral of `cₙ(T_X)` is the topological Euler
 characteristic. The coordinate equivalence is supplied for the Chern-number construction. The model
 and manifold lie in `Type`, matching that construction. -/
-theorem topChernNumber_eq_eulerChar (e : E ≃L[ℂ] (Fin n → ℂ)) :
-    evenIntegral E X e (tangentChern E X e n) = (topologicalEulerChar X : ℚ) := by
+private theorem topChernNumber_eq_eulerCharInCoordinates (e : E ≃L[ℂ] (Fin n → ℂ)) :
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e n) = (topologicalEulerChar X : ℚ) := by
   cases n with
-  | zero => exact topChernNumber_zero E X e
+  | zero => exact topChernNumber_zeroInCoordinates E X e
   | succ r =>
     let : FiniteCWType X := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
     rw [topologicalEulerChar_eq_eulerChar]
@@ -208,15 +215,34 @@ theorem topChernNumber_eq_eulerChar (e : E ≃L[ℂ] (Fin n → ℂ)) :
 /-- On a compact Hausdorff complex manifold, the top Chern number is the alternating sum of the
 Betti numbers. The coordinate equivalence is supplied for the Chern-number construction. The model
 and manifold lie in `Type`, matching that construction. -/
-theorem topChernNumber_eq_sum_bettiNumber (e : E ≃L[ℂ] (Fin n → ℂ)) :
-    evenIntegral E X e (tangentChern E X e n) =
+private theorem topChernNumber_eq_sum_bettiNumberInCoordinates (e : E ≃L[ℂ] (Fin n → ℂ)) :
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e n) =
       ∑ i ∈ Finset.range (2 * n + 1), (-1 : ℚ) ^ i * ((bettiNumber X i).toNat : ℚ) := by
   have d : finrank ℝ E = 2 * n := by
     rw [finrank_real_eq_two_mul_finrank_complex, e.toLinearEquiv.finrank_eq,
       finrank_fintype_fun_eq_card, Fintype.card_fin]
-  rw [topChernNumber_eq_eulerChar E X e, topologicalEulerChar_eq_sum_bettiNumber (E := E), d,
+  rw [topChernNumber_eq_eulerCharInCoordinates E X e, topologicalEulerChar_eq_sum_bettiNumber (E := E), d,
     Int.cast_sum]
   push_cast
   rfl
+
+/-- The top Chern number of a compact Hausdorff complex manifold equals its topological Euler
+characteristic. The model and manifold lie in `Type` as required by the comparison. -/
+theorem topChernNumber_eq_eulerChar :
+    evenIntegral E X (tangentChern E X (finrank ℂ E)) = (topologicalEulerChar X : ℚ) := by
+  exact topChernNumber_eq_eulerCharInCoordinates E X (modelCoordinates E)
+
+/-- In complex dimension zero, the top Chern number equals the Euler characteristic. The
+finite-dimensional model assumption is retained because zero finrank alone does not imply it. -/
+theorem topChernNumber_zero (d : finrank ℂ E = 0) :
+    evenIntegral E X (tangentChern E X 0) = (topologicalEulerChar X : ℚ) := by
+  simpa [d] using topChernNumber_eq_eulerChar E X
+
+/-- The top Chern number is the alternating sum of the Betti numbers up to the real dimension. -/
+theorem topChernNumber_eq_sum_bettiNumber :
+    evenIntegral E X (tangentChern E X (finrank ℂ E)) =
+      ∑ i ∈ Finset.range (2 * finrank ℂ E + 1),
+        (-1 : ℚ) ^ i * ((bettiNumber X i).toNat : ℚ) := by
+  exact topChernNumber_eq_sum_bettiNumberInCoordinates E X (modelCoordinates E)
 
 end IndexInterop

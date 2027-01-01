@@ -43,6 +43,7 @@ theorem plane_generator_spans (x : relativeSingularCohomology ℤ ({0}ᶜ : Set 
     (liftedOrientation.localCohomologyClass dim_lift)
     (liftedOrientation.span_localCohomologyClass dim_lift) x
 
+/-- The integer satisfying `lineSign • planeGenerator = complexOrientationClass`. -/
 def lineSign : ℤ :=
   Classical.choose (plane_generator_spans complexOrientationClass.{0})
 

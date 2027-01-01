@@ -10,7 +10,7 @@ For `p = 0` the comparison for `Ω⁰ ⊗ N` is the earlier comparison for `N`,
 as a map, through the isomorphism that multiplies a section by a function.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open scoped ContDiff Manifold TensorProduct
 open ANNS.ChapterIII.ComplexGeometry ANNS.ChapterII.Ringed ANNS.ChapterII.Ringed.RankDescent
@@ -29,7 +29,7 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
 variable {r : ℕ} (hf : HasLocalFrames N r)
 
 /-- A function as a form of degree zero is the function times the unit form. -/
-theorem omegaIso_inv_zeroSections (U : Opens M) (g : HolomorphicFunction E U) (y : U) :
+private theorem omegaIso_inv_zeroSections (U : Opens M) (g : HolomorphicFunction E U) (y : U) :
     (Tangent.forms (pure E M e) 0).data.predicate.ev
       ((omegaIso E M e 0).inv.val.app (op U) (zeroSectionsEquiv U g)) y =
         g y • (Tangent.forms (pure E M e) 0).data.predicate.ev (omegaUnit (pure E M e) U) y := by
@@ -40,7 +40,7 @@ theorem omegaIso_inv_zeroSections (U : Opens M) (g : HolomorphicFunction E U) (y
       (fun i : Fin 0 ↦ i.elim0))
 
 /-- On products of sections the two coefficient maps agree. -/
-theorem coefficientZeroIso_functionForm (U : Opens M) (g : HolomorphicFunction E U)
+private theorem coefficientZeroIso_functionForm (U : Opens M) (g : HolomorphicFunction E U)
     (b : onOpen N U) :
     (functionFormCoefficients E M e N hf).hom.val.app (op U)
       ((coefficientZeroIso N).hom.val.app (op U) (formTensor (zeroSectionsEquiv U g) b)) =
