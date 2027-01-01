@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Hard Lefschetz theorem](#the-hard-lefschetz-theorem) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -325,7 +325,7 @@ $$
 \Delta_d=2\Delta_{\bar\partial}=2\Delta_\partial.
 $$
 
-For one-forms the first two identities read $\Lambda\bar\partial\varphi=-i\partial^*\varphi$ and $\Lambda\partial\varphi=i\bar\partial^*\varphi$. These are the identities for $\Lambda$ in part ii) and the equality of Laplacians in part iii) of Huybrechts, Proposition 3.1.12. Part i), the commutators of $L$ with the adjoints, and the commutation of $\Delta_d$ with the other operators are not stated for smooth forms. The operators and the identities do not use compactness, which is needed only for the inner product.
+For one-forms the first two identities read $\Lambda\bar\partial\varphi=-i\partial^*\varphi$ and $\Lambda\partial\varphi=i\bar\partial^*\varphi$. These are the identities for $\Lambda$ in part ii) and the equality of Laplacians in part iii) of Huybrechts, Proposition 3.1.12. The commutator $\Lambda L-L\Lambda=n-k$ on forms of degree $k$ is [`lefschetz_commutator` and, for $k\le1$, `lefschetz_commutator_low`](ComplexGeometry/Manifold/Hermitian/Lefschetz.lean), for every Hermitian metric. Part i), the commutators of $L$ with the adjoints, and the commutation of $\Delta_d$ with the other operators are not stated for smooth forms. The operators and the identities do not use compactness, which is needed only for the inner product.
 
 ### Hodge decomposition
 
@@ -346,6 +346,24 @@ Hence the odd Betti numbers are even by `even_finrank_integralHomology`, and $b_
 ### The del-delbar lemma
 
 Let $\varphi$ be a smooth form of type $(p,q)$ with $p+q\ge2$ on a compact Hausdorff complex manifold that has a Kähler metric. If $d\varphi=0$ and $\varphi$ is $\partial$-exact or $\bar\partial$-exact, or if $\varphi$ is $d$-exact, then $\varphi=\partial\bar\partial u$ for a smooth form $u$ of degree $p+q-2$. The three cases are [`del_delBar_of_del_exact`, `del_delBar_of_delBar_exact` and `del_delBar_of_exact`](ComplexGeometry/Manifold/Hermitian/DelDelBar.lean). If $\varphi$ has type $(p,q)$ with $p,q\ge1$, then `exists_typed_potential` replaces $u$ by a form of type $(p-1,q-1)$.
+
+In degree one the same hypotheses give $\varphi=0$: this is `eq_zero_of_del_exact_one`, `eq_zero_of_delBar_exact_one` and `eq_zero_of_exact_one` in the same file.
+
+### The hard Lefschetz theorem
+
+Let $X$ be a compact Hausdorff complex manifold of dimension $n$ with a Kähler metric, and let $\kappa\in H^2_{\mathrm{dR}}(X,\mathbb C)$ be the class of its fundamental form. For $k\le n$ the theorem [`hard_lefschetz`](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) states that
+
+$$
+H^k_{\mathrm{dR}}(X,\mathbb C)\longrightarrow H^{2n-k}_{\mathrm{dR}}(X,\mathbb C),\qquad a\longmapsto a\,\kappa^{n-k}
+$$
+
+is bijective. Here $a\,\kappa^r$ is obtained from $a$ by $r$ successive products with $\kappa$, and the product of classes is the one given by the exterior product. For $k\le n$ let $P^k$ be the kernel of the product with $\kappa^{n-k+1}$ on $H^k_{\mathrm{dR}}(X,\mathbb C)$. The theorem [`lefschetz_decomposition`](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) proves, for $k\le n$,
+
+$$
+H^k_{\mathrm{dR}}(X,\mathbb C)=\bigoplus_{0\le2i\le k}P^{k-2i}\,\kappa^i.
+$$
+
+Neither statement mentions coordinates, and both depend on the metric only through $\kappa$. The product with $\kappa$ sends $H^{p,q}(X)$ to $H^{p+1,q+1}(X)$ by `classLefschetz_mem_hodgePiece`. The decomposition of $P^k$ by types and the description of $P^k$ as the kernel of the adjoint of the product with $\kappa$ are not stated.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 

@@ -67,26 +67,36 @@ theorem delBarStar_delBarStar (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 2
   rw [← formInner_delBar, ← formInner_delBar, delBar_delBar, formInner_zero_left,
     formInner_zero_right]
 
+/-- A form killed by a Laplacian is killed by the operators from which the Laplacian is formed. -/
+theorem adjoint_eq_zero_of_laplacian {k : ℕ}
+    {d' : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k →ₗ[ℂ] TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)}
+    {s' : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1) →ₗ[ℂ] TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k}
+    {d : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1) →ₗ[ℂ] TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 2)}
+    {s : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 2) →ₗ[ℂ] TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)}
+    (h' : ∀ φ ψ, g.formInner e (d' φ) ψ = g.formInner e φ (s' ψ))
+    (h : ∀ φ ψ, g.formInner e (d φ) ψ = g.formInner e φ (s ψ))
+    {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)} (hφ : d' (s' φ) + s (d φ) = 0) :
+    s' φ = 0 ∧ d φ = 0 := by
+  have h₁ : g.formInner e (s' φ) (s' φ) + g.formInner e (d φ) (d φ) = 0 := by
+    have h₂ : g.formInner e (s (d φ)) φ = g.formInner e (d φ) (d φ) := by
+      rw [formInner_symm, ← h, ← formInner_symm]
+    rw [← h', ← h₂, ← formInner_add_left, hφ, formInner_zero_left]
+  have h₃ := congrArg Complex.re h₁
+  have h₄ := g.formInner_self_nonneg e (s' φ)
+  have h₅ := g.formInner_self_nonneg e (d φ)
+  rw [Complex.add_re, Complex.zero_re] at h₃
+  exact ⟨g.eq_zero_of_formInner_re e (by linarith), g.eq_zero_of_formInner_re e (by linarith)⟩
+
 /-- A form killed by the Laplacian of `d` is harmonic. -/
 theorem mem_harmonic_of_laplacian {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)}
     (h : TauCeti.mextDerivₗ 𝓘(ℝ, E) k (g.extDerivStar e φ) +
       g.extDerivStar e (TauCeti.mextDerivₗ 𝓘(ℝ, E) (k + 1) φ) = 0) :
     φ ∈ g.harmonic e (k + 1) := by
-  let u := g.extDerivStar e φ
-  let w := TauCeti.mextDerivₗ 𝓘(ℝ, E) (k + 1) φ
-  have h₁ : g.formInner e (TauCeti.mextDerivₗ 𝓘(ℝ, E) k u) φ = g.formInner e u u :=
-    g.formInner_mextDeriv e u φ
-  have h₂ : g.formInner e (g.extDerivStar e w) φ = g.formInner e w w := by
-    rw [formInner_symm, ← formInner_mextDeriv, ← formInner_symm]
-  have hs : g.formInner e u u + g.formInner e w w = 0 := by
-    rw [← h₁, ← h₂, ← formInner_add_left]
-    exact (congrArg (fun v ↦ g.formInner e v φ) h).trans (g.formInner_zero_left e φ)
-  have hr := congrArg Complex.re hs
-  rw [Complex.add_re, Complex.zero_re] at hr
-  have hu := g.formInner_self_nonneg e u
-  have hw := g.formInner_self_nonneg e w
-  exact (g.mem_harmonic_succ e).mpr ⟨g.eq_zero_of_formInner_re e (by linarith),
-    g.eq_zero_of_formInner_re e (by linarith)⟩
+  obtain ⟨h₁, h₂⟩ := g.adjoint_eq_zero_of_laplacian e (d' := complexExtDeriv E M k)
+    (s' := g.extDerivStar e) (d := complexExtDeriv E M (k + 1)) (s := g.extDerivStar e)
+    (fun φ ψ ↦ g.formInner_mextDeriv e φ ψ) (fun φ ψ ↦ g.formInner_mextDeriv e φ ψ) h
+  have h₃ : TauCeti.mextDerivₗ 𝓘(ℝ, E) (k + 1) φ = 0 := h₂
+  exact (g.mem_harmonic_succ e (φ := φ)).mpr ⟨h₃, h₁⟩
 
 section Typed
 
