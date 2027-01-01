@@ -54,7 +54,7 @@ theorem isEllipticFibration_of_fiber_members
     (hf : ∀ b, ∃ u : L.sections, u ≠ 0 ∧ ∀ x, p x = b → u.val x = 0) :
     IsEllipticFibration E p := by
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
-  refine ⟨hp, hp.continuous.isProperMap, inferInstance, hc, e, fun b hd ↦ ?_⟩
+  refine ⟨hp, hp.continuous.isProperMap, inferInstance, hc, d, fun b hd ↦ ?_⟩
   obtain ⟨u, hu, hz⟩ := hf b
   exact genus_one_of_canonical_degree_zero d hK hL hp hc e b hd hu hz
 

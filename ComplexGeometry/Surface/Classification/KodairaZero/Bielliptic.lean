@@ -46,7 +46,7 @@ theorem IsMinimalSurface.bielliptic_of_full_periods_of_kodairaDimension_zero :
     change 1 ≤ curveGenus C
     simpa using card_le_curveGenus (D.linearIndependent_of_comp A hp he hi)
   have f : IsEllipticFibration E p :=
-    ⟨hp,hp.continuous.isProperMap,inferInstance,hf,u,
+    ⟨hp,hp.continuous.isProperMap,inferInstance,hf,hm.dimension,
       genus_regularFiber_eq_one_of_canonicalOrder_pos hp ht hf u⟩
   exact ⟨⟨inferInstance,inferInstance,inferInstance,inferInstance,hm.dimension⟩,hb,
     f.hasEllipticBundle_of_ne_one (hm.isRelativelyMinimal p) hpos (by simp [hk])⟩

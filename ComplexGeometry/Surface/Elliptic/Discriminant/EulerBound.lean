@@ -22,7 +22,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include f
 
-omit [T2Space X] [T2Space B] in
+omit [FiniteDimensional ℂ E] [T2Space X] [T2Space B] in
 theorem base_properties : CompactSpace B ∧ ConnectedSpace B ∧ Nontrivial B := by
   have hb := f.holomorphic.continuous
   have hc : IsPreconnected (univ : Set B) := f.surjective.range_eq ▸ isPreconnected_range hb

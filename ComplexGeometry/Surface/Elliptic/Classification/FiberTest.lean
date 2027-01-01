@@ -37,7 +37,7 @@ theorem isEllipticFibration_iff_arithmeticGenus_one (d : finrank ℂ E = 2) :
     exact_mod_cast hg
   · intro h
     let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
-    refine ⟨hp,hp.continuous.isProperMap,⟨b⟩,hc,e,fun c hd ↦ ?_⟩
+    refine ⟨hp,hp.continuous.isProperMap,⟨b⟩,hc,d,fun c hd ↦ ?_⟩
     rw [arithmeticGenus_fiber_of_one_regularFiber hp b hp.continuous.isProperMap e c hd (hc c)] at h
     exact_mod_cast h
 

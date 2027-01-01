@@ -834,6 +834,10 @@ run_cmd do
 #print axioms ComplexGeometry.isOpenMap_of_surjective_mfderiv
 #print axioms ComplexGeometry.isOpen_setOf_surjective_mfderiv
 #print axioms ComplexGeometry.regularFiberAtlas
+#print axioms ComplexGeometry.regularFiberAtlasOfFinrank
+#print axioms ComplexGeometry.regularFiberAtlasOfFinrank_eq
+#print axioms ComplexGeometry.regularCurveFiberAtlas
+#print axioms ComplexGeometry.regularCurveFiberAtlas_eq
 #print axioms ComplexGeometry.regularFiberAdjunction
 #print axioms ComplexGeometry.regularFiberRestriction
 #print axioms ComplexGeometry.regularFiberRestriction_ne_zero_iff
@@ -5753,6 +5757,8 @@ run_cmd do
 #print axioms ComplexGeometry.RegularFiberSurfaceInvariants.tangentEuler
 #print axioms ComplexGeometry.RegularFiberSurfaceInvariants.topologicalEuler
 #print axioms ComplexGeometry.regularFiber_topologicalEulerChar_eq_zero
+#print axioms ComplexGeometry.regularSurfaceFiberAtlas
+#print axioms ComplexGeometry.regularSurfaceFiberAtlas_eq
 #print axioms ComplexGeometry.regularFiber_surface_invariants
 #print axioms ComplexGeometry.Singular.chartBoundary
 #print axioms ComplexGeometry.Singular.chartBoundary_localOrientation
@@ -11694,11 +11700,16 @@ run_cmd do
 #print axioms ComplexGeometry.IsEllipticFibration
 #print axioms ComplexGeometry.IsEllipticSurface
 #print axioms ComplexGeometry.IsEllipticFibration.surjective
+#print axioms ComplexGeometry.IsEllipticFibration.holomorphic
+#print axioms ComplexGeometry.IsEllipticFibration.proper
+#print axioms ComplexGeometry.IsEllipticFibration.nonempty
+#print axioms ComplexGeometry.IsEllipticFibration.connected
 #print axioms ComplexGeometry.IsEllipticFibration.dimension
 #print axioms ComplexGeometry.IsEllipticFibration.dense_regularValues
 #print axioms ComplexGeometry.IsEllipticFibration.finite_criticalValues
 #print axioms ComplexGeometry.IsEllipticFibration.exists_regularFiber
 #print axioms ComplexGeometry.IsEllipticFibration.genus_eq_one
+#print axioms ComplexGeometry.IsEllipticFibration.regularFiber_genus_eq_one
 #print axioms ComplexGeometry.IsEllipticFibration.exists_regularFiber_of_equiv
 #print axioms ComplexGeometry.IsEllipticFibration.off_finite
 #print axioms ComplexGeometry.IsEllipticFibration.of_regularFiber

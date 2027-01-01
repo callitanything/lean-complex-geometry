@@ -103,7 +103,7 @@ for **every sufficiently large** $m$. The linear and quadratic cases characteriz
 
 ## Regular surface fibers
 
-Suppose $p:M\to B$ is a holomorphic map from a compact Hausdorff complex threefold with $b_2(M)=0$ to a complex curve with closed points. At a regular value $b$, [`regularFiber_surface_invariants`](ComplexGeometry/Fibration/SurfaceFiber/SurfaceFiberNumbers.lean) gives minimality of the fiber, vanishing of the rational first Chern class of its canonical line and of the Euler class of its tangent bundle, and zero topological Euler characteristic. The first three conclusions use a splitting of the model space to give the regular fiber its complex structure. The regularity condition holds even for $b$ outside the image of $p$, when the fiber is empty.
+Suppose $p:M\to B$ is a holomorphic map from a compact Hausdorff complex threefold with $b_2(M)=0$ to a complex curve with closed points. At a regular value $b$, [`regularFiber_surface_invariants`](ComplexGeometry/Fibration/SurfaceFiber/SurfaceFiberNumbers.lean) gives minimality of the fiber, vanishing of the rational first Chern class of its canonical line and of the Euler class of its tangent bundle, and zero topological Euler characteristic. Use `regularSurfaceFiberAtlas hD hF hp b hy` with proofs that the ambient model has dimension three and the fiber model has dimension two. The [comparison with an arbitrary splitting](ComplexGeometry/Fibration/RegularFiber/Basic.lean) gives the same atlas for the same models. The regularity condition holds even for $b$ outside the image of $p$, when the fiber is empty.
 
 For the Euler characteristic alone, use `regularFiber_topologicalEulerChar_eq_zero hd hp b hy hb`. Here `hd` gives the complex dimension of $M$ as $r+2$ for any natural number $r$, `hp` gives holomorphicity, `hy` gives surjectivity of the derivative along the fiber, and `hb` gives $b_2(M)=0$. No model splitting or proof of finite CW type is needed.
 
@@ -127,7 +127,7 @@ K_X\simeq p^*(K_B\otimes R^\vee)\otimes
 \qquad \deg R=-\chi(\mathcal O_X).
 $$
 
-Given an elliptic fibration `f` and relative minimality `hm`, [`f.exists_elliptic_dual_formula hm`](ComplexGeometry/Surface/Elliptic/Canonical/FibrationFormula.lean) also computes the direct images of all nonnegative powers of the canonical bundle and the dimensions of their spaces of global sections. The line $K_B\otimes R^\vee$ is `R.homCanonical`. The theorem chooses a regular fiber in the proof. If you start with a specific regular fiber, use [`LineCocycle.exists_elliptic_dual_formula`](ComplexGeometry/Surface/Elliptic/Canonical/BundleFormula.lean).
+Given an elliptic fibration `f` and relative minimality `hm`, [`f.exists_elliptic_dual_formula hm`](ComplexGeometry/Surface/Elliptic/Canonical/FibrationFormula.lean) also computes the direct images of all nonnegative powers of the canonical bundle and the dimensions of their spaces of global sections. The line $K_B\otimes R^\vee$ is `R.homCanonical`. The theorem chooses a regular fiber in the proof. If you start with a specific connected regular fiber of genus one, use [`LineCocycle.exists_elliptic_dual_formula`](ComplexGeometry/Surface/Elliptic/Canonical/BundleFormula.lean) with the dimension of the surface and the data of that fiber.
 
 See Barth, Hulek, Peters and Van de Ven, *Compact Complex Surfaces*, second edition, Chapter V, Theorem 12.1 and Proposition 12.2.
 
@@ -153,7 +153,7 @@ When the base has genus zero, the [twelfth power of the canonical line](ComplexG
 | $0$ | $K_X^{\otimes 12}$ is trivial | `f.kodairaDimension_eq_zero_iff_twelfth_power hm hb` |
 | $1$ | A nonzero section of $K_X^{\otimes 12}$ vanishes somewhere | `f.kodairaDimension_eq_one_iff_twelfth_vanishing hm hb` |
 
-For a proper holomorphic map from a connected Hausdorff complex surface to a connected Hausdorff curve, [`IsEllipticFibration.of_regularFiber`](ComplexGeometry/Surface/Elliptic/RegularFiber.lean) constructs `f` from a choice of linear coordinates on the model and a connected regular fiber of genus one. [Apply the vanishing test](FirstSteps.md#test-the-twelfth-plurigenus) with `f` itself.
+For a proper holomorphic map from a connected Hausdorff complex surface to a connected Hausdorff curve, [one connected regular fiber of genus one](FirstSteps.md#recognize-an-elliptic-fibration) suffices. Given the dimension proof `d`, the atlas `regularCurveFiberAtlas d hp b hy` puts a complex curve structure on the fiber. Use [`IsEllipticFibration.of_regularFiber`](ComplexGeometry/Surface/Elliptic/RegularFiber.lean) to obtain `f`. If the surface is compact, the fibration is relatively minimal and the base has genus zero, you can then [apply the vanishing test](FirstSteps.md#test-the-twelfth-plurigenus).
 
 ### Euler characteristic and local triviality of a relatively minimal compact elliptic surface
 

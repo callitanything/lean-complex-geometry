@@ -3717,12 +3717,14 @@ example {X B : Type} [TopologicalSpace X] [ChartedSpace C3 X] [IsManifold 𝓘(�
     letI := A.isManifold
     letI := regularFiber_finiteCWType hp b hy e
     IsMinimalSurface C2 ↥(p ⁻¹' {b}) ∧ eulerChar ↥(p ⁻¹' {b}) = 0 := by
-  let A := regularFiberAtlas e hp b hy
+  have hD : finrank ℂ C3 = 3 := by simp [C3, finrank_prod]
+  have hF : finrank ℂ C2 = 2 := by simp [C2]
+  let A := regularSurfaceFiberAtlas (F := C2) hD hF hp b hy
   let := A.chartedSpace
   let := A.isManifold
   let := paracompactSpace_fiber hp.continuous b
   let := regularFiber_finiteCWType hp b hy e
-  have hs := regularFiber_surface_invariants e (by simp [C2]) hp b hy h
+  have hs := regularFiber_surface_invariants hD hF hp b hy h
   exact ⟨hs.minimal, (topologicalEulerChar_eq_eulerChar ↥(p ⁻¹' {b})).symm ▸ hs.topologicalEuler⟩
 
 end EulerAndDegree

@@ -7,8 +7,8 @@ public import ComplexGeometry.Topology.Betti.Euler
 /-!
 # Regular surface fibers when the total space has second Betti number zero
 
-All invariants refer to the same subspace of the threefold. Only the
-complex structure uses the chosen splitting of the model.
+All invariants refer to the same subspace of the threefold, with a specified
+two-dimensional model for its regular fibers.
 -/
 
 public section
@@ -33,13 +33,41 @@ structure RegularFiberSurfaceInvariants (F Z : Type) [NormedAddCommGroup F] [Nor
   /-- The alternating Betti-number Euler characteristic vanishes. -/
   topologicalEuler : topologicalEulerChar Z = 0
 
+section SurfaceAtlas
+
+variable {E F M B : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+
+/-- The atlas on a regular fiber of a three-dimensional complex manifold over a curve, using a
+specified two-dimensional fiber model. The models and spaces are universe-polymorphic. The fiber
+may be empty. -/
+@[expose] noncomputable def regularSurfaceFiberAtlas (hD : finrank ℂ E = 3) (hF : finrank ℂ F = 2)
+    {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    EmbeddedAtlas F E (p ⁻¹' {b}) := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ hD
+  let : FiniteDimensional ℂ F := Module.finite_of_finrank_eq_succ hF
+  exact regularFiberAtlasOfFinrank (F := F) (by simp [hD, hF]) hp b hy
+
+variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
+
+/-- The surface-fiber atlas is the general dimension-based atlas with a two-dimensional model. -/
+theorem regularSurfaceFiberAtlas_eq (hD : finrank ℂ E = 3) (hF : finrank ℂ F = 2)
+    {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    regularSurfaceFiberAtlas hD hF hp b hy =
+      regularFiberAtlasOfFinrank (F := F) (by simp [hD, hF]) hp b hy := rfl
+
+end SurfaceAtlas
+
 variable {E F M : Type} {B : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F]
   [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
   [TopologicalSpace B] [T1Space B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
 
-omit [FiniteDimensional ℂ E] in
 /-- For a holomorphic map from a compact Hausdorff complex manifold of dimension $r + 2$
 with second Betti number zero to a complex curve with closed points, the topological Euler
 characteristic of every regular fiber is zero. The model and total space are in `Type` as
@@ -57,20 +85,23 @@ theorem regularFiber_topologicalEulerChar_eq_zero {r : ℕ} (hd : finrank ℂ E 
 /-- For a holomorphic map from a compact Hausdorff complex threefold with vanishing second
 Betti number to a complex curve with closed points, every regular fiber is minimal and its
 two characteristic classes and topological Euler characteristic vanish.
-The complex structure uses the chosen model splitting.
+The complex structure uses the specified two-dimensional fiber model.
 The model and total space are in `Type` to match the characteristic-class comparison. -/
-theorem regularFiber_surface_invariants (e : E ≃ₗ[ℂ] F × ℂ) (hF : finrank ℂ F = 2)
+theorem regularFiber_surface_invariants (hD : finrank ℂ E = 3) (hF : finrank ℂ F = 2)
     {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
     (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
     (hb : bettiNumber M 2 = 0) :
-    @RegularFiberSurfaceInvariants F ↥(p ⁻¹' {b}) _ _ _ _
-      (regularFiberAtlas e hp b hy).chartedSpace (regularFiberAtlas e hp b hy).isManifold _
+    @RegularFiberSurfaceInvariants F ↥(p ⁻¹' {b}) _ _ (Module.finite_of_finrank_eq_succ hF) _
+      (regularSurfaceFiberAtlas hD hF hp b hy).chartedSpace
+      (regularSurfaceFiberAtlas hD hF hp b hy).isManifold _
       (paracompactSpace_fiber hp.continuous b) hF := by
-  let A := regularFiberAtlas e hp b hy
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ hD
+  let : FiniteDimensional ℂ F := Module.finite_of_finrank_eq_succ hF
+  let e : E ≃ₗ[ℂ] F × ℂ := LinearEquiv.ofFinrankEq E (F × ℂ) (by simp [hD, hF, finrank_prod])
+  let A := regularSurfaceFiberAtlas hD hF hp b hy
   let := A.chartedSpace
   let := A.isManifold
   let := paracompactSpace_fiber hp.continuous b
-  have hD : finrank ℂ E = 3 := by rw [e.finrank_eq, finrank_prod, hF, finrank_self]
   refine ⟨regularFiber_isMinimal_of_bettiNumber_eq_zero e hp b hy hF hb,
     regularFiber_rationalFirstChern_of_bettiNumber_eq_zero e hp b hy hb,
     regularFiber_tangentEuler_eq_zero_of_bettiNumber_eq_zero (r := 1) hF e hp b hy hb,

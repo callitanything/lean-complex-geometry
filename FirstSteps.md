@@ -31,6 +31,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Forms with bundle coefficients | [ComplexGeometry.Manifold.Hermitian.Bundle](ComplexGeometry/Manifold/Hermitian/Bundle.lean) |
 | A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
+| Recognizing an elliptic fibration | [ComplexGeometry.Surface.Elliptic.RegularFiber](ComplexGeometry/Surface/Elliptic/RegularFiber.lean) |
 | Kodaira fiber types | [ComplexGeometry.Surface.Elliptic.FiberClassification](ComplexGeometry/Surface/Elliptic/FiberClassification.lean) |
 | Rational ruled surfaces | [ComplexGeometry.Surface.Ruled.Rational.RationalRuling](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) |
 | The twelfth plurigenus | [ComplexGeometry.Surface.Elliptic.KodairaDimension.TwelfthPower](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) |
@@ -193,6 +194,32 @@ example (V : X → Type) [TopologicalSpace (TotalSpace ℂ V)]
     (q : ℕ) : FiniteDimensional ℂ ((LineCocycle.ofBundle E V).cohomology q) :=
   (LineCocycle.ofBundle E V).finiteDimensional_cohomology q
 ```
+
+## Recognize an elliptic fibration
+
+Let `p` be a holomorphic map from a compact Hausdorff complex surface to a Hausdorff complex curve. Suppose both spaces are connected. To prove that `p` is an elliptic fibration, it suffices to find **one connected regular fiber of genus one**. In this example `d` is the dimension of the surface, `hy` says that the differential is surjective along the fiber, and `hg` uses the complex structure on that fiber.
+
+```lean
+example [ConnectedSpace X] {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [ConnectedSpace B] {p : X → B}
+    (d : Module.finrank ℂ E = 2) (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hy : ∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hc : IsConnected (p ⁻¹' {b})) (hg : (regularCurveFiberAtlas d hp b hy).genus = 1) :
+    IsEllipticFibration E p :=
+  IsEllipticFibration.of_regularFiber hp hp.continuous.isProperMap d b hy hc hg
+
+example {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+    {p : X → B} (f : IsEllipticFibration E p) (c : B)
+    (hz : ∀ x, p x = c → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
+    (regularCurveFiberAtlas f.dimension f.holomorphic c hz).genus = 1 :=
+  f.regularFiber_genus_eq_one c hz
+```
+
+Compactness supplies properness here. For a noncompact surface, pass a proof of `IsProperMap p` in the same position. A regular value outside the image has empty fiber, so it cannot satisfy `hc`.
+
+The second example reads off the genus at any regular value `c`. Both examples work if you omit `[FiniteDimensional ℂ E]` from the setup. To recover the linear splitting used in earlier proofs, use `f.regular_genus`. If you omitted the instance, first write `letI : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ f.dimension` in the proof.
+
+The [classification of singular fibers](MainTheorems.md#kodaira-fiber-types) also requires relative minimality.
 
 ## Recognize a multiple fiber
 

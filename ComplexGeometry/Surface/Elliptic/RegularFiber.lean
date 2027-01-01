@@ -7,7 +7,7 @@ public import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
 # Recognizing an elliptic fibration from one regular fiber
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -21,16 +21,12 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : X → B}
 
-variable [T2Space X] [T2Space B]
-
 namespace IsEllipticFibration
 
 theorem genus_eq_one (h : IsEllipticFibration E p) (e : E ≃ₗ[ℂ] ℂ × ℂ) (b : B)
     (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) :
     (regularFiberAtlas e h.holomorphic b hd).genus = 1 := by
-  obtain ⟨f,hf⟩ := h.regular_genus
-  rw [← finrank_divisorStructure_regular h.holomorphic b e hd,
-    finrank_divisorStructure_regular h.holomorphic b f hd]
+  obtain ⟨_,hf⟩ := h.regular_genus
   exact hf b hd
 
 theorem exists_regularFiber_of_equiv (h : IsEllipticFibration E p) (e : E ≃ₗ[ℂ] ℂ × ℂ) :
@@ -50,18 +46,22 @@ theorem off_finite [CompactSpace B] (h : IsEllipticFibration E p) (e : E ≃ₗ[
   have hd := (mem_regularValueOpen e h.holomorphic h.proper b).mp (not_not.mp hb)
   exact ⟨hd,h.connected b,h.genus_eq_one e b hd⟩
 
-variable [PreconnectedSpace X] [PreconnectedSpace B]
+variable [T2Space X] [T2Space B] [PreconnectedSpace X] [PreconnectedSpace B]
 
+omit [FiniteDimensional ℂ E] in
 /-- A proper holomorphic map between preconnected Hausdorff complex manifolds is an elliptic
-fibration if it has a connected regular genus-one fiber with the specified model equivalence.
+fibration if it has a connected regular genus-one fiber and a two-dimensional model.
 The model, total space, and base are in `Type` as in the regular-fiber genus comparison. -/
 theorem of_regularFiber (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
-    (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
+    (d : finrank ℂ E = 2) (c : B)
     (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
-    (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1) :
-    IsEllipticFibration E p :=
-  ⟨hp,hpr,⟨c⟩,fun b ↦ (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected,
-    e,fun b hb ↦ (genus_regularFiber_eq_of_proper hp b hpr e c hd hc hb).trans hg⟩
+    (hc : IsConnected (p ⁻¹' {c})) (hg : (regularCurveFiberAtlas d hp c hd).genus = 1) :
+    IsEllipticFibration E p := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ d
+  let e : E ≃ₗ[ℂ] ℂ × ℂ := LinearEquiv.ofFinrankEq E (ℂ × ℂ)
+    (by simpa [finrank_prod] using d)
+  exact ⟨hp,hpr,⟨c⟩,fun b ↦ (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected,
+    d,fun b hb ↦ (genus_regularFiber_eq_of_proper hp b hpr e c hd hc hb).trans hg⟩
 
 theorem arithmeticGenus_eq_one (h : IsEllipticFibration E p) (b : B) :
     arithmeticGenus (fiberDivisorSection h.holomorphic b) = 1 := by

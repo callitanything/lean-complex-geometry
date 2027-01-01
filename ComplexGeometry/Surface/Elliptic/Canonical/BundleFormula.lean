@@ -28,13 +28,14 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
   [T2Space X] [CompactSpace X] [PreconnectedSpace X]
-  (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
+  (e : E ≃ₗ[ℂ] ℂ × ℂ) (d : finrank ℂ E = 2) (c : B)
   (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
   (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
-  (hm : IsRelativelyMinimal E p)
+  (hg' : (regularCurveFiberAtlas d hp c hd).genus = 1) (hm : IsRelativelyMinimal E p)
 
-include hc hg hm
+include hc hm
 
+include hg in
 /-- The canonical bundle formula for every presentation of the first
 higher direct image of the structure sheaf. -/
 theorem LineCocycle.elliptic_formula_of_firstImage {κ : Type*} {R : LineCocycle ℂ B κ}
@@ -52,11 +53,12 @@ theorem LineCocycle.elliptic_formula_of_firstImage {κ : Type*} {R : LineCocycle
   obtain ⟨φ⟩ := elliptic_canonicalImage_of_firstImage hp hp.continuous.isProperMap e c hd hc hg ρ
   exact ⟨φ,elliptic_formula_of_directImage hp e c hd hc hg hm φ hs⟩
 
+include hg' in
 /-- Canonical line, all direct images of its nonnegative powers, and all
 plurigenera in terms of the first higher direct image and the geometric
 multiple fibers. The fibration is relatively minimal and the specified regular fiber is connected
-and has genus one. The base is a compact connected Hausdorff curve and the total space is a compact
-preconnected Hausdorff surface. The model, surface, and curve are in `Type` as in the higher direct
+and has genus one in the dimension-based curve atlas. The base is a compact connected Hausdorff
+curve and the total space is a compact preconnected Hausdorff surface. The model, surface, and curve are in `Type` as in the higher direct
 image comparison. -/
 theorem LineCocycle.exists_elliptic_dual_formula :
     ∃ (hs : Surjective p) (R : LineCocycle ℂ B B),
@@ -72,10 +74,12 @@ theorem LineCocycle.exists_elliptic_dual_formula :
           (holomorphicPushforward hp).obj ((canonicalLine E X).power k).moduleSheaf) ∧
           plurigenus E X k =
             finrank ℂ (roundedLine R.homCanonical (multipleFiberCorrection hp hs) k).sections := by
+  let e : E ≃ₗ[ℂ] ℂ × ℂ := LinearEquiv.ofFinrankEq E (ℂ × ℂ)
+    (by simpa [finrank_prod] using d)
+  have hg : (regularFiberAtlas e hp c hd).genus = 1 := hg'
   have hpr := hp.continuous.isProperMap
   have hconn (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   have hs : Surjective p := fun b ↦ (hconn b).nonempty
-  have d : finrank ℂ E = 2 := by rw [e.finrank_eq,finrank_prod]; simp
   obtain ⟨R,⟨ρ⟩⟩ := exists_firstImageLine_of_genus_one hp hpr e c hd hc hg
   exact ⟨hs,R,⟨ρ⟩,structureEulerChar_eq_neg_degree_firstImage hp hpr hconn d ρ,
     degree_firstImage_hom_canonicalLine hp hpr hconn d ρ,

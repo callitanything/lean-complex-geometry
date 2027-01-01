@@ -41,7 +41,7 @@ theorem kodairaDimension_of_elliptic :
       else if canonicalOrder E X ≠ 0 then 0 else ⊥ := by
   classical
   let : ConnectedSpace X := { toNonempty := hc.nonempty.to_type }
-  obtain ⟨_,R,⟨ρ⟩,_,hdeg,_,_,_,_,hP⟩ := exists_elliptic_dual_formula hp e c hd hc hg hm
+  obtain ⟨_,R,⟨ρ⟩,_,hdeg,_,_,_,_,hP⟩ := exists_elliptic_dual_formula hp (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg hm
   let L := R.homLine (canonicalLine ℂ B)
   let Q := multipleFiberCorrection hp hs
   have h : ∀ k : ℕ, plurigenus E X (1 * k) = finrank ℂ (roundedLine L Q k).sections := by
@@ -60,7 +60,7 @@ theorem kodairaDimension_of_elliptic :
 For a nontorsion line, only degree zero survives. -/
 theorem plurigenus_of_ellipticDegree_zero (hz : ellipticDegree hp hs = 0) (k : ℕ) :
     plurigenus E X k = if canonicalOrder E X ∣ k then 1 else 0 := by
-  obtain ⟨_,R,⟨ρ⟩,_,hdeg,_,_,_,_,hP⟩ := exists_elliptic_dual_formula hp e c hd hc hg hm
+  obtain ⟨_,R,⟨ρ⟩,_,hdeg,_,_,_,_,hP⟩ := exists_elliptic_dual_formula hp (by simpa [finrank_prod] using e.finrank_eq) c hd hc hg hm
   have h : rationalDegree (multipleFiberCorrection hp hs)
       (R.homLine (canonicalLine ℂ B)).degree = 0 := by
     rw [hdeg]
