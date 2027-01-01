@@ -5146,6 +5146,7 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
 public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Wedge
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Commutator
 public import ComplexGeometry.Manifold.Hermitian.Metric
+public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Coordinates
 public import ComplexGeometry.Manifold.Hermitian.Decomposition
 public import ComplexGeometry.Manifold.Hermitian.InnerProduct
@@ -5192,3 +5193,4 @@ public import ComplexGeometry.Manifold.Hermitian.RealHodge
 public import ComplexGeometry.Surface.Intersection.HodgeIndex.Pointwise
 public import ComplexGeometry.Surface.Intersection.HodgeIndex.Form
 public import ComplexGeometry.Surface.Intersection.HodgeIndex.Index
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Independence

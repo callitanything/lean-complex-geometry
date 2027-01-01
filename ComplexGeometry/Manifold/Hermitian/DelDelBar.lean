@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.HodgeDolbeault
 
 /-!
@@ -22,23 +23,26 @@ open scoped Manifold ContDiff ComplexConjugate TauCeti.ComplexManifold
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
-  {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) {g : HermitianMetric E M} (hg : g.IsKahler) {p q k : ℕ}
+  {g : HermitianMetric E M} (hg : g.IsKahler) {p q k : ℕ}
+
+local notation "𝐞" => modelCoordinates E
+local notation "𝐧" => Module.finrank ℂ E
 
 local notation "J₀" => TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M
 include hg
 
 /-- On a Kähler manifold `∂̄` and `∂*` anticommute. -/
 theorem delBar_delStar (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)) :
-    (J₀).delBar (g.delStar e φ) + g.delStar e ((J₀).delBar φ) = 0 := by
-  refine totalCoordinates_injective e ?_
+    (J₀).delBar (g.delStar φ) + g.delStar ((J₀).delBar φ) = 0 := by
+  refine totalCoordinates_injective ?_
   have h := LinearMap.congr_fun (adjoint_anticomm
-    (R := Module.End ℂ ((trivialData E M e).MixedForm ⊤))
-    (b := Hodge.anti (trivialData E M e) ⊤)
-    (a' := Hodge.holDag (g.toFundamental e) (trivialData E M e) ⊤)
-    (l := Hodge.lowerE (g.toFundamental e) (trivialData E M e) ⊤)
-    (Hodge.anti_square (trivialData E M e) ⊤)
-    (Hodge.formula_179 (g.toFundamental e) (constantMetric E M e)
-      ((g.isKahler_iff e).mp hg) ⊤).2.1) (totalCoordinates e (k + 1) φ)
+    (R := Module.End ℂ ((trivialData E M 𝐞).MixedForm ⊤))
+    (b := Hodge.anti (trivialData E M 𝐞) ⊤)
+    (a' := Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤)
+    (l := Hodge.lowerE g.toFundamental (trivialData E M 𝐞) ⊤)
+    (Hodge.anti_square (trivialData E M 𝐞) ⊤)
+    (Hodge.formula_179 g.toFundamental (constantMetric E M)
+      ((g.isKahler_iff).mp hg) ⊤).2.1) (totalCoordinates (k + 1) φ)
   rw [LinearMap.map_add, totalCoordinates_delBar, delStar, delStar, totalCoordinates_descend,
     totalCoordinates_descend, totalCoordinates_delBar, LinearMap.map_zero]
   exact h
@@ -50,38 +54,38 @@ Laplacian of `∂` of another form. -/
 theorem exists_del_laplacian {a : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)}
     (ha : a.IsOfType J₀ p q) : ∃ η ψ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1),
       (J₀).delBar η = 0 ∧
-        a = η + ((J₀).del (g.delStar e ψ) + g.delStar e ((J₀).del ψ)) := by
+        a = η + ((J₀).del (g.delStar ψ) + g.delStar ((J₀).del ψ)) := by
   have hd := ha.add_eq
   rcases q with _ | q
   · obtain rfl : p = k + 1 := by omega
     let a₀ : typedForms E M (k + 1) 0 := ⟨a, ha⟩
-    obtain ⟨η, hη, ψ, h⟩ := g.exists_delBar_laplacian_zero e a₀
-    refine ⟨η.val, ψ.val, congrArg Subtype.val (g.typedDelBar_of_harmonic e hη), ?_⟩
-    have h₁ : g.delBarStar e (k := k) ψ.val = 0 := g.delBarStar_eq_zero e ψ.property
-    have h₂ : g.delBarStar e (k := k + 1) ((J₀).delBar ψ.val) =
-        (g.delBarAdjoint e (typedDelBar E M (k + 1) 0 ψ)).val :=
-      g.delBarStar_typed e (typedDelBar E M (k + 1) 0 ψ)
-    have hl := laplacian_del_eq_delBar e hg (k := k) ψ.val
+    obtain ⟨η, hη, ψ, h⟩ := g.exists_delBar_laplacian_zero a₀
+    refine ⟨η.val, ψ.val, congrArg Subtype.val (g.typedDelBar_of_harmonic hη), ?_⟩
+    have h₁ : g.delBarStar (k := k) ψ.val = 0 := g.delBarStar_eq_zero ψ.property
+    have h₂ : g.delBarStar (k := k + 1) ((J₀).delBar ψ.val) =
+        (g.delBarAdjoint (typedDelBar E M (k + 1) 0 ψ)).val :=
+      g.delBarStar_typed (typedDelBar E M (k + 1) 0 ψ)
+    have hl := laplacian_del_eq_delBar hg (k := k) ψ.val
     rw [h₁, h₂, LinearMap.map_zero, zero_add] at hl
     exact (congrArg Subtype.val h).trans (congrArg (η.val + ·) hl.symm)
   · obtain rfl : p + q = k := by omega
     let a₀ : typedForms E M p (q + 1) := ⟨a, ha⟩
-    obtain ⟨η, hη, ψ, h⟩ := g.exists_delBar_laplacian e a₀
-    refine ⟨η.val, ψ.val, congrArg Subtype.val (g.typedDelBar_of_harmonic e hη), ?_⟩
-    have h₁ : (J₀).delBar (g.delBarStar e (k := p + q) ψ.val) =
-        (typedDelBar E M p q (g.delBarAdjoint e ψ)).val :=
-      congrArg (J₀).delBar (g.delBarStar_typed e ψ)
-    have h₂ : g.delBarStar e (k := p + q + 1) ((J₀).delBar ψ.val) =
-        (g.delBarAdjoint e (typedDelBar E M p (q + 1) ψ)).val :=
-      g.delBarStar_typed e (typedDelBar E M p (q + 1) ψ)
-    have hl := laplacian_del_eq_delBar e hg (k := p + q) ψ.val
+    obtain ⟨η, hη, ψ, h⟩ := g.exists_delBar_laplacian a₀
+    refine ⟨η.val, ψ.val, congrArg Subtype.val (g.typedDelBar_of_harmonic hη), ?_⟩
+    have h₁ : (J₀).delBar (g.delBarStar (k := p + q) ψ.val) =
+        (typedDelBar E M p q (g.delBarAdjoint ψ)).val :=
+      congrArg (J₀).delBar (g.delBarStar_typed ψ)
+    have h₂ : g.delBarStar (k := p + q + 1) ((J₀).delBar ψ.val) =
+        (g.delBarAdjoint (typedDelBar E M p (q + 1) ψ)).val :=
+      g.delBarStar_typed (typedDelBar E M p (q + 1) ψ)
+    have hl := laplacian_del_eq_delBar hg (k := p + q) ψ.val
     rw [h₁, h₂] at hl
     exact (congrArg Subtype.val h).trans (congrArg (η.val + ·) hl.symm)
 
 omit hg in
 theorem eq_zero_of_del_delStar {v : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)}
-    (h : (J₀).del (g.delStar e v) = 0) : g.delStar e v = 0 := by
-  refine (g.formInner_self_eq_zero e).mp ?_
+    (h : (J₀).del (g.delStar v) = 0) : g.delStar v = 0 := by
+  refine (g.formInner_self_eq_zero).mp ?_
   rw [← formInner_del, h, formInner_zero_left]
 
 /-- On a compact Kähler manifold a `∂̄`-exact form `∂̄a` with `∂∂̄a = 0`, for `a` of positive
@@ -89,34 +93,32 @@ degree and of a type, is `∂∂̄`-exact. -/
 theorem exists_del_delBar {a : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)} (ha : a.IsOfType J₀ p q)
     (h : (J₀).del ((J₀).delBar a) = 0) :
     ∃ u : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k, (J₀).delBar a = (J₀).del ((J₀).delBar u) := by
-  let e : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
-  obtain ⟨η, ψ, hη, rfl⟩ := exists_del_laplacian e hg ha
-  let w := g.delStar e ((J₀).delBar ((J₀).del ψ))
-  have h₁ : (J₀).delBar ((J₀).del (g.delStar e ψ)) =
-      -(J₀).del ((J₀).delBar (g.delStar e ψ)) :=
-    eq_neg_of_add_eq_zero_right (del_delBar_add_delBar_del (g.delStar e ψ))
-  have h₂ : (J₀).delBar (g.delStar e ((J₀).del ψ)) = -w :=
-    eq_neg_of_add_eq_zero_left (delBar_delStar e hg ((J₀).del ψ))
-  have hs : (J₀).delBar (η + ((J₀).del (g.delStar e ψ) + g.delStar e ((J₀).del ψ))) =
-      -(J₀).del ((J₀).delBar (g.delStar e ψ)) + -w := by
+  obtain ⟨η, ψ, hη, rfl⟩ := exists_del_laplacian hg ha
+  let w := g.delStar ((J₀).delBar ((J₀).del ψ))
+  have h₁ : (J₀).delBar ((J₀).del (g.delStar ψ)) =
+      -(J₀).del ((J₀).delBar (g.delStar ψ)) :=
+    eq_neg_of_add_eq_zero_right (del_delBar_add_delBar_del (g.delStar ψ))
+  have h₂ : (J₀).delBar (g.delStar ((J₀).del ψ)) = -w :=
+    eq_neg_of_add_eq_zero_left (delBar_delStar hg ((J₀).del ψ))
+  have hs : (J₀).delBar (η + ((J₀).del (g.delStar ψ) + g.delStar ((J₀).del ψ))) =
+      -(J₀).del ((J₀).delBar (g.delStar ψ)) + -w := by
     rw [LinearMap.map_add, LinearMap.map_add, hη, h₁, h₂, zero_add]
   have hw : w = 0 := by
-    refine eq_zero_of_del_delStar e ?_
+    refine eq_zero_of_del_delStar ?_
     rw [hs, LinearMap.map_add, LinearMap.map_neg, LinearMap.map_neg, del_del, neg_zero, zero_add]
       at h
     exact neg_eq_zero.mp h
-  refine ⟨-g.delStar e ψ, ?_⟩
+  refine ⟨-g.delStar ψ, ?_⟩
   rw [hs, hw, neg_zero, add_zero, LinearMap.map_neg, LinearMap.map_neg]
 
 /-- On a compact Kähler manifold a function `f` with `∂∂̄f = 0` satisfies `∂̄f = 0`. -/
 theorem delBar_eq_zero_of_function {f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0}
     (h : (J₀).del ((J₀).delBar f) = 0) : (J₀).delBar f = 0 := by
-  let e : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
-  have h₁ := lefschetzAdjoint_del_one e hg ((J₀).delBar f)
+  have h₁ := lefschetzAdjoint_del_one hg ((J₀).delBar f)
   rw [h, LinearMap.map_zero] at h₁
-  have h₂ : g.delBarStar e ((J₀).delBar f) = 0 :=
+  have h₂ : g.delBarStar ((J₀).delBar f) = 0 :=
     (smul_eq_zero.mp h₁.symm).resolve_left Complex.I_ne_zero
-  refine (g.formInner_self_eq_zero e).mp ?_
+  refine (g.formInner_self_eq_zero).mp ?_
   rw [formInner_delBar, h₂, formInner_zero_right]
 
 omit hg [CompactSpace M] [T2Space M] in
@@ -250,12 +252,11 @@ theorem del_delBar_of_del_exact {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k +
 theorem exists_delBar_of_exact {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)}
     (hφ : φ.IsOfType J₀ p q) (hx : φ ∈ complexExactForms E M (k + 1)) :
     ∃ a : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k, φ = (J₀).delBar a := by
-  let e : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
   have hc := closed_of_exact hx
   have key {p q : ℕ} (φ : typedForms E M p q) (hc : φ.val ∈ complexClosedForms E M (p + q))
       (hx : φ.val ∈ complexExactForms E M (p + q)) : φ ∈ delBarRange E M p q := by
-    obtain ⟨η, hη, h₁, h₂⟩ := exists_common_representative e hg φ hc
-    have h₀ : η.val = 0 := g.eq_zero_of_harmonic_exact e (typed_mem_harmonic e hg hη) (by
+    obtain ⟨η, hη, h₁, h₂⟩ := exists_common_representative hg φ hc
+    have h₀ : η.val = 0 := g.eq_zero_of_harmonic_exact (typed_mem_harmonic hg hη) (by
       have h := Submodule.sub_mem _ hx h₁
       rwa [sub_sub_cancel] at h)
     have h₃ : η = 0 := Subtype.ext h₀

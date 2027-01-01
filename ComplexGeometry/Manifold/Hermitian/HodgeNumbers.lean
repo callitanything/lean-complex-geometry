@@ -42,15 +42,13 @@ include hg
 theorem finrank_hodgePiece {k p q : ℕ} (h : p + q = k) :
     finrank ℂ (hodgePiece E M k p q) = hodgeNumber E M p q := by
   subst h
-  let e : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
-  exact (hodgePieceEquiv e hg).finrank_eq
+  exact (hodgePieceEquiv hg).finrank_eq
 
 theorem finite_hodgePiece {k p q : ℕ} (h : p + q = k) :
     Module.Finite ℂ (hodgePiece E M k p q) := by
   subst h
-  let e : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
   have := finiteDimensional_holomorphicForm_cohomology E M p q
-  exact Module.Finite.equiv (hodgePieceEquiv e hg).symm
+  exact Module.Finite.equiv (hodgePieceEquiv hg).symm
 
 /-- **Symmetry of Hodge numbers.** -/
 theorem hodgeNumber_symm (p q : ℕ) : hodgeNumber E M p q = hodgeNumber E M q p := by

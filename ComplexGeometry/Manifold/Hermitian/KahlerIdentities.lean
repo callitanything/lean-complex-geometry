@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Adjoint
 public import ANNS.ChapterIII.FourKahlerIdentities
 
@@ -66,94 +67,97 @@ end Algebra
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
-  {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (g : HermitianMetric E M) {p q k l : ℕ}
+  (g : HermitianMetric E M) {p q k l : ℕ}
+
+local notation "𝐞" => modelCoordinates E
+local notation "𝐧" => Module.finrank ℂ E
 
 local notation "J₀" => TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M
 
 section Kahler
 
-theorem hol_val (v : (trivialData E M e).MixedForm ⊤) (x : M) :
-    (Hodge.hol (constantMetric E M e) ⊤ v).val ⟨pointDisplay e x, le_top⟩ 0 =
-      onForms (pointDisplay e x).domain .hol (v.val ⟨pointDisplay e x, le_top⟩ 0) := by
-  change holOp ((constantMetric E M e).Γ (pointDisplay e x)) _ 0 = _
+theorem hol_val (v : (trivialData E M 𝐞).MixedForm ⊤) (x : M) :
+    (Hodge.hol (constantMetric E M) ⊤ v).val ⟨pointDisplay 𝐞 x, le_top⟩ 0 =
+      onForms (pointDisplay 𝐞 x).domain .hol (v.val ⟨pointDisplay 𝐞 x, le_top⟩ 0) := by
+  change holOp ((constantMetric E M).Γ (pointDisplay 𝐞 x)) _ 0 = _
   rw [constantMetric_Γ, holOp_apply, Matrix.zero_mulVec, add_zero]
   rfl
 
 /-- The operators `∂` and `∂̄` anticommute on coordinates of mixed type. -/
-theorem hol_anti : Hodge.hol (constantMetric E M e) ⊤ * Hodge.anti (trivialData E M e) ⊤ +
-    Hodge.anti (trivialData E M e) ⊤ * Hodge.hol (constantMetric E M e) ⊤ = 0 := by
-  refine LinearMap.ext fun v ↦ mixedPoint_ext e fun x ↦ ?_
-  let D : Opens (H n) := (pointDisplay e x).domain
-  let w : Local D := v.val ⟨pointDisplay e x, le_top⟩ 0
-  have h₁ : (Hodge.hol (constantMetric E M e) ⊤ (Hodge.anti (trivialData E M e) ⊤ v)).val
-      ⟨pointDisplay e x, le_top⟩ 0 = onForms D .hol (onForms D .anti w) := hol_val e _ x
-  have h₂ : (Hodge.anti (trivialData E M e) ⊤ (Hodge.hol (constantMetric E M e) ⊤ v)).val
-      ⟨pointDisplay e x, le_top⟩ 0 = onForms D .anti (onForms D .hol w) :=
-    congrArg (onForms D .anti) (hol_val e v x)
-  change evaluate (n := n) D (e (chartAt E x x)) (_ + _) = evaluate (n := n) D _ 0
+theorem hol_anti : Hodge.hol (constantMetric E M) ⊤ * Hodge.anti (trivialData E M 𝐞) ⊤ +
+    Hodge.anti (trivialData E M 𝐞) ⊤ * Hodge.hol (constantMetric E M) ⊤ = 0 := by
+  refine LinearMap.ext fun v ↦ mixedPoint_ext fun x ↦ ?_
+  let D : Opens (H 𝐧) := (pointDisplay 𝐞 x).domain
+  let w : Local D := v.val ⟨pointDisplay 𝐞 x, le_top⟩ 0
+  have h₁ : (Hodge.hol (constantMetric E M) ⊤ (Hodge.anti (trivialData E M 𝐞) ⊤ v)).val
+      ⟨pointDisplay 𝐞 x, le_top⟩ 0 = onForms D .hol (onForms D .anti w) := hol_val _ x
+  have h₂ : (Hodge.anti (trivialData E M 𝐞) ⊤ (Hodge.hol (constantMetric E M) ⊤ v)).val
+      ⟨pointDisplay 𝐞 x, le_top⟩ 0 = onForms D .anti (onForms D .hol w) :=
+    congrArg (onForms D .anti) (hol_val v x)
+  change evaluate (n := 𝐧) D (𝐞 (chartAt E x x)) (_ + _) = evaluate (n := 𝐧) D _ 0
   exact congrArg _ ((congrArg₂ (· + ·) h₁ h₂).trans (mixed_forms D w))
 
 theorem exists_typed_coordinates {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k} (hφ : φ.IsOfType J₀ p q) :
-    ∃ v : (trivialData E M e).Form ⊤ p q,
-      totalCoordinates e k φ = (trivialData E M e).asMixed ⊤ p q v := by
+    ∃ v : (trivialData E M 𝐞).Form ⊤ p q,
+      totalCoordinates k φ = (trivialData E M 𝐞).asMixed ⊤ p q v := by
   obtain rfl := hφ.add_eq
-  exact ⟨_, totalCoordinates_typed e ⟨φ, hφ⟩⟩
+  exact ⟨_, totalCoordinates_typed ⟨φ, hφ⟩⟩
 
 theorem lowerE_one (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1) :
-    Hodge.lowerE (g.toFundamental e) (trivialData E M e) ⊤ (totalCoordinates e 1 φ) = 0 := by
+    Hodge.lowerE g.toFundamental (trivialData E M 𝐞) ⊤ (totalCoordinates 1 φ) = 0 := by
   refine LinearMap.congr_fun (linearMap_ext_typed
-    (f := Hodge.lowerE (g.toFundamental e) (trivialData E M e) ⊤ ∘ₗ totalCoordinates e 1)
+    (f := Hodge.lowerE g.toFundamental (trivialData E M 𝐞) ⊤ ∘ₗ totalCoordinates 1)
     (f' := 0) fun p q φ hφ ↦ ?_) φ
   have hd := hφ.add_eq
-  obtain ⟨v, hv⟩ := exists_typed_coordinates e hφ
-  change Hodge.lowerE _ _ _ (totalCoordinates e 1 φ) = 0
+  obtain ⟨v, hv⟩ := exists_typed_coordinates hφ
+  change Hodge.lowerE _ _ _ (totalCoordinates 1 φ) = 0
   rw [hv]
-  exact Hodge.lower_zero (g.toFundamental e) (p := p) (q := q) v.property.2 (by omega)
+  exact Hodge.lower_zero g.toFundamental (p := p) (q := q) v.property.2 (by omega)
 
 /-- The curvature of the constant metric is zero, so for a Kähler metric the Laplacians of `∂̄` and
 `∂` agree on coordinates. -/
-theorem box_eq (hg : (g.toFundamental e).Kahler) :
-    Hodge.box (g.toFundamental e) (constantMetric E M e) ⊤ =
-      Hodge.boxPrime (g.toFundamental e) (constantMetric E M e) ⊤ := by
-  have h₀ : ((constantMetric E M e).Θ ⊤).wedge = 0 := by
+theorem box_eq (hg : (g.toFundamental).Kahler) :
+    Hodge.box g.toFundamental (constantMetric E M) ⊤ =
+      Hodge.boxPrime g.toFundamental (constantMetric E M) ⊤ := by
+  have h₀ : ((constantMetric E M).Θ ⊤).wedge = 0 := by
     rw [Hodge.curvature_bracket, hol_anti]
   exact (Hodge.formula_177 _ _ hg ⊤).trans
-    ((congrArg (Hodge.boxPrime (g.toFundamental e) (constantMetric E M e) ⊤ + ·)
+    ((congrArg (Hodge.boxPrime g.toFundamental (constantMetric E M) ⊤ + ·)
       (curvature_term h₀)).trans (add_zero _))
 
 /-- For a Kähler metric the Laplacian of `d` is twice the Laplacian of `∂̄`, on coordinates. -/
-theorem laplacian_eq (hg : (g.toFundamental e).Kahler) :
-    let D := Hodge.hol (constantMetric E M e) ⊤ + Hodge.anti (trivialData E M e) ⊤
-    let D' := Hodge.holDag (g.toFundamental e) (trivialData E M e) ⊤ +
-      Hodge.antiDag (g.toFundamental e) (constantMetric E M e) ⊤
-    D * D' + D' * D = (2 : ℂ) • Hodge.box (g.toFundamental e) (constantMetric E M e) ⊤ := by
-  obtain ⟨-, h₂, -, h₄⟩ := Hodge.formula_179 (g.toFundamental e) (constantMetric E M e) hg ⊤
-  have hz : Hodge.anti (trivialData E M e) ⊤ *
-        Hodge.antiDag (g.toFundamental e) (constantMetric E M e) ⊤ +
-      Hodge.antiDag (g.toFundamental e) (constantMetric E M e) ⊤ *
-        Hodge.anti (trivialData E M e) ⊤ =
-      Hodge.hol (constantMetric E M e) ⊤ *
-        Hodge.holDag (g.toFundamental e) (trivialData E M e) ⊤ +
-      Hodge.holDag (g.toFundamental e) (trivialData E M e) ⊤ *
-        Hodge.hol (constantMetric E M e) ⊤ := g.box_eq e hg
-  exact laplacian_algebra (R := Module.End ℂ ((trivialData E M e).MixedForm ⊤))
-    (a := Hodge.hol (constantMetric E M e) ⊤) (b := Hodge.anti (trivialData E M e) ⊤)
-    (a' := Hodge.holDag (g.toFundamental e) (trivialData E M e) ⊤)
-    (b' := Hodge.antiDag (g.toFundamental e) (constantMetric E M e) ⊤)
-    (l := Hodge.lowerE (g.toFundamental e) (trivialData E M e) ⊤)
-    (Hodge.hol_square (constantMetric E M e) ⊤)
-    (Hodge.anti_square (trivialData E M e) ⊤) h₂ h₄ hz
+theorem laplacian_eq (hg : (g.toFundamental).Kahler) :
+    let D := Hodge.hol (constantMetric E M) ⊤ + Hodge.anti (trivialData E M 𝐞) ⊤
+    let D' := Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤ +
+      Hodge.antiDag g.toFundamental (constantMetric E M) ⊤
+    D * D' + D' * D = (2 : ℂ) • Hodge.box g.toFundamental (constantMetric E M) ⊤ := by
+  obtain ⟨-, h₂, -, h₄⟩ := Hodge.formula_179 g.toFundamental (constantMetric E M) hg ⊤
+  have hz : Hodge.anti (trivialData E M 𝐞) ⊤ *
+        Hodge.antiDag g.toFundamental (constantMetric E M) ⊤ +
+      Hodge.antiDag g.toFundamental (constantMetric E M) ⊤ *
+        Hodge.anti (trivialData E M 𝐞) ⊤ =
+      Hodge.hol (constantMetric E M) ⊤ *
+        Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤ +
+      Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤ *
+        Hodge.hol (constantMetric E M) ⊤ := g.box_eq hg
+  exact laplacian_algebra (R := Module.End ℂ ((trivialData E M 𝐞).MixedForm ⊤))
+    (a := Hodge.hol (constantMetric E M) ⊤) (b := Hodge.anti (trivialData E M 𝐞) ⊤)
+    (a' := Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤)
+    (b' := Hodge.antiDag g.toFundamental (constantMetric E M) ⊤)
+    (l := Hodge.lowerE g.toFundamental (trivialData E M 𝐞) ⊤)
+    (Hodge.hol_square (constantMetric E M) ⊤)
+    (Hodge.anti_square (trivialData E M 𝐞) ⊤) h₂ h₄ hz
 
 variable {g} (hg : g.IsKahler)
 
 include hg in
 /-- **The Kähler identity `[Λ, ∂̄] = -i ∂*`**, on forms of degree at least two. -/
 theorem lefschetzAdjoint_delBar (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 2)) :
-    g.lefschetzAdjoint e ((J₀).delBar φ) - (J₀).delBar (g.lefschetzAdjoint e φ) =
-      (-Complex.I) • g.delStar e φ := by
-  refine totalCoordinates_injective e ?_
-  have h := LinearMap.congr_fun (Hodge.formula_179 (g.toFundamental e) (constantMetric E M e)
-    ((g.isKahler_iff e).mp hg) ⊤).2.1 (totalCoordinates e (k + 2) φ)
+    g.lefschetzAdjoint ((J₀).delBar φ) - (J₀).delBar (g.lefschetzAdjoint φ) =
+      (-Complex.I) • g.delStar φ := by
+  refine totalCoordinates_injective ?_
+  have h := LinearMap.congr_fun (Hodge.formula_179 g.toFundamental (constantMetric E M)
+    ((g.isKahler_iff).mp hg) ⊤).2.1 (totalCoordinates (k + 2) φ)
   rw [LinearMap.map_sub, LinearMap.map_smul, totalCoordinates_delBar, lefschetzAdjoint,
     lefschetzAdjoint, delStar, totalCoordinates_descend, totalCoordinates_descend,
     totalCoordinates_descend, totalCoordinates_delBar]
@@ -162,26 +166,26 @@ theorem lefschetzAdjoint_delBar (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k +
 include hg in
 /-- The Kähler identity `Λ∂̄ = -i ∂*` on one-forms, where `Λ` vanishes. -/
 theorem lefschetzAdjoint_delBar_one (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1) :
-    g.lefschetzAdjoint e (k := 0) ((J₀).delBar φ) = (-Complex.I) • g.delStar e φ := by
-  refine totalCoordinates_injective e ?_
-  have h := LinearMap.congr_fun (Hodge.formula_179 (g.toFundamental e) (constantMetric E M e)
-    ((g.isKahler_iff e).mp hg) ⊤).2.1 (totalCoordinates e 1 φ)
-  have h₀ := g.lowerE_one e φ
+    g.lefschetzAdjoint (k := 0) ((J₀).delBar φ) = (-Complex.I) • g.delStar φ := by
+  refine totalCoordinates_injective ?_
+  have h := LinearMap.congr_fun (Hodge.formula_179 g.toFundamental (constantMetric E M)
+    ((g.isKahler_iff).mp hg) ⊤).2.1 (totalCoordinates 1 φ)
+  have h₀ := g.lowerE_one φ
   rw [LinearMap.map_smul, lefschetzAdjoint, delStar, totalCoordinates_descend,
     totalCoordinates_descend, totalCoordinates_delBar]
   refine Eq.trans ?_ h
-  change _ = Hodge.lowerE _ _ _ (Hodge.anti _ _ (totalCoordinates e 1 φ)) -
-    Hodge.anti _ _ (Hodge.lowerE _ _ _ (totalCoordinates e 1 φ))
+  change _ = Hodge.lowerE _ _ _ (Hodge.anti _ _ (totalCoordinates 1 φ)) -
+    Hodge.anti _ _ (Hodge.lowerE _ _ _ (totalCoordinates 1 φ))
   rw [h₀, map_zero, sub_zero]
 
 include hg in
 /-- **The Kähler identity `[Λ, ∂] = i ∂̄*`**, on forms of degree at least two. -/
 theorem lefschetzAdjoint_del (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 2)) :
-    g.lefschetzAdjoint e ((J₀).del φ) - (J₀).del (g.lefschetzAdjoint e φ) =
-      Complex.I • g.delBarStar e φ := by
-  refine totalCoordinates_injective e ?_
-  have h := LinearMap.congr_fun (Hodge.formula_179 (g.toFundamental e) (constantMetric E M e)
-    ((g.isKahler_iff e).mp hg) ⊤).2.2.2 (totalCoordinates e (k + 2) φ)
+    g.lefschetzAdjoint ((J₀).del φ) - (J₀).del (g.lefschetzAdjoint φ) =
+      Complex.I • g.delBarStar φ := by
+  refine totalCoordinates_injective ?_
+  have h := LinearMap.congr_fun (Hodge.formula_179 g.toFundamental (constantMetric E M)
+    ((g.isKahler_iff).mp hg) ⊤).2.2.2 (totalCoordinates (k + 2) φ)
   rw [LinearMap.map_sub, LinearMap.map_smul, totalCoordinates_del, lefschetzAdjoint,
     lefschetzAdjoint, delBarStar, totalCoordinates_descend, totalCoordinates_descend,
     totalCoordinates_descend, totalCoordinates_del]
@@ -190,12 +194,12 @@ theorem lefschetzAdjoint_del (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 2)
 include hg in
 /-- **The Laplacian of `d` is twice the Laplacian of `∂̄`**, on forms of positive degree. -/
 theorem laplacian_eq_two_delBar (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)) :
-    TauCeti.mextDerivₗ 𝓘(ℝ, E) k (g.extDerivStar e φ) +
-        g.extDerivStar e (TauCeti.mextDerivₗ 𝓘(ℝ, E) (k + 1) φ) =
-      (2 : ℂ) • ((J₀).delBar (g.delBarStar e φ) + g.delBarStar e ((J₀).delBar φ)) := by
-  refine totalCoordinates_injective e ?_
-  have h := LinearMap.congr_fun (g.laplacian_eq e ((g.isKahler_iff e).mp hg))
-    (totalCoordinates e (k + 1) φ)
+    TauCeti.mextDerivₗ 𝓘(ℝ, E) k (g.extDerivStar φ) +
+        g.extDerivStar (TauCeti.mextDerivₗ 𝓘(ℝ, E) (k + 1) φ) =
+      (2 : ℂ) • ((J₀).delBar (g.delBarStar φ) + g.delBarStar ((J₀).delBar φ)) := by
+  refine totalCoordinates_injective ?_
+  have h := LinearMap.congr_fun (g.laplacian_eq ((g.isKahler_iff).mp hg))
+    (totalCoordinates (k + 1) φ)
   rw [LinearMap.map_add, totalCoordinates_mextDeriv, totalCoordinates_extDerivStar,
     totalCoordinates_extDerivStar, totalCoordinates_mextDeriv, LinearMap.map_smul,
     LinearMap.map_add, totalCoordinates_delBar, delBarStar, delBarStar, totalCoordinates_descend,
@@ -205,11 +209,11 @@ theorem laplacian_eq_two_delBar (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k +
 include hg in
 /-- **The Laplacians of `∂` and `∂̄` agree**, on forms of positive degree. -/
 theorem laplacian_del_eq_delBar (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k + 1)) :
-    (J₀).del (g.delStar e φ) + g.delStar e ((J₀).del φ) =
-      (J₀).delBar (g.delBarStar e φ) + g.delBarStar e ((J₀).delBar φ) := by
-  refine totalCoordinates_injective e ?_
-  have h := LinearMap.congr_fun (g.box_eq e ((g.isKahler_iff e).mp hg))
-    (totalCoordinates e (k + 1) φ)
+    (J₀).del (g.delStar φ) + g.delStar ((J₀).del φ) =
+      (J₀).delBar (g.delBarStar φ) + g.delBarStar ((J₀).delBar φ) := by
+  refine totalCoordinates_injective ?_
+  have h := LinearMap.congr_fun (g.box_eq ((g.isKahler_iff).mp hg))
+    (totalCoordinates (k + 1) φ)
   rw [LinearMap.map_add, LinearMap.map_add, totalCoordinates_del, totalCoordinates_delBar, delStar,
     delStar, delBarStar, delBarStar, totalCoordinates_descend, totalCoordinates_descend,
     totalCoordinates_descend, totalCoordinates_descend, totalCoordinates_del,
@@ -219,56 +223,56 @@ theorem laplacian_del_eq_delBar (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ (k +
 include hg in
 /-- The Kähler identity `Λ∂ = i ∂̄*` on one-forms, where `Λ` vanishes. -/
 theorem lefschetzAdjoint_del_one (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1) :
-    g.lefschetzAdjoint e (k := 0) ((J₀).del φ) = Complex.I • g.delBarStar e φ := by
-  refine totalCoordinates_injective e ?_
-  have h := LinearMap.congr_fun (Hodge.formula_179 (g.toFundamental e) (constantMetric E M e)
-    ((g.isKahler_iff e).mp hg) ⊤).2.2.2 (totalCoordinates e 1 φ)
-  have h₀ := g.lowerE_one e φ
+    g.lefschetzAdjoint (k := 0) ((J₀).del φ) = Complex.I • g.delBarStar φ := by
+  refine totalCoordinates_injective ?_
+  have h := LinearMap.congr_fun (Hodge.formula_179 g.toFundamental (constantMetric E M)
+    ((g.isKahler_iff).mp hg) ⊤).2.2.2 (totalCoordinates 1 φ)
+  have h₀ := g.lowerE_one φ
   rw [LinearMap.map_smul, lefschetzAdjoint, delBarStar, totalCoordinates_descend,
     totalCoordinates_descend, totalCoordinates_del]
   refine Eq.trans ?_ h
-  change _ = Hodge.lowerE _ _ _ (Hodge.hol _ _ (totalCoordinates e 1 φ)) -
-    Hodge.hol _ _ (Hodge.lowerE _ _ _ (totalCoordinates e 1 φ))
+  change _ = Hodge.lowerE _ _ _ (Hodge.hol _ _ (totalCoordinates 1 φ)) -
+    Hodge.hol _ _ (Hodge.lowerE _ _ _ (totalCoordinates 1 φ))
   rw [h₀, map_zero, sub_zero]
 
 theorem holDag_function (f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0) :
-    Hodge.holDag (g.toFundamental e) (trivialData E M e) ⊤ (totalCoordinates e 0 f) = 0 := by
-  obtain ⟨v, hv⟩ := exists_typed_coordinates e (TauCeti.SmoothForm.isOfType_zero_zero f J₀)
+    Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤ (totalCoordinates 0 f) = 0 := by
+  obtain ⟨v, hv⟩ := exists_typed_coordinates (TauCeti.SmoothForm.isOfType_zero_zero f J₀)
   rw [hv]
-  exact Hodge.holDag_zero (g.toFundamental e) (q := 0) v.property.2
+  exact Hodge.holDag_zero g.toFundamental (q := 0) v.property.2
 
 theorem antiDag_function (f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0) :
-    Hodge.antiDag (g.toFundamental e) (constantMetric E M e) ⊤ (totalCoordinates e 0 f) = 0 := by
-  obtain ⟨v, hv⟩ := exists_typed_coordinates e (TauCeti.SmoothForm.isOfType_zero_zero f J₀)
+    Hodge.antiDag g.toFundamental (constantMetric E M) ⊤ (totalCoordinates 0 f) = 0 := by
+  obtain ⟨v, hv⟩ := exists_typed_coordinates (TauCeti.SmoothForm.isOfType_zero_zero f J₀)
   rw [hv]
-  exact Hodge.antiDag_zero (g.toFundamental e) (constantMetric E M e) (p := 0) v.property.2
+  exact Hodge.antiDag_zero g.toFundamental (constantMetric E M) (p := 0) v.property.2
 
 include hg in
 /-- **The Laplacian of `d` is twice the Laplacian of `∂̄`**, on functions. -/
 theorem laplacian_eq_two_delBar_function (f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0) :
-    g.extDerivStar e (TauCeti.mextDerivₗ 𝓘(ℝ, E) 0 f) =
-      (2 : ℂ) • g.delBarStar e ((J₀).delBar f) := by
-  refine totalCoordinates_injective e ?_
-  have h := LinearMap.congr_fun (g.laplacian_eq e ((g.isKahler_iff e).mp hg))
-    (totalCoordinates e 0 f)
+    g.extDerivStar (TauCeti.mextDerivₗ 𝓘(ℝ, E) 0 f) =
+      (2 : ℂ) • g.delBarStar ((J₀).delBar f) := by
+  refine totalCoordinates_injective ?_
+  have h := LinearMap.congr_fun (g.laplacian_eq ((g.isKahler_iff).mp hg))
+    (totalCoordinates 0 f)
   rw [totalCoordinates_extDerivStar, totalCoordinates_mextDeriv, LinearMap.map_smul, delBarStar,
     totalCoordinates_descend, totalCoordinates_delBar]
-  have hu := g.holDag_function e f
-  have hv := g.antiDag_function e f
-  generalize totalCoordinates e 0 f = u at h hu hv ⊢
-  have h₁ : (Hodge.holDag (g.toFundamental e) (trivialData E M e) ⊤ +
-      Hodge.antiDag (g.toFundamental e) (constantMetric E M e) ⊤) u = 0 := by
+  have hu := g.holDag_function f
+  have hv := g.antiDag_function f
+  generalize totalCoordinates 0 f = u at h hu hv ⊢
+  have h₁ : (Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤ +
+      Hodge.antiDag g.toFundamental (constantMetric E M) ⊤) u = 0 := by
     rw [LinearMap.add_apply, hu, hv, add_zero]
-  have h₂ : Hodge.box (g.toFundamental e) (constantMetric E M e) ⊤ u =
-      Hodge.antiDag (g.toFundamental e) (constantMetric E M e) ⊤
-        (Hodge.anti (trivialData E M e) ⊤ u) := by
-    refine (Hodge.formula_176 (g.toFundamental e) (constantMetric E M e) u).1.trans ?_
+  have h₂ : Hodge.box g.toFundamental (constantMetric E M) ⊤ u =
+      Hodge.antiDag g.toFundamental (constantMetric E M) ⊤
+        (Hodge.anti (trivialData E M 𝐞) ⊤ u) := by
+    refine (Hodge.formula_176 g.toFundamental (constantMetric E M) u).1.trans ?_
     rw [hv, LinearMap.map_zero, zero_add]
   rw [LinearMap.smul_apply, h₂] at h
   refine Eq.trans ?_ h
-  have h₃ : (Hodge.hol (constantMetric E M e) ⊤ + Hodge.anti (trivialData E M e) ⊤)
-      ((Hodge.holDag (g.toFundamental e) (trivialData E M e) ⊤ +
-        Hodge.antiDag (g.toFundamental e) (constantMetric E M e) ⊤) u) = 0 := by
+  have h₃ : (Hodge.hol (constantMetric E M) ⊤ + Hodge.anti (trivialData E M 𝐞) ⊤)
+      ((Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤ +
+        Hodge.antiDag g.toFundamental (constantMetric E M) ⊤) u) = 0 := by
     rw [h₁, LinearMap.map_zero]
   exact (zero_add _).symm.trans (congrArg (· + _) h₃.symm)
 
@@ -281,14 +285,14 @@ include hg in
 /-- **The Laplacians of `∂` and `∂̄` agree**, on functions. -/
 theorem laplacian_del_eq_delBar_function
     (f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0) :
-    g.delStar e ((J₀).del f) = g.delBarStar e ((J₀).delBar f) := by
-  have h₁ := lefschetzAdjoint_delBar_one e hg ((J₀).del f)
-  have h₂ := lefschetzAdjoint_del_one e hg ((J₀).delBar f)
+    g.delStar ((J₀).del f) = g.delBarStar ((J₀).delBar f) := by
+  have h₁ := lefschetzAdjoint_delBar_one hg ((J₀).del f)
+  have h₂ := lefschetzAdjoint_del_one hg ((J₀).delBar f)
   have h := del_delBar_add_delBar_del f
-  have hs : g.lefschetzAdjoint e (k := 0) ((J₀).del ((J₀).delBar f)) +
-      g.lefschetzAdjoint e (k := 0) ((J₀).delBar ((J₀).del f)) = 0 := by
+  have hs : g.lefschetzAdjoint (k := 0) ((J₀).del ((J₀).delBar f)) +
+      g.lefschetzAdjoint (k := 0) ((J₀).delBar ((J₀).del f)) = 0 := by
     rw [← LinearMap.map_add]
-    exact (congrArg (g.lefschetzAdjoint e (k := 0)) h).trans (LinearMap.map_zero _)
+    exact (congrArg (g.lefschetzAdjoint (k := 0)) h).trans (LinearMap.map_zero _)
   rw [h₁, h₂] at hs
   exact eq_of_I_smul hs
 
