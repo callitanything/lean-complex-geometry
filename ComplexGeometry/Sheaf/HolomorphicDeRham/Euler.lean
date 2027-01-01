@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Topology.Betti.Euler
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Top
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Constants
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.FourTerms
@@ -13,7 +14,7 @@ public import TauCeti.Geometry.Manifold.Morse.CWModel
 # The topological Euler characteristic from the holomorphic de Rham sequence
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -65,12 +66,13 @@ theorem eventually_subsingleton_cotangent :
   exact (moduleEquiv (cotangent E X) q).symm.injective.subsingleton
 
 /-- Topological Euler characteristic as the alternating sum of the
-three holomorphic Euler characteristics on a compact complex surface. -/
+three holomorphic Euler characteristics on a compact Hausdorff complex surface. The model and
+manifold lie in `Type`, matching the current sheaf-cohomology comparison. -/
 theorem eulerChar_eq :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    TauCeti.eulerChar X = structureEulerChar E X - moduleEulerChar (cotangent E X) +
+    topologicalEulerChar X = structureEulerChar E X - moduleEulerChar (cotangent E X) +
       (canonicalLine E X).holomorphicEulerChar := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  rw [topologicalEulerChar_eq_eulerChar]
   have h := (cotangent_cohomology X d).2
   rw [eulerChar_ofModule, ← moduleEulerChar_eq_of_iso (LineCocycle.trivialModuleIso E X)] at h
   change moduleEulerChar (cotangent E X) = structureEulerChar E X +

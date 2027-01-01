@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometryHRR.SurfaceCalibration
+public import ComplexGeometry.Topology.Betti.Euler
 
-@[expose] public section
+public section
 
 /-! Noether's equality for compact Hausdorff complex surfaces. -/
 
@@ -16,11 +17,13 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensiona
 
 namespace ComplexGeometry
 
-/-- Noether's formula, in the integral normalization of the surface intersection pairing. -/
+/-- Noether's formula on a compact Hausdorff complex surface, in the integral normalization of
+the surface intersection pairing. Connectedness is not required. The model and manifold lie in
+`Type`, matching the current canonical-square construction. -/
 theorem noether_formula (d : finrank ℂ E = 2) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
-    canonicalSquare X d + eulerChar X = 12 * structureEulerChar E X := by
+    canonicalSquare X d + topologicalEulerChar X = 12 * structureEulerChar E X := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
+  rw [topologicalEulerChar_eq_eulerChar]
   have h := IndexInterop.canonical_intersection_scaled X d
   change 12 * structureEulerChar E X - eulerChar X =
     IndexInterop.surfaceMultiplier * canonicalSquare X d at h

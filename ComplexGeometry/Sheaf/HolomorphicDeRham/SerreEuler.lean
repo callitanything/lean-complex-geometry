@@ -5,7 +5,7 @@ public import ComplexGeometry.LineBundle.Cohomology.SerreEuler
 
 /-! # The Euler characteristic of a compact complex surface -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Module IsManifold TauCeti
 open scoped ContDiff Manifold TauCeti.ComplexManifold
@@ -16,11 +16,11 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X]
 
-/-- The outer terms of the holomorphic de Rham Euler sum agree on a surface. -/
+/-- On a compact Hausdorff complex surface, the topological Euler characteristic is twice the
+structure-sheaf Euler characteristic minus that of the cotangent sheaf. The model and manifold
+lie in `Type`, matching the current sheaf-cohomology comparison. -/
 theorem eulerChar_eq_two_structure (d : finrank ℂ E = 2) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    TauCeti.eulerChar X = 2 * structureEulerChar E X - moduleEulerChar (cotangent E X) := by
-  let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    topologicalEulerChar X = 2 * structureEulerChar E X - moduleEulerChar (cotangent E X) := by
   have h := canonical_holomorphicEulerChar (E := E) (X := X)
   rw [d] at h
   norm_num at h

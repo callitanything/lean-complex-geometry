@@ -1,3 +1,8 @@
+ComplexGeometry.IsEnriquesSurface.eulerChar_eq_twelve
+ComplexGeometry.IsEnriquesSurface.secondBetti_eq_ten
+ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour
+ComplexGeometry.IsK3Surface.secondBetti_eq_twentyTwo
+ComplexGeometry.eulerChar_of_torsion_of_firstBetti_zero
 ComplexGeometry.hirzebruchRiemannRoch
 ComplexGeometry.hirzebruchRiemannRoch_sum
 ComplexGeometry.noether_formula
@@ -29,3 +34,4 @@ IndexInterop.threefold_riemannRoch_sheaf
 IndexInterop.threefold_riemannRoch_twistedTangent
 IndexInterop.topChernNumber_eq_eulerChar
 IndexInterop.topChernNumber_eq_sum_bettiNumber
+IndexInterop.topChernNumber_zero

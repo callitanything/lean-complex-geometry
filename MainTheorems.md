@@ -42,7 +42,7 @@ Algebraic dimension two would give a line bundle with positive self-intersection
 
 ## Euler numbers of compact complex surfaces
 
-Let $e(X)$ denote the topological Euler characteristic and $\chi(\mathcal F)$ the holomorphic Euler characteristic of a coherent sheaf. For a compact connected complex surface $X$, a [minimal model](ComplexGeometry/Surface/Classification/Table/EulerCharacteristic.lean) $X\to Y$ obtained by $r$ point contractions satisfies $e(X)=e(Y)+r$.
+Let $e(X)$ denote the [topological Euler characteristic](ComplexGeometry/Topology/Betti/Euler.lean) `topologicalEulerChar X` and $\chi(\mathcal F)$ the holomorphic Euler characteristic of a coherent sheaf. For a compact connected complex surface $X$, a [minimal model](ComplexGeometry/Surface/Classification/Table/EulerCharacteristic.lean) $X\to Y$ obtained by $r$ point contractions satisfies $e(X)=e(Y)+r$. The Lean statement of `MinimalModel.eulerChar_eq` uses `TauCeti.eulerChar` on the two spaces. Given their finite CW type instances, rewrite both sides with `← topologicalEulerChar_eq_eulerChar` to use the Betti number formula.
 
 - In [general type](ComplexGeometry/Surface/Fibration/Period/GeneralType.lean), $e(X)\gt r$, including when $X$ is nonminimal.
 - For a [relatively minimal elliptic fibration](ComplexGeometry/Surface/Classification/Table/EllipticEuler.lean) on $X$, $e(X)\ge 0$. It vanishes exactly when $\chi(\mathcal O_X)=0$, equivalently when every fiber has smooth support. Multiple fibers are allowed.
@@ -54,7 +54,7 @@ $$
 e(X)=\chi(\mathcal O_X)-\chi(\Omega_X^1)+\chi(K_X).
 $$
 
-The [cotangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/Coherence.lean) is coherent in every dimension. For K3 and Enriques surfaces the [core comparison](ComplexGeometry/Surface/Classification/Table/EnriquesNumbers.lean) relates the Euler characteristic to the second Betti number. The [optional package](#hirzebruchriemannroch-and-noethers-formula) computes both using Noether's formula.
+The [cotangent sheaf](ComplexGeometry/Sheaf/HolomorphicDeRham/Coherence.lean) is coherent in every dimension. For K3 and Enriques surfaces the [core comparison](ComplexGeometry/Surface/Classification/Table/BettiEuler.lean) relates the Euler characteristic to the second Betti number. The [optional package](#hirzebruchriemannroch-and-noethers-formula) computes both using Noether's formula.
 
 ## Compact complex surfaces of algebraic dimension one
 
@@ -445,15 +445,15 @@ $$
 \int_X c_n(T_X)=e(X)=\sum_{i=0}^{2n}(-1)^i b_i(X).
 $$
 
-The second equality is `topChernNumber_eq_sum_bettiNumber`. The proof identifies the [top Chern class](hrr/ComplexGeometryHRR/TopChernEuler.lean) of a complex vector bundle of constant rank on a compact Hausdorff space with the Euler class of its underlying oriented real bundle, in rational cohomology.
+Use `topologicalEulerChar_eq_sum_bettiNumber` for the second equality and `topChernNumber_eq_sum_bettiNumber` to go directly from the integral to the sum. The proof identifies the [top Chern class](hrr/ComplexGeometryHRR/TopChernEuler.lean) of a complex vector bundle of constant rank on a compact Hausdorff space with the Euler class of its underlying oriented real bundle, in rational cohomology.
 
-For a compact complex surface, [`noether_formula`](hrr/ComplexGeometryHRR/NoetherFormula.lean) gives
+For a compact Hausdorff complex surface, [`noether_formula`](hrr/ComplexGeometryHRR/NoetherFormula.lean) gives
 
 $$
 K_X^2+e(X)=12\chi(X,\mathcal O_X).
 $$
 
-Here $K_X^2$ is the self-intersection of the canonical bundle and $e(X)$ is the topological Euler characteristic. For connected surfaces the [applications](hrr/ComplexGeometryHRR/SurfaceTorsionRows.lean) give $(e,b_2)=(24,22)$ for K3 surfaces and $(12,10)$ for Enriques surfaces.
+Here $K_X^2$ is the self-intersection of the canonical bundle. In Lean, `noether_formula X d` uses the dimension proof `d : Module.finrank ℂ E = 2`. The [surface examples](hrr/README.md#noethers-formula-on-a-surface) show how to solve for `topologicalEulerChar X`. For connected surfaces the [applications](hrr/ComplexGeometryHRR/SurfaceTorsionRows.lean) give $(e,b_2)=(24,22)$ for K3 surfaces and $(12,10)$ for Enriques surfaces.
 
 ### Chern forms of a connection
 

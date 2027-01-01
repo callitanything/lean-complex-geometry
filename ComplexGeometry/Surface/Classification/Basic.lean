@@ -48,7 +48,9 @@ Betti number one. -/
 def IsClassVII : Prop :=
   IsCompactComplexSurface E Y ∧ kodairaDimension E Y = ⊥ ∧ firstBettiNumber Y = 1
 
-/-- The first Betti number formulation of the definition of an Enriques surface. -/
+/-- An Enriques surface is a compact connected Hausdorff complex surface with first Betti number
+zero and canonical line of order two. The surface structure includes the manifold and dimension
+assumptions. -/
 def IsEnriquesSurface : Prop :=
   IsCompactComplexSurface E Y ∧ firstBettiNumber Y = 0 ∧ canonicalOrder E Y = 2
 

@@ -3221,6 +3221,7 @@ public import ComplexGeometry.Topology.Plane.AxisSlitCover
 public import ComplexGeometry.Topology.Betti.Basic
 public import ComplexGeometry.Topology.Betti.BettiCharacter
 public import ComplexGeometry.Topology.Betti.BettiDuality
+public import ComplexGeometry.Topology.Betti.Euler
 public import ComplexGeometry.Topology.Betti.KernelRank
 public import ComplexGeometry.Topology.Betti.BettiTorsion
 public import ComplexGeometry.Topology.Cohomology.Evaluation.BoundaryEvaluation

@@ -2,12 +2,13 @@ module
 
 public import ComplexGeometry.Surface.Classification.Table.EulerMinimality
 public import ComplexGeometry.Surface.Classification.EnriquesKodaira
+public import ComplexGeometry.Topology.Betti.Euler
 
 /-!
 # Vanishing of the topological Euler characteristic in nonpositive Kodaira dimension
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open TauCeti Module
 open scoped ContDiff Manifold
@@ -20,30 +21,44 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
-/-- Only the three numerical conditions on the original surface are used. -/
+/-- On a compact connected Hausdorff complex surface, the three numerical conditions characterize
+exactly the displayed classes of surfaces. -/
 theorem zero_euler_iff (d : finrank ℂ E = 2) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X ≤ 0 ↔
+    (canonicalLine E X).rationalFirstChern = 0 ∧ topologicalEulerChar X = 0 ∧
+      kodairaDimension E X ≤ 0 ↔
     IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X ∨
-      (IsClassVII E X ∧ bettiNumber X 2 = 0) :=
-  zero_euler_iff_of_classes d MinimalModel.exists_hasClass
+      (IsClassVII E X ∧ bettiNumber X 2 = 0) := by
+  let : FiniteCWType X := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  rw [topologicalEulerChar_eq_eulerChar]
+  exact zero_euler_iff_of_classes d MinimalModel.exists_hasClass
 
+/-- On a compact connected Hausdorff complex surface, Euler characteristic zero and Kodaira
+dimension zero characterize the displayed torus, bi-elliptic, and Kodaira cases. -/
 theorem zero_euler_kodaira_zero_iff (d : finrank ℂ E = 2) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    eulerChar X = 0 ∧ kodairaDimension E X = 0 ↔
-      IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X :=
-  zero_euler_kodaira_zero_iff_of_classes d MinimalModel.exists_hasClass
+    topologicalEulerChar X = 0 ∧ kodairaDimension E X = 0 ↔
+      IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X := by
+  let : FiniteCWType X := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  rw [topologicalEulerChar_eq_eulerChar]
+  exact zero_euler_kodaira_zero_iff_of_classes d MinimalModel.exists_hasClass
 
+/-- On a compact connected Hausdorff complex surface, the displayed vanishing conditions and
+Kodaira dimension `⊥` characterize class VII with second Betti number zero. -/
 theorem zero_euler_kodaira_bot_iff (d : finrank ℂ E = 2) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X = ⊥ ↔
-      IsClassVII E X ∧ bettiNumber X 2 = 0 :=
-  zero_euler_kodaira_bot_iff_of_classes d MinimalModel.exists_hasClass
+    (canonicalLine E X).rationalFirstChern = 0 ∧ topologicalEulerChar X = 0 ∧
+      kodairaDimension E X = ⊥ ↔ IsClassVII E X ∧ bettiNumber X 2 = 0 := by
+  let : FiniteCWType X := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  rw [topologicalEulerChar_eq_eulerChar]
+  exact zero_euler_kodaira_bot_iff_of_classes d MinimalModel.exists_hasClass
 
+omit [FiniteDimensional ℂ E] in
+/-- On a compact connected Hausdorff complex surface of Kodaira dimension zero, Euler characteristic
+zero is equivalent to minimality and nonzero first Betti number. -/
 theorem eulerChar_zero_iff_of_kodaira_zero (d : finrank ℂ E = 2)
     (hk : kodairaDimension E X = 0) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    eulerChar X = 0 ↔ IsMinimalSurface E X ∧ firstBettiNumber X ≠ 0 := by
+    topologicalEulerChar X = 0 ↔ IsMinimalSurface E X ∧ firstBettiNumber X ≠ 0 := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_pos (by rw [d]; decide)
+  let : FiniteCWType X := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+  rw [topologicalEulerChar_eq_eulerChar]
   obtain ⟨M⟩ := nonempty_minimalModel (X := X) d
   obtain ⟨_,hc⟩ := M.exists_hasClass
   exact M.eulerChar_zero_iff_of_kodaira_zero_of_hasClass hc hk

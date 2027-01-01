@@ -20,7 +20,8 @@ namespace ComplexGeometry
 variable (E M : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
-/-- The positive order of the canonical bundle, or zero for infinite order. -/
+/-- The least positive degree of a trivial tensor power of the canonical line, or zero if no such
+degree exists. The manifold is modeled on a complex normed space. -/
 def canonicalOrder : ℕ :=
   sInf {d : ℕ | 0 < d ∧ (d : ℤ) ∈ trivialDegrees E M}
 

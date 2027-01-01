@@ -2917,6 +2917,9 @@ run_cmd do
 #print axioms ComplexGeometry.HasPuncturedCover.firstBettiNumber_eq
 #print axioms ComplexGeometry.HasPuncturedCover.firstHomology
 #print axioms ComplexGeometry.bettiNumber
+#print axioms ComplexGeometry.topologicalEulerChar
+#print axioms ComplexGeometry.topologicalEulerChar_eq_eulerChar
+#print axioms ComplexGeometry.topologicalEulerChar_eq_sum_bettiNumber
 #print axioms ComplexGeometry.bettiNumber_eq_rank_rat_tensor
 #print axioms ComplexGeometry.bettiNumber_toNat
 #print axioms ComplexGeometry.bettiNumber_eq_of_equiv

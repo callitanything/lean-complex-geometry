@@ -10439,27 +10439,23 @@ example (M : MinimalModel E X) (h : M.HasClass .classVII) :
   M.canonicalSquare_le_neg_steps_of_classVII h
 
 example (d : finrank ℂ E = 2) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X ≤ 0 ↔
+    (canonicalLine E X).rationalFirstChern = 0 ∧ topologicalEulerChar X = 0 ∧ kodairaDimension E X ≤ 0 ↔
     IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X ∨
       (IsClassVII E X ∧ bettiNumber X 2 = 0) :=
   zero_euler_iff d
 
 example (d : finrank ℂ E = 2) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    eulerChar X = 0 ∧ kodairaDimension E X = 0 ↔
+    topologicalEulerChar X = 0 ∧ kodairaDimension E X = 0 ↔
     IsComplexTorus E X ∨ IsBiellipticSurface E X ∨ IsKodairaSurface E X :=
   zero_euler_kodaira_zero_iff d
 
 example (d : finrank ℂ E = 2) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    (canonicalLine E X).rationalFirstChern = 0 ∧ eulerChar X = 0 ∧ kodairaDimension E X = ⊥ ↔
+    (canonicalLine E X).rationalFirstChern = 0 ∧ topologicalEulerChar X = 0 ∧ kodairaDimension E X = ⊥ ↔
     IsClassVII E X ∧ bettiNumber X 2 = 0 :=
   zero_euler_kodaira_bot_iff d
 
 example (d : finrank ℂ E = 2) (hk : kodairaDimension E X = 0) :
-    letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
-    eulerChar X = 0 ↔ IsMinimalSurface E X ∧ firstBettiNumber X ≠ 0 :=
+    topologicalEulerChar X = 0 ↔ IsMinimalSurface E X ∧ firstBettiNumber X ≠ 0 :=
   eulerChar_zero_iff_of_kodaira_zero d hk
 end
 
@@ -10661,7 +10657,11 @@ example (h : IsEnriquesSurface E X) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) (component a)
     eulerChar (component a) = 24 ↔ bettiNumber X 2 = 10 :=
-  (a.eulerChar_component_eq_twentyFour_iff h).trans h.eulerChar_eq_twelve_iff
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    have he := h.eulerChar_eq_twelve_iff
+    rw [topologicalEulerChar_eq_eulerChar] at he
+    exact (a.eulerChar_component_eq_twentyFour_iff h).trans he
 
 example (h : IsEnriquesSurface E X)
     (hrows : ∀ M : MinimalModel E (component a), ∃ c, M.HasClass c) :
@@ -10673,7 +10673,9 @@ example (h : IsEnriquesSurface E X)
 example (h : IsK3Surface E X) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     eulerChar X = 24 ↔ bettiNumber X 2 = 22 :=
-  h.eulerChar_eq_twentyFour_iff
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    simpa only [topologicalEulerChar_eq_eulerChar] using h.eulerChar_eq_twentyFour_iff
 
 end
 
@@ -12007,7 +12009,9 @@ example (d : finrank ℂ E = 2) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     TauCeti.eulerChar X = structureEulerChar E X - moduleEulerChar (cotangent E X) +
       (canonicalLine E X).holomorphicEulerChar :=
-  HolomorphicDeRham.eulerChar_eq X d
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    simpa only [topologicalEulerChar_eq_eulerChar] using HolomorphicDeRham.eulerChar_eq X d
 
 -- In dimension zero the Euler characteristic of the structure sheaf is the number of points.
 example {F Y : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
@@ -12075,7 +12079,9 @@ example : FiniteDimensional ℂ (holomorphicOneForms E X) :=
 example (d : finrank ℂ E = 2) (h : (canonicalLine E X).IsTrivial) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     TauCeti.eulerChar X = 2 * structureEulerChar E X - moduleEulerChar (cotangent E X) :=
-  HolomorphicDeRham.eulerChar_eq_of_isTrivial d h
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    simpa only [topologicalEulerChar_eq_eulerChar] using HolomorphicDeRham.eulerChar_eq_of_isTrivial d h
 
 end
 
@@ -12098,7 +12104,10 @@ example : (canonicalLine E X).holomorphicEulerChar =
 example (d : finrank ℂ E = 2) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     TauCeti.eulerChar X = 2 * structureEulerChar E X - moduleEulerChar (cotangent E X) :=
-  HolomorphicDeRham.eulerChar_eq_two_structure d
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    simpa only [topologicalEulerChar_eq_eulerChar] using
+      HolomorphicDeRham.eulerChar_eq_two_structure (X := X) d
 end
 
 section
@@ -13729,12 +13738,16 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 example (h : IsK3Surface E X) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     eulerChar X = 24 ↔ bettiNumber X 2 = 22 :=
-  h.eulerChar_eq_twentyFour_iff
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    simpa only [topologicalEulerChar_eq_eulerChar] using h.eulerChar_eq_twentyFour_iff
 
 example (h : IsEnriquesSurface E X) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
     eulerChar X = 12 ↔ bettiNumber X 2 = 10 :=
-  h.eulerChar_eq_twelve_iff
+  by
+    let := FiniteCWType.of_isManifold (I := 𝓘(ℝ,E)) X
+    simpa only [topologicalEulerChar_eq_eulerChar] using h.eulerChar_eq_twelve_iff
 
 example {ι : Type*} (A : LineCocycle E X ι) (m : ℤ) :
     finrank ℂ ((A.power m).homLine A).sections = finrank ℂ (A.power (1 - m)).sections :=
@@ -16276,5 +16289,50 @@ example : firstBettiNumber B = ((2 * curveGenus B : ℕ) : ℕ∞) :=
   firstBettiNumber_eq_two_mul_curveGenus B
 
 end CurveBettiWithoutConnectedness
+
+section EulerSurfaceWithoutFiniteDimensionalInstance
+
+open Module
+open scoped Manifold ContDiff
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+
+-- The surface predicates contain the dimension condition used in the proofs.
+example (h : IsK3Surface E X) : topologicalEulerChar X = 24 ↔ bettiNumber X 2 = 22 :=
+  h.eulerChar_eq_twentyFour_iff
+
+example (h : IsEnriquesSurface E X) : topologicalEulerChar X = 12 ↔ bettiNumber X 2 = 10 :=
+  h.eulerChar_eq_twelve_iff
+
+example [CompactSpace X] [T2Space X] [ConnectedSpace X] (d : finrank ℂ E = 2)
+    (hk : kodairaDimension E X = 0) :
+    topologicalEulerChar X = 0 ↔ IsMinimalSurface E X ∧ firstBettiNumber X ≠ 0 :=
+  eulerChar_zero_iff_of_kodaira_zero d hk
+
+end EulerSurfaceWithoutFiniteDimensionalInstance
+
+section ChartedEulerExamples
+
+open Module
+universe u v
+variable {E : Type u} {X : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace X] [T2Space X] [ChartedSpace E X]
+
+-- Hausdorff charts suffice, without compactness or a smooth manifold structure.
+example : topologicalEulerChar X = ∑ i ∈ Finset.range (finrank ℝ E + 1),
+    (-1 : ℤ) ^ i * (bettiNumber X i).toNat :=
+  topologicalEulerChar_eq_sum_bettiNumber X
+
+end ChartedEulerExamples
+
+section TopologicalEulerExamples
+
+-- Existing finite CW calculations can use the new characteristic by rewriting.
+example (X : Type) [TopologicalSpace X] [FiniteCWType X] :
+    topologicalEulerChar X = TauCeti.eulerChar X := by
+  rw [topologicalEulerChar_eq_eulerChar]
+
+end TopologicalEulerExamples
 
 end ComplexGeometry.Tests
