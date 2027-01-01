@@ -19,7 +19,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
 ```
 
-For a smaller import, use the module corresponding to the example you need. For the index on the sphere, import the index, genus, Euler characteristic, and local frame modules. For a Mathlib vector bundle, import the sections module and add the finiteness module for the example in arbitrary degree. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In the examples on Mathlib vector bundles, bundle-valued classes, the index, Mathlib line bundles, and subsequent surfaces, `open scoped Manifold ContDiff` suffices.
+For a smaller import, use the module corresponding to the example you need. For the index on the sphere, import the index, genus, Euler characteristic, and local frame modules. For a Mathlib vector bundle, import the sections module and add the finiteness and bundle-valued Dolbeault modules for the cohomology examples. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In the examples on Mathlib vector bundles, bundle-valued classes, the index, Mathlib line bundles, and subsequent surfaces, `open scoped Manifold ContDiff` suffices.
 
 | Topic | Module |
 |---|---|
@@ -40,6 +40,8 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Euler characteristic of a curve | [ComplexGeometry.Curve.Degree.CurveEulerChar](ComplexGeometry/Curve/Degree/CurveEulerChar.lean) |
 | Local frames of a line bundle | [ComplexGeometry.LineBundle.Sheaf.LocalFrames](ComplexGeometry/LineBundle/Sheaf/LocalFrames.lean) |
 | A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
+| Comparing the section sheaves and cohomology of a line bundle | [ComplexGeometry.LineBundle.Section.BundleComparison](ComplexGeometry/LineBundle/Section/BundleComparison.lean) |
+| Recovering the total space of a line bundle | [ComplexGeometry.LineBundle.Section.TotalSpaceComparison](ComplexGeometry/LineBundle/Section/TotalSpaceComparison.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
 | Recognizing an elliptic fibration | [ComplexGeometry.Surface.Elliptic.RegularFiber](ComplexGeometry/Surface/Elliptic/RegularFiber.lean) |
 | Kodaira fiber types | [ComplexGeometry.Surface.Elliptic.FiberClassification](ComplexGeometry/Surface/Elliptic/FiberClassification.lean) |
@@ -253,10 +255,22 @@ example : HolomorphicModule.HasLocalFrames (BundleSections.moduleSheaf E F V) (M
 
 example (q : ℕ) : FiniteDimensional ℂ (moduleCohomology (BundleSections.moduleSheaf E F V) q) :=
   ANNSComparison.finiteDimensional_cohomology E X _ (BundleSections.hasLocalFrames E F V) q
+
+example (q : ℕ) :
+    bundleDolbeaultCohomology E X (BundleSections.moduleSheaf E F V)
+      (BundleSections.hasLocalFrames E F V) 0 q ≃ₗ[ℂ]
+      moduleCohomology (BundleSections.moduleSheaf E F V) q :=
+  bundleDolbeaultZeroEquiv E X _ (BundleSections.hasLocalFrames E F V) q
+
+example :
+    bundleDolbeaultCohomology E X (BundleSections.moduleSheaf E F V)
+      (BundleSections.hasLocalFrames E F V) 0 0 ≃ₗ[ℂ] ContMDiffSection 𝓘(ℂ, E) F ∞ V :=
+  (bundleDolbeaultZeroEquiv E X _ (BundleSections.hasLocalFrames E F V) 0).trans
+    (BundleSections.cohomologyZero E F V)
 end
 ```
 
-Only the finiteness example uses compactness and the Hausdorff assumption. For $H^0$ alone, `BundleSections.finiteDimensional_cohomologyZero E F V` drops the finite-dimensionality assumption on the base model. For restriction and multiplication by a holomorphic function, use `BundleSections.onOpenEquiv_restrict` and `BundleSections.onOpenEquiv_smul`. For a bundle modeled on the complex line, [`LineCocycle.ofBundle`](#from-a-mathlib-line-bundle-to-its-cohomology) also gives access to the results stated for line bundles.
+The finiteness theorem and the Dolbeault comparisons use compactness and the Hausdorff assumption. The forms here have values in the bundle recovered from the local frames. In degree zero the composite lets you evaluate the resulting section of your original bundle. For $H^0$ alone, `BundleSections.finiteDimensional_cohomologyZero E F V` drops the finite-dimensionality assumption on the base model. For restriction and multiplication by a holomorphic function, use `BundleSections.onOpenEquiv_restrict` and `BundleSections.onOpenEquiv_smul`. For a bundle modeled on the complex line, [`LineCocycle.ofBundle`](#from-a-mathlib-line-bundle-to-its-cohomology) also gives access to the results stated for line bundles.
 
 For example, the tangent bundle uses the manifold model `E` as its fiber model. For $q=0$ this comparison returns an actual holomorphic vector field, which you can evaluate at a point.
 
@@ -362,16 +376,47 @@ example : dolbeaultOperatorIndex ℂ RiemannSphere
 
 ## From a Mathlib line bundle to its cohomology
 
-For a holomorphic bundle `V` with model fiber `ℂ`, `LineCocycle.ofBundle E V` uses the preferred trivializations. Its type is `LineCocycle E X X`, with the last `X` indexing the open cover. For a cocycle `L`, `L.cohomology q` abbreviates `moduleCohomology L.moduleSheaf q`. The equivalence `L.cohomologyZero` identifies degree zero with global sections.
+For a holomorphic bundle `V` with model fiber `ℂ`, set `L := LineCocycle.ofBundle E V`. The last `X` in `LineCocycle E X X` indexes its cover. The isomorphism `LineCocycle.ofBundleModuleIso E V` sends a section over an open set to its scalar coefficients in the chosen local trivializations. For any $q$, `LineCocycle.ofBundleCohomologyEquiv E V q` transports a class from the section sheaf to `L.cohomology q`. In degree zero, evaluating the transported class gives the coefficient of the original section.
 
 ```lean
-open Bundle in
-example (V : X → Type) [TopologicalSpace (TotalSpace ℂ V)]
-    [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
-    [FiberBundle ℂ V] [VectorBundle ℂ ℂ V] [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℂ, E)]
-    (q : ℕ) : FiniteDimensional ℂ ((LineCocycle.ofBundle E V).cohomology q) :=
+section
+open Bundle
+variable (V : X → Type) [TopologicalSpace (TotalSpace ℂ V)]
+  [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [FiberBundle ℂ V] [VectorBundle ℂ ℂ V] [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℂ, E)]
+
+example (q : ℕ) :
+    moduleCohomology (BundleSections.moduleSheaf E ℂ V) q ≃ₗ[ℂ] (LineCocycle.ofBundle E V).cohomology q :=
+  LineCocycle.ofBundleCohomologyEquiv E V q
+
+example (c : moduleCohomology (BundleSections.moduleSheaf E ℂ V) 0) (x : X) :
+    ((LineCocycle.ofBundle E V).cohomologyZero (LineCocycle.ofBundleCohomologyEquiv E V 0 c)).val x =
+      LineCocycle.bundleCoord V x (BundleSections.cohomologyZero E ℂ V c x) := by
+  rw [LineCocycle.ofBundleCohomologyEquiv_zero_apply]
+
+example (s : ContMDiffSection 𝓘(ℂ, E) ℂ ∞ V) (x : X) :
+    (LineCocycle.ofBundleSectionsEquiv E V s).val x = LineCocycle.bundleCoord V x (s x) :=
+  LineCocycle.ofBundleSectionsEquiv_apply E V s x
+
+example (s : ContMDiffSection 𝓘(ℂ, E) ℂ ∞ V) (x : X) :
+    LineCocycle.ofBundleTotalDiffeomorph E V (TotalSpace.mk' ℂ x (s x)) =
+      TotalSpace.mk' ℂ x
+        (((LineCocycle.ofBundle E V).sectionsEquiv (LineCocycle.ofBundleSectionsEquiv E V s)) x) :=
+  LineCocycle.ofBundleTotalDiffeomorph_section E V s x
+
+example (q : ℕ) : FiniteDimensional ℂ ((LineCocycle.ofBundle E V).cohomology q) :=
   (LineCocycle.ofBundle E V).finiteDimensional_cohomology q
+
+example {ι : Type*} (L : LineCocycle E X ι) (q : ℕ) :
+    moduleCohomology (BundleSections.moduleSheaf E ℂ L.bundleCore.Fiber) q ≃ₗ[ℂ]
+      L.cohomology q :=
+  L.cocycleCohomologyEquiv q
+end
 ```
+
+The same coefficients give a biholomorphic map of total spaces over the identity of `X`. The fourth example shows that it carries the graph of a section to the graph of the corresponding section of the glued bundle.
+
+If you start with a cocycle `L`, the last example compares the cohomology of its glued bundle with that of `L`. Use `L.sectionsEquiv` to turn a global section of `L` into a Mathlib section of this bundle. To go back from any of the linear equivalences above, use `.symm`. The comparisons require neither compactness nor the Hausdorff assumption. The finiteness theorem uses both.
 
 ## Recognize an elliptic fibration
 

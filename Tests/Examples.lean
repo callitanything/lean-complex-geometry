@@ -10310,4 +10310,65 @@ example : ∃ u : moduleCohomology (BundleSections.moduleSheaf ℂ ℂ (Bundle.T
 
 end BundleSectionsExamples
 
+section LineBundleSectionComparison
+
+open Bundle TopologicalSpace CategoryTheory Opposite
+open scoped Bundle
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M]
+  (V : M → Type) [TopologicalSpace (TotalSpace ℂ V)] [∀ x, TopologicalSpace (V x)]
+  [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)] [FiberBundle ℂ V] [VectorBundle ℂ ℂ V]
+  [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℂ,E)]
+
+example (s : ContMDiffSection 𝓘(ℂ,E) ℂ ∞ V) (x : M) :
+    ((LineCocycle.ofBundle E V).sectionsEquiv (LineCocycle.ofBundleSectionsEquiv E V s)) x =
+      LineCocycle.bundleCoord V x (s x) := by
+  rw [LineCocycle.sectionsEquiv_apply, LineCocycle.ofBundleSectionsEquiv_apply]
+
+example (s : ContMDiffSection 𝓘(ℂ,E) ℂ ∞ V) (x : M) :
+    ((LineCocycle.ofBundle E V).cohomologyZero
+      (LineCocycle.ofBundleCohomologyEquiv E V 0
+        ((BundleSections.cohomologyZero E ℂ V).symm s))).val x =
+      LineCocycle.bundleCoord V x (s x) := by
+  rw [LineCocycle.ofBundleCohomologyEquiv_zero_apply, LinearEquiv.apply_symm_apply]
+
+example {ι : Type*} (L : LineCocycle E M ι) (U : Opens M)
+    (s : L.sectionsOn U) (x : U) :
+    ((L.cocycleSectionsOnEquiv U).symm s).val x = s.val x :=
+  L.cocycleSectionsOnEquiv_symm_apply U s x
+
+example {ι : Type*} (L : LineCocycle E M ι) (q : ℕ)
+    (x : moduleCohomology (BundleSections.moduleSheaf E ℂ L.bundleCore.Fiber) q) :
+    L.cocycleCohomologyEquiv q x = moduleCohomologyMap q L.cocycleModuleIso.hom x := by rfl
+
+end LineBundleSectionComparison
+
+section LineBundleTotalSpaceComparison
+
+open Bundle
+open scoped Bundle
+
+universe uTotal vTotal wTotal
+
+variable {E : Type uTotal} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {M : Type vTotal} [TopologicalSpace M] [ChartedSpace E M]
+  (V : M → Type wTotal) [TopologicalSpace (TotalSpace ℂ V)] [∀ x, TopologicalSpace (V x)]
+  [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)] [FiberBundle ℂ V] [VectorBundle ℂ ℂ V]
+  [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℂ,E)]
+
+example (s : ContMDiffSection 𝓘(ℂ,E) ℂ ∞ V) (x : M) :
+    (LineCocycle.ofBundleTotalDiffeomorph E V).symm
+      (TotalSpace.mk' ℂ x ((LineCocycle.ofBundle E V).sectionsEquiv
+        (LineCocycle.ofBundleSectionsEquiv E V s) x)) = TotalSpace.mk' ℂ x (s x) := by
+  rw [← LineCocycle.ofBundleTotalDiffeomorph_section]
+  exact (LineCocycle.ofBundleTotalDiffeomorph E V).symm_apply_apply _
+
+example (x : M) (w : (LineCocycle.ofBundle E V).bundleCore.Fiber x) :
+    (LineCocycle.ofBundleTotalDiffeomorph E V).symm (TotalSpace.mk' ℂ x w) =
+      TotalSpace.mk' ℂ x ((LineCocycle.bundleCoord V x).symm w) :=
+  LineCocycle.ofBundleTotalDiffeomorph_symm_apply E V x w
+
+end LineBundleTotalSpaceComparison
+
 end ComplexGeometry.Tests
