@@ -1,5 +1,7 @@
 module
 
+import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
+
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.SheafIso
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormHarmonic
 public import ComplexGeometry.Sheaf.Comparison.ANNS.TensorBaseChange
@@ -14,7 +16,7 @@ recovered from these frames compute the cohomology in degree `q` of `Ωᵖ ⊗ N
 No isomorphism of coefficients is assumed.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open scoped ContDiff Manifold TensorProduct
 open ANNS.ChapterIII.ComplexGeometry ANNS.ChapterII.Ringed ANNS.ChapterII.Ringed.RankDescent
@@ -33,7 +35,7 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M))
 variable {r : ℕ} (hf : HasLocalFrames N r)
 
 /-- The coefficients of forms with values in the bundle of `N`. -/
-def bundleFormCoefficients :
+@[expose] def bundleFormCoefficients :
     FormCoefficients E M e (framedBundle E M e N hf) (coefficientSheaf p N) p :=
   (baseChangeTensorIso E M e (moduleSheaf E M p) N).symm ≪≫
     (Modules.tensor (X := InternalHom.space (coordinateAtlas E M e).functions)
@@ -74,16 +76,18 @@ variable [T2Space M] [CompactSpace M] (q : ℕ)
 
 /-- Classes of forms of type `(p,q)` with values in the bundle of `N` are the
 cohomology in degree `q` of `Ωᵖ ⊗ N`. -/
-def bundleDolbeaultEquiv : Dolbeault.Dol (framedBundle E M e N hf).data p q ≃ₗ[ℂ]
+@[expose] def bundleDolbeaultEquiv : Dolbeault.Dol (framedBundle E M e N hf).data p q ≃ₗ[ℂ]
     moduleCohomology (coefficientSheaf p N) q :=
   formDolbeaultEquiv E M e (bundleFormCoefficients E M e p N hf) q
 
 variable {N} in
 include hf in
+/-- Cohomology of holomorphic forms with values in a locally framed module is
+finite-dimensional on a compact Hausdorff manifold. The model and manifold lie
+in `Type` for the sheaf of holomorphic forms. -/
 theorem finiteDimensional_coefficientSheaf_cohomology :
     FiniteDimensional ℂ (moduleCohomology (coefficientSheaf p N) q) := by
-  let c : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) :=
-    ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℂ).symm
+  let c := modelCoordinates E
   exact (bundleFormCoefficients E M c p N hf).finiteDimensional_cohomology E M c q
 
 variable {N p q} in
@@ -92,17 +96,7 @@ include hf in
 theorem subsingleton_coefficientSheaf_cohomology
     (h : Module.finrank ℂ E < p ∨ Module.finrank ℂ E < q) :
     Subsingleton (moduleCohomology (coefficientSheaf p N) q) := by
-  let c : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) :=
-    ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℂ).symm
+  let c := modelCoordinates E
   exact (bundleFormCoefficients E M c p N hf).subsingleton_cohomology E M c h
-
-/-- Every class has a unique harmonic representative for metrics on the
-manifold and on the bundle. -/
-theorem existsUnique_bundleHarmonic (g : Fundamental.Metric (pure E M e))
-    (h : (framedBundle E M e N hf).data.Metric)
-    (u : moduleCohomology (coefficientSheaf p N) q) :
-    ∃! v : Hodge.harmonic g h p q,
-      bundleDolbeaultEquiv E M e p N hf q (Hodge.harmonicToClass g h p q v) = u :=
-  existsUnique_formHarmonic E M e g h (bundleFormCoefficients E M e p N hf) q u
 
 end ComplexGeometry.ANNSComparison

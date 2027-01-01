@@ -19,7 +19,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
 ```
 
-For a smaller import, use the module corresponding to the example you need. For the index on the sphere, import the index, genus, Euler characteristic, and local frame modules. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In the index, Mathlib line bundle, and subsequent surface examples, `open scoped Manifold ContDiff` suffices.
+For a smaller import, use the module corresponding to the example you need. For the index on the sphere, import the index, genus, Euler characteristic, and local frame modules. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In the examples on bundle-valued classes, the index, Mathlib line bundles, and subsequent surfaces, `open scoped Manifold ContDiff` suffices.
 
 | Topic | Module |
 |---|---|
@@ -29,8 +29,11 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Integral classes of type $(1,1)$ | [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) |
 | Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
 | Hodge index theorem | [ComplexGeometry.Surface.Intersection.HodgeIndex.Index](ComplexGeometry/Surface/Intersection/HodgeIndex/Index.lean) |
-| Forms with bundle coefficients | [ComplexGeometry.Manifold.Hermitian.Bundle](ComplexGeometry/Manifold/Hermitian/Bundle.lean) |
-| Dolbeault operator index | [ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Index](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) |
+| Bundle-valued forms, classes, and the comparison at $p=0$ | [ComplexGeometry.Sheaf.Dolbeault.Bundle](ComplexGeometry/Sheaf/Dolbeault/Bundle.lean) |
+| Bundle-valued classes in any bidegree | [ComplexGeometry.Sheaf.Dolbeault.BundleComparison](ComplexGeometry/Sheaf/Dolbeault/BundleComparison.lean) |
+| Harmonic representatives for bundles | [ComplexGeometry.Manifold.Hermitian.BundleHarmonic](ComplexGeometry/Manifold/Hermitian/BundleHarmonic.lean) |
+| Orthogonal decomposition for bundles | [ComplexGeometry.Manifold.Hermitian.Bundle](ComplexGeometry/Manifold/Hermitian/Bundle.lean) |
+| Dolbeault operator index and its finite sum | [ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Index](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) and [ComplexGeometry.Sheaf.Dolbeault.Bundle](ComplexGeometry/Sheaf/Dolbeault/Bundle.lean) |
 | Genus of the sphere | [ComplexGeometry.Curve.Topology.CurveBetti](ComplexGeometry/Curve/Topology/CurveBetti.lean) |
 | Euler characteristic of a curve | [ComplexGeometry.Curve.Degree.CurveEulerChar](ComplexGeometry/Curve/Degree/CurveEulerChar.lean) |
 | Local frames of a line bundle | [ComplexGeometry.LineBundle.Sheaf.LocalFrames](ComplexGeometry/LineBundle/Sheaf/LocalFrames.lean) |
@@ -221,17 +224,55 @@ example [ConnectedSpace X] (hE : Module.finrank ℂ E = 2)
   (hodge_index hE hK).1
 ```
 
-## Forms with bundle coefficients
+## Take the class of a bundle-valued form
 
-Given local frames `hf` of a locally free sheaf, `framedBundle` constructs its bundle. Supply a Hermitian metric `g` on the manifold and a metric `h` on this bundle. The harmonic subspace depends on the metrics. Use the Borel measurable space on `X` and select `.finiteDimensional` from the decomposition to prove finiteness.
+Let `hf` certify that the sheaf `N` has local frames of rank `r`. Write `bundleForms E X N hf p q` for the smooth $(p,q)$-forms with values in the associated bundle. The kernel of $\bar\partial$ in this space is `bundleDolbeaultCycles E X N hf p q`. The quotient by exact forms and the class map need no metric or compactness assumption.
+
+On a compact Hausdorff complex manifold, the class of a closed $(0,q)$-form gives a class in $H^q(X,N)$.
 
 ```lean
-open ComplexGeometry.ANNSComparison ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation in
-example [MeasurableSpace X] [BorelSpace X] {r : ℕ}
-    {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)} (hf : HasFrames E X N r)
-    (g : HermitianMetric E X)
-    (h : (framedBundle E X (modelCoordinates E) N hf).data.Metric) (p q : ℕ) :
-    FiniteDimensional ℂ (Hodge.harmonic g.toFundamental h p q) :=
+example {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
+    {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r) (q : ℕ)
+    (v : bundleDolbeaultCycles E X N hf 0 q) : moduleCohomology N q :=
+  bundleDolbeaultZeroEquiv E X N hf q (bundleDolbeaultClass E X N hf 0 q v)
+```
+
+For general $p$, `bundleDolbeaultSheafEquiv` takes values in $H^q(X,\Omega_X^p\otimes N)$. To choose any closed representative of such a class, apply the inverse and use surjectivity of the class map.
+
+```lean
+example {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
+    {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r) (p q : ℕ)
+    (u : moduleCohomology (HolomorphicForm.coefficientSheaf p N) q) :
+    ∃ v : bundleDolbeaultCycles E X N hf p q,
+      bundleDolbeaultClass E X N hf p q v = (bundleDolbeaultSheafEquiv E X N hf p q).symm u :=
+  bundleDolbeaultClass_surjective E X N hf p q _
+```
+
+At $p=0$, `bundleDolbeaultSheafEquiv_zero` relates these two descriptions via $\Omega_X^0\otimes N\simeq N$.
+
+## Forms with bundle coefficients
+
+To recover the harmonic representative, choose Hermitian metrics `g` on the manifold and `h` on the bundle. On the compact Hausdorff manifold in the setup, `Classical.choice (BundleMetric.nonempty E X N hf)` supplies a bundle metric if none has been specified. No Kähler hypothesis is needed. For a class in the Dolbeault quotient, use `(g.bundleHarmonicDolbeaultEquiv hf h p q).symm`. For a sheaf cohomology class `u`, use the inverse of `g.bundleHarmonicEquiv hf h p q`. The next proof checks that the resulting form represents `u`.
+
+```lean
+example {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
+    {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r) (p q : ℕ)
+    (g : HermitianMetric E X) (h : BundleMetric E X N hf)
+    (u : moduleCohomology (HolomorphicForm.coefficientSheaf p N) q) :
+    bundleDolbeaultSheafEquiv E X N hf p q
+      (bundleDolbeaultClass E X N hf p q
+        (g.bundleHarmonicCycle hf h p q ((g.bundleHarmonicEquiv hf h p q).symm u))) = u := by
+  rw [← g.bundleHarmonicEquiv_apply, LinearEquiv.apply_symm_apply]
+```
+
+For the [orthogonal decomposition](MainTheorems.md#hermitian-metrics-and-the-decomposition-of-forms), give $X$ its Borel measurable space. Supply a Hermitian metric `g` on the manifold and a metric `h` on the bundle. The harmonic subspace depends on both metrics. The following proof selects the finiteness statement.
+
+```lean
+example [MeasurableSpace X] [BorelSpace X]
+    {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
+    {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r)
+    (g : HermitianMetric E X) (h : BundleMetric E X N hf) (p q : ℕ) :
+    FiniteDimensional ℂ (g.bundleHarmonicForms hf h p q) :=
   (g.bundle_decomposition hf h p q).finiteDimensional
 ```
 
@@ -239,13 +280,25 @@ Use `.isCompl` to split a form into a harmonic part and a sum of exact and coexa
 
 ## Compute the Dolbeault index
 
-For a locally free sheaf `N`, give a proof `hf` that it has local frames of rank `r`. The [Dolbeault index](MainTheorems.md#harmonic-representatives-and-the-dolbeault-index) is the index of $\bar\partial+\bar\partial^*$ from even to odd forms with values in the corresponding bundle. Rewrite it as the Euler characteristic to compute it from sheaf cohomology.
+For a locally free sheaf `N`, give a proof `hf` that it has local frames of rank `r`. The [Dolbeault index](MainTheorems.md#harmonic-representatives-and-the-dolbeault-index) is the index of $\bar\partial+\bar\partial^*$ from even to odd forms with values in the corresponding bundle. Rewrite it as the Euler characteristic to compute it from sheaf cohomology. To express it as a finite sum of Dolbeault dimensions, use vanishing above the dimension of the manifold and the comparison in holomorphic degree zero.
 
 ```lean
 example {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
     {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r) :
     dolbeaultOperatorIndex E X N hf = moduleEulerChar N :=
   dolbeaultOperatorIndex_eq_eulerChar E X N hf
+
+example {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
+    {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r) :
+    dolbeaultOperatorIndex E X N hf =
+      ∑ q ∈ Finset.range (Module.finrank ℂ E + 1),
+        (-1 : ℤ) ^ q * Module.finrank ℂ (bundleDolbeaultCohomology E X N hf 0 q) := by
+  rw [dolbeaultOperatorIndex_eq_eulerChar,
+    moduleEulerChar_eq_sum (n := Module.finrank ℂ E + 1)
+      (fun _ hq ↦ ANNSComparison.subsingleton_cohomology E X N hf hq)]
+  apply Finset.sum_congr rfl
+  intro q _
+  rw [(bundleDolbeaultZeroEquiv E X N hf q).finrank_eq]
 ```
 
 For the trivial line on the Riemann sphere the index is one. Use the Euler characteristic of the structure sheaf and the fact that the sphere has genus zero.

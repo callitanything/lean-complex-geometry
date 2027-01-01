@@ -26,8 +26,9 @@ variable {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r)
 theorem moduleEulerChar_eq_dolbeault :
     moduleEulerChar N = ∑ q ∈ Finset.range (n + 1), (-1 : ℤ) ^ q *
       finrank ℂ (Dolbeault.Dol (framedBundle E M e N hf).data 0 q) := by
+  have hd : Module.finrank ℂ E = n := e.toLinearEquiv.finrank_eq.trans (Module.finrank_fin_fun ℂ)
   rw [moduleEulerChar_eq_sum (n := n + 1) (fun q hq ↦
-    subsingleton_cohomology E M e N hf (by omega))]
+    subsingleton_cohomology E M N hf (by omega))]
   apply Finset.sum_congr rfl
   intro q _
   rw [(dolbeaultEquiv E M e N hf q).finrank_eq]

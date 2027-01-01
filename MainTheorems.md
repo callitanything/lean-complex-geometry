@@ -312,15 +312,15 @@ For a holomorphic line bundle $L$, [`canonicalIso`](ComplexGeometry/Sheaf/Compar
 
 ### Harmonic representatives and the Dolbeault index
 
-Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$. Let $\mathcal F$ be an $\mathcal O_X$-module with [local frames of fixed finite rank](ComplexGeometry/Sheaf/Module/Rank/LocalFrames.lean), and let $E$ be the holomorphic vector bundle [constructed from these frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean). Using the coordinates on the model space chosen above, [`ANNSComparison.dolbeaultEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Dolbeault.lean) gives a complex-linear isomorphism
+Let $X$ be a compact Hausdorff complex manifold of complex dimension $n$. Let $\mathcal F$ be an $\mathcal O_X$-module with [local frames of fixed finite rank](ComplexGeometry/Sheaf/Module/Rank/LocalFrames.lean), and let $E$ be the holomorphic vector bundle [constructed from these frames](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Presentation.lean). The [bundle-valued Dolbeault group](ComplexGeometry/Sheaf/Dolbeault/Bundle.lean) is the quotient of closed forms by exact forms. It requires no metric. For forms of type $(0,q)$, `bundleDolbeaultZeroEquiv` gives a complex-linear isomorphism
 
 $$
 H^{0,q}_{\bar\partial}(X,E) \simeq H^q(X,\mathcal F)
 $$
 
-for every $q\geq 0$. These spaces are finite-dimensional and vanish for $q\gt n$.
+for every $q\geq 0$. The [finiteness and vanishing theorems](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Dolbeault.lean) give finite dimension in every degree and vanishing for $q\gt n$. Both take the proof of local frames directly.
 
-Choose Hermitian metrics on $X$ and $E$. Under this comparison every sheaf cohomology class has a [unique harmonic representative](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Harmonic.lean). The [operator](ComplexGeometry/Analysis/FrechetHodge/Dolbeault.lean) $D^+=\bar\partial+\bar\partial^*$ from even to odd smooth $(0,q)$-forms with values in $E$ has finite-dimensional kernel and cokernel. Its index satisfies
+Choose Hermitian metrics on $X$ and $E$. Under this comparison every sheaf cohomology class has a [unique harmonic representative](FirstSteps.md#forms-with-bundle-coefficients). The [operator](ComplexGeometry/Analysis/FrechetHodge/Dolbeault.lean) $D^+=\bar\partial+\bar\partial^*$ from even to odd smooth $(0,q)$-forms with values in $E$ has finite-dimensional kernel and cokernel. Its index satisfies
 
 $$
 \dim_{\mathbb C}\ker D^+ - \dim_{\mathbb C}\mathop{\mathrm{coker}}\nolimits D^+
@@ -338,13 +338,15 @@ $$
 
 for all $p,q\geq 0$. The spaces are finite-dimensional and vanish if $p\gt n$ or $q\gt n$. Given a Hermitian metric $g$ on $X$, the inverse of [`g.harmonicDolbeaultEquiv`](ComplexGeometry/Manifold/Hermitian/Hodge.lean) gives the [unique harmonic representative](FirstSteps.md#find-a-harmonic-representative) with the constant metric on the trivial line. For another metric on the line, [`g.scalarMetricComparison`](ComplexGeometry/Manifold/Hermitian/ScalarHarmonic.lean) sends the representative to the one with the same cohomology class. All these statements hold on compact Hausdorff complex manifolds without a Kähler assumption.
 
-For forms with values in a bundle, let $\mathcal F$ and $E$ be as at the beginning of this section, and let $\Omega_X^p\otimes\mathcal F$ be the [tensor product over $\mathcal O_X$](ComplexGeometry/Sheaf/HolomorphicForm/Coefficients.lean). [`ANNSComparison.bundleDolbeaultEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Form/Bundle.lean) gives
+For forms with values in a bundle, let $\mathcal F$ and $E$ be as at the beginning of this section, and let $\Omega_X^p\otimes\mathcal F$ be the [tensor product over $\mathcal O_X$](ComplexGeometry/Sheaf/HolomorphicForm/Coefficients.lean). [`bundleDolbeaultSheafEquiv`](ComplexGeometry/Sheaf/Dolbeault/BundleComparison.lean) gives
 
 $$
 H^{p,q}_{\bar\partial}(X,E) \simeq H^q(X,\Omega_X^p\otimes\mathcal F)
 $$
 
-for all $p,q\geq 0$. The spaces are finite-dimensional and vanish if $p\gt n$ or $q\gt n$. Each class has a unique harmonic representative for chosen Hermitian metrics on $X$ and $E$. For $p=0$ this is [the comparison for $(0,q)$-forms above](ComplexGeometry/Sheaf/Comparison/ANNS/Form/BundleFunction.lean), after the identification $\Omega_X^0\otimes\mathcal F\simeq\mathcal F$. For a line bundle $L$, [evaluation on a basis of the model space](ComplexGeometry/Sheaf/HolomorphicForm/CanonicalCoefficients.lean) identifies $\Omega_X^n\otimes L$ with $K_X\otimes L$.
+for all $p,q\geq 0$. The spaces are finite-dimensional and vanish if $p\gt n$ or $q\gt n$. For Hermitian metrics on $X$ and $E$, the inverse of [`bundleHarmonicEquiv`](ComplexGeometry/Manifold/Hermitian/BundleHarmonic.lean) gives the unique harmonic representative. For $p=0$ this is [the comparison for $(0,q)$-forms above](FirstSteps.md#take-the-class-of-a-bundle-valued-form) by `bundleDolbeaultSheafEquiv_zero`, after the identification $\Omega_X^0\otimes\mathcal F\simeq\mathcal F$. For a line bundle $L$, [evaluation on a basis of the model space](ComplexGeometry/Sheaf/HolomorphicForm/CanonicalCoefficients.lean) identifies $\Omega_X^n\otimes L$ with $K_X\otimes L$.
+
+In other coordinates, use [`bundleDolbeaultCoordinatesEquiv`](ComplexGeometry/Sheaf/Dolbeault/BundleCoordinates.lean) to transport a class or [`bundleHarmonicCoordinatesEquiv`](ComplexGeometry/Manifold/Hermitian/BundleHarmonicCoordinates.lean) to transport a harmonic representative. The second map also allows changes of both metrics. In each case the requirement that the image in sheaf cohomology stay fixed determines the map uniquely. For $(0,q)$-classes [`bundleDolbeaultZeroCoordinatesEquiv`](ComplexGeometry/Sheaf/Dolbeault/BundleZeroCoordinates.lean) works for a model space in any universe.
 
 ### De Rham cohomology and periods
 

@@ -9358,11 +9358,15 @@ example (q : ℕ) (u : moduleCohomology N q) :
   existsUnique_harmonic E X e N hf g h q u
 
 example {q : ℕ} (hq : n < q) : Subsingleton (moduleCohomology N q) :=
-  subsingleton_cohomology E X e N hf hq
+  subsingleton_cohomology E X N hf (by
+    have hd := e.toLinearEquiv.finrank_eq.trans (Module.finrank_fin_fun ℂ)
+    omega)
 
 example (e0 : E ≃L[ℂ] (Fin 0 → ℂ)) (h0 : HolomorphicModule.HasLocalFrames N 0) :
     Subsingleton (moduleCohomology N 1) :=
-  subsingleton_cohomology E X e0 N h0 (by decide)
+  subsingleton_cohomology E X N h0 (by
+    have hd := e0.toLinearEquiv.finrank_eq.trans (Module.finrank_fin_fun ℂ)
+    omega)
 
 example : (FrechetOperator.operator (DolIndex.complex g h 0)).index = moduleEulerChar N :=
   (dolbeaultOperatorIndex_eq_operator E X N hf e g h).symm.trans
@@ -15215,7 +15219,21 @@ example (g : Fundamental.Metric (pure E X e)) (h : (framedBundle E X e N hf).dat
     (u : moduleCohomology (coefficientSheaf p N) q) :
     ∃! v : Hodge.harmonic g h p q,
       bundleDolbeaultEquiv E X e p N hf q (Hodge.harmonicToClass g h p q v) = u :=
-  existsUnique_bundleHarmonic E X e p N hf q g h u
+  by
+    let g₀ : HermitianMetric E X := Classical.choice HermitianMetric.nonempty
+    let h₀ : BundleMetric E X N hf :=
+      Classical.choice (BundleMetric.nonempty E X N hf)
+    let f := g₀.bundleHarmonicCoordinatesEquiv hf h₀ hf e g h p q
+    let w := (g₀.bundleHarmonicEquiv hf h₀ p q).symm u
+    refine ⟨f w, ?_, ?_⟩
+    · dsimp only [f, w]
+      rw [g₀.bundleHarmonicCoordinatesEquiv_apply, LinearEquiv.apply_symm_apply]
+    · intro v hv
+      apply f.symm.injective
+      apply (g₀.bundleHarmonicEquiv hf h₀ p q).injective
+      rw [LinearEquiv.symm_apply_apply]
+      rw [← g₀.bundleHarmonicCoordinatesEquiv_apply hf h₀ hf e g h p q (f.symm v)]
+      rw [LinearEquiv.apply_symm_apply, hv, LinearEquiv.apply_symm_apply]
 
 -- At p = 0 it is the earlier comparison.
 example (v : Dolbeault.Dol (framedBundle E X e N hf).data 0 q) :
