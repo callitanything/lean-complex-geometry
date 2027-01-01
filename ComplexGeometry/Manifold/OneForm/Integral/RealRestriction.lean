@@ -42,6 +42,10 @@ theorem contMDiff_real (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, D) ∞ p) :
   intro x
   exact contMDiffAt_real (hp x)
 
+theorem contMDiffOn_real {s : Set M} (hs : IsOpen s) (hp : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, D) ∞ p s) :
+    ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, D) ∞ p s := fun _ hx ↦
+  (contMDiffAt_real (hp.contMDiffAt (hs.mem_nhds hx))).contMDiffWithinAt
+
 theorem mfderiv_real_apply (hp : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, D) ∞ p x) (v : E) :
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, D) p x v : D) = (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, D) p x v : D) := by
   have hr := (contMDiffAt_real hp).mdifferentiableAt (by simp)

@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.LocalDelBar
 public import ComplexGeometry.Manifold.Hermitian.DelDelBar
-public import TauCeti.Geometry.Manifold.DifferentialForm.Opens
+public import ComplexGeometry.Manifold.DifferentialForm.ExtendZero
 
 /-!
 # Functions that correct a one-form
@@ -33,38 +33,16 @@ theorem exists_form_eq_near {U : Opens M} (α : SmoothForm 𝓘(ℝ, E) U ℝ k)
       B.val y v = α.val ⟨y, hy⟩ v := by
   obtain ⟨χ, -, hχ⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := 𝓘(ℝ, E)) x).mem_iff.mp
     (U.isOpen.mem_nhds hx)
-  let g : (⊤ : Opens M) → ℝ := fun y ↦ χ y.val
-  have hg : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ g := χ.contMDiff.comp contMDiff_subtypeVal
-  have hz (y : (⊤ : Opens M)) (hy : (y : M) ∉ U) : ∀ᶠ z in 𝓝 y, g z = 0 :=
-    continuous_subtypeVal.continuousAt.eventually
-      (notMem_tsupport_iff_eventuallyEq.mp fun h ↦ hy (hχ h))
-  have hs := IsSmoothForm.extendByZero_smul (W := (⊤ : Opens M)) le_top α.isSmoothForm hg hz
-  let B₀ : SmoothForm 𝓘(ℝ, E) (⊤ : Opens M) ℝ k := ⟨_, hs.mem_smoothBundleForms⟩
-  let d := Diffeomorph.ofTop (I := 𝓘(ℝ, E)) (n := ∞) (⊤ : Opens M) rfl
-  let j : M → (⊤ : Opens M) := fun y ↦ ⟨y, trivial⟩
-  have hj : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ j := by
-    have he : j = d.symm := funext fun y ↦ Subtype.ext (Diffeomorph.coe_ofTop_symm_apply y).symm
-    rw [he]
-    exact d.symm.contMDiff
-  have hd (y : M) (w : TangentSpace 𝓘(ℝ, E) y) : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) j y w = w := by
-    have h := mfderiv_comp y (I := 𝓘(ℝ, E)) (I' := 𝓘(ℝ, E)) (I'' := 𝓘(ℝ, E))
-      (g := (Subtype.val : (⊤ : Opens M) → M)) (f := j)
-      ((contMDiff_subtypeVal (n := ∞)).mdifferentiable (by simp) _)
-      (hj.mdifferentiable (by simp) y)
-    have he : (Subtype.val : (⊤ : Opens M) → M) ∘ j = id := funext fun z ↦ rfl
-    rw [he, mfderiv_id] at h
-    have h₁ := (DFunLike.congr_fun h w).symm
-    exact (Manifold.mfderiv_subtype_val_apply (I := 𝓘(ℝ, E)) (j y) _).symm.trans h₁
-  refine ⟨SmoothForm.mpullback j hj B₀, ?_⟩
+  have hs := α.isSmoothForm.fun_smul (χ.contMDiff.comp (contMDiff_subtypeVal (U := U)))
+  let β : SmoothForm 𝓘(ℝ, E) U ℝ k := ⟨_, hs.mem_smoothBundleForms⟩
+  obtain ⟨B, hB, -⟩ := exists_form_extend_zero β fun y hy ↦ by
+    filter_upwards [notMem_tsupport_iff_eventuallyEq.mp fun h ↦ hy (hχ h)] with z hz hzU
+    exact (congrArg (· • α.val ⟨z, hzU⟩) hz).trans (zero_smul ℝ _)
+  refine ⟨B, ?_⟩
   filter_upwards [χ.eventuallyEq_one] with y hy hyU v
-  rw [SmoothForm.coe_mpullback, mpullback_apply]
-  have hv : (fun i ↦ mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) j y (v i)) = v := funext fun i ↦ hd y (v i)
-  refine (congrArg (B₀.val (j y)) hv).trans ?_
-  have hb : B₀.val (j y) = g (j y) • α.val ⟨y, hyU⟩ :=
-    RoughForm.extendByZero_apply_of_mem (W := (⊤ : Opens M))
-      (fun z : U ↦ g (Opens.inclusion le_top z) • α.val z) (x := j y) hyU
-  rw [hb, show g (j y) = 1 from hy, one_smul]
-  rfl
+  rw [hB y hyU v]
+  exact DFunLike.congr_fun
+    ((congrArg (· • α.val ⟨y, hyU⟩) hy).trans (one_smul ℝ (α.val ⟨y, hyU⟩))) v
 
 end Extension
 

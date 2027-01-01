@@ -23,6 +23,8 @@ The first Chern class $c_1(L)$ is [`LineCocycle.firstChern`](ComplexGeometry/Lin
 
 [`curveClass`](ComplexGeometry/Curve/Degree/CurveChernPeriod.lean) is the image of $[C]$ under a holomorphic map from $C$.
 
+The fundamental class of a compact complex surface is [`surfaceFundamentalClass`](ComplexGeometry/Surface/Orientation/FundamentalClass.lean), the class of `complexFundamentalOrientation`. If the surface is connected, the period of a closed four-form on this class is its integral for the complex orientation ([`deRhamPeriod_surfaceFundamentalClass`](ComplexGeometry/Surface/Orientation/ProductPeriod.lean)). The same construction on a compact connected curve gives $-[C]$, which is why `curveFundamentalClass` is defined with a minus sign.
+
 | Convention of the library | In the books | Translation |
 |---|---|---|
 | `LineCocycle.firstChern` is the image of $L$ under the connecting map of the exponential sequence with $f\mapsto e^{2\pi i f}$ | The same definition in D V (9.2), H 2.2.13 and B I.6.1. H defines $c_1$ by curvature in 4.4.8, and in 4.4.12 finds the opposite sign for the connecting map | None. The value $1$ for $\mathcal O(1)$ on $\mathbb P^1$ is also the normalization in H, Remarks 4.4.9 iv), p. 199 |

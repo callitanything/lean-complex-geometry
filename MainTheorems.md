@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Hard Lefschetz theorem](#the-hard-lefschetz-theorem) · [Lefschetz theorem on (1,1)-classes](#the-lefschetz-theorem-on-11-classes) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Hard Lefschetz theorem](#the-hard-lefschetz-theorem) · [Lefschetz theorem on (1,1)-classes](#the-lefschetz-theorem-on-11-classes) · [Hodge index theorem](#the-hodge-index-theorem) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -378,6 +378,24 @@ where $c_1(L)$ is the class of the exponential sequence. The theorem `exists_fir
 If $X$ is compact and connected, then $a$ is the first Chern class of a holomorphic line bundle exactly when its de Rham class is in $H^{1,1}(X)$. This is [`exists_firstChern_iff_mem_hodgePiece`](hrr/ComplexGeometryHRR/ChernWeil/ChernType.lean) in the optional package, in the namespace `IndexInterop.ChernWeil`.
 
 The proof uses a statement on real forms. If the periods of a closed two-form are the values of the class of a Čech cocycle $c$ of an arbitrary open cover, then [`exists_local_data`](ComplexGeometry/Topology/Cohomology/CechDeRham/LocalData.lean) gives primitives $\alpha_i$ of the form on the members of the cover and functions on the intersections whose differences at the ends of smooth paths are the integrals of $\alpha_j-\alpha_i$. The coboundary of these functions is $-c$.
+
+### The Hodge index theorem
+
+Let $X$ be a compact connected Hausdorff complex surface with a Kähler metric. Write $H^{1,1}(X,\mathbb R)$ for the real de Rham classes of degree two whose complexifications are in $H^{1,1}(X)$. Its dimension is $h^{1,1}$ by [`finrank_realHodgePiece`](ComplexGeometry/Manifold/Hermitian/RealHodge.lean). The theorem [`hodge_index`](ComplexGeometry/Surface/Intersection/HodgeIndex/Index.lean) states that the intersection form on $H^{1,1}(X,\mathbb R)$ has signature
+
+$$
+(1,\,h^{1,1}-1).
+$$
+
+In particular it is nondegenerate there. If $b\in H^{1,1}(X,\mathbb R)$ has $b^2>0$, then $a^2<0$ for every nonzero $a\in H^{1,1}(X,\mathbb R)$ with $a\cdot b=0$, by `intersectionForm_neg_of_orthogonal` in the same file.
+
+The intersection form is the topological one, the cup product evaluated on the fundamental class of the complex orientation, by [`deRhamIntersectionForm_eq_surfaceRealIntersectionForm`](ComplexGeometry/Surface/Intersection/Pairing/DeRham.lean). On every compact connected Hausdorff complex surface, with or without a Kähler metric, it is given on closed real two-forms by
+
+$$
+[\sigma]\cdot[\tau]=\int_X\sigma\wedge\tau
+$$
+
+by [`surfaceRealIntersectionForm_eq_integrated`](ComplexGeometry/Surface/Orientation/ProductPeriod.lean). This uses the compatibility of the exterior product with the cup product, and `deRhamPeriod_surfaceFundamentalClass` in the same file: the period of a closed four-form on the fundamental class is its integral. The signature of the intersection form on all of $H^2(X,\mathbb R)$ is not stated.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 
