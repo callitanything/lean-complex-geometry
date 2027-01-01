@@ -20,14 +20,13 @@ namespace ComplexGeometry.LineCocycle
 
 open CategoryTheory CurveDivisor
 
-variable {E F ι : Type*} {M B : Type}
+variable {E ι : Type*} {M B : Type}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
+  {p : M → B}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  {L : LineCocycle E M ι} [T1Space B] [SecondCountableTopology M]
+  {L : LineCocycle E M ι} [T1Space B]
   (ho : IsOpenMap p) (hs : Surjective p) (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -36,7 +35,7 @@ variable {E F ι : Type*} {M B : Type}
   {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
   [CompactSpace B] [ConnectedSpace M]
 
-include e ho hs hpr hconn φ h
+include ho hs hpr hconn φ h
 
 theorem isTrivial_power_iff_of_evaluation {k : ℕ} (hk : 0 < k) :
     (L.power k).IsTrivial ↔
@@ -60,7 +59,7 @@ theorem isTrivial_power_iff_of_evaluation {k : ℕ} (hk : 0 < k) :
       obtain ⟨n, rfl⟩ := hn
       refine ⟨(isTrivial_roundedLine_mul_iff A Q n).mpr ?_, dvd_mul_right _ _⟩
       exact (Nat.mul_dvd_mul_iff_left (commonDenominator_pos Q)).mp hd
-  rw [isTrivial_power_iff_factors e hp ho hs hpr hconn φ h k, hrem]
+  rw [isTrivial_power_iff_factors hp ho hs hpr hconn φ h k, hrem]
   constructor
   · rintro ⟨ha, hn, hp⟩
     exact ⟨hperiod.mp ⟨ha, hn⟩, hp⟩
@@ -82,7 +81,7 @@ theorem orderOf_eq_ite_of_evaluation :
       by_cases hk : k = 0
       · subst k
         simp
-      · have hp := isTrivial_power_iff_of_evaluation e hp ho hs hpr hconn φ h (Nat.pos_of_ne_zero hk)
+      · have hp := isTrivial_power_iff_of_evaluation hp ho hs hpr hconn φ h (Nat.pos_of_ne_zero hk)
         rw [L.isTrivial_natPower_iff] at hp
         simpa [hprop] using hp
     exact Nat.dvd_antisymm ((hper _).mpr dvd_rfl) ((hper _).mp dvd_rfl)
@@ -91,13 +90,13 @@ theorem orderOf_eq_ite_of_evaluation :
     intro hpos
     have ht : (L.power (orderOf L.picardClass)).IsTrivial :=
       (L.isTrivial_natPower_iff _).mpr dvd_rfl
-    exact hprop ((isTrivial_power_iff_of_evaluation e hp ho hs hpr hconn φ h hpos).mp ht).2
+    exact hprop ((isTrivial_power_iff_of_evaluation hp ho hs hpr hconn φ h hpos).mp ht).2
 
 theorem isTorsion_iff_of_evaluation :
     L.IsTorsion ↔ (clearedLine A Q).IsTorsion ∧
       ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) := by
   rw [isTorsion_iff_isOfFinOrder, (clearedLine A Q).isTorsion_iff_isOfFinOrder,
-    ← orderOf_pos_iff, ← orderOf_pos_iff, orderOf_eq_ite_of_evaluation e hp ho hs hpr hconn φ h]
+    ← orderOf_pos_iff, ← orderOf_pos_iff, orderOf_eq_ite_of_evaluation hp ho hs hpr hconn φ h]
   by_cases hp : ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b)
   · simp [hp, commonDenominator_pos Q]
   · simp [hp]

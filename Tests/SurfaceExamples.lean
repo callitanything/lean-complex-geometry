@@ -1581,20 +1581,19 @@ example : IsOpenMap (project p) := isOpenMap_project hp hpr ho
 example : T2Space (FiberComponentSpace p) :=
   FiberComponentSpace.t2Space hpr (locallyConnectedSpace_fiber hp)
 
-variable [SecondCountableTopology X] (d : E ≃ₗ[ℂ] ℂ × ℂ)
-
 example :
     ∃ _ : ChartedSpace ℂ (FiberComponentSpace p), IsManifold 𝓘(ℂ) ∞ (FiberComponentSpace p) ∧
       ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (project p) ∧ ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (base p) :=
-  exists_curve_atlas hp hpr ho d
+  exists_curve_atlas hp hpr ho
 
-example [ConnectedSpace X] [T2Space B] [Nontrivial B] (hs : Surjective p) :
+example [ConnectedSpace X] (hs : Surjective p) :
     ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace ℂ C) (q : X → C) (r : C → B),
       ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ q ∧ ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ r ∧ r ∘ q = p ∧
-      (∀ c, IsConnected (q ⁻¹' {c})) ∧ ∀ b, (r ⁻¹' {b}).Finite := by
-  obtain ⟨C,t,c,_,_,_,_,q,r,hq,hr,he,_,_,_,_,hc,hf,_⟩ :=
-    exists_stein_factorization_curve hp hpr hs d
-  exact ⟨C,t,c,q,r,hq,hr,he,hc,hf⟩
+      (∀ c, IsConnected (q ⁻¹' {c})) ∧ (∀ b, (r ⁻¹' {b}).Finite) ∧
+      ∀ b, Nat.card ↥(r ⁻¹' {b}) = Nat.card (ConnectedComponents ↥(p ⁻¹' {b})) := by
+  obtain ⟨C,t,c,_,_,_,_,q,r,hq,hr,he,_,_,_,_,hc,hf,hcount⟩ :=
+    exists_stein_factorization_curve hp hpr hs
+  exact ⟨C,t,c,q,r,hq,hr,he,hc,hf,hcount⟩
 
 end SteinFactorizationCurveTests
 
@@ -8348,12 +8347,12 @@ example (D : ScalarSlice E p) (x : D.domain) :
       ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ q ∧ IsOpenMap q ∧ IsProperMap q :=
   D.exists_proper_slice hp.isProperMap x
 
-example [SecondCountableTopology X] (e : E ≃ₗ[ℂ] ℂ × ℂ) :
+example :
     T2Space (FiberComponentSpace p) ∧ IsOpenMap (project p) ∧
       ∃ _ : ChartedSpace ℂ (FiberComponentSpace p),
         IsManifold 𝓘(ℂ) ∞ (FiberComponentSpace p) ∧
         ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ (project p) :=
-  exists_atlas_of_scalar_slices hp hs e
+  exists_atlas_of_scalar_slices hp hs
 
 end
 
@@ -16719,5 +16718,20 @@ example : regularCurveFiberAtlas (by simp [finrank_prod]) emptyFiberMap_smooth 1
       emptyFiberMap_smooth 1 emptyFiberMap_regular := rfl
 
 end EmptyRegularFiberTests
+
+section CurveImageWithoutConnectedBase
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  {p : X → B} {S : Set X}
+
+example (d : Module.finrank ℂ E = 2) (ha : algebraicDimension E X ≤ 1)
+    (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Function.Surjective p)
+    (hS : IsAnalyticHypersurface E S) : (p '' S).Finite :=
+  finite_image_hypersurface_of_algebraicDimension_le_one d ha hp hs hS
+
+end CurveImageWithoutConnectedBase
 
 end ComplexGeometry.Tests

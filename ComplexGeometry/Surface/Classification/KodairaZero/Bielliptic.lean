@@ -40,7 +40,7 @@ theorem IsMinimalSurface.bielliptic_of_full_periods_of_kodairaDimension_zero :
     exact mul_comm _ _
   obtain ⟨C,t,c,h,hT,hK,hC,hn,p,hp,hs,ho,hf,r,hr,he⟩ :=
     D.exists_period_curve u (hi.ne_zero 0) hc
-  obtain ⟨A,hA⟩ := D.exists_curve_primitives u hp hs ho hr he
+  obtain ⟨A,hA⟩ := D.exists_curve_primitives hp hs ho hr he
   subst r
   have hpos : 0 < curveGenus C := by
     change 1 ≤ curveGenus C

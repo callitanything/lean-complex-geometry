@@ -45,7 +45,7 @@ theorem LineCocycle.elliptic_canonicalOrder :
   have hconn (b : B) := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
   have hf : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b) :=
     fun b ↦ (hQ b).hasFiberRatioAt
-  have ho := orderOf_of_connected_general_fibers e hp hpr
+  have ho := orderOf_of_connected_general_fibers hp hpr
     (Filter.Eventually.of_forall hconn) φ hf
   rwa [orderOf_canonicalLine,ite_eq_left hQ] at ho
 

@@ -22,19 +22,18 @@ variable {E M B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ M] [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] {p : M → B}
 
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
-  (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
+variable (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {ι : Type*} (L : LineCocycle ℂ B ι)
 
-variable [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+variable (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
 
-include e hp ho hs hpr hconn
+include hp ho hs hpr hconn
 
-/-- Restriction over an open on the base commutes with the comparison. -/
+/-- For a proper open holomorphic surjection to a curve with preconnected regular fibers, every
+section of a pulled-back line over the inverse image of an open descends uniquely. -/
 theorem bijective_pullbackOn_curve (U : Opens B) : Bijective (L.pullbackOn hp U) := by
   classical
   constructor
@@ -56,7 +55,7 @@ theorem bijective_pullbackOn_curve (U : Opens B) : Bijective (L.pullbackOn hp U)
       intro x y hx hxy
       let i := L.indexAt (p x)
       have hi : p x ∈ L.domain i := L.mem_domain (p x)
-      have h := eq_of_same_fiber_curve e hp ho hpr hconn
+      have h := eq_of_same_fiber_curve hp ho hpr hconn
         (U.isOpen.inter (L.domain i).isOpen) (hf i) (show p x ∈ (U : Set B) ∩ L.domain i from ⟨hx, hi⟩) hxy
       have hx' : (L.pullback hp).coeff f i x = f x := by
         exact (L.pullback hp).coeff_indexAt f x
@@ -76,7 +75,7 @@ theorem bijective_pullbackOn_curve (U : Opens B) : Bijective (L.pullbackOn hp U)
     have hgm : g ∘ (Subtype.val : U → B) ∈ L.sectionsOn U := by
       apply (L.mem_sectionsOn_iff_coeff).mpr
       intro i
-      apply (contMDiffOn_comp_curve_iff e hp ho hs (U.isOpen.inter (L.domain i).isOpen)).mp
+      apply (contMDiffOn_comp_curve_iff_of_isClosedMap hp hs hpr.isClosedMap (U.isOpen.inter (L.domain i).isOpen)).mp
       apply (hf i).congr
       intro x hx
       change L.coeff g i (p x) = (L.pullback hp).coeff f i x
@@ -90,14 +89,15 @@ theorem bijective_pullbackOn_curve (U : Opens B) : Bijective (L.pullbackOn hp U)
     rw [hg z.val z.property]
     exact Subtype.val_injective.extend_apply s.val (fun _ ↦ 0) z
 
-/-- Global form of the comparison, allowing a disconnected base. -/
+/-- For a proper open holomorphic surjection to a curve with preconnected regular fibers,
+pullback on global sections is bijective. The base may be disconnected. -/
 theorem bijective_pullbackSections_curve : Bijective (L.pullbackSections hp) := by
   classical
   constructor
   · exact L.pullbackSections_injective hp hs
   · intro s
     let t : (L.pullback hp).sectionsOn ⊤ := (L.pullback hp).toOpen ⊤ s
-    obtain ⟨u, hu⟩ := (bijective_pullbackOn_curve e hp L ho hs hpr hconn ⊤).surjective t
+    obtain ⟨u, hu⟩ := (bijective_pullbackOn_curve hp L ho hs hpr hconn ⊤).surjective t
     let g : B → ℂ := fun x ↦ u.val ⟨x, Opens.mem_top x⟩
     have hg : g ∈ L.sections := by
       apply L.mem_sections_of_locally

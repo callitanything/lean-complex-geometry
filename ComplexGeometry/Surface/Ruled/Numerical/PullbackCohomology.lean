@@ -31,8 +31,7 @@ def spherePullbackCohomology (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphe
     (d : finrank ℂ E = 2) {ι : Type*} (D : LineCocycle ℂ B ι) (q : ℕ) :
     D.cohomology q ≃ₗ[ℂ] (D.pullback h.1).cohomology q := by
   let := ChartedSpace.secondCountable_of_sigmaCompact E X
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
-  let u := D.curvePullbackDirectImageIso e h.1 h.isOpenMap h.2.1
+  let u := D.curvePullbackDirectImageIso h.1 h.isOpenMap h.2.1
     h.1.continuous.isProperMap (fun b _ ↦ h.isPreconnected_fiber b)
   let b := Classical.arbitrary B
   have hz : -1 ≤ ((line (point b)).pullback h.1).intersectionNumber d (D.pullback h.1) := by

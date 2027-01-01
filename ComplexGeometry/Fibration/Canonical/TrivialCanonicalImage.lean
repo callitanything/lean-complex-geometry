@@ -25,10 +25,8 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -37,7 +35,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hK : (canonicalLine E M).picardClass = (A.pullback hp).picardClass * L.picardClass)
   (k : ℕ)
 
-include e hconn hK in
+include hconn hK in
 theorem trivial_factors_of_trivial_canonical_power
     (ht : ((canonicalLine E M).power k).IsTrivial) :
     ((A.power k).tensor (CurveDivisor.line (floorDivisor ho hpr.isClosedMap hs h k))).IsTrivial ∧
@@ -52,9 +50,9 @@ theorem trivial_factors_of_trivial_canonical_power
     rfl)
   let P := (A.power k).tensor (CurveDivisor.line (floorDivisor ho hpr.isClosedMap hs h k))
   let I : P.moduleSheaf ≅ (trivial ℂ B).moduleSheaf :=
-    verticalCanonicalImageIso e hp ho hs hpr hconn h A φ k ≪≫
+    verticalCanonicalImageIso hp ho hs hpr hconn h A φ k ≪≫
       (holomorphicPushforward hp).mapIso (ψ.symm.trans qiso.symm).moduleIso ≪≫
-      ((trivial ℂ B).curvePullbackDirectImageIso e hp ho hs hpr hconn).symm
+      ((trivial ℂ B).curvePullbackDirectImageIso hp ho hs hpr hconn).symm
   let θ : P.Iso (trivial ℂ B) := (isoEquivModuleIso P (trivial ℂ B)).symm I
   have hP : P.IsTrivial := P.isTrivial_iff_iso.mpr ⟨θ.symm⟩
   refine ⟨hP, ?_⟩

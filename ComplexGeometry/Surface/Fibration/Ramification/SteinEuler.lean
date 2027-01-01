@@ -24,7 +24,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
   [CompactSpace X] [ConnectedSpace X]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
-  [Nontrivial B] (hs : Surjective p)
+  (hs : Surjective p)
   [T2Space X] [CompactSpace B] [ConnectedSpace B]
   (hm : IsMinimalSurface E X) (h : IsSurfaceOfGeneralType E X)
 

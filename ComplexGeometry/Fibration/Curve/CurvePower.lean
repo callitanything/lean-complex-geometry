@@ -22,16 +22,14 @@ variable {E M B : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ M] [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] {p : M → B}
 
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
-  (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
+variable (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
 
-variable [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+variable (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
 
-include e hp ho hs hpr hconn
+include hp ho hs hpr hconn
 
 theorem dvd_curveOrderAt_of_power_pullback {U : Set B} (hU : IsOpen U) {b : B} (hb : b ∈ U)
     {f : B → ℂ} (hf : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ f b)
@@ -41,8 +39,8 @@ theorem dvd_curveOrderAt_of_power_pullback {U : Set B} (hU : IsOpen U) {b : B} (
     (hn : ∀ x, p x = b → c x ≠ 0)
     (he : ∀ x, p x ∈ U → g x ^ n = c x * f (p x)) :
     (n : ℕ∞) ∣ curveOrderAt f b := by
-  obtain ⟨g', hg', hge⟩ := exists_holomorphicOn_curve e hp ho hs hpr hconn hU hg
-  obtain ⟨c', hc', hce⟩ := exists_holomorphicOn_curve e hp ho hs hpr hconn hU hc
+  obtain ⟨g', hg', hge⟩ := exists_holomorphicOn_curve hp ho hs hpr hconn hU hg
+  obtain ⟨c', hc', hce⟩ := exists_holomorphicOn_curve hp ho hs hpr hconn hU hc
   have hga := (hg' b hb).contMDiffAt (hU.mem_nhds hb)
   have hca := (hc' b hb).contMDiffAt (hU.mem_nhds hb)
   have hc0 : c' b ≠ 0 := by
@@ -68,7 +66,7 @@ theorem dvd_curveOrderAt_of_power_pullback {U : Set B} (hU : IsOpen U) {b : B} (
     zero_add] at ho'
   exact ⟨curveOrderAt g' b, ho'.symm⟩
 
-omit e hp ho hs hpr hconn [SecondCountableTopology M] [IsManifold 𝓘(ℂ) ∞ B] in
+omit hp ho hs hpr hconn [IsManifold 𝓘(ℂ) ∞ B] in
 /-- A simple zero excludes all nontrivial powers. -/
 theorem eq_one_of_dvd_simple_order {n : ℕ} {f : B → ℂ} {b : B}
     (hd : (n : ℕ∞) ∣ curveOrderAt f b) (hf : curveOrderAt f b = 1) :

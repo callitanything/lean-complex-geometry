@@ -48,11 +48,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {L : LineCocycle E M ι} {u v : L.sections} {T H : HolomorphicFunction E M}
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {p : M → RiemannSphere}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ RiemannSphere} {b : RiemannSphere}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -64,7 +62,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [ConnectedSpace M]
 
-include e hconn hK hA in
+include hconn hK hA in
 theorem canonicalOrder_eq_ite_of_zero_degree (hd : rationalDegree (ratioDivisor ho hpr.isClosedMap hs h) d = 0) :
     canonicalOrder E M =
       if ∀ b, HasProportionalFiberAt hp u b (q b)
@@ -73,7 +71,7 @@ theorem canonicalOrder_eq_ite_of_zero_degree (hd : rationalDegree (ratioDivisor 
   by_cases hp' : ∀ b, HasProportionalFiberAt hp u b (q b)
   · have ht := (isTorsion_canonical_iff_proportional ho hpr.isClosedMap hs h A hK hA hd).mpr hp'
     simp only [hp', forall_const, ↓reduceIte]
-    exact canonicalOrder_of_zero_degree e hp ho hs hpr hconn h A hK hA hd ht
+    exact canonicalOrder_of_zero_degree hp ho hs hpr hconn h A hK hA hd ht
   · have ht : ¬ (canonicalLine E M).IsTorsion := fun htor ↦ hp'
       ((isTorsion_canonical_iff_proportional ho hpr.isClosedMap hs h A hK hA hd).mp htor)
     have hz : ¬ 0 < canonicalOrder E M := fun hpos ↦ ht ((isTorsion_canonicalLine_iff E M).mpr hpos)

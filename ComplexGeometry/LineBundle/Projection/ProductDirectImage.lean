@@ -29,7 +29,7 @@ variable {F : Type*} {Y : Type}
   [CompactSpace Y] [ConnectedSpace Y]
 
 theorem canonicalPower_product_directImage (B : Type) [TopologicalSpace B] [ChartedSpace ℂ B]
-    [IsManifold 𝓘(ℂ) ∞ B] [SecondCountableTopology (Y × B)]
+    [IsManifold 𝓘(ℂ) ∞ B]
     {m : ℤ} (h : (canonicalOrder F Y : ℤ) ∣ m) :
     Nonempty (((canonicalLine ℂ B).power m).moduleSheaf ≅
       (holomorphicPushforward (contMDiff_product_snd (F := F) (D := ℂ) (X := Y) (B := B))).obj
@@ -61,7 +61,7 @@ theorem canonicalPower_product_directImage (B : Type) [TopologicalSpace B] [Char
     convert (isConnected_univ (α := Y)).prod (isConnected_singleton (x := b)) using 1
     ext x
     simp
-  exact ⟨C.curvePullbackDirectImageIso (LinearEquiv.refl ℂ (F × ℂ)) ps ho hs hpr hconn ≪≫
+  exact ⟨C.curvePullbackDirectImageIso ps ho hs hpr hconn ≪≫
     (holomorphicPushforward ps).mapIso ((isoEquivModuleIso _ _) η)⟩
 
 end ComplexGeometry

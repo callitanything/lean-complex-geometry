@@ -63,9 +63,9 @@ theorem exists_canonical_order_formula
     have hn : Sᶜ ∈ Filter.codiscrete B := compl_mem_codiscrete_iff.mpr ⟨hS.isClosed, hS.isDiscrete⟩
     filter_upwards [hn] with b hb
     exact hconn b hb
-  have hord := orderOf_of_connected_general_fibers e hp hpr hgeneral φ hQ
+  have hord := orderOf_of_connected_general_fibers hp hpr hgeneral φ hQ
   obtain ⟨ψ, hψ, hψne⟩ :=
-    exists_power_evaluation_of_connected_general_fibers e hp hpr hgeneral φ hQ (commonDenominator Q)
+    exists_power_evaluation_of_connected_general_fibers hp hpr hgeneral φ hQ (commonDenominator Q)
   refine ⟨A, φ, Q, hQ, hbound, hzero, hdim, hkod, ?_, ψ, ?_, ?_⟩
   · simpa only [orderOf_canonicalLine] using hord
   · intro b

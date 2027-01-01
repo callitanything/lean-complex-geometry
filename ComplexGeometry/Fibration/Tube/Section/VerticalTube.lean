@@ -24,23 +24,21 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ B} {b : B}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
 
-include e ho hs hpr hconn
+include ho hs hpr hconn
 
 theorem bijective_smul_pullback_curve (ht : IsSingleParameter t b)
     (h : IsResidual (holomorphicPullback hp t) u) :
     Bijective (fun f : HolomorphicFunction ℂ B ↦ holomorphicPullback hp f • u) := by
   have hd : Dense {x | t (p x) ≠ 0} := ht.dense.preimage ho
   exact bijective_smul_pullback_of_residual hp
-    (bijective_holomorphicPullback_curve e hp ho hs hpr hconn) ht hd h
+    (bijective_holomorphicPullback_curve hp ho hs hpr hconn) ht hd h
 
 theorem bijective_smul_pullback_tube (ht : IsSingleParameter t b)
     (h : IsResidual (holomorphicPullback hp t) u) (U : Opens B) :
@@ -48,7 +46,7 @@ theorem bijective_smul_pullback_tube (ht : IsSingleParameter t b)
       holomorphicPullback (contMDiff_tubeProjection hp U) f •
         L.toOpen (fiberTube hp.continuous U) u) := by
   have hd : Dense {x | t (p x) ≠ 0} := ht.dense.preimage ho
-  have hb := bijective_holomorphicPullback_tube e hp ho hs hpr hconn U
+  have hb := bijective_holomorphicPullback_tube hp ho hs hpr hconn U
   by_cases hbu : b ∈ U
   · have ht' := ht.restrict hbu
     have hd' : Dense {x : fiberTube hp.continuous U | t (p x.val) ≠ 0} :=

@@ -24,11 +24,9 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ B} {b : B}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -37,7 +35,7 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {a : ((CurveDivisor.line D).pullback hp).Hom L}
   (he : a.mapSections ((CurveDivisor.line D).pullbackSections hp (CurveDivisor.canonicalSection D hD)) = u)
 
-include e ho hs hpr hconn
+include ho hs hpr hconn
 
 omit [T1Space B] in
 theorem bijective_smul_residual_on_tube {U : Opens B} {b : U} {t : HolomorphicFunction ℂ U}
@@ -45,7 +43,7 @@ theorem bijective_smul_residual_on_tube {U : Opens B} {b : U} {t : HolomorphicFu
     (hw : IsResidual (holomorphicPullback (contMDiff_tubeProjection hp U) t) w) :
     Bijective (fun g : HolomorphicFunction E (fiberTube hp.continuous U) ↦ g • w) := by
   have hd := dense_parameter_on_tube hp ho ht
-  have hb := bijective_holomorphicPullback_tube e hp ho hs hpr hconn U
+  have hb := bijective_holomorphicPullback_tube hp ho hs hpr hconn U
   have hgen := bijective_smul_pullback_of_residual (contMDiff_tubeProjection hp U) hb ht hd hw
   refine ⟨smul_left_injective_of_dense (hw.dense hd), ?_⟩
   intro v
@@ -77,6 +75,6 @@ theorem bijective_mapOn_of_vertical_order (W : Opens B) :
     exact pow_ne_zero _ hx
   have ha : aU.mapSections s = w := aU.mapSections_eq_of_smul hdp hmap
   exact aU.bijective_mapSections_of_frame hsf ha
-    (bijective_smul_residual_on_tube e hp ho hs hpr hconn ht hres)
+    (bijective_smul_residual_on_tube hp ho hs hpr hconn ht hres)
 
 end ComplexGeometry.LineCocycle

@@ -24,11 +24,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ B} {b : B}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -62,14 +60,14 @@ def residualEquivOn (U : Opens B) :
           r (tubeProjection hp.continuous U x) * (g (tubeProjection hp.continuous U x) * u.val x.val)
         ring
     })
-    (by exact bijective_smul_pullback_tube e hp ho hs hpr hconn ht h U)
+    (by exact bijective_smul_pullback_tube hp ho hs hpr hconn ht h U)
 
 def residualDirectImageIso :
     SheafOfModules.unit (holomorphicStructureSheaf ℂ B) ≅
       (holomorphicPushforward hp).obj L.moduleSheaf :=
   (SheafOfModules.forget _).preimageIso
     (PresheafOfModules.isoMk
-      (fun U ↦ (residualEquivOn e hp ho hs hpr hconn ht h (unop U)).toModuleIso) (by
+      (fun U ↦ (residualEquivOn hp ho hs hpr hconn ht h (unop U)).toModuleIso) (by
         intro U V i
         ext
         rfl
@@ -77,11 +75,11 @@ def residualDirectImageIso :
 
 theorem residualDirectImageIso_hom_app (U : Opens B) (g : HolomorphicFunction ℂ U) :
     (show L.sectionsOn (fiberTube hp.continuous U) from
-      (residualDirectImageIso e hp ho hs hpr hconn ht h).hom.val.app (op U) g) =
+      (residualDirectImageIso hp ho hs hpr hconn ht h).hom.val.app (op U) g) =
       holomorphicPullback (contMDiff_tubeProjection hp U) g •
         L.toOpen (fiberTube hp.continuous U) u := by
   change (((SheafOfModules.forget _).map
-    (residualDirectImageIso e hp ho hs hpr hconn ht h).hom).app (op U) g) = _
+    (residualDirectImageIso hp ho hs hpr hconn ht h).hom).app (op U) g) = _
   simp only [residualDirectImageIso, Functor.preimageIso_hom, Functor.map_preimage]
   rfl
 

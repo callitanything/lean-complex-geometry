@@ -21,7 +21,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
   [CompactSpace X] [ConnectedSpace X]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  [T2Space B] [ConnectedSpace B]
+  [T2Space B]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
   (d : finrank ℂ E = 2)
 

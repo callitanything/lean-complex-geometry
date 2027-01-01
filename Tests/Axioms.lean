@@ -1,4 +1,5 @@
 import ComplexGeometry
+import ComplexGeometry.Manifold.Submersion.Kernel
 import ANNS.ChapterI.MonoUniversal
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
@@ -998,8 +999,10 @@ run_cmd do
 #print axioms ComplexGeometry.contMDiffOn_curve_of_countable_exception
 #print axioms ComplexGeometry.eq_of_compact_regularFiber
 #print axioms ComplexGeometry.eq_of_same_fiber_curve
+#print axioms ComplexGeometry.nonempty_linearEquiv_ker_prod
 #print axioms ComplexGeometry.contMDiffAt_of_comp_of_surjective_mfderiv
 #print axioms ComplexGeometry.contMDiffOn_comp_curve_iff
+#print axioms ComplexGeometry.contMDiffOn_comp_curve_iff_of_isClosedMap
 #print axioms ComplexGeometry.exists_holomorphicOn_curve
 #print axioms ComplexGeometry.bijective_holomorphicPullback_tube
 #print axioms ComplexGeometry.bijective_holomorphicPullback_curve
@@ -1010,9 +1013,11 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.bijective_pullbackOn_curve
 #print axioms ComplexGeometry.LineCocycle.bijective_pullbackSections_curve
 #print axioms ComplexGeometry.curveFunctionsEquiv
+#print axioms ComplexGeometry.curveFunctionsEquiv_apply
 #print axioms ComplexGeometry.curveDirectImageIso
 #print axioms ComplexGeometry.curveDirectImageIso_hom_app
 #print axioms ComplexGeometry.LineCocycle.curvePullbackEquivOn
+#print axioms ComplexGeometry.LineCocycle.curvePullbackEquivOn_apply
 #print axioms ComplexGeometry.LineCocycle.curvePullbackDirectImageIso
 #print axioms ComplexGeometry.LineCocycle.curvePullbackDirectImageIso_hom_app
 #print axioms ComplexGeometry.isOpenMap_of_surjective_to_curve

@@ -37,11 +37,9 @@ theorem exists_elliptic_factor_of_canonical_degree_zero (s t : L.sections)
       (p : M → B) (r : B → RiemannSphere), IsEllipticFibration E p ∧
       ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ r ∧ r ∘ p = pencilMap s t h ∧ Surjective r ∧
       IsProperMap r ∧ ∀ z, (r ⁻¹' {z}).Finite := by
-  let := ChartedSpace.secondCountable_of_sigmaCompact E M
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
   have hf := contMDiff_pencilMap s t h
   obtain ⟨B, top, chart, man, hT, hC, hN, p, r, hp, hr, he, hs, hsr, _, hpr, hc, hfin, _⟩ :=
-    exists_stein_factorization_curve hf hf.continuous.isProperMap (surjective_pencilMap s t h ht hn) e
+    exists_stein_factorization_curve hf hf.continuous.isProperMap (surjective_pencilMap s t h ht hn)
   let hB : CompactSpace B := hs.compactSpace hp.continuous
   refine ⟨B, top, chart, man, hT, hB, hC, hN, p, r, ?_, hr, he, hsr, hpr, hfin⟩
   apply isEllipticFibration_of_fiber_members d hK hL hp hc

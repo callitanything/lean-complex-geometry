@@ -23,14 +23,13 @@ namespace ComplexGeometry.LineCocycle
 
 open CategoryTheory CurveDivisor
 
-variable {E F ι : Type*} {M B : Type}
+variable {E ι : Type*} {M B : Type}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
+  {p : M → B}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  {L : LineCocycle E M ι} [T1Space B] [SecondCountableTopology M]
+  {L : LineCocycle E M ι} [T1Space B]
   (ho : IsOpenMap p) (hs : Surjective p) (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -40,20 +39,20 @@ variable {E F ι : Type*} {M B : Type}
   {μ : Type*} (k : ℕ) {C : LineCocycle ℂ B μ}
   (ψ : C.moduleSheaf ≅ (holomorphicPushforward hp).obj (L.power k).moduleSheaf)
 
-include e hconn in
+include hconn in
 private theorem exists_evaluation_remainder_iso :
     ∃ θ : (floorRemainderLine ho hpr.isClosedMap hs h k).Iso
         ((C.pullback hp).homLine (L.power k)),
       θ.sectionsEquiv (floorRemainder ho hpr.isClosedMap hs h k) =
         evaluationHom hp ψ.hom := by
   obtain ⟨θ, hθ⟩ := exists_iso_floorRemainderLine hp ho hpr.isClosedMap hs φ h k
-  let η := evaluationPowerImageIso e hp ho hs hpr hconn φ h k
+  let η := evaluationPowerImageIso hp ho hs hpr hconn φ h k
   have hsec : θ.sectionsEquiv (floorRemainder ho hpr.isClosedMap hs h k) =
       evaluationHom hp η.hom := by
     apply Subtype.ext
     funext x
     rw [Iso.sectionsEquiv_apply, hθ x, one_mul]
-    exact (evaluationHom_power_apply e hp ho hs hpr hconn φ h k x).symm
+    exact (evaluationHom_power_apply hp ho hs hpr hconn φ h k x).symm
   have hη : IsIso (directMap hp (evaluationHom hp η.hom)) := by
     rw [directMap_evaluationHom]
     infer_instance
@@ -69,11 +68,11 @@ private theorem exists_evaluation_remainder_iso :
     simp only [Iso.sectionsEquiv_apply, Iso.trans_hom_apply, mul_assoc]
   rw [he, hsec, hδ]
 
-include e ho hs hpr hconn φ h
+include ho hs hpr hconn φ h
 
 theorem hasFiberRatioAt_evaluation_power (b : B) :
     HasFiberRatioAt hp (evaluationHom hp ψ.hom) b (Int.fract ((k : ℚ) * Q b)) := by
-  obtain ⟨θ, hθ⟩ := exists_evaluation_remainder_iso e hp ho hs hpr hconn φ h k ψ
+  obtain ⟨θ, hθ⟩ := exists_evaluation_remainder_iso hp ho hs hpr hconn φ h k ψ
   have hr := (hasFiberRatioAt_floorRemainder ho hpr.isClosedMap hs h k b).map_iso θ
   rw [hθ] at hr
   have hn : (0 : ℚ) ≤ (k : ℚ) * Q b := mul_nonneg (Nat.cast_nonneg _) (h b).nonneg
@@ -87,7 +86,7 @@ theorem evaluation_power_nowhere_zero_iff [CompactSpace B] (hk : 0 < k) :
     (∀ x, (evaluationHom hp ψ.hom).val x ≠ 0) ↔
       commonDenominator Q ∣ k ∧
         ∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b (Q b) := by
-  obtain ⟨θ, hθ⟩ := exists_evaluation_remainder_iso e hp ho hs hpr hconn φ h k ψ
+  obtain ⟨θ, hθ⟩ := exists_evaluation_remainder_iso hp ho hs hpr hconn φ h k ψ
   have he : (∀ x, (evaluationHom hp ψ.hom).val x ≠ 0) ↔
       ∀ x, (floorRemainder ho hpr.isClosedMap hs h k).val x ≠ 0 := by
     rw [← hθ]

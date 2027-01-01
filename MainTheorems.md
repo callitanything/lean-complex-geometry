@@ -237,6 +237,22 @@ For a proper holomorphic map $f:X\to Y$ of complex manifolds and a coherent shea
 
 See [`IsCoherent.higherDirectImage`](ComplexGeometry/Sheaf/Coherent/Grauert.lean).
 
+### Descent of functions and line bundle sections to a curve
+
+Let $p\colon X \to B$ be a proper, open, surjective holomorphic map from a finite-dimensional complex manifold to a complex curve. Suppose every regular fiber is connected. For any holomorphic line bundle $L$ on $B$, pullback gives an isomorphism $L \simeq p_*p^*L$ of sheaves of modules. On each open set $U$ in $B$, a holomorphic section of $p^*L$ on $p^{-1}(U)$ descends uniquely to $U$, even across critical values.
+
+Use [`LineCocycle.curvePullbackDirectImageIso`](ComplexGeometry/Fibration/DirectImage/CurveDirectImage.lean) for the isomorphism and the [worked example](FirstSteps.md#descend-a-section-to-a-curve) for descent on one open set. For scalar functions, [`curveDirectImageIso`](ComplexGeometry/Sheaf/DirectImage/Curve/CurveDirectImage.lean) identifies $\mathcal O_B$ with $p_*\mathcal O_X$. Pullback is [injective on the Picard group](ComplexGeometry/Curve/Picard/Pullback.lean), so it detects triviality and preserves the order of a line bundle class.
+
+For a given function $g\colon B\to\mathbb C$, [holomorphicity on an open set](ComplexGeometry/Curve/Chart/CurveHolomorphic.lean) can be tested on $g\circ p$ over the inverse image. It suffices that the holomorphic surjection $p$ be open or closed. Neither test requires connected fibers or second countability.
+
+For instance, to test $g$ on an open set $U\subseteq\mathbb C$, test $z\mapsto g(z^2)$ wherever $z^2\in U$. This works even when $0\in U$. The identity function upstairs cannot descend along $z\mapsto z^2$, since it takes different values at $1$ and $-1$. The [branched projection examples](Tests/Examples.lean) check holomorphicity on open sets and prove that global pullback is not surjective.
+
+Why does descent still assume openness? On $\mathbb P^1\sqcup\mathbb P^1$, take the identity on the first copy and a constant map on the second, both with target $\mathbb P^1$. The map is proper and surjective. Every regular fiber is a single point, but a function taking different constant values on the two copies cannot descend.
+
+### Stein factorization over a curve
+
+Let $p\colon X\to B$ be a proper holomorphic surjection from a connected Hausdorff complex manifold of finite dimension to a complex curve. Properness and surjectivity imply that $B$ is Hausdorff. Then $p=r\circ q$ for proper holomorphic surjections $q\colon X\to C$ and $r\colon C\to B$ through a connected Hausdorff complex curve. The fibers of $q$ are connected. Each fiber of $r$ is finite, and its cardinality is the number of connected components of the corresponding fiber of $p$. See [`exists_stein_factorization_curve`](ComplexGeometry/Fibration/Stein/Factorization.lean).
+
 ### Cartan–Serre finiteness for coherent sheaves on compact complex manifolds
 
 If $X$ is compact and $\mathcal F$ is coherent, then $H^q(X,\mathcal F)$ is finite-dimensional over $\mathbb C$ for every $q\ge 0$.

@@ -25,11 +25,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ B} {b : B}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -39,14 +37,14 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (k : ℕ)
 
 include hK in
-omit [IsManifold 𝓘(ℂ) ∞ B] [SecondCountableTopology M] [T1Space B] in
+omit [IsManifold 𝓘(ℂ) ∞ B] [T1Space B] in
 theorem canonical_power_picardClass_of_vertical :
     ((canonicalLine E M).power k).picardClass =
       (((A.power k).pullback hp).tensor (L.power k)).picardClass := by
   have he : (A.power k).pullback hp = (A.pullback hp).power k := rfl
   rw [he, picardClass_tensor, picardClass_power, picardClass_power, picardClass_power, hK, mul_zpow]
 
-include e hconn hK in
+include hconn hK in
 theorem plurigenus_of_vertical :
     plurigenus E M k =
       Module.finrank ℂ ((A.power k).tensor (CurveDivisor.line (floorDivisor ho hpr.isClosedMap hs h k))).sections := by
@@ -57,7 +55,7 @@ theorem plurigenus_of_vertical :
   have hord : ∀ b, HasVerticalOrderAt hp (L.powSection u k) b
       (floorDivisor ho hpr.isClosedMap hs h k b).toNat :=
     hasVerticalOrderAt_floorDivisor ho hpr.isClosedMap hs h k
-  have hh := finrank_vertical_twist e hp ho hs hpr hconn hdiv hord (A.power k)
+  have hh := finrank_vertical_twist hp ho hs hpr hconn hdiv hord (A.power k)
   unfold plurigenus
   rw [← canonicalLine_sections]
   exact j.finrank_eq.trans hh

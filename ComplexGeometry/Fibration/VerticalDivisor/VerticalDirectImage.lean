@@ -25,11 +25,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   {p : M → B}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {t : HolomorphicFunction ℂ B} {b : B}
-  [SecondCountableTopology M] (ho : IsOpenMap p) (hs : Surjective p)
+  (ho : IsOpenMap p) (hs : Surjective p)
   (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -40,7 +38,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 def verticalMap : ((CurveDivisor.line D).pullback hp).Hom L :=
   (dividesSection_of_vertical_order hD h ho).choose
 
-omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] [SecondCountableTopology M] in
+omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] in
 theorem verticalMap_spec :
     (verticalMap hp ho hD h).mapSections ((CurveDivisor.line D).pullbackSections hp (CurveDivisor.canonicalSection D hD)) = u := by
   exact (dividesSection_of_vertical_order hD h ho).choose_spec
@@ -48,25 +46,25 @@ theorem verticalMap_spec :
 /-- Direct image with the prescribed effective divisor on the base. -/
 def verticalDirectImageIso :
     (CurveDivisor.line D).moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf :=
-  (CurveDivisor.line D).curvePullbackDirectImageIso e hp ho hs hpr hconn ≪≫
+  (CurveDivisor.line D).curvePullbackDirectImageIso hp ho hs hpr hconn ≪≫
     (verticalMap hp ho hD h).pushforwardIso hp (by
       intro U
-      exact bijective_mapOn_of_vertical_order e hp ho hs hpr hconn hD h (verticalMap_spec hp ho hD h) U
+      exact bijective_mapOn_of_vertical_order hp ho hs hpr hconn hD h (verticalMap_spec hp ho hD h) U
     )
 
 theorem verticalDirectImageIso_hom_app (U : Opens B) (f : (CurveDivisor.line D).sectionsOn U) :
     (show L.sectionsOn (fiberTube hp.continuous U) from
-      (verticalDirectImageIso e hp ho hs hpr hconn hD h).hom.val.app (op U) f) =
+      (verticalDirectImageIso hp ho hs hpr hconn hD h).hom.val.app (op U) f) =
       (verticalMap hp ho hD h).mapOn (fiberTube hp.continuous U)
         ((CurveDivisor.line D).pullbackOn hp U f) := by
   change ((verticalMap hp ho hD h).pushforwardIso hp _).hom.val.app (op U)
-    (((CurveDivisor.line D).curvePullbackDirectImageIso e hp ho hs hpr hconn).hom.val.app (op U) f) = _
+    (((CurveDivisor.line D).curvePullbackDirectImageIso hp ho hs hpr hconn).hom.val.app (op U) f) = _
   rw [curvePullbackDirectImageIso_hom_app]
   exact Hom.pushforwardIso_hom_app hp (verticalMap hp ho hD h) _ U _
 
 theorem verticalDirectImageIso_hom_canonicalSection (U : Opens B) :
     (show L.sectionsOn (fiberTube hp.continuous U) from
-      (verticalDirectImageIso e hp ho hs hpr hconn hD h).hom.val.app (op U)
+      (verticalDirectImageIso hp ho hs hpr hconn hD h).hom.val.app (op U)
         ((CurveDivisor.line D).toOpen U (CurveDivisor.canonicalSection D hD))) =
       L.toOpen (fiberTube hp.continuous U) u := by
   rw [verticalDirectImageIso_hom_app]

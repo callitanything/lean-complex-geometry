@@ -47,6 +47,7 @@ def holomorphicPullback (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f) :
     ext x
     rfl
 
+/-- Pullback of a holomorphic function along a holomorphic map is composition. -/
 @[simp]
 theorem holomorphicPullback_apply (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f)
     (g : HolomorphicFunction F N) (x : M) : holomorphicPullback hf g x = g (f x) := by

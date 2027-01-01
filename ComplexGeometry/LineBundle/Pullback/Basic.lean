@@ -56,6 +56,7 @@ def pullbackSections : L.sections →ₗ[ℂ] (L.pullback hf).sections where
     intro a b
     rfl
 
+/-- Pullback of a global section is composition with the holomorphic map in the pulled-back frames. -/
 @[simp]
 theorem pullbackSections_apply (s : L.sections) (x : N) :
     (L.pullbackSections hf s).val x = s.val (f x) := by

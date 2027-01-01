@@ -34,15 +34,13 @@ theorem isEllipticFibration_of_canonicalOrder_pos (hc : ∀ b, IsConnected (p �
   exact ⟨hp,hp.continuous.isProperMap,inferInstance,hc,d,
     genus_regularFiber_eq_one_of_canonicalOrder_pos hp ho hc e⟩
 
+omit [ConnectedSpace B] in
 /-- The connected factor gives an elliptic fibration even when the
 original map has disconnected fibers. -/
 theorem isEllipticSurface_of_canonicalOrder_pos (hs : Surjective p) :
     IsEllipticSurface E X := by
-  let := ChartedSpace.secondCountable_of_sigmaCompact E X
-  let := infinite_curve B
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
   obtain ⟨C,t,c,m,hT,hC,hn,q,_,hq,_,_,_,_,_,_,hc,_⟩ :=
-    exists_stein_factorization_curve hp hp.continuous.isProperMap hs e
+    exists_stein_factorization_curve hp hp.continuous.isProperMap hs
   exact (isEllipticFibration_of_canonicalOrder_pos hq d ho hc).ellipticSurface
 
 end ComplexGeometry

@@ -20,14 +20,13 @@ namespace ComplexGeometry.LineCocycle
 
 open CategoryTheory CurveDivisor Opposite
 
-variable {E F ι : Type*} {M B : Type}
+variable {E ι : Type*} {M B : Type}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
+  {p : M → B}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  {L : LineCocycle E M ι} [T1Space B] [SecondCountableTopology M]
+  {L : LineCocycle E M ι} [T1Space B]
   (ho : IsOpenMap p) (hs : Surjective p) (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -35,7 +34,7 @@ variable {E F ι : Type*} {M B : Type}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
   {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
 
-include e hconn in
+include hconn in
 theorem isTrivial_power_iff_factors (k : ℕ) :
     (L.power k).IsTrivial ↔
       (roundedLine A Q k).IsTrivial ∧
@@ -49,9 +48,9 @@ theorem isTrivial_power_iff_factors (k : ℕ) :
       rfl)
     let P := roundedLine A Q k
     let I : P.moduleSheaf ≅ (trivial ℂ B).moduleSheaf :=
-      evaluationPowerImageIso e hp ho hs hpr hconn φ h k ≪≫
+      evaluationPowerImageIso hp ho hs hpr hconn φ h k ≪≫
         (holomorphicPushforward hp).mapIso (ψ.symm.trans qiso.symm).moduleIso ≪≫
-        ((trivial ℂ B).curvePullbackDirectImageIso e hp ho hs hpr hconn).symm
+        ((trivial ℂ B).curvePullbackDirectImageIso hp ho hs hpr hconn).symm
     let θ : P.Iso (trivial ℂ B) := (isoEquivModuleIso P (trivial ℂ B)).symm I
     have hP : P.IsTrivial := P.isTrivial_iff_iso.mpr ⟨θ.symm⟩
     refine ⟨hP, ?_⟩

@@ -3,12 +3,13 @@ module
 public import ComplexGeometry.Fibration.Stein.FiberComponentAtlas
 public import ComplexGeometry.Topology.Map.Components.FiberComponentCount
 public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Topology.Excision.ProperCollapse
 
 /-!
 # Stein factorization for proper holomorphic maps onto a curve
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -21,14 +22,14 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
 
 variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  [T2Space B] [Nontrivial B] [T2Space X] [ConnectedSpace X] [SecondCountableTopology X]
+  [T2Space X] [ConnectedSpace X]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p) (hs : Surjective p)
-  {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
-  (d : E ≃ₗ[ℂ] D × ℂ)
 
-include hp hpr hs d in
-/-- The first map has connected fibers. The second is proper with finite
-fibers, whose cardinalities count the components of the original fibers. -/
+include hp hpr hs in
+/-- A proper holomorphic surjection from a connected Hausdorff complex manifold to a complex
+curve factors through a curve. The first map has connected fibers. The second is proper with
+finite fibers, whose cardinalities count the components of the original fibers. The model and
+spaces are in `Type` as in the fiber-component atlas construction. -/
 theorem exists_stein_factorization_curve :
     ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace ℂ C) (_ : IsManifold 𝓘(ℂ) ∞ C)
       (_ : T2Space C) (_ : ConnectedSpace C) (_ : Nontrivial C) (q : X → C) (r : C → B),
@@ -36,8 +37,11 @@ theorem exists_stein_factorization_curve :
       Surjective q ∧ Surjective r ∧ IsProperMap q ∧ IsProperMap r ∧
       (∀ c, IsConnected (q ⁻¹' {c})) ∧ (∀ b, (r ⁻¹' {b}).Finite) ∧
       ∀ b, Nat.card ↥(r ⁻¹' {b}) = Nat.card (ConnectedComponents ↥(p ⁻¹' {b})) := by
+  let : T2Space B := t2Space_of_proper_surjective hpr hs
+  let : Nonempty B := ⟨p (Classical.choice inferInstance)⟩
+  let := infinite_curve B
   have ho := isOpenMap_of_surjective_to_curve hp hs
-  obtain ⟨c,hm,hq,hr⟩ := exists_curve_atlas hp hpr ho d
+  obtain ⟨c,hm,hq,hr⟩ := exists_curve_atlas hp hpr ho
   have hl := locallyConnectedSpace_fiber hp
   have hsurj := surjective_base p hs
   refine ⟨FiberComponentSpace p,inferInstance,c,hm,t2Space hpr hl,inferInstance,

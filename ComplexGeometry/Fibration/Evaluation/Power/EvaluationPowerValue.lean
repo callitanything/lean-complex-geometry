@@ -19,14 +19,13 @@ namespace ComplexGeometry.LineCocycle
 
 open CategoryTheory CurveDivisor Opposite
 
-variable {E F ι : Type*} {M B : Type}
+variable {E ι : Type*} {M B : Type}
   [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ)
+  {p : M → B}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  {L : LineCocycle E M ι} [T1Space B] [SecondCountableTopology M]
+  {L : LineCocycle E M ι} [T1Space B]
   (ho : IsOpenMap p) (hs : Surjective p) (hpr : IsProperMap p)
   (hconn : ∀ b, (∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) →
       IsPreconnected (p ⁻¹' {b}))
@@ -36,7 +35,7 @@ variable {E F ι : Type*} {M B : Type}
   (k : ℕ)
 
 theorem evaluationHom_power_apply (x : M) :
-    (evaluationHom hp (evaluationPowerImageIso e hp ho hs hpr hconn φ h k).hom).val x =
+    (evaluationHom hp (evaluationPowerImageIso hp ho hs hpr hconn φ h k).hom).val x =
       (floorRemainder ho hpr.isClosedMap hs h k).val x := by
   have hQ : ratioDivisor ho hpr.isClosedMap hs h = Q := by
     ext b
@@ -47,14 +46,14 @@ theorem evaluationHom_power_apply (x : M) :
   let U := P.domain (P.indexAt (p x))
   let f := P.localFrame (le_refl U)
   let z : fiberTube hp.continuous U := ⟨x, P.mem_domain (p x)⟩
-  have hh := verticalTwistDirectImageIso_hom_app e hp ho hs hpr hconn
+  have hh := verticalTwistDirectImageIso_hom_app hp ho hs hpr hconn
     (roundedDivisor_nonneg_of_fiberRatio h k)
     (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k) U f
   have hhx := congrFun (congrArg Subtype.val hh) z
   change (((A.pullback hp).tensorHomIso L).ofTensorPower k).hom.val x *
     (show ((A.power k).pullback hp |>.tensor ((A.pullback hp).homLine L |>.power k)).sectionsOn
       (fiberTube hp.continuous U) from
-        (verticalTwistDirectImageIso e hp ho hs hpr hconn
+        (verticalTwistDirectImageIso hp ho hs hpr hconn
           (roundedDivisor_nonneg_of_fiberRatio h k)
           (hasVerticalOrderAt_roundedDivisor h k ho hpr.isClosedMap hs) (A.power k)).hom.val.app (op U) f).val z = _
   rw [Iso.ofTensorPower_apply, tensorHomIso_apply, one_zpow, one_mul, hhx]

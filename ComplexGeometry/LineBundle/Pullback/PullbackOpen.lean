@@ -45,6 +45,7 @@ def pullbackOn (U : Opens B) :
     L.sectionsOn U →ₗ[ℂ] (L.pullback hp).sectionsOn (fiberTube hp.continuous U) :=
   (L.restrict U).pullbackSections (contMDiff_tubeProjection hp U)
 
+/-- On an open, pullback of a section is composition with the tube projection in the pulled-back frames. -/
 @[simp]
 theorem pullbackOn_apply {U : Opens B} (s : L.sectionsOn U)
     (x : fiberTube hp.continuous U) :

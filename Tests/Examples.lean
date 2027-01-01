@@ -686,7 +686,7 @@ theorem open_square : IsOpenMap square :=
 example (g : ℂ → ℂ) (U : Set ℂ) (hU : IsOpen U) :
     ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ∞ (g ∘ square) (square ⁻¹' U) ↔
       ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ∞ g U :=
-  contMDiffOn_comp_curve_iff split holo open_square onto hU
+  contMDiffOn_comp_curve_iff holo open_square onto hU
 
 -- The identity function upstairs cannot descend. The regular fibers are disconnected.
 example : ¬ Function.Surjective (holomorphicPullback holo) := by
@@ -843,7 +843,7 @@ example {n d : Bool → ℕ} (hn : ∀ i, 0 < n i)
   have h' : (factors true).val 0 ≠ 0 := by
     change (0 : ℂ) - 1 ≠ 0
     simp
-  exact coprime_gcd_of_presentations split (p := id) contMDiff_id Function.surjective_id
+  exact coprime_gcd_of_presentations (p := id) contMDiff_id Function.surjective_id
     isProperMap_id (fun _ _ ↦ isPreconnected_singleton) (v := factors true)
     hn h h' h₀ h₁
 
@@ -1050,15 +1050,15 @@ open CategoryTheory in
 example (k : ℕ) :
     Nonempty ((CurveDivisor.line (D k)).moduleSheaf ≅
       (holomorphicPushforward hp).obj ((trivial ℂ ℂ).power k).moduleSheaf) :=
-  ⟨floorDirectImageIso split hp ho Function.surjective_id isProperMap_id
+  ⟨floorDirectImageIso hp ho Function.surjective_id isProperMap_id
     connected ratio k⟩
 
 example (k : ℕ) : ∃ e : (CurveDivisor.line (D k)).sections ≃ₗ[ℂ] ((trivial ℂ ℂ).power k).sections,
     e (CurveDivisor.canonicalSection _ (floorDivisor_nonneg ho hc
       Function.surjective_id ratio k)) = (trivial ℂ ℂ).powSection u k :=
-  ⟨floorSectionsEquiv split hp ho Function.surjective_id isProperMap_id
+  ⟨floorSectionsEquiv hp ho Function.surjective_id isProperMap_id
     connected ratio k,
-    verticalSectionsEquiv_canonicalSection split hp ho Function.surjective_id
+    verticalSectionsEquiv_canonicalSection hp ho Function.surjective_id
       isProperMap_id connected _ _⟩
 
 end Vertical
@@ -1429,19 +1429,17 @@ theorem descent [CompactSpace Y] [ConnectedSpace Y] {ι : Type*}
       ∃ e : L.moduleSheaf ≅ (holomorphicPushforward (projection Y)).obj
           (L.pullback (projection Y)).moduleSheaf,
         ∀ s : L.sectionsOn U, e.hom.val.app (Opposite.op U) s = L.pullbackOn (projection Y) U s := by
-  let := ChartedSpace.secondCountable_of_sigmaCompact Surface Y
-  let e := LinearEquiv.refl ℂ Total
   have hs : Function.Surjective (Prod.snd : Y × ℂ → ℂ) := Prod.snd_surjective
   have ho := isOpenMap_of_surjective_to_curve (projection Y) hs
   have hpr : IsProperMap (Prod.snd : Y × ℂ → ℂ) := isProperMap_snd_of_compactSpace
   have hc (b : ℂ) (_ : ∀ x : Y × ℂ, x.2 = b →
       Function.Surjective (mfderiv 𝓘(ℂ, Total) 𝓘(ℂ) Prod.snd x)) :
       IsPreconnected ((Prod.snd : Y × ℂ → ℂ) ⁻¹' {b}) := (connected_fibers Y b).isPreconnected
-  exact ⟨L.bijective_pullbackOn_curve e (projection Y) ho hs hpr hc U,
-    L.bijective_pullbackSections_curve e (projection Y) ho hs hpr hc,
-    PicardGroup.injective_pullback_curve e (projection Y) ho hs hpr hc,
-    L.curvePullbackDirectImageIso e (projection Y) ho hs hpr hc,
-    L.curvePullbackDirectImageIso_hom_app e (projection Y) ho hs hpr hc U⟩
+  exact ⟨L.bijective_pullbackOn_curve (projection Y) ho hs hpr hc U,
+    L.bijective_pullbackSections_curve (projection Y) ho hs hpr hc,
+    PicardGroup.injective_pullback_curve (projection Y) ho hs hpr hc,
+    L.curvePullbackDirectImageIso (projection Y) ho hs hpr hc,
+    L.curvePullbackDirectImageIso_hom_app (projection Y) ho hs hpr hc U⟩
 
 open LineCocycle CategoryTheory in
 -- Test nonvanishing on a positive-dimensional fiber using the
@@ -2594,8 +2592,6 @@ example : ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : ChartedSpace (ℂ × ℂ)
   have hz : Q = 0 := by
     ext b
     exact hQ b (notMem_empty b)
-  let : SecondCountableTopology (Y × RiemannSphere) :=
-    ChartedSpace.secondCountable_of_sigmaCompact ((ℂ × ℂ) × ℂ) _
   obtain ⟨ψ⟩ := canonicalPower_product_directImage (F := ℂ × ℂ) (Y := Y) RiemannSphere
     (m := (6 : ℕ)) (by rw [he])
   have hdeg : A.degree = -12 := by
@@ -2868,9 +2864,7 @@ theorem floor_infinity (k : ℕ) :
 example (k : ℕ) (hk : 0 < k) :
     (roundedDegree (ratioDivisor ho isProperMap_id.isClosedMap Function.surjective_id r)
       (-3) k + 1).toNat = 0 := by
-  let _ : SecondCountableTopology RiemannSphere :=
-    ChartedSpace.secondCountable_of_sigmaCompact ℂ _
-  rw [← plurigenus_eq_roundedDegree split hp ho Function.surjective_id isProperMap_id
+  rw [← plurigenus_eq_roundedDegree hp ho Function.surjective_id isProperMap_id
     connected r A formula degree_A k, sphere_plurigenus, ite_eq_right hk.ne']
 
 open CategoryTheory
@@ -2885,9 +2879,7 @@ theorem unitRatio (b : RiemannSphere) : HasFiberRatioAt hp unitMap b 0 :=
   .inl ⟨rfl, fun _ _ ↦ one_ne_zero⟩
 
 theorem unitIso : CategoryTheory.IsIso (directMap hp unitMap) := by
-  let _ : SecondCountableTopology RiemannSphere :=
-    ChartedSpace.secondCountable_of_sigmaCompact ℂ _
-  exact (isIso_directMap_iff_fiberRatio_lt_one split hp ho Function.surjective_id
+  exact (isIso_directMap_iff_fiberRatio_lt_one hp ho Function.surjective_id
     isProperMap_id connected (q := fun _ ↦ 0) unitRatio).mpr (fun _ ↦ zero_lt_one)
 
 -- Even the negative signed powers have a nonzero restriction from
@@ -2897,9 +2889,7 @@ example (b : RiemannSphere) (m : ℤ) :
       (s : canonicalPower ℂ (fiberTube hp.continuous W) m),
       fiberRestrictionFromTube split hp
         (fun x ↦ by rw [mfderiv_id]; exact Function.surjective_id) ⟨b, hb⟩ m s ≠ 0 := by
-  let _ : SecondCountableTopology RiemannSphere :=
-    ChartedSpace.secondCountable_of_sigmaCompact ℂ _
-  let φ := (Omega.power m).curvePullbackDirectImageIso split hp ho Function.surjective_id
+  let φ := (Omega.power m).curvePullbackDirectImageIso hp ho Function.surjective_id
     isProperMap_id connected
   exact exists_nonzero_fiberRestrictionFromTube_of_directImage split hp _ φ b
 
@@ -2907,8 +2897,6 @@ example (b : RiemannSphere) (m : ℤ) :
 example (k : ℕ) :
     Nonempty (((Omega.power k).tensor (CurveDivisor.line 0)).moduleSheaf ≅
         (holomorphicPushforward hp).obj (Omega.power k).moduleSheaf) := by
-  let _ : SecondCountableTopology RiemannSphere :=
-    ChartedSpace.secondCountable_of_sigmaCompact ℂ _
   let _ := unitIso
   let φ := CategoryTheory.asIso (directMap hp unitMap)
   have h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b 0 := by
@@ -2921,7 +2909,7 @@ example (k : ℕ) :
     ext b
     simp [floorDivisor_apply]
   rw [← hD]
-  exact ⟨canonicalImageIsoOfEvaluation split hp ho Function.surjective_id
+  exact ⟨canonicalImageIsoOfEvaluation hp ho Function.surjective_id
     isProperMap_id connected φ (q := fun _ ↦ 0) h k⟩
 
 -- With the marked point retained, the same canonical line has a different
@@ -2930,13 +2918,11 @@ example (k : ℕ) :
 example : ∃ φ : ((A.pullback hp).tensor L).Iso Omega,
     ¬ CategoryTheory.IsIso (directMap hp
       (show (A.pullback hp).Hom Omega from φ.toHomLine.sectionsEquiv u)) := by
-  let _ : SecondCountableTopology RiemannSphere :=
-    ChartedSpace.secondCountable_of_sigmaCompact ℂ _
   have hK : ((A.pullback hp).tensor L).picardClass = Omega.picardClass := by
     rw [picardClass_tensor, ← formula]
   obtain ⟨φ⟩ := (picardClass_eq_iff _ _).mp hK
   refine ⟨φ, fun hφ ↦ ?_⟩
-  have ht := (isIso_directMap_tensor_iff split hp ho Function.surjective_id
+  have ht := (isIso_directMap_tensor_iff hp ho Function.surjective_id
     isProperMap_id connected φ r).mp hφ infinity
   simp [q, infinityDivisor, single_apply] at ht
 
@@ -3015,7 +3001,6 @@ theorem primary_plurigenera {Y : Type} [TopologicalSpace Y] [ChartedSpace (ℂ �
   have := hY.1.hausdorff
   have := hY.1.compact
   have := hY.1.connected
-  let _ : SecondCountableTopology Y := ChartedSpace.secondCountable_of_sigmaCompact (ℂ × ℂ) _
   obtain ⟨P, F, _, _, _, _, p, hp⟩ := hY.2.2
   have := compactSpace_complexTorus P
   have : ConnectedSpace (EllipticQuotient P) := hp.2.1.connectedSpace hp.1.continuous
@@ -3040,7 +3025,7 @@ theorem primary_plurigenera {Y : Type} [TopologicalSpace Y] [ChartedSpace (ℂ �
     rw [hQ, picardClass_clearedLine_zero]
     exact (picardClass_eq_one_iff A).mpr (isTrivial_trivial _ _)
   have ht : (clearedLine A Q).IsTorsion := ⟨1, Nat.one_pos, by simpa using hC⟩
-  have he := plurigenus_of_torsion_clearedLine (LinearEquiv.refl ℂ (ℂ × ℂ)) hp.1
+  have he := plurigenus_of_torsion_clearedLine hp.1
     hp.isOpenMap hp.2.1 hpr (fun b _ ↦ hp.isPreconnected_fiber b)
     (q := fun _ ↦ 0) h A formula ht k
   change plurigenus (ℂ × ℂ) Y k =
@@ -9637,5 +9622,90 @@ example {ι : Type} (L : LineCocycle E M ι) (b : B)
   simpa only [hr0] using he
 
 end RegularSectionJumpTests
+
+section CurveDescentInterfaceTests
+
+open CategoryTheory
+variable {E M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hs : Function.Surjective p)
+
+-- Openness and closedness are separate sufficient conditions.
+example (ho : IsOpenMap p) (g : B → ℂ) (U : Set B) (hU : IsOpen U) :
+    ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ) ∞ (g ∘ p) (p ⁻¹' U) ↔
+      ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ∞ g U :=
+  contMDiffOn_comp_curve_iff hp ho hs hU
+
+example (hclosed : IsClosedMap p) (g : B → ℂ) (U : Set B) (hU : IsOpen U) :
+    ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ) ∞ (g ∘ p) (p ⁻¹' U) ↔
+      ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ∞ g U :=
+  contMDiffOn_comp_curve_iff_of_isClosedMap hp hs hclosed hU
+
+variable (ho : IsOpenMap p) (hpr : IsProperMap p)
+  (hc : ∀ b, (∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) →
+    IsPreconnected (p ⁻¹' {b}))
+  {ι : Type*} (L : LineCocycle ℂ B ι) (U : TopologicalSpace.Opens B)
+
+-- The inverse gives a section on an arbitrary open, including one containing critical values.
+example (t : (L.pullback hp).sectionsOn (fiberTube hp.continuous U)) : L.sectionsOn U :=
+  (L.curvePullbackEquivOn hp ho hs hpr hc U).symm t
+
+example (t : (L.pullback hp).sectionsOn (fiberTube hp.continuous U)) :
+    ∃! s : L.sectionsOn U, L.pullbackOn hp U s = t :=
+  (L.bijective_pullbackOn_curve hp ho hs hpr hc U).existsUnique t
+
+example (s : L.sectionsOn U) :
+    L.curvePullbackEquivOn hp ho hs hpr hc U s = L.pullbackOn hp U s :=
+  L.curvePullbackEquivOn_apply hp ho hs hpr hc U s
+
+example (g : HolomorphicFunction ℂ U) :
+    curveFunctionsEquiv hp ho hs hpr hc U g =
+      holomorphicPullback (contMDiff_tubeProjection hp U) g :=
+  curveFunctionsEquiv_apply hp ho hs hpr hc U g
+
+example (g : HolomorphicFunction ℂ U) (x : fiberTube hp.continuous U) :
+    (show HolomorphicFunction E (fiberTube hp.continuous U) from
+      (curveDirectImageIso hp ho hs hpr hc).hom.val.app (Opposite.op U) g) x =
+        g (tubeProjection hp.continuous U x) := by
+  exact congrArg (fun f : HolomorphicFunction E (fiberTube hp.continuous U) => f x)
+    (curveDirectImageIso_hom_app hp ho hs hpr hc U g)
+
+example : Function.Injective (PicardGroup.pullback hp) :=
+  PicardGroup.injective_pullback_curve hp ho hs hpr hc
+
+example : orderOf (L.pullback hp).picardClass = orderOf L.picardClass :=
+  L.orderOf_pullback_curve hp ho hs hpr hc
+
+-- A previously supplied model splitting remains usable alongside the new comparison.
+example {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    (e : E ≃ₗ[ℂ] F × ℂ) :
+    Function.Bijective (L.pullbackOn hp U) ∧ Nonempty (E ≃ₗ[ℂ] F × ℂ) :=
+  ⟨L.bijective_pullbackOn_curve hp ho hs hpr hc U, ⟨e⟩⟩
+
+end CurveDescentInterfaceTests
+
+section EmptyCurveDescentTests
+
+variable {E M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [IsEmpty B]
+  {p : M → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p)
+  {ι : Type*} (L : LineCocycle ℂ B ι) (U : TopologicalSpace.Opens B)
+
+example : Function.Bijective (L.pullbackOn hp U) := by
+  have hempty (s : Set B) : s = ∅ := by
+    ext b
+    exact isEmptyElim b
+  have hs : Function.Surjective p := fun b ↦ isEmptyElim b
+  have ho : IsOpenMap p := fun s _ ↦ by rw [hempty (p '' s)]; exact isOpen_empty
+  have hclosed : IsClosedMap p := fun s _ ↦ by rw [hempty (p '' s)]; exact isClosed_empty
+  have hpr : IsProperMap p := isProperMap_iff_isClosedMap_and_compact_fibers.mpr
+    ⟨hp.continuous, hclosed, fun b ↦ isEmptyElim b⟩
+  have hc : ∀ b, (∀ x, p x = b → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) →
+      IsPreconnected (p ⁻¹' {b}) := fun b ↦ isEmptyElim b
+  exact L.bijective_pullbackOn_curve hp ho hs hpr hc U
+
+end EmptyCurveDescentTests
 
 end ComplexGeometry.Tests
