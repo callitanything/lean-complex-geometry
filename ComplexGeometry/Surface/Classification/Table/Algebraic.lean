@@ -25,8 +25,6 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   (M : MinimalModel E X)
   (ha : algebraicDimension E X = 2)
 
-include ha
-
 /-- A genus-zero ruling contributes to the rational row. For the
 other rulings the base itself supplies the witness to positive genus. -/
 theorem exists_hasClass_of_algebraic_cases
@@ -39,17 +37,14 @@ theorem exists_hasClass_of_algebraic_cases
         (IsK3Surface E M.Space ∨ IsEnriquesSurface E M.Space ∨
           IsBiellipticSurface E M.Space ∨ IsComplexTorus E M.Space)) ∨
       (kodairaDimension E X = 1 ∧ IsProperlyEllipticSurface E M.Space) ∨
-      (kodairaDimension E X = 2 ∧ IsSurfaceOfGeneralType E M.Space))
-    (hne : ¬ ∃ J : LineCocycle E M.Space M.Space, Module.finrank ℂ (J.homLine (canonicalLine E M.Space)).sections <
-      Module.finrank ℂ (J.cohomology 2)) :
+      (kodairaDimension E X = 2 ∧ IsSurfaceOfGeneralType E M.Space)) :
     ∃ c, M.HasClass c := by
   rcases h with ⟨_,h|e⟩ | ⟨_,h|h|h|h⟩ | ⟨_,h⟩ | ⟨_,h⟩
   · obtain ⟨B,t,c,i,u,k,v,n,p,hp⟩ := h
     have hr : IsRuledSurface E M.Space (curveGenus B) :=
       ⟨⟨inferInstance,inferInstance,inferInstance,inferInstance,M.finrank⟩,B,_,_,i,u,k,v,n,p,rfl,hp⟩
     by_cases hg : curveGenus B = 0
-    · exact ⟨.rational,(hr.isRationalSurface_iff_genus_zero
-        (M.algebraicDimension_eq.symm.trans ha) hne).mpr hg⟩
+    · exact ⟨.rational,hr.isRationalSurface_iff_genus_zero.mpr hg⟩
     exact ⟨.ruled,_,Nat.pos_of_ne_zero hg,hr⟩
   · exact ⟨.rational,isRationalSurface_of_plane M.finrank e.some⟩
   · exact ⟨.k3,h⟩
@@ -59,6 +54,7 @@ theorem exists_hasClass_of_algebraic_cases
   · exact ⟨.properlyElliptic,h⟩
   · exact ⟨.generalType,h⟩
 
+include ha in
 theorem exists_hasClass_of_algebraicDimension_two_or_obstruction :
     (∃ c, M.HasClass c) ∨
       (∃ A : LineCocycle E M.Space (Fin 2 → M.Space), 0 < A.intersectionNumber M.finrank A ∧
@@ -71,11 +67,7 @@ theorem exists_hasClass_of_algebraicDimension_two_or_obstruction :
         ∃ J : LineCocycle E m.Space m.Space, Module.finrank ℂ (J.homLine (canonicalLine E m.Space)).sections <
           Module.finrank ℂ (J.cohomology 2) := by
   rcases M.classification_of_algebraicDimension_two_or_obstruction ha with h|h
-  · by_cases he : ∃ J : LineCocycle E M.Space M.Space,
-        Module.finrank ℂ (J.homLine (canonicalLine E M.Space)).sections < Module.finrank ℂ (J.cohomology 2)
-    · obtain ⟨J,hJ⟩ := he
-      exact .inr (.inr (.inl ⟨J,hJ.ne⟩))
-    exact .inl (M.exists_hasClass_of_algebraic_cases ha h he)
+  · exact .inl (M.exists_hasClass_of_algebraic_cases h)
   exact .inr h
 
 end ComplexGeometry.MinimalModel

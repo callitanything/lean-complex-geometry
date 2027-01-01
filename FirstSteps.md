@@ -19,7 +19,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
 ```
 
-For a smaller import, use the module corresponding to the example you need. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In that example and the elliptic fibration example, `open scoped Manifold ContDiff` suffices.
+For a smaller import, use the module corresponding to the example you need. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In that example and the surface examples following it, `open scoped Manifold ContDiff` suffices.
 
 | Topic | Module |
 |---|---|
@@ -32,6 +32,9 @@ For a smaller import, use the module corresponding to the example you need. For 
 | A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
 | Kodaira fiber types | [ComplexGeometry.Surface.Elliptic.FiberClassification](ComplexGeometry/Surface/Elliptic/FiberClassification.lean) |
+| Rational ruled surfaces | [ComplexGeometry.Surface.Ruled.Rational.RationalRuling](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) |
+| The twelfth plurigenus | [ComplexGeometry.Surface.Elliptic.KodairaDimension.TwelfthPower](ComplexGeometry/Surface/Elliptic/KodairaDimension/TwelfthPower.lean) |
+| Kodaira surfaces | [ComplexGeometry.Surface.Classification.EnriquesKodaira](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -206,5 +209,41 @@ example [PreconnectedSpace X] {B : Type} [TopologicalSpace B] [ChartedSpace ℂ 
 ```
 
 Use `f.kodaira_fiber_classification b hm` for the [full statement](MainTheorems.md#kodaira-fiber-types), including the component weights and the geometry of reducible fibers.
+
+## Recognize a rational ruled surface
+
+If `h` presents a ruled surface over a curve of genus `g`, use the genus directly. Here is the genus-zero direction of the [rationality criterion](MainTheorems.md#ten-classes-of-compact-complex-surfaces).
+
+```lean
+example {g : ℕ} (h : IsRuledSurface E X g) (hg : g = 0) : IsRationalSurface E X :=
+  h.isRationalSurface_iff_genus_zero.mpr hg
+```
+
+## Test the twelfth plurigenus
+
+For a relatively minimal elliptic fibration over a curve of genus zero, vanishing of the twelfth plurigenus is equivalent to Kodaira dimension $-\infty$. Here `⊥` denotes $-\infty$.
+
+```lean
+example [PreconnectedSpace X] {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ) ∞ B] {p : X → B}
+    (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p)
+    (hb : curveGenus B = 0) (h : plurigenus E X 12 = 0) :
+    kodairaDimension E X = ⊥ :=
+  (f.kodairaDimension_eq_bot_iff_plurigenus_twelve hm hb).mpr h
+```
+
+## Identify a Kodaira surface
+
+For a minimal model `M` of a compact connected complex surface `X`, use the invariants of `X` to distinguish the two [Kodaira types](MainTheorems.md#ten-classes-of-compact-complex-surfaces). Both have Kodaira dimension zero. Their first Betti numbers differ.
+
+```lean
+example [ConnectedSpace X] (M : MinimalModel E X) (h : kodairaDimension E X = 0)
+    (hb : firstBettiNumber X = 3) : IsPrimaryKodairaSurface E M.Space :=
+  M.isPrimaryKodairaSurface_iff.mpr ⟨h, hb⟩
+
+example [ConnectedSpace X] (M : MinimalModel E X) (h : kodairaDimension E X = 0)
+    (hb : firstBettiNumber X = 1) : IsSecondaryKodairaSurface E M.Space :=
+  M.isSecondaryKodairaSurface_iff.mpr ⟨h, hb⟩
+```
 
 See the [theorem guide](MainTheorems.md) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.

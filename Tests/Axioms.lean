@@ -11473,9 +11473,9 @@ run_cmd do
 #print axioms ComplexGeometry.kodairaDimension_eq_one_of_elliptic_vanishing
 #print axioms ComplexGeometry.exists_zero_of_kodairaDimension_one
 #print axioms ComplexGeometry.kodairaDimension_eq_one_iff_elliptic_vanishing
-#print axioms ComplexGeometry.kodairaDimension_eq_zero_iff_twelfth_power_of_elliptic
-#print axioms ComplexGeometry.kodairaDimension_eq_bot_iff_plurigenus_twelve_of_elliptic
-#print axioms ComplexGeometry.kodairaDimension_eq_one_iff_twelfth_vanishing_of_elliptic
+#print axioms ComplexGeometry.IsEllipticFibration.kodairaDimension_eq_zero_iff_twelfth_power
+#print axioms ComplexGeometry.IsEllipticFibration.kodairaDimension_eq_bot_iff_plurigenus_twelve
+#print axioms ComplexGeometry.IsEllipticFibration.kodairaDimension_eq_one_iff_twelfth_vanishing
 #print axioms ComplexGeometry.plurigenus_eq_roundedOrbifoldDegree_of_elliptic
 #print axioms ComplexGeometry.kodairaDimension_eq_zero_iff_multipleFiberList
 #print axioms ComplexGeometry.kodairaDimension_eq_zero_iff_elliptic_cases
@@ -14062,7 +14062,8 @@ run_cmd do
 #print axioms ComplexGeometry.MinimalModel.class_unique
 #print axioms ComplexGeometry.MinimalModel.hasClass_iff_matches_of_exists
 #print axioms ComplexGeometry.MinimalModel.kodaira_surface_cases
-#print axioms ComplexGeometry.MinimalModel.kodaira_surface_recognition
+#print axioms ComplexGeometry.MinimalModel.isPrimaryKodairaSurface_iff
+#print axioms ComplexGeometry.MinimalModel.isSecondaryKodairaSurface_iff
 
 -- Lines of fiber degree one and twisted pencils on rulings
 #print axioms ComplexGeometry.exists_pairing_one_of_isotropic

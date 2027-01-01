@@ -52,6 +52,9 @@ theorem off_finite [CompactSpace B] (h : IsEllipticFibration E p) (e : E ≃ₗ[
 
 variable [PreconnectedSpace X] [PreconnectedSpace B]
 
+/-- A proper holomorphic map between preconnected Hausdorff complex manifolds is an elliptic
+fibration if it has a connected regular genus-one fiber with the specified model equivalence.
+The model, total space, and base are in `Type` as in the regular-fiber genus comparison. -/
 theorem of_regularFiber (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (hpr : IsProperMap p)
     (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
     (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
