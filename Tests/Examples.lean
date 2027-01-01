@@ -10522,4 +10522,56 @@ example [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
 
 end LocalFrameComparisonExamples
 
+section SmallManifoldExamples
+
+open scoped TauCeti.ComplexManifold ComplexGeometry.RiemannSphere
+
+universe u v
+
+variable {E : Type u} {X : Type v} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+
+example [FiniteDimensional ℂ E] [SigmaCompactSpace X] : Small.{0} X :=
+  small_of_sigmaCompact (E := E) (X := X)
+
+example [FiniteDimensional ℂ E] [SigmaCompactSpace X] :
+    SmallManifoldModel E X (Fin (Module.finrank ℂ E) → ℂ) :=
+  standardSmallManifoldModel (E := E) (X := X)
+
+example [Small.{0} X] {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (h : Nonempty (E ≃L[ℂ] F)) : SmallManifoldModel E X F :=
+  smallManifoldModelOfEquiv h
+
+example [Small.{0} X] [IsEmpty X] {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (h : Nonempty (E ≃L[ℂ] F)) : IsEmpty (smallManifoldModelOfEquiv (X := X) h).carrier :=
+  (smallManifoldModelOfEquiv (X := X) h).isEmpty
+
+example {F G : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [NormedAddCommGroup G] [NormedSpace ℂ G]
+    (A : SmallManifoldModel E X F) (B : SmallManifoldModel E X G) (x : A.carrier) :
+    B.equiv (A.comparison B x) = A.equiv x :=
+  A.comparison_apply B x
+
+example {F G H : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [NormedAddCommGroup G] [NormedSpace ℂ G] [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (A : SmallManifoldModel E X F) (B : SmallManifoldModel E X G)
+    (C : SmallManifoldModel E X H) :
+    (A.comparison B).trans (B.comparison C) = A.comparison C := by
+  apply A.comparison_unique C
+  intro x
+  change C.equiv (B.comparison C (A.comparison B x)) = A.equiv x
+  rw [SmallManifoldModel.comparison_apply, SmallManifoldModel.comparison_apply]
+
+example {Z : Type v} [TopologicalSpace Z] [IsEmpty Z] [SigmaCompactSpace Z]
+    [ChartedSpace (Fin 0 → ℂ) Z] [IsManifold 𝓘(ℂ, Fin 0 → ℂ) ∞ Z] :
+    IsEmpty (smallManifoldModel (E := Fin 0 → ℂ) (X := Z) (F := Fin 0 → ℂ) rfl).carrier :=
+  (smallManifoldModel (E := Fin 0 → ℂ) (X := Z) (F := Fin 0 → ℂ) rfl).isEmpty
+
+example (B : Type v) [TopologicalSpace B] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ) ∞ B] [CompactSpace B] [T2Space B] [ConnectedSpace B] :
+    firstBettiNumber B = 0 ↔ Nonempty (B ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ RiemannSphere) :=
+  firstBettiNumber_eq_zero_iff_sphere (B := B)
+
+end SmallManifoldExamples
+
 end ComplexGeometry.Tests

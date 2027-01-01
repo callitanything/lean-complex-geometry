@@ -462,6 +462,8 @@ Hence the odd Betti numbers are even by `even_finrank_integralHomology`, and $b_
 
 For any compact Hausdorff smooth complex curve $C$ modeled on $\mathbb C$, [`firstBettiNumber_eq_two_mul_curveGenus`](ComplexGeometry/Curve/Topology/CurveBetti.lean) gives $b_1(C)=2g$ with $g=\dim_{\mathbb C} H^1(C,\mathcal O_C)$ (`curveGenus_eq_finrank_holomorphicCohomology`). The formula allows disconnected curves. The criterion that a curve of genus zero is the Riemann sphere requires connectedness.
 
+For a connected curve as above, [`firstBettiNumber_eq_zero_iff_sphere`](ComplexGeometry/Curve/Topology/CurveBetti.lean) gives $b_1(C)=0$ if and only if $C$ is biholomorphic to the Riemann sphere. This criterion works in any universe. The [universe comparison](FirstSteps.md#apply-a-theorem-stated-in-type) gives a small copy, and the first Betti number agrees with that of the original curve.
+
 For the classical statements, see Daniel Huybrechts, [*Complex Geometry: An Introduction*](https://link.springer.com/book/10.1007/b137952) (2005), Definition 2.6.20 and Corollary 2.6.21 on p. 109 for Dolbeault cohomology, and Corollary 3.2.12 on p. 129 for the Hodge decomposition and conjugation. The book states the Dolbeault comparison without compactness. The comparison here assumes compactness. For Hodge numbers and their symmetry, see Definition 2.2.23 on p. 73 and the Hodge diamond on p. 138.
 
 ### The del-delbar lemma

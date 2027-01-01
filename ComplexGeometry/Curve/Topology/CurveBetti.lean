@@ -9,6 +9,8 @@ import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.GenusZero
 import TauCeti.Geometry.Manifold.Complex.FiniteCWType
 import TauCeti.Geometry.Manifold.Complex.FundamentalClass
+import ComplexGeometry.Manifold.Chart.SmallModel
+import ComplexGeometry.Topology.Betti.Universe
 import ComplexGeometry.Manifold.Hermitian.Hodge
 import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 
@@ -53,15 +55,39 @@ theorem firstBettiNumber_eq_two_mul_curveGenus :
   have hg := curveGenus_eq_finrank_holomorphicCohomology B
   simpa only [hg] using h
 
+/-- A compact connected Hausdorff complex curve has genus zero exactly when it is
+biholomorphic to the Riemann sphere. -/
 theorem curveGenus_eq_zero_iff_sphere :
     curveGenus B = 0 ↔ Nonempty (B ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ RiemannSphere) := by
   rw [← CurveDivisor.analyticGenus_eq_curveGenus]
   rw [RiemannSphere.sphereCharts_eq_onePoint]
   exact TauCeti.RiemannSurface.analyticGenus_eq_zero_iff_nonempty_diffeomorph_onePoint
 
-theorem firstBettiNumber_eq_zero_iff_sphere :
+private theorem firstBettiNumber_eq_zero_iff_sphere_small :
     firstBettiNumber B = 0 ↔ Nonempty (B ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ RiemannSphere) := by
   rw [← curveGenus_eq_zero_iff_sphere, firstBettiNumber_eq_two_mul_curveGenus]
   simp
+
+/-- A compact connected Hausdorff complex curve has first Betti number zero exactly
+when it is biholomorphic to the Riemann sphere. The curve may lie in any universe. -/
+theorem firstBettiNumber_eq_zero_iff_sphere (B : Type*) [TopologicalSpace B]
+    [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [CompactSpace B] [T2Space B]
+    [ConnectedSpace B] :
+    firstBettiNumber B = 0 ↔ Nonempty (B ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ RiemannSphere) := by
+  let S : SmallManifoldModel ℂ B ℂ := smallManifoldModel (E := ℂ) (X := B) (F := ℂ) rfl
+  let e := S.equiv
+  let : CompactSpace S.carrier := S.compactSpace
+  let : T2Space S.carrier := S.t2Space
+  let : ConnectedSpace S.carrier := S.connectedSpace
+  let : LocallyPathConnectedSpace B := ChartedSpace.locallyPathConnectedSpace ℂ B
+  let : PathConnectedSpace B := PathConnectedSpace.of_locallyPathConnectedSpace
+  have hb : firstBettiNumber B = firstBettiNumber S.carrier :=
+    firstBettiNumber_eq_of_homeomorph_of_pathConnected ⟨e.toHomeomorph.symm⟩
+  rw [hb, firstBettiNumber_eq_zero_iff_sphere_small S.carrier]
+  constructor
+  · rintro ⟨f⟩
+    exact ⟨e.symm.trans f⟩
+  · rintro ⟨f⟩
+    exact ⟨e.trans f⟩
 
 end ComplexGeometry

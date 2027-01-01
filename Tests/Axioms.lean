@@ -17209,3 +17209,24 @@ run_cmd do
 #print axioms ComplexGeometry.HolomorphicModule.hasLocalFrames_of_isLocallyFree_of_isFiniteType_of_finrank
 #print axioms ComplexGeometry.HolomorphicModule.hasLocalFrames_of_isLocallyFree_of_isFiniteType_at
 #print axioms ComplexGeometry.HolomorphicModule.isLocallyConstant_finrank_moduleFiber_of_isLocallyFree_of_isFiniteType
+
+#print axioms ComplexGeometry.SmallManifoldModel
+#print axioms ComplexGeometry.SmallManifoldModel.carrier
+#print axioms ComplexGeometry.SmallManifoldModel.topology
+#print axioms ComplexGeometry.SmallManifoldModel.charts
+#print axioms ComplexGeometry.SmallManifoldModel.manifold
+#print axioms ComplexGeometry.SmallManifoldModel.equiv
+#print axioms ComplexGeometry.smallManifoldModelOfEquiv
+#print axioms ComplexGeometry.smallManifoldModelOfFinrank
+#print axioms ComplexGeometry.smallManifoldModel
+#print axioms ComplexGeometry.standardSmallManifoldModel
+#print axioms ComplexGeometry.small_of_secondCountable_t0
+#print axioms ComplexGeometry.small_of_sigmaCompact
+#print axioms ComplexGeometry.SmallManifoldModel.comparison
+#print axioms ComplexGeometry.SmallManifoldModel.comparison_apply
+#print axioms ComplexGeometry.SmallManifoldModel.comparison_unique
+#print axioms ComplexGeometry.firstBettiNumber_eq_of_homeomorph_of_pathConnected
+#print axioms ComplexGeometry.SmallManifoldModel.compactSpace
+#print axioms ComplexGeometry.SmallManifoldModel.t2Space
+#print axioms ComplexGeometry.SmallManifoldModel.connectedSpace
+#print axioms ComplexGeometry.SmallManifoldModel.isEmpty
