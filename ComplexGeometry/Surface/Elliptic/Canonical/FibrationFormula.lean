@@ -8,7 +8,7 @@ public import ComplexGeometry.Surface.Elliptic.KodairaDimension.SectionPeriod
 # Applying the canonical bundle formula without auxiliary fiber data
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -30,20 +30,41 @@ namespace IsEllipticFibration
 
 include hm
 
-/-- The same first higher direct image gives the degree, the canonical line
-and the dimensions of the sections of all its nonnegative powers. -/
+/-- The complete canonical bundle and direct-image formula for a relatively minimal elliptic
+fibration on a compact preconnected Hausdorff surface over a compact connected Hausdorff curve. The chosen
+regular fiber is used only in the proof. The model, surface, and curve are in `Type` as in the
+higher direct image comparison. -/
+theorem exists_elliptic_dual_formula :
+    ∃ R : LineCocycle ℂ B B,
+      Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage h.holomorphic) ∧
+      structureEulerChar E X = -R.degree ∧
+      R.homCanonical.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
+      ∃ (φ : R.homCanonical.moduleSheaf ≅ (holomorphicPushforward h.holomorphic).obj (canonicalLine E X).moduleSheaf)
+        (ψ : ((R.homCanonical.pullback h.holomorphic).tensor (multipleFiberLine h.holomorphic h.surjective)).Iso (canonicalLine E X)),
+        ψ.toHomLine.sectionsEquiv (multipleFiberSection h.holomorphic h.surjective) = evaluationHom h.holomorphic φ.hom ∧
+        (∀ b, HasProportionalFiberAt h.holomorphic (evaluationHom h.holomorphic φ.hom) b
+          (multipleFiberCorrection h.holomorphic h.surjective b)) ∧
+        ∀ k : ℕ, Nonempty ((roundedLine R.homCanonical (multipleFiberCorrection h.holomorphic h.surjective) k).moduleSheaf ≅
+          (holomorphicPushforward h.holomorphic).obj ((canonicalLine E X).power k).moduleSheaf) ∧
+          plurigenus E X k =
+            finrank ℂ (roundedLine R.homCanonical (multipleFiberCorrection h.holomorphic h.surjective) k).sections := by
+  obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFiber
+  obtain ⟨hs,R,hR,hχ,hdeg,φ,ψ,he,hprop,hP⟩ :=
+    LineCocycle.exists_elliptic_dual_formula h.holomorphic e c hd hc hg hm
+  exact ⟨R,hR,hχ,hdeg,φ,ψ,he,hprop,hP⟩
+
+/-- For a relatively minimal elliptic fibration on a compact preconnected Hausdorff surface over
+a compact connected Hausdorff curve, the first higher direct image gives the degree, canonical line,
+and plurigenera. The model, surface, and curve are in `Type` as in the higher direct image. -/
 theorem exists_canonical_formula :
     ∃ R : LineCocycle ℂ B B, Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage h.holomorphic) ∧
       structureEulerChar E X = -R.degree ∧
-      let A := R.homLine (canonicalLine ℂ B)
-      A.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
-      Nonempty (((A.pullback h.holomorphic).tensor
+      R.homCanonical.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
+      Nonempty (((R.homCanonical.pullback h.holomorphic).tensor
         (multipleFiberLine h.holomorphic h.surjective)).Iso (canonicalLine E X)) ∧
       ∀ k : ℕ, plurigenus E X k =
-        finrank ℂ (roundedLine A (multipleFiberCorrection h.holomorphic h.surjective) k).sections := by
-  obtain ⟨e,c,hd,hc,hg⟩ := h.exists_regularFiber
-  obtain ⟨_,R,hR,hχ,hdeg,_,ψ,_,_,hP⟩ :=
-    exists_elliptic_dual_formula h.holomorphic e c hd hc hg hm
+        finrank ℂ (roundedLine R.homCanonical (multipleFiberCorrection h.holomorphic h.surjective) k).sections := by
+  obtain ⟨R,hR,hχ,hdeg,_,ψ,_,_,hP⟩ := h.exists_elliptic_dual_formula hm
   exact ⟨R,hR,hχ,hdeg,⟨ψ⟩,fun k ↦ (hP k).2⟩
 
 theorem kodairaDimension_eq :

@@ -8,11 +8,17 @@ public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
 
 /-! # Punctured covers for class VII surfaces containing a curve -/
 
-@[expose] public noncomputable section
+public noncomputable section
 open Function Filter Set TopologicalSpace IsManifold Module CategoryTheory Opposite Topology
 open scoped ContDiff Manifold Topology
 namespace ComplexGeometry
 open LineCocycle
+/-- The complex model of a compact complex surface is nontrivial because its dimension is two. -/
+theorem IsCompactComplexSurface.nontrivial_model {V Y : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [TopologicalSpace Y] [ChartedSpace V Y]
+    (h : IsCompactComplexSurface V Y) : Nontrivial V :=
+  nontrivial_of_finrank_pos (R := ℂ) (by rw [h.dimension]; decide)
+
 variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   [T2Space X] [CompactSpace X] [ConnectedSpace X] {S : Set X}
@@ -28,17 +34,19 @@ theorem IsCompactComplexSurface.algebraicDimension_ne_two_of_bettiNumber_eq_zero
   rw [hzero] at hp
   exact lt_irrefl 0 hp
 
-omit [T2Space X] [CompactSpace X] [ConnectedSpace X] in
-/-- A class VII surface with b₂ = 0 and a nonempty analytic curve has a punctured cover. -/
+omit [FiniteDimensional ℂ E] [T2Space X] [CompactSpace X] [ConnectedSpace X] in
+/-- A compact connected Hausdorff class VII surface with $b_2 = 0$ and a nonempty analytic
+curve has a holomorphic punctured cover. The model and surface are in `Type` as in the existing
+algebraic-dimension and cohomology comparisons. -/
 theorem IsClassVII.hasPuncturedCover_of_curve
     (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0)
     (hS : IsAnalyticHypersurface E S) (hne : S.Nonempty) :
-    let _ : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
-    HasPuncturedCover E X := by
+    @HasPuncturedCover E X _ _ hVII.1.nontrivial_model _ _ := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ hVII.1.dimension
   let : T2Space X := hVII.1.hausdorff
   let : CompactSpace X := hVII.1.compact
   let : ConnectedSpace X := hVII.1.connected
-  let : Nontrivial E := nontrivial_of_finrank_pos (R := ℂ) (by rw [hVII.1.dimension]; decide)
+  let : Nontrivial E := hVII.1.nontrivial_model
   rcases hVII.1.algebraicDimension_cases with ha | ha | ha
   · obtain ⟨x,hx⟩ := hne
     have hx' : x ∈ ⋃ T ∈ analyticComponents E S, T := by

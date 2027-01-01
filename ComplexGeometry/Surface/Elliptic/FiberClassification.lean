@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Multiple.TypeConstraint
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
 
 /-! # Classification of fibers of a relatively minimal elliptic fibration -/
 
-@[expose] public noncomputable section
+public noncomputable section
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
 namespace ComplexGeometry.IsEllipticFibration
@@ -13,27 +14,71 @@ open LineCocycle
 variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
-  [CompactSpace X] [PreconnectedSpace X] [T2Space X]
-  {p : X → B} (f : IsEllipticFibration E p) (b : B)
+  [PreconnectedSpace X] {p : X → B} (f : IsEllipticFibration E p) (b : B)
+
+/-- A fiber of an elliptic fibration defines a compact effective divisor. Properness and connected
+fibers provide compactness of the divisor without requiring a compact total space. -/
+theorem isCompactFiberDivisor : IsCompactDivisor (fiberDivisorSection f.holomorphic b) :=
+  isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
+
+/-- The greatest common divisor of the weights of the irreducible components of the fiber. -/
+@[expose] def fiberMultiplicity : ℕ :=
+  let D := f.isCompactFiberDivisor b
+  letI := D.finite.fintype
+  D.multiplicity
+
+/-- The weight of a fiber component after removal of the common fiber multiplicity. -/
+@[expose] def fiberPrimitiveWeight
+    (i : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) : ℕ :=
+  let D := f.isCompactFiberDivisor b
+  letI := D.finite.fintype
+  D.primitiveWeight i
+
+/-- Each fiber of an elliptic fibration over a Hausdorff curve has positive multiplicity.
+The total space is assumed preconnected. -/
+theorem fiberMultiplicity_pos : 0 < f.fiberMultiplicity b := by
+  let D := f.isCompactFiberDivisor b
+  let := D.finite.fintype
+  obtain ⟨x,hx⟩ := f.surjective b
+  exact D.multiplicity_pos ⟨x, (fiberDivisorSection_zero_iff f.holomorphic b x).2 hx⟩
+
+/-- On a preconnected total space over a Hausdorff curve, each component weight is the
+fiber multiplicity times its primitive weight. This also applies to nonminimal fibrations. -/
+theorem fiberWeight_eq_mul_primitiveWeight
+    (i : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) :
+    (f.isCompactFiberDivisor b).weight i = f.fiberMultiplicity b * f.fiberPrimitiveWeight b i := by
+  let D := f.isCompactFiberDivisor b
+  let := D.finite.fintype
+  exact (D.multiplicity_mul_primitiveWeight i).symm
+
+/-- The fibration multiplicity agrees with the general fiber multiplicity on a compact total
+space over a nontrivial curve. -/
+theorem fiberMultiplicity_eq [CompactSpace X] [Nontrivial B] :
+    f.fiberMultiplicity b = ComplexGeometry.fiberMultiplicity f.holomorphic f.surjective b := by
+  let := (f.isCompactFiberDivisor b).finite.fintype
+  exact (ComplexGeometry.fiberMultiplicity_eq f.holomorphic f.surjective b
+    (f.isCompactFiberDivisor b)).symm
+
+variable [CompactSpace X] [T2Space X]
 
 /-- The reduced support, incidence, and primitive weights of a fiber of the given type. -/
-def FiberGeometry (ty : KodairaFiberType) : Prop :=
-  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
+@[expose] def FiberGeometry (ty : KodairaFiberType) : Prop :=
+  let D := f.isCompactFiberDivisor b
   let := D.finite.fintype
   let C := ↥(divisorComponents (fiberDivisorSection f.holomorphic b))
   let G := curveIntersectionGraph E {x | (fiberDivisorSection f.holomorphic b).val x = 0}
   (Nat.card C = 1 ∧ IrreducibleFiberShape E (p ⁻¹' {b}) ty ∧
-    ∀ i, D.primitiveWeight i = 1) ∨
+    ∀ i, f.fiberPrimitiveWeight b i = 1) ∨
   (Nat.card C = 2 ∧ ∃ i j : C, i ≠ j ∧ (∀ a, a = i ∨ a = j) ∧
     SmallReducibleFiberShape E (p ⁻¹' {b}) C (fun a ↦ a.val) ty ∧
-    (∀ i, D.primitiveWeight i = 1) ∧ D.componentMatrix f.dimension i j = 2) ∨
+    (∀ i, f.fiberPrimitiveWeight b i = 1) ∧ D.componentMatrix f.dimension i j = 2) ∨
   (Nat.card C = 3 ∧ ∃ i j k : C, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
     (∀ a, a = i ∨ a = j ∨ a = k) ∧
     SmallReducibleFiberShape E (p ⁻¹' {b}) C (fun a ↦ a.val) ty ∧
-    (∀ i, D.primitiveWeight i = 1) ∧ D.componentMatrix f.dimension i j = 1 ∧
+    (∀ i, f.fiberPrimitiveWeight b i = 1) ∧ D.componentMatrix f.dimension i j = 1 ∧
     D.componentMatrix f.dimension i k = 1 ∧ D.componentMatrix f.dimension j k = 1) ∨
   (4 ≤ Nat.card C ∧ ∃ kind : IntersectionMatrix.LargeGraphKind,
-    kind.toKodairaFiberType = ty ∧ IntersectionMatrix.LargeGraphShape G D.primitiveWeight kind ∧
+    kind.toKodairaFiberType = ty ∧ IntersectionMatrix.LargeGraphShape G (f.fiberPrimitiveWeight b) kind ∧
     (∀ x ∈ p ⁻¹' {b}, (∀ i j : C, x ∈ i.val → x ∈ j.val → i = j) →
       x ∈ hypersurfaceRegularLocus E (p ⁻¹' {b})) ∧
     (∀ i j, G.Adj i j → ∃ x, i.val ∩ j.val = {x} ∧
@@ -46,7 +91,8 @@ def FiberGeometry (ty : KodairaFiberType) : Prop :=
       (i = k ∧ j = l) ∨ (i = l ∧ j = k))
 
 omit [CompactSpace X] in
-/-- The type is independent of all component and local-coordinate choices. -/
+/-- For a fiber over a Hausdorff curve, two described Kodaira geometries have the same type.
+The model, total space, and base lie in `Type` as in the component classification. -/
 theorem fiberGeometry_unique {a c : KodairaFiberType}
     (ha : f.FiberGeometry b a) (hc : f.FiberGeometry b c) : a = c := by
   classical
@@ -67,11 +113,10 @@ theorem fiberGeometry_unique {a c : KodairaFiberType}
     rw [hk] at hka
     exact hka.symm.trans hkc
 
-/-- A multiple fiber has a type in the I series. -/
+/-- On a compact Hausdorff surface, a multiple fiber of a relatively minimal elliptic
+fibration has a Kodaira type in the I series. -/
 theorem fiberGeometry_multiple (hm : IsRelativelyMinimal E p)
-    (hmult : let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
-      let := D.finite.fintype
-      1 < D.multiplicity) {ty : KodairaFiberType} (h : f.FiberGeometry b ty) :
+    (hmult : 1 < f.fiberMultiplicity b) {ty : KodairaFiberType} (h : f.FiberGeometry b ty) :
     ∃ n, ty = .I n := by
   rcases h with ⟨_,hshape,_⟩ | ⟨_,_,_,_,_,hshape,_,_⟩ |
     ⟨_,_,_,_,_,_,_,_,hshape,_,_,_,_⟩ | ⟨_,kind,hkind,hshape,_⟩
@@ -81,7 +126,8 @@ theorem fiberGeometry_multiple (hm : IsRelativelyMinimal E p)
   · obtain ⟨n,hn⟩ := f.multiple_large_type b hm hmult kind hshape
     exact ⟨n,hkind.symm.trans hn⟩
 
-/-- Every relatively minimal elliptic fiber has one of the listed geometries. -/
+/-- On a compact Hausdorff surface, every fiber of a relatively minimal elliptic fibration has
+one of the listed Kodaira geometries. -/
 theorem fiberGeometry_exists (hm : IsRelativelyMinimal E p) :
     ∃ ty, f.FiberGeometry b ty := by
   classical
@@ -118,36 +164,27 @@ theorem fiberGeometry_exists (hm : IsRelativelyMinimal E p) :
         obtain ⟨kind,⟨hshape,_,hregular,hnodes,hedges⟩,_⟩ := f.component_graph_large_classification b hm h4
         exact ⟨kind.toKodairaFiberType,Or.inr (Or.inr (Or.inr ⟨h4,kind,rfl,hshape,hregular,hnodes,hedges⟩))⟩
 
-/-- A fiber has a unique type and positive multiplicity, with its component geometry and weights. -/
+/-- Every fiber of a relatively minimal elliptic fibration on a compact Hausdorff surface has a
+unique Kodaira type and positive multiplicity, with the stated component geometry and weights.
+The model, total space, and base lie in `Type` as in the component classification. -/
 theorem kodaira_fiber_classification (hm : IsRelativelyMinimal E p) :
-    let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
-    let := D.finite.fintype
     ∃! data : KodairaFiberType × ℕ,
-      data.2 = D.multiplicity ∧ 0 < data.2 ∧ f.FiberGeometry b data.1 ∧
-      (∀ i, D.weight i = data.2 * D.primitiveWeight i) ∧
+      data.2 = f.fiberMultiplicity b ∧ 0 < data.2 ∧ f.FiberGeometry b data.1 ∧
+      (∀ i, (f.isCompactFiberDivisor b).weight i = data.2 * f.fiberPrimitiveWeight b i) ∧
       (∀ i, 2 ≤ Nat.card ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) →
-        D.componentMatrix f.dimension i i = -2 ∧ (D.component i).arithmeticGenus = 0 ∧
+        (f.isCompactFiberDivisor b).componentMatrix f.dimension i i = -2 ∧ ((f.isCompactFiberDivisor b).component i).arithmeticGenus = 0 ∧
         ∃ j : RiemannSphere → X, IsEmbeddedRationalCurve E j ∧ range j = i.val) ∧
       (1 < data.2 → ∃ n, data.1 = .I n) := by
   classical
-  dsimp only
-  let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
+  let D := f.isCompactFiberDivisor b
   let := D.finite.fintype
   obtain ⟨ty,hty⟩ := f.fiberGeometry_exists b hm
-  have hpos : 0 < D.multiplicity := by
-    obtain ⟨x,hx⟩ := f.surjective b
-    apply D.multiplicity_pos
-    refine ⟨x,?_⟩
-    have : x ∈ {y | (fiberDivisorSection f.holomorphic b).val y = 0} := by
-      rw [fiberDivisor_support]; exact hx
-    exact this
-  have hweights (i : _) : D.weight i = D.multiplicity * D.primitiveWeight i :=
-    (D.multiplicity_mul_primitiveWeight i).symm
   have hcomp (i : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) (hcard : 2 ≤ Nat.card ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) := by
     let : Nontrivial ↥(divisorComponents (fiberDivisorSection f.holomorphic b)) :=
       Fintype.one_lt_card_iff_nontrivial.mp (by rw [← Nat.card_eq_fintype_card]; omega)
     exact f.component_of_reducible b hm i
-  refine ⟨(ty,D.multiplicity),⟨rfl,hpos,hty,hweights,hcomp,?_⟩,?_⟩
+  refine ⟨(ty, f.fiberMultiplicity b), ⟨rfl, f.fiberMultiplicity_pos b, hty,
+    f.fiberWeight_eq_mul_primitiveWeight b, hcomp, ?_⟩, ?_⟩
   · exact fun hmult ↦ f.fiberGeometry_multiple b hm hmult hty
   · intro other ho
     apply Prod.ext

@@ -13219,7 +13219,7 @@ example : ∃ ty : KodairaFiberType, ∃ m : ℕ,
   intro other ho
   have he : (other,data.2) = data := hunique (other,data.2)
     ⟨h.1,h.2.1,ho,h.2.2.2.1,h.2.2.2.2.1,
-      fun hmult ↦ f.fiberGeometry_multiple b hm (by dsimp only; rw [← h.1]; exact hmult) ho⟩
+      fun hmult ↦ f.fiberGeometry_multiple b hm (by rw [← h.1]; exact hmult) ho⟩
   exact congrArg Prod.fst he
 
 example :
@@ -13229,14 +13229,10 @@ example :
   obtain ⟨data,h,_⟩ := f.kodaira_fiber_classification b hm
   exact ⟨data.2,h.1,h.2.1,h.2.2.2.1⟩
 
-example (hmult : let D := isCompactDivisor_of_connected_fibers f.holomorphic b f.proper f.connected
-      let := D.finite.fintype
-      1 < D.multiplicity) :
-    ∃ n, f.FiberGeometry b (.I n) := by
-  obtain ⟨data,h,_⟩ := f.kodaira_fiber_classification b hm
-  have hmult' : 1 < data.2 := by rw [h.1]; exact hmult
-  obtain ⟨n,hn⟩ := h.2.2.2.2.2 hmult'
-  exact ⟨n,hn ▸ h.2.2.1⟩
+example (hmult : 1 < f.fiberMultiplicity b) : ∃ n, f.FiberGeometry b (.I n) := by
+  obtain ⟨ty, hty⟩ := f.fiberGeometry_exists b hm
+  obtain ⟨n, hn⟩ := f.fiberGeometry_multiple b hm hmult hty
+  exact ⟨n, hn ▸ hty⟩
 
 variable {V : Type*} [Fintype V] (G : SimpleGraph V) (w : V → ℕ)
   (hbal : ∀ v, 2 * w v = ∑ u, if G.Adj v u then w u else 0)
@@ -14730,7 +14726,7 @@ section ClassVIICurveCoverTests
 
 open Function TopologicalSpace IsManifold
 
-variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] {S : Set X}
 
 example (hVII : IsClassVII E X) (hb : bettiNumber X 2 = 0)
@@ -16334,5 +16330,169 @@ example (X : Type) [TopologicalSpace X] [FiniteCWType X] :
   rw [topologicalEulerChar_eq_eulerChar]
 
 end TopologicalEulerExamples
+
+/-! Regular fibers, elliptic fibrations and class VII surfaces. -/
+
+open Function CategoryTheory LineCocycle CurveDivisor
+
+section VII
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] {S : Set X}
+
+example (h : IsClassVII E X) (hb : bettiNumber X 2 = 0)
+    (hS : IsAnalyticHypersurface E S) (hne : S.Nonempty) :
+    @HasPuncturedCover E X _ _ h.1.nontrivial_model _ _ :=
+  h.hasPuncturedCover_of_curve hb hS hne
+
+example [Nontrivial E] (h : IsClassVII E X) (hb : bettiNumber X 2 = 0)
+    (hS : IsAnalyticHypersurface E S) (hne : S.Nonempty) : HasPuncturedCover E X :=
+  h.hasPuncturedCover_of_curve hb hS hne
+
+end VII
+
+section Fiber
+
+variable {E F M : Type} {B : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+  [TopologicalSpace B] [T1Space B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ) (hF : Module.finrank ℂ F = 2)
+  (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+  (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+  (hb : bettiNumber M 2 = 0)
+
+example : let A := regularFiberAtlas e hp b hy
+    letI := A.chartedSpace
+    letI := A.isManifold
+    letI := paracompactSpace_fiber hp.continuous b
+    IsMinimalSurface F ↥(p ⁻¹' {b}) ∧
+      (canonicalLine F ↥(p ⁻¹' {b})).rationalFirstChern = 0 ∧
+      complexEulerClass F (TangentSpace 𝓘(ℂ,F) : ↥(p ⁻¹' {b}) → Type) (r := 1) hF = 0 ∧
+      topologicalEulerChar ↥(p ⁻¹' {b}) = 0 := by
+  let A := regularFiberAtlas e hp b hy
+  let := A.chartedSpace
+  let := A.isManifold
+  let := paracompactSpace_fiber hp.continuous b
+  let z := regularFiber_surface_invariants e hF hp b hy hb
+  exact ⟨z.minimal, z.canonicalFirstChern, z.tangentEuler, z.topologicalEuler⟩
+
+end Fiber
+
+section Classification
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
+  [PreconnectedSpace X] {p : X → B}
+  (f : IsEllipticFibration E p) (b : B)
+
+example : 0 < f.fiberMultiplicity b := f.fiberMultiplicity_pos b
+
+example (i : ↥(divisorComponents (fiberDivisorSection f.holomorphic b))) :
+    (f.isCompactFiberDivisor b).weight i = f.fiberMultiplicity b * f.fiberPrimitiveWeight b i :=
+  f.fiberWeight_eq_mul_primitiveWeight b i
+
+example [CompactSpace X] [Nontrivial B] :
+    f.fiberMultiplicity b = fiberMultiplicity f.holomorphic f.surjective b :=
+  f.fiberMultiplicity_eq b
+
+example [CompactSpace X] [T2Space X] (hm : IsRelativelyMinimal E p) :
+    ∃! ty, f.FiberGeometry b ty := by
+  obtain ⟨ty, ht⟩ := f.fiberGeometry_exists b hm
+  exact ⟨ty, ht, fun _ h ↦ f.fiberGeometry_unique b h ht⟩
+
+end Classification
+
+example {B κ : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+    (R : LineCocycle ℂ B κ) : R.homCanonical = R.homLine (canonicalLine ℂ B) := rfl
+
+section Dual
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space X] [CompactSpace X] [PreconnectedSpace X]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
+  (f : IsEllipticFibration E p) (hm : IsRelativelyMinimal E p)
+
+-- Recover the shorter formula with its original local notation.
+example :
+    ∃ R : LineCocycle ℂ B B, Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage f.holomorphic) ∧
+      structureEulerChar E X = -R.degree ∧
+      let A := R.homLine (canonicalLine ℂ B)
+      A.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
+      Nonempty (((A.pullback f.holomorphic).tensor
+        (multipleFiberLine f.holomorphic f.surjective)).Iso (canonicalLine E X)) ∧
+      ∀ k : ℕ, plurigenus E X k =
+        finrank ℂ (roundedLine A (multipleFiberCorrection f.holomorphic f.surjective) k).sections :=
+  f.exists_canonical_formula hm
+
+example :
+    ∃ R : LineCocycle ℂ B B,
+      Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage f.holomorphic) ∧
+      structureEulerChar E X = -R.degree ∧
+      R.homCanonical.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
+      ∃ (φ : R.homCanonical.moduleSheaf ≅ (holomorphicPushforward f.holomorphic).obj (canonicalLine E X).moduleSheaf)
+        (ψ : ((R.homCanonical.pullback f.holomorphic).tensor (multipleFiberLine f.holomorphic f.surjective)).Iso (canonicalLine E X)),
+        ψ.toHomLine.sectionsEquiv (multipleFiberSection f.holomorphic f.surjective) = evaluationHom f.holomorphic φ.hom ∧
+        (∀ b, HasProportionalFiberAt f.holomorphic (evaluationHom f.holomorphic φ.hom) b
+          (multipleFiberCorrection f.holomorphic f.surjective b)) ∧
+        ∀ k : ℕ, Nonempty ((roundedLine R.homCanonical (multipleFiberCorrection f.holomorphic f.surjective) k).moduleSheaf ≅
+          (holomorphicPushforward f.holomorphic).obj ((canonicalLine E X).power k).moduleSheaf) ∧
+          plurigenus E X k =
+            finrank ℂ (roundedLine R.homCanonical (multipleFiberCorrection f.holomorphic f.surjective) k).sections :=
+  f.exists_elliptic_dual_formula hm
+
+end Dual
+
+section RawDual
+
+variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space X] [CompactSpace X] [PreconnectedSpace X]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
+  (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (e : E ≃ₗ[ℂ] ℂ × ℂ) (c : B)
+  (hd : ∀ x, p x = c → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+  (hc : IsConnected (p ⁻¹' {c})) (hg : (regularFiberAtlas e hp c hd).genus = 1)
+  (hm : IsRelativelyMinimal E p)
+
+-- The version with a specified regular fiber still gives the original conclusion.
+example :
+    ∃ (hs : Surjective p) (R : LineCocycle ℂ B B),
+      Nonempty (R.moduleSheaf ≅ holomorphicFirstDirectImage hp) ∧
+      structureEulerChar E X = -R.degree ∧
+      let A := R.homLine (canonicalLine ℂ B)
+      A.degree = 2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X ∧
+      ∃ (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf)
+        (ψ : ((A.pullback hp).tensor (multipleFiberLine hp hs)).Iso (canonicalLine E X)),
+        ψ.toHomLine.sectionsEquiv (multipleFiberSection hp hs) = evaluationHom hp φ.hom ∧
+        (∀ b, HasProportionalFiberAt hp (evaluationHom hp φ.hom) b
+          (multipleFiberCorrection hp hs b)) ∧
+        ∀ k : ℕ, Nonempty ((roundedLine A (multipleFiberCorrection hp hs) k).moduleSheaf ≅
+          (holomorphicPushforward hp).obj ((canonicalLine E X).power k).moduleSheaf) ∧
+          plurigenus E X k =
+            finrank ℂ (roundedLine A (multipleFiberCorrection hp hs) k).sections :=
+  LineCocycle.exists_elliptic_dual_formula hp e c hd hc hg hm
+
+end RawDual
+
+section RegularFiberEulerWithoutFiniteDimensional
+
+variable {E M : Type} {B : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace E M]
+  [IsManifold 𝓘(ℂ,E) ∞ M]
+  [TopologicalSpace B] [T1Space B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+
+example {r : ℕ} (hd : finrank ℂ E = r + 2) {p : M → B}
+    (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
+    (hy : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
+    (hb : bettiNumber M 2 = 0) : topologicalEulerChar ↥(p ⁻¹' {b}) = 0 :=
+  regularFiber_topologicalEulerChar_eq_zero hd hp b hy hb
+
+end RegularFiberEulerWithoutFiniteDimensional
 
 end ComplexGeometry.Tests
