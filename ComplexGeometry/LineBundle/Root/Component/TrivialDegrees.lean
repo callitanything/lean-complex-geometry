@@ -22,7 +22,7 @@ variable {E F : Type*} {X B : Type}
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   (e : E ≃ₗ[ℂ] F × ℂ) {p : X → B} (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
-  [T2Space X] [T2Space B] [PreconnectedSpace X] [Nontrivial B]
+  [T2Space X] [T2Space B] [PreconnectedSpace X]
   (hpr : IsProperMap p) (hc : ∀ a, IsConnected (p ⁻¹' {a}))
   {m : ℤ} (ht : ∀ a : B, ∀ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
     ((canonicalLine E X).power m).IsTrivialOnRegularFiber e hp a hd)

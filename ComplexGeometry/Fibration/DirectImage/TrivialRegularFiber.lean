@@ -38,12 +38,13 @@ variable {L : LineCocycle E M ι} {b : B} {hd : ∀ x, p x = b → Surjective (m
 
 theorem IsTrivialOnRegularFiber.dimension_eq_one (h : L.IsTrivialOnRegularFiber e hp b hd)
     (hc : IsCompact (p ⁻¹' {b})) (hconn : IsConnected (p ⁻¹' {b})) :
-    regularFiberSectionDimension e hp L b hd = 1 := by
+    regularFiberSectionDimension hp L b hd = 1 := by
   let A := regularFiberAtlas e hp b hd
   let := A.chartedSpace
   let := A.isManifold
   let : CompactSpace ↥(p ⁻¹' {b}) := isCompact_iff_compactSpace.mp hc
   let : ConnectedSpace ↥(p ⁻¹' {b}) := isConnected_iff_connectedSpace.mp hconn
+  rw [regularFiberSectionDimension_eq_finrank, regularFiberSections_eq hp L b hd A]
   exact h.finrank_eq_one
 
 theorem isTrivialOnRegularFiber_canonical_iff (b : B)

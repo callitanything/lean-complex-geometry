@@ -22,7 +22,7 @@ variable {E : Type*} {X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [FiniteDimensional ℂ E] [TopologicalSpace X] [ChartedSpace E X]
   [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [ConnectedSpace X] [CompactSpace X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  [T2Space B] [ConnectedSpace B] [CompactSpace B] [Nontrivial B]
+  [T2Space B] [ConnectedSpace B] [CompactSpace B]
 
 theorem eq_zero_of_holomorphicFirstPullback_slices (a : X)
     (x : holomorphicCohomology (E × ℂ) (X × B) 1)

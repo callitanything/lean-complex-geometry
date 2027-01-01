@@ -22,7 +22,7 @@ variable {E F ι : Type*} {M B : Type}
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  [T2Space M] [T2Space B] [PreconnectedSpace M] [Nontrivial B]
+  [T2Space M] [PreconnectedSpace M]
   {p : M → B} (e : E ≃ₗ[ℂ] F × ℂ) (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   (hpr : IsProperMap p) (hd : ∀ x, Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x))
   (hc : ∀ b, IsConnected (p ⁻¹' {b})) {L : LineCocycle E M ι}
@@ -31,7 +31,7 @@ include hpr hc in
 theorem exists_iso_pullback_of_trivialOnFibers
     (ht : ∀ b, L.IsTrivialOnRegularFiber e hp b (fun x _ ↦ hd x)) :
     ∃ A : LineCocycle ℂ B B, Nonempty ((A.pullback hp).Iso L) := by
-  obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_of_regular_rank_one e hp hpr
+  obtain ⟨A, ⟨φ⟩⟩ := exists_directImageLine_of_regular_rank_one hp hpr
     (fun b hreg ↦ (ht b).dimension_eq_one e hp
       (hpr.isCompact_preimage isCompact_singleton) (hc b))
   refine ⟨A, ⟨⟨evaluationHom hp φ.hom, ?_⟩⟩⟩

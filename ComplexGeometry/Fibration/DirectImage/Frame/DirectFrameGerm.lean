@@ -26,9 +26,10 @@ variable {E F ι : Type*} {M B : Type}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p)
   {L : LineCocycle E M ι} {b : B} {U : Opens B} {c : ℂ → M}
 
+include e in
 theorem exists_directFrame_of_nonzero_germ (ho : IsOpenMap p) (hcl : IsClosedMap p)
     (hr : ∀ᶠ a in 𝓝[≠] b, ∃ hd : ∀ x, p x = a → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x),
-      regularFiberSectionDimension e hp L a hd = 1)
+      regularFiberSectionDimension hp L a hd = 1)
     (hU : b ∈ U) (s : L.sectionsOn (fiberTube hp.continuous U))
     (hs : ∀ V : Opens B, ∀ j : V ≤ U, b ∈ V →
       L.restrictSections (fiberTube_mono hp.continuous j) s ≠ 0) :

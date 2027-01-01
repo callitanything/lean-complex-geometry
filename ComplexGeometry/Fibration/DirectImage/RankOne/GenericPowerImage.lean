@@ -46,7 +46,7 @@ theorem exists_roundedLine_of_trivial_restriction [SigmaCompactSpace B] :
           Module.finrank ℂ (L.power k).sections = Module.finrank ℂ (roundedLine A Q k).sections := by
   let : SecondCountableTopology M := secondCountable_of_properMap E hpr
   have hr := generic_rank_one_of_trivial_restriction e hp hpr ht
-  have hs : Surjective p := surjective_of_generic_rank_one e hp hpr hr
+  have hs : Surjective p := surjective_of_generic_rank_one hp hpr.isClosedMap hr
   have ho : IsOpenMap p := isOpenMap_of_surjective_to_curve hp hs
   have hcod : ∀ᶠ b in Filter.codiscrete B, IsConnected (p ⁻¹' {b}) := by
     filter_upwards [ht] with b hb

@@ -22,7 +22,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
   {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  [T2Space B] [CompactSpace B] [ConnectedSpace B] [Nontrivial B] {p : X → B}
+  [T2Space B] [CompactSpace B] [ConnectedSpace B] {p : X → B}
 
 theorem exists_pullback_of_sphere_degree_zero
     (h : IsHolomorphicFiberBundle E ℂ ℂ RiemannSphere p)

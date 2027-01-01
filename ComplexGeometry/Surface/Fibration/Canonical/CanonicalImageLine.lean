@@ -31,11 +31,11 @@ open Module LineCocycle HolomorphicModule
 include hpr hc in
 /-- The direct image of the canonical line is a line as soon as
 one nonempty connected regular fiber has genus one. -/
-theorem exists_canonicalImageLine_of_genus_one [Nontrivial B]
+theorem exists_canonicalImageLine_of_genus_one
     (hg : (regularFiberAtlas e hp c hd).genus = 1) :
     ∃ A : LineCocycle ℂ B B, Nonempty (A.moduleSheaf ≅
       (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf) := by
-  apply exists_directImageLine_of_regular_rank_one e hp hpr
+  apply exists_directImageLine_of_regular_rank_one hp hpr
   intro b hb
   have hk : IsCompact (p ⁻¹' {b}) := hpr.isCompact_preimage isCompact_singleton
   have ha := (isPathConnected_fiber_of_one_regularFiber hp hpr hd hc b).isConnected
