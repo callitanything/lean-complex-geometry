@@ -66,4 +66,23 @@ theorem moduleIterate_map (l : ℕ) (a : ∀ i, Z i ⟶ Z' (l + i)) (b : ∀ i, 
       (moduleIterate hS n (i + 1) j (by omega) x)).symm.trans ?_
     exact congrArg (moduleCohomologyδ (hT (l + i)) n) (ih (i + 1) j (by omega) x)
 
+/-- Iterated connecting maps commute with a map of families of short exact sequences. -/
+theorem moduleIterate_naturality (a : ∀ i, Z i ⟶ Z' i) (b : ∀ i, Y i ⟶ Y' i)
+    (h₁ : ∀ i, a i ≫ f' i = f i ≫ b i) (h₂ : ∀ i, b i ≫ g' i = g i ≫ a (i + 1))
+    (n : ℕ) : ∀ (i j : ℕ) (h : i + n = j) (x : moduleCohomology (Z j) 0),
+      moduleCohomologyMap n (a i) (moduleIterate hS n i j h x) =
+        moduleIterate hT n i j h (moduleCohomologyMap 0 (a j) x) := by
+  induction n with
+  | zero =>
+    intro i j h x
+    subst h
+    rfl
+  | succ n ih =>
+    intro i j h x
+    let φ : ShortComplex.mk (f i) (g i) (w i) ⟶ ShortComplex.mk (f' i) (g' i) (w' i) :=
+      { τ₁ := a i, τ₂ := b i, τ₃ := a (i + 1), comm₁₂ := h₁ i, comm₂₃ := h₂ i }
+    refine (moduleCohomologyδ_naturality (hS i) (hT i) φ n
+      (moduleIterate hS n (i + 1) j (by omega) x)).symm.trans ?_
+    exact congrArg (moduleCohomologyδ (hT i) n) (ih (i + 1) j (by omega) x)
+
 end ComplexGeometry

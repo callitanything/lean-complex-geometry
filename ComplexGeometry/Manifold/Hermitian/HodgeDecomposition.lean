@@ -174,12 +174,11 @@ variable [FiniteDimensional ℂ E] [CompactSpace M] [T2Space M] {g : HermitianMe
 include hg
 
 theorem iSup_hodgePiece : ⨆ pq : Finset.antidiagonal k, hodgePiece E M k pq.val.1 pq.val.2 = ⊤ := by
-  let e : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
   refine eq_top_iff.mpr fun a _ ↦ ?_
   obtain ⟨φ, rfl⟩ := Submodule.mkQ_surjective _ a
-  obtain ⟨η, hη, h⟩ := HermitianMetric.exists_typed_representatives e hg φ.property
+  obtain ⟨η, hη, h⟩ := HermitianMetric.exists_typed_representatives hg φ.property
   have hc (pq : Finset.antidiagonal k) : η pq.val ∈ complexClosedForms E M k :=
-    g.harmonic_le_closed e (hη pq.val pq.property).1
+    g.harmonic_le_closed (hη pq.val pq.property).1
   have hs : deRhamClass E M k φ =
       ∑ pq : Finset.antidiagonal k, deRhamClass E M k ⟨η pq.val, hc pq⟩ := by
     rw [← map_sum, deRhamClass_eq_iff, Submodule.coe_sum]
@@ -192,14 +191,13 @@ theorem iSup_hodgePiece : ⨆ pq : Finset.antidiagonal k, hodgePiece E M k pq.va
 theorem iSupIndep_hodgePiece :
     iSupIndep fun pq : Finset.antidiagonal k ↦ hodgePiece E M k pq.val.1 pq.val.2 := by
   classical
-  let e : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
   refine iSupIndep_of_dfinsupp_lsum_injective _ ((injective_iff_map_eq_zero _).mpr fun m hm ↦ ?_)
   have hr (pq : ℕ × ℕ) (hpq : pq ∈ Finset.antidiagonal k) :
-      ∃ η : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k, ∃ h : η ∈ g.harmonic e k,
+      ∃ η : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k, ∃ h : η ∈ g.harmonic k,
         η.IsOfType J₀ pq.1 pq.2 ∧
-          deRhamClass E M k ⟨η, g.harmonic_le_closed e h⟩ = (m ⟨pq, hpq⟩).val := by
+          deRhamClass E M k ⟨η, g.harmonic_le_closed h⟩ = (m ⟨pq, hpq⟩).val := by
     obtain ⟨φ, hφ, h⟩ := (mem_hodgePiece (Finset.mem_antidiagonal.mp hpq)).mp (m ⟨pq, hpq⟩).property
-    obtain ⟨η, hη, ht, hx⟩ := HermitianMetric.exists_harmonic_representative e hg hφ φ.property
+    obtain ⟨η, hη, ht, hx⟩ := HermitianMetric.exists_harmonic_representative hg hφ φ.property
     exact ⟨η, hη, ht, (deRhamClass_eq_iff.mpr hx).symm.trans h⟩
   choose! η hη ht hm' using hr
   have hsum : ∑ pq : Finset.antidiagonal k, (m pq).val = 0 := by
@@ -208,14 +206,14 @@ theorem iSupIndep_hodgePiece :
     · intro i
       rfl
   have hc (pq : Finset.antidiagonal k) : η pq.val ∈ complexClosedForms E M k :=
-    g.harmonic_le_closed e (hη pq.val pq.property)
+    g.harmonic_le_closed (hη pq.val pq.property)
   have hx : ∑ pq ∈ Finset.antidiagonal k, η pq ∈ complexExactForms E M k := by
     have h : deRhamClass E M k (∑ pq : Finset.antidiagonal k, ⟨η pq.val, hc pq⟩) = 0 := by
       rw [map_sum, ← hsum]
       exact Finset.sum_congr rfl fun pq _ ↦ hm' pq.val pq.property
     rw [deRhamClass_eq_zero_iff, Submodule.coe_sum] at h
     exact (Finset.sum_coe_sort (Finset.antidiagonal k) η) ▸ h
-  have hz := g.eq_zero_of_harmonic_exact e (Submodule.sum_mem _ hη) hx
+  have hz := g.eq_zero_of_harmonic_exact (Submodule.sum_mem _ hη) hx
   refine DFinsupp.ext fun pq ↦ Subtype.ext ?_
   refine (hm' pq.val pq.property).symm.trans ?_
   refine deRhamClass_eq_zero_iff.mpr ?_

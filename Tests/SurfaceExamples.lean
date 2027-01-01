@@ -15788,12 +15788,12 @@ open scoped TauCeti.ComplexManifold
 -- For every metric, a form of type `(p, 1)` is a harmonic form plus `∂̄ψ` plus `∂̄*χ`.
 example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M] [T2Space M]
-    {n p : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (g : HermitianMetric E M) (φ : typedForms E M p 1) :
-    ∃ η ∈ g.harmonicForms e p 1, ∃ (ψ : typedForms E M p 0) (χ : typedForms E M p 2),
-      φ = η + (HermitianMetric.typedDelBar E M p 0 ψ + g.delBarAdjoint e χ) := by
-  have h : φ ∈ g.harmonicForms e p 1 ⊔ (HermitianMetric.delBarRange E M p 1 ⊔
-      g.delBarAdjointRange e p 1) := by
-    rw [(g.delBar_decomposition e p 1).2.1.sup_eq_top]
+    {p : ℕ} (g : HermitianMetric E M) (φ : typedForms E M p 1) :
+    ∃ η ∈ g.harmonicForms p 1, ∃ (ψ : typedForms E M p 0) (χ : typedForms E M p 2),
+      φ = η + (HermitianMetric.typedDelBar E M p 0 ψ + g.delBarAdjoint χ) := by
+  have h : φ ∈ g.harmonicForms p 1 ⊔ (HermitianMetric.delBarRange E M p 1 ⊔
+      g.delBarAdjointRange p 1) := by
+    rw [(g.delBar_decomposition p 1).2.1.sup_eq_top]
     exact Submodule.mem_top
   obtain ⟨η, hη, ζ, hζ, rfl⟩ := Submodule.mem_sup.mp h
   obtain ⟨_, ⟨ψ, rfl⟩, _, ⟨χ, rfl⟩, rfl⟩ := Submodule.mem_sup.mp hζ
@@ -15820,23 +15820,23 @@ example : realize 2 (ppForm ANNS.ChapterIII.OneOne.singleRow (Lefschetz.standard
 
 -- On a Kähler manifold, `dφ = 0` and `d*φ = 0` make the `∂̄`-Laplacian of `φ` vanish.
 example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] {n k : ℕ}
-    (e : E ≃L[ℂ] (Fin n → ℂ)) {g : HermitianMetric E M} (hg : g.IsKahler)
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] {k : ℕ}
+    {g : HermitianMetric E M} (hg : g.IsKahler)
     (φ : SmoothForm 𝓘(ℝ,E) M ℂ (k + 1)) (hd : mextDerivₗ 𝓘(ℝ,E) (k + 1) φ = 0)
-    (hs : g.extDerivStar e φ = 0) :
-    (ofComplexManifold E M).delBar (g.delBarStar e φ) +
-      g.delBarStar e ((ofComplexManifold E M).delBar φ) = 0 := by
-  have h := HermitianMetric.laplacian_eq_two_delBar e hg φ
+    (hs : g.extDerivStar φ = 0) :
+    (ofComplexManifold E M).delBar (g.delBarStar φ) +
+      g.delBarStar ((ofComplexManifold E M).delBar φ) = 0 := by
+  have h := HermitianMetric.laplacian_eq_two_delBar hg φ
   rw [hd, hs, map_zero, map_zero, add_zero] at h
   exact (smul_eq_zero.mp h.symm).resolve_left two_ne_zero
 
 -- On a Kähler manifold, a `∂̄`-closed one-form satisfies `∂*φ = 0`.
 example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] {n : ℕ}
-    (e : E ≃L[ℂ] (Fin n → ℂ)) {g : HermitianMetric E M} (hg : g.IsKahler)
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+    {g : HermitianMetric E M} (hg : g.IsKahler)
     (φ : SmoothForm 𝓘(ℝ,E) M ℂ 1) (hd : (ofComplexManifold E M).delBar φ = 0) :
-    g.delStar e φ = 0 := by
-  have h := HermitianMetric.lefschetzAdjoint_delBar_one e hg φ
+    g.delStar φ = 0 := by
+  have h := HermitianMetric.lefschetzAdjoint_delBar_one hg φ
   rw [hd, map_zero] at h
   exact (smul_eq_zero.mp h.symm).resolve_left (neg_ne_zero.mpr Complex.I_ne_zero)
 

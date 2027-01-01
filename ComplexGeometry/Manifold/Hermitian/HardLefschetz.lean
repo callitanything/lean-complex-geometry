@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Lefschetz
 public import ComplexGeometry.Manifold.Hermitian.HodgeNumbers
 public import ComplexGeometry.Manifold.Topology.ComplexDuality
@@ -36,11 +37,14 @@ theorem classLefschetz_apply (c : ComplexDeRham E M 2) {k : ℕ} (a : ComplexDeR
 
 namespace HermitianMetric
 
-variable {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) {g : HermitianMetric E M} (hg : g.IsKahler)
+variable {g : HermitianMetric E M} (hg : g.IsKahler)
+
+local notation "𝐞" => modelCoordinates E
+local notation "𝐧" => Module.finrank ℂ E
 
 omit [CompactSpace M] [T2Space M] in
 -- Instance search does not find this group structure through the definition of smooth forms.
-instance (k : ℕ) : AddCommGroup (g.harmonic e k) := Submodule.addCommGroup (g.harmonic e k)
+instance (k : ℕ) : AddCommGroup (g.harmonic k) := Submodule.addCommGroup (g.harmonic k)
 
 /-- The Kähler class, the class of the fundamental form of a Kähler metric. -/
 def IsKahler.kahlerClass : ComplexDeRham E M 2 := deRhamClass E M 2 hg.closedForm
@@ -48,8 +52,8 @@ def IsKahler.kahlerClass : ComplexDeRham E M 2 := deRhamClass E M 2 hg.closedFor
 omit [CompactSpace M] [T2Space M] in
 variable (g) in
 /-- The class of a harmonic form. -/
-def harmonicClass (k : ℕ) : g.harmonic e k →ₗ[ℂ] ComplexDeRham E M k where
-  toFun η := deRhamClass E M k ⟨η.val, g.harmonic_le_closed e η.property⟩
+def harmonicClass (k : ℕ) : g.harmonic k →ₗ[ℂ] ComplexDeRham E M k where
+  toFun η := deRhamClass E M k ⟨η.val, g.harmonic_le_closed η.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -58,72 +62,72 @@ include hg
 /-- On a compact Kähler manifold a closed form is a harmonic form plus an exact form. -/
 theorem exists_harmonic_of_closed {k : ℕ} {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k}
     (hφ : φ ∈ complexClosedForms E M k) :
-    ∃ η ∈ g.harmonic e k, φ - η ∈ complexExactForms E M k := by
+    ∃ η ∈ g.harmonic k, φ - η ∈ complexExactForms E M k := by
   cases k with
   | zero => exact ⟨φ, hφ, by rw [sub_self]; exact Submodule.zero_mem _⟩
   | succ k =>
-    obtain ⟨η, hη, α, β, h⟩ := exists_harmonic_decomposition e hg φ
+    obtain ⟨η, hη, α, β, h⟩ := exists_harmonic_decomposition hg φ
     refine ⟨η, hη, α, ?_⟩
-    rw [closed_decomposition e hφ (g.harmonic_le_closed e hη) h, add_sub_cancel_left]
+    rw [closed_decomposition hφ (g.harmonic_le_closed hη) h, add_sub_cancel_left]
 
 /-- On a compact Kähler manifold every class has exactly one harmonic representative. -/
-theorem harmonicClass_bijective (k : ℕ) : Function.Bijective (g.harmonicClass e k) := by
+theorem harmonicClass_bijective (k : ℕ) : Function.Bijective (g.harmonicClass k) := by
   constructor
-  · refine (injective_iff_map_eq_zero (g.harmonicClass e k)).mpr fun η h ↦ ?_
+  · refine (injective_iff_map_eq_zero (g.harmonicClass k)).mpr fun η h ↦ ?_
     have h₁ : η.val ∈ complexExactForms E M k := deRhamClass_eq_zero_iff.mp h
-    exact Subtype.ext (g.eq_zero_of_harmonic_exact e η.property h₁)
+    exact Subtype.ext (g.eq_zero_of_harmonic_exact η.property h₁)
   · intro a
     obtain ⟨φ, rfl⟩ := Submodule.Quotient.mk_surjective _ a
-    obtain ⟨η, hη, h⟩ := exists_harmonic_of_closed e hg φ.property
-    have h₁ : deRhamClass E M k φ = deRhamClass E M k ⟨η, g.harmonic_le_closed e hη⟩ :=
+    obtain ⟨η, hη, h⟩ := exists_harmonic_of_closed hg φ.property
+    have h₁ : deRhamClass E M k φ = deRhamClass E M k ⟨η, g.harmonic_le_closed hη⟩ :=
       deRhamClass_eq_iff.mpr h
     exact ⟨⟨η, hη⟩, h₁.symm⟩
 
 /-- Harmonic forms and de Rham classes on a compact Kähler manifold. -/
-def harmonicEquiv (k : ℕ) : g.harmonic e k ≃ₗ[ℂ] ComplexDeRham E M k :=
-  LinearEquiv.ofBijective _ (harmonicClass_bijective e hg k)
+def harmonicEquiv (k : ℕ) : g.harmonic k ≃ₗ[ℂ] ComplexDeRham E M k :=
+  LinearEquiv.ofBijective _ (harmonicClass_bijective hg k)
 
 /-- The operator `L` on harmonic forms is the product with the Kähler class. -/
-theorem harmonicEquiv_lefschetz {k : ℕ} (η : g.harmonic e k) :
-    harmonicEquiv e hg (k + 2) ⟨g.lefschetz e η.val, lefschetz_mem_harmonic e hg η.property⟩ =
-      classLefschetz hg.kahlerClass k (harmonicEquiv e hg k η) := by
+theorem harmonicEquiv_lefschetz {k : ℕ} (η : g.harmonic k) :
+    harmonicEquiv hg (k + 2) ⟨g.lefschetz η.val, lefschetz_mem_harmonic hg η.property⟩ =
+      classLefschetz hg.kahlerClass k (harmonicEquiv hg k η) := by
   refine Eq.trans ?_ (complexDeRhamProduct_mk
-    ⟨η.val, g.harmonic_le_closed e η.property⟩ hg.closedForm).symm
-  exact congrArg (deRhamClass E M (k + 2)) (Subtype.ext (g.lefschetz_eq_wedge e η.val))
+    ⟨η.val, g.harmonic_le_closed η.property⟩ hg.closedForm).symm
+  exact congrArg (deRhamClass E M (k + 2)) (Subtype.ext (g.lefschetz_eq_wedge η.val))
 
 /-- The adjoint `Λ` on harmonic forms. -/
-def harmonicAdjoint (k : ℕ) : g.harmonic e (k + 2) →ₗ[ℂ] g.harmonic e k where
-  toFun η := ⟨g.lefschetzAdjoint e η.val, lefschetzAdjoint_mem_harmonic e hg η.property⟩
+def harmonicAdjoint (k : ℕ) : g.harmonic (k + 2) →ₗ[ℂ] g.harmonic k where
+  toFun η := ⟨g.lefschetzAdjoint η.val, lefschetzAdjoint_mem_harmonic hg η.property⟩
   map_add' η η' := Subtype.ext (LinearMap.map_add _ η.val η'.val)
   map_smul' c η := Subtype.ext (LinearMap.map_smul _ c η.val)
 
 /-- The adjoint `Λ` on cohomology, through harmonic representatives. -/
 def classAdjoint (k : ℕ) : ComplexDeRham E M (k + 2) →ₗ[ℂ] ComplexDeRham E M k :=
-  (harmonicEquiv e hg k).toLinearMap ∘ₗ
-    harmonicAdjoint e hg k ∘ₗ
-      (harmonicEquiv e hg (k + 2)).symm.toLinearMap
+  (harmonicEquiv hg k).toLinearMap ∘ₗ
+    harmonicAdjoint hg k ∘ₗ
+      (harmonicEquiv hg (k + 2)).symm.toLinearMap
 
 /-- The Lefschetz commutator on cohomology. -/
 theorem class_commutator (k : ℕ) (a : ComplexDeRham E M k) :
-    classAdjoint e hg k (classLefschetz hg.kahlerClass k a) =
-      Lefschetz.raiseLower (classLefschetz hg.kahlerClass) (classAdjoint e hg) k a +
-        ((n : ℂ) - k) • a := by
-  obtain ⟨η, rfl⟩ := (harmonicEquiv e hg k).surjective a
-  have h₀ {k : ℕ} (η : g.harmonic e (k + 2)) : classAdjoint e hg k (harmonicEquiv e hg (k + 2) η) =
-      harmonicEquiv e hg k ⟨g.lefschetzAdjoint e η.val,
-        lefschetzAdjoint_mem_harmonic e hg η.property⟩ := by
-    change harmonicEquiv e hg k (harmonicAdjoint e hg k ((harmonicEquiv e hg (k + 2)).symm _)) = _
+    classAdjoint hg k (classLefschetz hg.kahlerClass k a) =
+      Lefschetz.raiseLower (classLefschetz hg.kahlerClass) (classAdjoint hg) k a +
+        ((𝐧 : ℂ) - k) • a := by
+  obtain ⟨η, rfl⟩ := (harmonicEquiv hg k).surjective a
+  have h₀ {k : ℕ} (η : g.harmonic (k + 2)) : classAdjoint hg k (harmonicEquiv hg (k + 2) η) =
+      harmonicEquiv hg k ⟨g.lefschetzAdjoint η.val,
+        lefschetzAdjoint_mem_harmonic hg η.property⟩ := by
+    change harmonicEquiv hg k (harmonicAdjoint hg k ((harmonicEquiv hg (k + 2)).symm _)) = _
     rw [LinearEquiv.symm_apply_apply]
     rfl
   rw [← harmonicEquiv_lefschetz, h₀, ← LinearEquiv.map_smul]
   rcases k with _ | _ | k
   · refine Eq.trans ?_ (zero_add _).symm
-    exact congrArg _ (Subtype.ext (g.lefschetz_commutator_low e (by omega) η.val))
+    exact congrArg _ (Subtype.ext (g.lefschetz_commutator_low (by omega) η.val))
   · refine Eq.trans ?_ (zero_add _).symm
-    exact congrArg _ (Subtype.ext (g.lefschetz_commutator_low e (by omega) η.val))
-  · change _ = classLefschetz hg.kahlerClass k (classAdjoint e hg k _) + _
+    exact congrArg _ (Subtype.ext (g.lefschetz_commutator_low (by omega) η.val))
+  · change _ = classLefschetz hg.kahlerClass k (classAdjoint hg k _) + _
     rw [h₀, ← harmonicEquiv_lefschetz, ← LinearEquiv.map_add]
-    exact congrArg _ (Subtype.ext (sub_eq_iff_eq_add'.mp (g.lefschetz_commutator e η.val)))
+    exact congrArg _ (Subtype.ext (sub_eq_iff_eq_add'.mp (g.lefschetz_commutator η.val)))
 
 end HermitianMetric
 
@@ -170,7 +174,8 @@ theorem subsingleton_complexDeRham {k : ℕ} (hk : 2 * finrank ℂ E < k) :
 
 include hg
 
-/-- On a compact Kähler manifold the dimensions in degrees `k` and `2 * n - k` agree. -/
+/-- On a compact Kähler manifold of dimension `n` the dimensions in degrees `k`
+and `2 * n - k` agree. -/
 theorem finrank_complexDeRham_dual {k l : ℕ} (h : k + l = 2 * finrank ℂ E) :
     finrank ℂ (ComplexDeRham E M k) = finrank ℂ (ComplexDeRham E M l) := by
   rw [finrank_complexDeRham_eq_finrank_integralHomology hg,
@@ -184,8 +189,7 @@ theorem finrank_complexDeRham_dual {k l : ℕ} (h : k + l = 2 * finrank ℂ E) :
 /-- Powers of the Kähler class are injective below the middle degree. -/
 theorem lefschetz_injective {k r : ℕ} (h : k + r ≤ finrank ℂ E) :
     Function.Injective (Lefschetz.iterate (classLefschetz hg.kahlerClass) k r) := by
-  let e : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
-  exact Lefschetz.iterate_injective (class_commutator e hg) k r h
+  exact Lefschetz.iterate_injective (class_commutator hg) k r h
 
 /-- **The hard Lefschetz theorem.** On a compact Kähler manifold of dimension `n` with Kähler class
 `κ` the product with `κ ^ (n - k)` is bijective from degree `k` to degree `2 * n - k`. -/

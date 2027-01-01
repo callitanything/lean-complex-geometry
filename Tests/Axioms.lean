@@ -16816,6 +16816,8 @@ run_cmd do
 #print axioms ComplexGeometry.HermitianMetric.exists_common_representative
 #print axioms ComplexGeometry.hodge_decomposition
 #print axioms ComplexGeometry.conjDeRham_mem_hodgePiece
+#print axioms ComplexGeometry.FormComparison.scalarDolbeaultEquiv_relabel
+#print axioms ComplexGeometry.typedDolbeaultClass_eq_of_coordinates
 #print axioms ComplexGeometry.hodgePieceEquiv
 #print axioms ComplexGeometry.hodgePieceEquiv_class
 #print axioms ComplexGeometry.hodgeNumber_symm

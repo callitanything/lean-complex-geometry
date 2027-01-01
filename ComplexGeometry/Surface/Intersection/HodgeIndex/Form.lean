@@ -83,10 +83,9 @@ real class of type `(1, 1)` orthogonal to the Kähler class has negative square.
 theorem intersectionForm_neg [ConnectedSpace X] {a : deRhamCohomology 𝓘(ℝ, E) X 2}
     (ha : a ∈ realHodgePiece E X 2 1) (ho : deRhamIntersectionForm X hE a hg.realClass = 0)
     (hne : a ≠ 0) : deRhamIntersectionForm X hE a a < 0 := by
-  let e : E ≃L[ℂ] (Fin 2 → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp [hE])
   obtain ⟨φ, hφ, hφa⟩ := (mem_hodgePiece (by norm_num)).mp (mem_realHodgePiece.mp ha)
-  obtain ⟨η, hη, ht, hx⟩ := exists_harmonic_representative e hg hφ φ.property
-  let η' : complexClosedForms E X 2 := ⟨η, g.harmonic_le_closed e hη⟩
+  obtain ⟨η, hη, ht, hx⟩ := exists_harmonic_representative hg hφ φ.property
+  let η' : complexClosedForms E X 2 := ⟨η, g.harmonic_le_closed hη⟩
   have hηa : deRhamClass E X 2 η' = complexify E X 2 a :=
     (deRhamClass_eq_iff.mpr hx).symm.trans hφa
   let β := complexClosedCoeff Complex.reCLM η'
@@ -96,16 +95,16 @@ theorem intersectionForm_neg [ConnectedSpace X] {a : deRhamCohomology 𝓘(ℝ, 
     exact h
   have hp : deRhamProduct 𝓘(ℝ, E) X 2 2 a hg.realClass = 0 :=
     fundamentalPeriod_injective hE (ho.trans (LinearMap.map_zero _).symm)
-  have hL : g.lefschetz e η = 0 := by
-    have h := harmonicEquiv_lefschetz e hg ⟨η, hη⟩
-    have h₀ : classLefschetz hg.kahlerClass 2 (harmonicEquiv e hg 2 ⟨η, hη⟩) = 0 := by
+  have hL : g.lefschetz η = 0 := by
+    have h := harmonicEquiv_lefschetz hg ⟨η, hη⟩
+    have h₀ : classLefschetz hg.kahlerClass 2 (harmonicEquiv hg 2 ⟨η, hη⟩) = 0 := by
       refine (congrArg (classLefschetz hg.kahlerClass 2) hηa).trans ?_
       rw [classLefschetz_apply, ← hg.complexify_realClass, complexify_product, hp,
         LinearMap.map_zero]
-    exact congrArg Subtype.val ((harmonicEquiv e hg 4).map_eq_zero_iff.mp (h.trans h₀))
+    exact congrArg Subtype.val ((harmonicEquiv hg 4).map_eq_zero_iff.mp (h.trans h₀))
   have hw : SmoothForm.wedge β.val g.fundamentalForm = 0 := by
     have h := congrArg (SmoothForm.mapCoeff Complex.reCLM)
-      ((g.lefschetz_eq_wedge e η).symm.trans hL)
+      ((g.lefschetz_eq_wedge η).symm.trans hL)
     have h₁ : SmoothForm.mapCoeff Complex.reCLM g.complexFundamentalForm = g.fundamentalForm :=
       Subtype.ext (funext fun x ↦ ContinuousAlternatingMap.ext fun v ↦ by
         simp [HermitianMetric.complexFundamentalForm])

@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Decomposition
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle
 
@@ -29,20 +30,23 @@ open scoped Manifold ContDiff ComplexConjugate TauCeti.ComplexManifold
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
-  {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (g : HermitianMetric E M)
+  (g : HermitianMetric E M)
   [CompactSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M]
   {N : SheafOfModules.{0} (holomorphicStructureSheaf E M)} {r : ℕ} (hf : HasFrames E M N r)
-  (h : (framedBundle E M e N hf).data.Metric)
+  (h : (framedBundle E M (modelCoordinates E) N hf).data.Metric)
+
+local notation "𝐞" => modelCoordinates E
+local notation "𝐧" => Module.finrank ℂ E
 
 section Presentation
 
 variable {V : M → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
   [TopologicalSpace (_root_.Bundle.TotalSpace (ComplexTangent.H r) V)]
-  {P : Presentation (coordinateAtlas E M e) V r} (h : P.Metric)
+  {P : Presentation (coordinateAtlas E M (modelCoordinates E)) V r} (h : P.Metric)
 
 /-- **The orthogonal decomposition with coefficients in a bundle.** -/
 theorem presentation_decomposition (p q : ℕ) :
-    let G := g.toFundamental e
+    let G := g.toFundamental
     FiniteDimensional ℂ (Hodge.harmonic G h p q) ∧
       IsCompl (Hodge.harmonic G h p q) (Hodge.exactForms P p q ⊔ Hodge.coexactForms G h p q) ∧
       Disjoint (Hodge.exactForms P p q) (Hodge.coexactForms G h p q) ∧
@@ -58,22 +62,22 @@ end Presentation
 /-- **The orthogonal decomposition for a locally free sheaf**, with values in the bundle recovered
 from its frames. The adjoint identity is `l2_dbar`. -/
 theorem bundle_decomposition (p q : ℕ) :
-    let P := (framedBundle E M e N hf).data
-    let G := g.toFundamental e
+    let P := (framedBundle E M 𝐞 N hf).data
+    let G := g.toFundamental
     FiniteDimensional ℂ (Hodge.harmonic G h p q) ∧
       IsCompl (Hodge.harmonic G h p q) (Hodge.exactForms P p q ⊔ Hodge.coexactForms G h p q) ∧
       Disjoint (Hodge.exactForms P p q) (Hodge.coexactForms G h p q) ∧
       Hodge.Orthogonal G h p q (Hodge.harmonic G h p q) (Hodge.exactForms P p q) ∧
       Hodge.Orthogonal G h p q (Hodge.harmonic G h p q) (Hodge.coexactForms G h p q) ∧
       Hodge.Orthogonal G h p q (Hodge.exactForms P p q) (Hodge.coexactForms G h p q) :=
-  g.presentation_decomposition e h p q
+  g.presentation_decomposition h p q
 
 omit [CompactSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M] in
 /-- By definition, scalar harmonic forms correspond under `formEquiv` to the harmonic forms with
 values in the product presentation of the trivial line bundle, for its constant metric. -/
 theorem mem_harmonicForms_iff {p q : ℕ} (φ : typedForms E M p q) :
-    φ ∈ g.harmonicForms e p q ↔ (formEquiv e p q).symm φ ∈
-      Hodge.harmonic (g.toFundamental e) (constantMetric E M e) p q :=
+    φ ∈ g.harmonicForms p q ↔ (formEquiv 𝐞 p q).symm φ ∈
+      Hodge.harmonic g.toFundamental (constantMetric E M) p q :=
   Submodule.mem_map_equiv _
 
 end ComplexGeometry.HermitianMetric

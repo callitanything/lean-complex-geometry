@@ -50,6 +50,8 @@ open ComplexGeometry
 #check IsCoherent.higherDirectImage
 ```
 
+Before version 1.0, names and types of declarations change without deprecated aliases; pin a commit when you depend on the library.
+
 Lean is fixed by [lean-toolchain](lean-toolchain). The core package's only direct Lake dependency is Mathlib, pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json). Selected third-party Lean sources are included and built here. See [origins, changes and licenses](vendor/README.md).
 
 ## Using the library
