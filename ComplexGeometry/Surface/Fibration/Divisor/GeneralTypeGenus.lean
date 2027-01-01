@@ -28,6 +28,7 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 include hs
 
 omit [CompactSpace B] [ConnectedSpace B] in
+omit [T2Space B] in
 theorem arithmeticGenus_fiber_pos_of_kodairaDimension_ne_bot (d : finrank ℂ E = 2)
     (hn : kodairaDimension E M ≠ ⊥) : 0 < arithmeticGenus (fiberDivisorSection hp b) := by
   obtain ⟨c,hc⟩ := exists_ne b

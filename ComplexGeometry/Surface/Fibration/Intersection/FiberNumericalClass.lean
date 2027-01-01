@@ -63,6 +63,7 @@ theorem arithmeticGenus_eq_degree (D : IsCompactDivisor s) :
 
 omit [CompactSpace B] [ConnectedSpace B] in
 include D in
+omit [T2Space B] in
 theorem fiber_arithmeticGenus :
     2 * arithmeticGenus (fiberDivisorSection hp b) - 2 = D.degree d (canonicalLine E X) := by
   rw [D.arithmeticGenus_eq_degree d,D.fiber_self_intersection hp b d,add_zero]

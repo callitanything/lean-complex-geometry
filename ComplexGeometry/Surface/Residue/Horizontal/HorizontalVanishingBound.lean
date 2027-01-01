@@ -31,6 +31,7 @@ variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
   (hpr : IsProperMap p) (d : Module.finrank ℂ E = 2)
 
 include hc hpr d in
+omit [T2Space B] in
 theorem exists_point_bound_horizontal :
     ∃ n : ℕ, 0 < n ∧ ∀ {D : Set X}, IsSmoothHorizontalCurve E p D →
       (∀ C : ↥(analyticComponents E (p ⁻¹' {b})), ∃ f : Fin n → X,

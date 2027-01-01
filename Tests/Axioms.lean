@@ -17251,3 +17251,18 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.existsUnique_iso_iff_locallyAssociated
 #print axioms ComplexGeometry.eventually_continuousAt_of_contMDiffAt_scalar
 #print axioms ComplexGeometry.LocallyAssociatedAt.eventually_regular_multiplier
+
+#print axioms ComplexGeometry.LineCocycle.vanishingOrder_ne_top_of_dense
+#print axioms ComplexGeometry.LineCocycle.eventually_ne_zero_of_dense
+#print axioms ComplexGeometry.LineCocycle.zeroDivisorOfDense
+#print axioms ComplexGeometry.LineCocycle.zeroDivisorOfDense_apply
+#print axioms ComplexGeometry.LineCocycle.zeroDivisorOfDense_nonneg
+#print axioms ComplexGeometry.LineCocycle.zeroDivisorOfDense_le_iff
+#print axioms ComplexGeometry.LineCocycle.zeroDivisorOfDense_eq_zeroDivisor
+#print axioms ComplexGeometry.LineCocycle.zeroDivisorOfDense_eq_iff_existsUnique_iso
+#print axioms ComplexGeometry.LineCocycle.existsUnique_iso_zeroDivisorOfDense
+#print axioms ComplexGeometry.LineCocycle.zeroDivisorOfDense_tensorSections
+#print axioms ComplexGeometry.CurveDivisor.canonicalSection_dense_ne_zero
+#print axioms ComplexGeometry.CurveDivisor.zeroDivisorOfDense_canonicalSection
+#print axioms ComplexGeometry.CurveDivisor.tensorIso_canonicalSections
+#print axioms ComplexGeometry.CurveDivisor.toWeil_le_iff

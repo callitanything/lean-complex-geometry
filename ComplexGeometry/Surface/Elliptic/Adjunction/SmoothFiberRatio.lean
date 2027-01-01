@@ -34,6 +34,7 @@ variable (D : IsCompactDivisor (fiberDivisorSection hp b))
 
 omit [PreconnectedSpace X] [Nontrivial B] [CompactSpace X] [CompactSpace B]
     [ConnectedSpace B] [T2Space X] in
+omit [T2Space B] in
 theorem ratio_and_factor_of_succ {q : ℚ} {n : ℕ}
     {f : (D.primitiveLine.power n).Hom ((A.pullback hp).homLine (canonicalLine E X))}
     (hq : q = (n : ℚ) / D.multiplicity)

@@ -25,6 +25,7 @@ variable {E X Y B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDime
   [CompactSpace X] [PreconnectedSpace X]
   {n : ℕ} {π : X → Y} {p : Y → B}
 
+omit [T2Space B] in
 theorem IsBlowdownSequence.arithmeticGenus_fiber_eq (hπ : IsBlowdownSequence E n π)
     (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B) (hb : ∃ y, p y ≠ b) :
     arithmeticGenus (fiberDivisorSection (hp.comp hπ.holomorphic) b) =

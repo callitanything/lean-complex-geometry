@@ -29,6 +29,7 @@ local notation "P" => LineCocycle.pullback (CurveDivisor.line (CurveDivisor.poin
 local notation "g" => LineCocycle.Hom.moduleMap (contractSection (fiberDivisorSection hp b) K)
 local notation "T" => pre (TopCat.ofHom (ContinuousMap.mk p hp.continuous)) D
 
+omit [T2Space B] in
 theorem exists_fiberLineEquation :
     ∃ e : restrict T K.moduleSheaf ≅ restrict T (LineCocycle.homLine P K).moduleSheaf,
       e.hom ≫ (resF T _).map g =
@@ -40,6 +41,7 @@ theorem exists_fiberLineEquation :
   rw [pull_fiberParameter]
   exact homFrameIsoOver_equation K h (fiberDivisorSection hp b)
 
+omit [T2Space B] in
 /-- The local equation on the base, in every degree. -/
 theorem exists_fiberLineImageEquation (q : ℕ) :
     ∃ e : restrict D (higherDirectImage hp K.moduleSheaf q) ≅
@@ -55,6 +57,7 @@ theorem exists_fiberLineImageEquation (q : ℕ) :
 open holomorphicGerms
 open scoped moduleStalk
 
+omit [T2Space B] in
 theorem exists_bijective_fiberLineStalkMap (hb : b ∈ D) (q : ℕ) :
     ∃ σ : moduleStalk (higherDirectImage hp K.moduleSheaf q) b →
         moduleStalk (higherDirectImage hp (LineCocycle.homLine P K).moduleSheaf q) b,

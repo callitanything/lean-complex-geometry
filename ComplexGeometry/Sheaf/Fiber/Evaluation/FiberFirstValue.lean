@@ -35,6 +35,7 @@ def holomorphicFirstFiberValue :
       (moduleCohomologyZero _).toAddMonoidHom
 
 set_option backward.isDefEq.respectTransparency false in
+omit [T1Space B] in
 theorem holomorphicFirstFiberValue_edge (x : holomorphicCohomology E M 1) :
     holomorphicFirstFiberValue hp b (holomorphicFirstEdge hp x) =
       holomorphicFiberRestriction hp b 1 x := by

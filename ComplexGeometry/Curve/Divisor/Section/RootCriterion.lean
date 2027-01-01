@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+public import ComplexGeometry.Curve.Divisor.Section.DenseComparison
 public import ComplexGeometry.LineBundle.Section.Power.Root
 public import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
 public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
@@ -21,15 +21,13 @@ open scoped ContDiff Manifold
 namespace ComplexGeometry.LineCocycle
 
 variable {B ι : Type*} [TopologicalSpace B] [ChartedSpace ℂ B]
-  [IsManifold 𝓘(ℂ) ∞ B] [T1Space B] [ConnectedSpace B]
+  [IsManifold 𝓘(ℂ) ∞ B] [ConnectedSpace B]
   {L : LineCocycle ℂ B ι} {s : L.sections} {n : ℕ}
 
 theorem exists_iso_zeroDivisor (hs : s ≠ 0) :
     ∃ e : (CurveDivisor.line (L.zeroDivisor s hs)).Iso L,
       e.sectionsEquiv (CurveDivisor.canonicalSection _ (L.zeroDivisor_nonneg hs)) = s := by
-  have hzero := CurveDivisor.canonicalSection_ne_zero (L.zeroDivisor s hs) (L.zeroDivisor_nonneg hs)
-  apply (zeroDivisor_eq_iff_iso hzero hs).mp
-  exact CurveDivisor.zeroDivisor_canonicalSection _ _
+  exact (existsUnique_iso_zeroDivisorOfDense (L.dense_nonzero hs)).exists
 
 theorem hasSectionRoot_iff_zeroDivisor (hs : s ≠ 0) (hn : 0 < n) :
     L.HasSectionRoot s n ↔ ∃ D : locallyFinsupp B ℤ, 0 ≤ D ∧ L.zeroDivisor s hs = n • D := by

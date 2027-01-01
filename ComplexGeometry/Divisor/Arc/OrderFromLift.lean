@@ -33,6 +33,7 @@ variable {κ ν : Type*} {K : LineCocycle E X κ} {t : K.sections}
   (φ : (K.pullback (contMDiff_subtypeVal (U := fiberTube hp.continuous U))).Iso N)
 
 include hf in
+omit [T1Space B] in
 /-- No assumption on the derivative of the chosen parametrization is needed. -/
 theorem vanishingOrder_lt_of_lift {c : ℂ → Y} (hc : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ c 0)
     (hc0 : p (i (c 0)).val = b)

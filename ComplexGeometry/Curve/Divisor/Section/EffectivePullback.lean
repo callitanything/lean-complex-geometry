@@ -47,6 +47,7 @@ variable {C : Type} [TopologicalSpace C] [ChartedSpace ℂ C] [T1Space C]
   [IsManifold 𝓘(ℂ) ∞ C] {q : X → C} (hq : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ q)
 
 omit hs in
+omit [T1Space C] in
 theorem not_isOfFinOrder_pullback_point (hsq : Surjective q) (b : C) :
     ¬ IsOfFinOrder (pullback hq (CurveDivisor.line (CurveDivisor.point b)).picardClass) := by
   exact not_isOfFinOrder_pullback_of_section hq hsq

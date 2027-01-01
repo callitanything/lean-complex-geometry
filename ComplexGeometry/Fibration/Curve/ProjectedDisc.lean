@@ -26,6 +26,7 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hs : Surjective p) (a : V)
 
 include hv hs a in
+omit [T2Space B] in
 theorem exists_disc_through_fiber :
     ∃ d : ℂ → M, p (d 0) = b ∧ ContMDiffOn 𝓘(ℂ) 𝓘(ℂ, E) ∞ d (ball 0 1) ∧
       ∃ j : C(UpperDisc.disc, fiberTube hp.continuous V), ∀ z, (j z).val = d z.val := by

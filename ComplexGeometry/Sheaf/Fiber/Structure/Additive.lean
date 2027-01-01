@@ -38,6 +38,7 @@ abbrev constantToFiber {P : Type} [AddCommGroup P] (c : P →+ ℂ) :
     GX (TopCat.of ↥(p ⁻¹' {b})) P ⟶ fiberAdditiveSheaf hp b :=
   constantToDivisor (fiberDivisorSection hp b) (p ⁻¹' {b}) c
 
+omit [T1Space B] in
 theorem holomorphicFiberRestriction_ne_zero
     [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] [PreconnectedSpace M]
     (hn : ∃ x, p x ≠ b) (q : ℕ) (x : holomorphicCohomology E M q)

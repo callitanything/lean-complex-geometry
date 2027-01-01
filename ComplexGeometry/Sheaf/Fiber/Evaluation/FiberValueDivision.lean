@@ -35,6 +35,7 @@ variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] [Preconnected
 
 set_option backward.isDefEq.respectTransparency false in
 include hpr hn e in
+omit [T1Space B] in
 theorem exists_division_of_localFiberValue_eq_zero
     (s : HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) D)
     (hs : localFiberValue hp b hb s = 0) :
@@ -50,6 +51,7 @@ theorem exists_division_of_localFiberValue_eq_zero
 set_option backward.isDefEq.respectTransparency false in
 include hn in
 omit [T2Space M] in
+omit [T1Space B] in
 theorem localFiberValue_parameter_smul
     (s : HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) D) :
     localFiberValue hp b hb (fiberParameter b e • s) = 0 := by

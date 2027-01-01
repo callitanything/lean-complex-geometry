@@ -35,6 +35,7 @@ theorem dense_pullback_canonicalSection (ho : IsOpenMap p) :
   simp [LineCocycle.pullbackSections_apply, canonicalSection_apply, regularSet] at hx ⊢
   exact hx
 
+omit [T1Space B] in
 theorem exists_pullback_frame {U : Opens B} (hU : U ≤ domain D b)
     {t : HolomorphicFunction ℂ U} (ht : ∀ z : U, t z = curveParameter b z.val) :
     ∃ w : ((line D).pullback hp).sectionsOn (fiberTube hp.continuous U),

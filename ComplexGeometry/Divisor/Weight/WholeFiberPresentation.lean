@@ -68,6 +68,7 @@ theorem le_floorDivisor_domain_of_presentations
     exact (pow_ne_zero k hu0) hz
 
 omit [Nonempty J] in
+omit [T1Space B] in
 theorem presents_floorDivisor_pullback
     (hb : b ∈ U) (hU : (U : Set B) ⊆ (chartAt ℂ b).source)
     (ht : ∀ z : U, t z = curveParameter b z.val)

@@ -10644,4 +10644,147 @@ example : ∃! e : h.line.Iso L, e.sectionsEquiv h.canonicalSection = s :=
 
 end CartierSmoothComparison
 
+section CurveDivisorDenseExamples
+
+open CurveDivisor LineCocycle
+open scoped Topology
+
+variable {B ι κ : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  (L : LineCocycle ℂ B ι) (K : LineCocycle ℂ B κ)
+  (s : L.sections) (t : K.sections) (hs : Dense {x | s.val x ≠ 0})
+  (ht : Dense {x | t.val x ≠ 0})
+
+example : (L.tensor K).zeroDivisorOfDense (L.tensorSections K s t)
+      (dense_nonzero_tensorSections hs ht) = L.zeroDivisorOfDense s hs + K.zeroDivisorOfDense t ht :=
+  zeroDivisorOfDense_tensorSections hs ht
+
+example : ∃! e : (line (L.zeroDivisorOfDense s hs)).Iso L,
+    e.sectionsEquiv (canonicalSection _ (L.zeroDivisorOfDense_nonneg hs)) = s :=
+  existsUnique_iso_zeroDivisorOfDense hs
+
+example [PreconnectedSpace B] (h : s ≠ 0) :
+    L.zeroDivisorOfDense s hs = L.zeroDivisor s h := by rfl
+
+example [ConnectedSpace B] (h : s ≠ 0) :
+    ∃ e : (line (L.zeroDivisor s h)).Iso L,
+      e.sectionsEquiv (canonicalSection _ (L.zeroDivisor_nonneg h)) = s :=
+  (existsUnique_iso_zeroDivisorOfDense (L.dense_nonzero h)).exists
+
+example [IsEmpty B] :
+    L.zeroDivisorOfDense s (by intro b; exact isEmptyElim b) = 0 := by
+  ext b
+  exact isEmptyElim b
+
+example (D : CartierEquations ℂ B ι) :
+    0 ≤ D.line.zeroDivisorOfDense D.canonicalSection D.dense_ne_zero :=
+  D.line.zeroDivisorOfDense_nonneg D.dense_ne_zero
+
+example (D D' : Function.locallyFinsupp B ℤ) (hD : 0 ≤ D) (hD' : 0 ≤ D') :
+    (tensorIso D D').sectionsEquiv ((line D).tensorSections (line D')
+      (canonicalSection D hD) (canonicalSection D' hD')) =
+      canonicalSection (D + D') (add_nonneg hD hD') :=
+  tensorIso_canonicalSections D D' hD hD'
+
+example : (line (0 : Function.locallyFinsupp B ℤ)).zeroDivisorOfDense
+      (canonicalSection 0 (le_refl 0)) (canonicalSection_dense_ne_zero 0 (le_refl 0)) = 0 :=
+  zeroDivisorOfDense_canonicalSection 0 (le_refl 0)
+
+example (b : B) :
+    let D := point b + point b
+    let hD : 0 ≤ D := add_nonneg (point_nonneg b) (point_nonneg b)
+    (line D).zeroDivisorOfDense (canonicalSection D hD) (canonicalSection_dense_ne_zero D hD) b = 2 := by
+  intro D hD
+  rw [zeroDivisorOfDense_canonicalSection]
+  simp [D, point]
+
+end CurveDivisorDenseExamples
+
+section DisconnectedCurveDivisorExample
+
+open CurveDivisor
+
+example :
+    (line (0 : Function.locallyFinsupp (ℂ ⊕ ℂ) ℤ)).zeroDivisorOfDense
+      (canonicalSection 0 (le_refl 0)) (canonicalSection_dense_ne_zero 0 (le_refl 0)) = 0 :=
+  zeroDivisorOfDense_canonicalSection 0 (le_refl 0)
+
+open Filter
+open scoped Topology
+
+-- A nonzero section can vanish identically on one component.
+example : ∃ s : (LineCocycle.trivial ℂ (ℂ ⊕ ℂ)).sections,
+    s ≠ 0 ∧ (LineCocycle.trivial ℂ (ℂ ⊕ ℂ)).vanishingOrder s (Sum.inl 0) = ⊤ := by
+  let s : (LineCocycle.trivial ℂ (ℂ ⊕ ℂ)).sections :=
+    ⟨Sum.elim (fun _ ↦ 0) (fun _ ↦ 1),
+     LineCocycle.mem_trivial_sections_iff.mpr (contMDiff_const.sumElim contMDiff_const)⟩
+  refine ⟨s, ?_, (LineCocycle.vanishingOrder_eq_top _ s).mpr ?_⟩
+  · intro hs
+    have h : (1 : ℂ) = 0 := congrArg (fun a : (LineCocycle.trivial ℂ (ℂ ⊕ ℂ)).sections ↦
+      a.val (Sum.inr 0)) hs
+    exact one_ne_zero h
+  · have h : Set.range (Sum.inl : ℂ → ℂ ⊕ ℂ) ∈ 𝓝 (Sum.inl 0) :=
+      isOpen_range_inl.mem_nhds ⟨0, rfl⟩
+    filter_upwards [h] with z hz
+    obtain ⟨x, rfl⟩ := hz
+    rfl
+
+end DisconnectedCurveDivisorExample
+
+section CurveDivisorWeilExamples
+
+open CurveDivisor
+open TauCeti.AlgebraicGeometry
+
+variable {B : Type*} [TopologicalSpace B] [CompactSpace B]
+  (D D' : Function.locallyFinsupp B ℤ) (A : WeilDivisor B)
+
+example : toWeil.symm (toWeil D) = D := toWeil.symm_apply_apply D
+example : toWeil (toWeil.symm A) = A := toWeil.apply_symm_apply A
+example : toWeil (D + D') = toWeil D + toWeil D' := map_add toWeil D D'
+example : 0 ≤ toWeil D ↔ 0 ≤ D := by
+  simpa only [map_zero] using (toWeil_le_iff (0 : Function.locallyFinsupp B ℤ) D)
+example : 0 ≤ toWeil.symm A ↔ 0 ≤ A := by
+  simpa only [map_zero, toWeil.apply_symm_apply] using
+    (toWeil_le_iff (0 : Function.locallyFinsupp B ℤ) (toWeil.symm A)).symm
+example : WeilDivisor.degree (toWeil D) = CurveDivisor.degree D := degree_toWeil D
+
+end CurveDivisorWeilExamples
+
+section CurveDivisorMeromorphicExamples
+
+open CurveDivisor LineCocycle TopologicalSpace
+open TauCeti.AlgebraicGeometry
+open scoped Topology
+
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [CompactSpace B] [T2Space B] (D : Function.locallyFinsupp B ℤ) (U V : Opens B)
+
+example (s : (line D).sectionsOn U) (x : U) (hx : D x.val = 0) :
+    (divisorSectionsEquiv D U s).val x = s.val x := divisorSectionsEquiv_apply D U s x hx
+
+example (h : V ≤ U) (s : (line D).sectionsOn U) :
+    (divisorSectionsEquiv D V ((line D).restrictSections h s)).val =
+      (divisorSectionsEquiv D U s).val ∘ Opens.inclusion h :=
+  divisorSectionsEquiv_restrict D U h s
+
+example [ConnectedSpace B] (A : WeilDivisor B) :
+    (line (toWeil.symm A)).degree = WeilDivisor.degree A := by
+  have h := degree_toWeil (toWeil.symm A)
+  exact (LineCocycle.degree_divisor (toWeil.symm A)).trans (by simpa using h.symm)
+
+end CurveDivisorMeromorphicExamples
+
+section SphereRiemannRoch
+open CurveDivisor Module
+open scoped RiemannSphere
+
+example (p : RiemannSphere) :
+    (finrank ℂ (line (point p + point p)).sections : ℤ) -
+      finrank ℂ ((line (point p + point p)).cohomology 1) = 3 := by
+  have hg : curveGenus RiemannSphere = 0 :=
+    (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
+  rw [LineCocycle.riemannRoch, LineCocycle.degree_divisor, map_add, degree_point, hg]
+  norm_num
+end SphereRiemannRoch
+
 end ComplexGeometry.Tests

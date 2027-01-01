@@ -8,7 +8,7 @@ public import ComplexGeometry.LineBundle.Picard.Order
 # The line associated to a rounded multiple of a rational twist
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace
 open scoped ContDiff Manifold Topology
@@ -16,9 +16,11 @@ open scoped ContDiff Manifold Topology
 namespace ComplexGeometry.CurveDivisor
 
 variable {B ι : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
-  [T1Space B] (A : LineCocycle ℂ B ι) (Q : Function.locallyFinsupp B ℚ) (k : ℕ)
+  (A : LineCocycle ℂ B ι) (Q : Function.locallyFinsupp B ℚ) (k : ℕ)
 
-def roundedLine : LineCocycle ℂ B (ι × B) :=
+/-- The tensor product of the $k$th power of $A$ and the line bundle of the divisor
+whose coefficient at $x$ is $\lfloor k Q(x)\rfloor$. -/
+@[expose] def roundedLine : LineCocycle ℂ B (ι × B) :=
   (A.power k).tensor (line (roundedDivisor Q k))
 
 theorem picardClass_nsmul (D : Function.locallyFinsupp B ℤ) :

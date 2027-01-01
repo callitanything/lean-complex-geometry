@@ -29,6 +29,7 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (e : D ≤ (CurveDivisor.line (CurveDivisor.point b)).domain b)
 
 set_option backward.isDefEq.respectTransparency false in
+omit [T1Space B] in
 theorem pull_fiberParameter :
     pull (holomorphicFunctionsMap hp).ringMap D (fiberParameter b e) =
       ((CurveDivisor.line (CurveDivisor.point b)).pullback hp).localCoeffEquiv

@@ -25,6 +25,7 @@ variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
   (hc : Dense {x | (fiberDivisorSection hp b).val x ≠ 0})
 
 include hc in
+omit [T2Space B] in
 theorem dense_fiberDivisor_onTube {U : Opens B} (hb : b ∈ U) :
     Dense {y | (fiberDivisorSection (contMDiff_tubeProjection hp U) ⟨b,hb⟩).val y ≠ 0} := by
   apply (hc.preimage (fiberTube hp.continuous U).isOpen.isOpenMap_subtypeVal).mono

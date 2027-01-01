@@ -75,6 +75,7 @@ variable [T2Space X] [CompactSpace X] (d : finrank ℂ E = 2)
 
 omit [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] in
 include hc hm in
+omit [T1Space B] in
 theorem fiber_component_canonical_nonneg (hk : 0 ≤ D.degree d (canonicalLine E X))
     (i : ↥(divisorComponents (fiberDivisorSection hp b))) :
     0 ≤ (D.componentDivisor i).degree d (canonicalLine E X) := by
@@ -91,6 +92,7 @@ theorem fiber_component_canonical_nonneg (hk : 0 ≤ D.degree d (canonicalLine E
 
 omit [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] in
 include hc hm in
+omit [T1Space B] in
 theorem fiber_component_canonical_zero (hk : D.degree d (canonicalLine E X) = 0) :
     ∀ i, (D.componentDivisor i).degree d (canonicalLine E X) = 0 :=
   (D.degree_eq_zero_iff_components d

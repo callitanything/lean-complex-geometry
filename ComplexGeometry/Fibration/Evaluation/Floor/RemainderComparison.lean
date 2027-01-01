@@ -29,6 +29,7 @@ variable {E ι κ : Type*} {M B : Type}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
   {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
 
+omit [T1Space B] in
 theorem exists_iso_floorRemainderLine (k : ℕ) :
     ∃ θ : (floorRemainderLine ho hc hs h k).Iso
         (((roundedLine A Q k).pullback hp).homLine (L.power k)),

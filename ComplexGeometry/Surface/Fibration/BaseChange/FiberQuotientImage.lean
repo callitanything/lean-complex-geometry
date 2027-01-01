@@ -22,6 +22,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
   {p : X → B} (hp : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ) ∞ p) (b : B)
 
+omit [T2Space B] in
 theorem subsingleton_fiberModule_off (x : X) (hx : p x ≠ b) :
     Subsingleton (moduleStalk (divisorStructureModule (fiberDivisorSection hp b)) x) :=
   (isDivisorLine_divisorModule (LineCocycle.trivial E X) (fiberDivisorSection hp b)).subsingleton

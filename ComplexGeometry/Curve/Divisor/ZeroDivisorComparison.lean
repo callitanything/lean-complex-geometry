@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Divisor.Equation.LocalDivisibility
 public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
 public import ComplexGeometry.Curve.Germ.CurveFactor
+import ComplexGeometry.LineBundle.Section.AssociatedIso
 
 /-!
 # Divisor comparisons on curves and maps of lines
@@ -41,6 +42,27 @@ theorem dividesSection_iff_vanishingOrder_le (hs : Dense {x | s.val x ≠ 0}) :
     obtain ⟨g, hg, he⟩ := (curveOrderAt_le_iff hsf htf).mp hh
     exact ⟨g, eventually_contMDiffAt_curve hg, he⟩
 
+/-- Two sections with dense nonzero loci have the same zero divisor exactly
+when a unique line isomorphism sends the first section to the second. -/
+theorem zeroDivisorOfDense_eq_iff_existsUnique_iso
+    (hs : Dense {x | s.val x ≠ 0}) (ht : Dense {x | t.val x ≠ 0}) :
+    L.zeroDivisorOfDense s hs = K.zeroDivisorOfDense t ht ↔
+      ∃! e : L.Iso K, e.sectionsEquiv s = t := by
+  constructor
+  · intro h
+    have hst : DividesSection s t := (dividesSection_iff_vanishingOrder_le hs).mpr
+      ((L.zeroDivisorOfDense_le_iff hs ht).mp h.le)
+    have hts : DividesSection t s := (dividesSection_iff_vanishingOrder_le ht).mpr
+      ((K.zeroDivisorOfDense_le_iff ht hs).mp h.ge)
+    obtain ⟨e,he⟩ := hst.exists_iso hts hs
+    exact ⟨e,he,fun d hd ↦ iso_eq_of_dense hs (hd.trans he.symm)⟩
+  · rintro ⟨e,he,_⟩
+    ext b
+    rw [L.zeroDivisorOfDense_apply hs, K.zeroDivisorOfDense_apply ht]
+    have h := e.vanishingOrder_eq s b
+    rw [he] at h
+    rw [h]
+
 variable [PreconnectedSpace B]
 
 theorem dividesSection_iff_zeroDivisor_le (hs : s ≠ 0) (ht : t ≠ 0) :
@@ -51,14 +73,13 @@ theorem dividesSection_iff_zeroDivisor_le (hs : s ≠ 0) (ht : t ≠ 0) :
 theorem zeroDivisor_eq_iff_iso (hs : s ≠ 0) (ht : t ≠ 0) :
     L.zeroDivisor s hs = K.zeroDivisor t ht ↔
       ∃ e : L.Iso K, e.sectionsEquiv s = t := by
+  have h := zeroDivisorOfDense_eq_iff_existsUnique_iso (L.dense_nonzero hs) (K.dense_nonzero ht)
   constructor
-  · intro h
-    have hst : DividesSection s t := (dividesSection_iff_zeroDivisor_le hs ht).mpr h.le
-    have hts : DividesSection t s := (dividesSection_iff_zeroDivisor_le ht hs).mpr h.ge
-    exact hst.exists_iso hts (L.dense_nonzero hs)
-  · rintro ⟨e, he⟩
-    have hh := e.zeroDivisor_eq hs
-    simpa only [he] using hh.symm
+  · intro heq
+    exact (h.mp heq).exists
+  · rintro ⟨e,he⟩
+    apply h.mpr
+    exact ⟨e,he,fun d hd ↦ iso_eq_of_dense (L.dense_nonzero hs) (hd.trans he.symm)⟩
 
 end LineCocycle
 

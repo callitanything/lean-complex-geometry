@@ -32,6 +32,7 @@ variable {E ι κ : Type*} {M B : Type}
   (φ : A.moduleSheaf ≅ (holomorphicPushforward hp).obj L.moduleSheaf)
   {Q : Function.locallyFinsupp B ℚ} (h : ∀ b, HasFiberRatioAt hp (evaluationHom hp φ.hom) b (Q b))
 
+omit [T1Space B] in
 theorem power_picardClass_eq_pullback_mul_remainder (k : ℕ) :
     (L.power k).picardClass =
       ((roundedLine A Q k).pullback hp).picardClass *
@@ -48,6 +49,7 @@ theorem power_picardClass_eq_pullback_mul_remainder (k : ℕ) :
   simp [roundedLine, floorRemainderLine, hf, homLine, pullback_tensor, pullback_power,
     picardClass_tensor, picardClass_power]
 
+omit [T1Space B] in
 theorem power_picardClass_eq_remainder [CompactSpace B]
     (ht : (clearedLine A Q).IsTrivial) :
     (L.power (commonDenominator Q)).picardClass =

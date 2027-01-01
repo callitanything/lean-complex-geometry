@@ -12,7 +12,7 @@ nonzero section is given, with the total number of zeros counted with
 multiplicity. Signed tensor powers are allowed.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -24,7 +24,7 @@ variable {B : Type} {ι κ : Type*} [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [CompactSpace B] [ConnectedSpace B]
 
 /-- The sum of the coefficients of a divisor representing the line. -/
-def degree (L : LineCocycle ℂ B ι) : ℤ :=
+@[expose] def degree (L : LineCocycle ℂ B ι) : ℤ :=
   (PicardGroup.degree B L.picardClass).toAdd
 
 theorem degree_eq_of_picardClass (h : L.picardClass = K.picardClass) :
@@ -34,6 +34,7 @@ theorem degree_eq_of_picardClass (h : L.picardClass = K.picardClass) :
 theorem Iso.degree_eq (e : L.Iso K) : L.degree = K.degree := by
   exact degree_eq_of_picardClass e.picardClass_eq
 
+/-- On a compact connected Hausdorff complex curve, the divisor line has the divisor degree. -/
 @[simp] theorem degree_divisor (D : Function.locallyFinsupp B ℤ) :
     (CurveDivisor.line D).degree = CurveDivisor.degree D := by
   change (PicardGroup.degree B (CurveDivisor.line D).picardClass).toAdd = _
@@ -42,6 +43,7 @@ theorem Iso.degree_eq (e : L.Iso K) : L.degree = K.degree := by
 
 variable (L K)
 
+/-- The degree of a tensor product is the sum of the degrees. -/
 @[simp] theorem degree_tensor : (L.tensor K).degree = L.degree + K.degree := by
   change (PicardGroup.degree B (L.tensor K).picardClass).toAdd = _
   rw [picardClass_tensor, map_mul]
@@ -63,6 +65,7 @@ theorem IsTrivial.degree_eq_zero (h : L.IsTrivial) : L.degree = 0 := by
   rw [(picardClass_eq_one_iff L).2 h, map_one]
   rfl
 
+/-- The degree of a nonzero section's zero divisor is the degree of its line. -/
 theorem degree_zeroDivisor {s : L.sections} (hs : s ≠ 0) :
     CurveDivisor.degree (L.zeroDivisor s hs) = L.degree := by
   obtain ⟨e, _⟩ := exists_iso_zeroDivisor hs

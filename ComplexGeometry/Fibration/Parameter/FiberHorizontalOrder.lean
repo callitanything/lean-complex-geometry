@@ -32,6 +32,7 @@ variable [T1Space B] [IsManifold 𝓘(ℂ) ∞ B]
   (hy : p (i y).val = b)
 
 include hf hy in
+omit [T1Space B] in
 theorem vanishingOrder_fiberDivisorSection_on_tube :
     let F := (CurveDivisor.line (CurveDivisor.point b)).pullback hp
     let j := (contMDiff_subtypeVal (U := fiberTube hp.continuous U)).comp hi

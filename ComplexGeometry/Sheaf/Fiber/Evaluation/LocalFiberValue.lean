@@ -32,6 +32,7 @@ def localFiberValue :
     (injectiveResolution (SheafOfModules.unit (holomorphicStructureSheaf E M)))
     (Trace.incl (X := TopCat.of M) (p ⁻¹' {b})) (b := b) (fun z ↦ z.property) (divisorRestrictionMap (fiberDivisorSection hp b) (p ⁻¹' {b}))).app hb
 
+omit [T1Space B] in
 theorem localFiberValue_res {V : Opens B} (j : V ≤ D) (hv : b ∈ V)
     (s : HolomorphicModule.onOpen (holomorphicFirstDirectImage hp) D) :
     localFiberValue hp b hv (HolomorphicModule.restrict _ j s) =
@@ -41,6 +42,7 @@ theorem localFiberValue_res {V : Opens B} (j : V ≤ D) (hv : b ∈ V)
     (Trace.incl (X := TopCat.of M) (p ⁻¹' {b})) (fun z ↦ z.property)
     (divisorRestrictionMap (fiberDivisorSection hp b) (p ⁻¹' {b}))).res j hv s
 
+omit [T1Space B] in
 theorem localFiberValue_top (s : moduleCohomology (holomorphicFirstDirectImage hp) 0) :
     localFiberValue hp b (D := ⊤) trivial (moduleCohomologyZero _ s) =
       holomorphicFirstFiberValue hp b s := by

@@ -29,6 +29,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (h : ∀ b, ∀ u : L.sections, DividesSection (fiberDivisorSection hp b) u → u = 0)
 
 include hs hi h in
+omit [T1Space B] in
 theorem coefficients_zero_of_relation (he : relationMap hp A s t (w,a) = 0)
     {b : B} (hb : a.val b = 0) : ∀ i, (w i).val b = 0 := by
   apply coefficients_zero_of_fiber hp hs hi b (h b)
@@ -40,6 +41,7 @@ theorem coefficients_zero_of_relation (he : relationMap hp A s t (w,a) = 0)
   exact (sub_eq_zero.mp he).symm
 
 include hs hi h in
+omit [T1Space B] in
 theorem last_coefficient_ne_zero (he : relationMap hp A s t (w,a) = 0)
     (hn : (w,a) ≠ 0) : a ≠ 0 := by
   intro ha

@@ -71,7 +71,8 @@ theorem IsPointSection.dividesSection_iff (h : IsPointSection s b) (t : K.sectio
     · rw [(L.vanishingOrder_eq_zero s).mpr (h.away x hx)]
       exact zero_le
 
-theorem IsPointSection.picardClass_eq [T1Space B] (h : IsPointSection s b) :
+/-- A point section identifies the Picard class of its line with that of the point divisor. -/
+theorem IsPointSection.picardClass_eq (h : IsPointSection s b) :
     (CurveDivisor.line (Function.locallyFinsuppWithin.single b (1 : ℤ))).picardClass =
       L.picardClass := by
   obtain ⟨e, he⟩ := exists_iso_zeroDivisor h.ne_zero

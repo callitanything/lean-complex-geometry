@@ -19,6 +19,7 @@ variable {B ι : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold �
   (ht : (clearedLine A Q).IsTorsion)
 
 omit [ConnectedSpace B] in
+omit [T1Space B] in
 theorem isTrivial_roundedLine_of_period_dvd
     (h : commonDenominator Q * orderOf (clearedLine A Q).picardClass ∣ k) :
     (roundedLine A Q k).IsTrivial := by
@@ -28,6 +29,7 @@ theorem isTrivial_roundedLine_of_period_dvd
   exact dvd_mul_right _ _
 
 include ht in
+omit [T1Space B] in
 theorem finrank_roundedLine_of_torsion :
     Module.finrank ℂ (roundedLine A Q k).sections =
       if commonDenominator Q * orderOf (clearedLine A Q).picardClass ∣ k then 1 else 0 := by

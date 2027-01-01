@@ -31,6 +31,7 @@ attribute [local instance] push_leftExact push_additive enough has_ext
 variable [T2Space M] (hproper : IsProperMap p)
 
 set_option backward.isDefEq.respectTransparency false in
+omit [T1Space B] in
 theorem holomorphicFirstFiberValue_coefficientFirstToHolomorphic
     {P : Type} [AddCommGroup P] (c : P →+ ℂ)
     (s : S (constantImage (⟨p, hp.continuous⟩ : C(M, B)) P 1).obj ⊤) :
@@ -54,6 +55,7 @@ theorem holomorphicFirstFiberValue_coefficientFirstToHolomorphic
     (divisorRestrictionMap (fiberDivisorSection hp b) (p ⁻¹' {b}))
     (constantToFiber hp b c) hk (show b ∈ (⊤ : Opens B) from Set.mem_univ b) s
 
+omit [T1Space B] in
 theorem holomorphicFirstFiberValue_integralFirstToHolomorphic
     (s : integralFirstSections (⟨p, hp.continuous⟩ : C(M, B)) ⊤) :
     holomorphicFirstFiberValue hp b (integralFirstToHolomorphic hp s) =

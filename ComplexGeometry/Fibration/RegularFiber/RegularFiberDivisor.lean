@@ -22,6 +22,7 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [T1Space B] [IsManifold 𝓘(ℂ) ∞ B] {p : M → B}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p) (b : B)
 
+omit [T1Space B] in
 theorem isDefiningSection_fiberDivisorSection
     (hd : ∀ x, p x = b → Surjective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ) p x)) :
     IsDefiningSection (fiberDivisorSection hp b) (p ⁻¹' {b}) := by

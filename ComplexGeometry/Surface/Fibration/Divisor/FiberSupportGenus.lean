@@ -32,6 +32,7 @@ variable (D : IsCompactDivisor (fiberDivisorSection hp b))
   {ι : Type*} {L : LineCocycle E X ι} {s : L.sections}
 
 include hc in
+omit [T2Space B] in
 theorem degree_primitive_of_vertical (H : IsCompactDivisor s)
     (hs : ∀ x, s.val x = 0 → p x = b) : H.degree d D.primitiveLine = 0 := by
   apply (D.degree_primitiveLine_eq_zero_iff d (connected_fiber_support hp b (hc b)).nonempty H).mpr

@@ -14,7 +14,7 @@ open scoped ContDiff Manifold Topology
 
 namespace ComplexGeometry
 
-variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [T1Space B]
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] (b : B) {D : Opens B}
   (e : D ≤ (CurveDivisor.line (CurveDivisor.point b)).domain b)
 
@@ -24,6 +24,7 @@ def fiberParameter : HolomorphicFunction ℂ D :=
     ((CurveDivisor.line (CurveDivisor.point b)).toOpen D
       (CurveDivisor.canonicalSection (CurveDivisor.point b) (CurveDivisor.point_nonneg b)))
 
+/-- The distinguished local equation vanishes at its center. -/
 theorem fiberParameter_zero (hb : b ∈ D) :
     fiberParameter b e ⟨b, hb⟩ = 0 := by
   change (CurveDivisor.line (CurveDivisor.point b)).localCoeffEquiv e
@@ -33,6 +34,7 @@ theorem fiberParameter_zero (hb : b ∈ D) :
     (CurveDivisor.line (CurveDivisor.point b)).coeff_eq_zero_iff _ (e hb)]
   exact (CurveDivisor.isPointSection b).at_point
 
+/-- The distinguished local equation is nonzero away from its center. -/
 theorem fiberParameter_ne_zero (x : D) (hx : x.val ≠ b) :
     fiberParameter b e x ≠ 0 := by
   change (CurveDivisor.line (CurveDivisor.point b)).localCoeffEquiv e

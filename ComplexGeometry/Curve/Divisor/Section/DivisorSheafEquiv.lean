@@ -11,7 +11,7 @@ isomorphism between the vector sheaf of the cocycle and the sheaf
 of normalized meromorphic functions.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -25,7 +25,8 @@ open TauCeti.RiemannSurface
 variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
   [CompactSpace B] [T2Space B] (D : Function.locallyFinsupp B ℤ) (U : Opens B)
 
-def divisorSectionsEquiv :
+/-- The linear equivalence between cocycle sections and divisor sections on an open set. -/
+@[expose] def divisorSectionsEquiv :
     (line D).sectionsOn U ≃ₗ[ℂ] divisorSections (toWeil D) U := by
   classical
   let f : (line D).sectionsOn U → divisorSections (toWeil D) U :=
@@ -67,10 +68,12 @@ def divisorSectionsEquiv :
     · intro x hx
       exact (hg s x hx).symm
 
+/-- At a point outside the support, the comparison preserves the stored value. -/
 theorem divisorSectionsEquiv_apply (s : (line D).sectionsOn U) (x : U) (hx : D x.val = 0) :
     (divisorSectionsEquiv D U s).val x = s.val x := by
   exact (existsUnique_divisorSection_of_cocycle D U s).exists.choose_spec x hx
 
+/-- The comparison commutes with restriction to an open subset. -/
 theorem divisorSectionsEquiv_restrict {V : Opens B} (h : V ≤ U) (s : (line D).sectionsOn U) :
     (divisorSectionsEquiv D V ((line D).restrictSections h s)).val =
       (divisorSectionsEquiv D U s).val ∘ Opens.inclusion h := by
@@ -85,7 +88,8 @@ theorem divisorSectionsEquiv_restrict {V : Opens B} (h : V ≤ U) (s : (line D).
       exact divisorSectionsEquiv_apply D U s (Opens.inclusion h x) hx
   exact congrArg Subtype.val he
 
-def divisorSheafIso : (line D).sheaf ≅ divisorSheaf (toWeil D) := by
+/-- The divisor line sheaf is isomorphic to the sheaf of divisor sections. -/
+@[expose] def divisorSheafIso : (line D).sheaf ≅ divisorSheaf (toWeil D) := by
   apply (sheafToPresheaf (Opens.grothendieckTopology (TopCat.of B)) (ModuleCat ℂ)).preimageIso
   refine NatIso.ofComponents (fun U ↦
     ((divisorSectionsEquiv D U.unop).trans
@@ -109,6 +113,7 @@ def divisorSheafIso : (line D).sheaf ≅ divisorSheaf (toWeil D) := by
   rw [LinearEquiv.apply_symm_apply] at hh
   exact (divisorSectionsEquiv_restrict D U.unop i.unop.le s).trans hh.symm
 
+/-- On each open set, the sheaf isomorphism is the section comparison. -/
 theorem divisorSheafIso_hom_app (s : (line D).sectionsOn U) :
     divisorSheafSectionsEquiv (toWeil D) U ((divisorSheafIso D).hom.hom.app (op U) s) =
       divisorSectionsEquiv D U s := by

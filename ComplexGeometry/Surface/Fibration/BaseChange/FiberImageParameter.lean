@@ -32,6 +32,7 @@ abbrev fiberIdealMap (q : ℕ) :
     higherDirectImage hp (fiberIdealModule hp b) q ⟶ holomorphicHigherDirectImage hp q :=
   higherDirectImageMap hp q (divisorIdealMap (fiberDivisorSection hp b))
 
+omit [T2Space B] in
 theorem exists_fiberImageEquation (q : ℕ) :
     ∃ e : restrict D (holomorphicHigherDirectImage hp q) ≅
         restrict D (higherDirectImage hp (fiberIdealModule hp b) q),
@@ -45,6 +46,7 @@ theorem exists_fiberImageEquation (q : ℕ) :
 open holomorphicGerms
 open scoped moduleStalk
 
+omit [T2Space B] in
 theorem exists_bijective_fiberIdealStalkMap (hb : b ∈ D) (q : ℕ) :
     ∃ σ : moduleStalk (holomorphicHigherDirectImage hp q) b →
         moduleStalk (higherDirectImage hp (fiberIdealModule hp b) q) b,

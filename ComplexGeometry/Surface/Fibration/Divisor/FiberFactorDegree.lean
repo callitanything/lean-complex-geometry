@@ -32,6 +32,7 @@ variable (D : IsCompactDivisor (fiberDivisorSection hp b))
 
 include hc hf
 
+omit [T2Space B] in
 theorem degree_of_factor_on_fiber {ι : Type*} {L : LineCocycle E X ι} {s : L.sections}
     (H : IsCompactDivisor s) (hs : ∀ x, s.val x = 0 → p x = b) :
     H.degree d K = 0 := by
@@ -41,6 +42,7 @@ theorem degree_of_factor_on_fiber {ι : Type*} {L : LineCocycle E X ι} {s : L.s
   rwa [degree_homLine,degree_homLine,degree_power,D.degree_primitive_of_vertical hp b hc d H hs,
     H.degree_pullback_of_constant hp b A d hs,mul_zero,sub_zero,sub_zero] at hh
 
+omit [T2Space B] in
 theorem adjoint_component_degree
     (j : ↥(divisorComponents D.primitiveSection)) :
     (D.primitiveDivisor.componentDivisor j).degree d (K.tensor D.primitiveLine) = 0 := by

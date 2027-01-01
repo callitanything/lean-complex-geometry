@@ -32,6 +32,7 @@ variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
   {κ : Type*} {K : LineCocycle E X κ} {t : K.sections}
 
 include hc hpr e hf in
+omit [T2Space B] in
 theorem exists_transverse_order_lt_fiber
     (hn : ¬ DividesSection (fiberDivisorSection hp b) t) :
     ∃ x ∈ hypersurfaceRegularLocus E (p ⁻¹' {b}), x ∉ Z ∧
