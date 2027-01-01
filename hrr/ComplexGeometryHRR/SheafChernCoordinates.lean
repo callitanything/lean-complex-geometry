@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometryHRR.ThreefoldRiemannRoch
 
-@[expose] public section
+public section
 
 /-!
 # Chern classes of sheaves and coordinates of the model space
@@ -40,7 +40,7 @@ abbrev Glued (B : Functions (TopCat.of X)) (M : Modules.Mod (InternalHom.space B
 
 /-- The Chern classes of the glued bundle. They depend on the ring of functions and the module
 only. -/
-def gluedChern (B : Functions (TopCat.of X)) (M : Modules.Mod (InternalHom.space B))
+@[expose] def gluedChern (B : Functions (TopCat.of X)) (M : Modules.Mod (InternalHom.space B))
     (h : Modules.Rank M r)
     (hfin : letI := modelTopology (H r) (Glued B M h); IsFiniteRank (Glued B M h)) (k : ℕ) :
     SingularEvenCohomology ℚ X :=
@@ -56,13 +56,13 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E X))
 variable {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r)
 
 /-- The Chern classes of a sheaf are those of the bundle glued from its local frames. -/
-theorem sheafChern_eq_glued (e : E ≃L[ℂ] (Fin n → ℂ)) (k : ℕ) : sheafChern E X e N hf k =
+private theorem sheafChern_eq_glued (e : E ≃L[ℂ] (Fin n → ℂ)) (k : ℕ) : sheafChernInCoordinates E X e N hf k =
     gluedChern (coordinateAtlas E X e).functions (changeBase E X e N) (rankTransport E X e N hf)
       (coefficient_finite (framedBundle E X e N hf).data) k := rfl
 
 omit [T2Space X] [CompactSpace X] in
 /-- The coordinates do not change which functions are holomorphic. -/
-theorem coordinateAtlas_functions_eq (e e' : E ≃L[ℂ] (Fin n → ℂ)) :
+private theorem coordinateAtlas_functions_eq (e e' : E ≃L[ℂ] (Fin n → ℂ)) :
     (coordinateAtlas E X e).functions = (coordinateAtlas E X e').functions := by
   have h : (coordinateAtlas E X e).functions.good = (coordinateAtlas E X e').functions.good := by
     funext f x
@@ -71,7 +71,7 @@ theorem coordinateAtlas_functions_eq (e e' : E ≃L[ℂ] (Fin n → ℂ)) :
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ X] in
 /-- The Chern classes agree for two descriptions of one ring of functions. -/
-theorem gluedChern_congr (B B' : Functions (TopCat.of X)) (hB : B = B')
+private theorem gluedChern_congr (B B' : Functions (TopCat.of X)) (hB : B = B')
     (φ : B.toFunctionRegularity.sheaf ⟶ holomorphicStructureSheaf E X)
     (φ' : B'.toFunctionRegularity.sheaf ⟶ holomorphicStructureSheaf E X)
     (hφ : ∀ (U : Opens X) (f : B.ring U) (x : U),
@@ -95,8 +95,27 @@ theorem gluedChern_congr (B B' : Functions (TopCat.of X)) (hB : B = B')
 
 /-- The Chern classes of a locally free sheaf do not depend on the coordinates of the model. -/
 theorem sheafChern_eq_of_coordinates (e e' : E ≃L[ℂ] (Fin n → ℂ)) (k : ℕ) :
-    sheafChern E X e N hf k = sheafChern E X e' N hf k :=
+    sheafChernInCoordinates E X e N hf k = sheafChernInCoordinates E X e' N hf k :=
   gluedChern_congr E X N _ _ (coordinateAtlas_functions_eq E X e e') (structureIso E X e).hom
     (structureIso E X e').hom (fun _ _ _ ↦ rfl) (fun _ _ _ ↦ rfl) _ _ _ _ k
+
+/-- The Chern class of a locally free sheaf can be computed in any model coordinates. -/
+theorem sheafChern_eq_inCoordinates (e : E ≃L[ℂ] (Fin n → ℂ)) (k : ℕ) :
+    sheafChern E X N hf k = sheafChernInCoordinates E X e N hf k := by
+  have hn : Module.finrank ℂ E = n := e.toLinearEquiv.finrank_eq.trans (by simp)
+  subst n
+  exact sheafChern_eq_of_coordinates E X N hf (modelCoordinates E) e k
+
+/-- Locally free sheaves with an isomorphism between them have the same rational Chern classes,
+even when their given local frame ranks differ. -/
+theorem sheafChern_eq_of_iso (N' : SheafOfModules.{0} (holomorphicStructureSheaf E X))
+    {r' : ℕ} (hf' : HolomorphicModule.HasLocalFrames N' r') (hi : Nonempty (N ≅ N')) (k : ℕ) :
+    sheafChern E X N hf k = sheafChern E X N' hf' k := by
+  obtain ⟨i⟩ := hi
+  let e := modelCoordinates E
+  exact bundleChern_eq_of_sheafIso _ _
+    ((framedBundleIso E X e N hf).symm ≪≫
+      (SheafOfModules.restrictScalars (structureIso E X e).hom).mapIso i ≪≫
+      framedBundleIso E X e N' hf') k
 
 end IndexInterop

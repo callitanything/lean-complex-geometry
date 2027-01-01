@@ -73,30 +73,66 @@ The first example allows disconnected surfaces. For a connected surface the seco
 
 ### Threefolds
 
-On a compact complex threefold [`threefold_riemannRoch_sheaf`](ComplexGeometryHRR/ThreefoldRiemannRoch.lean) expresses the Euler characteristic of a locally free sheaf by Chern numbers. There are separate formulas for the [structure sheaf](ComplexGeometryHRR/ChernNumber.lean), a [line bundle](ComplexGeometryHRR/ThreefoldLine.lean) and the [twisted tangent sheaf](ComplexGeometryHRR/ThreefoldTangent.lean). Supply linear coordinates `e : E ≃L[ℂ] (Fin 3 → ℂ)` on the model space. The [guide](../MainTheorems.md#hirzebruchriemannroch-and-noethers-formula) states the formulas. The integral and the Chern classes in them do not depend on the choice of `e`.
+For a compact Hausdorff complex threefold, [`threefold_riemannRoch_sheaf`](ComplexGeometryHRR/Threefold.lean) computes the Euler characteristic of a locally free sheaf of constant rank from Chern numbers. Give `d : Module.finrank ℂ E = 3` for the dimension. Use `tangentChern E X k` for $c_k(T_X)$ and `sheafChern E X N hf k` for the Chern class of a sheaf `N` with local frames `hf`. The [guide](../MainTheorems.md#hirzebruchriemannroch-and-noethers-formula) also states the formulas for line bundles and the twisted tangent sheaf. All four threefold formulas are available via `import ComplexGeometryHRR.Threefold`.
+
+Use [`sheafChern_eq_of_iso`](ComplexGeometryHRR/SheafChernCoordinates.lean) to transfer Chern classes across an isomorphism of locally free sheaves. It suffices to give `Nonempty (N ≅ N')`. For two sets of local frames on the same sheaf `N`, use `⟨CategoryTheory.Iso.refl N⟩`. For the tangent sheaf, `sheafChern_tangent` identifies these classes with `tangentChern E X k` in each degree. To use the isomorphisms `tangentSheafIso` and `twistedTangentIso` to the ANNS sheaves of sections, add `import ComplexGeometryHRR.TangentSheafIso`. Both maps also work on noncompact manifolds.
+
+A compact Hausdorff complex threefold with $c_1(T_X)=0$ in rational cohomology has $\chi(X,\mathcal O_X)=0$. In the [formula for the structure sheaf](ComplexGeometryHRR/Threefold.lean), multiplication takes place in even cohomology and `evenIntegral E X` integrates the top-degree component.
+
+On a compact Hausdorff complex manifold of any dimension $n$, a vanishing top Chern class implies $e(X)=0$. The second example below uses [`topChernNumber_eq_eulerChar`](ComplexGeometryHRR/TopChernNumber.lean) with $n=\dim X$. It also works on disconnected manifolds. The third example combines the same theorem with the Euler characteristic of a K3 surface to compute $\int_X c_2(T_X)=24$.
 
 ~~~lean
+module
 import ComplexGeometryHRR
 
-#check IndexInterop.structureEulerChar_threefold
-#check IndexInterop.threefold_riemannRoch_sheaf
-#check IndexInterop.threefold_riemannRoch_line
-#check IndexInterop.threefold_riemannRoch_twistedTangent
-~~~
+open ComplexGeometry IndexInterop
+open scoped Manifold ContDiff
 
-Products are taken in the ring `SingularEvenCohomology ℚ X`, and `evenIntegral E X e` integrates the component of top degree.
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [TopologicalSpace X] [ChartedSpace E X]
+  [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X]
+
+example (d : Module.finrank ℂ E = 3) (h : tangentChern E X 1 = 0) :
+    structureEulerChar E X = 0 := by
+  have hχ := structureEulerChar_threefold E X d
+  simpa [h] using hχ
+
+example (h : tangentChern E X (Module.finrank ℂ E) = 0) :
+    topologicalEulerChar X = 0 := by
+  have hχ := (topChernNumber_eq_eulerChar E X).symm
+  simpa [h] using hχ
+
+example (h : IsK3Surface E X) :
+    evenIntegral E X (tangentChern E X 2) = 24 := by
+  have hχ := topChernNumber_eq_eulerChar E X
+  rw [h.1.dimension, h.eulerChar_eq_twentyFour] at hχ
+  norm_num at hχ
+  exact hχ
+~~~
 
 ### The top Chern number
 
 [`topChernNumber_eq_eulerChar`](ComplexGeometryHRR/TopChernNumber.lean) states $\int_X c_n(T_X)=e(X)$ on a compact complex manifold of any dimension $n$. The right side is `topologicalEulerChar X`, as in Noether’s formula. The index library and TauCeti orient $\mathbb C^n$ in the same way but choose generators of local homology that differ by a sign [`orientationSign`](ComplexGeometryHRR/OrientationSign.lean). In complex dimension $n\geq 1$ it is `orientationSign (2 * n - 1)`. Its [values](ComplexGeometryHRR/OrientationSignValues.lean) are $-1$ for $n=1$ and $1$ for $n=2$. It is not computed for $n\geq 3$. The Euler classes and the fundamental classes both change by it, so it cancels.
 
+If a calculation uses linear coordinates `e`, rewrite the usual formula with [`evenIntegral_eq_inCoordinates`](ComplexGeometryHRR/IntegralComparison.lean) and [`tangentChern_eq_inCoordinates`](ComplexGeometryHRR/TopChernNumber.lean). The analogous rewrite for a locally free sheaf is [`sheafChern_eq_inCoordinates`](ComplexGeometryHRR/SheafChernCoordinates.lean). To compare two coordinate systems directly, use `evenIntegral_eq_of_coordinates`, `tangentChern_eq_of_coordinates`, or `sheafChern_eq_of_coordinates`.
+
 ~~~lean
+module
 import ComplexGeometryHRR
 
-#check IndexInterop.topChernNumber_eq_eulerChar
-#check IndexInterop.evenIntegral_eq_of_coordinates
-#check IndexInterop.tangentChern_eq_of_coordinates
-#check IndexInterop.sheafChern_eq_of_coordinates
+open ComplexGeometry IndexInterop
+open scoped Manifold ContDiff
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [TopologicalSpace X] [ChartedSpace E X]
+  [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X]
+
+example {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) :
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e n) =
+      (topologicalEulerChar X : ℚ) := by
+  rw [← evenIntegral_eq_inCoordinates E X e, ← tangentChern_eq_inCoordinates E X e]
+  have d : Module.finrank ℂ E = n := e.toLinearEquiv.finrank_eq.trans (by simp)
+  simpa only [d] using topChernNumber_eq_eulerChar E X
 ~~~
 
 ### Chern forms of a connection

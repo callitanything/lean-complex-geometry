@@ -3,11 +3,12 @@ module
 public import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
 public import ComplexGeometry.Sheaf.Comparison.ANNS.TensorBaseChange
 public import ComplexGeometry.Sheaf.Module.Tensor.LocalFrames
-public import ComplexGeometryHRR.TangentSheafIso
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.TangentSheaf
+import ComplexGeometryHRR.TangentSheafIso
 public import ComplexGeometryHRR.TensorPresentation
 public import ComplexGeometryHRR.ThreefoldLine
 
-@[expose] public section
+public section
 
 /-!
 # Riemann–Roch for the twisted tangent sheaf of a threefold
@@ -46,72 +47,13 @@ variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensiona
 variable (X : Type) [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
 variable {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) {ι : Type*} (L : LineCocycle E X ι)
 
-/-- The tensor product of the holomorphic tangent bundle with a line bundle. -/
-abbrev twistedTangentBundle : HolBundle.Object (coordinateAtlas E X e) (n * 1) :=
-  Tensor.bundle (Tangent.bundle (pure E X e)).data (bundle E X e L).data
-
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
-/-- The sheaf `T_X ⊗ L` is the sheaf of sections of the tensor product of the bundles. -/
-def twistedTangentIso :
-    changeBase E X e (moduleTensor (tangentSheaf E X) L.moduleSheaf) ≅
-      (twistedTangentBundle E X e L).data.sheaf :=
-  (baseChangeTensorIso E X e (tangentSheaf E X) L.moduleSheaf).symm ≪≫
-    (RankDescent.tensorSecond (X := InternalHom.space (coordinateAtlas E X e).functions)
-      (changeBase E X e (tangentSheaf E X))).mapIso (bundleIso E X e L) ≪≫
-    (Modules.tensor (X := InternalHom.space (coordinateAtlas E X e).functions)
-      (bundle E X e L).sheaf).mapIso (tangentSheafIso E X e) ≪≫
-    Tensor.iso (Tangent.bundle (pure E X e)).data (bundle E X e L).data
-
-/-- The sheaf `T_X ⊗ L` has local frames of rank `dim X`, written `dim X * 1`. -/
+/-- On a complex manifold, the tangent sheaf tensored with a line bundle has local frames of
+rank `dim X * 1`. The manifold and its model lie in `Type` for the sheaf construction. -/
 theorem hasLocalFrames_twistedTangent : HolomorphicModule.HasLocalFrames
     (moduleTensor (tangentSheaf E X) L.moduleSheaf) (Module.finrank ℂ E * 1) :=
   (hasLocalFrames_tangentSheaf E X).moduleTensor L.hasLocalFrames
 
 variable [T2Space X] [CompactSpace X]
 
-/-- **Riemann–Roch for the twisted tangent sheaf of a threefold**, with the denominator cleared.
-The Chern numbers do not depend on the coordinates `e`, by `evenIntegral_eq_of_coordinates` and
-`tangentChern_eq_of_coordinates`. The manifold need not
-be connected. If it is, `lineChern` is the class of the exponential sequence, by
-`lineChern_eq_firstChernLift`. -/
-theorem threefold_riemannRoch_twistedTangent (e : E ≃L[ℂ] (Fin 3 → ℂ)) :
-    24 * (moduleEulerChar (moduleTensor (tangentSheaf E X) L.moduleSheaf) : ℚ) =
-      evenIntegral E X e
-        (12 * lineChern E X L ^ 3 + 30 * tangentChern E X e 1 * lineChern E X L ^ 2 +
-          (30 * tangentChern E X e 1 ^ 2 - 18 * tangentChern E X e 2) * lineChern E X L +
-          12 * tangentChern E X e 1 ^ 3 - 19 * (tangentChern E X e 1 * tangentChern E X e 2) +
-          12 * tangentChern E X e 3) := by
-  let P := (Tangent.bundle (pure E X e)).data
-  let Q := (bundle E X e L).data
-  have hQ : bundleChern Q 1 = lineChern E X L :=
-    bundleChern_one_eq_indexChern E X e L Q (bundleIso E X e L)
-  obtain ⟨a₀, a₁, a₂, a₃⟩ := classCharacter_bundle P
-  obtain ⟨b₀, b₁, b₂, b₃⟩ := classCharacter_bundle Q
-  obtain ⟨d₀, d₁, d₂⟩ := tangentTodd_low E X e
-  have d₃ := twentyFour_mul_tangentTodd_three E X e
-  rw [bundleChern_tangent] at a₁
-  rw [bundleChern_tangent, bundleChern_tangent] at a₂
-  rw [bundleChern_tangent, bundleChern_tangent, bundleChern_tangent] at a₃
-  rw [hQ] at b₁
-  rw [hQ, bundleChern_eq_zero Q (k := 2) (by norm_num), mul_zero, sub_zero] at b₂
-  rw [hQ, bundleChern_eq_zero Q (k := 2) (by norm_num),
-    bundleChern_eq_zero Q (k := 3) (by norm_num), mul_zero, mul_zero, sub_zero, add_zero] at b₃
-  rw [← twistedTangent_identity a₂ a₃ b₂ b₃ d₁ d₂ d₃,
-    euler_eq_evenIntegral E X e _ (hasLocalFrames_twistedTangent E X L)
-      (twistedTangentBundle E X e L).data (twistedTangentIso E X e L)]
-  refine (evenIntegral_natCast_mul E X e 24 _).symm.trans (congrArg (evenIntegral E X e) ?_)
-  refine congrArg₂ (· * ·) (Nat.cast_ofNat (n := 24)) ?_
-  rw [coefficient_class_tensor]
-  simp only [classCharacter_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
-    Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_self, Nat.sub_zero,
-    Nat.reduceSub]
-  change classCharacter (coefficient_class P) 0 * classCharacter (coefficient_class Q) 0 * _ + _ +
-    _ + _ = _
-  rw [Nat.cast_ofNat] at a₀
-  rw [Nat.cast_one] at b₀
-  simp only [P, Q] at *
-  rw [a₀, a₁, b₀, b₁, d₀]
-  ring
 
 end IndexInterop

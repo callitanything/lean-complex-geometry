@@ -1,6 +1,7 @@
 import AtiyahSinger.Analysis.BaseCohomologicalIndexTheorem
 import AtiyahSinger.Topology.ExteriorParityThomClass
 import ComplexGeometryHRR
+import ComplexGeometryHRR.TangentSheafIso
 import ComplexGeometryHRR.LineExamples
 import ComplexGeometryHRR.NumericalHRRExamples
 import ComplexGeometry
@@ -55,22 +56,25 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   (e : E ≃L[ℂ] (Fin 3 → ℂ)) (N : SheafOfModules.{0} (holomorphicStructureSheaf E X))
 
 example (hf : HolomorphicModule.HasLocalFrames N 0) : moduleEulerChar N = 0 := by
-  have hc (k : ℕ) (hk : 0 < k) : sheafChern E X e N hf k = 0 := bundleChern_eq_zero _ hk
-  have h := threefold_riemannRoch_sheaf E X N hf e
+  have hc (k : ℕ) (hk : 0 < k) : sheafChernInCoordinates E X e N hf k = 0 := bundleChern_eq_zero _ hk
+  have d : Module.finrank ℂ E = 3 := e.toLinearEquiv.finrank_eq.trans (by simp)
+  have h := threefold_riemannRoch_sheaf E X d N hf
+  rw [evenIntegral_eq_inCoordinates E X e] at h
+  simp only [tangentChern_eq_inCoordinates E X e, sheafChern_eq_inCoordinates E X N hf e] at h
   rw [hc 1 (by norm_num), hc 2 (by norm_num), hc 3 (by norm_num)] at h
   have h0 : 24 * (moduleEulerChar N : ℚ) = 0 := by
-    refine h.trans ((congrArg (evenIntegral E X e) ?_).trans (map_zero _))
+    refine h.trans ((congrArg (evenIntegralInCoordinates E X e) ?_).trans (map_zero _))
     push_cast
     ring
   exact_mod_cast (mul_eq_zero.mp h0).resolve_left (by norm_num)
 
-example (hf : HolomorphicModule.HasLocalFrames N 1) (hc : sheafChern E X e N hf 1 = 0) :
+example (hf : HolomorphicModule.HasLocalFrames N 1) (hc : sheafChernInCoordinates E X e N hf 1 = 0) :
     moduleEulerChar N = structureEulerChar E X := by
   have h := threefold_riemannRoch_rankOne E X N hf e _ (framedBundleIso E X e N hf)
   change bundleChern _ 1 = 0 at hc
   rw [hc] at h
   have h1 : 24 * (moduleEulerChar N : ℚ) = 24 * (structureEulerChar E X : ℚ) := by
-    refine h.trans ((congrArg (evenIntegral E X e) ?_).trans
+    refine h.trans ((congrArg (evenIntegralInCoordinates E X e) ?_).trans
       (threefold_riemannRoch_structure E X e).symm)
     ring
   exact_mod_cast mul_left_cancel₀ (by norm_num : (24 : ℚ) ≠ 0) h1
@@ -78,10 +82,13 @@ example (hf : HolomorphicModule.HasLocalFrames N 1) (hc : sheafChern E X e N hf 
 -- A topologically trivial line bundle has the Euler characteristic of the structure sheaf.
 example [ConnectedSpace X] {ι : Type*} (L : LineCocycle E X ι) (hL : L.IsContinuouslyTrivial) :
     L.holomorphicEulerChar = structureEulerChar E X := by
-  have h := threefold_riemannRoch_line E X L e
+  have d : Module.finrank ℂ E = 3 := e.toLinearEquiv.finrank_eq.trans (by simp)
+  have h := threefold_riemannRoch_line E X d L
+  rw [evenIntegral_eq_inCoordinates E X e] at h
+  simp only [tangentChern_eq_inCoordinates E X e] at h
   rw [lineChern_eq_zero E X L hL] at h
   have h1 : 24 * (L.holomorphicEulerChar : ℚ) = 24 * (structureEulerChar E X : ℚ) := by
-    refine h.trans ((congrArg (evenIntegral E X e) ?_).trans
+    refine h.trans ((congrArg (evenIntegralInCoordinates E X e) ?_).trans
       (threefold_riemannRoch_structure E X e).symm)
     ring
   exact_mod_cast mul_left_cancel₀ (by norm_num : (24 : ℚ) ≠ 0) h1
@@ -99,13 +106,41 @@ example (k : ℚ) : 12 * k ^ 3 + 30 * 4 * k ^ 2 + (30 * 4 ^ 2 - 18 * 6) * k + 12
 -- tangent bundle remain.
 example [ConnectedSpace X] {ι : Type*} (L : LineCocycle E X ι) (hL : L.IsContinuouslyTrivial) :
     24 * (moduleEulerChar (moduleTensor (tangentSheaf E X) L.moduleSheaf) : ℚ) =
-      evenIntegral E X e (12 * tangentChern E X e 1 ^ 3 -
-        19 * (tangentChern E X e 1 * tangentChern E X e 2) + 12 * tangentChern E X e 3) := by
-  rw [threefold_riemannRoch_twistedTangent, lineChern_eq_zero E X L hL]
-  refine congrArg (evenIntegral E X e) ?_
+      evenIntegralInCoordinates E X e (12 * tangentChernInCoordinates E X e 1 ^ 3 -
+        19 * (tangentChernInCoordinates E X e 1 * tangentChernInCoordinates E X e 2) + 12 * tangentChernInCoordinates E X e 3) := by
+  have d : Module.finrank ℂ E = 3 := e.toLinearEquiv.finrank_eq.trans (by simp)
+  have h := threefold_riemannRoch_twistedTangent E X d L
+  rw [evenIntegral_eq_inCoordinates E X e] at h
+  simp only [tangentChern_eq_inCoordinates E X e] at h
+  rw [h, lineChern_eq_zero E X L hL]
+  refine congrArg (evenIntegralInCoordinates E X e) ?_
   ring
 
+-- On the empty space the same sheaf has local frames of ranks zero and one.
+example [IsEmpty X]
+    (k : ℕ) :
+    sheafChern E X N (r := 0) (fun x ↦ isEmptyElim x) k =
+      sheafChern E X N (r := 1) (fun x ↦ isEmptyElim x) k :=
+  sheafChern_eq_of_iso E X N (r := 0) (fun x ↦ isEmptyElim x)
+    N (r' := 1) (fun x ↦ isEmptyElim x) ⟨CategoryTheory.Iso.refl N⟩ k
+
 end Threefold
+
+section ThreefoldWithoutFiniteDimensionalInput
+
+open ComplexGeometry IndexInterop
+open scoped ContDiff Manifold
+
+variable (E X : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X]
+variable (d : Module.finrank ℂ E = 3)
+local notation "t" => tangentChern E X (hE := Module.finite_of_finrank_eq_succ d)
+
+example : (structureEulerChar E X : ℚ) =
+    1 / 24 * evenIntegral E X (hE := Module.finite_of_finrank_eq_succ d) (t 1 * t 2) :=
+  structureEulerChar_threefold E X d
+
+end ThreefoldWithoutFiniteDimensionalInput
 
 /-! The top Chern number in cases with a separate answer. -/
 section TopChernNumber
@@ -115,12 +150,24 @@ open AtiyahSinger AtiyahSinger.ComplexBundle ANNS.ChapterIII.ComplexGeometry
 open ANNS.ChapterIII.ComplexTangent
 open scoped ContDiff Manifold TauCeti.ComplexManifold
 
+-- Recover the original arbitrary-coordinate top Chern formula from the comparison maps.
+private theorem topChernNumber_inCoordinates (E X : Type) [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace X] [ChartedSpace E X]
+    [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X] {n : ℕ}
+    (e : E ≃L[ℂ] (Fin n → ℂ)) :
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e n) =
+      (topologicalEulerChar X : ℚ) := by
+  have hn : finrank ℂ E = n := e.toLinearEquiv.finrank_eq.trans (by simp)
+  subst n
+  rw [← evenIntegral_eq_inCoordinates E X e, ← tangentChern_eq_inCoordinates E X e]
+  exact topChernNumber_eq_eulerChar E X
+
 -- The first Chern class of the tangent bundle of the Riemann sphere has integral two.
 open scoped RiemannSphere in
 example (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) :
-    evenIntegral ℂ RiemannSphere e (tangentChern ℂ RiemannSphere e 1) = 2 := by
+    evenIntegralInCoordinates ℂ RiemannSphere e (tangentChernInCoordinates ℂ RiemannSphere e 1) = 2 := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, ℂ)) RiemannSphere
-  rw [topChernNumber_eq_eulerChar ℂ RiemannSphere e, topologicalEulerChar_eq_eulerChar]
+  rw [topChernNumber_inCoordinates ℂ RiemannSphere e, topologicalEulerChar_eq_eulerChar]
   have h : TauCeti.eulerChar RiemannSphere = 2 :=
     (eulerChar_onePoint (V := ℂ)).trans (by rw [Complex.finrank_real_complex]; norm_num)
   rw [h]
@@ -131,29 +178,29 @@ variable (E X : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 
 -- The second Chern class of a K3 surface has integral 24.
 example [ConnectedSpace X] (h : IsK3Surface E X) (e : E ≃L[ℂ] (Fin 2 → ℂ)) :
-    evenIntegral E X e (tangentChern E X e 2) = 24 := by
-  rw [topChernNumber_eq_eulerChar E X e, h.eulerChar_eq_twentyFour]
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e 2) = 24 := by
+  rw [topChernNumber_inCoordinates E X e, h.eulerChar_eq_twentyFour]
   norm_num
 
 -- A Chern number other than the top one does not depend on the coordinates.
 example (e e' : E ≃L[ℂ] (Fin 3 → ℂ)) :
-    evenIntegral E X e (tangentChern E X e 1 ^ 3) =
-      evenIntegral E X e' (tangentChern E X e' 1 ^ 3) := by
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e 1 ^ 3) =
+      evenIntegralInCoordinates E X e' (tangentChernInCoordinates E X e' 1 ^ 3) := by
   rw [evenIntegral_eq_of_coordinates E X e e', tangentChern_eq_of_coordinates E X e e']
 
 -- A Chern number of a locally free sheaf does not depend on the coordinates.
 example (N : SheafOfModules.{0} (holomorphicStructureSheaf E X)) {r : ℕ}
     (hf : HolomorphicModule.HasLocalFrames N r) (e e' : E ≃L[ℂ] (Fin 3 → ℂ)) :
-    evenIntegral E X e (sheafChern E X e N hf 1 * sheafChern E X e N hf 2) =
-      evenIntegral E X e' (sheafChern E X e' N hf 1 * sheafChern E X e' N hf 2) := by
+    evenIntegralInCoordinates E X e (sheafChernInCoordinates E X e N hf 1 * sheafChernInCoordinates E X e N hf 2) =
+      evenIntegralInCoordinates E X e' (sheafChernInCoordinates E X e' N hf 1 * sheafChernInCoordinates E X e' N hf 2) := by
   rw [evenIntegral_eq_of_coordinates E X e e', sheafChern_eq_of_coordinates E X N hf e e' 1,
     sheafChern_eq_of_coordinates E X N hf e e' 2]
 
 -- In dimension zero the integral counts the points, so several components are allowed.
 example [DiscreteTopology X] [Finite X] (e : E ≃L[ℂ] (Fin 0 → ℂ)) :
-    evenIntegral E X e (tangentChern E X e 0) = Nat.card X := by
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e 0) = Nat.card X := by
   let := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
-  rw [topChernNumber_eq_eulerChar E X e, topologicalEulerChar_eq_eulerChar,
+  rw [topChernNumber_inCoordinates E X e, topologicalEulerChar_eq_eulerChar,
     eulerChar_of_discreteTopology]
   norm_num
 
@@ -161,9 +208,9 @@ example [DiscreteTopology X] [Finite X] (e : E ≃L[ℂ] (Fin 0 → ℂ)) :
 attribute [local instance] holTangentNorm holTangentNormedSpace in
 example (e : E ≃L[ℂ] (Fin 2 → ℂ)) :
     letI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) X
-    evenIntegral E X e (tangentChern E X e 2) = (TauCeti.eulerChar X : ℚ) := by
+    evenIntegralInCoordinates E X e (tangentChernInCoordinates E X e 2) = (TauCeti.eulerChar X : ℚ) := by
   refine Eq.trans ?_ (surface_euler_eq_second_chern E X e).symm
-  unfold evenIntegral tangentChern evenChern
+  unfold evenIntegralInCoordinates tangentChernInCoordinates evenChern
   simp only [LinearMap.comp_apply, singularEvenCohomologyComponent_of]
   rfl
 
@@ -924,23 +971,19 @@ end ChernWeil
 #print axioms IndexInterop.euler_eq_evenIntegral
 #print axioms IndexInterop.threefold_riemannRoch
 #print axioms IndexInterop.threefold_riemannRoch_rankOne
-#print axioms IndexInterop.threefold_riemannRoch_sheaf
 #print axioms IndexInterop.bundleChern_eq
 #print axioms IndexInterop.bundleChern_eq_of_sheafIso
 #print axioms IndexInterop.sheafChern_eq_bundleChern
 #print axioms IndexInterop.lineFiberMap_eq
 #print axioms IndexInterop.bundleChern_one_eq_indexChern
 #print axioms IndexInterop.lineChern_eq_firstChernLift
-#print axioms IndexInterop.threefold_riemannRoch_line
 #print axioms IndexInterop.structureEulerChar_threefold
 #print axioms IndexInterop.isSection_tensor
 #print axioms IndexInterop.coefficient_class_tensor
 #print axioms IndexInterop.classCharacter_mul
 #print axioms IndexInterop.tangentSheafIso
 #print axioms IndexInterop.twistedTangentIso
-#print axioms IndexInterop.threefold_riemannRoch_twistedTangent
 #print axioms IndexInterop.lineChern_eq_zero
-#print axioms IndexInterop.sheafChern_one_line
 #print axioms IndexInterop.complexCohomologyEulerClass_pullback
 #print axioms IndexInterop.complexCohomologyEulerClass_eq_pullback_of_iso
 #print axioms IndexInterop.evenChern_top
@@ -958,6 +1001,24 @@ end ChernWeil
 #print axioms IndexInterop.topChernNumber_eq_sum_bettiNumber
 #print axioms IndexInterop.orientationSign_curve
 #print axioms IndexInterop.orientationSign_surface
+#print axioms IndexInterop.evenIntegral
+#print axioms IndexInterop.evenIntegralInCoordinates
+#print axioms IndexInterop.tangentChern
+#print axioms IndexInterop.tangentChernInCoordinates
+#print axioms IndexInterop.sheafChern
+#print axioms IndexInterop.sheafChernInCoordinates
+#print axioms IndexInterop.evenIntegral_eq_inCoordinates
+#print axioms IndexInterop.tangentChern_eq_inCoordinates
+#print axioms IndexInterop.sheafChern_eq_inCoordinates
+#print axioms IndexInterop.sheafChern_eq_of_iso
+#print axioms IndexInterop.tangentChern_zero
+#print axioms IndexInterop.sheafChern_one_line
+#print axioms IndexInterop.sheafChern_tangent
+#print axioms IndexInterop.hasLocalFrames_twistedTangent
+#print axioms ComplexGeometry.hasLocalFrames_tangentSheaf
+#print axioms IndexInterop.threefold_riemannRoch_sheaf
+#print axioms IndexInterop.threefold_riemannRoch_line
+#print axioms IndexInterop.threefold_riemannRoch_twistedTangent
 #print axioms IndexInterop.sheafChern_eq_of_coordinates
 #print axioms IndexInterop.ChernWeil.firstTraceClass_eq
 #print axioms IndexInterop.ChernWeil.universal_firstTraceClass
