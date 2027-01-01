@@ -34,19 +34,17 @@ variable {L} {s : L.sections}
 
 include h hi he hd hs
 
-omit [CompactSpace X] in
+omit [CompactSpace X] h in
 theorem arithmeticGenus_eq_curveGenus : arithmeticGenus s = (curveGenus B : ℤ) := by
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,h])
   have hc : Topology.IsClosedEmbedding i := ⟨he,(isCompact_range hi.continuous).isClosed⟩
-  rw [hs.arithmeticGenus_eq_one_sub hi e hc hd, structureEulerChar_curve]
+  rw [hs.arithmeticGenus_eq_one_sub hi hc hd, structureEulerChar_curve]
   ring
 
 theorem moduleEulerChar_eq_intersectionNumber :
     moduleEulerChar (divisorModule s K) =
       K.intersectionNumber h L + 1 - curveGenus B := by
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,h])
   have hc : Topology.IsClosedEmbedding i := ⟨he,(isCompact_range hi.continuous).isClosed⟩
-  rw [hs.moduleEulerChar_divisorModule_eq K hi e hc hd, holomorphicEulerChar_curve,
+  rw [hs.moduleEulerChar_divisorModule_eq K hi hc hd, holomorphicEulerChar_curve,
     intersectionNumber_eq_degreeOnCurve h K hi he hd hs,degreeOnCurve]
 
 theorem mem_riemannRochSubgroup :

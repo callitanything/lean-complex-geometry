@@ -42,8 +42,8 @@ theorem finrank_divisorModule_twist_regular (i : ℕ) :
     rw [pullback_comp]
     exact isTrivial_pullback_of_constant A _ (y := b) (fun x ↦ x.property)
   obtain ⟨g⟩ := (isTrivial_iff_iso _).mp ht
-  rw [(hd.divisorCohomologyEquiv _ T.contMDiff_val e he T.injective_mfderiv_val i).finrank_eq,
-    (hd.divisorCohomologyEquiv L T.contMDiff_val e he T.injective_mfderiv_val i).finrank_eq,
+  rw [(hd.divisorCohomologyEquiv _ T.contMDiff_val he T.injective_mfderiv_val i).finrank_eq,
+    (hd.divisorCohomologyEquiv L T.contMDiff_val he T.injective_mfderiv_val i).finrank_eq,
     pullback_tensor]
   let N := L.pullback T.contMDiff_val
   exact (moduleCohomologyEquiv i ((g.symm.tensor (Iso.refl N)).trans N.trivialTensor).moduleIso).finrank_eq

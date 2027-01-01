@@ -58,7 +58,7 @@ theorem isRelativelyMinimal_iff_of_algebraicDimension_le_one :
     IsRelativelyMinimal E p ↔ IsMinimalSurface E X := by
   refine ⟨fun hm ↦ ⟨inferInstance,h.dimension,fun i hi ↦ ?_⟩,fun hm ↦ hm.isRelativelyMinimal p⟩
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,h.dimension])
-  have hr := ((hi.isSmoothHypersurface h.dimension).isDefiningSection e).isReduced e
+  have hr := ((hi.isSmoothHypersurface h.dimension).isDefiningSection).isReduced
   have hS := hr.isAnalyticHypersurface
   have hc := (hi.isCurveNormalization.connectedSpace_iff_irreducible h.dimension hS).mp
     inferInstance

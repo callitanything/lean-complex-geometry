@@ -34,8 +34,7 @@ include hr
 omit [CompactSpace X] in
 theorem arithmeticGenus_strict :
     arithmeticGenus R.strict = 1 - structureEulerChar ℂ R.Curve := by
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,R.dimension])
-  exact (R.isDefiningSection_strict hr).arithmeticGenus_eq_one_sub R.holomorphic_inclusion e
+  exact (R.isDefiningSection_strict hr).arithmeticGenus_eq_one_sub R.holomorphic_inclusion
     R.closedEmbedding_inclusion R.injective_mfderiv_inclusion
 
 theorem arithmeticGenus_eq_add_delta :

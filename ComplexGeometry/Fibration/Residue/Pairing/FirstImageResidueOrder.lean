@@ -62,7 +62,7 @@ theorem exists_principalPartsTrace_ne_zero_iff_not_divisible (b : B) :
   exact vanishingOrder_lt_localMultiplicity_iff ((canonicalLine E M).pullback hj)
     ((canonicalLine E M).pullbackSections hj η) ((hp.comp hj) x) (hf b) hx
 
-variable [T2Space M] (hgen : Epi (principalPartsBoundary hj hs e he hd hp))
+variable [T2Space M] (hgen : Epi (principalPartsBoundary hj hs he hd hp))
 variable {κ : Type*} {R : LineCocycle ℂ B κ} (φ : R.moduleSheaf ≅ holomorphicFirstDirectImage hp)
 
 include φ in
@@ -81,10 +81,10 @@ theorem existsUnique_firstImageResidue_of_order
       ((canonicalLine E M).pullback hj).vanishingOrder ((canonicalLine E M).pullbackSections hj η) x <
         localMultiplicity (p ∘ j) x) :
     ∃! ψ : holomorphicFirstDirectImage hp ≅ (canonicalLine ℂ B).moduleSheaf,
-      principalPartsBoundary hj hs e he hd hp ≫ ψ.hom =
+      principalPartsBoundary hj hs he hd hp ≫ ψ.hom =
         principalPartsTrace hj hs e he hd hp hpr hf η :=
   existsUnique_firstImageResidue hj hs e he hd hp hpr hf η
-    (epi_principalPartsBoundary hj hs e he hd hp hv) φ
+    (epi_principalPartsBoundary hj hs he hd hp hv) φ
     (fun b ↦ (exists_principalPartsTrace_ne_zero_iff hj hs e he hd hp hpr hf η b).mpr (ht b))
 
 end IsDefiningSection

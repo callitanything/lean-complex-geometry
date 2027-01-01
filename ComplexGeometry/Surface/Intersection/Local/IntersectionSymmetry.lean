@@ -26,7 +26,7 @@ variable {E B C M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [FiniteDimensional ℂ E]
 
-theorem curveOrderAt_intersection_comm (e : E ≃ₗ[ℂ] ℂ × ℂ)
+theorem curveOrderAt_intersection_comm
     (hi : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ i b) (hei : Topology.IsEmbedding i)
     (hj : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ j c) (hej : Topology.IsEmbedding j)
     (hdi : Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) i b))
@@ -37,10 +37,10 @@ theorem curveOrderAt_intersection_comm (e : E ≃ₗ[ℂ] ℂ × ℂ)
   obtain ⟨p,hp,hpi,hpj⟩ := exists_common_curve_coordinate hi hj hdi hdj he
   apply le_antisymm
   · obtain ⟨_,hr,hd,hq,hret⟩ := exists_local_curve_retraction hej he hp hpi hpj
-    exact curveOrderAt_le_of_retraction e hi hj he hf hg hr hd hq hret
+    exact curveOrderAt_le_of_retraction hi hj he hf hg hr hd hq hret
   · have hp' : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ p (j c) := he ▸ hp
     obtain ⟨_,hr,hd,hq,hret⟩ := exists_local_curve_retraction hei he.symm hp' hpj hpi
-    exact curveOrderAt_le_of_retraction e hj hi he.symm hg hf hr hd hq hret
+    exact curveOrderAt_le_of_retraction hj hi he.symm hg hf hr hd hq hret
 
 namespace IsSmoothHypersurface
 
@@ -56,11 +56,11 @@ include hei hej in
 theorem intersectionOrder_comm {b : B} {c : C}
     (hdi : Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) i b))
     (hdj : Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) j c)) (he : i b = j c) :
-    D.intersectionOrder e hi b = A.intersectionOrder e hj c := by
-  have hf := (D.isDefiningSection e).equation ((D.line e).mem_domain (i b))
-  have hg := (A.isDefiningSection e).equation ((A.line e).mem_domain (j c))
-  rw [D.intersectionOrder_eq e hi hf,A.intersectionOrder_eq e hj hg]
-  exact curveOrderAt_intersection_comm e (hi b) hei (hj c) hej hdi hdj he hf hg
+    D.intersectionOrder hi b = A.intersectionOrder hj c := by
+  have hf := (D.isDefiningSection).equation ((D.line).mem_domain (i b))
+  have hg := (A.isDefiningSection).equation ((A.line).mem_domain (j c))
+  rw [D.intersectionOrder_eq hi hf,A.intersectionOrder_eq hj hg]
+  exact curveOrderAt_intersection_comm (hi b) hei (hj c) hej hdi hdj he hf hg
 
 end IsSmoothHypersurface
 

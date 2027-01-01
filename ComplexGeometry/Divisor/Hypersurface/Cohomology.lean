@@ -43,22 +43,22 @@ variable [T2Space B]
 on the closed submanifold in every degree. -/
 def divisorCohomologyEquiv (q : ℕ) :
     moduleCohomology (divisorModule s K) q ≃ₗ[ℂ] (K.pullback hi).cohomology q :=
-  (moduleCohomologyEquiv q (hs.divisorModuleIso K hi e he hd)).trans
+  (moduleCohomologyEquiv q (hs.divisorModuleIso K hi he hd)).trans
     (finiteDirectImageEquiv hi he.isClosedMap
       (fun y ↦ (finite_singleton y).preimage he.injective.injOn) (K.pullback hi).moduleSheaf q).symm
 
-include hs hi e he hd
+include hs hi he hd
 
 theorem moduleEulerChar_divisorModule_eq :
     moduleEulerChar (divisorModule s K) = (K.pullback hi).holomorphicEulerChar := by
   rw [holomorphicEulerChar_def, moduleEulerChar]
   congr 1
   funext q
-  rw [(hs.divisorCohomologyEquiv K hi e he hd q).finrank_eq]
+  rw [(hs.divisorCohomologyEquiv K hi he hd q).finrank_eq]
 
 theorem arithmeticGenus_eq_one_sub :
     arithmeticGenus s = 1 - structureEulerChar F B := by
-  rw [arithmeticGenus,divisorStructureModule,hs.moduleEulerChar_divisorModule_eq _ hi e he hd,
+  rw [arithmeticGenus,divisorStructureModule,hs.moduleEulerChar_divisorModule_eq _ hi he hd,
     structureEulerChar]
   exact congrArg (1 - ·) (holomorphicEulerChar_eq_of_picardClass rfl)
 

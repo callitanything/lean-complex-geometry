@@ -64,9 +64,9 @@ theorem isDefiningSection_strictTransform {S : Set X} (hS : IsDefiningSection s 
 theorem smooth_strictTransform {S : Set X} (hS : IsSmoothHypersurface ℂ E S) :
     IsSmoothHypersurface ℂ E (strictTransformSet e a S) :=
   (isDefiningSection_strictTransform e a _ (lt_of_le_of_lt
-      (multiplicityAt_le_one_of_defining e a _ (hS.isDefiningSection e.toLinearEquiv))
+      (multiplicityAt_le_one_of_defining e a _ (hS.isDefiningSection))
       (by simp : (1 : ℕ∞) < ⊤)).ne
-    (hS.isDefiningSection e.toLinearEquiv)).isSmoothHypersurface e.toLinearEquiv
+    (hS.isDefiningSection)).isSmoothHypersurface e.toLinearEquiv
 
 end PointBlowup
 

@@ -43,7 +43,7 @@ theorem surjective_germ_of_slice :
   exact congrArg f hr
 
 include hs hγ hz hp hq hi in
-theorem germ_slice_eq_zero_iff (e : E ≃ₗ[ℂ] ℂ × ℂ) (u : holomorphicGerms E (γ 0)) :
+theorem germ_slice_eq_zero_iff (u : holomorphicGerms E (γ 0)) :
     holomorphicGerms.pullback hγ u = 0 ↔ sectionGerm s (γ 0) ∣ u := by
   have h₀ : z (γ 0) = 0 := hi.eq_of_nhds
   have h : holomorphicGerms.pullback hγ (sectionGerm s (γ 0)) = 0 := by
@@ -59,7 +59,7 @@ theorem germ_slice_eq_zero_iff (e : E ≃ₗ[ℂ] ℂ × ℂ) (u : holomorphicGe
   have ht : ∀ᶠ r in 𝓝 (z (γ 0)), f (γ r) = 0 := by
     rw [h₀]
     exact (ofFun_eq_iff (hf.comp 0 hγ) (contMDiffAt_const (c := (0 : ℂ)))).mp hh
-  obtain ⟨g,hg,hfg⟩ := (hs.equation (L.mem_domain (γ 0))).divides e hf (by
+  obtain ⟨g,hg,hfg⟩ := (hs.equation (L.mem_domain (γ 0))).divides hf (by
     filter_upwards [hq,hz.continuousAt.eventually ht] with y hy hy' hS
     rwa [hy ((hs.zero_iff _).mpr hS)] at hy')
   refine ⟨ofFun hg,?_⟩

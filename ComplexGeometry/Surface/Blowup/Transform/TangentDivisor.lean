@@ -33,9 +33,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 theorem exceptionalLine_degree :
     (exceptionalLine e a).degreeOnCurve (contMDiff_exceptional e a) = -1 :=
-  (((isSmoothHypersurface e a).intersectionWith_eq_of_equiv (contMDiff_exceptional e a)
-    e.toLinearEquiv (LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ)
-      (by simp [Module.finrank_prod,finrank_eq_two e]))).trans (selfIntersection e a))
+  selfIntersection e a
 
 theorem transformLine_degree (L : LineCocycle E X ι) (n : ℕ) :
     (transformLine e a L n).degreeOnCurve (contMDiff_exceptional e a) = n := by

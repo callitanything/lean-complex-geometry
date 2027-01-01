@@ -46,12 +46,12 @@ theorem exists_generating_horizontal_trace
           (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧ x ∈ Subtype.val '' D ∧
           (∀ᶠ y in 𝓝 (⟨b,hb⟩ : U),
-            Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U) e))) ∧
+            Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U)))) ∧
           let f := contMDiff_tubeProjection hp U
           let g := isProperMap_tubeProjection hp.continuous hpr U
           let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T ((canonicalLine E X).toOpen T η)
-          ∃ (W : Opens U) (hw : (⟨b,hb⟩ : U) ∈ W) (v : (hD.parts f e).val.obj (op W)),
+          ∃ (W : Opens U) (hw : (⟨b,hb⟩ : U) ∈ W) (v : (hD.parts f).val.obj (op W)),
             (show (canonicalLine ℂ U).sectionsOn W from
               (hD.trace f e g ηU).val.app (op W) v).val ⟨⟨b,hb⟩,hw⟩ ≠ 0 := by
   obtain ⟨x,hr,hx,V,hV,ht⟩ := exists_generating_horizontal_order.{0} hp hc hpr e hz hf hn

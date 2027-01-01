@@ -34,7 +34,7 @@ theorem curveGenus_eq_one_of_embedding (he : Topology.IsEmbedding i) :
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [hdim, finrank_prod])
   have C := isSmoothHypersurface_of_closedEmbedding e hi
     (hi.continuous.isClosedEmbedding he.injective) hd
-  exact C.curveGenus_eq_one_of_bettiNumber_eq_zero hi e he hd h
+  exact C.curveGenus_eq_one_of_bettiNumber_eq_zero hi hd h
 
 theorem disjoint_of_ne_range_of_bettiNumber_eq_zero
     {D : Type} [TopologicalSpace D] [T2Space D] [CompactSpace D] [ConnectedSpace D]
@@ -47,6 +47,6 @@ theorem disjoint_of_ne_range_of_bettiNumber_eq_zero
     (hj.continuous.isClosedEmbedding hej.injective) hdj
   have ns : ¬ range i ⊆ range j := fun hs ↦
     hn (range_eq_of_subset_immersion hj hej hdj hi hd hs)
-  exact (D'.disjoint_of_bettiNumber_eq_zero hi e ns h).symm
+  exact (D'.disjoint_of_bettiNumber_eq_zero hi ns h).symm
 
 end ComplexGeometry

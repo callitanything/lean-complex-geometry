@@ -33,18 +33,18 @@ variable {α : Type*} [Fintype α] {B : α → Type}
 include hi he hd
 
 theorem mem_riemannRochSubgroup_of_curves :
-    (∏ a, ((D a).line e).picardClass ^ m a) ∈ PicardGroup.riemannRochSubgroup h := by
+    (∏ a, ((D a).line).picardClass ^ m a) ∈ PicardGroup.riemannRochSubgroup h := by
   apply Subgroup.prod_mem
   intro a _
-  exact Subgroup.zpow_mem _ (((D a).isDefiningSection e).mem_riemannRochSubgroup h
+  exact Subgroup.zpow_mem _ (((D a).isDefiningSection).mem_riemannRochSubgroup h
     (hi a) (he a) (hd a)) _
 
 theorem LineCocycle.surfaceRiemannRoch_of_curves
-    (hL : L.picardClass = ∏ a, ((D a).line e).picardClass ^ m a) :
+    (hL : L.picardClass = ∏ a, ((D a).line).picardClass ^ m a) :
     2 * (L.holomorphicEulerChar - structureEulerChar E X) =
       L.intersectionNumber h L - (canonicalLine E X).intersectionNumber h L := by
   apply L.surfaceRiemannRoch_of_mem h
   rw [hL]
-  exact mem_riemannRochSubgroup_of_curves h hi he hd D e m
+  exact mem_riemannRochSubgroup_of_curves h hi he hd D m
 
 end ComplexGeometry

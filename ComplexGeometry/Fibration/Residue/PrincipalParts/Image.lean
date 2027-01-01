@@ -40,25 +40,25 @@ the first higher direct image, without a generation hypothesis. -/
 def principalPartsImage :
     cokernel ((holomorphicPushforward hp).map (L.pullbackUnit hj)) ⟶
       holomorphicFirstDirectImage hp :=
-  cokernel.desc _ _ (pullbackUnit_comp_principalPartsBoundary hj hs e he hd hp)
+  cokernel.desc _ _ (pullbackUnit_comp_principalPartsBoundary hj hs he hd hp)
 
 theorem principalPartsImage_π :
     cokernel.π ((holomorphicPushforward hp).map (L.pullbackUnit hj)) ≫
-      principalPartsImage hj hs e he hd hp = principalPartsBoundary hj hs e he hd hp :=
+      principalPartsImage hj hs he hd hp = principalPartsBoundary hj hs he hd hp :=
   cokernel.π_desc _ _ _
 
-theorem mono_principalPartsImage : Mono (principalPartsImage hj hs e he hd hp) :=
-  (exact_principalPartsBoundary hj hs e he hd hp).mono_cokernelDesc
+theorem mono_principalPartsImage : Mono (principalPartsImage hj hs he hd hp) :=
+  (exact_principalPartsBoundary hj hs he hd hp).mono_cokernelDesc
 
 theorem isIso_principalPartsImage_iff :
-    IsIso (principalPartsImage hj hs e he hd hp) ↔ Epi (principalPartsBoundary hj hs e he hd hp) := by
+    IsIso (principalPartsImage hj hs he hd hp) ↔ Epi (principalPartsBoundary hj hs he hd hp) := by
   rw [← principalPartsImage_π]
   constructor
   · intro h
     infer_instance
   · intro h
-    have := mono_principalPartsImage hj hs e he hd hp
-    have := epi_of_epi (cokernel.π _) (principalPartsImage hj hs e he hd hp)
+    have := mono_principalPartsImage hj hs he hd hp
+    have := epi_of_epi (cokernel.π _) (principalPartsImage hj hs he hd hp)
     exact isIso_of_mono_of_epi _
 
 end IsDefiningSection

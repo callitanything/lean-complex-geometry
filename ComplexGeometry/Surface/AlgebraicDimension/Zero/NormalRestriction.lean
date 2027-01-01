@@ -36,7 +36,7 @@ theorem IsReducedSection.exists_adjoint_section_of_pullback
   have he := Y.isNormalization.closedEmbedding_of_smooth hsm
   have hi := fun y ↦ Y.isNormalization.immersion y (hsm.slice _ (Y.isNormalization.mem y))
   have hdiv : 0 < finrank ℂ (moduleCohomology (divisorModule s T) 0) := by
-    rw [(hd.divisorCohomologyEquiv T Y.holomorphic e he hi 0).finrank_eq,
+    rw [(hd.divisorCohomologyEquiv T Y.holomorphic he hi 0).finrank_eq,
       (cohomologyZero _).finrank_eq]
     exact hpos
   exact exists_adjoint_section_of_subsingleton_restriction d hb hχ hs hT hc hdiv

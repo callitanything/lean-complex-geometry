@@ -30,7 +30,7 @@ variable (hs : IsDefiningSection s S)
 include hs e in
 theorem germ_of_subset (hw : IsDefiningSection w C) (h : C ⊆ S) (hx : x ∈ C) :
     ∃ v : holomorphicGerms E x, IsUnit v ∧ sectionGerm w x = sectionGerm s x * v := by
-  obtain ⟨u,rfl⟩ := (hw.dividesSection_iff e.toLinearEquiv).mpr fun y hy ↦
+  obtain ⟨u,rfl⟩ := (hw.dividesSection_iff).mpr fun y hy ↦
     (hs.zero_iff y).mpr (h hy)
   have d : finrank ℂ E = 2 := by rw [e.toLinearEquiv.finrank_eq]; simp [finrank_prod]
   have hm := hs.multiplicityAt (h hx) d
@@ -50,7 +50,7 @@ theorem exists_power_germ_of_subset (hx : x ∈ S)
     ∃ v : holomorphicGerms E x, IsUnit v ∧
       sectionGerm t x = sectionGerm s x ^ (K.multiplicityAt t x).toNat * v := by
   obtain ⟨C,hC,hx',hc,hc',he⟩ := (hs.isSmoothHypersurface e.toLinearEquiv).exists_connected_piece hx
-  have hw := hc'.isDefiningSection e.toLinearEquiv
+  have hw := hc'.isDefiningSection
   obtain ⟨u,hu,hu'⟩ := hw.exists_power_germ e hc hx' ht
     (by filter_upwards [he x hx'] with y hy hy'; exact hy (hz hy'))
   obtain ⟨v,hv,hv'⟩ := hs.germ_of_subset e hw hC hx'
@@ -62,7 +62,7 @@ theorem eventually_multiplicityAt_eq (hx : x ∈ S)
     (ht : K.multiplicityAt t x ≠ ⊤) (hz : {y | t.val y = 0} ⊆ S) :
     ∀ᶠ y in 𝓝 x, y ∈ S → K.multiplicityAt t y = K.multiplicityAt t x := by
   obtain ⟨C,hC,hx',hc,hc',he⟩ := (hs.isSmoothHypersurface e.toLinearEquiv).exists_connected_piece hx
-  obtain ⟨n,u,hu,hn,hm⟩ := (hc'.isDefiningSection e.toLinearEquiv).exists_factor_along e hc hx' ht
+  obtain ⟨n,u,hu,hn,hm⟩ := (hc'.isDefiningSection).exists_factor_along e hc hx' ht
   have ha (y : X) (hy : y ∈ C) : K.multiplicityAt t y = n := (hm y hy).2.mpr (by
     filter_upwards [he y hy] with z hz' h
     exact hz' (hz h))

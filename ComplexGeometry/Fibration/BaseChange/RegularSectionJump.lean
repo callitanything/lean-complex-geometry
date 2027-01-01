@@ -61,7 +61,7 @@ theorem regularFiberSectionDimension_eq_cohomology (b : B)
       exact isDefiningSection_fiberDivisorSection hp b hd
     have hcl : IsClosed (p ⁻¹' {b}) := isClosed_singleton.preimage hp.continuous
     rw [regularFiberSectionDimension_eq_finrank, regularFiberSections_eq hp L b hd A]
-    exact ((hs.divisorCohomologyEquiv L A.contMDiff_val e hcl.isClosedEmbedding_subtypeVal
+    exact ((hs.divisorCohomologyEquiv L A.contMDiff_val hcl.isClosedEmbedding_subtypeVal
       A.injective_mfderiv_val 0).trans (L.pullback A.contMDiff_val).cohomologyZero).finrank_eq.symm
   · have hempty : ∀ x, p x ≠ b := fun x hx ↦ hn ⟨⟨x, hx⟩⟩
     have hi (x : M) : Subsingleton (moduleStalk (divisorModule (fiberDivisorSection hp b) L) x) :=

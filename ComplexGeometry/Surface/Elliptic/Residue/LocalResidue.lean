@@ -51,10 +51,10 @@ theorem exists_elliptic_local_residue :
           let g := isProperMap_tubeProjection hp.continuous hpr U
           let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T (directApp hp φ.hom U s)
-          ∃ W : Opens U, (⟨b,hb⟩ : U) ∈ W ∧ Epi ((resF W _).map (hD.boundary f e)) ∧
+          ∃ W : Opens U, (⟨b,hb⟩ : U) ∈ W ∧ Epi ((resF W _).map (hD.boundary f)) ∧
             ∃! ψ : Oka.Stein.Open.restrict W (holomorphicFirstDirectImage f) ≅
                 Oka.Stein.Open.restrict W (canonicalLine ℂ U).moduleSheaf,
-              (resF W _).map (hD.boundary f e) ≫ ψ.hom = (resF W _).map (hD.trace f e g ηU) := by
+              (resF W _).map (hD.boundary f) ≫ ψ.hom = (resF W _).map (hD.trace f e g ηU) := by
   obtain ⟨y,hy⟩ := exists_ne b
   obtain ⟨u,hu⟩ := surjective_of_nonempty_regularFiber hp hpr hd hc.nonempty y
   have ht := dense_fiberDivisorSection hp b ⟨u,hu.trans_ne hy⟩

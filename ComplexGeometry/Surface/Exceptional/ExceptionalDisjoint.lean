@@ -34,15 +34,13 @@ theorem disjoint_of_section [PreconnectedSpace X] {m : ℤ} (hm : 0 < m)
     Disjoint (range i) (range j) := by
   rw [Set.disjoint_left]
   intro x hx hy
-  let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ)
-    (by simp [Module.finrank_prod,hd])
-  have hC := C.intersectionWith_pos_of_mem D hd e hne hx hy
-  have hD := D.intersectionWith_pos_of_mem C hd e (Ne.symm hne) hy hx
+  have hC := C.intersectionWith_pos_of_mem D hd hne hx hy
+  have hD := D.intersectionWith_pos_of_mem C hd (Ne.symm hne) hy hx
   have h := LineCocycle.degreeOnCurve_add_nonneg C.holomorphic D.holomorphic
     (C.toIsEmbeddedRationalCurve.isSmoothHypersurface hd)
-    (D.toIsEmbeddedRationalCurve.isSmoothHypersurface hd) e
-    (by rw [C.intersectionWith_self hd e]; omega)
-    (by rw [D.intersectionWith_self hd e]; omega) hs
+    (D.toIsEmbeddedRationalCurve.isSmoothHypersurface hd)
+    (by rw [C.intersectionWith_self hd]; omega)
+    (by rw [D.intersectionWith_self hd]; omega) hs
   rw [LineCocycle.degreeOnCurve_power, LineCocycle.degreeOnCurve_power,
     C.canonical_degree hd, D.canonical_degree hd] at h
   omega

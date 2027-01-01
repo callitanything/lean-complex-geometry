@@ -40,7 +40,7 @@ theorem exists_factor_along (hc : IsConnected C) (hx : x ∈ C)
       (∃ z ∈ C, u.val z ≠ 0) ∧ ∀ y ∈ C, (n : ℕ∞) ≤ K.multiplicityAt t y ∧
         (K.multiplicityAt t y = n ↔ ∀ᶠ w in 𝓝 y, t.val w = 0 → w ∈ C) := by
   obtain ⟨c,rfl,hc',he⟩ := exists_orderAlong_eq_multiplicityAt t x
-  obtain ⟨m,v,hv,hn⟩ := hs.exists_quotient_of_finite_order e.toLinearEquiv hc' hx
+  obtain ⟨m,v,hv,hn⟩ := hs.exists_quotient_of_finite_order hc' hx
     (he.symm ▸ ht : K.orderAlong t c ≠ ⊤)
   refine ⟨m,v,hv,hn,?_⟩
   intro y hy

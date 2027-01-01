@@ -74,7 +74,7 @@ theorem plus_empty
     omega
   have hz (s : R.sections) : s = 0 := by
     obtain ⟨φ,hφ⟩ := (isDefiningSection_exceptional e a).dividesSection_of_degreeOnCurve_neg
-      (contMDiff_exceptional e a) e.toLinearEquiv s ht
+      (contMDiff_exceptional e a) s ht
     have hv : φ = 0 := hI.elim _ _
     rw [← hφ,hv]
     apply Subtype.ext

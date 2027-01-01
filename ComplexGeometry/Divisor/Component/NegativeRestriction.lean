@@ -38,10 +38,10 @@ theorem section_eq_zero_of_degreeOnCurve_neg (t : K.sections)
 
 theorem IsDefiningSection.dividesSection_of_degreeOnCurve_neg
     [IsManifold 𝓘(ℂ,E) ∞ X] [FiniteDimensional ℂ E]
-    (e : E ≃ₗ[ℂ] ℂ × ℂ) (hs : IsDefiningSection s (range i))
+    (hs : IsDefiningSection s (range i))
     (t : K.sections) (h : K.degreeOnCurve hi < 0) :
     DividesSection s t :=
-  (hs.dividesSection_iff e).mpr (section_eq_zero_of_degreeOnCurve_neg hi t h)
+  (hs.dividesSection_iff).mpr (section_eq_zero_of_degreeOnCurve_neg hi t h)
 
 end LineCocycle
 

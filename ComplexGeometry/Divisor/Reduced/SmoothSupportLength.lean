@@ -30,7 +30,7 @@ theorem isLocallyConstant_multiplicityAt (h : IsSmoothHypersurface ℂ E S)
     IsLocallyConstant (fun b : S ↦ (L.multiplicityAt s b.val).toNat) := by
   rw [IsLocallyConstant.iff_eventually_eq]
   intro b
-  have he := (h.isDefiningSection e.toLinearEquiv).eventually_multiplicityAt_eq e b.property
+  have he := (h.isDefiningSection).eventually_multiplicityAt_eq e b.property
     (multiplicityAt_ne_top_of_dense hd b.val) hz
   filter_upwards [continuous_subtypeVal.continuousAt.eventually he] with c hc
   exact congrArg ENat.toNat (hc c.property)
@@ -45,8 +45,8 @@ theorem localIntersection_of_smooth_support (h : IsSmoothHypersurface ℂ E (ran
     (ht : IsolatedCommonZeroAt s t (i b)) :
     localIntersection s t (i b) = (L.multiplicityAt s (i b)).toNat *
       ((K.pullback hi).vanishingOrder (K.pullbackSections hi t) b).toNat := by
-  have h₀ := h.isDefiningSection e.toLinearEquiv
-  have h₁ : IsolatedCommonZeroAt (h.canonicalSection e.toLinearEquiv) t (i b) := by
+  have h₀ := h.isDefiningSection
+  have h₁ : IsolatedCommonZeroAt (h.canonicalSection) t (i b) := by
     unfold IsolatedCommonZeroAt
     filter_upwards [ht] with y hy hy'
     exact hy (show y ∈ {y | s.val y = 0} from hz.symm ▸ (h₀.zero_iff y).mp hy')

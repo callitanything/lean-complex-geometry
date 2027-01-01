@@ -49,7 +49,7 @@ theorem exists_evaluation_trace_surjections :
           let g := isProperMap_tubeProjection hp.continuous hpr U
           let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T (directApp hp φ.hom U s)
-          ∀ᶠ y in 𝓝 (⟨b,hb⟩ : U), Surjective (moduleStalkMap y (hD.boundary f e)) ∧
+          ∀ᶠ y in 𝓝 (⟨b,hb⟩ : U), Surjective (moduleStalkMap y (hD.boundary f)) ∧
             Surjective (moduleStalkMap y (hD.trace f e g ηU)) := by
   obtain ⟨x,hr,hx,V,hV,ha,ht⟩ := exists_evaluation_horizontal_trace hp hc hpr e hz hf φ
   refine ⟨x,hr,hx,V,hV,ha,fun U hb hU ↦ ?_⟩

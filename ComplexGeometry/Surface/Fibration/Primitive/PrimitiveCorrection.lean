@@ -35,11 +35,11 @@ variable {hp hs} {u : A.sections} (h : IsPrimitiveCorrection hp hs u)
 
 include h
 
-theorem IsPrimitiveCorrection.ne_zero_of_regular (e : E ≃ₗ[ℂ] ℂ × ℂ) {y : X}
+theorem IsPrimitiveCorrection.ne_zero_of_regular {y : X}
     (hd : ∀ x, p x = p y → Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x)) : u.val y ≠ 0 := by
   apply nonzero_off_multipleFiberValues hp hs h y
   change ¬ 1 < fiberMultiplicity hp hs (p y)
-  rw [fiberMultiplicity_regular hp hs e _ hd]
+  rw [fiberMultiplicity_regular hp hs _ hd]
   exact lt_irrefl _
 
 theorem IsPrimitiveCorrection.map {ι : Type*} {K : LineCocycle E X ι} (φ : A.Iso K) :

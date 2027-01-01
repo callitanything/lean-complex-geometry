@@ -34,7 +34,7 @@ variable [T2Space B] [IsManifold 𝓘(ℂ) ∞ B]
   {Z : Set X} (hz : IsClosed Z) (hf : (Z ∩ p ⁻¹' {b}).Finite)
   {κ : Type*} {K : LineCocycle E X κ} {t : K.sections}
 
-include hc hpr hz hf in
+include e hc hpr hz hf in
 theorem exists_generating_horizontal_order
     (hn : ¬ DividesSection (fiberDivisorSection hp b) t) :
     ∃ x ∈ hypersurfaceRegularLocus E (p ⁻¹' {b}), x ∉ Z ∧
@@ -44,7 +44,7 @@ theorem exists_generating_horizontal_order
           (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧
           (∀ᶠ y in 𝓝 (⟨b,hb⟩ : U),
-            Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U) e))) ∧
+            Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U)))) ∧
           ∀ {ν : Type v} {N : LineCocycle E (fiberTube hp.continuous U) ν}
             (φ : (K.pullback (contMDiff_subtypeVal (U := fiberTube hp.continuous U))).Iso N),
             letI := hD.smooth.embeddedAtlas.chartedSpace

@@ -36,8 +36,8 @@ include hpr hc hv in
 example (b : B) (u : moduleStalk (holomorphicFirstDirectImage hp) b) :
     ∃ (U : Opens B) (hb : b ∈ U)
       (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
-      moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) (moduleGerm _ hb v) = u :=
-  exists_principalParts_of_fiber_vanishing hj hs e he hd hp hpr b (hc b) (hv b) u
+      moduleStalkMap b (principalPartsBoundary hj hs he hd hp) (moduleGerm _ hb v) = u :=
+  exists_principalParts_of_fiber_vanishing hj hs he hd hp hpr b (hc b) (hv b) u
 
 include hc hv in
 example {κ : Type*} {R : LineCocycle ℂ B κ} (φ : R.moduleSheaf ≅ holomorphicFirstDirectImage hp)
@@ -45,7 +45,7 @@ example {κ : Type*} {R : LineCocycle ℂ B κ} (φ : R.moduleSheaf ≅ holomorp
       ((canonicalLine E M).pullback hj).vanishingOrder ((canonicalLine E M).pullbackSections hj η) x <
         localMultiplicity (p ∘ j) x) :
     ∃! ψ : holomorphicFirstDirectImage hp ≅ (canonicalLine ℂ B).moduleSheaf,
-      principalPartsBoundary hj hs e he hd hp ≫ ψ.hom =
+      principalPartsBoundary hj hs he hd hp ≫ ψ.hom =
         principalPartsTrace hj hs e he hd hp hpr hf η :=
   existsUnique_firstImageResidue_of_fibers hj hs e he hd hp hpr hf η hc hv φ ht
 
@@ -145,7 +145,7 @@ example : ∃ n : ℕ, 0 < n ∧ ∀ {ι : Type} {L : LineCocycle E X ι} {s : L
       ((p ∘ j) ⁻¹' {b}).Finite →
       (∀ C : ↥(divisorComponents (fiberDivisorSection hp b)),
         ∃ x : Fin n → X, Injective x ∧ ∀ r, x r ∈ C.val ∧ x r ∈ range j) →
-      ∀ᶠ z in 𝓝 b, Surjective (moduleStalkMap z (principalPartsBoundary hj hs e he hd hp)) :=
+      ∀ᶠ z in 𝓝 b, Surjective (moduleStalkMap z (principalPartsBoundary hj hs he hd hp)) :=
   exists_point_bound_principalPartsBoundary hp b hpr hc e
 
 end HorizontalPointTests
@@ -246,9 +246,9 @@ example (d : finrank ℂ E = 2) :
 include hc hpr in
 example {D : Set X} (hD : IsSmoothHorizontalCurve E p D)
     (hv : Subsingleton (moduleCohomology
-      (divisorModule (fiberDivisorSection hp b) (hD.smooth.line e)) 1)) :
-    Surjective (moduleStalkMap b (hD.boundary hp e)) :=
-  (hD.eventually_surjective_boundary hp e hpr hc hv).self_of_nhds
+      (divisorModule (fiberDivisorSection hp b) (hD.smooth.line)) 1)) :
+    Surjective (moduleStalkMap b (hD.boundary hp)) :=
+  (hD.eventually_surjective_boundary hp hpr hc hv).self_of_nhds
 
 include hc hpr hr hz hf hx in
 example :
@@ -258,9 +258,9 @@ example :
           (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧ H.discOn hp.continuous U (H.chart x).1 ⊆ D ∧
           Subsingleton (moduleCohomology (divisorModule
-            (fiberDivisorSection (contMDiff_tubeProjection hp U) ⟨b,hb⟩) (hD.smooth.line e)) 1) ∧
+            (fiberDivisorSection (contMDiff_tubeProjection hp U) ⟨b,hb⟩) (hD.smooth.line)) 1) ∧
           ∀ᶠ y in 𝓝 (⟨b,hb⟩ : U),
-            Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U) e)) :=
+            Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U))) :=
   exists_marked_principalParts hp hc hpr e hr hz hf hx
 
 include hc hpr hr in
@@ -268,7 +268,7 @@ example :
     ∃ (U : Opens B) (hb : b ∈ U) (D : Set (fiberTube hp.continuous U))
         (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
       x ∈ Subtype.val '' D ∧
-      Surjective (moduleStalkMap ⟨b,hb⟩ (hD.boundary (contMDiff_tubeProjection hp U) e)) := by
+      Surjective (moduleStalkMap ⟨b,hb⟩ (hD.boundary (contMDiff_tubeProjection hp U))) := by
   obtain ⟨H,V,hV,ht⟩ := exists_marked_principalParts hp hc hpr e hr
     isClosed_empty (by simp) (notMem_empty _)
   obtain ⟨D,hD,_,hs,_,h⟩ := ht V hV le_rfl
@@ -339,13 +339,13 @@ example (T : Opens X) :
 
 variable {D : Set X} (hD : IsSmoothHorizontalCurve E p D)
 
-example {u v : moduleStalk (hD.parts hp e) b}
-    (h : moduleStalkMap b (hD.boundary hp e) u = moduleStalkMap b (hD.boundary hp e) v) :
+example {u v : moduleStalk (hD.parts hp) b}
+    (h : moduleStalkMap b (hD.boundary hp) u = moduleStalkMap b (hD.boundary hp) v) :
     moduleStalkMap b (hD.trace hp e hpr η) u = moduleStalkMap b (hD.trace hp e hpr η) v :=
   hD.trace_congr hp e hpr η b h
 
 example :
-    (∃ (U : Opens B) (hb : b ∈ U) (v : (hD.parts hp e).val.obj (op U)),
+    (∃ (U : Opens B) (hb : b ∈ U) (v : (hD.parts hp).val.obj (op U)),
         (show (canonicalLine ℂ B).sectionsOn U from
           (hD.trace hp e hpr η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0) ↔
       letI := hD.smooth.embeddedAtlas.chartedSpace
@@ -364,12 +364,12 @@ example (hn : ¬ DividesSection (fiberDivisorSection hp b) η) :
           (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D),
           D ⊆ Subtype.val ⁻¹' Zᶜ ∧ x ∈ Subtype.val '' D ∧
           (∀ᶠ y in 𝓝 (⟨b,hb⟩ : U),
-            Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U) e))) ∧
+            Surjective (moduleStalkMap y (hD.boundary (contMDiff_tubeProjection hp U)))) ∧
           let f := contMDiff_tubeProjection hp U
           let g := isProperMap_tubeProjection hp.continuous hpr U
           let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T ((canonicalLine E X).toOpen T η)
-          ∃ (W : Opens U) (hw : (⟨b,hb⟩ : U) ∈ W) (v : (hD.parts f e).val.obj (op W)),
+          ∃ (W : Opens U) (hw : (⟨b,hb⟩ : U) ∈ W) (v : (hD.parts f).val.obj (op W)),
             (show (canonicalLine ℂ U).sectionsOn W from
               (hD.trace f e g ηU).val.app (op W) v).val ⟨⟨b,hb⟩,hw⟩ ≠ 0 :=
   exists_generating_horizontal_trace hp hc hpr e hz hf η hn
@@ -435,7 +435,7 @@ example :
           let g := isProperMap_tubeProjection hp.continuous hpr U
           let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T (directApp hp φ.hom U s)
-          ∀ᶠ y in 𝓝 (⟨b,hb⟩ : U), Surjective (moduleStalkMap y (hD.boundary f e)) ∧
+          ∀ᶠ y in 𝓝 (⟨b,hb⟩ : U), Surjective (moduleStalkMap y (hD.boundary f)) ∧
             Surjective (moduleStalkMap y (hD.trace f e g ηU)) :=
   exists_evaluation_trace_surjections hp hc hpr e hz hf φ
 
@@ -447,7 +447,7 @@ example :
       let q := contMDiff_tubeProjection hp V
       let g := isProperMap_tubeProjection hp.continuous hpr V
       let η := canonicalOpenEquiv E (fiberTube hp.continuous V) (directApp hp φ.hom V r)
-      Surjective (moduleStalkMap ⟨b,hb⟩ (hD.boundary q e)) ∧
+      Surjective (moduleStalkMap ⟨b,hb⟩ (hD.boundary q)) ∧
       Surjective (moduleStalkMap ⟨b,hb⟩ (hD.trace q e g η)) := by
   obtain ⟨_,_,_,V,hb,hV,ht⟩ :=
     exists_evaluation_trace_surjections hp hc hpr e isClosed_empty (by simp) φ
@@ -527,10 +527,10 @@ example :
           let g := isProperMap_tubeProjection hp.continuous hpr U
           let T := fiberTube hp.continuous U
           let ηU := canonicalOpenEquiv E T (directApp hp φ.hom U s)
-          ∃ W : Opens U, (⟨b,hb⟩ : U) ∈ W ∧ Epi ((resF W _).map (hD.boundary f e)) ∧
+          ∃ W : Opens U, (⟨b,hb⟩ : U) ∈ W ∧ Epi ((resF W _).map (hD.boundary f)) ∧
             ∃! ψ : Oka.Stein.Open.restrict W (holomorphicFirstDirectImage f) ≅
                 Oka.Stein.Open.restrict W (canonicalLine ℂ U).moduleSheaf,
-              (resF W _).map (hD.boundary f e) ≫ ψ.hom = (resF W _).map (hD.trace f e g ηU) :=
+              (resF W _).map (hD.boundary f) ≫ ψ.hom = (resF W _).map (hD.trace f e g ηU) :=
   exists_elliptic_local_residue hp hpr e c hd hc hg b hz hf φ
 
 example :
@@ -543,7 +543,7 @@ example :
       ∃ W : Opens V, (⟨b,hb⟩ : V) ∈ W ∧
         ∃! ψ : Oka.Stein.Open.restrict W (holomorphicFirstDirectImage q) ≅
             Oka.Stein.Open.restrict W (canonicalLine ℂ V).moduleSheaf,
-          (resF W _).map (hD.boundary q e) ≫ ψ.hom = (resF W _).map (hD.trace q e g η) := by
+          (resF W _).map (hD.boundary q) ≫ ψ.hom = (resF W _).map (hD.trace q e g η) := by
   obtain ⟨_,_,_,V,hb,hconn,hV,ht⟩ :=
     exists_elliptic_local_residue hp hpr e c hd hc hg b isClosed_empty (by simp) φ
   obtain ⟨D,hD,_,_,hm⟩ := ht V hb hconn le_rfl
@@ -618,9 +618,9 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 attribute [local instance] preservesFiniteLimits_holomorphicPushforward
 
 example :
-    principalPartsBoundary hj hs e he hd hp ≫ higherDirectImageMap hp 1 φ.τ₁ =
+    principalPartsBoundary hj hs he hd hp ≫ higherDirectImageMap hp 1 φ.τ₁ =
       (holomorphicPushforward hp).map φ.τ₃ ≫ rightDerivedBoundary hT (holomorphicPushforward hp) :=
-  rightDerivedBoundary_naturality (hs.shortExact_principalPartsSequence hj e he hd) hT φ
+  rightDerivedBoundary_naturality (hs.shortExact_principalPartsSequence hj he hd) hT φ
     (holomorphicPushforward hp)
 
 end PrincipalPartsNaturalityTests
@@ -865,9 +865,9 @@ example (a : LocalResiduePairing hp hpr e φ ρ) {T : Opens B} {b : B} (hb : b �
     letI := a.horizontal.smooth.embeddedAtlas.chartedSpace
     let jD := a.horizontal.smooth.embeddedAtlas.contMDiff_val
     ∃ V : Opens a.U, b ∈ up a.U V ∧ V ≤ a.W ∧ up a.U V ≤ T ∧
-      ∃ t : Sec (a.horizontal.parts q e) V,
-        IsLift (principalPartsInclusion (a.horizontal.smooth.canonicalSection e))
-          ((a.horizontal.smooth.line e).pullbackUnit jD)
+      ∃ t : Sec (a.horizontal.parts q) V,
+        IsLift (principalPartsInclusion (a.horizontal.smooth.canonicalSection))
+          ((a.horizontal.smooth.line).pullbackUnit jD)
           (V := fiberTube q.continuous V) t (sectionFamily (quotient E X) w) := by
   obtain ⟨V,i,j,hv,t,hl,_⟩ := a.exists_common_lift hb ht r w hw
   exact ⟨V,hv,j,i,t,hl⟩

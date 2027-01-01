@@ -38,17 +38,15 @@ theorem isSmoothHypersurface : IsSmoothHypersurface ℂ E (range i) :=
 /-- Degree of the line of this curve restricted to the same curve. -/
 def selfIntersection : ℤ :=
   (C.isSmoothHypersurface hd).selfIntersection C.holomorphic
-    (LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,hd]))
-    C.embedding
 
 theorem selfIntersection_eq_degree_normal :
     C.selfIntersection hd = (normalLine C.holomorphic).degree :=
-  (C.isSmoothHypersurface hd).selfIntersection_eq_degree_normal C.holomorphic _ C.embedding C.immersion
+  (C.isSmoothHypersurface hd).selfIntersection_eq_degree_normal C.holomorphic C.immersion
 
 theorem adjunction_degree :
     (canonicalLine E M).degreeOnCurve C.holomorphic + C.selfIntersection hd = -2 := by
   unfold selfIntersection
-  rw [(C.isSmoothHypersurface hd).adjunction_degree C.holomorphic _ C.embedding C.immersion,
+  rw [(C.isSmoothHypersurface hd).adjunction_degree C.holomorphic C.immersion,
     degree_canonicalLine]
 
 theorem hasNormalDegree_selfIntersection : HasNormalDegree E i (C.selfIntersection hd) := by

@@ -32,7 +32,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (e : E ≃ₗ[ℂ] F × ℂ) (he : IsClosed Z)
   (hd : ∀ z : Z, Injective (mfderiv 𝓘(ℂ, F) 𝓘(ℂ, E) (Subtype.val : Z → M) z))
 
-include e he hd in
+include he hd in
 set_option maxHeartbeats 1200000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem LineCocycle.IsDefiningSection.exists_divisorFunctionsIso
@@ -42,7 +42,7 @@ theorem LineCocycle.IsDefiningSection.exists_divisorFunctionsIso
         holomorphicAdditiveMap hi := by
   have hs' : IsDefiningSection s (range (Subtype.val : Z → M)) := by
     simpa only [Subtype.range_val] using hs
-  obtain ⟨w, hw⟩ := hs'.exists_divisorStructureIso hi e he.isClosedEmbedding_subtypeVal hd
+  obtain ⟨w, hw⟩ := hs'.exists_divisorStructureIso hi he.isClosedEmbedding_subtypeVal hd
   let i := Trace.incl (X := TopCat.of M) Z
   have : IsIso (BaseMap.adjoint i w.hom) := by
     change IsIso (BaseMap.adjoint (Trace.incl (X := TopCat.of M) Z) w.hom)

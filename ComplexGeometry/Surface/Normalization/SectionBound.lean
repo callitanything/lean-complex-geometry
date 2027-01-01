@@ -38,7 +38,7 @@ theorem IsReducedSection.finrank_pullback_le (d : finrank ℂ E = 2)
   have he := Y.isNormalization.closedEmbedding_of_smooth hs
   have hi := fun y ↦ Y.isNormalization.immersion y (hs.slice _ (Y.isNormalization.mem y))
   have h := finrank_divisorModule_zero_le hr.dense_nonzero L
-  rw [(hd.divisorCohomologyEquiv L Y.holomorphic e he hi 0).finrank_eq,
+  rw [(hd.divisorCohomologyEquiv L Y.holomorphic he hi 0).finrank_eq,
     (cohomologyZero _).finrank_eq] at h
   exact h
 

@@ -36,13 +36,13 @@ variable [T2Space X] [IsManifold 𝓘(ℂ) ∞ B] (hpr : IsProperMap p)
 specified horizontal curve and a specified canonical section. -/
 theorem existsUnique_local_residue (b : B)
     (C : HolomorphicModule.FrameCover (holomorphicFirstDirectImage hp) B)
-    (hf : Surjective (moduleStalkMap b (hD.boundary hp e)))
+    (hf : Surjective (moduleStalkMap b (hD.boundary hp)))
     (ht : Surjective (moduleStalkMap b (hD.trace hp e hpr η))) :
-    ∃ W : Opens B, b ∈ W ∧ Epi ((resF W _).map (hD.boundary hp e)) ∧
+    ∃ W : Opens B, b ∈ W ∧ Epi ((resF W _).map (hD.boundary hp)) ∧
       ∃! ψ : Oka.Stein.Open.restrict W (holomorphicFirstDirectImage hp) ≅
           Oka.Stein.Open.restrict W (canonicalLine ℂ B).moduleSheaf,
-        (resF W _).map (hD.boundary hp e) ≫ ψ.hom = (resF W _).map (hD.trace hp e hpr η) := by
-  obtain ⟨W,hw,_,he,h⟩ := OpenImage.existsUnique_local_factor (hD.boundary hp e)
+        (resF W _).map (hD.boundary hp) ≫ ψ.hom = (resF W _).map (hD.trace hp e hpr η) := by
+  obtain ⟨W,hw,_,he,h⟩ := OpenImage.existsUnique_local_factor (hD.boundary hp)
     (hD.trace hp e hpr η) (C.mem_domain b) (C.basis (C.indexAt b)) hf ht
     (fun y _ _ _ ↦ hD.trace_congr hp e hpr η y)
   exact ⟨W,hw,he,h⟩

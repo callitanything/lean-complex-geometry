@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Germ.RegularGerm
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+import ComplexGeometry.Manifold.Submersion.Kernel
 
 /-!
 # Regular equations of a smooth hypersurface
@@ -27,8 +28,8 @@ structure IsRegularEquationAt (E : Type*) [NormedAddCommGroup E] [NormedSpace �
 
 namespace IsRegularEquationAt
 
-variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace M] [ChartedSpace E M]
+variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M]
   {f g : M → ℂ} {x : M} {S : Set M} (hf : IsRegularEquationAt E S f x)
 
 include hf
@@ -46,16 +47,16 @@ theorem frequently_ne_zero : ∃ᶠ y in 𝓝 x, f y ≠ 0 := by
   obtain ⟨v,hv⟩ := hd (1 : ℂ)
   exact one_ne_zero (show (0 : ℂ) = 1 from hv).symm
 
-variable [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
-  (e : E ≃ₗ[ℂ] F × ℂ)
-
-include e
+variable [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E]
 
 theorem divides (hg : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x)
     (hz : ∀ᶠ y in 𝓝 x, y ∈ S → g y = 0) :
     ∃ u : M → ℂ, ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ u x ∧ ∀ᶠ y in 𝓝 x, g y = u y * f y := by
   by_cases hx : f x = 0
-  · apply exists_factor_of_regular_germ e hf.regular hx (hf.surjective hx) hg
+  · let T : E →L[ℂ] ℂ := mfderiv 𝓘(ℂ,E) 𝓘(ℂ) f x
+    have hT : Surjective T := hf.surjective hx
+    obtain ⟨e⟩ := nonempty_linearEquiv_ker_prod T hT
+    apply exists_factor_of_regular_germ e hf.regular hx (hf.surjective hx) hg
     filter_upwards [hf.eq_zero,hz] with y hy hzy
     exact hzy ∘ hy.mp
   refine ⟨g / f,hg.div₀ hf.regular hx,?_⟩
@@ -63,8 +64,8 @@ theorem divides (hg : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x)
   exact (div_mul_cancel₀ _ hy).symm
 
 theorem associated (hg : IsRegularEquationAt E S g x) : LocallyAssociatedAt E f g x := by
-  obtain ⟨u,hu,he⟩ := hf.divides e hg.regular (hg.eq_zero.mono fun _ h ↦ h.mpr)
-  obtain ⟨v,hv,he'⟩ := hg.divides e hf.regular (hf.eq_zero.mono fun _ h ↦ h.mpr)
+  obtain ⟨u,hu,he⟩ := hf.divides hg.regular (hg.eq_zero.mono fun _ h ↦ h.mpr)
+  obtain ⟨v,hv,he'⟩ := hg.divides hf.regular (hf.eq_zero.mono fun _ h ↦ h.mpr)
   refine ⟨u,hu,?_,he⟩
   have hprod : ∀ᶠ y in 𝓝 x, f y = v y * u y * f y := by
     filter_upwards [he,he'] with y hy hy'

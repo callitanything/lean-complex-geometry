@@ -42,16 +42,15 @@ theorem not_subset_strictTransformSet (h : ¬ range f ⊆ S) :
 open Classical in
 theorem disjoint_curveLift_iff (h : ¬ range f ⊆ S) :
     Disjoint (strictTransformSet e a S) (range (curveLift e a hf hn)) ↔
-      D.intersectionWith hf e.toLinearEquiv =
+      D.intersectionWith hf =
         if a ∈ S then CurveDivisor.degree (centerDivisor e a hf hn) else 0 := by
-  rw [← (smooth_strictTransform e a D).intersectionWith_eq_zero_iff e.toLinearEquiv
-      (contMDiff_curveLift e a hf hn) (not_subset_strictTransformSet e a hf hn D h),
+  rw [← (smooth_strictTransform e a D).intersectionWith_eq_zero_iff (contMDiff_curveLift e a hf hn) (not_subset_strictTransformSet e a hf hn D h),
     intersectionWith_curveLift e a hf hn D,sub_eq_zero]
 
 include he hd hn in
 theorem disjoint_strictTransformSet_iff (h : ¬ range f ⊆ S) (ha : a ∈ S ∩ range f) :
     Disjoint (strictTransformSet e a S) (strictTransformSet e a (range f)) ↔
-      D.intersectionWith hf e.toLinearEquiv = 1 := by
+      D.intersectionWith hf = 1 := by
   rw [← range_curveLift e a hf hn,disjoint_curveLift_iff e a hf hn D h,ite_eq_left ha.1,
     centerDivisor_degree_of_embedding e a hf hn he hd,ite_eq_left ha.2]
 

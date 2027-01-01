@@ -41,30 +41,30 @@ namespace IsSmoothHypersurface
 include he hd
 
 theorem curveClass_eq_neg_dual :
-    curveClass hi = -(surfaceDuality X h (C.line e).eulerClass) := by
+    curveClass hi = -(surfaceDuality X h (C.line).eulerClass) := by
   rw [curveClass]
-  erw [map_neg, (C.isDefiningSection e).surfaceDuality_eulerClass hi he hd h]
+  erw [map_neg, (C.isDefiningSection).surfaceDuality_eulerClass hi he hd h]
 
 /-- The second curve may be parametrized with multiplicities or contained
 in the first curve. Only the first map has to be an embedding. -/
 theorem intersectionWith_eq_surfacePairing {D : Type} [TopologicalSpace D] [T2Space D]
     [CompactSpace D] [ConnectedSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ) ∞ D]
     {j : D → X} (hj : ContMDiff 𝓘(ℂ) 𝓘(ℂ,E) ∞ j) :
-    C.intersectionWith hj e = surfacePairing X h (curveClass hi) (curveClass hj) := by
-  rw [C.curveClass_eq_neg_dual h hi he hd e]
-  exact (C.line e).degreeOnCurve_eq_surfacePairing h hj
+    C.intersectionWith hj = surfacePairing X h (curveClass hi) (curveClass hj) := by
+  rw [C.curveClass_eq_neg_dual h hi he hd]
+  exact (C.line).degreeOnCurve_eq_surfacePairing h hj
 
 theorem selfIntersection_eq_surfacePairing :
-    C.selfIntersection hi e he = surfacePairing X h (curveClass hi) (curveClass hi) :=
-  C.intersectionWith_eq_surfacePairing h hi he hd e hi
+    C.selfIntersection hi = surfacePairing X h (curveClass hi) (curveClass hi) :=
+  C.intersectionWith_eq_surfacePairing h hi he hd hi
 
-include e C in
+include C in
 theorem adjunction_surfacePairing :
     surfacePairing X h (-surfaceDuality X h (canonicalLine E X).eulerClass + curveClass hi)
         (curveClass hi) = 2 * (curveGenus B : ℤ) - 2 := by
   rw [map_add, LinearMap.add_apply, ← (canonicalLine E X).degreeOnCurve_eq_surfacePairing h hi,
-    ← C.selfIntersection_eq_surfacePairing h hi he hd e]
-  exact C.adjunction_genus hi e he hd
+    ← C.selfIntersection_eq_surfacePairing h hi he hd]
+  exact C.adjunction_genus hi hd
 
 end IsSmoothHypersurface
 

@@ -43,6 +43,7 @@ def PicardGroup (E M : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 def LineCocycle.picardClass (L : LineCocycle E M ι) : PicardGroup E M :=
   Quotient.mk (LineCocycle.isoSetoid E M) L.centered
 
+/-- Two line cocycles have the same Picard class exactly when they are isomorphic. -/
 theorem LineCocycle.picardClass_eq_iff (L : LineCocycle E M ι) (K : LineCocycle E M κ) :
     L.picardClass = K.picardClass ↔ Nonempty (L.Iso K) := by
   constructor
@@ -53,6 +54,7 @@ theorem LineCocycle.picardClass_eq_iff (L : LineCocycle E M ι) (K : LineCocycle
     apply Quotient.sound
     exact ⟨L.centeredIso.trans (e.trans K.centeredIso.symm)⟩
 
+/-- An isomorphism of line cocycles identifies their Picard classes. -/
 theorem LineCocycle.Iso.picardClass_eq {L : LineCocycle E M ι} {K : LineCocycle E M κ}
     (e : L.Iso K) : L.picardClass = K.picardClass := by
   exact (LineCocycle.picardClass_eq_iff _ _).mpr ⟨e⟩

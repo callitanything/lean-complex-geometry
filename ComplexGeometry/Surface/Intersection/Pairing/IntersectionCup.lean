@@ -61,19 +61,19 @@ include he hd
 
 theorem LineCocycle.degreeOnCurve_eq_cup (L : LineCocycle E X ι) :
     L.degreeOnCurve hi =
-      surfaceIntersectionForm X (surface_finrank e) L.eulerClass (C.line e).eulerClass :=
-  L.degreeOnCurve_eq_cup_of_defining hi he hd (C.isDefiningSection e) _
+      surfaceIntersectionForm X (surface_finrank e) L.eulerClass (C.line).eulerClass :=
+  L.degreeOnCurve_eq_cup_of_defining hi he hd (C.isDefiningSection) _
 
 namespace IsSmoothHypersurface
 
 theorem intersectionWith_eq_cup {S : Set X} (D : IsSmoothHypersurface ℂ E S) :
-    D.intersectionWith hi e = surfaceIntersectionForm X (surface_finrank e)
-      (D.line e).eulerClass (C.line e).eulerClass :=
-  (D.line e).degreeOnCurve_eq_cup hi he hd e C
+    D.intersectionWith hi = surfaceIntersectionForm X (surface_finrank e)
+      (D.line).eulerClass (C.line).eulerClass :=
+  (D.line).degreeOnCurve_eq_cup hi he hd e C
 
 theorem selfIntersection_eq_cup :
-    C.selfIntersection hi e he = surfaceIntersectionForm X (surface_finrank e)
-      (C.line e).eulerClass (C.line e).eulerClass :=
+    C.selfIntersection hi = surfaceIntersectionForm X (surface_finrank e)
+      (C.line).eulerClass (C.line).eulerClass :=
   C.intersectionWith_eq_cup hi he hd e C
 
 end IsSmoothHypersurface

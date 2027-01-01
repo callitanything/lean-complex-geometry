@@ -35,6 +35,7 @@ def normalChart (L : LineCocycle F X ι) (i : X → M) (p : X → E →ₗ[ℂ] 
 tangent map. For an immersion this presents its normal line. -/
 structure NormalProjection (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] (i : X → M) (L : LineCocycle F X ι) where
+  /-- The pointwise quotient map from the ambient model to the normal line. -/
   project : X → E →ₗ[ℂ] ℂ
   surjective : ∀ x, Surjective (project x)
   ker : ∀ x, (project x).ker = (modelDifferential F E i x).range

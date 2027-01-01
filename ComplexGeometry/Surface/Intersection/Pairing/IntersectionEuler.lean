@@ -34,16 +34,16 @@ variable [IsManifold 𝓘(ℂ,E) ∞ M] [FiniteDimensional ℂ E]
   {S : Set M} (D : IsSmoothHypersurface ℂ E S) (e : E ≃ₗ[ℂ] ℂ × ℂ)
 
 theorem intersectionWith_eq_eval_eulerClass :
-    D.intersectionWith hi e =
+    D.intersectionWith hi =
       ((complexHomologicalOrientation B).evalFundamentalClass Complex.finrank_real_complex
-        Singular.integerCoefficients.{0} (⟨i, hi.continuous⟩ : C(B,M)) (D.line e).eulerClass).down :=
-  (D.line e).degreeOnCurve_eq_eval_eulerClass hi
+        Singular.integerCoefficients.{0} (⟨i, hi.continuous⟩ : C(B,M)) (D.line).eulerClass).down :=
+  (D.line).degreeOnCurve_eq_eval_eulerClass hi
 
 theorem selfIntersection_eq_eulerNumber_normal
-    (C : IsSmoothHypersurface ℂ E (range i)) (hemb : Topology.IsEmbedding i)
+    (C : IsSmoothHypersurface ℂ E (range i))
     (hinj : ∀ x, Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ,E) i x)) :
-    C.selfIntersection hi e hemb = (normalLine hi).eulerNumber :=
-  (C.selfIntersection_eq_degree_normal hi e hemb hinj).trans
+    C.selfIntersection hi = (normalLine hi).eulerNumber :=
+  (C.selfIntersection_eq_degree_normal hi hinj).trans
     (normalLine hi).eulerNumber_eq_degree.symm
 
 end IsSmoothHypersurface

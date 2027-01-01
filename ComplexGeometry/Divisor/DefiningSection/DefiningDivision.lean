@@ -25,8 +25,7 @@ variable {E X ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {s : L.sections} {t : K.sections} {S : Set X} {c : ℂ → X}
 
 theorem IsDefiningSection.dividesSection_iff [IsManifold 𝓘(ℂ,E) ∞ X]
-    [FiniteDimensional ℂ E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [FiniteDimensional ℂ F] (e : E ≃ₗ[ℂ] F × ℂ) (h : IsDefiningSection s S) :
+    [FiniteDimensional ℂ E] (h : IsDefiningSection s S) :
     DividesSection s t ↔ ∀ x ∈ S, t.val x = 0 := by
   constructor
   · rintro ⟨u,rfl⟩ x hx
@@ -35,7 +34,7 @@ theorem IsDefiningSection.dividesSection_iff [IsManifold 𝓘(ℂ,E) ∞ X]
   intro ht
   apply dividesSection_of_local h.dense_ne_zero
   intro x
-  obtain ⟨u,hu,he⟩ := (h.equation (L.mem_domain x)).divides e
+  obtain ⟨u,hu,he⟩ := (h.equation (L.mem_domain x)).divides
     (K.mem_sections_iff_at_index.mp t.property x) (by
       filter_upwards [(K.domain _).isOpen.mem_nhds (K.mem_domain x)] with y hy hys
       exact (K.coeff_eq_zero_iff t.val hy).mpr (ht y hys))

@@ -58,7 +58,7 @@ theorem exists_slice_expansion (e : E ≃L[ℂ] ℂ × ℂ)
       change K.coeff t.val _ y - K.coeff t.val _ (γ (z y)) = 0
       rw [hy hw',sub_self])
   refine ⟨g,A,(analyticAt_symm_curveChart_iff 0 (mem_chart_source ℂ 0)).mpr hg,
-    (K.coeff_indexAt _ _).trans ht,analyticOrderAt_slice hγ hz hj hs hp hq' e.toLinearEquiv h,hA,?_⟩
+    (K.coeff_indexAt _ _).trans ht,analyticOrderAt_slice hγ hz hj hs hp hq' h,hA,?_⟩
   filter_upwards [hf] with y hy
   exact (sub_eq_iff_eq_add'.mp hy)
 

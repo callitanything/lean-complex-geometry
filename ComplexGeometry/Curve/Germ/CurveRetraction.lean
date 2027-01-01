@@ -47,9 +47,7 @@ theorem exists_local_curve_retraction (hej : Topology.IsEmbedding j) (he : i b =
     rintro ⟨z,rfl⟩
     rw [hy z rfl]
 
-variable [FiniteDimensional ℂ E] (e : E ≃ₗ[ℂ] ℂ × ℂ)
-
-include e in
+variable [FiniteDimensional ℂ E]
 theorem curveOrderAt_le_of_retraction {f g : M → ℂ}
     (hi : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ i b)
     (hj : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ,E) ∞ j c)
@@ -65,7 +63,7 @@ theorem curveOrderAt_le_of_retraction {f g : M → ℂ}
   have hdiff : ∀ᶠ y in 𝓝 (i b), y ∈ range j → (g ∘ j) (r y) - g y = 0 := by
     filter_upwards [hret] with y hy h
     exact sub_eq_zero.mpr (congrArg g (hy h))
-  obtain ⟨k,hk,hke⟩ := hf.divides e ((h₂.comp _ hdr).sub h₃.regular) hdiff
+  obtain ⟨k,hk,hke⟩ := hf.divides ((h₂.comp _ hdr).sub h₃.regular) hdiff
   have hki : (g ∘ j) ∘ (r ∘ i) =ᶠ[𝓝 b] (fun z ↦ (k ∘ i) z * (f ∘ i) z) := by
     filter_upwards [hi.continuousAt.eventually hke,hi.continuousAt.eventually h₃.eq_zero]
       with z hz hgz

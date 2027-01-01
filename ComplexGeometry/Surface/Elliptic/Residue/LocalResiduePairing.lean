@@ -35,10 +35,10 @@ structure LocalResiduePairing where
   horizontal : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D
   s : A.sectionsOn U
   frame : ∀ y, s.val y ≠ 0
-  epi : Epi ((resF W _).map (horizontal.boundary (contMDiff_tubeProjection hp U) e))
+  epi : Epi ((resF W _).map (horizontal.boundary (contMDiff_tubeProjection hp U)))
   u : (A.homLine (R.homLine (canonicalLine ℂ B))).sectionsOn (up U W)
   ne_zero : ∀ y, u.val y ≠ 0
-  pairing : IsFirstPairing hp ρ s (horizontal.boundary (contMDiff_tubeProjection hp U) e)
+  pairing : IsFirstPairing hp ρ s (horizontal.boundary (contMDiff_tubeProjection hp U))
     (horizontal.trace (contMDiff_tubeProjection hp U) e
       (isProperMap_tubeProjection hp.continuous hpr U)
       (canonicalOpenEquiv E (fiberTube hp.continuous U) (directApp hp φ.hom U s))) u

@@ -50,7 +50,7 @@ theorem ker_exceptionalSection {p : PointBlowup e a}
   have he : p ∈ range (exceptional e a) := by rw [range_exceptional]; exact hp
   obtain ⟨b,rfl⟩ := he
   rw [ker_blowdown]
-  exact ((isSmoothHypersurface e a).normalProjection e.toLinearEquiv
+  exact ((isSmoothHypersurface e a).normalProjection
     (contMDiff_exceptional e a) (injective_mfderiv_exceptional e a)).ker b
 
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]

@@ -44,40 +44,42 @@ namespace IsSmoothHypersurface
 
 variable (D : IsSmoothHypersurface ℂ E (range j)) (A : IsSmoothHypersurface ℂ E (range i))
 
+/-- Embedded parametrizations with the same image have the same self-intersection. -/
 theorem selfIntersection_eq_of_range_eq (he : range i = range j) :
-    A.selfIntersection hi e hei = D.selfIntersection hj e hej := by
-  have hs := (congrArg (LineCocycle.IsDefiningSection (D.canonicalSection e)) he).mpr
-    (D.isDefiningSection e)
-  rw [selfIntersection,A.intersectionWith_eq hi e hs]
-  exact LineCocycle.degreeOnCurve_eq_of_range_eq hi hei hj hej hdi hdj (D.line e) he
+    A.selfIntersection hi = D.selfIntersection hj := by
+  have hs := (congrArg (LineCocycle.IsDefiningSection (D.canonicalSection)) he).mpr
+    (D.isDefiningSection)
+  rw [selfIntersection,A.intersectionWith_eq hi hs]
+  exact LineCocycle.degreeOnCurve_eq_of_range_eq hi hei hj hej hdi hdj (D.line) he
 
+/-- The intersection numbers of two compact embedded smooth curves are symmetric. -/
 theorem intersectionWith_comm :
-    D.intersectionWith hi e = A.intersectionWith hj e := by
+    D.intersectionWith hi = A.intersectionWith hj := by
   by_cases he : range i = range j
-  · have hs := (congrArg (LineCocycle.IsDefiningSection (A.canonicalSection e)) he).mp
-      (A.isDefiningSection e)
-    rw [D.intersectionWith_eq hi e hs]
-    exact LineCocycle.degreeOnCurve_eq_of_range_eq hi hei hj hej hdi hdj (A.line e) he
+  · have hs := (congrArg (LineCocycle.IsDefiningSection (A.canonicalSection)) he).mp
+      (A.isDefiningSection)
+    rw [D.intersectionWith_eq hi hs]
+    exact LineCocycle.degreeOnCurve_eq_of_range_eq hi hei hj hej hdi hdj (A.line) he
   have hi' : ¬ range i ⊆ range j := fun h ↦
     he (range_eq_of_subset_immersion hj hej hdj hi hdi h)
   have hj' : ¬ range j ⊆ range i := fun h ↦
     he (range_eq_of_subset_immersion hi hei hdi hj hdj h).symm
-  rw [D.intersectionWith_eq_sum e hi hi',A.intersectionWith_eq_sum e hj hj']
-  have hf (b : B) (hb : b ∈ (D.finite_preimage e hi hi').toFinset) :
-      ∃ c, j c = i b := (D.finite_preimage e hi hi').mem_toFinset.mp hb
+  rw [D.intersectionWith_eq_sum hi hi',A.intersectionWith_eq_sum hj hj']
+  have hf (b : B) (hb : b ∈ (D.finite_preimage hi hi').toFinset) :
+      ∃ c, j c = i b := (D.finite_preimage hi hi').mem_toFinset.mp hb
   choose f hf using hf
   apply Finset.sum_bij f
   · intro b hb
-    exact (A.finite_preimage e hj hj').mem_toFinset.mpr (show j (f b hb) ∈ range i from ⟨b,(hf b hb).symm⟩)
+    exact (A.finite_preimage hj hj').mem_toFinset.mpr (show j (f b hb) ∈ range i from ⟨b,(hf b hb).symm⟩)
   · intro b hb b' hb' hh
     exact hei.injective ((hf b hb).symm.trans ((congrArg j hh).trans (hf b' hb')))
   · intro c hc
-    obtain ⟨b,hb⟩ := ((A.finite_preimage e hj hj').mem_toFinset.mp hc : j c ∈ range i)
-    have hmem : b ∈ (D.finite_preimage e hi hi').toFinset :=
-      (D.finite_preimage e hi hi').mem_toFinset.mpr (show i b ∈ range j from ⟨c,hb.symm⟩)
+    obtain ⟨b,hb⟩ := ((A.finite_preimage hj hj').mem_toFinset.mp hc : j c ∈ range i)
+    have hmem : b ∈ (D.finite_preimage hi hi').toFinset :=
+      (D.finite_preimage hi hi').mem_toFinset.mpr (show i b ∈ range j from ⟨c,hb.symm⟩)
     exact ⟨b,hmem,hej.injective ((hf b hmem).trans hb)⟩
   · intro b hb
-    rw [intersectionOrder_comm e hi hei hj hej D A (hdi b) (hdj (f b hb)) (hf b hb).symm]
+    rw [intersectionOrder_comm hi hei hj hej D A (hdi b) (hdj (f b hb)) (hf b hb).symm]
 
 end IsSmoothHypersurface
 

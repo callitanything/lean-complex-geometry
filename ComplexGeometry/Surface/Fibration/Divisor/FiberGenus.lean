@@ -39,7 +39,7 @@ theorem finrank_divisorStructure_regular :
       (range (Subtype.val : ↥(p ⁻¹' {b}) → X)) := by
     rw [Subtype.range_val]
     exact isDefiningSection_fiberDivisorSection hp b hd
-  exact (hs.divisorCohomologyEquiv (LineCocycle.trivial E X) a.contMDiff_val e he
+  exact (hs.divisorCohomologyEquiv (LineCocycle.trivial E X) a.contMDiff_val he
     a.injective_mfderiv_val 1).finrank_eq
 
 variable [CompactSpace X] [PreconnectedSpace X] [CompactSpace B] [ConnectedSpace B]

@@ -39,8 +39,8 @@ variable (b : B)
 
 theorem principalPartsBoundary_eq_iff {u v : moduleStalk ((holomorphicPushforward hp).obj
     ((holomorphicPushforward hj).obj (L.pullback hj).moduleSheaf)) b} :
-    moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) u =
-      moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) v ↔
+    moduleStalkMap b (principalPartsBoundary hj hs he hd hp) u =
+      moduleStalkMap b (principalPartsBoundary hj hs he hd hp) v ↔
     ∃ (U : Opens B) (hb : b ∈ U) (w : L.sectionsOn (fiberTube hp.continuous U)),
       moduleGerm ((holomorphicPushforward hp).obj
         ((holomorphicPushforward hj).obj (L.pullback hj).moduleSheaf)) hb
@@ -52,7 +52,7 @@ theorem principalPartsBoundary_eq_iff {u v : moduleStalk ((holomorphicPushforwar
     erw [moduleStalkMap_germ g]
     apply congrArg
     exact L.pullbackUnit_app hj w
-  rw [← sub_eq_zero, ← map_sub, exact_stalk_principalPartsBoundary hj hs e he hd hp b (u - v)]
+  rw [← sub_eq_zero, ← map_sub, exact_stalk_principalPartsBoundary hj hs he hd hp b (u - v)]
   constructor
   · rintro ⟨w,hw⟩
     obtain ⟨U,_,hb,t,rfl⟩ := exists_moduleGerm w (show b ∈ (⊤ : Opens B) from Set.mem_univ _)
@@ -60,12 +60,12 @@ theorem principalPartsBoundary_eq_iff {u v : moduleStalk ((holomorphicPushforwar
   · rintro ⟨U,hb,t,ht⟩
     exact ⟨moduleGerm _ hb t, (hv hb t).trans ht⟩
 
-theorem exists_principalParts_of_epi (hgen : Epi (principalPartsBoundary hj hs e he hd hp))
+theorem exists_principalParts_of_epi (hgen : Epi (principalPartsBoundary hj hs he hd hp))
     (u : moduleStalk (holomorphicFirstDirectImage hp) b) :
     ∃ (U : Opens B) (hb : b ∈ U)
       (v : (L.pullback hj).sectionsOn (fiberTube (hp.comp hj).continuous U)),
-      moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) (moduleGerm _ hb v) = u := by
-  obtain ⟨v,hv⟩ := surjective_moduleStalkMap b (principalPartsBoundary hj hs e he hd hp) u
+      moduleStalkMap b (principalPartsBoundary hj hs he hd hp) (moduleGerm _ hb v) = u := by
+  obtain ⟨v,hv⟩ := surjective_moduleStalkMap b (principalPartsBoundary hj hs he hd hp) u
   obtain ⟨U,_,hb,t,rfl⟩ := exists_moduleGerm v (show b ∈ (⊤ : Opens B) from Set.mem_univ _)
   exact ⟨U,hb,t,hv⟩
 

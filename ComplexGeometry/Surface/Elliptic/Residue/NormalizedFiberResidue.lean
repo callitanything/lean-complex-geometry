@@ -25,7 +25,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U : Opens B} {D : Set (fiberTube hp.continuous U)}
   (hD : IsSmoothHorizontalCurve E (tubeProjection hp.continuous U) D)
   {q : ∀ y, moduleStalk (quotient E X) y} {V : Opens U}
-  (t : Sec (hD.parts (contMDiff_tubeProjection hp U) e) V) (b : V)
+  (t : Sec (hD.parts (contMDiff_tubeProjection hp U)) V) (b : V)
   (hd : ∀ x, p x = b.val.val → Function.Surjective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ) p x))
   (ht : letI := hD.smooth.embeddedAtlas.chartedSpace
         ∀ y : D, tubeProjection hp.continuous U y.val = b.val →
@@ -33,8 +33,8 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
             (Subtype.val : D → fiberTube hp.continuous U)) y 1 ≠ 0)
   (h : letI := hD.smooth.embeddedAtlas.chartedSpace
        let j := hD.smooth.embeddedAtlas.contMDiff_val
-       IsLift (principalPartsInclusion (hD.smooth.canonicalSection e))
-         ((hD.smooth.line e).pullbackUnit j)
+       IsLift (principalPartsInclusion (hD.smooth.canonicalSection))
+         ((hD.smooth.line).pullbackUnit j)
          (V := fiberTube (contMDiff_tubeProjection hp U).continuous V) t q)
   {ι : Type*} {A : LineCocycle ℂ B ι}
   (φ : A.moduleSheaf ⟶ (holomorphicPushforward hp).obj (canonicalLine E X).moduleSheaf)

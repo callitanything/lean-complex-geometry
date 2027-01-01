@@ -63,7 +63,7 @@ variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
   (e : E ≃ₗ[ℂ] F × ℂ) (he : Topology.IsClosedEmbedding j)
   (hd : ∀ y, Function.Injective (mfderiv 𝓘(ℂ,F) 𝓘(ℂ,E) j y))
 
-include e he hd in
+include he hd in
 theorem shortExact_principalPartsSequence : (hs.principalPartsSequence hj).ShortExact := by
   let φ : hs.restrictionSequence L hj ≅ hs.principalPartsSequence hj :=
     ShortComplex.isoMk (L.dualTensor.moduleIso ≪≫ trivialModuleIso E M)
@@ -75,7 +75,7 @@ theorem shortExact_principalPartsSequence : (hs.principalPartsSequence hj).Short
       (by
         change 𝟙 _ ≫ L.pullbackUnit hj = L.pullbackUnit hj ≫ 𝟙 _
         rw [Category.id_comp, Category.comp_id])
-  exact ShortComplex.shortExact_of_iso φ (hs.shortExact_restrictionSequence L hj e he hd)
+  exact ShortComplex.shortExact_of_iso φ (hs.shortExact_restrictionSequence L hj he hd)
 
 end IsDefiningSection
 

@@ -39,6 +39,9 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Euler numbers and point contractions | [ComplexGeometry.Surface.MinimalModel.NoetherTransfer](ComplexGeometry/Surface/MinimalModel/NoetherTransfer.lean) |
 | Descending sections to a curve | [ComplexGeometry.Fibration.DirectImage.CurveDirectImage](ComplexGeometry/Fibration/DirectImage/CurveDirectImage.lean) |
 | Vanishing on regular fibers | [ComplexGeometry.Fibration.BaseChange.RegularSectionJump](ComplexGeometry/Fibration/BaseChange/RegularSectionJump.lean) |
+| Smooth hypersurfaces and their divisor lines | [ComplexGeometry.Divisor.Hypersurface.Adjunction](ComplexGeometry/Divisor/Hypersurface/Adjunction.lean) |
+| Self-intersection and genus | [ComplexGeometry.Surface.Adjunction.AdjunctionGenus](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) |
+| Local order of contact | [ComplexGeometry.Surface.Intersection.Local.LocalIntersection](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details. Use the full import for the Riemann sphere example below.
 
@@ -340,4 +343,82 @@ Use `regularFiberSections hp L b hd` for the section space. The theorem `regular
 
 The hypothesis `hd` says that the differential is surjective at every point over `b`. An empty fiber satisfies it and has section dimension zero. The generic dimension `r` is a lower bound on every regular fiber. A nonzero section at a value `c` where the dimension equals `r` would force a nonzero section at `b`. Use `closed_discrete_regularFiberSections_of_eq_zero` to work with the exceptional set itself. This result concerns regular fibers and makes no assertion about the dimension on a singular fiber.
 
+## From a smooth hypersurface to its divisor line
+
+Given `h : IsSmoothHypersurface F E S` for a closed smooth hypersurface `S`, the [divisor line](ComplexGeometry/Divisor/Hypersurface/Cartier.lean) is `h.line` and its canonical section is `h.canonicalSection`. The local equations for `S` can differ by a nowhere-zero holomorphic factor on an overlap. They give the local expressions of this one section.
+
+If you already have a section `s` of a line bundle `L`, show that its zero set is exactly `S` and its differential is surjective there. These are the two fields of [`LineCocycle.IsDefiningSection`](ComplexGeometry/Divisor/DefiningSection/Basic.lean). Use `h.picardClass_eq hs` to compare classes in the Picard group. To work with the isomorphism itself, use `h.existsUnique_iso hs`. The condition on the sections singles out a unique isomorphism.
+
+```lean
+section DivisorLine
+
+variable {F ι : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    {S : Set X} (h : IsSmoothHypersurface F E S)
+    {L : LineCocycle E X ι} {s : L.sections}
+
+example (hs : LineCocycle.IsDefiningSection s S) :
+    h.line.picardClass = L.picardClass :=
+  h.picardClass_eq hs
+
+example (hs : LineCocycle.IsDefiningSection s S) :
+    ∃! d : h.line.Iso L, d.sectionsEquiv h.canonicalSection = s :=
+  h.existsUnique_iso hs
+
+end DivisorLine
+```
+
+Both results hold without compactness or the Hausdorff assumption. A section with a multiple zero need not be a defining section for its support. For example, $z^2$ vanishes on the same subset of $\mathbb C$ as $z$, but its derivative at zero vanishes. For divisors with multiplicities, keep the [local equations](ComplexGeometry/Divisor/Equation/CartierEquations.lean) or the section, including its order of vanishing.
+
+## Compute a self-intersection by adjunction
+
+Suppose a compact connected Hausdorff curve of genus zero lies on a complex surface. If the canonical line of the surface has degree zero on the curve, [adjunction](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) gives self-intersection $-2$. For instance, a trivial canonical line has degree zero on every such curve.
+
+```lean
+example {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ) ∞ B] [CompactSpace B] [T2Space B] [ConnectedSpace B]
+    {i : B → X} (hi : ContMDiff 𝓘(ℂ) 𝓘(ℂ, E) ∞ i)
+    (hd : ∀ b, Function.Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ, E) i b))
+    (C : IsSmoothHypersurface ℂ E (Set.range i))
+    (hg : curveGenus B = 0) (hk : (canonicalLine E X).degreeOnCurve hi = 0) :
+    C.selfIntersection hi = -2 := by
+  simpa [hg, hk] using C.adjunction_genus hi hd
+```
+
+Here `hd` makes the holomorphic map an immersion. The formula uses the degree of the divisor line pulled back to `B`. For an embedding, this degree is the self-intersection of the image. The ambient surface can be noncompact.
+
 See the [theorem guide](MainTheorems.md) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.
+
+## Compute the order of contact
+
+In $\mathbb C^2$ the graph $w=z^n$ meets the axis $w=0$ at the origin with order $n$ for $n>0$. For $n=0$ the graph misses the axis and the order is zero. The local equation $f(z,w)=w$ has surjective differential. This lets us use `intersectionOrder_eq` to compute the [local intersection order](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) from the single function $f(z,z^n)=z^n$.
+
+```lean
+namespace ContactExample
+
+def axis : Set (ℂ × ℂ) := {p | p.2 = 0}
+
+theorem equation (x : ℂ × ℂ) :
+    IsRegularEquationAt (ℂ × ℂ) axis Prod.snd x := by
+  let p := ContinuousLinearMap.snd ℂ ℂ ℂ
+  refine ⟨p.contDiff.contMDiff.contMDiffAt, Filter.Eventually.of_forall (fun _ ↦ Iff.rfl), ?_⟩
+  intro _
+  change Function.Surjective (mfderiv 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ) p x)
+  rw [mfderiv_eq_fderiv, p.fderiv]
+  exact fun z ↦ ⟨(0, z), rfl⟩
+
+theorem smooth : IsSmoothHypersurface ℂ (ℂ × ℂ) axis :=
+  (isSmoothHypersurface_iff_local_equations_of_finrank
+    (F := ℂ) (E := ℂ × ℂ) (S := axis) (by simp [Module.finrank_prod])).mpr
+    fun x ↦ ⟨_, equation x⟩
+
+example (n : ℕ) :
+    smooth.intersectionOrder
+      (i := fun z : ℂ ↦ (z, z ^ n))
+      (contDiff_id.prodMk (contDiff_id.pow n)).contMDiff 0 = n := by
+  rw [smooth.intersectionOrder_eq _ (equation _)]
+  change curveOrderAt (fun z : ℂ ↦ id z ^ n) 0 = _
+  rw [curveOrderAt_pow contMDiffAt_id, curveOrderAt_model, analyticOrderAt_id]
+  simp
+
+end ContactExample
+```

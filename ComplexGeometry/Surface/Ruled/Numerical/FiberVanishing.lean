@@ -38,7 +38,7 @@ theorem subsingleton_sphere_fiber_line
     rw [he]
     exact isDefiningSection_fiberDivisorSection h.1 c (fun x _ ↦ h.surjective_mfderiv x)
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod,d])
-  let u := hs.divisorCohomologyEquiv L hi.holomorphic e
+  let u := hs.divisorCohomologyEquiv L hi.holomorphic
     (hi.holomorphic.continuous.isClosedEmbedding hi.embedding.injective) hi.immersion q
   let A := L.pullback hi.holomorphic
   have hdeg : A.degree = ((line (point b)).pullback h.1).intersectionNumber d L :=

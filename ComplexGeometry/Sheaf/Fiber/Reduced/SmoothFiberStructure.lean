@@ -34,13 +34,13 @@ variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hi' : ∀ z : ↥(p ⁻¹' {b}), Injective
     (mfderiv 𝓘(ℂ, F) 𝓘(ℂ, E) (Subtype.val : ↥(p ⁻¹' {b}) → M) z))
 
-include e hd hi'
+include hd hi'
 
 theorem exists_fiberAdditiveSheafIso :
     ∃ u : fiberAdditiveSheaf hp b ≅ holomorphicAdditiveSheaf F ↥(p ⁻¹' {b}),
       divisorRestrictionMap (fiberDivisorSection hp b) (p ⁻¹' {b}) ≫
         (BaseMap.push (Trace.incl (X := TopCat.of M) (p ⁻¹' {b}))).map u.hom = holomorphicAdditiveMap hi := by
   exact (isDefiningSection_fiberDivisorSection hp b hd).exists_divisorFunctionsIso
-    hi e (isClosed_singleton.preimage hp.continuous) hi'
+    hi (isClosed_singleton.preimage hp.continuous) hi'
 
 end ComplexGeometry

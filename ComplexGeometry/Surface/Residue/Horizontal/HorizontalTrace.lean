@@ -38,27 +38,28 @@ abbrev parts : SheafOfModules.{0} (holomorphicStructureSheaf ℂ B) := by
   let := hD.smooth.embeddedAtlas.chartedSpace
   let j := hD.smooth.embeddedAtlas.contMDiff_val
   exact (holomorphicPushforward hp).obj ((holomorphicPushforward j).obj
-    ((hD.smooth.line e).pullback j).moduleSheaf)
+    ((hD.smooth.line).pullback j).moduleSheaf)
 
+include e in
 /-- Residue followed by the trace of differentials to the base curve. -/
-def trace : hD.parts hp e ⟶ (canonicalLine ℂ B).moduleSheaf := by
+def trace : hD.parts hp ⟶ (canonicalLine ℂ B).moduleSheaf := by
   let := hD.smooth.embeddedAtlas.chartedSpace
   let := hD.smooth.embeddedAtlas.isManifold
-  exact principalPartsTrace hD.smooth.embeddedAtlas.contMDiff_val (hD.defining e) e
+  exact principalPartsTrace hD.smooth.embeddedAtlas.contMDiff_val hD.defining e
     hD.smooth.closed.isClosedEmbedding_subtypeVal hD.smooth.embeddedAtlas.injective_mfderiv_val hp
     hpr hD.finite_preimage η
 
-theorem trace_congr (b : B) {u v : moduleStalk (hD.parts hp e) b}
-    (h : moduleStalkMap b (hD.boundary hp e) u = moduleStalkMap b (hD.boundary hp e) v) :
+theorem trace_congr (b : B) {u v : moduleStalk (hD.parts hp) b}
+    (h : moduleStalkMap b (hD.boundary hp) u = moduleStalkMap b (hD.boundary hp) v) :
     moduleStalkMap b (hD.trace hp e hpr η) u = moduleStalkMap b (hD.trace hp e hpr η) v := by
   let := hD.smooth.embeddedAtlas.chartedSpace
   let := hD.smooth.embeddedAtlas.isManifold
-  exact principalPartsTrace_congr hD.smooth.embeddedAtlas.contMDiff_val (hD.defining e) e
+  exact principalPartsTrace_congr hD.smooth.embeddedAtlas.contMDiff_val hD.defining e
     hD.smooth.closed.isClosedEmbedding_subtypeVal hD.smooth.embeddedAtlas.injective_mfderiv_val hp
     hpr hD.finite_preimage η b h
 
 theorem exists_trace_ne_zero_iff (b : B) :
-    (∃ (U : Opens B) (hb : b ∈ U) (v : (hD.parts hp e).val.obj (op U)),
+    (∃ (U : Opens B) (hb : b ∈ U) (v : (hD.parts hp).val.obj (op U)),
         (show (canonicalLine ℂ B).sectionsOn U from
           (hD.trace hp e hpr η).val.app (op U) v).val ⟨b,hb⟩ ≠ 0) ↔
       letI := hD.smooth.embeddedAtlas.chartedSpace
@@ -69,7 +70,7 @@ theorem exists_trace_ne_zero_iff (b : B) :
   let := hD.smooth.embeddedAtlas.chartedSpace
   let := hD.smooth.embeddedAtlas.isManifold
   exact exists_principalPartsTrace_ne_zero_iff hD.smooth.embeddedAtlas.contMDiff_val
-    (hD.defining e) e hD.smooth.closed.isClosedEmbedding_subtypeVal
+    hD.defining e hD.smooth.closed.isClosedEmbedding_subtypeVal
     hD.smooth.embeddedAtlas.injective_mfderiv_val hp hpr hD.finite_preimage η b
 
 end IsSmoothHorizontalCurve

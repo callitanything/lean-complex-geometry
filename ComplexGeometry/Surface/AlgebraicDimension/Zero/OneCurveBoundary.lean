@@ -42,7 +42,7 @@ private theorem projection_zero_of_power
     rw [K.cohomologyZero.finrank_eq]
     exact hsec
   have hproj_w : moduleCohomologyMap 0 (divisorProjection s K) w = 0 := by
-    apply (hd.divisorCohomologyEquiv K Y.holomorphic e he hi 0).injective
+    apply (hd.divisorCohomologyEquiv K Y.holomorphic he hi 0).injective
     apply (K.pullback Y.holomorphic).cohomologyZero.injective
     rw [map_zero, map_zero, hd.divisorCohomologyEquiv_projection_zero]
     simp only [w, LinearEquiv.apply_symm_apply]
@@ -76,7 +76,7 @@ private theorem divisor_finrank_one_of_normal_power
     change ((F.power r).pullback Y.holomorphic).IsTrivial
     rw [pullback_power]
     exact htriv
-  rw [(hd.divisorCohomologyEquiv K Y.holomorphic e he hi 0).finrank_eq,
+  rw [(hd.divisorCohomologyEquiv K Y.holomorphic he hi 0).finrank_eq,
     (cohomologyZero _).finrank_eq]
   exact hKt.finrank_eq_one
 

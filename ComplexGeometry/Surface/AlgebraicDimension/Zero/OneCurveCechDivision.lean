@@ -38,7 +38,7 @@ theorem IsReducedSection.exists_cech_division_of_normal_vanishing
   let t (i : X) : K.sectionsOn (U i) := point G.obj U c i le_rfl
   have hexists (i : X) : ∃ a : (F.homLine K).sectionsOn (U i),
       (contractSection s K).mapOn (U i) a = t i := by
-    apply (hd.mem_range_contractSection_iff e (t i)).mpr
+    apply (hd.mem_range_contractSection_iff (t i)).mpr
     intro x hx
     have hx' : x.val ∈ range Y.map := by rw [Y.isNormalization.range_eq]; exact hx
     obtain ⟨y,hy⟩ := hx'

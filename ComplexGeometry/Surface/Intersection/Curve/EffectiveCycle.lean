@@ -29,15 +29,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {ι : Type*} {L : LineCocycle E X ι} {s : L.sections}
   [PreconnectedSpace X]
 
-include D e in
+include D in
 theorem weighted_degreeOnCurve_nonneg (w : α → ℕ)
-    (h : ∀ a, 0 ≤ ∑ b, (w b : ℤ) * (D a).intersectionWith (hi b) e) (hs : s ≠ 0) :
+    (h : ∀ a, 0 ≤ ∑ b, (w b : ℤ) * (D a).intersectionWith (hi b)) (hs : s ≠ 0) :
     0 ≤ ∑ b, (w b : ℤ) * L.degreeOnCurve (hi b) := by
-  obtain ⟨m,hm⟩ := exists_multiplicities_of_section hi D e hs
+  obtain ⟨m,hm⟩ := exists_multiplicities_of_section hi D hs
   calc
-    0 ≤ ∑ a, (m a : ℤ) * ∑ b, (w b : ℤ) * (D a).intersectionWith (hi b) e :=
+    0 ≤ ∑ a, (m a : ℤ) * ∑ b, (w b : ℤ) * (D a).intersectionWith (hi b) :=
       Finset.sum_nonneg fun a _ ↦ mul_nonneg (Nat.cast_nonneg _) (h a)
-    _ = ∑ b, (w b : ℤ) * ∑ a, (m a : ℤ) * (D a).intersectionWith (hi b) e := by
+    _ = ∑ b, (w b : ℤ) * ∑ a, (m a : ℤ) * (D a).intersectionWith (hi b) := by
       simp only [Finset.mul_sum]
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun b _ ↦ Finset.sum_congr rfl fun a _ ↦ mul_left_comm _ _ _

@@ -43,7 +43,7 @@ theorem holomorphicLiftValue_connected :
   have hd := holomorphicLiftValue_submersive_of_smoothFibers hp hs hq hqclosed hf hmatch hπ e hc hsm
   obtain ⟨b,hb⟩ := hreg
   obtain ⟨d,hdq⟩ := hqsurj b
-  have hm : fiberMultiplicity hp hs b = 1 := fiberMultiplicity_regular hp hs e b hb
+  have hm : fiberMultiplicity hp hs b = 1 := fiberMultiplicity_regular hp hs b hb
   obtain ⟨H,_⟩ := liftValue_fiber_homeomorph hp hs hq hqclosed hqsurj hf hmatch b hm d hdq
   have hone : IsConnected (holomorphicLiftValue E p q ⁻¹' {d}) := by
     rw [isConnected_iff_connectedSpace, H.connectedSpace_iff]

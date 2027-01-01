@@ -50,9 +50,9 @@ theorem IsDefiningSection.finrank_adjoint (hs : IsDefiningSection s S)
   have hd := a.injective_mfderiv_val
   have hz : ∀ x : S, s.val x.val = 0 := fun x ↦ (hs.zero_iff _).mpr x.property
   let u := adjunctionOfSection s i hz e hd (fun x ↦ hs.transverse _ (hz x))
-  rw [(ht.divisorCohomologyEquiv _ i e he hd 0).finrank_eq,(cohomologyZero _).finrank_eq,
+  rw [(ht.divisorCohomologyEquiv _ i he hd 0).finrank_eq,(cohomologyZero _).finrank_eq,
     (u.sectionsEquiv.restrictScalars ℂ).finrank_eq,finrank_canonicalLine]
-  exact (ht.divisorCohomologyEquiv (LineCocycle.trivial E X) i e he hd 1).finrank_eq.symm
+  exact (ht.divisorCohomologyEquiv (LineCocycle.trivial E X) i he hd 1).finrank_eq.symm
 
 end LineCocycle
 

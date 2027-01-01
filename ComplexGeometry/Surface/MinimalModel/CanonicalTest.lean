@@ -30,7 +30,7 @@ theorem isMinimalSurface_of_canonical_isNefOnCurves
   refine ⟨inferInstance, d, ?_⟩
   intro i C
   let e := LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ) (by simp [finrank_prod, d])
-  have hs := (C.toIsEmbeddedRationalCurve.isSmoothHypersurface d).isDefiningSection e
+  have hs := (C.toIsEmbeddedRationalCurve.isSmoothHypersurface d).isDefiningSection
   have hn := h.intersection_nonneg hs.dense_ne_zero
   rw [intersectionNumber_eq_degreeOnCurve d _ C.holomorphic C.embedding C.immersion hs,
     C.canonical_degree d] at hn

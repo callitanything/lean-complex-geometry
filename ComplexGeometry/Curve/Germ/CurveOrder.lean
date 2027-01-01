@@ -64,6 +64,7 @@ theorem curveOrderAt_eq_zero (hf : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ f b) :
   rw [curveOrderAt, ha.analyticOrderAt_eq_zero]
   simp only [Function.comp_apply, (chartAt ℂ b).left_inv (mem_chart_source ℂ b)]
 
+/-- The order of a product is the sum of the orders. -/
 theorem curveOrderAt_mul (hf : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ f b)
     (hg : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ g b) :
     curveOrderAt (fun z ↦ f z * g z) b = curveOrderAt f b + curveOrderAt g b := by
@@ -71,12 +72,14 @@ theorem curveOrderAt_mul (hf : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ f b)
   have hga := (analyticAt_symm_curveChart_iff (f := g) b (mem_chart_source ℂ b)).mpr hg
   exact analyticOrderAt_mul hfa hga
 
+/-- The order of a power is its exponent times the order. -/
 theorem curveOrderAt_pow (hf : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ∞ f b) (n : ℕ) :
     curveOrderAt (fun z ↦ f z ^ n) b = (n : ℕ∞) * curveOrderAt f b := by
   have hfa := (analyticAt_symm_curveChart_iff (f := f) b (mem_chart_source ℂ b)).mpr hf
   change analyticOrderAt ((f ∘ (chartAt ℂ b).symm) ^ n) _ = _
   simpa [curveOrderAt, nsmul_eq_mul] using analyticOrderAt_pow hfa n
 
+/-- On the complex line, curve order is analytic order. -/
 @[simp] theorem curveOrderAt_model (F : ℂ → ℂ) (z : ℂ) :
     curveOrderAt F z = analyticOrderAt F z := by
   simp [curveOrderAt, chartAt_self_eq]

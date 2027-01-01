@@ -31,20 +31,20 @@ variable [FiniteDimensional ℂ E]
 open LineCocycle
 
 /-- The line of the exceptional divisor in the chosen linear coordinates. -/
-abbrev exceptionalLine := (isSmoothHypersurface e a).line e.toLinearEquiv
+abbrev exceptionalLine := (isSmoothHypersurface e a).line
 
 /-- The relative canonical isomorphism taking the canonical section to the Jacobian. -/
 def relativeCanonicalIso :
     (exceptionalLine e a).Iso (((canonicalLine E X).pullback (contMDiff_blowdown e a)).homLine
       (canonicalLine E (PointBlowup e a))) :=
-  ((isSmoothHypersurface e a).existsUnique_iso e.toLinearEquiv
+  ((isSmoothHypersurface e a).existsUnique_iso
     (isDefiningSection_jacobianHom e a)).choose
 
 theorem relativeCanonicalIso_section :
     (relativeCanonicalIso e a).sectionsEquiv
-      ((isSmoothHypersurface e a).canonicalSection e.toLinearEquiv) =
+      ((isSmoothHypersurface e a).canonicalSection) =
         jacobianHom (contMDiff_blowdown e a) :=
-  ((isSmoothHypersurface e a).existsUnique_iso e.toLinearEquiv
+  ((isSmoothHypersurface e a).existsUnique_iso
     (isDefiningSection_jacobianHom e a)).choose_spec.1
 
 /-- The canonical bundle of the blow-up is twisted by the exceptional divisor. -/
@@ -63,8 +63,7 @@ theorem canonical_degree_eq_selfIntersection :
       (isEmbeddedRationalCurve e a).selfIntersection (finrank_eq_two e) := by
   let C := isEmbeddedRationalCurve e a
   have h := (C.isSmoothHypersurface (finrank_eq_two e)).intersectionWith_eq
-    C.holomorphic (LinearEquiv.ofFinrankEq (R := ℂ) E (ℂ × ℂ)
-      (by simp [Module.finrank_prod,finrank_eq_two e]))
+    C.holomorphic
     (isDefiningSection_jacobianHom e a)
   rw [homLine, degreeOnCurve_tensor, degreeOnCurve_power, degreeOnCurve_pullback,
     mul_zero, zero_add] at h
