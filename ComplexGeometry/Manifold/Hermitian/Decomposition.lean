@@ -27,7 +27,15 @@ open ComplexGeometry.ANNSComparison TopologicalSpace HolBundle HolBundle.Present
 open FormComparison
 open scoped Manifold ContDiff ComplexConjugate ComplexOrder TauCeti.ComplexManifold
 
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+/-- A Hermitian metric on the trivial line in the fixed model atlas. -/
+abbrev ScalarLineMetric (E : Type*) (M : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℂ,E) ∞ M] :=
+  (HolBundle.Line.trivial (coordinateAtlas E M (modelCoordinates E))).data.Metric
+
+section ScalarMetric
+
+variable {E : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
 local notation "𝐞" => modelCoordinates E
@@ -42,7 +50,7 @@ theorem localFrame_read (x : M) (v : H 1) :
 
 variable (E M) in
 /-- The constant metric of the trivial line bundle. -/
-def constantMetric : (trivialData E M 𝐞).Metric where
+def constantMetric : ScalarLineMetric E M where
   form _ := LinearMap.mk₂'ₛₗ (RingHom.id ℂ) (starRingEnd ℂ) (fun u v : H 1 ↦ u 0 * conj (v 0))
     (fun _ _ _ ↦ add_mul _ _ _) (fun _ _ _ ↦ mul_assoc _ _ _)
     (fun u v w ↦ by change u 0 * conj (v 0 + w 0) = _; rw [map_add, mul_add])
@@ -70,6 +78,14 @@ def constantMetric : (trivialData E M 𝐞).Metric where
       change a.basisVector _ i 0 * conj (a.basisVector _ j 0) = _
       rw [hr, hr]
       rfl
+
+end ScalarMetric
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+
+local notation "𝐞" => modelCoordinates E
+local notation "𝐧" => Module.finrank ℂ E
 
 variable (g : HermitianMetric E M) {p q r : ℕ} [CompactSpace M] [T2Space M]
 

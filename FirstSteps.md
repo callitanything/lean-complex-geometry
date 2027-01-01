@@ -19,16 +19,21 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
 ```
 
-For a smaller import, use the module corresponding to the example you need. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In that example and the surface examples following it, `open scoped Manifold ContDiff` suffices.
+For a smaller import, use the module corresponding to the example you need. For the index on the sphere, import the index, genus, Euler characteristic, and local frame modules. For the Mathlib line bundle example, import both the line bundle and finiteness modules. In the index, Mathlib line bundle, and subsequent surface examples, `open scoped Manifold ContDiff` suffices.
 
 | Topic | Module |
 |---|---|
 | Scalar Dolbeault cohomology | [ComplexGeometry.Manifold.Hermitian.Dolbeault](ComplexGeometry/Manifold/Hermitian/Dolbeault.lean) |
-| Hodge pieces and Hodge numbers | [ComplexGeometry.Manifold.Hermitian.Hodge](ComplexGeometry/Manifold/Hermitian/Hodge.lean) |
+| Scalar harmonic representatives, Hodge pieces, and Hodge numbers | [ComplexGeometry.Manifold.Hermitian.Hodge](ComplexGeometry/Manifold/Hermitian/Hodge.lean) |
+| Choosing a metric on the trivial line | [ComplexGeometry.Manifold.Hermitian.ScalarHarmonic](ComplexGeometry/Manifold/Hermitian/ScalarHarmonic.lean) |
 | Integral classes of type $(1,1)$ | [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) |
 | Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
 | Hodge index theorem | [ComplexGeometry.Surface.Intersection.HodgeIndex.Index](ComplexGeometry/Surface/Intersection/HodgeIndex/Index.lean) |
 | Forms with bundle coefficients | [ComplexGeometry.Manifold.Hermitian.Bundle](ComplexGeometry/Manifold/Hermitian/Bundle.lean) |
+| Dolbeault operator index | [ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Index](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) |
+| Genus of the sphere | [ComplexGeometry.Curve.Topology.CurveBetti](ComplexGeometry/Curve/Topology/CurveBetti.lean) |
+| Euler characteristic of a curve | [ComplexGeometry.Curve.Degree.CurveEulerChar](ComplexGeometry/Curve/Degree/CurveEulerChar.lean) |
+| Local frames of a line bundle | [ComplexGeometry.LineBundle.Sheaf.LocalFrames](ComplexGeometry/LineBundle/Sheaf/LocalFrames.lean) |
 | A line bundle given by Mathlib data | [ComplexGeometry.LineBundle.Section.OfBundle](ComplexGeometry/LineBundle/Section/OfBundle.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
 | Recognizing an elliptic fibration | [ComplexGeometry.Surface.Elliptic.RegularFiber](ComplexGeometry/Surface/Elliptic/RegularFiber.lean) |
@@ -83,6 +88,46 @@ open scoped RiemannSphere in
 example : typedDolbeaultCohomology ℂ RiemannSphere 1 0 ≃ₗ[ℂ]
     moduleCohomology (HolomorphicForm.moduleSheaf ℂ RiemannSphere 1) 0 :=
   typedDolbeaultEquiv ℂ RiemannSphere 1 0
+```
+
+## Find a harmonic representative
+
+Fix a Hermitian metric `g` on the compact Hausdorff complex manifold $X$. The inverse of `g.harmonicDolbeaultEquiv p q` takes a class in $H^q(X,\Omega_X^p)$ to its harmonic representative. Taking the Dolbeault class recovers the input. For uniqueness with this metric, use `g.existsUnique_harmonicDolbeault p q u`. This works without a Kähler assumption.
+
+```lean
+example (g : HermitianMetric E X) (p q : ℕ)
+    (u : moduleCohomology (HolomorphicForm.moduleSheaf E X p) q) :
+    g.harmonicForms p q :=
+  (g.harmonicDolbeaultEquiv p q).symm u
+
+example (g : HermitianMetric E X) (p q : ℕ)
+    (u : moduleCohomology (HolomorphicForm.moduleSheaf E X p) q) :
+    ∃ η : g.harmonicForms p q,
+      typedDolbeaultClass E X p q ⟨η.val, g.typedDelBar_of_harmonic η.property⟩ = u := by
+  let f := g.harmonicDolbeaultEquiv p q
+  exact ⟨f.symm u, (g.harmonicDolbeaultEquiv_apply p q (f.symm u)).symm.trans
+    (f.apply_symm_apply u)⟩
+```
+
+Here the trivial line has the constant metric. A different Hermitian metric `h` on the line can change the representative. Use `g.scalarMetricComparison` to find the corresponding representative and `g.scalarLineCycle` to read it as a closed form. The cohomology class stays the same.
+
+```lean
+example (g : HermitianMetric E X) (p q : ℕ) :
+    g.scalarLineHarmonicForms (HermitianMetric.constantMetric E X) p q =
+      g.harmonicForms p q :=
+  g.scalarLineHarmonicForms_constant p q
+
+example (g : HermitianMetric E X) (h : HermitianMetric.ScalarLineMetric E X)
+    (p q : ℕ) (η : g.scalarLineHarmonicForms h p q) :
+    FormComparison.typedForms E X p q :=
+  η.val
+
+example (g : HermitianMetric E X) (h : HermitianMetric.ScalarLineMetric E X)
+    (p q : ℕ) (η : g.harmonicForms p q) :
+    typedDolbeaultClass E X p q
+      (g.scalarLineCycle h p q (g.scalarMetricComparison h p q η)) =
+        g.harmonicDolbeaultEquiv p q η := by
+  rw [← g.scalarLineHarmonicEquiv_apply, g.scalarMetricComparison_apply]
 ```
 
 ## Hodge pieces and the Kähler class
@@ -191,6 +236,31 @@ example [MeasurableSpace X] [BorelSpace X] {r : ℕ}
 ```
 
 Use `.isCompl` to split a form into a harmonic part and a sum of exact and coexact forms. The property `.disjointExactCoexact` makes the latter splitting unique. All [six properties](MainTheorems.md#hermitian-metrics-and-the-decomposition-of-forms) are available by name.
+
+## Compute the Dolbeault index
+
+For a locally free sheaf `N`, give a proof `hf` that it has local frames of rank `r`. The [Dolbeault index](MainTheorems.md#harmonic-representatives-and-the-dolbeault-index) is the index of $\bar\partial+\bar\partial^*$ from even to odd forms with values in the corresponding bundle. Rewrite it as the Euler characteristic to compute it from sheaf cohomology.
+
+```lean
+example {N : SheafOfModules.{0} (holomorphicStructureSheaf E X)}
+    {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r) :
+    dolbeaultOperatorIndex E X N hf = moduleEulerChar N :=
+  dolbeaultOperatorIndex_eq_eulerChar E X N hf
+```
+
+For the trivial line on the Riemann sphere the index is one. Use the Euler characteristic of the structure sheaf and the fact that the sphere has genus zero.
+
+```lean
+open scoped RiemannSphere in
+example : dolbeaultOperatorIndex ℂ RiemannSphere
+    (LineCocycle.trivial ℂ RiemannSphere).moduleSheaf
+    (LineCocycle.trivial ℂ RiemannSphere).hasLocalFrames = 1 := by
+  rw [dolbeaultOperatorIndex_eq_eulerChar]
+  change structureEulerChar ℂ RiemannSphere = 1
+  have hg : curveGenus RiemannSphere = 0 :=
+    (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
+  rw [structureEulerChar_curve, hg, Nat.cast_zero, sub_zero]
+```
 
 ## From a Mathlib line bundle to its cohomology
 

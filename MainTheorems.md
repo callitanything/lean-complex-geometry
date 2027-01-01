@@ -328,15 +328,15 @@ $$
 = \chi(X,\mathcal F).
 $$
 
-See [`ANNSComparison.dolbeault_index_eq_eulerChar`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) and the [alternating sum formula](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Euler.lean). No Kähler hypothesis is required.
+Use [`dolbeaultOperatorIndex`](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Index.lean) with a proof that $\mathcal F$ has local frames of some fixed rank. It chooses coordinates and metrics internally. `dolbeaultOperatorIndex_eq_operator` compares it with any choice of coordinates and metrics. Apply `dolbeaultOperatorIndex_eq_eulerChar` and then the [alternating sum formula](ComplexGeometry/Sheaf/Comparison/ANNS/Bundle/Euler.lean) to obtain the displayed sum. Isomorphic sheaves have the same index. [Compute it for the trivial line on the sphere.](FirstSteps.md#compute-the-dolbeault-index)
 
-For scalar forms of all types, let $\Omega_X^p$ be the [sheaf of holomorphic $p$-forms](ComplexGeometry/Sheaf/HolomorphicForm/Basic.lean). [`ANNSComparison.scalarDolbeaultEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Form/Dolbeault.lean) gives
+For scalar forms of all types, let $\Omega_X^p$ be the [sheaf of holomorphic $p$-forms](ComplexGeometry/Sheaf/HolomorphicForm/Basic.lean). [`typedDolbeaultEquiv`](ComplexGeometry/Manifold/Hermitian/Dolbeault.lean) gives
 
 $$
 H^{p,q}_{\bar\partial}(X) \simeq H^q(X,\Omega_X^p)
 $$
 
-for all $p,q\geq 0$. The spaces are finite-dimensional and vanish if $p\gt n$ or $q\gt n$. Each class has a unique harmonic representative for chosen Hermitian metrics on $X$ and on the trivial line bundle.
+for all $p,q\geq 0$. The spaces are finite-dimensional and vanish if $p\gt n$ or $q\gt n$. Given a Hermitian metric $g$ on $X$, the inverse of [`g.harmonicDolbeaultEquiv`](ComplexGeometry/Manifold/Hermitian/Hodge.lean) gives the [unique harmonic representative](FirstSteps.md#find-a-harmonic-representative) with the constant metric on the trivial line. For another metric on the line, [`g.scalarMetricComparison`](ComplexGeometry/Manifold/Hermitian/ScalarHarmonic.lean) sends the representative to the one with the same cohomology class. All these statements hold on compact Hausdorff complex manifolds without a Kähler assumption.
 
 For forms with values in a bundle, let $\mathcal F$ and $E$ be as at the beginning of this section, and let $\Omega_X^p\otimes\mathcal F$ be the [tensor product over $\mathcal O_X$](ComplexGeometry/Sheaf/HolomorphicForm/Coefficients.lean). [`ANNSComparison.bundleDolbeaultEquiv`](ComplexGeometry/Sheaf/Comparison/ANNS/Form/Bundle.lean) gives
 

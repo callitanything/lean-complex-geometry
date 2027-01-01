@@ -25,6 +25,9 @@ open ANNS.ChapterII ANNS.ChapterII.Ringed AnalyticGeometry.CartanSerre
 open CategoryTheory.Limits
 
 variable {r : ℕ} (hf : HasFrames E M N r)
+/-- A module with local frames of a fixed finite rank determines a holomorphic
+bundle on the chosen coordinate atlas. `framedBundleIso` identifies its sheaf
+of sections with the base change of the original module. -/
 def framedBundle : HolBundle.Object (coordinateAtlas E M e) r :=
   HolBundle.Gluing.ofModule (rankTransport E M e N hf)
 

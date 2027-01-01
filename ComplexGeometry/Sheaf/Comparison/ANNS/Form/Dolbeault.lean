@@ -11,7 +11,7 @@ On a compact Hausdorff complex manifold, smooth scalar forms of type
 `p`-forms, for all `p` and `q`.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open scoped ContDiff Manifold
 open ANNS.ChapterIII.ComplexGeometry ComplexGeometry TopologicalSpace IsManifold CategoryTheory
@@ -26,7 +26,7 @@ variable {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (p q : ℕ)
 /-- Holomorphic forms supply the coefficients for scalar forms. The first map
 is given by values on tangent vectors. The second sends `w` to `w ⊗ 1` by
 `omegaTrivial_inv_value`. -/
-def scalarFormCoefficients :
+@[expose] def scalarFormCoefficients :
     FormCoefficients E M e (HolBundle.Line.trivial (coordinateAtlas E M e))
       (HolomorphicForm.moduleSheaf E M p) p :=
   (omegaIso E M e p).symm ≪≫ (Tangent.omegaTrivial (pure E M e) p).symm
@@ -35,7 +35,7 @@ variable [T2Space M] [CompactSpace M]
 
 /-- Classes of scalar forms of type `(p,q)` are the cohomology in degree `q`
 of the sheaf of holomorphic `p`-forms. -/
-def scalarDolbeaultEquiv :
+@[expose] def scalarDolbeaultEquiv :
     Dolbeault.Dol (HolBundle.Line.trivial (coordinateAtlas E M e)).data p q ≃ₗ[ℂ]
       moduleCohomology (HolomorphicForm.moduleSheaf E M p) q :=
   formDolbeaultEquiv E M e (scalarFormCoefficients E M e p) q
@@ -55,13 +55,5 @@ theorem subsingleton_holomorphicForm_cohomology
   let c : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) :=
     ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℂ).symm
   exact (scalarFormCoefficients E M c p).subsingleton_cohomology E M c h
-
-/-- Every class has a unique harmonic representative of type `(p,q)` for the
-chosen metrics. -/
-theorem existsUnique_scalarHarmonic (g : Fundamental.Metric (pure E M e))
-    (h : (HolBundle.Line.trivial (coordinateAtlas E M e)).data.Metric)
-    (u : moduleCohomology (HolomorphicForm.moduleSheaf E M p) q) :
-    ∃! v, formHarmonicEquiv E M e g h (scalarFormCoefficients E M e p) q v = u :=
-  existsUnique_formHarmonic E M e g h _ q u
 
 end ComplexGeometry.ANNSComparison

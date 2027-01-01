@@ -367,6 +367,30 @@ private theorem harmonicToCohomology_bijective :
       right_inv := fun v ↦ Subtype.ext ((formEquiv 𝐞 p q).symm_apply_apply v.val) }
   exact (N.trans F.toEquiv).bijective
 
+/-- On a compact Hausdorff complex manifold, a Hermitian metric identifies harmonic
+forms of type `(p,q)` with the cohomology of holomorphic `p`-forms. No Kähler
+condition is needed. The trivial line is equipped with its constant metric. -/
+def HermitianMetric.harmonicDolbeaultEquiv (g : HermitianMetric E M) (p q : ℕ) :
+    g.harmonicForms p q ≃ₗ[ℂ] moduleCohomology (HolomorphicForm.moduleSheaf E M p) q :=
+  LinearEquiv.ofBijective _ (harmonicToCohomology_bijective (g := g) (p := p) (q := q))
+
+/-- The harmonic representative maps to its Dolbeault class. -/
+theorem HermitianMetric.harmonicDolbeaultEquiv_apply (g : HermitianMetric E M) (p q : ℕ)
+    (η : g.harmonicForms p q) :
+    g.harmonicDolbeaultEquiv p q η =
+      typedDolbeaultClass E M p q ⟨η.val, g.typedDelBar_of_harmonic η.property⟩ := by
+  unfold HermitianMetric.harmonicDolbeaultEquiv harmonicToCohomology
+  rfl
+
+/-- Every Dolbeault cohomology class has exactly one harmonic representative for the
+chosen Hermitian metric. -/
+theorem HermitianMetric.existsUnique_harmonicDolbeault (g : HermitianMetric E M) (p q : ℕ)
+    (u : moduleCohomology (HolomorphicForm.moduleSheaf E M p) q) :
+    ∃! η : g.harmonicForms p q,
+      typedDolbeaultClass E M p q ⟨η.val, g.typedDelBar_of_harmonic η.property⟩ = u := by
+  simpa only [← HermitianMetric.harmonicDolbeaultEquiv_apply] using
+    (g.harmonicDolbeaultEquiv p q).bijective.existsUnique u
+
 variable (hK : ∃ g : HermitianMetric E M, g.IsKahler)
 
 /-- **Hodge pieces and holomorphic forms.** On a compact Hausdorff Kähler manifold `H^{p,q}` is isomorphic to
@@ -375,7 +399,7 @@ sheaf of holomorphic forms and module cohomology. -/
 def hodgePieceEquiv : hodgePiece E M (p + q) p q ≃ₗ[ℂ]
     moduleCohomology (HolomorphicForm.moduleSheaf E M p) q :=
   (LinearEquiv.ofBijective _ (harmonicToPiece_bijective (Classical.choose_spec hK))).symm ≪≫ₗ
-    LinearEquiv.ofBijective _ (harmonicToCohomology_bijective (g := Classical.choose hK))
+    (Classical.choose hK).harmonicDolbeaultEquiv p q
 
 /-- On a compact Hausdorff Kähler manifold, the isomorphism sends the class of a closed form of
 type `(p, q)` to its Dolbeault class. It is therefore independent of the metric. -/

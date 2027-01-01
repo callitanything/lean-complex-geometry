@@ -135,6 +135,7 @@ theorem exists_decomposition_zero (φ : typedForms E M p 0) :
   obtain ⟨η, hη, _, ⟨b, rfl⟩, rfl⟩ := Submodule.mem_sup.mp h
   exact ⟨η, hη, b, rfl⟩
 
+/-- A harmonic form of type `(p,q)` is closed under the Dolbeault operator. -/
 theorem typedDelBar_of_harmonic : ∀ {q : ℕ} {η : typedForms E M p q},
     η ∈ g.harmonicForms p q → typedDelBar E M p q η = 0
   | 0, _, h => (g.mem_harmonicForms_zero).mp h

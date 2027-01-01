@@ -5177,6 +5177,8 @@ public import ComplexGeometry.Manifold.Hermitian.Adjoint
 public import ComplexGeometry.Manifold.Hermitian.KahlerIdentities
 public import ComplexGeometry.Manifold.Hermitian.HarmonicForms
 public import ComplexGeometry.Manifold.Hermitian.Hodge
+public import ComplexGeometry.Manifold.Hermitian.ScalarHarmonic
+public import ComplexGeometry.Manifold.Hermitian.ScalarHarmonicCoordinates
 public import ComplexGeometry.Manifold.Hermitian.DelDelBar
 public import ComplexGeometry.Algebra.LinearMap.LefschetzOperator
 public import ComplexGeometry.Manifold.Hermitian.Lefschetz
