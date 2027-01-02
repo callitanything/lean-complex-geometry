@@ -14,7 +14,7 @@ not over holomorphic functions. The composition of two such maps is zero.
 Exactness is not proved here.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -38,7 +38,7 @@ theorem eventually_regular (s : sections E p U) (hx : x ∈ U) :
   exact regular s hy
 
 /-- The exterior derivative of a section. -/
-def derivative : sections E p U →ₗ[ℂ] sections E (p + 1) U where
+@[expose] def derivative : sections E p U →ₗ[ℂ] sections E (p + 1) U where
   toFun s := ⟨fun y ↦ differential (representative s.val) y.val,fun _ hx ↦
     (regularAt_differential (eventually_regular s hx)).congr
       (representative_eventuallyEq (fun _ ↦ rfl) hx).symm⟩
@@ -53,6 +53,7 @@ def derivative : sections E p U →ₗ[ℂ] sections E (p + 1) U where
         rw [Pi.smul_apply,representative_apply _ z.property]
         rfl) y.property)).trans (differential_smul c _ y.val)
 
+/-- At a point of the open set, the derivative is computed using a representative there. -/
 theorem derivative_apply (s : sections E p U) (y : U) :
     (derivative s).val y = differential (representative s.val) y.val := rfl
 
@@ -61,11 +62,13 @@ theorem derivative_eq_of_eventuallyEq (s : sections E p U) {α : X → E [⋀^Fi
     (h : representative s.val =ᶠ[𝓝 y.val] α) : (derivative s).val y = differential α y.val :=
   differential_congr h
 
+/-- Exterior differentiation commutes with restriction. -/
 theorem derivative_restrict (h : U ≤ V) (s : sections E p V) :
     derivative (restrict h s) = restrict h (derivative s) :=
   sections_ext fun y ↦ differential_congr (representative_eventuallyEq
     (fun z ↦ (representative_apply _ (h z.property)).symm) y.property)
 
+/-- Applying the exterior derivative twice gives zero. -/
 theorem derivative_derivative (s : sections E p U) : derivative (derivative s) = 0 :=
   sections_ext fun y ↦ (differential_congr
     (representative_eventuallyEq (fun _ ↦ rfl) y.property)).trans
@@ -74,7 +77,7 @@ theorem derivative_derivative (s : sections E p U) : derivative (derivative s) =
 variable (E X p)
 
 /-- The exterior derivative as a map of additive sheaves. -/
-def derivativeMap : additiveSheaf (moduleSheaf E X p) ⟶ additiveSheaf (moduleSheaf E X (p + 1)) where
+@[expose] def derivativeMap : additiveSheaf (moduleSheaf E X p) ⟶ additiveSheaf (moduleSheaf E X (p + 1)) where
   hom := {
     app := fun U ↦ AddCommGrpCat.ofHom
       (derivative (E := E) (p := p) (U := unop U)).toAddMonoidHom
@@ -83,9 +86,11 @@ def derivativeMap : additiveSheaf (moduleSheaf E X p) ⟶ additiveSheaf (moduleS
       ext s
       exact derivative_restrict i.unop.le (s : sections E p (unop U)) }
 
+/-- The component of the additive sheaf map is exterior differentiation on sections. -/
 theorem derivativeMap_app (U : Opens X) (s : sections E p U) :
     (derivativeMap E X p).hom.app (op U) s = derivative s := rfl
 
+/-- Consecutive exterior derivatives give the zero map of additive sheaves. -/
 theorem derivativeMap_comp : derivativeMap E X p ≫ derivativeMap E X (p + 1) = 0 := by
   ext U s
   exact derivative_derivative (s : sections E p (unop U : Opens X))
@@ -97,7 +102,7 @@ theorem compatible_derivativeMap : SheafScalars.Compatible (SheafScalars.ofModul
   exact (derivative (E := E) (p := p) (U := (unop V : Opens X))).map_smul c s
 
 /-- The holomorphic de Rham complex in all degrees. -/
-def holomorphicDeRhamComplex : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) ℕ :=
+@[expose] def holomorphicDeRhamComplex : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) ℕ :=
   CochainComplex.of (fun p ↦ additiveSheaf (moduleSheaf E X p)) (derivativeMap E X) (derivativeMap_comp E X)
 
 theorem holomorphicDeRhamComplex_d : (holomorphicDeRhamComplex E X).d p (p + 1) = derivativeMap E X p :=

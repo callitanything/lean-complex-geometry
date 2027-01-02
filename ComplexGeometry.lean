@@ -5045,6 +5045,7 @@ public import ComplexGeometry.Sheaf.HolomorphicForm.Regular
 public import ComplexGeometry.Sheaf.HolomorphicForm.Basic
 public import ComplexGeometry.Sheaf.HolomorphicForm.DegreeZero
 public import ComplexGeometry.Sheaf.HolomorphicForm.DegreeOne
+public import ComplexGeometry.Sheaf.HolomorphicForm.LocalFrame
 public import ComplexGeometry.Sheaf.HolomorphicForm.TopDegree
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Model

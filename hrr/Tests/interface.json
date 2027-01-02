@@ -5,6 +5,7 @@
     "ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour": "theorem",
     "ComplexGeometry.IsK3Surface.secondBetti_eq_twentyTwo": "theorem",
     "ComplexGeometry.chernCharacterToddNumber": "definition",
+    "ComplexGeometry.chernCharacterToddNumber_eq_of_iso": "theorem",
     "ComplexGeometry.eulerChar_of_torsion_of_firstBetti_zero": "theorem",
     "ComplexGeometry.hirzebruchRiemannRoch": "theorem",
     "ComplexGeometry.hirzebruchRiemannRoch_sum": "theorem",

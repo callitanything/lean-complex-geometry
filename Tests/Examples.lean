@@ -10787,4 +10787,49 @@ example (p : RiemannSphere) :
   norm_num
 end SphereRiemannRoch
 
+section OneFormComparisons
+
+open ComplexGeometry CategoryTheory Opposite TopologicalSpace Module
+open scoped ContDiff Manifold
+
+example {E : Type 1} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (α : E →L[ℂ] ℂ) (v : Fin 1 → E) :
+    HolomorphicForm.covectorEquiv E α v = α (v 0) :=
+  HolomorphicForm.covectorEquiv_apply α v
+
+section OneForms
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  (U V : Opens X) (h : U ≤ V)
+  (s : HolomorphicDeRham.sections E V) (t : HolomorphicForm.sections E 1 U)
+  (g : HolomorphicFunction E V) (x : U) (v : E)
+
+example : (HolomorphicForm.oneSectionsEquiv V).symm
+    (HolomorphicForm.oneSectionsEquiv V s) = s := (HolomorphicForm.oneSectionsEquiv V).symm_apply_apply s
+example : HolomorphicForm.oneSectionsEquiv U ((HolomorphicForm.oneSectionsEquiv U).symm t) = t :=
+  (HolomorphicForm.oneSectionsEquiv U).apply_symm_apply t
+example : (HolomorphicForm.oneSectionsEquiv U
+    (HolomorphicDeRham.restrict h s)).val x (fun _ ↦ v) = s.val ⟨x.val, h x.property⟩ v :=
+  HolomorphicForm.oneSectionsEquiv_apply U _ x _
+example : ((HolomorphicForm.oneSectionsEquiv U).symm t).val x v = t.val x (fun _ ↦ v) :=
+  HolomorphicForm.oneSectionsEquiv_symm_apply U t x v
+example : HolomorphicForm.oneSectionsEquiv U (HolomorphicDeRham.restrict h s) =
+    HolomorphicForm.restrict h (HolomorphicForm.oneSectionsEquiv V s) := by rfl
+example : HolomorphicForm.oneSectionsEquiv V (g • s) = g • HolomorphicForm.oneSectionsEquiv V s :=
+  (HolomorphicForm.oneSectionsEquiv V).map_smul g s
+example : (HolomorphicForm.oneIso E X).hom.val.app (op V) s =
+    HolomorphicForm.oneSectionsEquiv V s := HolomorphicForm.oneIso_hom_app V s
+example : (HolomorphicForm.oneIso E X).inv.val.app (op U) t =
+    (HolomorphicForm.oneSectionsEquiv U).symm t := HolomorphicForm.oneIso_inv_app U t
+example (f : HolomorphicFunction E U) :
+    HolomorphicForm.derivative (HolomorphicForm.zeroSectionsEquiv U f) =
+      HolomorphicForm.oneSectionsEquiv U (HolomorphicDeRham.gradient f) :=
+  HolomorphicForm.derivative_zeroSections f
+example [FiniteDimensional ℂ E] (e : Basis (Fin 2) ℂ E) :
+    HolomorphicForm.topSectionsEquiv e V (HolomorphicForm.derivative (HolomorphicForm.oneSectionsEquiv V s)) =
+      HolomorphicDeRham.exteriorSection e s := HolomorphicForm.derivative_oneSections e s
+end OneForms
+
+end OneFormComparisons
+
 end ComplexGeometry.Tests

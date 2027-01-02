@@ -6,7 +6,7 @@ public import ComplexGeometry.Sheaf.HolomorphicDeRham.Sections
 # The sheaf of holomorphic one-forms as a module over holomorphic functions
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -23,7 +23,8 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   {U V : Opens X} {x : X}
 
-def restrict (h : U ≤ V) : sections E V →ₗ[ℂ] sections E U where
+/-- Restrict a holomorphic covector section to a smaller open set. -/
+@[expose] def restrict (h : U ≤ V) : sections E V →ₗ[ℂ] sections E U where
   toFun s := ⟨fun y ↦ s.val ⟨y.val,h y.property⟩,fun _ hy ↦
     (regular s (h hy)).congr (representative_restrict s.val h hy).symm⟩
   map_add' _ _ := rfl
@@ -51,7 +52,7 @@ instance sectionModule : Module (HolomorphicFunction E U) (sections E U) := by
 
 variable (E X)
 
-def predicate : TopCat.LocalPredicate (fun _ : TopCat.of X ↦ E →L[ℂ] ℂ) where
+@[expose] def predicate : TopCat.LocalPredicate (fun _ : TopCat.of X ↦ E →L[ℂ] ℂ) where
   pred {U} s := s ∈ sections E U
   res {U V} i s hs := (restrict i.le (⟨s,hs⟩ : sections E V)).property
   locality := by
@@ -59,7 +60,7 @@ def predicate : TopCat.LocalPredicate (fun _ : TopCat.of X ↦ E →L[ℂ] ℂ) 
     obtain ⟨V,hv,i,hi⟩ := h ⟨x,hx⟩
     exact (regular (⟨_,hi⟩ : sections E V) hv).congr (representative_restrict f i.le hv)
 
-def presheaf : TopCat.Presheaf (ModuleCat.{0} ℂ) (TopCat.of X) where
+@[expose] def presheaf : TopCat.Presheaf (ModuleCat.{0} ℂ) (TopCat.of X) where
   obj U := ModuleCat.of ℂ (sections E (unop U))
   map i := ModuleCat.ofHom (restrict i.unop.le)
   map_id _ := by ext; rfl
@@ -71,7 +72,7 @@ theorem isSheaf_presheaf : (presheaf E X).IsSheaf := by
 
 /-- Holomorphic one-forms in the same preferred tangent frames as the
 global space of holomorphic one-forms. -/
-def cotangent : SheafOfModules.{0} (holomorphicStructureSheaf E X) :=
+@[expose] def cotangent : SheafOfModules.{0} (holomorphicStructureSheaf E X) :=
   modulesOfVectorSheaf _ ⟨presheaf E X,isSheaf_presheaf E X⟩
     (act := fun V ↦ sectionModule (E := E) (U := unop V))
     (fun ⦃_ _⦄ _ _ _ ↦ rfl)
