@@ -4255,6 +4255,7 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Functionals
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.ScalarBound
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.DualBound
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
+public import ComplexGeometry.Sheaf.Dolbeault.Presentation
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Harmonic
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Euler

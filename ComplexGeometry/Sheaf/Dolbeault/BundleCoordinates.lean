@@ -28,7 +28,7 @@ variable {r s n : ℕ} (hf : HasLocalFrames N r) (hf' : HasLocalFrames N s)
 /-- Compare fixed-model classes with classes in the given coordinates and frames. -/
 @[expose] def bundleDolbeaultCoordinatesEquiv (p q : ℕ) :
     bundleDolbeaultCohomology E M N hf p q ≃ₗ[ℂ]
-      Dolbeault.Dol (framedBundle E M e N hf').data p q :=
+      presentationDolbeaultCohomology (framedBundle E M e N hf').data p q :=
   (bundleDolbeaultSheafEquiv E M N hf p q).trans
     (bundleDolbeaultEquiv E M e p N hf' q).symm
 
@@ -42,7 +42,7 @@ theorem bundleDolbeaultCoordinatesEquiv_apply (p q : ℕ)
 /-- The class-preserving coordinate comparison is unique. -/
 theorem bundleDolbeaultCoordinatesEquiv_unique (p q : ℕ)
     (f : bundleDolbeaultCohomology E M N hf p q →ₗ[ℂ]
-      Dolbeault.Dol (framedBundle E M e N hf').data p q)
+      presentationDolbeaultCohomology (framedBundle E M e N hf').data p q)
     (h : ∀ v, bundleDolbeaultEquiv E M e p N hf' q (f v) =
       bundleDolbeaultSheafEquiv E M N hf p q v) :
     f = (bundleDolbeaultCoordinatesEquiv E M N hf hf' e p q).toLinearMap := by

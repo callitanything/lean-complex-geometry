@@ -228,11 +228,11 @@ example {E : M → Type} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace �
     (deRhamSingular_connectionChernForm cov₂ h₂ hk).symm
 ~~~
 
-For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWeil/LineClass.lean) gives the periods of the curvature form of a metric, and [`exists_firstChern_iff_mem_hodgePiece`](ComplexGeometryHRR/ChernWeil/ChernType.lean) characterizes the first Chern classes of holomorphic line bundles on a compact connected complex manifold as the integral classes of type $(1,1)$. The norms and the real bundle structure on the fibers of a line bundle are scoped instances, so use `open scoped IndexInterop.ChernWeil`.
+For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWeil/LineClass.lean) gives the periods of the curvature form of a metric on a compact connected complex manifold, and [`exists_firstChern_iff_mem_hodgePiece`](ComplexGeometryHRR/ChernWeil/ChernType.lean) characterizes the first Chern classes of holomorphic line bundles on a compact connected complex manifold as the integral classes of type $(1,1)$. The norms and the real bundle structure on the fibers of a line bundle are scoped instances, so use `open scoped IndexInterop.ChernWeil`.
 
 ### From integral classes to the degree of a line bundle
 
-Write the exponential first Chern class as `L.firstChernLift`. For a connected, locally compact, second-countable Hausdorff base, `index_chern_lift` identifies it with `indexChern L` over $\mathbb Z$. On a compact connected complex manifold, `lineChern_eq_firstChernLift` describes its rational image in degree two. The [curvature formula](ComplexGeometryHRR/ChernWeil/ChernType.lean) represents the complex image of $c_1(L)$ by the curvature form divided by $2\pi$. The class is independent of the weight `a`. The integral criterion applies to torsion classes as well, even though their complex images vanish.
+Write the exponential first Chern class as `L.firstChernLift`. For a connected, locally compact, second-countable Hausdorff base, `index_chern_lift` identifies it with `indexChern L` over $\mathbb Z$. On a compact connected complex manifold, `lineChern_eq_firstChernLift` describes its rational image in degree two. The [curvature formula](ComplexGeometryHRR/ChernWeil/ChernType.lean) represents the complex image of $c_1(L)$ by the curvature form divided by $2\pi$. It assumes that the manifold is connected. A weight `a` describes the metric $e^{u_i}\lvert\cdot\rvert$ in the frame of each domain, and `a.form_apply` gives its curvature $-2i\partial\bar\partial u_i$ there. Every line bundle on a compact Hausdorff manifold has a weight, by `SurfaceAnalysis.Curvature.weight_exists`. The class is independent of the weight `a`. The integral criterion applies to torsion classes as well, even though their complex images vanish.
 
 For a [Mathlib line bundle](../FirstSteps.md#from-a-mathlib-line-bundle-to-its-cohomology) `V`, use `LineCocycle.ofBundle E V` in place of `L`. The example below imports `ComplexGeometry.LineBundle.Section.OfBundle` for this conversion. You can also import the full `ComplexGeometry` package alongside `ComplexGeometryHRR`.
 
@@ -253,6 +253,12 @@ example {ι : Type*} {L : LineCocycle E X ι} (a : SurfaceAnalysis.Curvature.Wei
     (2 * Real.pi : ℂ)⁻¹ • deRhamClass E X 2 (ChernWeil.complexCurvatureForm a) =
       integralDeRhamClass E L.firstChernLift :=
   ChernWeil.deRhamClass_complexCurvatureForm a
+
+example {ι : Type*} (L : LineCocycle E X ι) : ∃ a : SurfaceAnalysis.Curvature.Weight L,
+    (2 * Real.pi : ℂ)⁻¹ • deRhamClass E X 2 (ChernWeil.complexCurvatureForm a) =
+      integralDeRhamClass E L.firstChernLift := by
+  obtain ⟨a⟩ := SurfaceAnalysis.Curvature.weight_exists (L := L)
+  exact ⟨a, ChernWeil.deRhamClass_complexCurvatureForm a⟩
 
 section
 open Bundle

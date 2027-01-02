@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Manifold.OneForm.Cohomology.RealDeRhamClass
 public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ProductCochain
 public import TauCeti.Geometry.Manifold.DeRham.Wedge
 public import TauCeti.Geometry.Manifold.SmoothSingular.SingularCohomology
@@ -159,11 +160,16 @@ variable [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold
 /-- **The de Rham homomorphism sends the exterior product of closed forms to the cup product of
 their classes**, in all degrees and without a sign. -/
 theorem deRhamHom_wedge {k l : ℕ} (φ : closedForms I M k) (ψ : closedForms I M l) :
-    deRhamHom I M (k + l) (deRhamCohomology.mk I (k + l)
+    deRhamHom I M (k + l) (realDeRhamClassOfModel I M (k + l)
+        ⟨SmoothForm.wedge φ.val ψ.val, SmoothForm.wedge_mem_closedForms φ.property ψ.property⟩) =
+      (TopCat.of M).singularCup ℝ (λ_ (ModuleCat.of ℝ ℝ)).inv (λ_ (ModuleCat.of ℝ ℝ)).hom
+        k l (k + l) rfl (deRhamHom I M k (realDeRhamClassOfModel I M k φ))
+          (deRhamHom I M l (realDeRhamClassOfModel I M l ψ)) := by
+  change deRhamHom I M (k + l) (deRhamCohomology.mk I (k + l)
         ⟨SmoothForm.wedge φ.val ψ.val, SmoothForm.wedge_mem_closedForms φ.property ψ.property⟩) =
       (TopCat.of M).singularCup ℝ (λ_ (ModuleCat.of ℝ ℝ)).inv (λ_ (ModuleCat.of ℝ ℝ)).hom
         k l (k + l) rfl (deRhamHom I M k (deRhamCohomology.mk I k φ))
-          (deRhamHom I M l (deRhamCohomology.mk I l ψ)) := by
+          (deRhamHom I M l (deRhamCohomology.mk I l ψ))
   let K : SSet.{0} := smoothSingularSubcomplex I M
   let P := ModuleCat.of ℝ ℝ
   have hinj : Function.Injective (homologyMap (cochainComplexMap (R := P) (k := ℝ) (M := P)

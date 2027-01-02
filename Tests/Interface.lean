@@ -95,8 +95,9 @@ structure Report where
   coordinate : Bool := false
   /-- A product splitting `E ≃ F × D` of the model space as an argument. -/
   splitting : Bool := false
-  /-- A constant of a copied library with a name of at most three letters in the statement. -/
-  shortVendorName : Bool := false
+  /-- Constants of the copied libraries with names of at most three letters in the written part of the
+  statement, as defined by `collectWritten`. -/
+  shortVendorNames : Array Name := #[]
   /-- No documentation. -/
   undocumented : Bool := false
   /-- Instance searches that reached their deterministic heartbeat limit. -/
@@ -151,13 +152,49 @@ partial def withFacts {α : Type} (facts : List Expr) (k : MetaM α) : MetaM α 
   | [] => k
   | f :: fs => do withLetDecl `h (← inferType f) f fun _ => withFacts fs k
 
+def isShortVendorName (env : Environment) (k : Name) : Bool :=
+  match k with
+  | .str _ last => vendorRoots.contains (moduleRoot env k) && last.length ≤ 3 && !k.isInternal
+  | _ => false
+
+/-- Collect the short vendored names outside implicit and instance arguments of constants and outside
+the types of instance binders. Lean usually fills in the excluded positions. A name that a user writes only
+in a named implicit argument or in the type of an instance binder is therefore not reported. An
+argument counts as written when the type of the function does not show its binder. Visited terms are
+compared with their binder annotations, which `Expr` equality ignores. -/
+partial def collectWritten (env : Environment) (e : Expr) :
+    StateM (Std.HashSet ExprStructEq × NameSet) Unit := do
+  if (← get).1.contains ⟨e⟩ then return
+  modify fun s ↦ (s.1.insert ⟨e⟩, s.2)
+  match e with
+  | .const k _ => if isShortVendorName env k then modify fun s ↦ (s.1, s.2.insert k)
+  | .forallE _ t b bi | .lam _ t b bi =>
+    unless bi.isInstImplicit do collectWritten env t
+    collectWritten env b
+  | .letE _ t v b _ => collectWritten env t; collectWritten env v; collectWritten env b
+  | .mdata _ b | .proj _ _ b => collectWritten env b
+  | .app .. =>
+    let f := e.getAppFn
+    collectWritten env f
+    let mut type? : Option Expr := match f with
+      | .const k _ => (env.find? k).map (·.type)
+      | _ => none
+    for a in e.getAppArgs do
+      let mut written := true
+      if let some (.forallE _ _ b bi) := type? then
+        written := bi.isExplicit
+        type? := some b
+      else
+        type? := none
+      if written then collectWritten env a
+  | _ => pure ()
+
 def examine (env : Environment) (n : Name) (c : ConstantInfo) : MetaM Report := do
   let mut r : Report := { letBinding := c.isTheorem && (c.type.find? Expr.isLet).isSome }
   if (← findDocString? env n).isNone then r := { r with undocumented := true }
-  for k in c.type.getUsedConstants do
-    if let .str _ last := k then
-      if vendorRoots.contains (moduleRoot env k) && last.length ≤ 3 && !k.isInternal then
-        r := { r with shortVendorName := true }
+  if c.type.getUsedConstants.any (isShortVendorName env) then
+    let (_, _, found) := (collectWritten env c.type).run ({}, {})
+    r := { r with shortVendorNames := found.toArray.qsort (·.toString < ·.toString) }
   let value? := c.value? (allowOpaque := true)
   forallTelescope c.type fun xs b => do
     let mut r := r
@@ -287,7 +324,7 @@ run_cmd liftTermElabM do
           coreDeps := coreDeps.push (toJson k.toString)
       let flags := #[ ("unusedData", r.unusedData), ("unusedArgument", r.unusedArgument),
         ("derivableInstance", r.derivable), ("coordinate", r.coordinate),
-        ("splitting", r.splitting), ("shortVendorName", r.shortVendorName),
+        ("splitting", r.splitting), ("shortVendorName", !r.shortVendorNames.isEmpty),
         ("undocumented", r.undocumented), ("letBinding", r.letBinding) ] |>.filterMap fun (k, v) =>
           if v then some (toJson k) else none
       let obj := Json.mkObj [("name", toJson n.toString), ("module", toJson modName.toString),
@@ -295,6 +332,7 @@ run_cmd liftTermElabM do
           else if c.isDefinition then "definition" else "inductive")),
         ("line", toJson ranges.selectionRange.pos.line), ("endLine", toJson ranges.range.endPos.line),
         ("deps", toJson deps), ("coreDeps", toJson coreDeps), ("flags", toJson flags),
+        ("shortVendorNames", toJson (r.shortVendorNames.map (·.toString))),
         ("binders", toJson r.binders)]
       IO.println s!"iface {obj.compress}"
       for (binder, typ, typeHash) in r.unknownInstances do

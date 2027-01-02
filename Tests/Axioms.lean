@@ -366,6 +366,8 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.moduleSheafIsLocallyFree
 #print axioms ComplexGeometry.LineCocycle.moduleSheafIsFiniteType
 #print axioms ComplexGeometry.canonicalLineEquivOn
+#print axioms ComplexGeometry.canonicalLineEquivOn_apply
+#print axioms ComplexGeometry.canonicalLineEquivOn_symm_apply
 #print axioms ComplexGeometry.canonicalLineModuleIso
 #print axioms ComplexGeometry.canonicalLineModuleIso_hom_app
 #print axioms ComplexGeometry.LineCocycle.bundleCoord
@@ -546,6 +548,7 @@ run_cmd do
 #print axioms ComplexGeometry.jacobianHom
 #print axioms ComplexGeometry.jacobianHom_coeff
 #print axioms ComplexGeometry.jacobianIso
+#print axioms ComplexGeometry.jacobianIso_apply
 #print axioms ComplexGeometry.jacobianPowerIso
 #print axioms ComplexGeometry.jacobianPowerIso_apply
 #print axioms ComplexGeometry.jacobianPowerIso_pullbackSections
@@ -7704,6 +7707,8 @@ run_cmd do
 #print axioms ComplexGeometry.PointBlowup.isPointBlowdown
 #print axioms ComplexGeometry.Contraction.isPointBlowdown
 #print axioms ComplexGeometry.IsPointBlowdown.isModificationOffFinite
+#print axioms ComplexGeometry.IsPointBlowdown.plurigenus_eq
+#print axioms ComplexGeometry.IsPointBlowdown.kodairaDimension_eq
 #print axioms ComplexGeometry.PointBlowup.existsUnique_contractionEquiv
 #print axioms ComplexGeometry.bettiNumber_eq_of_homeomorph
 #print axioms ComplexGeometry.PointBlowup.bettiNumbers
@@ -13878,6 +13883,7 @@ run_cmd do
 #print axioms ComplexGeometry.ANNSComparison.framedBundle
 #print axioms ComplexGeometry.ANNSComparison.framedBundleIso
 #print axioms ComplexGeometry.ANNSComparison.cohomologyViaFrames
+#print axioms ComplexGeometry.presentationDolbeaultCohomology
 #print axioms ComplexGeometry.ANNSComparison.dolbeaultEquiv
 #print axioms ComplexGeometry.ANNSComparison.finiteDimensional_cohomology
 #print axioms ComplexGeometry.ANNSComparison.subsingleton_cohomology
@@ -17308,7 +17314,12 @@ run_cmd do
 #print axioms ComplexGeometry.period_integralDeRhamClass
 #print axioms ComplexGeometry.integralDeRhamClass_add
 #print axioms ComplexGeometry.curveFundamentalClass
+#print axioms ComplexGeometry.realDeRhamClassOfModel
+#print axioms ComplexGeometry.realDeRhamClassOfModel_surjective
+#print axioms ComplexGeometry.realDeRhamClassOfModel_eq_zero_iff
+#print axioms ComplexGeometry.realDeRhamClassOfModel_eq_iff
 #print axioms ComplexGeometry.realDeRhamClass
+#print axioms ComplexGeometry.realDeRhamClass_eq_ofModel
 #print axioms ComplexGeometry.realDeRhamClass_surjective
 #print axioms ComplexGeometry.realDeRhamClass_eq_zero_iff
 #print axioms ComplexGeometry.realDeRhamClass_eq_iff
@@ -17316,6 +17327,7 @@ run_cmd do
 #print axioms ComplexGeometry.deRhamRestriction
 #print axioms ComplexGeometry.kronecker_deRhamRestriction
 #print axioms ComplexGeometry.fundamentalPeriod
+#print axioms ComplexGeometry.fundamentalPeriod_apply
 #print axioms ComplexGeometry.deRhamIntersectionForm
 #print axioms ComplexGeometry.deRhamIntersectionForm_comm
 #print axioms ComplexGeometry.deRhamRestriction_eq_of_chernPeriods

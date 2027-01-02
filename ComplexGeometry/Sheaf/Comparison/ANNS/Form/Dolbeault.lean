@@ -36,7 +36,7 @@ variable [T2Space M] [CompactSpace M]
 /-- Classes of scalar forms of type `(p,q)` are the cohomology in degree `q`
 of the sheaf of holomorphic `p`-forms. -/
 @[expose] def scalarDolbeaultEquiv :
-    Dolbeault.Dol (HolBundle.Line.trivial (coordinateAtlas E M e)).data p q ≃ₗ[ℂ]
+    presentationDolbeaultCohomology (HolBundle.Line.trivial (coordinateAtlas E M e)).data p q ≃ₗ[ℂ]
       moduleCohomology (HolomorphicForm.moduleSheaf E M p) q :=
   formDolbeaultEquiv E M e (scalarFormCoefficients E M e p) q
 

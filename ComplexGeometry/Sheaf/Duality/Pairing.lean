@@ -40,7 +40,7 @@ abbrev closedDolbeaultForms {V : X → Type} [∀ x, AddCommGroup (V x)] [∀ x,
 abbrev dolbeaultClass {V : X → Type} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
     [TopologicalSpace (Bundle.TotalSpace (ANNS.ChapterIII.ComplexTangent.H r) V)]
     {P : HolBundle.Presentation A V r}
-    {p q : ℕ} : closedDolbeaultForms P p q →ₗ[ℂ] Dolbeault.Dol P p q :=
+    {p q : ℕ} : closedDolbeaultForms P p q →ₗ[ℂ] presentationDolbeaultCohomology P p q :=
   ANNS.NonnegativeCohomology.classOf _ (fun _ a ↦ P.dbar_square a) q
 
 end Forms
@@ -99,7 +99,7 @@ from `N`. `dualBundleRecoveredEquiv` compares the associated classes with those 
 the bundle recovered from the dual frames through sheaf cohomology. An isomorphism
 of the two bundles is not constructed. -/
 @[expose] def dualDolbeaultEquiv (l : ℕ) :
-    Dolbeault.Dol (Dual.bundle (framedBundle E M e N hf).data).data n l ≃ₗ[ℂ]
+    presentationDolbeaultCohomology (Dual.bundle (framedBundle E M e N hf).data).data n l ≃ₗ[ℂ]
       moduleCohomology (dualCoefficients E M N) l :=
   formDolbeaultEquiv E M e (dualFormCoefficients E M e N hf) l
 

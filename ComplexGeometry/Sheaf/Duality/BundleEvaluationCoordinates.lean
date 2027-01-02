@@ -34,7 +34,8 @@ variable (G : Fundamental.Metric (pure E M e))
 chosen coordinates and local frames, through canonical-line cohomology. -/
 @[expose] def dualBundleDolbeaultCoordinatesEquiv (l : ℕ) :
     dualBundleDolbeaultCohomology E M N hf (Module.finrank ℂ E) l ≃ₗ[ℂ]
-      Dolbeault.Dol (Dual.bundle (framedBundle E M e N hf').data).data (Module.finrank ℂ E) l :=
+      presentationDolbeaultCohomology (Dual.bundle (framedBundle E M e N hf').data).data
+        (Module.finrank ℂ E) l :=
   (dualDolbeaultEquiv E M (modelCoordinates E) N hf l).trans
     (dualDolbeaultEquiv E M e N hf' l).symm
 
@@ -48,7 +49,8 @@ theorem dualBundleDolbeaultCoordinatesEquiv_apply (l : ℕ)
 /-- The class-preserving coordinate comparison for the dual bundle is unique. -/
 theorem dualBundleDolbeaultCoordinatesEquiv_unique (l : ℕ)
     (f : dualBundleDolbeaultCohomology E M N hf (Module.finrank ℂ E) l →ₗ[ℂ]
-      Dolbeault.Dol (Dual.bundle (framedBundle E M e N hf').data).data (Module.finrank ℂ E) l)
+      presentationDolbeaultCohomology (Dual.bundle (framedBundle E M e N hf').data).data
+        (Module.finrank ℂ E) l)
     (H : ∀ w, dualDolbeaultEquiv E M e N hf' l (f w) =
       dualDolbeaultEquiv E M (modelCoordinates E) N hf l w) :
     f = (dualBundleDolbeaultCoordinatesEquiv E M N hf hf' e l).toLinearMap := by

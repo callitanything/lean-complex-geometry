@@ -1,0 +1,10 @@
+[
+  {
+    "name": "ANNS.ChapterIII.ComplexGeometry.HolBundle.Object.V",
+    "reason": "The fiber family of a bundle object. It appears only in the types of the presentations trivialLine and trivialData, where Lean infers it."
+  },
+  {
+    "name": "TauCeti.SmoothAlmostComplexStructure.del",
+    "reason": "The standard name of the operator ∂, paired with delBar."
+  }
+]

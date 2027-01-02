@@ -27,7 +27,7 @@ variable {r s n : ℕ} (hf : HasLocalFrames N r) (hf' : HasLocalFrames N s)
 /-- Compare degree-zero Dolbeault classes through module cohomology. -/
 @[expose] def bundleDolbeaultZeroCoordinatesEquiv (q : ℕ) :
     bundleDolbeaultCohomology E M N hf 0 q ≃ₗ[ℂ]
-      Dolbeault.Dol (framedBundle E M e N hf').data 0 q :=
+      presentationDolbeaultCohomology (framedBundle E M e N hf').data 0 q :=
   (bundleDolbeaultZeroEquiv E M N hf q).trans (dolbeaultEquiv E M e N hf' q).symm
 
 /-- The comparison preserves the module cohomology class. -/
@@ -40,7 +40,7 @@ theorem bundleDolbeaultZeroCoordinatesEquiv_apply (q : ℕ)
 /-- The class-preserving degree-zero comparison is unique. -/
 theorem bundleDolbeaultZeroCoordinatesEquiv_unique (q : ℕ)
     (f : bundleDolbeaultCohomology E M N hf 0 q →ₗ[ℂ]
-      Dolbeault.Dol (framedBundle E M e N hf').data 0 q)
+      presentationDolbeaultCohomology (framedBundle E M e N hf').data 0 q)
     (h : ∀ v, dolbeaultEquiv E M e N hf' q (f v) = bundleDolbeaultZeroEquiv E M N hf q v) :
     f = (bundleDolbeaultZeroCoordinatesEquiv E M N hf hf' e q).toLinearMap := by
   apply LinearMap.ext

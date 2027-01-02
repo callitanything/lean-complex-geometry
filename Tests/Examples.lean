@@ -10868,6 +10868,14 @@ example (s : (canonicalLine E U).sectionsOn V) (x : HolomorphicOpen.ambientOpen 
     ((HolomorphicOpen.canonicalIso E U).inv.val.app (op V) s :
       (canonicalLine E X).sectionsOn (HolomorphicOpen.ambientOpen U V)).val x =
       s.val ((HolomorphicOpen.upEquiv E U V).symm x) := HolomorphicOpen.canonicalIso_inv_apply E U V s x
+example (s : ((canonicalLine E X).power m).sectionsOn U) (x : U) :
+    (canonicalLineEquivOn E X m U s).val x = s.val x := by simp
+example (s : canonicalPower E U (-1)) (x : U) :
+    ((canonicalLineEquivOn E X (-1) U).symm s).val x = s.val x := by simp
+example {f : X → Y} (hf : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ f)
+    (s : ((canonicalLine E Y).pullback hf.contMDiff).sections) (x : X) :
+    ((jacobianIso hf).sectionsEquiv s).val x = mapJacobian E f x (f x) x * s.val x := by
+  rw [LineCocycle.Iso.sectionsEquiv_apply, jacobianIso_apply]
 example {f : X → Y} (hf : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ f)
     (s : canonicalPower E Y (-1)) :
     ((jacobianPowerIso hf (-1)).sectionsEquiv

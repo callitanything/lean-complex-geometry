@@ -20,7 +20,8 @@ FLAGS = ("coordinate", "derivableInstance", "letBinding", "shortVendorName",
          "splitting", "undocumented", "unusedArgument", "unusedData")
 UNKNOWN = {"name", "instance", "binder", "typeHash", "reason"}
 EXCLUDED = {"foreignOwner", "duplicate", "internalOrPrivate", "otherKind", "reserved", "generatedUnranged"}
-FIELDS = {"name", "module", "kind", "line", "endLine", "deps", "flags", "binders", "coreDeps"}
+FIELDS = {"name", "module", "kind", "line", "endLine", "deps", "flags", "binders", "coreDeps",
+          "shortVendorNames"}
 EXTRA_IMPORTS = ("import ComplexGeometryHRR\nimport ComplexGeometryHRR.LineExamples\n"
                  "import ComplexGeometryHRR.NumericalHRRExamples\n")
 
@@ -118,6 +119,29 @@ def check_unknown(root, records, public, *, hrr):
               file=sys.stderr)
 
 
+def read_exceptions(root):
+    """Read the short vendored names approved for statements, each with its reason."""
+    path = root / "Tests/interface-exceptions.json"
+    rows = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    if (type(rows) is not list or any(type(r) is not dict or r.keys() != {"name", "reason"} or
+            type(r["reason"]) is not str or not r["reason"].strip() for r in rows)):
+        raise ValueError("Expected a name and a reason for each approved short name")
+    return names([r["name"] for r in rows], path, ordered=True)
+
+
+def apply_exceptions(records, allowed):
+    """Drop the finding only when every short name in the statement is approved."""
+    for item in records.values():
+        if item["shortVendorNames"] and set(item["shortVendorNames"]) <= allowed:
+            item["flags"].remove("shortVendorName")
+
+
+def check_exceptions(records, public, allowed):
+    used = {k for name in public for k in records[name]["shortVendorNames"]}
+    if allowed - used:
+        raise ValueError(f"Approved short names not used in a public statement: {sorted(allowed - used)}")
+
+
 def source_modules(root, library):
     files = [root / (library + ".lean"), *(root / library).rglob("*.lean")]
     return {".".join(p.relative_to(root).with_suffix("").parts) for p in files}
@@ -174,6 +198,9 @@ def parse(output, library, expected_modules=None):
             raise ValueError(f"Invalid dependency ownership in {name}")
         if names(item["flags"], name) - set(FLAGS):
             raise ValueError(f"Unknown flag for {name}")
+        short = names(item["shortVendorNames"], name)
+        if bool(short) != ("shortVendorName" in item["flags"]):
+            raise ValueError(f"Inconsistent short vendored names for {name}")
         records[name] = item
     if not records or total != len(records):
         raise ValueError(f"Incomplete {library} inventory: expected {total}, received {len(records)}")
@@ -452,6 +479,7 @@ def collect(root, *, hrr):
         raise SystemExit(f"Failed {library} interface inspection (exit {result.returncode})")
     records = parse(result.stdout, library, source_modules(root, library))
     inspect_sources(root, records)
+    apply_exceptions(records, read_exceptions(root.parent if hrr else root))
     return records
 
 
@@ -474,6 +502,8 @@ def check_interface(root, *, hrr=False, snapshot=False, strict=False):
     records = collect(root, hrr=hrr)
     report = summarize(records, roots, hrr=hrr)
     check_unknown(root, records, report["public"], hrr=hrr)
+    if not hrr:
+        check_exceptions(records, report["public"], read_exceptions(root))
     if snapshot:
         # Updating public findings must never reset the internal ceilings.
         if (root / "Tests/interface.json").exists():
