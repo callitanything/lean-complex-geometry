@@ -15,9 +15,12 @@ import Oka.FiniteGrauert
 
 A module is coherent if it is of finite type and the relations of any
 finite family of sections over an open set are of finite type there.
+
+The base and rings lie in `Type` as in the definition of coherence for module sheaves
+over the structure sheaf.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open CategoryTheory TopologicalSpace Oka
 open scoped Manifold ContDiff
@@ -29,6 +32,8 @@ section Modules
 variable {M : Type} [TopologicalSpace M] {R : TopCat.Sheaf RingCat.{0} (TopCat.of M)}
   {A B : SheafOfModules.{0} R}
 
+/-- A sheaf of modules of finite type for which the relations among every finite tuple
+of sections over any open set form a sheaf of finite type. -/
 abbrev IsCoherent (A : SheafOfModules.{0} R) : Prop := AnalyticSheaf.Coherent R A
 
 theorem IsCoherent.of_iso (h : IsCoherent A) (e : A ≅ B) : IsCoherent B :=

@@ -11,7 +11,7 @@ normal quotient. The condition of the first kind specifies the line
 of degree minus one on the projective line.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Module Set IsManifold
 open scoped Manifold ContDiff Topology
@@ -33,7 +33,7 @@ structure IsEmbeddedRationalCurve (i : RiemannSphere → M) : Prop where
 variable [IsManifold 𝓘(ℂ,E) ∞ M]
 
 /-- The integer describing the normal line of a smooth rational curve. -/
-def HasNormalDegree (i : RiemannSphere → M) (n : ℤ) : Prop :=
+@[expose] def HasNormalDegree (i : RiemannSphere → M) (n : ℤ) : Prop :=
   Nonempty (NormalProjection E i (hyperplane.power n))
 
 /-- An exceptional curve of the first kind, with its parametrization. -/
@@ -46,6 +46,7 @@ This definition also applies to noncompact surfaces. -/
 structure IsMinimalSurface (M : Type*) [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℂ,E) ∞ M] : Prop where
   hausdorff : T2Space M
+  /-- The chart model has complex dimension two, also for a noncompact minimal surface. -/
   dimension : finrank ℂ E = 2
   no_exceptional : ∀ i : RiemannSphere → M, ¬ IsExceptionalCurveOfFirstKind E i
 

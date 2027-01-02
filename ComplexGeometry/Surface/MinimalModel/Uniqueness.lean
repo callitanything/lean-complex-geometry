@@ -9,9 +9,12 @@ public import ComplexGeometry.Surface.MinimalModel.Reduction
 This comparison concerns models equipped with actual sequences of point
 blow-downs. It uses neither a factorization theorem for arbitrary
 modifications nor a resolution of indeterminacies.
+
+The original surface and the targets lie in `Type` as in the comparison of
+blowdown sequences. The chart model may lie in a larger universe.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -32,16 +35,18 @@ theorem existsUnique_factor {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y]
     (hq : IsBlowdownSequence E d q) :
     d ≤ M.steps ∧ ∃! r : Y → M.Space,
       IsBlowdownSequence E (M.steps - d) r ∧ r ∘ q = M.projection := by
-  let := Module.finite_of_finrank_pos (R := ℂ) (M := E) (by rw [M.finrank]; decide)
+  let := Module.finite_of_finrank_eq_succ M.minimal.dimension
   exact M.sequence.existsUnique_factor M.minimal hk hq
 
 theorem comparison : M.steps = N.steps ∧
     ∃! φ : M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ N.Space, ∀ x, φ (M.projection x) = N.projection x := by
-  let := Module.finite_of_finrank_pos (R := ℂ) (M := E) (by rw [M.finrank]; decide)
+  let := Module.finite_of_finrank_eq_succ M.minimal.dimension
   exact M.sequence.comparison N.sequence M.minimal N.minimal hk
 
 theorem steps_eq_steps : M.steps = N.steps := (M.comparison N hk).1
 
+/-- If the original compact connected Hausdorff surface has Kodaira dimension different from minus
+infinity, a unique biholomorphism between the minimal models commutes with the projections. -/
 theorem existsUnique_equiv :
     ∃! φ : M.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ N.Space, ∀ x, φ (M.projection x) = N.projection x :=
   (M.comparison N hk).2

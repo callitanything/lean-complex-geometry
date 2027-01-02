@@ -2,6 +2,40 @@
 
 If you use `import ComplexGeometry`, keep it. This page lists changes that affect users who import individual modules or who use declarations that were removed, renamed or changed.
 
+## Update arguments and coefficient types
+
+Names in this section are relative to `ComplexGeometry` unless they start with `IndexInterop`. The links go to the definitions and comparison results.
+
+| Earlier code | What to use now |
+|---|---|
+| `regularFiberSectionDimension e hp L b hd` | Drop the splitting `e`. [`regularFiberSectionDimension hp L b hd`](ComplexGeometry/Fibration/DirectImage/Frame/RegularFiberDimension.lean) is the finrank of `regularFiberSections hp L b hd`. Use `regularFiberSections_eq` to compute in a chosen atlas. The empty fiber has dimension zero. |
+| `ANNSComparison.existsUnique_scalarHarmonic` | For an ordinary scalar form use [`HermitianMetric.harmonicDolbeaultEquiv`](ComplexGeometry/Manifold/Hermitian/Hodge.lean). For a specified metric on the trivial line use [`HermitianMetric.scalarLineHarmonicEquiv`](ComplexGeometry/Manifold/Hermitian/ScalarHarmonic.lean). Apply the inverse to obtain a representative. |
+| `ANNSComparison.existsUnique_bundleHarmonic` | [`HermitianMetric.bundleHarmonicEquiv`](ComplexGeometry/Manifold/Hermitian/BundleHarmonic.lean) sends a harmonic form to its sheaf cohomology class. Use `HermitianMetric.existsUnique_bundleHarmonicRepresentative` for the existence and uniqueness statement. |
+| An integral cochain class passed to `integralDeRhamClass` or `lefschetz_one_one` | Both take [`Singular.IntegralCohomology M k`](ComplexGeometry/Topology/Cohomology/Integral/IntegralCohomology.lean), with `k = 2` for [Lefschetz](ComplexGeometry/LineBundle/Chern/OneOneClass.lean). Apply `(Singular.integralCohomologyEquiv M k).symm` to the old quotient class. The conclusion identifies `L.firstChernLift` with the given integral class, including its torsion information. |
+| `deRhamIntersectionForm_mk` | [`deRhamIntersectionForm_realDeRhamClass`](ComplexGeometry/Surface/Orientation/ProductPeriod.lean) uses the [real class map](ComplexGeometry/Manifold/OneForm/Cohomology/RealDeRhamClass.lean) on closed real forms. |
+| Coordinate arguments to `IndexInterop.evenIntegral`, `IndexInterop.tangentChern` and `IndexInterop.sheafChern` | With `import ComplexGeometryHRR`, omit the coordinates. To compare with an explicit choice, use [`evenIntegral_eq_inCoordinates`](hrr/ComplexGeometryHRR/IntegralComparison.lean), [`tangentChern_eq_inCoordinates`](hrr/ComplexGeometryHRR/TopChernNumber.lean) or [`sheafChern_eq_inCoordinates`](hrr/ComplexGeometryHRR/SheafChernCoordinates.lean) in `IndexInterop`. |
+
+To compare harmonic representatives with a different choice of coordinates or metrics, use
+[`HermitianMetric.scalarHarmonicCoordinatesEquiv`](ComplexGeometry/Manifold/Hermitian/ScalarHarmonicCoordinates.lean)
+or [`HermitianMetric.bundleHarmonicCoordinatesEquiv`](ComplexGeometry/Manifold/Hermitian/BundleHarmonicCoordinates.lean).
+Their `_apply` theorems identify the cohomology classes. Changing the metric can change the representative.
+
+The dimension proofs in [Noether's identity on a minimal model](ComplexGeometry/Surface/MinimalModel/NoetherTransfer.lean)
+now come from `M.minimal.dimension`. Existing uses of `M.finrank` still work.
+The [Lefschetz operator](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean)
+now accepts a σ-compact Hausdorff manifold with a finite-dimensional model.
+The hard Lefschetz theorem still assumes a compact Kähler manifold.
+
+## Replace intermediate proof steps
+
+Four lemmas are now private. These are the related public statements.
+
+| Private lemma in `ComplexGeometry` | Public statement |
+|---|---|
+| `FrechetOperator.rest_le_range` | Use `(FrechetOperator.range_eq_rest C h hf).ge` under the same regularity and finiteness assumptions. [`range_le_rest`](ComplexGeometry/Analysis/FrechetHodge/EvenOdd.lean) gives the other inclusion without those assumptions. |
+| `DolIndex.index_paired` and `DolIndex.paired_sum` | [`DolIndex.index_eq_sum`](ComplexGeometry/Analysis/FrechetHodge/Dolbeault.lean) gives the alternating sum directly. The intermediate grouping by pairs has no public replacement. |
+| `SerreDuality.dualDolbeaultEquiv_eq` | Use [`SerreDuality.dualDolbeaultEquiv` and `SerreDuality.serreDualityEquiv_dolbeault`](ComplexGeometry/Sheaf/Duality/Pairing.lean) for the comparison map and the value of duality. The factorization through the vendored comparison has no public replacement. |
+
 ## Import local frames and duality separately
 
 `import ComplexGeometry` still exports the declarations below. For a smaller set of dependencies, choose the module for the statement you use.

@@ -52,8 +52,8 @@ omit [FiniteDimensional ℂ E] in
 Hausdorff complex surface. The model and surface are in `Type` as in the surface Betti comparison. -/
 theorem eulerChar_eq :
     topologicalEulerChar X = topologicalEulerChar M.Space + M.steps := by
-  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ M.finrank
-  rw [surface_eulerChar M.finrank,surface_eulerChar M.finrank,
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ M.minimal.dimension
+  rw [surface_eulerChar M.minimal.dimension, surface_eulerChar M.minimal.dimension,
     M.firstBettiNumber_eq,M.steps_eq,Nat.cast_add,add_assoc]
 
 omit [FiniteDimensional ℂ E] in
@@ -61,9 +61,9 @@ omit [FiniteDimensional ℂ E] in
  topological Euler characteristic is unchanged by a contraction sequence. The model and surface
  are in `Type` as in the canonical-square comparison. -/
 theorem canonicalSquare_add_eulerChar :
-    canonicalSquare X M.finrank + topologicalEulerChar X =
-      canonicalSquare M.Space M.finrank + topologicalEulerChar M.Space := by
-  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ M.finrank
+    canonicalSquare X M.minimal.dimension + topologicalEulerChar X =
+      canonicalSquare M.Space M.minimal.dimension + topologicalEulerChar M.Space := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ M.minimal.dimension
   rw [M.eulerChar_eq,M.canonicalSquare_eq]
   omega
 

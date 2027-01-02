@@ -15953,6 +15953,19 @@ example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 end HermitianMetricTests
 
+section LefschetzProductTests
+
+open scoped TauCeti.ComplexManifold
+
+-- Multiplication by a class needs neither a Kähler metric nor compactness.
+example {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
+    [SigmaCompactSpace M] [T2Space M] {k : ℕ} (c : ComplexDeRham E M 2) (a : ComplexDeRham E M k) :
+    classLefschetz c k a = Singular.complexDeRhamProduct E M k 2 a c :=
+  classLefschetz_apply c a
+
+end LefschetzProductTests
+
 section HodgeTests
 
 open Module

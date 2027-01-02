@@ -67,6 +67,10 @@ theorem HasEllipticBundle.isComplexTorus_iff (h : HasEllipticBundle E Y)
     exact ⟨(x.1, x.2 - b x.1), by simp [EllipticCoordinates.shifted]⟩
   exact isComplexTorus_of_product_periods j B F hs (t.exists_fiberOrigin_shifted j hc) he
 
+/-- For a holomorphic elliptic bundle over an elliptic curve with Hausdorff total surface,
+first Betti numbers 2, 3 and 4 give a bielliptic surface, a primary Kodaira surface and a complex
+torus, respectively. The conclusion `IsComplexTorus E Y` uses a finite-dimensional chart model.
+Given `hE`, one can supply that instance with `Module.finite_of_finrank_eq_succ hE`. -/
 theorem HasEllipticBundle.classification (h : HasEllipticBundle E Y)
     (hE : finrank ℂ E = 2) :
     IsBiellipticSurface E Y ∨ IsPrimaryKodairaSurface E Y ∨ IsComplexTorus E Y := by

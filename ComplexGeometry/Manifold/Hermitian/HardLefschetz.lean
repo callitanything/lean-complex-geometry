@@ -13,9 +13,14 @@ public import ComplexGeometry.Algebra.LinearMap.LefschetzOperator
 Let `X` be a compact Kähler manifold of dimension `n` with Kähler class `κ` in `H^2(X, ℂ)`. For
 `k ≤ n` the product with `κ ^ (n - k)` is an isomorphism from `H^k(X, ℂ)` to `H^{2n-k}(X, ℂ)`, and
 `H^k(X, ℂ)` is the direct sum of the images of the primitive classes under powers of `κ`.
+
+Multiplication by an arbitrary degree-two class only uses the assumptions of
+`complexDeRhamProduct`, including Hausdorffness and σ-compactness. That product
+uses a manifold and model in `Type` for the comparison with singular cohomology.
+The hard Lefschetz theorem below uses compactness and a Kähler metric.
 -/
 
-@[expose] public section
+public section
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -25,15 +30,26 @@ open FormComparison ComplexGeometry.Singular Module
 open scoped Manifold ContDiff TauCeti.ComplexManifold
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [CompactSpace M] [T2Space M]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
-/-- The product with a class of degree two. -/
-def classLefschetz (c : ComplexDeRham E M 2) (k : ℕ) :
+section Product
+
+variable [SigmaCompactSpace M] [T2Space M]
+
+/-- On a σ-compact Hausdorff complex manifold with finite-dimensional chart model, multiply
+a complex de Rham class on the right by the degree-two class `c`. -/
+@[expose] def classLefschetz (c : ComplexDeRham E M 2) (k : ℕ) :
     ComplexDeRham E M k →ₗ[ℂ] ComplexDeRham E M (k + 2) :=
   (complexDeRhamProduct E M k 2).flip c
 
+/-- The value of the Lefschetz operator on a σ-compact Hausdorff complex manifold
+is the product with `c` on the right. -/
 theorem classLefschetz_apply (c : ComplexDeRham E M 2) {k : ℕ} (a : ComplexDeRham E M k) :
     classLefschetz c k a = complexDeRhamProduct E M k 2 a c := rfl
+
+end Product
+
+variable [CompactSpace M] [T2Space M]
 
 namespace HermitianMetric
 
@@ -47,12 +63,12 @@ omit [CompactSpace M] [T2Space M] in
 instance (k : ℕ) : AddCommGroup (g.harmonic k) := Submodule.addCommGroup (g.harmonic k)
 
 /-- The Kähler class, the class of the fundamental form of a Kähler metric. -/
-def IsKahler.kahlerClass : ComplexDeRham E M 2 := deRhamClass E M 2 hg.closedForm
+@[expose] def IsKahler.kahlerClass : ComplexDeRham E M 2 := deRhamClass E M 2 hg.closedForm
 
 omit [CompactSpace M] [T2Space M] in
 variable (g) in
 /-- The class of a harmonic form. -/
-def harmonicClass (k : ℕ) : g.harmonic k →ₗ[ℂ] ComplexDeRham E M k where
+@[expose] def harmonicClass (k : ℕ) : g.harmonic k →ₗ[ℂ] ComplexDeRham E M k where
   toFun η := deRhamClass E M k ⟨η.val, g.harmonic_le_closed η.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -84,7 +100,7 @@ theorem harmonicClass_bijective (k : ℕ) : Function.Bijective (g.harmonicClass 
     exact ⟨⟨η, hη⟩, h₁.symm⟩
 
 /-- Harmonic forms and de Rham classes on a compact Kähler manifold. -/
-def harmonicEquiv (k : ℕ) : g.harmonic k ≃ₗ[ℂ] ComplexDeRham E M k :=
+@[expose] def harmonicEquiv (k : ℕ) : g.harmonic k ≃ₗ[ℂ] ComplexDeRham E M k :=
   LinearEquiv.ofBijective _ (harmonicClass_bijective hg k)
 
 /-- The operator `L` on harmonic forms is the product with the Kähler class. -/
@@ -96,13 +112,13 @@ theorem harmonicEquiv_lefschetz {k : ℕ} (η : g.harmonic k) :
   exact congrArg (deRhamClass E M (k + 2)) (Subtype.ext (g.lefschetz_eq_wedge η.val))
 
 /-- The adjoint `Λ` on harmonic forms. -/
-def harmonicAdjoint (k : ℕ) : g.harmonic (k + 2) →ₗ[ℂ] g.harmonic k where
+@[expose] def harmonicAdjoint (k : ℕ) : g.harmonic (k + 2) →ₗ[ℂ] g.harmonic k where
   toFun η := ⟨g.lefschetzAdjoint η.val, lefschetzAdjoint_mem_harmonic hg η.property⟩
   map_add' η η' := Subtype.ext (LinearMap.map_add _ η.val η'.val)
   map_smul' c η := Subtype.ext (LinearMap.map_smul _ c η.val)
 
 /-- The adjoint `Λ` on cohomology, through harmonic representatives. -/
-def classAdjoint (k : ℕ) : ComplexDeRham E M (k + 2) →ₗ[ℂ] ComplexDeRham E M k :=
+@[expose] def classAdjoint (k : ℕ) : ComplexDeRham E M (k + 2) →ₗ[ℂ] ComplexDeRham E M k :=
   (harmonicEquiv hg k).toLinearMap ∘ₗ
     harmonicAdjoint hg k ∘ₗ
       (harmonicEquiv hg (k + 2)).symm.toLinearMap

@@ -12,6 +12,9 @@ public import Oka.GlobalConstants
 The scalar used by the analytic atlas is selected by existence.
 Evaluation identifies it with the constant holomorphic function. Thus
 the identity on the abelian group is complex linear for the two actions.
+
+The base lies in `Type` as in `moduleCohomology`. The complex chart model may lie
+in a larger universe.
 -/
 
 public section
@@ -38,6 +41,8 @@ theorem additiveSheafMap_scalarEnd_eq (a : Grauert.Atlas (holomorphicFunctions E
 
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M] [T2Space M] [CompactSpace M]
 
+/-- Cartan–Serre finiteness in every degree for a coherent sheaf on a compact Hausdorff
+complex manifold with finite-dimensional chart model. -/
 theorem IsCoherent.finiteDimensional_cohomology (hA : IsCoherent A) (q : ℕ) :
     FiniteDimensional ℂ (moduleCohomology A q) := by
   let := ChartedSpace.secondCountable_of_sigmaCompact E M
@@ -54,6 +59,8 @@ theorem IsCoherent.finiteDimensional_cohomology (hA : IsCoherent A) (q : ℕ) :
         rw [additiveSheafMap_scalarEnd_eq a] }
   exact FiniteDimensional.of_surjective e (fun x ↦ ⟨x,rfl⟩)
 
+/-- On a compact Hausdorff complex manifold with finite-dimensional chart model, the
+cohomology of the sheaf of holomorphic sections of `L` is finite-dimensional in every degree. -/
 theorem LineCocycle.finiteDimensional_cohomology {ι : Type*} (L : LineCocycle E M ι) (q : ℕ) :
     FiniteDimensional ℂ (L.cohomology q) :=
   L.isCoherent.finiteDimensional_cohomology q

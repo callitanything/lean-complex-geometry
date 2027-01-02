@@ -10,14 +10,14 @@ At a finite point the chart is the ordinary complex coordinate. Use
 the reciprocal coordinate at infinity.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace
 open scoped Topology
 
 namespace ComplexGeometry.RiemannSphere
 
-def affine : OpenPartialHomeomorph RiemannSphere ℂ where
+@[expose] def affine : OpenPartialHomeomorph RiemannSphere ℂ where
   toFun p := p.elim 0 id
   invFun := OnePoint.some
   source := {infinity}ᶜ
@@ -49,7 +49,7 @@ def affine : OpenPartialHomeomorph RiemannSphere ℂ where
         exact continuousAt_id
   continuousOn_invFun := OnePoint.continuous_coe.continuousOn
 
-def atInfinity : OpenPartialHomeomorph RiemannSphere ℂ :=
+@[expose] def atInfinity : OpenPartialHomeomorph RiemannSphere ℂ :=
   inversion.toOpenPartialHomeomorph.trans affine
 
 @[simp] theorem affine_coe (z : ℂ) : affine ↑z = z := by
@@ -93,7 +93,9 @@ theorem atInfinity_symm (z : ℂ) : atInfinity.symm z = reciprocal ↑z := by
   rw [OpenPartialHomeomorph.trans_target]
   simp [affine]
 
-@[instance_reducible] def sphereCharts : ChartedSpace ℂ RiemannSphere where
+/-- The two charts of the Riemann sphere. The preferred chart is `affine` at finite points
+and `atInfinity` at infinity. Use `open scoped RiemannSphere` to activate the instance. -/
+@[expose, instance_reducible] def sphereCharts : ChartedSpace ℂ RiemannSphere where
   atlas := {affine, atInfinity}
   chartAt p := p.elim atInfinity (fun _ ↦ affine)
   mem_chart_source := by

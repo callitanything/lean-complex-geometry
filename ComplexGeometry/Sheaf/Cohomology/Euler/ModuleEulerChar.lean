@@ -9,9 +9,12 @@ public import Mathlib.Algebra.BigOperators.Finprod
 
 Only when the dimensions are finite and eventually zero do we interpret
 the finite-support sum as an Euler characteristic.
+
+The base lies in `Type` as in `moduleCohomology`. The identity for a finite sum uses
+only vanishing starting at the cutoff and does not require a coherent sheaf.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -25,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {A B : SheafOfModules.{0} (holomorphicStructureSheaf E M)}
 
 /-- The alternating sum of the complex dimensions of cohomology. -/
-def moduleEulerChar (A : SheafOfModules.{0} (holomorphicStructureSheaf E M)) : ℤ :=
+@[expose] def moduleEulerChar (A : SheafOfModules.{0} (holomorphicStructureSheaf E M)) : ℤ :=
   ∑ᶠ q : ℕ, (-1 : ℤ) ^ q * finrank ℂ (moduleCohomology A q)
 
 theorem moduleEulerChar_eq_of_iso (e : A ≅ B) : moduleEulerChar A = moduleEulerChar B := by
@@ -34,6 +37,8 @@ theorem moduleEulerChar_eq_of_iso (e : A ≅ B) : moduleEulerChar A = moduleEule
   funext q
   rw [(moduleCohomologyEquiv q e).finrank_eq]
 
+/-- If cohomology vanishes in degrees `q ≥ n`, sum the terms of the Euler characteristic
+in degrees `0` through `n - 1`. The sum is empty when `n = 0`. -/
 theorem moduleEulerChar_eq_sum {n : ℕ}
     (h : ∀ q, n ≤ q → Subsingleton (moduleCohomology A q)) :
     moduleEulerChar A =

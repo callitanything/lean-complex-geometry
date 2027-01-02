@@ -12,7 +12,7 @@ parametrized edges and singular triangles. In these coordinates the two
 differentials are the endpoint difference and the alternating face sum.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open CategoryTheory Simplicial Function unitInterval
 
@@ -22,10 +22,12 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
+/-- The singular chain complex of `X` with integer coefficients, formed from its singular
+simplicial set. -/
 abbrev chains (X : Type u) [TopologicalSpace X] :=
   (singularSet X).chainComplex integerCoefficients.{u}
 
-def relabel {A B : Type u} (e : A ≃ B) :
+@[expose] def relabel {A B : Type u} (e : A ≃ B) :
     FreeAddCommGroup A ≃+ FreeAddCommGroup B where
   toFun := FreeAddCommGroup.map e
   invFun := FreeAddCommGroup.map e.symm
@@ -38,7 +40,7 @@ def relabel {A B : Type u} (e : A ≃ B) :
   map_add' := map_add _
 
 /-- Read the chain complex at degree `n` in terms of the indicated labels. -/
-def coordinates {n : ℕ} {A : Type u} (e : (singularSet X) _⦋n⦌ ≃ A) :
+@[expose] def coordinates {n : ℕ} {A : Type u} (e : (singularSet X) _⦋n⦌ ≃ A) :
     (chains X).X n ≃+ FreeAddCommGroup A :=
   (exists_chain_equiv.{u, 0} (singularSet X) n).choose.symm.trans (relabel e)
 

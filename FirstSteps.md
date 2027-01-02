@@ -383,7 +383,7 @@ In these examples compactness and the Hausdorff property give Lean the paracompa
 
 ## Hard Lefschetz
 
-For hard Lefschetz the map depends on the class `hg.kahlerClass`. Each application of `classLefschetz` raises the degree by two. With $n=\dim_{\mathbb C} E$ and $k\le n$, Lean writes the target degree as `k + 2 * (n - k)`. To express it as `2 * n - k`, use the arithmetic identity below.
+On a σ-compact Hausdorff complex manifold with a finite-dimensional model, `classLefschetz c` multiplies on the right by any degree-two class `c`. Hard Lefschetz uses a compact Kähler manifold and the particular class `hg.kahlerClass`. With $n=\dim_{\mathbb C} E$ and $k\le n$, Lean writes the target degree as `k + 2 * (n - k)`. To express it as `2 * n - k`, use the arithmetic identity below.
 
 ```lean
 example {g : HermitianMetric E X} (hg : g.IsKahler) {k : ℕ}
@@ -814,7 +814,7 @@ example [ConnectedSpace X] (M : MinimalModel E X) (h : kodairaDimension E X = 0)
 
 ## Count point contractions
 
-For a minimal model `M` of a compact connected Hausdorff complex surface `X`, each point contraction lowers the topological Euler characteristic by one. The [difference of the Euler numbers](MainTheorems.md#euler-numbers-of-compact-complex-surfaces) counts the contractions. Both numbers use the same definition in terms of Betti numbers. If you have [Noether's identity](hrr/README.md#noethers-formula-on-a-surface) for the original surface, the second example transfers it to the minimal model.
+For a minimal model `M` of a compact connected Hausdorff complex surface `X`, each point contraction lowers the topological Euler characteristic by one. The [difference of the Euler numbers](MainTheorems.md#euler-numbers-of-compact-complex-surfaces) counts the contractions. Both numbers use the same definition in terms of Betti numbers. If you have [Noether's identity](hrr/README.md#noethers-formula-on-a-surface) for the original surface, the second example transfers it to the minimal model. The proof `M.minimal.dimension` supplies the common complex dimension of the two surfaces.
 
 ```lean
 example [ConnectedSpace X] (M : MinimalModel E X) :
@@ -823,8 +823,8 @@ example [ConnectedSpace X] (M : MinimalModel E X) :
   omega
 
 example [ConnectedSpace X] (M : MinimalModel E X)
-    (h : canonicalSquare X M.finrank + topologicalEulerChar X = 12 * structureEulerChar E X) :
-    canonicalSquare M.Space M.finrank + topologicalEulerChar M.Space =
+    (h : canonicalSquare X M.minimal.dimension + topologicalEulerChar X = 12 * structureEulerChar E X) :
+    canonicalSquare M.Space M.minimal.dimension + topologicalEulerChar M.Space =
       12 * structureEulerChar E M.Space :=
   M.noether_eq_iff.mp h
 ```

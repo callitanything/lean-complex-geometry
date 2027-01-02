@@ -6,9 +6,11 @@ public import ComplexGeometry.Divisor.Structure.DivisorEuler
 
 /-!
 # Euler characteristics on compact curves
+
+The curve lies in `Type` as in the definitions of sheaf cohomology and `curveGenus`.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -44,6 +46,8 @@ theorem moduleEulerChar_divisorModule_curve {s : L.sections} (hs : s ≠ 0) :
 
 end LineCocycle
 
+/-- On a compact connected Hausdorff complex curve, the Euler characteristic of the
+structure sheaf is one minus the genus. -/
 theorem structureEulerChar_curve (B : Type) [TopologicalSpace B] [ChartedSpace ℂ B]
     [IsManifold 𝓘(ℂ) ∞ B] [CompactSpace B] [T2Space B] [ConnectedSpace B] :
     structureEulerChar ℂ B = 1 - (curveGenus B : ℤ) :=

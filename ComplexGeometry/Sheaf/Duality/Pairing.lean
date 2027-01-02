@@ -76,8 +76,9 @@ variable (N : SheafOfModules.{0} (holomorphicStructureSheaf E M)) {r : ℕ} (hf 
 
 /-- The pairing of complementary degrees, with the class of `N` on the left. The
 factor `(-1)^q` exchanges the two forms in the integral that defines
-`serreDualityEquiv`. The pairing is defined with the coordinates `e`. Its
-dependence on them is not proved here. -/
+`serreDualityEquiv`. For fixed classes, the value in coordinates `e` is the value in
+`e'` times the determinant of `e ∘ e'.symm`. See `serrePairing_change` in
+`ComplexGeometry.Sheaf.Duality.PairingCoordinates`. -/
 @[expose] def serrePairing {q l : ℕ} (h : q + l = n) : moduleCohomology N q →ₗ[ℂ]
     moduleCohomology (dualCoefficients E M N) l →ₗ[ℂ] ℂ :=
   (-1 : ℂ) ^ q • (serreDualityEquiv E M e N hf h).toLinearMap
@@ -104,7 +105,7 @@ of the two bundles is not constructed. -/
 
 /-- The comparison of forms in the dual bundle, through the comparison used by
 the vendored duality. -/
-theorem dualDolbeaultEquiv_eq (l : ℕ) : dualDolbeaultEquiv E M e N hf l =
+private theorem dualDolbeaultEquiv_eq (l : ℕ) : dualDolbeaultEquiv E M e N hf l =
     (Serre.twisted (ANNSComparison.pure E M e) (framedBundleIso E M e N hf) l).trans
       (groupDualBundle E M e N l) :=
   LinearEquiv.ext fun w ↦ (throughIso_serreComparison E M e
