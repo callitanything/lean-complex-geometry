@@ -16,7 +16,7 @@ This Lean 4 library formalizes the classification of compact complex surfaces an
 - **[Serre duality](MainTheorems.md#serre-duality-on-compact-complex-manifolds).** For a locally free sheaf $\mathcal F$ of fixed finite rank on a compact Hausdorff complex manifold $X$ of dimension $n$, integration gives a perfect pairing of $H^q(X,\mathcal F)$ with $H^{n-q}(X,\Omega_X^n\otimes\mathcal F^\vee)$ for $0\le q\le n$. This requires no Kähler hypothesis.
 - **[Remmert’s proper mapping theorem and Grauert’s direct image theorem](MainTheorems.md#analytic-sets-and-coherent-sheaves-on-complex-manifolds).** For proper holomorphic maps between complex manifolds, analytic sets have analytic images and coherent sheaves have coherent higher direct images.
 
-Use `import ComplexGeometry` for the core results. Hirzebruch–Riemann–Roch and Noether’s formula use `import ComplexGeometryHRR` from the [optional package](hrr/README.md), which includes the Atiyah–Singer index theorem.
+Use `import ComplexGeometry` for the core results. These include [Riemann–Roch for line bundles on curves](FirstSteps.md#the-riemann-sphere-and-its-square). Hirzebruch–Riemann–Roch and Noether’s formula use `import ComplexGeometryHRR` from the [optional package](hrr/README.md), which includes the Atiyah–Singer index theorem.
 
 ## What is missing?
 

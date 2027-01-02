@@ -432,7 +432,7 @@ open scoped RiemannSphere in
 /-- On the Riemann sphere the curvature form of every metric on the hyperplane line has integral
 `2π`. -/
 example (a : SurfaceAnalysis.Curvature.Weight RiemannSphere.hyperplane) :
-    deRhamPeriodEquiv ℂ RiemannSphere 2 (TauCeti.deRhamCohomology.mk 𝓘(ℝ, ℂ) 2 ⟨a.form, a.closed⟩)
+    deRhamPeriodEquiv ℂ RiemannSphere 2 (realDeRhamClass ℂ RiemannSphere 2 ⟨a.form, a.closed⟩)
       (curveFundamentalClass RiemannSphere) = 2 * Real.pi := by
   obtain ⟨z, hz⟩ := HomologicalComplex.moduleCat_homologyπ_surjective
     (Singular.chains RiemannSphere) 2 (curveFundamentalClass RiemannSphere)

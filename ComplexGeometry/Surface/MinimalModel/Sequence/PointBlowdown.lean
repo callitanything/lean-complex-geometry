@@ -63,6 +63,30 @@ theorem IsPointBlowdown.isModificationOffFinite {p : X → Y} (hp : IsPointBlowd
   rw [← show blowdown e a ∘ φ = p from funext hφ]
   exact (PointBlowup.isModificationOffFinite e a).comp (.of_equiv φ)
 
+section Invariants
+
+variable [IsManifold 𝓘(ℂ,E) ∞ X] {p : X → Y}
+
+/-- A point blowdown onto a Hausdorff complex surface preserves every plurigenus. Compactness is not
+needed. -/
+theorem IsPointBlowdown.plurigenus_eq (hp : IsPointBlowdown E p) (n : ℕ) :
+    plurigenus E X n = plurigenus E Y n := by
+  have h := hp.isModificationOffFinite
+  obtain ⟨e, _⟩ := hp
+  let := e.symm.toLinearEquiv.finiteDimensional
+  exact h.plurigenus_eq (finrank_eq_two e).ge n
+
+/-- A point blowdown onto a Hausdorff complex surface preserves the Kodaira dimension. Compactness is not
+needed. -/
+theorem IsPointBlowdown.kodairaDimension_eq (hp : IsPointBlowdown E p) :
+    kodairaDimension E X = kodairaDimension E Y := by
+  have h := hp.isModificationOffFinite
+  obtain ⟨e, _⟩ := hp
+  let := e.symm.toLinearEquiv.finiteDimensional
+  exact h.kodairaDimension_eq (finrank_eq_two e).ge
+
+end Invariants
+
 theorem PointBlowup.existsUnique_contractionEquiv (e : E ≃L[ℂ] ℂ × ℂ) (a : Y)
     {e' : E ≃L[ℂ] ℂ × ℂ} (D : Contraction e' (exceptional e a)) :
     ∃! φ : D.Space ≃ₘ⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ Y, ∀ p, φ (D.project p) = blowdown e a p := by

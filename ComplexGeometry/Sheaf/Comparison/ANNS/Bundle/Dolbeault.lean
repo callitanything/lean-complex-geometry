@@ -2,6 +2,7 @@ module
 
 import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 
+public import ComplexGeometry.Sheaf.Dolbeault.Presentation
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 public import ComplexGeometry.Sheaf.Duality.Groups.Basic
 public import ComplexGeometry.Sheaf.Duality.Groups.Excess
@@ -27,7 +28,7 @@ variable {r : ℕ} (hf : HolomorphicModule.HasLocalFrames N r)
 
 /-- Compare Dolbeault classes of the recovered bundle with module cohomology. -/
 @[expose] def dolbeaultEquiv (q : ℕ) :
-    HolBundle.Presentation.Dolbeault.Dol (framedBundle E M e N hf).data 0 q ≃ₗ[ℂ] moduleCohomology N q :=
+    presentationDolbeaultCohomology (framedBundle E M e N hf).data 0 q ≃ₗ[ℂ] moduleCohomology N q :=
   (Serre.ordinary (pure E M e) (framedBundleIso E M e N hf) q).trans
     (SerreDuality.groupComparison E M e N q)
 

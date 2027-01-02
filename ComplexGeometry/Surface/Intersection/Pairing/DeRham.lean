@@ -43,11 +43,16 @@ theorem kronecker_deRhamRestriction {k : ℕ} (a : deRhamCohomology 𝓘(ℝ, E)
 
 variable (hE : finrank ℂ E = 2)
 
-/-- Evaluation of a de Rham class of degree four on the fundamental class. -/
+/-- Evaluation of a real de Rham class of degree four on `surfaceFundamentalClass X hE`. It is the
+period of the class on this homology class, by `fundamentalPeriod_apply`. -/
 @[expose] def fundamentalPeriod : deRhamCohomology 𝓘(ℝ, E) X 4 →ₗ[ℝ] ℝ where
   toFun a := deRhamPeriodEquiv E X 4 a (surfaceFundamentalClass X hE)
   map_add' a b := by rw [map_add]; rfl
   map_smul' c a := by rw [map_smul]; rfl
+
+/-- The value of `fundamentalPeriod` is the period on the fundamental class. -/
+theorem fundamentalPeriod_apply (a : deRhamCohomology 𝓘(ℝ, E) X 4) :
+    fundamentalPeriod hE a = deRhamPeriodEquiv E X 4 a (surfaceFundamentalClass X hE) := rfl
 
 variable (X) in
 /-- The intersection form on de Rham classes of degree two. By

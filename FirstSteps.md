@@ -1,6 +1,6 @@
 # First steps with complex manifolds
 
-After [building the library](README.md#getting-started), try [the Riemann sphere and its square](#the-riemann-sphere-and-its-square). Copy the [setup block](#set-up-the-manifold) and the two blocks from that section into `MyExample.lean`. Check the file with `lake env lean MyExample.lean`. You can also copy every Lean block on this page into one file in order. The examples use the core package. The [optional package](hrr/README.md#use-the-theorem) also provides `ComplexGeometryHRR` for Riemann–Roch and Noether’s formula.
+After [building the library](README.md#getting-started), try [the Riemann sphere and its square](#the-riemann-sphere-and-its-square). Copy the [setup block](#set-up-the-manifold) and the two blocks from that section into `MyExample.lean`. Check the file with `lake env lean MyExample.lean`. You can also copy every Lean block on this page into one file in order. The examples use the core package. The core package includes [Riemann–Roch for line bundles on curves](#the-riemann-sphere-and-its-square), `LineCocycle.riemannRoch`. Hirzebruch–Riemann–Roch in every dimension and Noether’s formula on surfaces need `ComplexGeometryHRR` from the [optional package](hrr/README.md#use-the-theorem).
 
 ## Find a worked example
 
@@ -11,7 +11,7 @@ Start with the [manifold variables and imports](#set-up-the-manifold). The examp
 | Use a Mathlib holomorphic line bundle | [Turn it into a line cocycle](#from-a-mathlib-line-bundle-to-its-cohomology) |
 | Form $H^q(X,L)$ and prove it is finite-dimensional | [Sections and cohomology](#from-a-mathlib-line-bundle-to-its-cohomology) |
 | Apply Serre duality to $L$ | [Duality and sections in degree zero](#recover-a-class-for-a-line-bundle) |
-| Pass from $c_1(L)$ to de Rham cohomology | [Integral first Chern classes](#compute-an-integral-first-chern-class) and [a curvature representative](hrr/README.md#from-integral-classes-to-the-degree-of-a-line-bundle) |
+| Pass from $c_1(L)$ to de Rham cohomology | [Integral first Chern classes](#compute-an-integral-first-chern-class) and, on a connected manifold, [a curvature representative](hrr/README.md#from-integral-classes-to-the-degree-of-a-line-bundle) in the optional package |
 | Find Hodge numbers on a compact Kähler manifold | [Hodge decomposition and symmetry](#hodge-pieces-and-the-kähler-class) |
 | Apply hard Lefschetz | [Cup powers of the Kähler class](#hard-lefschetz) |
 | Compute a Riemann–Roch index from degree and genus | [A double point on the sphere](#the-riemann-sphere-and-its-square) |
@@ -291,6 +291,8 @@ example (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
     firstBettiNumber X = ((2 * hodgeNumber E X 0 1 : ℕ) : ENat) := by
   rw [hodgeNumber_zero_left, firstBettiNumber_eq_twice_irregularity hK]
 ```
+
+The proof `hK` already determines the model and the manifold, so these theorems need no named arguments. For example, `hodgeNumber_symm hK 2 0` is $h^{2,0}=h^{0,2}$.
 
 The last two examples sum the Hodge numbers in a fixed degree and specialize the result to $b_1=2h^{0,1}$. Betti numbers take values in `ENat`, so the formulas cast the sum of natural numbers after computing it.
 
@@ -910,16 +912,52 @@ example : ∃! e : L.Iso (CartierEquations.ofSection L s hs).line,
 end
 ```
 
+To construct `D`, supply an open cover, a holomorphic function on each member and proofs of two further conditions. The field `nonzero` says that every point of the domain is a limit of points where the equation does not vanish. The field `agree` compares the equations on overlaps. With a single equation, `LocallyAssociatedAt.refl` proves it. Here is the double line $z^2=0$ in $\mathbb C^2$.
+
+```lean
+namespace DoubleLineExample
+
+def doubleLine : CartierEquations (ℂ × ℂ) (ℂ × ℂ) Unit where
+  domain _ := ⊤
+  indexAt _ := ()
+  mem_domain _ := trivial
+  equation _ p := p.1 ^ 2
+  regular _ _ _ := (contDiff_fst.pow 2).contMDiff.contMDiffAt
+  nonzero _ x _ := by
+    have hd : Dense {p : ℂ × ℂ | p.1 ≠ 0} :=
+      (dense_compl_singleton (0 : ℂ)).preimage isOpenMap_fst
+    exact (mem_closure_iff_frequently.mp (hd x)).mono fun _ h ↦ pow_ne_zero 2 h
+  agree _ _ x _ _ := LocallyAssociatedAt.refl _ x
+
+example (p : ℂ × ℂ) :
+    doubleLine.line.coeff doubleLine.canonicalSection.val () p = p.1 ^ 2 :=
+  doubleLine.coeff_canonicalSection trivial
+
+end DoubleLineExample
+```
+
 The constructions above work on a charted space, even with an infinite-dimensional model. They need neither compactness nor the Hausdorff condition.
 
 Use `LineCocycle.existsUnique_iso_iff_locallyAssociated` to compare two pairs. They give the same divisor exactly when their local equations differ by holomorphic units. The isomorphism of line bundles carrying one section to the other is then unique. At a common zero you can use `D.factor_eq` to compute the transition from the relation on a neighborhood. For example, the multiplier taking $z^2$ to $2z^2$ at zero is $2$.
 
-On a compact Hausdorff complex surface, arithmetic adjunction applies to the whole divisor, including multiplicities. Tensoring two sections adds their divisors. The formula also applies to two copies of the same divisor.
+On a compact Hausdorff complex surface, arithmetic adjunction applies to the whole divisor, including multiplicities. Tensoring two sections adds their divisors. By `LineCocycle.tensorSections_apply` the values are multiplied, and by `LineCocycle.tensor_coeff_mul` so are the local coefficients. The formula also applies to two copies of the same divisor.
 
 ```lean
 section
 open LineCocycle
 variable {ι : Type*} (D : CartierEquations E X ι) (d : Module.finrank ℂ E = 2)
+
+example {κ : Type*} (L : LineCocycle E X ι) (K : LineCocycle E X κ)
+    (s : L.sections) (t : K.sections) (x : X) :
+    (L.tensorSections K s t).val x = s.val x * t.val x :=
+  L.tensorSections_apply K s t x
+
+example (i : ι) (x : X) (hx : x ∈ D.domain i) :
+    (D.line.tensor D.line).coeff
+      (D.line.tensorSections D.line D.canonicalSection D.canonicalSection).val (i, i) x =
+        D.equation i x * D.equation i x := by
+  change (D.line.tensor D.line).coeff (D.canonicalSection.val * D.canonicalSection.val) (i, i) x = _
+  rw [tensor_coeff_mul, D.coeff_canonicalSection hx]
 
 example : 2 * arithmeticGenus D.canonicalSection - 2 =
     (canonicalLine E X).intersectionNumber d D.line + D.line.intersectionNumber d D.line :=
@@ -1033,7 +1071,7 @@ example : Nonempty (MinimalModel (ℂ × ℂ) (RiemannSphere × RiemannSphere)) 
     (X := RiemannSphere × RiemannSphere) hd).1
   exact ⟨M⟩
 
-example (M : MinimalModel (ℂ × ℂ) (RiemannSphere × RiemannSphere)) :
+theorem hasClass_rational_of_spheres (M : MinimalModel (ℂ × ℂ) (RiemannSphere × RiemannSphere)) :
     M.HasClass .rational := by
   have hg : curveGenus RiemannSphere = 0 :=
     (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
@@ -1041,8 +1079,14 @@ example (M : MinimalModel (ℂ × ℂ) (RiemannSphere × RiemannSphere)) :
   have h := hp.isRationalSurface_of_genus_zero hg
   exact (M.hasClass_iff_matches .rational).mpr
     ⟨h.kodairaDimension_eq_bot, h.firstBettiNumber_eq_zero⟩
+
+example (M : MinimalModel (ℂ × ℂ) (RiemannSphere × RiemannSphere)) : ¬ M.HasClass .k3 := by
+  intro h
+  cases M.existsUnique_hasClass.unique (hasClass_rational_of_spheres M) h
 end ProductOfSpheres
 ```
+
+Here `MinimalModel.exists_hasClass` gives a class for every minimal model, and `MinimalModel.existsUnique_hasClass` says that it is unique. The last example uses uniqueness to exclude the K3 class. For two minimal models of the same surface, `MinimalModel.hasClass_iff` says that they have the same class.
 
 ## From a smooth hypersurface to its divisor line
 
@@ -1133,7 +1177,7 @@ end ContactExample
 
 ## Blow up a point
 
-Given `a : X` and a proof `d` that the complex dimension of `X` is two, use [`BlowupAt d a`](ComplexGeometry/Surface/Blowup/AtPoint.lean) for the new surface. Its projection `BlowupAt.blowdown d a` is a [point blowdown](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdown.lean). The fiber over `a` is the image of `BlowupAt.exceptional d a`. Its self-intersection is $-1$. On a compact Hausdorff surface, the second Betti number increases by one and the canonical square decreases by one.
+Given `a : X` and a proof `d` that the complex dimension of `X` is two, use [`BlowupAt d a`](ComplexGeometry/Surface/Blowup/AtPoint.lean) for the new surface. Its projection `BlowupAt.blowdown d a` is a [point blowdown](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdown.lean). The fiber over `a` is the image of `BlowupAt.exceptional d a`. Its self-intersection is $-1$. On a compact Hausdorff surface, the second Betti number increases by one and the canonical square decreases by one. The plurigenera and the Kodaira dimension do not change.
 
 ```lean
 example (d : Module.finrank ℂ E = 2) (a : X) :
@@ -1159,6 +1203,14 @@ example (d : Module.finrank ℂ E = 2) (a : X) :
 example (d : Module.finrank ℂ E = 2) (a : X) :
     canonicalSquare (BlowupAt d a) d = canonicalSquare X d - 1 :=
   (BlowupAt.isPointBlowdown d a).canonicalSquare_eq d
+
+example (d : Module.finrank ℂ E = 2) (a : X) (n : ℕ) :
+    plurigenus E (BlowupAt d a) n = plurigenus E X n :=
+  (BlowupAt.isPointBlowdown d a).plurigenus_eq n
+
+example (d : Module.finrank ℂ E = 2) (a : X) :
+    kodairaDimension E (BlowupAt d a) = kodairaDimension E X :=
+  (BlowupAt.isPointBlowdown d a).kodairaDimension_eq
 ```
 
 Among these examples, the Betti number and canonical square formulas assume compactness. If you start from a map `p : Y → X` known to be a point blowdown, you can recover the center and identify `Y` with the blow-up of `X` at that point. If you already work with a coordinate system `e`, use [the comparison over the base](MainTheorems.md#blowing-up-a-point) to move a point to the coordinate model while preserving its projection.
@@ -1181,13 +1233,20 @@ example (d : Module.finrank ℂ E = 2) (a : X)
 
 For integer powers of the canonical line $K_X$, start with `(canonicalLine E X).power m`. On an open set, `canonicalLineEquivOn` identifies its sections with `canonicalPower` by keeping the same coefficients. Restricting the canonical line to an open submanifold also preserves these values. A local biholomorphism acts on $K_X^m$ by pullback with the $m$th power of the Jacobian determinant. This works for negative $m$ because the determinant never vanishes.
 
+Holomorphic top forms and sections of $K_X$ form isomorphic sheaves. For an ordered basis `b` of the model space, `HolomorphicForm.topIso X b` evaluates a form on `b`.
+
 ```lean
 section
 open TopologicalSpace HolomorphicForm
 
+example {n : ℕ} (b : Module.Basis (Fin n) ℂ E) :
+    HolomorphicForm.moduleSheaf E X n ≅ (canonicalLine E X).moduleSheaf :=
+  HolomorphicForm.topIso X b
+
 example (m : ℤ) (U : Opens X)
     (s : ((canonicalLine E X).power m).sectionsOn U) (x : U) :
-    (canonicalLineEquivOn E X m U s).val x = s.val x := rfl
+    (canonicalLineEquivOn E X m U s).val x = s.val x :=
+  canonicalLineEquivOn_apply E X m U s x
 
 example (U : Opens X) (s : (canonicalLine E X).sectionsOn U) (x : U) :
     (canonicalOpenEquiv E U s).val x = s.val x :=
@@ -1313,9 +1372,23 @@ If you start with the dual sheaf `moduleDual N`, use `hf.moduleDual` for its loc
 
 For a holomorphic line bundle `L`, use `L.hasLocalFrames` to supply local frames of rank one. Every linear functional on $H^0(X,\Omega_X^n\otimes L^\vee)$ comes from a unique class in $H^n(X,L)$. Apply the inverse of the duality isomorphism to find that class.
 
+Three duality isomorphisms apply to $L$. They differ in the second input and in the sign. Here $q+\ell=n$, and $V^*$ is the space of linear functionals on $V$.
+
+| Map | Domain and codomain | Value compared with `topDualityEquiv` | Linear coordinates |
+|---|---|---|---|
+| `SerreDuality.topDualityEquiv` | $H^q(X,L)\to H^\ell(X,\Omega_X^n\otimes L^\vee)^*$ | The same | None |
+| `LineCocycle.serreCohomologyEquiv` | $H^q(X,L)\to H^\ell(X,\mathcal{H}om(L,K_X))^*$ | $(-1)^q$ | `e` |
+| `LineCocycle.topCohomologyEquiv` | $H^n(X,L)\to H^0(X,\mathcal{H}om(L,K_X))^*$, written with sections | $(-1)^n$ | `e` |
+
+The coordinates `e` identify the second inputs by evaluating top forms on a basis, and the signs compare the values on inputs identified in this way. `SerreDuality.serreDualityEquiv` is the version of the second map for a sheaf with local frames, with values in $K_X\otimes\mathcal F^\vee$ and the same sign. Use `topDualityEquiv` unless you need the canonical line. The first example below shows the type of the last map.
+
 ```lean
 section
 variable {n : ℕ} (d : Module.finrank ℂ E = n) {ι : Type*} (L : LineCocycle E X ι)
+
+example (e : E ≃L[ℂ] (Fin n → ℂ)) :
+    L.cohomology n ≃ₗ[ℂ] Module.Dual ℂ (L.homLine (canonicalLine E X)).sections :=
+  L.topCohomologyEquiv e
 
 example (f : Module.Dual ℂ (moduleCohomology
     (HolomorphicForm.coefficientSheaf n (moduleDual L.moduleSheaf)) 0)) :
@@ -1333,7 +1406,7 @@ example (e : E ≃L[ℂ] (Fin n → ℂ)) (x : L.cohomology n)
 end
 ```
 
-The second example starts with a section `s` of $\mathcal{H}om(L,K_X)$. Choose coordinates `e` to evaluate top forms on a basis. Then `(SerreDuality.lineTopSectionsEquiv E X e L).symm s` recovers the class in $H^0(X,\Omega_X^n\otimes L^\vee)$. The [two evaluations](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean) differ by the sign $(-1)^n$.
+The third example starts with a section `s` of $\mathcal{H}om(L,K_X)$. Choose coordinates `e` to evaluate top forms on a basis. Then `(SerreDuality.lineTopSectionsEquiv E X e L).symm s` recovers the class in $H^0(X,\Omega_X^n\otimes L^\vee)$. The [two evaluations](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean) differ by the sign $(-1)^n$.
 
 For the presentation by the canonical line, the dimension formula uses only the equality of the degrees. If you want a particular isomorphism to the dual of $H^\ell(X,\mathcal{H}om(L,K_X))$, `modelCoordinates E` supplies a fixed basis. This basis can be arbitrary even on $\mathbb C^n$.
 

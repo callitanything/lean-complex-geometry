@@ -42,7 +42,7 @@ variable [T2Space X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
 
 /-- Integration on classes of scalar forms of type `(n,n)`. It is the pairing
 with the constant function one. -/
-@[expose] def formTrace : Dolbeault.Dol (Line.trivial A).data n n →ₗ[ℂ] ℂ :=
+@[expose] def formTrace : presentationDolbeaultCohomology (Line.trivial A).data n n →ₗ[ℂ] ℂ :=
   (ScalarForm.multiply A).pairingDol g 0 0 n n
     (dolbeaultClass ⟨ScalarForm.unitForm A ⊤,ScalarForm.dbar_unitForm ⊤⟩)
 
@@ -70,7 +70,7 @@ space. A pure atlas and its metric are supplied. The Borel structure is used int
 lies in `Type` because the atlas construction uses that universe. -/
 @[expose] def dolbeaultTrace {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
     {A : Atlas X} {n : ℕ} {b : A.Pure n} (g : Fundamental.Metric b) :
-    Dolbeault.Dol (Line.trivial A).data n n →ₗ[ℂ] ℂ :=
+    presentationDolbeaultCohomology (Line.trivial A).data n n →ₗ[ℂ] ℂ :=
   let := borel X
   let : BorelSpace X := ⟨rfl⟩
   formTrace g
@@ -110,7 +110,7 @@ is defined with the coordinates `e`. A change of coordinates acts by a determina
 /-- On a compact Hausdorff complex manifold, the trace on classes of forms may be computed with
 any metric in the fixed linear coordinates `e`. -/
 theorem canonicalTrace_dolbeault (g : Fundamental.Metric (ANNSComparison.pure E M e))
-    (w : Dolbeault.Dol (Line.trivial (coordinateAtlas E M e)).data n n) :
+    (w : presentationDolbeaultCohomology (Line.trivial (coordinateAtlas E M e)).data n n) :
     canonicalTrace E M e (canonicalDolbeaultEquiv E M e n w) =
       dolbeaultTrace g w := by
   let := borel M

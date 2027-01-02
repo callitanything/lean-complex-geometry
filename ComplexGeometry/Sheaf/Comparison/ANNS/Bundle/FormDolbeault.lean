@@ -111,7 +111,7 @@ def homCanonicalFormCoefficients {ι : Type*} (L : LineCocycle E M ι) :
 
 /-- Classes of scalar forms of type `(n,q)` on a manifold of dimension `n`. -/
 def canonicalDolbeaultEquiv (q : ℕ) :
-    Dolbeault.Dol (HolBundle.Line.trivial (coordinateAtlas E M e)).data n q ≃ₗ[ℂ]
+    presentationDolbeaultCohomology (HolBundle.Line.trivial (coordinateAtlas E M e)).data n q ≃ₗ[ℂ]
       (canonicalLine E M).cohomology q :=
   formDolbeaultEquiv E M e (canonicalFormCoefficients E M e) q
 

@@ -5900,6 +5900,12 @@ example (e : E ≃L[ℂ] ℂ × ℂ) (a : X) :
 example (hs : IsPointBlowdown E p) : algebraicDimension E X = algebraicDimension E Y :=
   hs.algebraicDimension_eq
 
+example (hs : IsPointBlowdown E p) : kodairaDimension E X = kodairaDimension E Y :=
+  hs.kodairaDimension_eq
+
+example (hs : IsPointBlowdown E p) (n : ℕ) : plurigenus E X n = plurigenus E Y n :=
+  hs.plurigenus_eq n
+
 example {n : ℕ} (hs : IsBlowdownSequence E n p) :
     algebraicDimension E X = algebraicDimension E Y :=
   hs.algebraicDimension_eq
@@ -16897,6 +16903,10 @@ universe u3f2 v3f2
 variable (E : Type u3f2) (X : Type v3f2) [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) 2 X] (k : ℕ)
 example : Function.Surjective (realDeRhamClass E X k) := realDeRhamClass_surjective E X k
+example {F M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace M]
+    [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) 2 M] (σ : closedForms 𝓘(ℝ, F) M k) :
+    realDeRhamClassOfModel 𝓘(ℝ, F) M k σ = 0 ↔ σ.val ∈ exactForms 𝓘(ℝ, F) M k :=
+  realDeRhamClassOfModel_eq_zero_iff 𝓘(ℝ, F) M k σ
 example (σ τ : closedForms 𝓘(ℝ, E) X k) :
     realDeRhamClass E X k σ = realDeRhamClass E X k τ ↔
       σ.val - τ.val ∈ exactForms 𝓘(ℝ, E) X k := realDeRhamClass_eq_iff E X k σ τ

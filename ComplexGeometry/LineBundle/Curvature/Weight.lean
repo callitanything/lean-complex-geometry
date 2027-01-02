@@ -39,7 +39,11 @@ theorem log_norm_smooth {g : M → ℂ} (h : ∀ᶠ y in 𝓝 x, ContMDiffAt R D
 
 variable {ι : Type*} (L : LineCocycle E M ι)
 
-/-- Smooth local weights whose differences are logarithms of the transition-function norms. -/
+/-- A smooth Hermitian metric on a holomorphic line bundle, given by local weights. In the frame of the
+domain `i` the norm of a vector with coefficient `c` at `x` is `exp (u i x) * ‖c‖`. The differences of
+the weights are the logarithms of the norms of the transition functions, so these norms agree on
+overlaps. The curvature form is `Weight.form`, with local formula `Weight.form_apply`. A weight exists
+on every compact Hausdorff manifold, by `weight_exists`. -/
 structure Weight where
   /-- The real weight on each domain of the line cocycle. -/
   u : ι → M → ℝ

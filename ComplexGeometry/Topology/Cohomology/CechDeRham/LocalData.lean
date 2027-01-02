@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Manifold.OneForm.Cohomology.RealDeRhamClass
 public import ComplexGeometry.Topology.Cohomology.CechDeRham.Periods
 public import ComplexGeometry.Topology.Cohomology.CechDeRham.TotalPrimitive
 public import TauCeti.Geometry.Manifold.Metrizable
@@ -284,7 +285,7 @@ have no meaning. By `transition_deriv` the functions are smooth on the intersect
 theorem exists_local_data {ι : Type} {U : ι → Opens M} (hU : iSup U = ⊤)
     (c : A (GX (TopCat.of M) ℝ) U 2) (hc : d (GX (TopCat.of M) ℝ) U 2 c = 0)
     (σ : closedForms 𝓘(ℝ, E) M 2)
-    (h : ∀ u, deRhamPeriodEquiv E M 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 σ) u =
+    (h : ∀ u, deRhamPeriodEquiv E M 2 (realDeRhamClassOfModel 𝓘(ℝ, E) M 2 σ) u =
       evalSingular M ℝ 2 (toSingular (X := TopCat.of M) hU ℝ 2 (cl c hc)) u) :
     ∃ (α : ∀ i, SmoothForm 𝓘(ℝ, E) (U i) ℝ 1) (f : ι → ι → M → ℝ),
       (∀ i, SmoothForm.mpullback (Subtype.val : U i → M) contMDiff_subtypeVal σ.val =
@@ -300,7 +301,9 @@ theorem exists_local_data {ι : Type} {U : ι → Opens M} (hU : iSup U = ⊤)
   have (i : ι) : SigmaCompactSpace (U i) := TauCeti.Manifold.sigmaCompactSpace_opens 𝓘(ℝ, E) _
   obtain ⟨z, hz⟩ := ordinary_rep (toSingular (X := TopCat.of M) hU ℝ 2 (cl c hc))
   obtain ⟨b, q, h₁, h₂, h₃⟩ := CechSingular.exists_total_primitive hU c hc z hz
-  obtain ⟨w, hw⟩ := exists_faceSum_of_periods_eq σ z fun u ↦ by rw [h, ← hz]
+  obtain ⟨w, hw⟩ := exists_faceSum_of_periods_eq σ z fun u ↦ by
+    rw [← hz] at h
+    exact h u
   have hτ := integral_eq_faceSum_memberFunction σ h₁ hw
   choose α g hα hg using fun i ↦ exists_primitive_and_function _ (hτ i)
   refine ⟨α, fun i j x ↦ pointValue q ![i, j] x - memberValue g j x + memberValue g i x,

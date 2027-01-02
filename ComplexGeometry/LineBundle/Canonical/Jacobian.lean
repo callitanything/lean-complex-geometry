@@ -59,7 +59,9 @@ theorem jacobianHom_coeff (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f) {x p 
 
 variable (hf : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f)
 
-/-- Identification with the canonical line on the source of a local biholomorphism. -/
+/-- For a local biholomorphism `f : X → Y`, the isomorphism from the pullback of `K_Y` to `K_X` given
+by the determinant of the differential. In the frames of the preferred charts at `f x` and `x` it
+multiplies the coefficient at `x` by the Jacobian determinant, by `jacobianIso_apply`. -/
 @[expose] def jacobianIso :
     ((canonicalLine E Y).pullback hf.contMDiff).Iso (canonicalLine E X) where
   hom := jacobianHom hf.contMDiff
@@ -67,7 +69,13 @@ variable (hf : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f)
     intro x
     exact mapJacobian_ne_zero (hf x) (mem_chart_source E x) (mem_chart_source E (f x))
 
-/-- The determinant isomorphism in any signed degree. -/
+/-- The multiplier of `jacobianIso` at `x` is the Jacobian determinant of `f` in the preferred charts
+at `x` and `f x`. -/
+theorem jacobianIso_apply (x : X) :
+    (jacobianIso hf).hom.val x = mapJacobian E f x (f x) x := rfl
+
+/-- The isomorphism from the pullback of `K_Y ^ m` to `K_X ^ m`, for any integer `m`. It is the
+`m`-th power of `jacobianIso`. -/
 @[expose] def jacobianPowerIso (m : ℤ) :
     (((canonicalLine E Y).power m).pullback hf.contMDiff).Iso ((canonicalLine E X).power m) :=
   (jacobianIso hf).power m

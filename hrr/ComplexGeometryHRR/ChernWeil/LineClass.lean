@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.ChernWeil.LineConnection
 public import ComplexGeometryHRR.LineConvention
+public import ComplexGeometry.Manifold.OneForm.Cohomology.RealDeRhamClass
 
 /-!
 # The curvature form represents the first Chern class of a holomorphic line bundle
@@ -175,15 +176,15 @@ theorem period_complexCurvatureForm [ConnectedSpace M] (a : Weight L) (z : (chai
   exact congrArg _ (L.kronecker_firstChernLift (cycleClass z))
 
 /-- **The curvature form represents `2π c₁(L)`.** On a compact connected complex manifold the
-periods of the curvature form of a metric on `L` are `2π` times the values of the first Chern
-class. -/
+periods of the real de Rham class of the curvature form of a metric on `L` are `2π` times the
+values of the first Chern class. -/
 theorem period_weight_form [ConnectedSpace M] (a : Weight L) (z : (chains M).cycles 2) :
-    deRhamPeriodEquiv E M 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 ⟨a.form, a.closed⟩) (cycleClass z) =
+    deRhamPeriodEquiv E M 2 (realDeRhamClass E M 2 ⟨a.form, a.closed⟩) (cycleClass z) =
       2 * Real.pi * L.chernPeriods (cycleClass z) := by
   let ψ := complexCurvatureForm a
   have h₁ := period_complexCurvatureForm a z
   have h₂ : complexDeRhamPeriodEquiv E M 2 (Submodule.Quotient.mk ψ) (cycleClass z) =
-      (deRhamPeriodEquiv E M 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 ⟨a.form, a.closed⟩)
+      (deRhamPeriodEquiv E M 2 (realDeRhamClass E M 2 ⟨a.form, a.closed⟩)
         (cycleClass z) : ℂ) := by
     have hre : complexClosedCoeff Complex.reCLM ψ = ⟨a.form, a.closed⟩ := by
       refine Subtype.ext (Subtype.ext (funext fun x ↦ ContinuousAlternatingMap.ext fun v ↦ ?_))
@@ -202,6 +203,7 @@ theorem period_weight_form [ConnectedSpace M] (a : Weight L) (z : (chains M).cyc
     refine (complexPeriodAddEquiv_mk 2 ψ (cycleClass z)).trans ?_
     rw [hre, him, map_zero, map_zero, AddMonoidHom.zero_apply, Complex.ofReal_zero, mul_zero,
       add_zero]
+    rfl
   have h₃ : (Submodule.Quotient.mk ((2 * Real.pi : ℂ)⁻¹ • ψ) : ComplexDeRham E M 2) =
       (2 * Real.pi : ℂ)⁻¹ • Submodule.Quotient.mk ψ := rfl
   rw [h₃, (complexDeRhamPeriodEquiv E M 2).map_smul, AddMonoidHom.smul_apply, h₂, smul_eq_mul] at h₁

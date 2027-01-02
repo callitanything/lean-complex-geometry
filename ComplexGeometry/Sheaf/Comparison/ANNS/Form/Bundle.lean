@@ -76,7 +76,8 @@ variable [T2Space M] [CompactSpace M] (q : ℕ)
 
 /-- Classes of forms of type `(p,q)` with values in the bundle of `N` are the
 cohomology in degree `q` of `Ωᵖ ⊗ N`. -/
-@[expose] def bundleDolbeaultEquiv : Dolbeault.Dol (framedBundle E M e N hf).data p q ≃ₗ[ℂ]
+@[expose] def bundleDolbeaultEquiv :
+    presentationDolbeaultCohomology (framedBundle E M e N hf).data p q ≃ₗ[ℂ]
     moduleCohomology (coefficientSheaf p N) q :=
   formDolbeaultEquiv E M e (bundleFormCoefficients E M e p N hf) q
 

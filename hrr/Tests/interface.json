@@ -96,9 +96,7 @@
     ],
     "derivableInstance": [],
     "letBinding": [],
-    "shortVendorName": [
-      "IndexInterop.ChernWeil.period_weight_form"
-    ],
+    "shortVendorName": [],
     "splitting": [],
     "undocumented": [],
     "unusedArgument": [],
@@ -108,7 +106,7 @@
     "coordinate": 75,
     "derivableInstance": 4,
     "letBinding": 155,
-    "shortVendorName": 263,
+    "shortVendorName": 172,
     "splitting": 1,
     "undocumented": 666,
     "unusedArgument": 2,
@@ -149,6 +147,7 @@
     "ComplexGeometry.moduleCohomology",
     "ComplexGeometry.moduleEulerChar",
     "ComplexGeometry.moduleTensor",
+    "ComplexGeometry.realDeRhamClass",
     "ComplexGeometry.structureEulerChar",
     "ComplexGeometry.tangentSheaf",
     "ComplexGeometry.topologicalEulerChar"

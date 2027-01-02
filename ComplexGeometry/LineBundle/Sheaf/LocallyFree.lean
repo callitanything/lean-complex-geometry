@@ -59,7 +59,11 @@ end LineCocycle
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
-/-- The identity on scalar representatives, now linear over holomorphic functions. -/
+/-- Sections over the open subset `U` of the line bundle `K_M ^ m`, for any integer `m`, as elements
+of `canonicalPower E U m` on the open submanifold `U`. The isomorphism is linear over the
+holomorphic functions on `U`. Both sides store the coefficient at `x` in the frame of the preferred
+chart at `x`, and both directions keep this coefficient, by `canonicalLineEquivOn_apply` and
+`canonicalLineEquivOn_symm_apply`. -/
 @[expose] def canonicalLineEquivOn (m : ℤ) (U : Opens M) :
     ((canonicalLine E M).power m).sectionsOn U ≃ₗ[HolomorphicFunction E U]
       canonicalPower E U m where
@@ -78,7 +82,20 @@ variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
     intro c s
     rfl
 
-/-- Comparison with the previously defined module in every signed degree. -/
+/-- The comparison `canonicalLineEquivOn` does not change the coefficient at any point. -/
+@[simp]
+theorem canonicalLineEquivOn_apply (m : ℤ) (U : Opens M)
+    (s : ((canonicalLine E M).power m).sectionsOn U) (x : U) :
+    (canonicalLineEquivOn E M m U s).val x = s.val x := rfl
+
+/-- The inverse of `canonicalLineEquivOn` does not change the coefficient at any point. -/
+@[simp]
+theorem canonicalLineEquivOn_symm_apply (m : ℤ) (U : Opens M) (s : canonicalPower E U m) (x : U) :
+    ((canonicalLineEquivOn E M m U).symm s).val x = s.val x := rfl
+
+/-- The module of sections of the line bundle `K_M ^ m` is isomorphic to `canonicalPowerModule E M m`
+for every integer `m`. On each open subset the isomorphism is `canonicalLineEquivOn`, which keeps
+the coefficients. -/
 @[expose] def canonicalLineModuleIso (m : ℤ) :
     ((canonicalLine E M).power m).moduleSheaf ≅ canonicalPowerModule E M m :=
   (SheafOfModules.forget _).preimageIso
