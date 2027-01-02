@@ -5190,6 +5190,11 @@ public import ComplexGeometry.Manifold.Hermitian.Pointwise
 public import ComplexGeometry.Manifold.Hermitian.OfForm
 public import ComplexGeometry.Manifold.Hermitian.Bundle
 public import ComplexGeometry.Manifold.Hermitian.BundleHarmonicCoordinates
+public import ComplexGeometry.Manifold.Hermitian.BundleLaplacian
+public import ComplexGeometry.LineBundle.Curvature.Positive
+public import ComplexGeometry.Manifold.Hermitian.KodairaVanishing
+public import ComplexGeometry.Manifold.Hermitian.BundleLefschetz
+public import ComplexGeometry.Curve.Sphere.LineBundle.FubiniStudy
 public import ComplexGeometry.Sheaf.Bundle.Sections
 public import ComplexGeometry.Manifold.Hermitian.Existence
 public import ComplexGeometry.Manifold.Hermitian.Del

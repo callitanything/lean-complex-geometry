@@ -10977,4 +10977,168 @@ example (y : (canonicalLine ℂ X).cohomology 1) :
 
 end CanonicalCoordinateScaling
 
+namespace PositiveLineExamples
+
+open ComplexGeometry.SurfaceAnalysis.Curvature TopologicalSpace Bundle
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
+  {ι : Type*} {L : LineCocycle E X ι} (a : Weight L)
+
+-- The group `H¹(X, K ⊗ V)` vanishes for a positive Mathlib line bundle `V`. No Kähler metric is given.
+example (V : X → Type) [TopologicalSpace (TotalSpace ℂ V)] [∀ x, TopologicalSpace (V x)]
+    [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)] [FiberBundle ℂ V] [VectorBundle ℂ ℂ V]
+    [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℂ, E)] (a : Weight (LineCocycle.ofBundle E V))
+    (ha : a.IsPositive) (x : ((canonicalLine E X).tensor (LineCocycle.ofBundle E V)).cohomology 1) :
+    x = 0 :=
+  have := kodaira_vanishing a ha one_pos
+  Subsingleton.elim x 0
+
+-- In dimension zero every metric is positive.
+example [Subsingleton E] : a.IsPositive := fun _ v hv ↦ (hv (Subsingleton.elim v 0)).elim
+
+-- Forms of type `(0, q)` are not covered unless `q > n`.
+example (ha : a.IsPositive) {q : ℕ} (hq : Module.finrank ℂ E < q) :
+    Subsingleton (moduleCohomology (HolomorphicForm.coefficientSheaf 0 L.moduleSheaf) q) :=
+  nakano_vanishing a ha (by omega)
+
+-- On harmonic forms the Laplacian of `∂_h` is minus the curvature operator.
+example (g : HermitianMetric E X) (hg : g.IsKahler) (h : BundleMetric E X L.moduleSheaf L.hasLocalFrames)
+    (p q : ℕ) (v : bundleForms E X L.moduleSheaf L.hasLocalFrames p q)
+    (hv : v ∈ g.bundleHarmonicForms L.hasLocalFrames h p q) :
+    g.bundleDelLaplacian L.hasLocalFrames h p q v =
+      -g.bundleCurvatureOperator L.hasLocalFrames h p q v := by
+  have hz : g.bundleLaplacian L.hasLocalFrames h p q v = 0 :=
+    (g.mem_bundleHarmonicForms_iff _ h p q v).mp hv
+  have hs := LinearMap.congr_fun (g.bochner_kodaira_nakano L.hasLocalFrames h p q hg) v
+  exact eq_neg_of_add_eq_zero_left (hs.symm.trans hz)
+
+-- The curvature operator vanishes for `p + q = n`.
+example (g : HermitianMetric E X) (hg : g.fundamentalForm = a.form) {p q : ℕ}
+    (hpq : p + q = Module.finrank ℂ E) :
+    g.bundleCurvatureOperator L.hasLocalFrames a.bundleMetric p q = 0 := by
+  have h : (p : ℂ) + q - Module.finrank ℂ E = 0 := by
+    rw [← hpq]
+    push_cast
+    exact sub_self _
+  rw [g.bundleCurvatureOperator_eq_smul a hg, h, zero_smul]
+
+end PositiveLineExamples
+
+namespace SpherePositivityExamples
+open RiemannSphere CurveDivisor
+open scoped RiemannSphere
+
+private abbrev K := canonicalLine ℂ RiemannSphere
+
+private theorem genus_sphere : curveGenus RiemannSphere = 0 :=
+  (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
+
+/-- The dimension of `H¹` on the sphere from Riemann–Roch, without the vanishing theorem. -/
+private theorem finrank_cohomology_one {ι : Type*} (L : LineCocycle ℂ RiemannSphere ι) :
+    (finrank ℂ (L.cohomology 1) : ℤ) = (L.degree + 1).toNat - (L.degree + 1) := by
+  have h := L.riemannRoch
+  rw [genus_sphere, finrank_eq_degree_add_one] at h
+  push_cast at h
+  linarith
+
+private theorem degree_twist {ι : Type*} (L : LineCocycle ℂ RiemannSphere ι) :
+    (K.tensor L).degree = L.degree - 2 := by
+  rw [LineCocycle.degree_tensor, degree_canonicalLine]
+  ring
+
+-- Kodaira vanishing for the line bundle of degree one.
+example : Subsingleton ((K.tensor hyperplane).cohomology 1) :=
+  kodaira_vanishing hyperplaneWeight isPositive_hyperplaneWeight one_pos
+
+-- Riemann–Roch gives the same dimension: `K ⊗ O(1)` has degree `-1` and `h¹ = 0`.
+example : (K.tensor hyperplane).degree = -1 ∧ finrank ℂ ((K.tensor hyperplane).cohomology 1) = 0 := by
+  have hd : (K.tensor hyperplane).degree = -1 := by rw [degree_twist, degree_hyperplane]; norm_num
+  refine ⟨hd, ?_⟩
+  have h := finrank_cohomology_one (K.tensor hyperplane)
+  rw [hd] at h
+  norm_num at h
+  exact h
+
+-- For the dual line bundle `K ⊗ O(-1)` has degree `-3` and `h¹ = 2`.
+private theorem finrank_dual_twist :
+    finrank ℂ ((K.tensor (hyperplane.power (-1))).cohomology 1) = 2 := by
+  have hd : (K.tensor (hyperplane.power (-1))).degree = -3 := by
+    rw [degree_twist, LineCocycle.degree_power, degree_hyperplane]
+    norm_num
+  have h := finrank_cohomology_one (K.tensor (hyperplane.power (-1)))
+  rw [hd] at h
+  norm_num at h
+  exact_mod_cast h
+
+-- Hence the dual line bundle has no positive metric.
+example (a : SurfaceAnalysis.Curvature.Weight (hyperplane.power (-1))) : ¬a.IsPositive := by
+  intro ha
+  have := kodaira_vanishing a ha one_pos
+  have h := finrank_dual_twist
+  rw [finrank_zero_of_subsingleton] at h
+  norm_num at h
+
+-- Nakano vanishing for one-forms with values in the same line bundle.
+example : Subsingleton
+    (moduleCohomology (HolomorphicForm.coefficientSheaf 1 hyperplane.moduleSheaf) 1) :=
+  nakano_vanishing hyperplaneWeight isPositive_hyperplaneWeight (by simp)
+
+-- At the origin the curvature form is `i dz ∧ dz̄`, with value `2` on the pair `(1, i)`.
+example : hyperplaneWeight.form.val (↑(0 : ℂ) : RiemannSphere) ![(1 : ℂ), Complex.I] = 2 := by
+  rw [hyperplaneWeight_form_apply]
+  simp
+
+-- On the sphere the curvature operator is the identity in type `(1, 1)` and minus the identity in
+-- type `(0, 0)`.
+example (v : bundleForms ℂ RiemannSphere hyperplane.moduleSheaf hyperplane.hasLocalFrames 1 1) :
+    bundleWedge hyperplane.hasLocalFrames hyperplaneWeight.curvatureForm 0 0
+        (fubiniStudyMetric.bundleLefschetzAdjoint hyperplane.hasLocalFrames 0 0 v) -
+      fubiniStudyMetric.bundleLefschetzAdjoint hyperplane.hasLocalFrames 1 1
+        (bundleWedge hyperplane.hasLocalFrames hyperplaneWeight.curvatureForm 1 1 v) = v := by
+  rw [← fubiniStudyMetric.bundleCurvatureOperator_apply hyperplaneWeight v,
+    fubiniStudyMetric.bundleCurvatureOperator_eq_smul hyperplaneWeight
+      fundamentalForm_fubiniStudyMetric]
+  simp
+
+example (v : bundleForms ℂ RiemannSphere hyperplane.moduleSheaf hyperplane.hasLocalFrames 0 0) :
+    fubiniStudyMetric.bundleLefschetzAdjoint hyperplane.hasLocalFrames 0 0
+      (bundleWedge hyperplane.hasLocalFrames hyperplaneWeight.curvatureForm 0 0 v) = v := by
+  have h := fubiniStudyMetric.bundleCurvatureOperator_apply_of_eq_zero hyperplaneWeight (.inl rfl) v
+  rw [fubiniStudyMetric.bundleCurvatureOperator_eq_smul hyperplaneWeight
+    fundamentalForm_fubiniStudyMetric] at h
+  simpa using h.symm
+
+-- The square of the norm of a section of `O(1)` is `|c|² / (1 + |z|²)`.
+example (v w : bundleForms ℂ RiemannSphere hyperplane.moduleSheaf hyperplane.hasLocalFrames 0 0)
+    (x : RiemannSphere) (t : Fin (0 + 0) → ℂ) :
+    fubiniStudyMetric.bundlePointwiseInner hyperplane.hasLocalFrames hyperplaneWeight.bundleMetric v w x =
+      ((1 + ‖chartAt ℂ x x‖ ^ 2)⁻¹ : ℝ) *
+        (hyperplane.formValue x v t * starRingEnd ℂ (hyperplane.formValue x w t)) := by
+  obtain ⟨b, hb⟩ := fubiniStudyMetric.exists_orthonormal x
+  have hu : Real.exp (2 * hyperplaneWeight.u (hyperplane.indexAt x) x) =
+      (1 + ‖chartAt ℂ x x‖ ^ 2)⁻¹ := by
+    rw [show hyperplane.indexAt x = x from rfl, hyperplaneWeight_u,
+      show 2 * (-(1 / 2) * Real.log (1 + ‖chartAt ℂ x x‖ ^ 2)) =
+        -Real.log (1 + ‖chartAt ℂ x x‖ ^ 2) by ring, Real.exp_neg, Real.exp_log (by positivity)]
+  have : IsEmpty (Fin (0 + 0)) := inferInstanceAs (IsEmpty (Fin 0))
+  have hJ : Unique (Fin (0 + 0) ↪o Fin (finrank ℂ ℂ * 2)) :=
+    ⟨⟨OrderEmbedding.ofIsEmpty⟩, fun _ ↦ RelEmbedding.ext fun i ↦ isEmptyElim i⟩
+  rw [hyperplaneWeight.bundlePointwiseInner_bundleMetric fubiniStudyMetric v w x b hb, hu,
+    Fintype.sum_unique, Subsingleton.elim (b ∘ _) t]
+
+end SpherePositivityExamples
+
+namespace TrivialLineExamples
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+
+-- Harmonic forms with values in the trivial line bundle have the dimension of the scalar ones.
+example (g : HermitianMetric E X) (p q : ℕ) :
+    finrank ℂ (g.bundleHarmonicForms _ (trivialWeight E X).bundleMetric p q) =
+      finrank ℂ (g.harmonicForms p q) := by
+  rw [← g.map_bundleHarmonicForms_trivialWeight]
+  exact ((trivialFormEquiv E X p q).submoduleMap _).finrank_eq
+
+end TrivialLineExamples
+
 end ComplexGeometry.Tests

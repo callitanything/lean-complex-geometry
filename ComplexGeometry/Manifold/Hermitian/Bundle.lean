@@ -14,8 +14,8 @@ the orthogonal direct sum of the harmonic forms, the image of `∂̄` and the im
 This applies to the bundle recovered from local frames of a sheaf of modules, and to the product
 presentation of the trivial line bundle with its constant metric. The second case is the
 decomposition of scalar forms, by `mem_harmonicForms_iff`, `map_exactForms` and `map_coexactForms`.
-The isomorphism of the product presentation with the bundle recovered from a frame of the structure
-sheaf is not proved here.
+For the bundle recovered from the trivial line cocycle, `trivialFormEquiv` in `BundleLefschetz`
+compares the forms, the Laplacian and the harmonic forms with the scalar ones.
 -/
 
 public section

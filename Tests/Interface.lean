@@ -159,7 +159,9 @@ def isShortVendorName (env : Environment) (k : Name) : Bool :=
 
 /-- Collect the short vendored names outside implicit and instance arguments of constants and outside
 the types of instance binders. Lean usually fills in the excluded positions. A name that a user writes only
-in a named implicit argument or in the type of an instance binder is therefore not reported. An
+in a named implicit argument, in the type of an instance binder, or in a type ascription is therefore
+not reported. For an ascription such as `(⊤ : Submodule ℂ (H X))` the elaborated term keeps the name
+only in an implicit argument. An
 argument counts as written when the type of the function does not show its binder. Visited terms are
 compared with their binder annotations, which `Expr` equality ignores. -/
 partial def collectWritten (env : Environment) (e : Expr) :
