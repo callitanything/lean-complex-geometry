@@ -67,6 +67,7 @@ theorem finrank_roundedLine_of_zero_of_not_torsion (hd : rationalDegree Q A.degr
   simp [Nat.ne_of_gt hk]
 
 omit [ConnectedSpace B] in
+omit [T2Space B] in
 theorem clearedLine_isTorsion_iff_period_ne_zero :
     (clearedLine A Q).IsTorsion ↔
       commonDenominator Q * orderOf (clearedLine A Q).picardClass ≠ 0 := by

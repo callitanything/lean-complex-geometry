@@ -29,6 +29,7 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
   (hm : IsRelativelyMinimal E p)
 
 include hc hm D in
+omit [T2Space B] in
 /-- The support is an embedded projective line. The argument uses
 relative minimality only along this fiber. -/
 theorem exists_rational_support_of_negative_fiber

@@ -10,7 +10,7 @@ Take the order in one fixed frame around the point. Looking at the
 preferred values alone would miss the transition functions.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -26,9 +26,10 @@ variable {ι κ : Type*} (L : LineCocycle ℂ B ι) {K : LineCocycle ℂ B κ}
   {b : B}
 
 /-- The order of the holomorphic coefficient in the frame selected at `b`. -/
-def vanishingOrder (s : L.sections) (b : B) : ℕ∞ :=
+@[expose] def vanishingOrder (s : L.sections) (b : B) : ℕ∞ :=
   curveOrderAt (L.coeff s.val (L.indexAt b)) b
 
+/-- Any frame containing the point gives the same vanishing order. -/
 theorem vanishingOrder_eq (s : L.sections) {i : ι} (hb : b ∈ L.domain i) :
     L.vanishingOrder s b = curveOrderAt (L.coeff s.val i) b := by
   let j := L.indexAt b
@@ -46,12 +47,14 @@ theorem vanishingOrder_eq (s : L.sections) {i : ι} (hb : b ∈ L.domain i) :
   change curveOrderAt (L.coeff s.val j) b = _
   rw [curveOrderAt_congr hchange, curveOrderAt_mul hf hs, hfac, zero_add]
 
+/-- The order is zero exactly when the section is nonzero at the point. -/
 theorem vanishingOrder_eq_zero (s : L.sections) :
     L.vanishingOrder s b = 0 ↔ s.val b ≠ 0 := by
   have hs := (L.mem_sections_iff_at_index.mp s.property) b
   rw [vanishingOrder, curveOrderAt_eq_zero hs, L.coeff_indexAt]
 
 omit [IsManifold 𝓘(ℂ) ∞ B] in
+/-- The order is infinite exactly when the section vanishes near the point. -/
 theorem vanishingOrder_eq_top (s : L.sections) :
     L.vanishingOrder s b = ⊤ ↔ ∀ᶠ z in 𝓝 b, s.val z = 0 := by
   rw [vanishingOrder, curveOrderAt_eq_top]
@@ -80,6 +83,7 @@ theorem vanishingOrder_powSection (s : L.sections) (n : ℕ) (b : B) :
   rw [he, curveOrderAt_pow hs]
   rfl
 
+/-- Vanishing orders add under tensor products, including infinite orders. -/
 theorem vanishingOrder_tensorSections (s : L.sections) (t : K.sections) (b : B) :
     (L.tensor K).vanishingOrder (L.tensorSections K s t) b =
       L.vanishingOrder s b + K.vanishingOrder t b := by

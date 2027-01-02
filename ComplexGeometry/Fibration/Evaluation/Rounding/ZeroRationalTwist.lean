@@ -31,12 +31,14 @@ variable {B : Type*} [TopologicalSpace B]
 variable {ι : Type*} [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T1Space B]
   (A : LineCocycle ℂ B ι)
 
+omit [T1Space B] in
 @[simp] theorem picardClass_roundedLine_zero (k : ℕ) :
     (roundedLine A 0 k).picardClass = A.picardClass ^ k := by
   rw [picardClass_roundedLine, roundedDivisor_zero]
   have hz : (line (0 : Function.locallyFinsupp B ℤ)).picardClass = 1 := (toPicard B).map_one
   rw [hz, mul_one]
 
+omit [T1Space B] in
 @[simp] theorem picardClass_clearedLine_zero [CompactSpace B] :
     (clearedLine A 0).picardClass = A.picardClass := by
   simp [clearedLine]

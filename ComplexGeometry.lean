@@ -663,6 +663,8 @@ public import ComplexGeometry.Curve.Canonical.DualCurveFrame
 public import ComplexGeometry.Surface.Intersection.Curve.EffectiveCycle
 public import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
 public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+public import ComplexGeometry.Curve.Divisor.Section.EffectiveOperations
+public import ComplexGeometry.Curve.Divisor.Section.DenseComparison
 public import ComplexGeometry.Curve.RiemannRoch.EffectiveEulerNumber
 public import ComplexGeometry.Curve.Divisor.Section.EffectivePullback
 public import ComplexGeometry.Curve.Divisor.Section.EffectiveSupport
@@ -1286,6 +1288,7 @@ public import ComplexGeometry.Divisor.Weight.WholeFiber
 public import ComplexGeometry.Divisor.Weight.WholeFiberPresentation
 public import ComplexGeometry.Curve.LinearSeries.WronskianQuotient
 public import ComplexGeometry.Curve.Divisor.ZeroDivisor
+public import ComplexGeometry.Curve.Divisor.DenseOperations
 public import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
 public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
 public import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRationalTwist

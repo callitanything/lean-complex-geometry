@@ -28,6 +28,7 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
 include hs
 
 omit [CompactSpace B] [ConnectedSpace B] in
+omit [T2Space B] in
 theorem isNefOnCurves_fiber (d : finrank ℂ E = 2) :
     ((line (point b)).pullback hp).IsNefOnCurves d := by
   intro S C hc

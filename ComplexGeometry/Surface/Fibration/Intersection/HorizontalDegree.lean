@@ -26,6 +26,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   {S : Set X} {ι : Type} {R : LineCocycle E X ι} {s : R.sections}
 
 omit [ConnectedSpace X] [ConnectedSpace C] in
+omit [T2Space C] in
 theorem IsReducedSection.intersection_pos_of_horizontal (d : finrank ℂ E = 2)
     (hr : R.IsReducedSection s S) (Y : CompactNormalization E S) (hs : Surjective (p ∘ Y.map)) :
     0 < ((line (point b)).pullback hp).intersectionNumber d R := by

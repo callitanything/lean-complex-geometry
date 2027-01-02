@@ -74,18 +74,11 @@ theorem mem_ker_jetEvaluation (D : Function.locallyFinsupp B ℤ) (s : L.section
     funext i
     exact (L.le_vanishingOrder_iff_jetDerivative s i.1.val _).mp (ho i.1.val) i.2.val i.2.isLt
 
-theorem ker_jetEvaluation [T1Space B] (D : Function.locallyFinsupp B ℤ) (hD : 0 ≤ D) :
+/-- The sections with zero jets along an effective divisor are its canonical multiples. -/
+theorem ker_jetEvaluation (D : Function.locallyFinsupp B ℤ) (hD : 0 ≤ D) :
     LinearMap.ker (L.jetEvaluation D) =
       LinearMap.range (applyToSection (canonicalSection D hD) L) := by
-  have hdense : Dense {x | (canonicalSection D hD).val x ≠ 0} := by
-    intro b
-    apply mem_closure_iff_frequently.mpr
-    by_contra hn
-    have hz : ∀ᶠ x in 𝓝 b, (canonicalSection D hD).val x = 0 := by
-      simpa using Filter.not_frequently.mp hn
-    have ht := ((line D).vanishingOrder_eq_top (canonicalSection D hD)).mpr hz
-    rw [vanishingOrder_canonicalSection] at ht
-    exact ENat.natCast_ne_top _ ht
+  have hdense := CurveDivisor.canonicalSection_dense_ne_zero D hD
   ext s
   rw [L.mem_ker_jetEvaluation D s]
   change (∀ b, ((D b).toNat : ℕ∞) ≤ L.vanishingOrder s b) ↔

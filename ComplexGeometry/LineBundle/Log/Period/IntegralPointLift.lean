@@ -24,6 +24,7 @@ variable {E : Type*} {X B : Type}
 
 include hs hb
 
+omit [T1Space B] in
 /-- A lift of a positive multiple of the class of a point is nonzero on
 the total space and comes from integral cohomology over small tubes. -/
 theorem exists_nonzero_locallyIntegral_of_point (b : B) :

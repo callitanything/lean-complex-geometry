@@ -45,6 +45,7 @@ variable [CompactSpace M] [T2Space M] [ConnectedSpace M]
 
 include hs
 
+omit [T2Space B] in
 theorem kodairaDimension_eq_bot_of_arithmeticGenus_fiber_nonpos (d : finrank ℂ E = 2)
     (hg : arithmeticGenus (fiberDivisorSection hp b) ≤ 0) : kodairaDimension E M = ⊥ := by
   by_contra hn

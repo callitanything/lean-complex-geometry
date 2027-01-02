@@ -28,6 +28,7 @@ namespace LineCocycle.IsCompactDivisor
 variable (D : IsCompactDivisor (fiberDivisorSection hp b))
 
 omit [CompactSpace X] [CompactSpace B] [ConnectedSpace B] in
+omit [T2Space B] in
 theorem degree_eq_zero_of_nonzero_on_fiber
     (h : ∀ x, p x = b → s.val x ≠ 0) : D.degree d L = 0 := by
   have he : commonZeros (fiberDivisorSection hp b) s = ∅ :=
@@ -35,6 +36,7 @@ theorem degree_eq_zero_of_nonzero_on_fiber
   exact (D.degree_eq_zero_iff d (he ▸ finite_empty)).mpr he
 
 omit [CompactSpace X] [CompactSpace B] [ConnectedSpace B] in
+omit [T2Space B] in
 theorem degree_eq_zero_of_evaluation {u : (A.pullback hp).Hom L}
     (h : ∀ x, p x = b → u.val x ≠ 0) : D.degree d L = 0 := by
   have hz := D.degree_eq_zero_of_nonzero_on_fiber hp b d (s := u) h

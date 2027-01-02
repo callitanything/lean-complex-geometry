@@ -17,7 +17,7 @@ namespace ComplexGeometry
 
 variable {E : Type*} {M B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace B] [ChartedSpace ℂ B]
-  [T1Space B] [IsManifold 𝓘(ℂ) ∞ B] {p : M → B}
+  [IsManifold 𝓘(ℂ) ∞ B] {p : M → B}
   (hp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ∞ p) (b : B)
 
 /-- The equation of the fiber is pulled back before taking its zero set. -/

@@ -33,6 +33,7 @@ variable [T2Space X] [CompactSpace X] (d : finrank ℂ E = 2)
 include hc hm
 
 omit [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] in
+omit [T1Space B] in
 theorem fiber_component_adjunction (hk : D.degree d (canonicalLine E X) = 0)
     (i : ↥(divisorComponents (fiberDivisorSection hp b))) :
     2 * (D.component i).arithmeticGenus - 2 = D.componentMatrix d i i := by
@@ -40,6 +41,7 @@ theorem fiber_component_adjunction (hk : D.degree d (canonicalLine E X) = 0)
   rw [D.componentMatrix_apply,IsAnalyticHypersurface.arithmeticGenus,
     (D.componentDivisor i).arithmeticGenus_eq_degree d,hz,zero_add]
 
+omit [T1Space B] in
 theorem fiber_component_of_reducible [Nontrivial ↥(divisorComponents (fiberDivisorSection hp b))]
     (hk : D.degree d (canonicalLine E X) = 0)
     (i : ↥(divisorComponents (fiberDivisorSection hp b))) :
@@ -54,6 +56,7 @@ theorem fiber_component_of_reducible [Nontrivial ↥(divisorComponents (fiberDiv
   exact ⟨by omega,hz,(hr.arithmeticGenus_eq_zero_iff_rational d i.property.1.1).mp hz⟩
 
 omit hc hm [CompactSpace X] in
+omit [T1Space B] in
 theorem fiber_diagonal_eq_zero [Subsingleton ↥(divisorComponents (fiberDivisorSection hp b))]
     (i : ↥(divisorComponents (fiberDivisorSection hp b))) :
     D.componentMatrix d i i = 0 := by
@@ -64,6 +67,7 @@ theorem fiber_diagonal_eq_zero [Subsingleton ↥(divisorComponents (fiberDivisor
   exact (mul_eq_zero.mp he).resolve_right (by exact_mod_cast (D.weight_pos i).ne')
 
 omit hc hm in
+omit [T1Space B] in
 theorem fiber_component_of_irreducible [Subsingleton ↥(divisorComponents (fiberDivisorSection hp b))]
     (hk : D.degree d (canonicalLine E X) = 0)
     (i : ↥(divisorComponents (fiberDivisorSection hp b))) :

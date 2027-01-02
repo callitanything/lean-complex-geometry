@@ -28,6 +28,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 local notation "O" => SheafOfModules.unit (holomorphicStructureSheaf E X)
 local notation "T" => pre (TopCat.ofHom (ContinuousMap.mk p hp.continuous)) D
 
+omit [T2Space B] in
 theorem exists_fiberIdealEquation :
     ∃ e : restrict T O ≅ restrict T (fiberIdealModule hp b),
       e.hom ≫ (resF T _).map (divisorIdealMap (fiberDivisorSection hp b)) =

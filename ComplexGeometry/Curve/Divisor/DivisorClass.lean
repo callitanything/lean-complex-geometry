@@ -11,21 +11,22 @@ the two multiplicities have opposite signs. Compare transitions on
 common neighborhoods where all three charts are available.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology Classical
 
 namespace ComplexGeometry.CurveDivisor
 
-variable {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [T1Space B]
+variable {B : Type*} [TopologicalSpace B] [ChartedSpace ℂ B]
   (D : Function.locallyFinsupp B ℤ) {a b x : B}
   [IsManifold 𝓘(ℂ) ∞ B]
   (D' : Function.locallyFinsupp B ℤ)
 
 /-- The tensor isomorphism preserves preferred scalar values. -/
-def tensorIso : ((line D).tensor (line D')).Iso (line (D + D')) :=
-  LineCocycle.isoOfFactorEq _ _ (by
+@[expose] def tensorIso : ((line D).tensor (line D')).Iso (line (D + D')) := by
+  let : T1Space B := ChartedSpace.t1Space ℂ B
+  exact LineCocycle.isoOfFactorEq _ _ (by
     intro x
     filter_upwards [(domain D x).isOpen.mem_nhds (mem_domain D x),
       (domain D' x).isOpen.mem_nhds (mem_domain D' x),
@@ -40,16 +41,18 @@ def tensorIso : ((line D).tensor (line D')).Iso (line (D + D')) :=
       simp [factor, h, equation, hD, hD', zpow_add₀ hz]
   )
 
+/-- The tensor comparison acts as one in the preferred frames. -/
 theorem tensorIso_apply (x : B) : (tensorIso D D').hom.val x = 1 := by
   rfl
 
+/-- The divisor line of a sum has the product of the two Picard classes. -/
 theorem picardClass_add : (line (D + D')).picardClass =
     (line D).picardClass * (line D').picardClass := by
   exact (tensorIso D D').picardClass_eq.symm.trans (LineCocycle.picardClass_tensor _ _)
 
 variable (B) in
 /-- The divisor class homomorphism, with multiplicative notation on the source. -/
-def toPicard : Multiplicative (Function.locallyFinsupp B ℤ) →* PicardGroup ℂ B where
+@[expose] def toPicard : Multiplicative (Function.locallyFinsupp B ℤ) →* PicardGroup ℂ B where
   toFun d := (line d.toAdd).picardClass
   map_one' := by
     have h := picardClass_add (0 : Function.locallyFinsupp B ℤ) 0

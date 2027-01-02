@@ -32,6 +32,7 @@ namespace LineCocycle.IsCompactDivisor
 variable (D : IsCompactDivisor (fiberDivisorSection hp b))
   [Fintype ↥(divisorComponents (fiberDivisorSection hp b))]
 
+omit [T1Space B] in
 theorem presents_parameter (hU : U ≤ CurveDivisor.domain (point b) b)
     (ht : ∀ z : U, t z = curveParameter b z.val) :
     Presents (fun j ↦ (D.equations.line j).restrict (fiberTube hp.continuous U))
@@ -44,6 +45,7 @@ theorem presents_parameter (hU : U ≤ CurveDivisor.domain (point b) b)
     (scalarSection (holomorphicPullback (contMDiff_tubeProjection hp U) t))] at hh
   exact hh
 
+omit [T1Space B] in
 theorem exists_primitiveParameterIso (hU : U ≤ CurveDivisor.domain (point b) b)
     (ht : ∀ z : U, t z = curveParameter b z.val) :
     ∃ e : (LineCocycle.trivial E (fiberTube hp.continuous U)).Iso
@@ -66,6 +68,7 @@ theorem exists_primitiveParameterIso (hU : U ≤ CurveDivisor.domain (point b) b
   rw [mul_assoc,he',hq']
 
 omit [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] in
+omit [T1Space B] in
 theorem tube_hasTransverseArcs (hb : b ∈ U) :
     HasTransverseArcs (fun j ↦ (D.equations.line j).restrict (fiberTube hp.continuous U))
       (fun j ↦ (D.equations.line j).toOpen (fiberTube hp.continuous U) (D.equations.sectionAt j)) := by

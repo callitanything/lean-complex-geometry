@@ -28,6 +28,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (hc : IsConnected (p ⁻¹' {b}))
 
 include hr hc in
+omit [T1Space B] in
 /-- One connected regular fiber suffices. No smoothness of the other
 fibers and no global bundle structure are required. -/
 theorem finrank_add_fiber_le (d : finrank ℂ E = 2) {ι : Type*} (A : LineCocycle E X ι)

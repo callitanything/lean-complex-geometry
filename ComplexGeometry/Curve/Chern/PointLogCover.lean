@@ -134,6 +134,7 @@ theorem continuousOn_transitionLog (i j : B) :
       simpa [hi] using ((c.continuousOn i).neg.mono (inter_subset_left : (↑(c.U i) : Set B) ∩ (↑(c.U b) : Set B) ⊆ (↑(c.U i) : Set B)))
     · simpa [hi, hj] using (continuousOn_const : ContinuousOn (fun _ : B ↦ (0 : ℂ)) _)
 
+omit [T2Space B] in
 theorem exp_transitionLog {i j x : B} (hi : x ∈ c.U i) (hj : x ∈ c.U j) :
     Exp (c.transitionLog i j x) = (line (point b)).continuousCocycle.transition i j x := by
   apply Units.ext

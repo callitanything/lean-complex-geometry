@@ -26,6 +26,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {s : I → L.sections} (hi : LinearIndependent ℂ s)
 
 include hs hi in
+omit [T1Space B] in
 /-- Specializing a relation to a fiber tests divisibility by its full
 equation, even when the reduced fiber has a different ideal. -/
 theorem coefficients_zero_of_fiber (b : B)

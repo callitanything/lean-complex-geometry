@@ -23,6 +23,7 @@ variable [CompactSpace B]
 def clearedLine : LineCocycle ℂ B (ι × B) :=
   roundedLine A Q (commonDenominator Q)
 
+omit [T1Space B] in
 theorem picardClass_roundedLine_correction :
     (((roundedLine A Q k).power (commonDenominator Q)).tensor
       (line (roundingLoss Q k))).picardClass =
@@ -36,6 +37,7 @@ theorem picardClass_roundedLine_correction :
   simp only [clearedLine, picardClass_roundedLine, mul_pow]
   rw [← pow_mul, ← pow_mul, Nat.mul_comm]
 
+omit [T1Space B] in
 theorem isTorsion_roundedLine_correction (ht : (clearedLine A Q).IsTorsion) :
     (((roundedLine A Q k).power (commonDenominator Q)).tensor
       (line (roundingLoss Q k))).IsTorsion := by

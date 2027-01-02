@@ -12,7 +12,7 @@ On a smooth curve the canonical section of the point divisor has a
 single simple zero.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology Classical
@@ -22,14 +22,16 @@ namespace ComplexGeometry.CurveDivisor
 variable {B : Type*} [TopologicalSpace B]
 
 /-- A single point with multiplicity one. -/
-def point (b : B) : Function.locallyFinsupp B ℤ :=
+@[expose] def point (b : B) : Function.locallyFinsupp B ℤ :=
   Function.locallyFinsuppWithin.single b 1
 
+/-- A point with multiplicity one is an effective divisor. -/
 theorem point_nonneg (b : B) : 0 ≤ point b := by
   intro x
   simp [point, Function.locallyFinsuppWithin.single_apply]
   split_ifs <;> simp
 
+/-- A point with multiplicity one has degree one. -/
 @[simp] theorem degree_point [CompactSpace B] (b : B) : degree (point b) = 1 := by
   exact degree_single b 1
 
@@ -69,7 +71,7 @@ theorem point_nonneg (b : B) : 0 ≤ point b := by
   rw [Function.locallyFinsuppWithin.sum_apply_smul_single_eq_self_on_univ D.finite_support] at hh
   simpa using hh
 
-variable [ChartedSpace ℂ B] [T1Space B] [IsManifold 𝓘(ℂ) ∞ B]
+variable [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
 
 theorem isPointSection (b : B) :
     LineCocycle.IsPointSection (canonicalSection (point b) (point_nonneg b)) b := by

@@ -45,6 +45,7 @@ theorem trivial_over_point :
     exact A.isTrivial_pullback_const b) _ _ (funext hb)
 
 omit [T2Space X] in
+omit [T2Space B] in
 theorem primitive_pullback_power :
     (D.primitiveLine.pullback hi).picardClass ^ D.multiplicity = 1 := by
   obtain ⟨e,-⟩ := D.exists_iso_primitive_pow
@@ -56,6 +57,7 @@ theorem primitive_pullback_power :
 include hf
 
 omit [T2Space X] in
+omit [T2Space B] in
 theorem pullback_of_fiber_factor :
     (K.pullback hi).picardClass = (D.primitiveLine.pullback hi).picardClass ^ n := by
   let e : ((D.primitiveLine.pullback hi).power n).Iso
@@ -67,6 +69,7 @@ theorem pullback_of_fiber_factor :
   exact he.symm
 
 omit [T2Space X] in
+omit [T2Space B] in
 theorem adjoint_pullback_torsion (hm : 0 < D.multiplicity) :
     ((K.tensor D.primitiveLine).pullback hi).IsTorsion := by
   rw [isTorsion_iff_isOfFinOrder,isOfFinOrder_iff_pow_eq_one]

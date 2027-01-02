@@ -31,6 +31,7 @@ variable (hd : Dense {x | (fiberDivisorSection hp b).val x ≠ 0}) [T2Space X] (
 
 include hd hpr d
 
+omit [T2Space B] in
 theorem subsingleton_surfaceFiberLine (q : ℕ) (hq : 2 ≤ q) :
     Subsingleton (moduleCohomology (divisorModule s K) q) := by
   have hD : IsCompactDivisor s :=

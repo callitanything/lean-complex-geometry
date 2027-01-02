@@ -35,6 +35,7 @@ variable {κ ν : Type*} {K : LineCocycle E X κ} {t : K.sections}
   (φ : (K.pullback (contMDiff_subtypeVal (U := fiberTube hp.continuous U))).Iso N)
 
 include hb in
+omit [T1Space B] in
 theorem HorizontalBox.exists_order_lt_of_axis
     (hs : H.discOn hp.continuous U (H.chart x).1 ⊆ D)
     (ht : ∀ c : ℂ → X, c 0 = x → IsTransverseArc E (p ⁻¹' {b}) c →

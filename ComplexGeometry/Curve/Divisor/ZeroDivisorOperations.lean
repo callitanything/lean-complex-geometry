@@ -54,6 +54,7 @@ theorem zeroDivisor_powSection (hu : u ≠ 0) (n : ℕ) :
   rw [zeroDivisor_apply, A.vanishingOrder_powSection, ENat.toNat_mul]
   simp [zeroDivisor_apply]
 
+/-- On a preconnected curve, zero divisors add under tensor products of nonzero sections. -/
 theorem zeroDivisor_tensorSections (hu : u ≠ 0) (hv : v ≠ 0) :
     (A.tensor D).zeroDivisor (A.tensorSections D u v) (tensorSections_ne_zero hu hv) =
       A.zeroDivisor u hu + D.zeroDivisor v hv := by
@@ -62,6 +63,7 @@ theorem zeroDivisor_tensorSections (hu : u ≠ 0) (hv : v ≠ 0) :
     ENat.toNat_add (A.vanishingOrder_ne_top hu b) (D.vanishingOrder_ne_top hv b)]
   simp [zeroDivisor_apply]
 
+/-- A line isomorphism preserves the zero divisor of a nonzero section. -/
 theorem Iso.zeroDivisor_eq (e : A.Iso D) (hu : u ≠ 0) :
     D.zeroDivisor (e.sectionsEquiv u) (e.sectionsEquiv.map_ne_zero_iff.mpr hu) =
       A.zeroDivisor u hu := by

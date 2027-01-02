@@ -46,6 +46,7 @@ theorem evaluationDegree_eq : rationalDegree Q A.degree = rationalDegree R C.deg
   rw [hd, he]
 
 omit [ConnectedSpace B] in
+omit [T2Space B] in
 theorem evaluation_clearedLine_eq :
     (clearedLine A Q).picardClass = (clearedLine C R).picardClass := by
   have hd : Q = R := evaluationDivisor_eq hp φ ψ ho hc hs h g
@@ -53,6 +54,7 @@ theorem evaluation_clearedLine_eq :
   simp only [clearedLine, picardClass_roundedLine, directImage_picardClass_eq hp φ ψ]
 
 omit [ConnectedSpace B] in
+omit [T2Space B] in
 theorem evaluation_period_eq :
     commonDenominator Q * orderOf (clearedLine A Q).picardClass =
       commonDenominator R * orderOf (clearedLine C R).picardClass := by

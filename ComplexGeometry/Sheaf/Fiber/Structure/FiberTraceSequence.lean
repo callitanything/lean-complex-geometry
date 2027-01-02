@@ -34,6 +34,7 @@ variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] [Preconnected
 
 include hn in
 set_option backward.isDefEq.respectTransparency false in
+omit [T1Space B] in
 theorem shortExact_fiberTrace :
     ∃ hz : inverseFiberScalar (holomorphicFunctionsMap hp).ringMap
         (M := SheafOfModules.unit (holomorphicStructureSheaf E M)) b hb (fiberParameter b e) ≫

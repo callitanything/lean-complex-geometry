@@ -29,6 +29,7 @@ variable (D : IsCompactDivisor (fiberDivisorSection hp b))
   [Fintype ↥(divisorComponents (fiberDivisorSection hp b))] (d : finrank ℂ E = 2)
 
 include d in
+omit [T2Space B] in
 theorem fiber_primitive_square_zero (hn : (p ⁻¹' {b}).Nonempty) :
     D.primitiveDivisor.degree d D.primitiveLine = 0 :=
   D.primitive_self_eq_zero d
@@ -36,6 +37,7 @@ theorem fiber_primitive_square_zero (hn : (p ⁻¹' {b}).Nonempty) :
     (D.fiber_self_intersection hp b d)
 
 include d in
+omit [T2Space B] in
 theorem fiber_primitive_genus (hn : (p ⁻¹' {b}).Nonempty) :
     arithmeticGenus (fiberDivisorSection hp b) - 1 =
       D.multiplicity * (arithmeticGenus D.primitiveSection - 1) := by

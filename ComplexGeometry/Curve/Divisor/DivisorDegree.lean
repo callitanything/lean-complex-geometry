@@ -11,7 +11,7 @@ point lines have the same class it also determines the class of
 every divisor line.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Set
 open scoped ContDiff Manifold Classical
@@ -21,7 +21,7 @@ namespace ComplexGeometry.CurveDivisor
 variable {B : Type*} [TopologicalSpace B] [CompactSpace B]
 
 /-- Sum of local coefficients, including negative coefficients. -/
-def degree : Function.locallyFinsupp B ℤ →+ ℤ where
+@[expose] def degree : Function.locallyFinsupp B ℤ →+ ℤ where
   toFun D := ∑ᶠ b, D b
   map_zero' := by
     exact finsum_zero
@@ -29,6 +29,7 @@ def degree : Function.locallyFinsupp B ℤ →+ ℤ where
     intro D E
     exact finsum_add_distrib D.finite_support E.finite_support
 
+/-- On a compact space the degree is the finite sum of the coefficients. -/
 theorem degree_eq_sum (D : Function.locallyFinsupp B ℤ) :
     degree D = ∑ b ∈ D.finite_support.toFinset, D b := by
   exact finsum_eq_sum _ D.finite_support
@@ -50,7 +51,7 @@ theorem degree_nonneg {D : Function.locallyFinsupp B ℤ} (hD : 0 ≤ D) : 0 ≤
   intro b hb
   exact hD b
 
-variable [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T1Space B]
+variable [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
 
 theorem picardClass_eq_pow_degree {g : PicardGroup ℂ B}
     (h : ∀ b, (line (Function.locallyFinsuppWithin.single b (1 : ℤ))).picardClass = g)

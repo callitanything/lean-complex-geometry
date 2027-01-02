@@ -30,6 +30,7 @@ variable {U : Opens B} {t : HolomorphicFunction ℂ U}
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] in
 include hU ht in
+omit [T1Space B] in
 theorem exists_fiberParameterIso :
     ∃ e : (LineCocycle.trivial E (fiberTube hp.continuous U)).Iso
         (((line (point b)).pullback hp).restrict (fiberTube hp.continuous U)),

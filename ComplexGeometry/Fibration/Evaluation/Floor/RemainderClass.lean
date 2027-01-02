@@ -28,6 +28,7 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include hK
 
+omit [T1Space B] in
 theorem canonical_power_picardClass_eq_pullback_mul_remainder :
     ((canonicalLine E M).power k).picardClass =
       (((A.power k).tensor (CurveDivisor.line (floorDivisor ho hc hs h k))).pullback hp).picardClass *
@@ -38,6 +39,7 @@ theorem canonical_power_picardClass_eq_pullback_mul_remainder :
       ((CurveDivisor.line (floorDivisor ho hc hs h k)).pullback hp)).picardClass * _
   simp [floorRemainderLine, homLine, picardClass_tensor, picardClass_power]
 
+omit [T1Space B] in
 theorem canonical_power_picardClass_eq_remainder
     (hA : ((A.power k).tensor (CurveDivisor.line (floorDivisor ho hc hs h k))).IsTrivial) :
     ((canonicalLine E M).power k).picardClass = (floorRemainderLine ho hc hs h k).picardClass := by

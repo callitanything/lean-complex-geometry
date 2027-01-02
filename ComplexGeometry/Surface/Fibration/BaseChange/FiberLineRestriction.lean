@@ -26,6 +26,7 @@ variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X]
 
 local notation "s" => fiberDivisorSection hp b
 
+omit [T2Space B] in
 theorem subsingleton_fiberLine_off (x : X) (hx : p x ≠ b) :
     Subsingleton (moduleStalk (divisorModule s K) x) :=
   (isDivisorLine_divisorModule K s).subsingleton (mt (fiberDivisorSection_zero_iff hp b x).mp hx)

@@ -32,6 +32,7 @@ open Module
 
 variable (d : finrank ℂ E = 2)
 
+omit [T2Space B] in
 theorem normalPower_multidegree_eq_zero (hn : (p ⁻¹' {b}).Nonempty) (k : ℤ)
     (j : ↥(divisorComponents D.primitiveSection)) :
     D.primitiveDivisor.multidegree d

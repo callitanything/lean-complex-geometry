@@ -56,6 +56,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Descending sections to a curve | [ComplexGeometry.Fibration.DirectImage.CurveDirectImage](ComplexGeometry/Fibration/DirectImage/CurveDirectImage.lean) |
 | Vanishing on regular fibers | [ComplexGeometry.Fibration.BaseChange.RegularSectionJump](ComplexGeometry/Fibration/BaseChange/RegularSectionJump.lean) |
 | Effective divisors and arithmetic adjunction | [ComplexGeometry.Divisor.Equation.Section](ComplexGeometry/Divisor/Equation/Section.lean) and [ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction](ComplexGeometry/Surface/Adjunction/ArithmeticAdjunction.lean) |
+| Divisors and line bundles on curves | [ComplexGeometry.Curve.Point.Divisor](ComplexGeometry/Curve/Point/Divisor.lean), [ComplexGeometry.Curve.Degree.Basic](ComplexGeometry/Curve/Degree/Basic.lean), [ComplexGeometry.Curve.Divisor.Section.DivisorSheafEquiv](ComplexGeometry/Curve/Divisor/Section/DivisorSheafEquiv.lean), [ComplexGeometry.Curve.Divisor.Section.EffectiveOperations](ComplexGeometry/Curve/Divisor/Section/EffectiveOperations.lean), and [ComplexGeometry.Curve.Divisor.Section.DenseComparison](ComplexGeometry/Curve/Divisor/Section/DenseComparison.lean) |
 | Smooth hypersurfaces and their divisor lines | [ComplexGeometry.Divisor.Hypersurface.Adjunction](ComplexGeometry/Divisor/Hypersurface/Adjunction.lean) |
 | Self-intersection and genus | [ComplexGeometry.Surface.Adjunction.AdjunctionGenus](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) |
 | Local order of contact | [ComplexGeometry.Surface.Intersection.Local.LocalIntersection](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) |
@@ -736,6 +737,64 @@ example : arithmeticGenus (D.line.tensorSections D.line D.canonicalSection D.can
   arithmeticGenus_add d D.dense_ne_zero D.dense_ne_zero
 end
 ```
+
+## From a divisor on a curve to its line bundle
+
+On a complex curve, use `D : Function.locallyFinsupp C ℤ`. Its value at a point is the signed multiplicity, and `CurveDivisor.line D` is $\mathcal O_C(D)$. For $D\ge 0$ the canonical section has vanishing order $D(x)$ at $x$. The following examples recover the original divisor and compute the degree of a double point. On a compact curve, `CurveDivisor.toWeil` also identifies the divisor with a finite sum. Use `toWeil_le_iff` to compare multiplicities point by point.
+
+```lean
+section
+open CurveDivisor
+open TauCeti.AlgebraicGeometry (WeilDivisor)
+example {C : Type*} [TopologicalSpace C] [ChartedSpace ℂ C]
+    [IsManifold 𝓘(ℂ) ∞ C] (D : Function.locallyFinsupp C ℤ) (h : 0 ≤ D) (x : C) :
+    (line D).vanishingOrder (canonicalSection D h) x = ((D x).toNat : ENat) :=
+  vanishingOrder_canonicalSection D h x
+
+example {C : Type*} [TopologicalSpace C] [ChartedSpace ℂ C]
+    [IsManifold 𝓘(ℂ) ∞ C] (D : Function.locallyFinsupp C ℤ) (h : 0 ≤ D) :
+    (line D).zeroDivisorOfDense (canonicalSection D h)
+      (canonicalSection_dense_ne_zero D h) = D :=
+  zeroDivisorOfDense_canonicalSection D h
+
+example {C ι : Type*} [TopologicalSpace C] [ChartedSpace ℂ C]
+    [IsManifold 𝓘(ℂ) ∞ C] (L : LineCocycle ℂ C ι)
+    (s : L.sections) (hs : Dense {x | s.val x ≠ 0}) :
+    ∃! e : (line (L.zeroDivisorOfDense s hs)).Iso L,
+      e.sectionsEquiv (canonicalSection _ (L.zeroDivisorOfDense_nonneg hs)) = s :=
+  LineCocycle.existsUnique_iso_zeroDivisorOfDense hs
+
+example {C : Type*} [TopologicalSpace C] [CompactSpace C]
+    (A : WeilDivisor C) : toWeil (toWeil.symm A) = A :=
+  toWeil.apply_symm_apply A
+
+variable {C : Type} [TopologicalSpace C] [ChartedSpace ℂ C]
+  [IsManifold 𝓘(ℂ) ∞ C] [T2Space C] [CompactSpace C]
+
+example (D : Function.locallyFinsupp C ℤ) (U : TopologicalSpace.Opens C)
+    (s : (line D).sectionsOn U) (x : U) (hx : D x.val = 0) :
+    (divisorSectionsEquiv D U s).val x = s.val x :=
+  divisorSectionsEquiv_apply D U s x hx
+
+example (D : Function.locallyFinsupp C ℤ) (U : TopologicalSpace.Opens C)
+    (s : (line D).sectionsOn U) (x : U) (hx : 0 < D x.val) :
+    (divisorSectionsEquiv D U s).val x = 0 :=
+  TauCeti.RiemannSurface.apply_eq_zero_of_mem_divisorSections
+    (divisorSectionsEquiv D U s).property (x := x) (by rwa [toWeil_apply])
+
+example [ConnectedSpace C] (A : WeilDivisor C) :
+    (line (toWeil.symm A)).degree = WeilDivisor.degree A := by
+  rw [LineCocycle.degree_divisor, ← degree_toWeil, toWeil.apply_symm_apply]
+
+example [ConnectedSpace C] (p : C) : (line (point p + point p)).degree = 2 := by
+  rw [LineCocycle.degree_divisor, map_add, degree_point]
+  decide
+end
+```
+
+For the reverse construction on a possibly disconnected curve, assume that the nonzero locus of `s : L.sections` is dense. Use `L.zeroDivisorOfDense s hs`. Read off each multiplicity with `LineCocycle.zeroDivisorOfDense_apply`. The example uses `LineCocycle.existsUnique_iso_zeroDivisorOfDense` to send the canonical section to `s`. More generally, `LineCocycle.zeroDivisorOfDense_eq_iff_existsUnique_iso` characterizes when two sections have the same zero divisor. In the forward direction, `CurveDivisor.canonicalSection_dense_ne_zero` gives the density hypothesis and `CurveDivisor.zeroDivisorOfDense_canonicalSection` recovers the original divisor. Use `CurveDivisor.tensorIso_canonicalSections` to multiply canonical sections when adding two effective divisors.
+
+For the description by meromorphic functions, use `CurveDivisor.divisorSectionsEquiv D U` on an open set $U$. Its value agrees with the preferred coefficient of the original section at points where $D(x)=0$. The local meromorphic order must be at least $-D(x)$. At a point with $D(x)>0$, a pole is allowed and the meromorphic representative stores the value zero, even for a regular germ. This normalization says nothing about the value of the original section there. The comparison between the degree of the line bundle and the sum of the multiplicities assumes that the curve is connected.
 
 ## From a smooth hypersurface to its divisor line
 

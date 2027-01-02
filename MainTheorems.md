@@ -223,6 +223,8 @@ $$
 
 The degree is defined using divisors. See [`LineCocycle.riemannRoch`](ComplexGeometry/Curve/RiemannRoch/Basic.lean).
 
+The [divisor construction](FirstSteps.md#from-a-divisor-on-a-curve-to-its-line-bundle) takes signed multiplicities with locally finite support. When the curve is compact, [the comparison with finite sums](ComplexGeometry/Curve/Divisor/WeilComparison.lean) preserves the coefficients, addition and degree.
+
 ### Serre duality for line bundles on compact Riemann surfaces
 
 The residue pairing gives a complex linear isomorphism

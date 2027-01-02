@@ -24,10 +24,12 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {ι κ : Type*} {L : LineCocycle E X ι} {s : L.sections} (A : LineCocycle ℂ B κ)
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] in
+omit [T1Space B] in
 theorem fiberDivisor_support :
     {x | (fiberDivisorSection hp b).val x = 0} = p ⁻¹' {b} :=
   Set.ext (fiberDivisorSection_zero_iff hp b)
 
+omit [T1Space B] in
 theorem compact_fiberDivisorSection [PreconnectedSpace X] (hpr : IsProperMap p)
     (h : ∃ x, p x ≠ b) : IsCompactDivisor (fiberDivisorSection hp b) :=
   ⟨dense_fiberDivisorSection hp b h,by
@@ -58,6 +60,7 @@ theorem degree_pullback_of_constant (D : IsCompactDivisor s)
 
 variable (D : IsCompactDivisor (fiberDivisorSection hp b))
 
+omit [T1Space B] in
 theorem component_degree_pullback (i : ↥(divisorComponents (fiberDivisorSection hp b))) :
     (D.componentDivisor i).degree d (A.pullback hp) = 0 := by
   apply (D.componentDivisor i).degree_pullback_of_constant hp b
@@ -65,13 +68,16 @@ theorem component_degree_pullback (i : ↥(divisorComponents (fiberDivisorSectio
   exact (fiberDivisorSection_zero_iff hp b x).mp (component_zero i
     (((D.component i).isReduced_reducedSection.eq_zero_iff x).mp hx))
 
+omit [T1Space B] in
 theorem component_degree_fiber (i : ↥(divisorComponents (fiberDivisorSection hp b))) :
     (D.componentDivisor i).degree d ((CurveDivisor.line (CurveDivisor.point b)).pullback hp) = 0 :=
   D.component_degree_pullback hp b _ d i
 
+omit [T1Space B] in
 theorem degree_fiber_zero (A : LineCocycle ℂ B κ) : D.degree d (A.pullback hp) = 0 :=
   D.degree_pullback_of_constant hp b A d (fun x ↦ (fiberDivisorSection_zero_iff hp b x).mp)
 
+omit [T1Space B] in
 theorem fiber_self_intersection :
     D.degree d ((CurveDivisor.line (CurveDivisor.point b)).pullback hp) = 0 :=
   D.degree_fiber_zero hp b d _

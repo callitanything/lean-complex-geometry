@@ -25,6 +25,7 @@ variable {B ι : Type*} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold �
 
 include ht
 
+omit [T1Space B] in
 theorem zero_loss_of_section {s : (roundedLine A Q k).sections} (hs : s ≠ 0) :
     roundingLoss Q k = 0 ∧ ∀ b, s.val b ≠ 0 := by
   have hcorr := isTorsion_roundedLine_correction A Q k ht
@@ -36,6 +37,7 @@ theorem zero_loss_of_section {s : (roundedLine A Q k).sections} (hs : s ≠ 0) :
   rw [canonicalSection_apply] at hh
   simpa using hh
 
+omit [T1Space B] in
 theorem period_dvd_of_section {s : (roundedLine A Q k).sections} (hs : s ≠ 0) :
     commonDenominator Q * orderOf (clearedLine A Q).picardClass ∣ k := by
   obtain ⟨hloss, hframe⟩ := zero_loss_of_section A Q k ht hs

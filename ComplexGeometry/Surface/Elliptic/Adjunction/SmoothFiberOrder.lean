@@ -34,10 +34,12 @@ variable (D : IsCompactDivisor (fiberDivisorSection hp b))
 include hc hf d
 
 omit [CompactSpace X] in
+omit [T2Space B] in
 theorem degree_canonical_of_fiber_factor :
     D.degree d (canonicalLine E X) = 0 :=
   D.degree_of_factor_on_fiber hp b hc d A hf D (fun x ↦ (fiberDivisorSection_zero_iff hp b x).mp)
 
+omit [T2Space B] in
 theorem primitive_genus_of_fiber_factor :
     arithmeticGenus D.primitiveSection = 1 :=
   D.primitive_arithmeticGenus_eq_one d (connected_fiber_support hp b (hc b)).nonempty

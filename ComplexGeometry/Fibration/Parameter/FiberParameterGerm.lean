@@ -18,7 +18,7 @@ namespace ComplexGeometry
 open CurveDivisor holomorphicGerms
 
 variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
-  [T1Space B] [IsManifold 𝓘(ℂ) ∞ B] (b : B) {D : Opens B} (i : D ≤ (line (point b)).domain b)
+  [IsManifold 𝓘(ℂ) ∞ B] (b : B) {D : Opens B} (i : D ≤ (line (point b)).domain b)
 
 theorem fiberParameter_apply (x : D) :
     fiberParameter b i x = curveParameter b x.val := by

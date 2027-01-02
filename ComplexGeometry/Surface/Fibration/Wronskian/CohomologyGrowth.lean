@@ -29,6 +29,7 @@ variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(�
   (hs : Surjective p) (b : B)
 
 include hs
+omit [T2Space B] in
 theorem fiber_line_square_zero (d : finrank ℂ E = 2) :
     let F := (line (point b)).pullback hp
     F.intersectionNumber d F = 0 := by

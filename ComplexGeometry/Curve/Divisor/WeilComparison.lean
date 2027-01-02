@@ -11,7 +11,7 @@ On a compact base the same coefficients give a finite divisor with the
 same degree.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Filter Function Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -25,7 +25,7 @@ open TauCeti.RiemannSurface
 variable {B : Type*} [TopologicalSpace B] [CompactSpace B]
 
 /-- The finite divisor with the same coefficients on a compact base. -/
-def toWeil : Function.locallyFinsupp B ℤ ≃+ WeilDivisor B := by
+@[expose] def toWeil : Function.locallyFinsupp B ℤ ≃+ WeilDivisor B := by
   classical
   refine
     { toFun := fun D ↦ Finsupp.ofSupportFinite D D.finite_support
@@ -49,14 +49,23 @@ def toWeil : Function.locallyFinsupp B ℤ ≃+ WeilDivisor B := by
     intro b
     rfl
 
+/-- The finite divisor has the same coefficient at every point. -/
 @[simp] theorem toWeil_apply (D : Function.locallyFinsupp B ℤ) (b : B) :
     toWeil D b = D b := by
   rfl
 
+/-- The inverse comparison preserves each coefficient. -/
 @[simp] theorem toWeil_symm_apply (D : WeilDivisor B) (b : B) :
     toWeil.symm D b = D b := by
   rfl
 
+/-- The finite and locally finite presentations have the same coefficientwise order. -/
+theorem toWeil_le_iff (D E : Function.locallyFinsupp B ℤ) :
+    toWeil D ≤ toWeil E ↔ D ≤ E := by
+  rw [Finsupp.le_def, Function.locallyFinsuppWithin.le_def]
+  simp only [toWeil_apply, Pi.le_def]
+
+/-- The finite and locally finite presentations have the same degree. -/
 @[simp] theorem degree_toWeil (D : Function.locallyFinsupp B ℤ) :
     WeilDivisor.degree (toWeil D) = degree D := by
   exact WeilDivisor.degree_ofSupportFinite D.finite_support

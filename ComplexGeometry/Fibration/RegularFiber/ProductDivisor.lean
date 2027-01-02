@@ -23,6 +23,7 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X]
   [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
 
+omit [T2Space B] in
 theorem isDefiningSection_product_slice (b : B) :
     IsDefiningSection (fiberDivisorSection (contMDiff_product_snd
       (F := E) (X := X)) b) (range (fun x : X ↦ (x,b))) := by
