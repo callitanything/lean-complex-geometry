@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 open Oka.Grauert.AtPoint
 
-theorem isolated_of_stalk (h : ∀ y ∈ U, y ≠ x → Subsingleton (moduleStalk A y)) :
+private theorem isolated_of_stalk (h : ∀ y ∈ U, y ≠ x → Subsingleton (moduleStalk A y)) :
     isolated (B := holomorphicFunctions E M) A x U := by
   intro W i hw s
   apply eq_of_moduleGerm_eq
@@ -34,7 +34,7 @@ theorem isolated_of_stalk (h : ∀ y ∈ U, y ≠ x → Subsingleton (moduleStal
 
 variable [T2Space M]
 
-theorem compactSupport_open_of_stalk (hx : x ∈ U)
+private theorem compactSupport_open_of_stalk (hx : x ∈ U)
     (h : ∀ y ∈ U, y ≠ x → Subsingleton (moduleStalk A y)) :
     IsCompact (moduleSupport (Open.restrict U A)) := by
   apply (isCompact_singleton (x := (⟨x,hx⟩ : U))).of_isClosed_subset (support_closed _)

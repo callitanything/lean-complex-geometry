@@ -169,7 +169,7 @@ theorem surjective_complexClosedParts : Surjective (complexClosedParts E M k) :=
   · exact congrArg (deRhamCohomology.mk 𝓘(ℝ,E) k) (Subtype.ext (re_complexFormOfParts α.val β.val))
   · exact congrArg (deRhamCohomology.mk 𝓘(ℝ,E) k) (Subtype.ext (im_complexFormOfParts α.val β.val))
 
-theorem complexFormOfParts_mem_exact {a b : SmoothForm 𝓘(ℝ,E) M ℝ k} (ha : a ∈ exactForms 𝓘(ℝ,E) M k)
+private theorem complexFormOfParts_mem_exact {a b : SmoothForm 𝓘(ℝ,E) M ℝ k} (ha : a ∈ exactForms 𝓘(ℝ,E) M k)
     (hb : b ∈ exactForms 𝓘(ℝ,E) M k) : complexFormOfParts (a,b) ∈ complexExactForms E M k := by
   cases k with
   | zero =>

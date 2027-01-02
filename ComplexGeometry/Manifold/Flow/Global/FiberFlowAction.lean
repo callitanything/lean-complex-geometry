@@ -36,7 +36,7 @@ theorem holomorphic (t : ℂ) :
 theorem trajectory : IsHolomorphicTrajectory V (fun t ↦ F t x) :=
   isHolomorphicTrajectory_iff_forall.mpr fun t ↦ (hF.solution x hx t).trajectory
 
-theorem undo (t : ℂ) : F (-t) (F t x) = x := by
+private theorem undo (t : ℂ) : F (-t) (F t x) = x := by
   rw [hF.add x hx,neg_add_cancel,hF.initial hx]
 
 theorem mem_periods_iff :

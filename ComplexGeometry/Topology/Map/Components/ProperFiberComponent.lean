@@ -32,7 +32,7 @@ theorem saturated_clopen_part : project p ⁻¹' (project p '' (U : Set X)) = (U
   exact fiber_component_subset_clopen_part hp hs hc hx ((project_eq_iff p).mp he.symm)
 
 include hc hs in
-theorem isOpen_image_clopen_part : IsOpen (project p '' (U : Set X)) := by
+private theorem isOpen_image_clopen_part : IsOpen (project p '' (U : Set X)) := by
   apply (isQuotientMap_project p).isOpen_preimage.mp
   rw [saturated_clopen_part hp hs hc]
   exact U.isOpen

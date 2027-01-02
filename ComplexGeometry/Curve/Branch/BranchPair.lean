@@ -56,7 +56,7 @@ theorem across (v : ℂ) :
 
 include hg
 
-theorem surjective_pair : Surjective ((modelDifferential E ℂ f x).prod
+private theorem surjective_pair : Surjective ((modelDifferential E ℂ f x).prod
     (modelDifferential E ℂ g x)) := by
   rintro ⟨u,v⟩
   refine ⟨modelDifferential ℂ E i b u + modelDifferential ℂ E i c v,?_⟩

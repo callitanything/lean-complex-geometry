@@ -32,7 +32,7 @@ def bundleCoord (x : M) : V x ≃ₗ[ℂ] ℂ :=
 def bundleFactor (i j x : M) : ℂ :=
   (trivializationAt ℂ V i).coordChangeL ℂ (trivializationAt ℂ V j) x 1
 
-theorem bundleFactor_mul (i j x : M) (z : ℂ) :
+private theorem bundleFactor_mul (i j x : M) (z : ℂ) :
     bundleFactor V i j x * z =
       (trivializationAt ℂ V i).coordChangeL ℂ (trivializationAt ℂ V j) x z := by
   have h := (trivializationAt ℂ V i).coordChangeL ℂ (trivializationAt ℂ V j) x |>.map_smul z (1 : ℂ)

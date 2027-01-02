@@ -48,7 +48,7 @@ def offset (x : Fin 2 → ℝ) : ℝ := x 0 * d.c 0 + x 1 * d.c 1 + d.quadratic 
 def element (l : Fin 2 → ℤ) (k : ℤ) : UpperAffine :=
   shift (d.base (cast l)) (d.slope (cast l)) (d.offset (cast l) + k * d.D : ℝ)
 
-theorem offset_add (x y : Fin 2 → ℝ) :
+private theorem offset_add (x y : Fin 2 → ℝ) :
     d.offset x + d.offset y + d.slope x * d.base y =
       d.offset (x + y) - d.r * d.D * x 1 * y 0 := by
   simp only [offset, quadratic, slope, base, Pi.add_apply, ← d.area]

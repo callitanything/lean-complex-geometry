@@ -70,7 +70,7 @@ theorem surjective : Surjective t.proj := by
 
 variable [IsZLattice ℝ F] [T2Space Y]
 
-theorem covering_coord : IsCoveringMap (uncurry t.coord) := by
+private theorem covering_coord : IsCoveringMap (uncurry t.coord) := by
   have := compactSpace_complexTorus F
   exact isCoveringMap_of_fiber_coordinates (isCoveringMap_translationProjection B)
     t.bundle.1.continuous t.continuous (fun z ↦ (t.hol z).2.1) (fun z ↦ (t.hol z).injective)

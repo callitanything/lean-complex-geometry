@@ -63,17 +63,17 @@ def deform (u : ℂ) : P.d.extension.group →* UpperAffine where
     apply UpperAffine.ext <;> simp [P.degree_mul, P.rotation_eq_one]
     ring
 
-theorem deform_t (u : ℂ) (g : P.d.extension.group) :
+private theorem deform_t (u : ℂ) (g : P.d.extension.group) :
     (P.deform u g).t = g.val.t + P.degree g * (u - P.d.t) := rfl
 
-theorem deform_level (u : ℂ) (l : P.d.extension.level) :
+private theorem deform_level (u : ℂ) (l : P.d.extension.level) :
     P.deform u (P.d.extension.inclusion l) = l.val := by
   apply UpperAffine.ext <;> try rfl
   rw [P.deform_t, P.degree_level]
   simp
   rfl
 
-theorem deform_step (u : ℂ) :
+private theorem deform_step (u : ℂ) :
     P.deform u P.d.extension.stepLift = (P.atParam u).step := by
   apply UpperAffine.ext <;> try rfl
   rw [P.deform_t, P.degree_step]

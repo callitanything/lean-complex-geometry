@@ -29,7 +29,7 @@ variable {E M N : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimen
   (hd : Dense (σ '' Sᶜ))
 
 include hi in
-theorem transfer_leftInverse (n : ℕ) :
+private theorem transfer_leftInverse (n : ℕ) :
     LeftInverse (h.transfer hS hσ (n : ℤ)) (pluricanonicalPullback hφ n) := by
   intro f
   apply canonicalPower_ext_of_dense h.dense_compl
@@ -47,7 +47,7 @@ theorem transfer_leftInverse (n : ℕ) :
     mul_comm (mapJacobian E σ y (σ y) y), hone, one_zpow, one_mul]
 
 include hi hd in
-theorem transfer_rightInverse (n : ℕ) :
+private theorem transfer_rightInverse (n : ℕ) :
     RightInverse (h.transfer hS hσ (n : ℤ)) (pluricanonicalPullback hφ n) := by
   intro f
   apply (h.transfer_injective hS hσ (n : ℤ) hd)

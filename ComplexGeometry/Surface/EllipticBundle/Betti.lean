@@ -28,7 +28,7 @@ namespace EllipticCoordinates
 
 variable (t : EllipticCoordinates E B F f)
 
-theorem characterPullback_vertical_eq_bot (hc : t.linearCharacter ≠ 1) :
+private theorem characterPullback_vertical_eq_bot (hc : t.linearCharacter ≠ 1) :
     LinearMap.range (characterPullback t.vertical) = ⊥ := by
   obtain ⟨g, hg⟩ : ∃ g, t.linearCharacter g ≠ 1 := by
     by_contra! h

@@ -62,7 +62,7 @@ def restrictTensor (h : V ≤ U) : onOpen A U ⊗[HolomorphicFunction E U] onOpe
 
 variable {A B}
 
-theorem restrictTensor_eq (h : V ≤ U) (z : onOpen A U ⊗[HolomorphicFunction E U] onOpen B U) :
+private theorem restrictTensor_eq (h : V ≤ U) (z : onOpen A U ⊗[HolomorphicFunction E U] onOpen B U) :
     ((Modules.underlying (holomorphicRingedSpace E X)).obj A ⊗
       (Modules.underlying (holomorphicRingedSpace E X)).obj B).map (homOfLE h).op z =
         restrictTensor A B h z := by

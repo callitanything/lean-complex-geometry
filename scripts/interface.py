@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 CORE = "ComplexGeometry"
 HRR = "ComplexGeometryHRR"
@@ -120,26 +121,42 @@ def check_unknown(root, records, public, *, hrr):
 
 
 def read_exceptions(root):
-    """Read the short vendored names approved for statements, each with its reason."""
+    """Map each approved short name to the declarations it is approved for, or to None for all."""
     path = root / "Tests/interface-exceptions.json"
     rows = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-    if (type(rows) is not list or any(type(r) is not dict or r.keys() != {"name", "reason"} or
-            type(r["reason"]) is not str or not r["reason"].strip() for r in rows)):
-        raise ValueError("Expected a name and a reason for each approved short name")
-    return names([r["name"] for r in rows], path, ordered=True)
+    if (type(rows) is not list or any(type(r) is not dict or r.keys() - {"declarations"} != {"name", "reason"}
+            or type(r["reason"]) is not str or not r["reason"].strip() for r in rows)):
+        raise ValueError("Expected a name, a reason and optional declarations for each approved short name")
+    names([r["name"] for r in rows], path, ordered=True)
+    allowed = {}
+    for row in rows:
+        scope = row.get("declarations")
+        if "declarations" in row and not names(scope, row["name"], ordered=True):
+            raise ValueError(f"Empty list of declarations for {row['name']}")
+        allowed[row["name"]] = None if "declarations" not in row else frozenset(scope)
+    return allowed
+
+
+def approved(allowed, short, name):
+    return short in allowed and (allowed[short] is None or name in allowed[short])
 
 
 def apply_exceptions(records, allowed):
-    """Drop the finding only when every short name in the statement is approved."""
-    for item in records.values():
-        if item["shortVendorNames"] and set(item["shortVendorNames"]) <= allowed:
+    """Drop the finding only when every short name in the statement is approved for the declaration."""
+    for name, item in records.items():
+        short = item["shortVendorNames"]
+        if short and all(approved(allowed, k, name) for k in short):
             item["flags"].remove("shortVendorName")
 
 
 def check_exceptions(records, public, allowed):
-    used = {k for name in public for k in records[name]["shortVendorNames"]}
-    if allowed - used:
-        raise ValueError(f"Approved short names not used in a public statement: {sorted(allowed - used)}")
+    """Require a use of every approval, in each declaration to which it is limited."""
+    used = {(k, name) for name in public for k in records[name]["shortVendorNames"]}
+    for short, scope in allowed.items():
+        stale = ([name for name in sorted(scope) if (short, name) not in used] if scope is not None
+                 else [] if any(k == short for k, _ in used) else ["any public statement"])
+        if stale:
+            raise ValueError(f"Approved short name {short} not used in {stale}")
 
 
 def source_modules(root, library):
@@ -423,6 +440,9 @@ def load_snapshot(root):
 
 
 def compare(expected, actual, *, strict=False):
+    # Reports have no visibility count. check_visible compares it after the separate probe.
+    if type(expected) is dict:
+        expected = {key: value for key, value in expected.items() if key != "visibleInternal"}
     if type(expected) is not dict or expected.keys() != actual.keys():
         raise ValueError("Unexpected interface snapshot fields")
     errors = []
@@ -483,6 +503,63 @@ def collect(root, *, hrr):
     return records
 
 
+# A user's file begins with `module`, so names reached only through a private import are absent.
+PROBE = r"""
+set_option maxHeartbeats 2000000 in
+run_cmd do
+  let some path ← IO.getEnv "CG_VISIBILITY_LIST" | throwError "missing name list"
+  let xs ← IO.FS.lines path
+  for s in xs do
+    let n := s.toName
+    unless n.toString == s do throwError "unexpected name {s}"
+    let resolutions ← Lean.resolveGlobalName n false
+    if resolutions.contains (n, []) then
+      IO.println s!"visible {s}"
+    else
+      IO.println s!"absent {s}"
+"""
+
+
+def visible_names(root, imports, requested, label):
+    """Return the requested names that a user of the given imports can resolve."""
+    header = "module\nimport Lean\n" + "".join(f"import {m}\n" for m in sorted(imports))
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "names.txt"
+        path.write_text("".join(n + "\n" for n in sorted(requested)), encoding="utf-8")
+        job = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=root, input=header + PROBE,
+                             env={**environment(root.name == "hrr"), "CG_VISIBILITY_LIST": str(path)},
+                             capture_output=True, text=True)
+    rows = {}
+    for line in job.stdout.splitlines():
+        status, _, name = line.partition(" ")
+        if status not in {"visible", "absent"} or name in rows:
+            raise ValueError(f"{label} unexpected response {line}")
+        rows[name] = status == "visible"
+    if job.returncode or job.stderr.strip() or rows.keys() != set(requested):
+        raise ValueError(f"{label} incomplete response {job.returncode} {job.stderr}")
+    return {name for name, present in rows.items() if present}
+
+
+def count_visible_internal(root, records, public, *, hrr):
+    """Count the unselected names that the root import exposes, and require every selected name."""
+    library = HRR if hrr else CORE
+    seen = visible_names(root, {library}, records.keys(), library)
+    if public - seen:
+        raise ValueError(f"Selected names not visible from {library}: {sorted(public - seen)}")
+    return len(seen - public)
+
+
+def check_visible(limit, count):
+    if type(limit) is not int or limit < 0:
+        raise ValueError(f"Invalid limit for visible internal names: {limit}")
+    if count > limit:
+        raise ValueError(f"Visible internal names: {count} exceeds {limit}. "
+                         "Make new helpers private or import their module without `public`.")
+    if count < limit:
+        raise ValueError(f"Visible internal names: {count} is below {limit}. "
+                         f"Lower visibleInternal to {count} in Tests/interface.json.")
+
+
 def require_build(root, *, hrr):
     # A standalone invocation cannot assume the imported artifacts match
     # the source ranges. The full check builds these targets itself.
@@ -504,12 +581,17 @@ def check_interface(root, *, hrr=False, snapshot=False, strict=False):
     check_unknown(root, records, report["public"], hrr=hrr)
     if not hrr:
         check_exceptions(records, report["public"], read_exceptions(root))
+    visible = count_visible_internal(root, records, report["public"].keys(), hrr=hrr)
     if snapshot:
         # Updating public findings must never reset the internal ceilings.
         if (root / "Tests/interface.json").exists():
-            limits = load_snapshot(root)["internalLimits"]
+            old = load_snapshot(root)
+            limits = old["internalLimits"]
             compare({**report, "internalLimits": limits}, report)
             report["internalLimits"] = limits
+            # A snapshot may lower the count but never raise it.
+            check_visible(min(visible, old["visibleInternal"]), visible)
+        report["visibleInternal"] = visible
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
     if hrr:
@@ -518,9 +600,11 @@ def check_interface(root, *, hrr=False, snapshot=False, strict=False):
                    if core.get(name) not in ("definition", "inductive")}
         if missing:
             raise ValueError(f"Missing core interface dependencies: {sorted(missing)}")
-    compare(load_snapshot(root), report, strict=strict)
+    baseline = load_snapshot(root)
+    compare(baseline, report, strict=strict)
+    check_visible(baseline.get("visibleInternal"), visible)
     n = len(report["public"])
-    print(f"{HRR if hrr else CORE} interface: {n} public, {len(records) - n} internal.")
+    print(f"{HRR if hrr else CORE} interface: {n} public, {len(records) - n} internal, {visible} of them visible.")
     for key in FLAGS:
         print(f"  {key}: {len(report['findings'][key])} public, {report['internalLimits'][key]} internal")
 

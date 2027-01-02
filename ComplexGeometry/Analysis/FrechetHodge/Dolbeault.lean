@@ -44,7 +44,7 @@ open Hodge Hodge.DisplayProbe
     (finite_complex g h (FormTopology.canonical P) p)).trans
       ((FormTopology.canonical P).algebraic p q)
 
-theorem harmonic_vanish (p q : ℕ) (hq : n < q) : Harmonic (complex g h p) q = ⊥ := by
+private theorem harmonic_vanish (p q : ℕ) (hq : n < q) : Harmonic (complex g h p) q = ⊥ := by
   have : Subsingleton (Dolbeault.Dol P p q) := Hodge.dol_excess b (Or.inr hq)
   have : Subsingleton (Harmonic (complex g h p) q) := (harmonicDol g h p q).injective.subsingleton
   apply le_antisymm ?_ bot_le

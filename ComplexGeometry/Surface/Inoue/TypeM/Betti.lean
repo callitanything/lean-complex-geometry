@@ -17,7 +17,7 @@ namespace ComplexGeometry.InoueMData
 
 variable (d : InoueMData)
 
-theorem norm_ne : ‖d.b‖ ≠ 1 := by
+private theorem norm_ne : ‖d.b‖ ≠ 1 := by
   intro h
   have he := d.volume
   rw [h, one_pow, mul_one] at he

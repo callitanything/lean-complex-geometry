@@ -19,7 +19,7 @@ namespace ComplexGeometry.Singular
 def mulRight (M : ModuleCat.{0} ℤ) : M ⊗ integerCoefficients.{0} ⟶ M :=
   (M ◁ (ULift.moduleEquiv (M := ℤ) (R := ℤ)).toModuleIso.hom) ≫ (ρ_ M).hom
 
-theorem mulRight_tmul (M : ModuleCat.{0} ℤ) (x : M) (a : ULift.{0} ℤ) :
+private theorem mulRight_tmul (M : ModuleCat.{0} ℤ) (x : M) (a : ULift.{0} ℤ) :
     mulRight M (x ⊗ₜ a) = a.down • x := by
   rw [mulRight, ConcreteCategory.comp_apply, ModuleCat.MonoidalCategory.whiskerLeft_apply,
     ModuleCat.MonoidalCategory.rightUnitor_hom_apply]

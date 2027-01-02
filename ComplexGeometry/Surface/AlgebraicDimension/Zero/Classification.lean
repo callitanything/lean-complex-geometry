@@ -45,7 +45,7 @@ theorem change_coeff_real (L : LineCocycle E X ι) (u : X → ℂ)
   exact L.coeff_change u hz.1 hz.2
 
 omit [T2Space X] [IsManifold 𝓘(ℂ, E) ∞ X] [FiniteDimensional ℂ E] [CompactSpace X] [ConnectedSpace X] in
-theorem pair_smooth (L : LineCocycle E X ι) (u : ∀ x, P L x)
+private theorem pair_smooth (L : LineCocycle E X ι) (u : ∀ x, P L x)
     (hu : ContMDiff D 𝒯 ∞ (fun x ↦ (⟨x,u x⟩ : TotalSpace (ℂ × ℂ) (P L)))) (x : X) :
     ∀ᶠ y in 𝓝 x, ContMDiffAt D 𝓘(ℝ,ℂ × ℂ) ∞ (fun z ↦ coord₂ L x z (u z)) y := by
   have h (y : X) : ContMDiffAt D 𝓘(ℝ,ℂ × ℂ) ∞ (fun z ↦ coord₂ L y z (u z)) y :=
@@ -58,7 +58,7 @@ theorem pair_smooth (L : LineCocycle E X ι) (u : ∀ x, P L x)
   exact hy₀.prodMk_space hy₁
 
 omit [T2Space X] [IsManifold 𝓘(ℂ, E) ∞ X] [FiniteDimensional ℂ E] [CompactSpace X] [ConnectedSpace X] in
-theorem raw_of_frame {L : LineCocycle E X ι} (h : HasPairFrame L) :
+private theorem raw_of_frame {L : LineCocycle E X ι} (h : HasPairFrame L) :
     ∃ p, RawPair L p := by
   obtain ⟨e,f,hf,he⟩ := h
   let r : Fin 2 → ℂ × ℂ := ![(1,0),(0,1)]
@@ -71,7 +71,7 @@ theorem raw_of_frame {L : LineCocycle E X ι} (h : HasPairFrame L) :
   exact pair_smooth L (fun y ↦ e y (r j)) h' x
 
 omit [ConnectedSpace X] in
-theorem no_empty_pair (d : finrank ℂ E = 2) {L : LineCocycle E X ι}
+private theorem no_empty_pair (d : finrank ℂ E = 2) {L : LineCocycle E X ι}
     (h : HasPairFrame L) (hs : NoPairSections L) (hp : Adjoint.Perturbed E X) : False := by
   obtain ⟨p,hr⟩ := raw_of_frame h
   obtain ⟨G,hG,h₀,h₁⟩ := hr.rows

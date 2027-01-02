@@ -58,7 +58,7 @@ theorem injective_mfderiv_inclusion (b : R.Curve) :
 theorem range_inclusion : range R.inclusion = {y | R.strict.val y = 0} :=
   Subtype.range_coe
 
-theorem strict_zero (b : R.Curve) : R.strict.val (R.inclusion b) = 0 :=
+private theorem strict_zero (b : R.Curve) : R.strict.val (R.inclusion b) = 0 :=
   Subtype.property b
 
 /-- The map to the original surface. -/

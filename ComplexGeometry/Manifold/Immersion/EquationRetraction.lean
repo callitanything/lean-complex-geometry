@@ -17,7 +17,7 @@ namespace ComplexGeometry
 variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace B] [ChartedSpace ℂ B]
 
-theorem hasFDerivAt_of_modelDifferential {x : X} {g : X → B}
+private theorem hasFDerivAt_of_modelDifferential {x : X} {g : X → B}
     (hg : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ) ∞ g x) :
     HasFDerivAt (chartAt ℂ (g x) ∘ g ∘ (chartAt E x).symm)
       (show E →L[ℂ] ℂ from mfderiv 𝓘(ℂ,E) 𝓘(ℂ) g x) (chartAt E x x) := by

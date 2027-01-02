@@ -31,7 +31,7 @@ theorem time_zpow (n : ℤ) (x : InouePlane) :
   rw [height_smul, zpow_a, Real.log_mul (zpow_pos d.step.pos _).ne' (height_pos x).ne',
     Real.log_zpow, add_div, mul_div_cancel_right₀ _ (Real.log_pos d.expands).ne', add_comm]
 
-theorem exists_height (x : InouePlane) :
+private theorem exists_height (x : InouePlane) :
     ∃ n : ℤ, height (d.step ^ n • x) ∈ Icc 1 d.step.a := by
   let n : ℤ := -⌊d.time x⌋
   have he : d.time (d.step ^ n • x) = Int.fract (d.time x) := by
