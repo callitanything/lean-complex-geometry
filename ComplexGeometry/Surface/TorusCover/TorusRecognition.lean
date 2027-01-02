@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.Surface.TorusCover.TorusCoverOrder
 public import ComplexGeometry.Torus.Deck
 import ComplexGeometry.Manifold.Quotient.CommonQuotient
+public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Topology.Covering.Deck
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+public import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusCoverOrder
+public import ComplexGeometry.Torus.Lift
+public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Recognizing a torus among surfaces covered by a torus

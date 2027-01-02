@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.HolomorphicForm.Basic
+import ComplexGeometry.Manifold.Germ.ScalarGerm
 
 /-!
 # Holomorphic forms of degree zero and the structure sheaf

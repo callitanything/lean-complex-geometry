@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownRegular
-public import ComplexGeometry.Surface.Exceptional.ExceptionalImage
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownRegular
+import ComplexGeometry.Surface.Exceptional.ExceptionalImage
+public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A point blow-down preserves disjoint exceptional curves

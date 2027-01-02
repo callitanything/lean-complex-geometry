@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Chart.Overlap
 public import ComplexGeometry.Sheaf.Stein.CoordinateBidisc
+public import ComplexGeometry.Surface.Blowup.PointBlowupCharts
 
 /-!
 # Pairs of coordinate bidiscs in any neighborhood of the exceptional fiber

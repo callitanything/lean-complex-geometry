@@ -1,6 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+import ComplexGeometry.Algebra.IntersectionMatrix.IntegralIntersection
+import ComplexGeometry.Algebra.IntersectionMatrix.IntersectionDiagonal
+import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveIntersections
+import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+import ComplexGeometry.Surface.Divisor.Connected.WeightedConnectedness
 
 /-!
 # Zariski's lemma for a connected divisor perpendicular to each of its components

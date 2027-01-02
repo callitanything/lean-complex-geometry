@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.FiberArms
 public import ComplexGeometry.Algebra.IntersectionMatrix.ArmCover
+public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Component.FiberGraph
 
 /-! # Three-arm component graphs of elliptic fibers -/
 

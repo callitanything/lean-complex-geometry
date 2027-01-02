@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
-public import ComplexGeometry.AnalyticSet.Period.AnalyticPeriod
+import ComplexGeometry.AnalyticSet.Period.AnalyticPeriod
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import ComplexGeometry.AnalyticSet.Period.DiscPeriodTest
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Extending periods across arbitrary analytic zero sets

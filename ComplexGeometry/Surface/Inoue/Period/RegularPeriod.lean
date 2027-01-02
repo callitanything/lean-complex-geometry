@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.TubeBetti
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Surface.Inoue.Period.TubeBetti
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Surface.Inoue.Family.InoueOverOpen
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
+import ComplexGeometry.Surface.Inoue.Period.TubePeriod
+import ComplexGeometry.Topology.Betti.BettiCharacter
 
 /-!
 # The first Betti number for a map with Inoue regular fibers

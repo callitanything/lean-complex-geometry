@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.PuncturePaths
-public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantRestriction
+import ComplexGeometry.Fibration.Plane.PuncturePaths
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantRestriction
 public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelRestriction
 
 /-!

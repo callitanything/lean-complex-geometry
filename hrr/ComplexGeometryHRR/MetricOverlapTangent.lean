@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricOverlapFrames
+public import ComplexGeometry.Analysis.Dolbeault.FixedDisplay
 
 @[expose] public section
 

@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Component.TrivialDegrees
-public import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
-public import ComplexGeometry.Fibration.Connected.ProperFiberPaths
+import ComplexGeometry.LineBundle.Root.Component.TrivialDegrees
+import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
+import ComplexGeometry.Fibration.Connected.ProperFiberPaths
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # The twelfth canonical power near an irreducible fiber with bi-elliptic neighbors

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Function.SquareMaximum
+import ComplexGeometry.Manifold.Function.SquareMaximum
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
+import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
 /-!
 # The corrected square on a connected open neighborhood

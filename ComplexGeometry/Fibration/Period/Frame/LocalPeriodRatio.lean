@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Exponential.PeriodExponentialLocal
+import ComplexGeometry.Sheaf.Period.Exponential.PeriodExponentialLocal
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
+import ComplexGeometry.Analysis.HalfPlane.PeriodExponential
 
 /-!
 # A constant exponential makes the period locally constant

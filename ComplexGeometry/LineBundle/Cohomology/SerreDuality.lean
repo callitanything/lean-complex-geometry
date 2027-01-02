@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Duality.Dimensions
+import ComplexGeometry.Sheaf.Duality.Dimensions
+public import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
+public import ComplexGeometry.Sheaf.Duality.Groups.Basic
+public import ComplexGeometry.Sheaf.Duality.Groups.Comparison
+public import ComplexGeometry.Sheaf.Duality.Groups.Equivalence
 
 /-!
 # Serre duality for the cohomology of a holomorphic line bundle

@@ -2,6 +2,7 @@ module
 public import ComplexGeometry.LineBundle.Section.Power.FrameTransition
 public import ComplexGeometry.LineBundle.Exponential.IntegralTransitions
 public import ComplexGeometry.Manifold.Extension.LocallyConstantPower
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Locally constant transitions of compatible frames

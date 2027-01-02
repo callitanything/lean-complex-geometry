@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.ProductChart
-public import ComplexGeometry.Torus.EllipticCurve.Multiplication
-public import ComplexGeometry.Surface.Bielliptic.Group.Rotation
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductChart
+import ComplexGeometry.Torus.EllipticCurve.Multiplication
+import ComplexGeometry.Surface.Bielliptic.Group.Rotation
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
 
 /-!
 # A torsion shift and a fiber rotation in product coordinates

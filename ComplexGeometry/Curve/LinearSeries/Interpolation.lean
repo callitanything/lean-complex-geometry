@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Divisor.Jet.Curve
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import ComplexGeometry.Curve.SerreDuality.Basic
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Simultaneous interpolation along an effective divisor

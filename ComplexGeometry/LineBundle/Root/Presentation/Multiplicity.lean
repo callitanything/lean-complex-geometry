@@ -1,8 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Presentation.Basic
-public import ComplexGeometry.Divisor.Arc.ArcOrder
-public import ComplexGeometry.LineBundle.Sheaf.Module
 
 /-!
 # A root presentation computes the transverse multiplicity

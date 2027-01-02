@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Dolbeault
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionComparison
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionComparison
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.ScalarForms
 public import ComplexGeometry.Sheaf.HolomorphicForm.DegreeZero
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
 
 /-!
 # Scalar forms of type (0,q) and the structure sheaf

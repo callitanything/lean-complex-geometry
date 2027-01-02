@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.OrthogonalPair
+import ComplexGeometry.Surface.Blowup.Numerical.OrthogonalPair
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Blowup.Canonical.Modification
 
 /-!
 # The anticanonical term via two lines of intersection zero

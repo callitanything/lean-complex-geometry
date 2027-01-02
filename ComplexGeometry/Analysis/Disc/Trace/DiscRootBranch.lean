@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Branches.GenericRoots
-public import ComplexGeometry.Analysis.Disc.Trace.ArgumentPrinciple
+import ComplexGeometry.Analysis.Disc.Trace.ArgumentPrinciple
+public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # Holomorphic position of an isolated cluster with one distinct root

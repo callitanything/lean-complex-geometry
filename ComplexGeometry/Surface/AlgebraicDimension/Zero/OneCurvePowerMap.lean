@@ -1,6 +1,12 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveBoundary
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveBoundary
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Killing first cohomology by a normal power

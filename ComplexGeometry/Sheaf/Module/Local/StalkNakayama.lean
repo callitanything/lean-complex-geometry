@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
-public import ComplexGeometry.Algebra.LocalRing.SurjectiveNonunit
+import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
+import ComplexGeometry.Algebra.LocalRing.SurjectiveNonunit
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
 
 /-!
 # Nakayama vanishing for a stalk of finite type

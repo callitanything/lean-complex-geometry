@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Estimate.CompactReturnBound
-public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
+import ComplexGeometry.Manifold.Flow.Estimate.CompactReturnBound
+public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalField
 
 /-!
 # A period bound at regular and singular values of a fibration

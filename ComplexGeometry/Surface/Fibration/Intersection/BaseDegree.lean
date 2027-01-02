@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.PullbackDegreeTest
-public import ComplexGeometry.Surface.AlgebraicDimension.HorizontalCriterion
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Surface.Fibration.Intersection.PullbackDegreeTest
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.AlgebraicDimension.VerticalHypersurface
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.LineBundle.Growth.Characterization
+import ComplexGeometry.LineBundle.Picard.TorsionLocalExtension
 
 /-!
 # When the curve test on the surface detects degree on the base

@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberCoefficient
+import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberCoefficient
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+import ComplexGeometry.Surface.Fibration.Divisor.FiberFactorDegree
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
 
 /-!
 # The coefficient of a vertical factor when the multiple support is smooth

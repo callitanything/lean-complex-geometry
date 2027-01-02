@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Index.OrthogonalPencil
+import ComplexGeometry.Surface.Intersection.Index.OrthogonalPencil
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # An orthogonal pair with positive squares gives a cohomology witness

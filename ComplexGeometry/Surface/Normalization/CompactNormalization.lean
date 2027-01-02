@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.ConnectedNormalization
-public import ComplexGeometry.Surface.Normalization.Intersection
+import ComplexGeometry.Surface.Normalization.ConnectedNormalization
 public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorCurveDegree
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Degree.DegreeReparametrization
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Surface.Normalization.Branch.BranchTransport
+import ComplexGeometry.Surface.Resolution.SingularSupport
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Normalization of a compact irreducible curve on a possibly noncompact surface

@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Curve.Period.AreaVanish
-public import ComplexGeometry.Topology.Cohomology.Cech.AreaDifferences
-public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+import ComplexGeometry.Curve.Period.AreaVanish
+import ComplexGeometry.Topology.Cohomology.Cech.AreaDifferences
+import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Topology.Cohomology.Cech.AreaPrimitive
+import ComplexGeometry.Topology.Cohomology.Cech.CupCech
 
 /-!
 # Definiteness on the kernel of the comparison with the structure sheaf

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantRationalPullback
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantRationalPullback
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
 
 /-!
 # Transfer of surjectivity and bijectivity to constant-sheaf cohomology

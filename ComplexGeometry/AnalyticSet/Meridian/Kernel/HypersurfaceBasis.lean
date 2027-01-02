@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceKernel
-public import ComplexGeometry.Divisor.Meridian.TransverseBasis
-public import ComplexGeometry.Divisor.Meridian.MeridianUniqueness
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceKernel
+import ComplexGeometry.Divisor.Meridian.TransverseBasis
+import ComplexGeometry.Divisor.Meridian.MeridianUniqueness
+public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Divisor.Component.ComponentLocus
 
 /-!
 # Meridian bases indexed by the analytic components of the deleted set

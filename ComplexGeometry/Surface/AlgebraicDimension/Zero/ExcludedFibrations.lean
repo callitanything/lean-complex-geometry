@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.NoMaps
-public import ComplexGeometry.Torus.Basic
-public import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+import ComplexGeometry.Curve.NoMaps
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Manifold.Meromorphic.CoverDimension
 public import ComplexGeometry.Surface.Elliptic.Basic
 public import ComplexGeometry.Surface.Kodaira.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Elliptic fibrations and primary covers in algebraic dimension zero

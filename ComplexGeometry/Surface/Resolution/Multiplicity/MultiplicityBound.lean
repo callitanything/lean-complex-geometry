@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
-public import ComplexGeometry.Divisor.Multiplicity.CurveOrderSum
+import ComplexGeometry.Divisor.Multiplicity.CurveOrderSum
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
 
 /-!
 # The sum of infinitely near multiplicities is at most the original multiplicity

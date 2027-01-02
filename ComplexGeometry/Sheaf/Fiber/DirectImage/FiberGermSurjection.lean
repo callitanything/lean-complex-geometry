@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Rank.FiberRankLower
-public import ComplexGeometry.Sheaf.Fiber.Rank.RationalPeriodSpan
+import ComplexGeometry.Sheaf.Fiber.Rank.RationalPeriodSpan
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Fiber.Rank.FiberPeriodSpan
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
 
 /-!
 # Lifting holomorphic classes when rational periods span

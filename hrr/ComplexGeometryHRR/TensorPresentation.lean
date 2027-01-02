@@ -4,6 +4,7 @@ public import ANNS.ChapterIII.TensorSheaf
 public import AtiyahSinger.Topology.BundleTensorKZero
 public import ComplexGeometryHRR.BundleChern
 public import ComplexGeometryHRR.SectionContinuity
+public import AtiyahSinger.Topology.KZeroRing
 
 @[expose] public section
 

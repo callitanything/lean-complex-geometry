@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.EulerClass.EulerKernel
+import ComplexGeometry.Topology.EulerClass.EulerKernel
 public import ComplexGeometry.LineBundle.Euler.LineEulerClass
 
 /-!

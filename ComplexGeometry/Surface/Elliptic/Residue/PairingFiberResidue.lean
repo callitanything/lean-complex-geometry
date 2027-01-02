@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Evaluation.PuncturedTraceSum
-public import ComplexGeometry.Surface.Elliptic.Residue.CommonResidueLift
+import ComplexGeometry.Surface.Residue.Evaluation.PuncturedTraceSum
+import ComplexGeometry.Surface.Elliptic.Residue.CommonResidueLift
+public import ComplexGeometry.Fibration.Residue.FiberResidueValue
+public import ComplexGeometry.Surface.Elliptic.Residue.LocalResiduePairing
+import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
 
 /-!
 # A fixed first-image section in any local pairing

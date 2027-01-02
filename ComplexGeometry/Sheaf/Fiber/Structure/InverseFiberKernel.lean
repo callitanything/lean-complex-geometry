@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberEvaluation
-public import ComplexGeometry.Fibration.Tube.Comparison.ProperConnectingKernel
+import ComplexGeometry.Fibration.Tube.Comparison.ProperConnectingKernel
 
 /-!
 # Detection of the germ by the inverse image on a proper fiber

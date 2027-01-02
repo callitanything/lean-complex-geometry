@@ -5,6 +5,8 @@ public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
 public import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
 public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 @[expose] public section
 

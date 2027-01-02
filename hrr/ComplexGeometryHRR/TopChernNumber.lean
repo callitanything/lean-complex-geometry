@@ -8,6 +8,7 @@ public import ComplexGeometryHRR.AbsoluteTransport
 public import ComplexGeometryHRR.IntegralComparison
 public import ComplexGeometryHRR.TangentChange
 public import ComplexGeometryHRR.TopChernEuler
+import ComplexGeometry.Manifold.Topology.LocalIndex.ChangeModel
 
 public section
 

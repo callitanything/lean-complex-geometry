@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.AreaPrimitive
-public import ComplexGeometry.Topology.Cohomology.Cech.EdgeConstancy
+import ComplexGeometry.Topology.Cohomology.Cech.EdgeConstancy
+public import ComplexGeometry.Topology.Cohomology.Cech.EdgePrimitive
 
 /-!
 # Area corrections on double and triple intersections

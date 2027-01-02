@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Trace.DifferentialTrace
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueLinear
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Independence of power charts and the trace on a ramified fiber

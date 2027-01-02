@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Period.DensePeriod
+import ComplexGeometry.AnalyticSet.Period.DensePeriod
 public import ComplexGeometry.AnalyticSet.Meridian.Local.LocalMeridian
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
+public import ComplexGeometry.AnalyticSet.Meridian.Kernel.MeridianClasses
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # One generator along each connected part of the smooth locus

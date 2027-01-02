@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.DeRhamCup.Comparison
+import ComplexGeometry.Topology.Cohomology.DeRhamCup.Comparison
 public import ComplexGeometry.Manifold.OneForm.Cohomology.ComplexDeRham
-public import ComplexGeometry.Topology.Cohomology.Linear.CupValues
+import ComplexGeometry.Topology.Cohomology.Linear.CupValues
 public import ComplexGeometry.Topology.Cohomology.Real.IntegralValues
+public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
+public import TauCeti.Geometry.Manifold.SmoothSingular.SingularCohomology
 
 /-!
 # The complex de Rham homomorphism is multiplicative

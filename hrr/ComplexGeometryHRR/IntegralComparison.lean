@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.ChernNumber
 public import ComplexGeometryHRR.EulerComparison
 public import ComplexGeometryHRR.FundamentalComparison
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
 
 public section
 

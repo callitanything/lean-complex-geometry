@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicReducedValue
 public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
-public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientValue
+import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientValue
 
 /-!
 # Fiberwise comparison on the reduced fiber without regularity assumptions

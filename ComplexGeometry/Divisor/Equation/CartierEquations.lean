@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Basic
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
 import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociationRegular
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # The line and distinguished section of an effective Cartier divisor

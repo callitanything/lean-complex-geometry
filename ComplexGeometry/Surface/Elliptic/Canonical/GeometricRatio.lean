@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveRatio
-public import ComplexGeometry.Surface.Fibration.Divisor.VerticalCanonicalFactor
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveRatio
+import ComplexGeometry.Surface.Fibration.Divisor.VerticalCanonicalFactor
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-!
 # Geometric meaning of the canonical direct image ratios

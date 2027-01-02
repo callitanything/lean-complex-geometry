@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.GeometricOrder
+import ComplexGeometry.Surface.Elliptic.Canonical.GeometricOrder
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedKodaira
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedKodaira
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Elliptic.Fibers
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLinePeriod
+import ComplexGeometry.Surface.Elliptic.Canonical.BundleFormula
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
 
 /-!
 # Kodaira dimension and the section period in rational degree zero

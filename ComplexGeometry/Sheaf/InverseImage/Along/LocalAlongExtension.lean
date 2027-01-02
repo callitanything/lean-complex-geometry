@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.SectionAlong
+public import ANNS.ChapterII.CechBaseSections
+import ANNS.ChapterII.CechBaseDerived
 
 /-!
 # Extending a map defined on the opens of a neighborhood

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Continuity
 
 /-!
 # Counting the sheets of a composite map

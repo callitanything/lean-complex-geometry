@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
 
 /-!
 # Descent under a family of deck transformations

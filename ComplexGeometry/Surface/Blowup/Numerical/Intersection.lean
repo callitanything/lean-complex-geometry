@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.ModificationIntersection
-public import ComplexGeometry.Surface.Contraction.Canonical
-public import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
+import ComplexGeometry.Surface.Intersection.Pairing.ModificationIntersection
+import ComplexGeometry.Surface.Contraction.Canonical
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
+public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Intersection numbers of exceptional divisors and pulled back lines

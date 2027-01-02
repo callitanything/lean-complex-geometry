@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
-public import ComplexGeometry.Divisor.Equation.DivisorClosure
+import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
+import ComplexGeometry.Divisor.Equation.DivisorClosure
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The support and image of the strict transform

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Hypersurface equations and density in a prescribed chart

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
 
 /-!
 # Betti numbers and the extended rank of rational cohomology

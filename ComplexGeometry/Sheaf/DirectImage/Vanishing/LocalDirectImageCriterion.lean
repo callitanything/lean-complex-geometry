@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.DirectImageResolution
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Sheaf.Coherent.Grauert
 
 /-!
 # A local exactness criterion allowing the base neighborhood to shrink

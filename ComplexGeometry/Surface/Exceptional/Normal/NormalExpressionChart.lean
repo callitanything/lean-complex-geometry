@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressions
+import ComplexGeometry.Analysis.Gluing.Arc.InverseArc
+import ComplexGeometry.Surface.Exceptional.Coordinates.NormalInfinity
 
 /-!
 # The local expressions stay in the charts and agree as points of the surface

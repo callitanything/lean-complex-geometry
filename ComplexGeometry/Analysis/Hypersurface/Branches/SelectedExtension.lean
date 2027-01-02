@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Branches.AnalyticRoots
+import ComplexGeometry.Analysis.Hypersurface.Branches.AnalyticRoots
 public import ComplexGeometry.Analysis.Hypersurface.Branches.SelectedRoots
-public import ComplexGeometry.Analysis.Removable.BoundedExtension
+import ComplexGeometry.Analysis.Removable.BoundedExtension
+public import ComplexGeometry.Analysis.Hypersurface.Branches.GenericRoots
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
+import ComplexGeometry.Analysis.Disc.Trace.DiscRootBranch
 
 /-!
 # Extending products of selected roots across exceptional parameters

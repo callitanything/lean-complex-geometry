@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.PeriodCoordinates
+import ComplexGeometry.Algebra.LinearMap.PeriodCoordinates
 public import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Full real bases of period columns

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.ExceptionalPairing
+import ComplexGeometry.Surface.Exceptional.ExceptionalPairing
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.SurfacePairing
+import ComplexGeometry.Surface.Intersection.Pairing.CurvePairing
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
 
 /-!
 # Disjoint curves with nonzero self-intersection

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.LinearSeries.LargeDegree
+import ComplexGeometry.Curve.LinearSeries.LargeDegree
+public import ComplexGeometry.LineBundle.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Sections separating two points on a compact connected curve

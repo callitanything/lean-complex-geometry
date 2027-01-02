@@ -1,8 +1,13 @@
 module
 
 public import ComplexGeometry.Torus.Albanese.Factorization
-public import ComplexGeometry.Fibration.Bielliptic.Root.RootFiber
-public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeSurjection
+import ComplexGeometry.Fibration.Bielliptic.Root.RootFiber
+import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeSurjection
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # Albanese factorization on a noncentral fiber of a root parameter

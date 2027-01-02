@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.ComparisonTheorem
-public import ComplexGeometry.Sheaf.Comparison.Real.CechCodimension
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareObstruction
+import ComplexGeometry.Surface.Period.Trace.ComparisonTheorem
+import ComplexGeometry.Sheaf.Comparison.Real.CechCodimension
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareObstruction
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The first Betti bound and a rank two extension

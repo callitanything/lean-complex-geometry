@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalCover
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalAlternative
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalAlternative
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Two reductions to trivial canonical order or top-degree comparison

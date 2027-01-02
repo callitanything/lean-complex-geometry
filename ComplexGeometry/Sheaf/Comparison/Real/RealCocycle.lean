@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.RealCochain
+import ComplexGeometry.Sheaf.Comparison.Real.RealCochain
 public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
+public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
 
 /-!
 # The class of a holomorphic cocycle with real values

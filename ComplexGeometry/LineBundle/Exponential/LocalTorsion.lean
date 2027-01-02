@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Integral.PrimitiveReduction
-public import ComplexGeometry.LineBundle.Picard.Exponential
-public import ComplexGeometry.LineBundle.Exponential.TorsionBetti
+import ComplexGeometry.Topology.Cohomology.Integral.PrimitiveReduction
+import ComplexGeometry.LineBundle.Picard.Exponential
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
-public import ComplexGeometry.LineBundle.Section.Restriction
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Exponential.PrimitiveTorsion
+import ComplexGeometry.LineBundle.Exponential.Range
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Trivializing a torsion line over a prescribed open set

@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
-public import ComplexGeometry.Fibration.DirectImage.RankOne.RegularDirectFrame
-public import ComplexGeometry.Fibration.Canonical.Restriction.PuncturedFiber
+import ComplexGeometry.Fibration.DirectImage.RankOne.RegularDirectFrame
+import ComplexGeometry.Fibration.Canonical.Restriction.PuncturedFiber
+public import ComplexGeometry.Divisor.Arc.ArcCoefficient
+public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrame
 
 /-!
 # A direct frame away from the marked point

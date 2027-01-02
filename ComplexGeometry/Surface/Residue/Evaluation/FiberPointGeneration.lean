@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.DivisorPointBound
-public import ComplexGeometry.Surface.Residue.Evaluation.FiberPrincipalParts
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Residue.Horizontal.DivisorPointBound
+import ComplexGeometry.Surface.Residue.Evaluation.FiberPrincipalParts
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Boundary
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import Mathlib.RingTheory.PicardGroup
 
 /-!
 # A uniform number of horizontal points ensuring local generation by principal parts

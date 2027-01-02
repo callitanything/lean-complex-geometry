@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.RegularFiber.Basic
 
 /-!
 # Path connectedness on a regular fiber of the restricted map

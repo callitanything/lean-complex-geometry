@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareBasis
-public import ComplexGeometry.Sheaf.Module.RationalExtension.Surjectivity
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareBasis
+import ComplexGeometry.Sheaf.Module.RationalExtension.Surjectivity
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Arrows
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # The extension associated to a square comparison in degree one

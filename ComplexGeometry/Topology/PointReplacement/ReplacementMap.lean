@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.PointReplacement.Basic
-public import ComplexGeometry.Topology.Map.Connected.ProperTrace
+import ComplexGeometry.Topology.Map.Connected.ProperTrace
 public import Mathlib.Geometry.Manifold.ChartedSpace
 
 /-!

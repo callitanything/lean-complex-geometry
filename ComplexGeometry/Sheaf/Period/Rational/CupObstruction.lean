@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.ScalarCupKernel
-public import ComplexGeometry.Sheaf.Period.Rational.ConjugateRelation
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Irregularity
+import ComplexGeometry.Topology.Cohomology.Rational.ScalarCupKernel
+import ComplexGeometry.Sheaf.Period.Rational.ConjugateRelation
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Irregularity
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+import ComplexGeometry.Algebra.LinearMap.ConjugateRelation
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
+import ComplexGeometry.Sheaf.Period.Rational.PairIndependence
 
 /-!
 # The cup product of a period relation with its conjugate

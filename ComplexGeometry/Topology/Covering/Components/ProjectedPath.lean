@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.Connected.DenseFibers
+import ComplexGeometry.Topology.Map.Connected.DenseFibers
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Connected.LocallyPathConnected
 

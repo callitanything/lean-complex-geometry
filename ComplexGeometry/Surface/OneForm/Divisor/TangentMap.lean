@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.Divisor.Contraction
+import ComplexGeometry.Surface.OneForm.Divisor.Contraction
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Surface.OneForm.Divisor.Divisibility
+import ComplexGeometry.LineBundle.Section.Tangent.Extension
 
 /-!
 # A tangent bundle map obtained by dividing a one-form

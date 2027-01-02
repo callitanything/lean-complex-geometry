@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.UpperHalfPlane.RealAffineParameters
+import ComplexGeometry.Manifold.UpperHalfPlane.RealAffineParameters
 public import ComplexGeometry.Manifold.Submersion.SubmersionChart
 import ComplexGeometry.Fibration.Section.Chart.FiberTransitions
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealUpperAffine
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Real affine transitions on a submersion

@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.Charts
+import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import ComplexGeometry.Surface.ProjectivePlane.Coordinates
+public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Connectedness and compactness of the projective plane

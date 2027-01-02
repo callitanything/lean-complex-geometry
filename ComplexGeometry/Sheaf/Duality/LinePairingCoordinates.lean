@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Duality.PairingCoordinates
-public import ComplexGeometry.Sheaf.Duality.LineBundle
+import ComplexGeometry.Sheaf.Duality.PairingCoordinates
+import ComplexGeometry.Sheaf.Duality.LineBundle
+public import ComplexGeometry.LineBundle.Cohomology.SerreDuality
 
 /-!
 # Coordinate changes for line-bundle duality

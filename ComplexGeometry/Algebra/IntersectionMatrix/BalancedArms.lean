@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Descending arms in positive balanced graphs -/
 

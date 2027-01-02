@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
-public import ComplexGeometry.Topology.FiberBundle.Transport.Monodromy
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Topology.FiberBundle.Transport.Monodromy
 public import Mathlib.GroupTheory.Abelianization.Defs
+public import ComplexGeometry.Manifold.Canonical.Cover.Root
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Covering.Quotient
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
 
 /-!
 # Monodromy of the connected canonical cover

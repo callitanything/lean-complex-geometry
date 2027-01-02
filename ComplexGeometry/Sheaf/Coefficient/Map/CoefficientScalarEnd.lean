@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientEnd
-public import ComplexGeometry.Sheaf.DirectImage.Projection.ScalarProjection
-public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientEnd
+import ComplexGeometry.Sheaf.DirectImage.Projection.ScalarProjection
+public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientSections
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
 
 /-!
 # The coefficient morphism is compatible with constant scalars

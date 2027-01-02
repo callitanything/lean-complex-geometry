@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Canonical.Ring.Basic
 public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
 
 /-!
 # A dimension bound for finite truncations of the canonical ring

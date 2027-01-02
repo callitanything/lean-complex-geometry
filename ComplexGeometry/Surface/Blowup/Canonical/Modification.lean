@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Canonical.Exceptional
-public import ComplexGeometry.Manifold.Extension.DiscreteHartogs
-public import ComplexGeometry.Manifold.Modification.Basic
+import ComplexGeometry.Surface.Blowup.Canonical.Exceptional
+import ComplexGeometry.Manifold.Extension.DiscreteHartogs
+import ComplexGeometry.Manifold.Modification.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 
 /-!
 # Invariance of the canonical ring under a point blow-up

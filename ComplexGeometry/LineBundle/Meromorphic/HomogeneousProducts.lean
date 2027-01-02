@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.GermProducts
-public import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.LineBundle.Meromorphic.GermProducts
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
 
 /-!
 # Homogeneous products in a fixed tensor power

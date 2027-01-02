@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Flow.Local.TrajectoryAt
 public import Mathlib.Analysis.Calculus.MeanValue
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
 
 /-!
 # Uniqueness on a connected time domain

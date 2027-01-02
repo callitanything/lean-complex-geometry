@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericSection
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericSection
 import ComplexGeometry.Fibration.DirectImage.Frame.DirectGerm
 import ComplexGeometry.Sheaf.Coherent.Grauert
 public import Mathlib.Topology.DiscreteSubset
 import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
+public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
 
 /-!
 # A nonzero germ at an exceptional value

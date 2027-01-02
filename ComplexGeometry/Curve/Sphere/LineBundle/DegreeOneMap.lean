@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Curve.Degree.SimpleZerosDegree
+import ComplexGeometry.Curve.Degree.SimpleZerosDegree
 public import ComplexGeometry.Curve.Sphere.LineBundle.Point
-public import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+public import ComplexGeometry.Curve.Degree.Basic
+import ComplexGeometry.Curve.Degree.DegreeOneZero
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # A degree one map to the sphere is biholomorphic

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Product.PowerDifferential
-public import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
+import ComplexGeometry.Manifold.Product.PowerDifferential
+import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
 public import ComplexGeometry.LineBundle.Section.Ratio
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
 
 /-!
 # Differentiating the coefficient in a power frame

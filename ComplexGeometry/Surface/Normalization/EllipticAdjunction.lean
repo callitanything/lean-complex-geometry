@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
 public import ComplexGeometry.Surface.Normalization.CompactNormalization
-public import ComplexGeometry.LineBundle.Section.Differential.Normal
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.LineBundle.Section.Differential.Normal
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.LineBundle.Tensor.Local
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # The canonical line restricted to a smooth elliptic curve

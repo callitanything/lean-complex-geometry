@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
-public import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
-public import ComplexGeometry.Divisor.Multiplicity.OrderPullback
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
+import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
+public import ComplexGeometry.Curve.Germ.VanishingOrder
+public import ComplexGeometry.Curve.Map.CurveRamification
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
 
 /-!
 # The comparison of point multiplicity and order on a curve

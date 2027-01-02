@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Coordinates
+import ComplexGeometry.Surface.OneForm.DeRham.LocalPrimitive
 
 /-!
 # Expanding holomorphic one-forms in the coordinate covectors

@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Coordinates.PowerFrame
-public import ComplexGeometry.Sheaf.Module.Rank.LocalUnit
+import ComplexGeometry.Sheaf.Module.Rank.LocalUnit
 public import ComplexGeometry.Sheaf.Canonical.PowerModule
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 
 /-!
 # Integral canonical powers are locally free of rank one

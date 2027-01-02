@@ -1,10 +1,12 @@
 module
 
 public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
-public import ComplexGeometry.Manifold.Extension.HartogsDescent
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Extension.HartogsDescent
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import ComplexGeometry.LineBundle.Morphism.Basic
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.Extension.DiscreteHartogs
 
 /-!
 # Scalar descent on tubes for a finite center

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Index.Determinant
+import ComplexGeometry.Surface.Intersection.Index.Determinant
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # An isotropic line perpendicular to a positive one is numerically trivial

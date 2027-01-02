@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.TranslationRealization
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.PeriodPairClass
+import ComplexGeometry.Sheaf.Period.EllipticCurve.TranslationRealization
+import ComplexGeometry.Sheaf.Period.EllipticCurve.PeriodPairClass
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # Realizing two integral classes with a common period ratio on an elliptic curve

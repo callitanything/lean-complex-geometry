@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedRestrictionBound
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
-public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.Divisor.Reduced.ReducedRestrictionBound
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorWeight
 
 /-!
 # A uniform bound by the sum of the component multiplicities

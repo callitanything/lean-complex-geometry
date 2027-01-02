@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.LevelLattice
+import ComplexGeometry.Algebra.Affine.UpperHalfPlane.LevelLattice
 public import ComplexGeometry.Surface.Inoue.Upper.Family.Extension
 
 /-!

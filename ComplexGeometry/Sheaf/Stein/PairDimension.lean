@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Stein.SteinPairBasis
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+import ComplexGeometry.Sheaf.DirectImage.Vanishing.FiberExactness
+import ComplexGeometry.Sheaf.Stein.SteinPair
 
 /-!
 # A cohomological dimension bound for a fiber with a two-open Stein cover

@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+import ComplexGeometry.Manifold.Germ.RegularGerm
+import ComplexGeometry.Manifold.Open.OpenInclusion
+import ComplexGeometry.Manifold.Submersion.SubmersionChart
 
 /-!
 # Characterization by local regular equations

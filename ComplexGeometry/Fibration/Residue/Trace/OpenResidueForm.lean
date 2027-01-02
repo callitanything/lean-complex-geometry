@@ -3,6 +3,12 @@ module
 public import ComplexGeometry.LineBundle.Canonical.CanonicalOpenEquiv
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTube
 public import ComplexGeometry.Fibration.Residue.Trace.ResidueAdjunction
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Manifold.Open.OpenDifferential
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The horizontal residue form on open subsets

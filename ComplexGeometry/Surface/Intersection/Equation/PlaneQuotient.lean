@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.LengthOne
-public import ComplexGeometry.Manifold.Germ.RegularGerm
+import ComplexGeometry.Surface.Intersection.Equation.LengthOne
+import ComplexGeometry.Manifold.Germ.RegularGerm
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # The coordinate axes have intersection length one

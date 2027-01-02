@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Transport.LiftComparison
+import ComplexGeometry.Topology.FiberBundle.Transport.LiftComparison
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberPathLift
 
 /-!
 # Compatibility of fiber transport with paths and concatenation

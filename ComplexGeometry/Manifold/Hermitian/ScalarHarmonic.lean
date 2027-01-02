@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Hermitian.Hodge
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Dolbeault
 import ComplexGeometry.Manifold.Hermitian.DolbeaultCoordinates
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormHarmonic
 
 /-!
 # Scalar harmonic representatives for arbitrary line metrics

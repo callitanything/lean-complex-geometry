@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Dolbeault
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
 public import ComplexGeometry.Sheaf.HolomorphicForm.TopDegree
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Regular
 
 /-!
 # Top forms and the canonical line

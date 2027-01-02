@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Gluing.OpenMapComparison
+import ComplexGeometry.Sheaf.Module.Gluing.OpenMapComparison
 public import ComplexGeometry.Sheaf.DirectImage.Local.LocalDerivedMap
+public import ComplexGeometry.Sheaf.DirectImage.Local.LocalRepresentative
 
 /-!
 # Compatibility of higher direct images with shrinking a tube

@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Shear.ShearGenerators
-public import ComplexGeometry.Surface.Inoue.LevelCompact
-public import ComplexGeometry.Topology.GroupAction.Proper.IntegerDisplacement
+import ComplexGeometry.Topology.GroupAction.Proper.IntegerDisplacement
+public import ComplexGeometry.Algebra.Lattice.Shear.ShearCoordinates
+public import ComplexGeometry.Surface.Inoue.Plane
 
 /-!
 # Displacements for shear groups on the upper half-plane times the line

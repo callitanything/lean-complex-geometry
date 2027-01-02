@@ -1,9 +1,17 @@
 module
 
 public import ComplexGeometry.LineBundle.Curvature.Pullback
+public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import ComplexGeometry.LineBundle.Curvature.Closedness
+public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.LineBundle.Curvature.Maximum
+public import ComplexGeometry.LineBundle.Curvature.Metric
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.ReduceModChar
 public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
 public import ComplexGeometry.LineBundle.Pullback.Basic
-public import Mathlib.Analysis.Complex.Harmonic.Analytic
 
 /-!
 # Sections of flat restrictions

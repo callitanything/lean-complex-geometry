@@ -1,6 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
+import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Surface.Classification.PositiveDimension
+import ComplexGeometry.Surface.Elliptic.RegularFiber
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # Kodaira dimension bounded by a single low genus fiber

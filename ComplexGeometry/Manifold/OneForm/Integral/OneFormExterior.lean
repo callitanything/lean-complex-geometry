@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPoincare
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPoincare
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ClosedOneForm
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Comparison with the exterior derivative in coordinates

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Automorphism.Pullback
+import ComplexGeometry.Curve.Sphere.Automorphism.Pullback
+public import ComplexGeometry.Curve.Sphere.Automorphism.Coordinates
+public import ComplexGeometry.Curve.Sphere.Automorphism.FractionalLinear
+import ComplexGeometry.Curve.Sphere.Automorphism.Forms
 
 /-!
 # Matrix action on homogeneous coordinates of the Riemann sphere

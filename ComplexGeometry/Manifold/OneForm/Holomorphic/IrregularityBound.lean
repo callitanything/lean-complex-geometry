@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.FirstBetti
+import ComplexGeometry.Manifold.OneForm.Holomorphic.FirstBetti
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # An irregularity bound from a codimension bound on real periods

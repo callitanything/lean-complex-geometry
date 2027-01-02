@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
 
 /-!
 # Restrictions of integral classes on tubes

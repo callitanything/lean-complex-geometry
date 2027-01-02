@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Regular points and simple equations in a chart

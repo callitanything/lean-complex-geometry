@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Log.LogClass
-public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!
 # Pulling back transition logarithms and their class

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Middle
-public import ComplexGeometry.Surface.OneForm.DeRham.TopPrimitive
+import ComplexGeometry.Surface.OneForm.DeRham.TopPrimitive
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Exterior
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Local preimages of holomorphic top forms

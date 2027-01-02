@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.FirstContraction
+import ComplexGeometry.Surface.MinimalModel.Sequence.FirstContraction
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Manifold.Canonical.Section.Descent
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Any partial sequence of point blow-downs can be continued to the given minimal model

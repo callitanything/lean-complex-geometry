@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Orientation.SurfaceDegree
+import ComplexGeometry.Surface.Orientation.SurfaceDegree
 public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionCup
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Pulling back the cup pairing through regular singleton fibers

@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-public import ComplexGeometry.Topology.Homotopy.SimplyConnectedProduct
+import ComplexGeometry.Topology.Homotopy.SimplyConnectedProduct
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Local simple connectivity off a coordinate subspace of real codimension at least three

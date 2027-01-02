@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
-public import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Fibration.Connected.GeneralFibers
 public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Smooth elliptic fibers outside a finite set

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.CommonFrameIso
-public import ComplexGeometry.LineBundle.Frame.SimultaneousFrames
+import ComplexGeometry.Sheaf.Module.Frame.CommonFrameIso
+import ComplexGeometry.LineBundle.Frame.SimultaneousFrames
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+public import Oka.OpenResolution
 
 /-!
 # A unique local factorization between line quotients

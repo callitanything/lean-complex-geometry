@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.CommonArc
+import ComplexGeometry.Surface.Blowup.Transform.CommonArc
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import ComplexGeometry.Curve.Germ.ProductOrders
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Additivity of point multiplicity on complex surfaces

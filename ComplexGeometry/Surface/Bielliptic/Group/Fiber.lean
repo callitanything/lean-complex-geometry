@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Group.Data
-public import ComplexGeometry.Algebra.Lattice.Rotation.RotationLattice
+import ComplexGeometry.Algebra.Lattice.Rotation.RotationLattice
+public import ComplexGeometry.Surface.Bielliptic.Group.Type
+import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
 # The fiber lattices and fixed translations for bi-elliptic actions

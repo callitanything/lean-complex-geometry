@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.LocalPotential
 public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Surface.Period.Potential.LocalSplitting
+import ComplexGeometry.Surface.Period.Potential.Gluing
 
 /-!
 # Potentials given by squared norms of local holomorphic functions

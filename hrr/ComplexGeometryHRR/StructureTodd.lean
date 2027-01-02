@@ -3,6 +3,12 @@ module
 public import ComplexGeometryHRR.UnitToddSeries
 public import ComplexGeometry.LineBundle.Sheaf.LocalFrames
 public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+import AtiyahSinger.Geometry.CotangentSupport
+import AtiyahSinger.Topology.FiberBundleTopology
+import AtiyahSinger.Topology.FiniteBundleTopology
+public import ANNS.ChapterIII.SerreMetricExistence
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 @[expose] public section
 

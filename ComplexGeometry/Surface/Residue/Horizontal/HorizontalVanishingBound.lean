@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Evaluation.FiberPointGeneration
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalCurve
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Residue.Horizontal.DivisorPointBound
 
 /-!
 # A point bound for every defining section of a horizontal curve

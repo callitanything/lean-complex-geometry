@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.IntegralTorsion
+import ComplexGeometry.Topology.Duality.FourManifold.IntegralTorsion
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
 import TauCeti.Geometry.Manifold.Complex.FiniteCWType
+public import ComplexGeometry.Topology.Cohomology.Integral.IntegralCohomology
 
 /-!
 # Finite generation on compact complex manifolds

@@ -1,10 +1,21 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Period.EllipticRoot
-public import ComplexGeometry.Fibration.Bielliptic.Root.RootGeometry
-public import ComplexGeometry.Fibration.Bielliptic.Root.RootPower
+import ComplexGeometry.Fibration.Sphere.Period.EllipticRoot
+import ComplexGeometry.Fibration.Bielliptic.Root.RootGeometry
+import ComplexGeometry.Fibration.Bielliptic.Root.RootPower
 public import ComplexGeometry.Fibration.BaseChange.Root.PowerNormalization
-public import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.Bielliptic.Fiber.Pair
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # A normalized bi-elliptic reduction with a trivial twelfth canonical power

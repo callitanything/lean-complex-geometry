@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
-public import ComplexGeometry.Sheaf.Function.HolomorphicValues
+import ComplexGeometry.Sheaf.Function.HolomorphicValues
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
+import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveEvaluation
+import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
 
 /-!
 # Holomorphic primitives of a locally constant class with zero image

@@ -2,6 +2,21 @@ module
 
 public import ComplexGeometry.Surface.Period.Potential.RealDC
 public import Mathlib.Geometry.Manifold.BumpFunction
+public import ComplexGeometry.Surface.Period.Potential.Linearity
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Surface.Period.Potential.SquareForm
+public import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
+public import TauCeti.Geometry.Manifold.DifferentialForm.Squared
+public import ComplexGeometry.Analysis.Hypersurface.Extremum.IsolatedDiscMaximum
+public import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
+public import ComplexGeometry.Analysis.Hypersurface.Path.CodimensionTwo
+public import ComplexGeometry.Manifold.Canonical.Ring.Compact
+public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
+public import ComplexGeometry.Surface.Period.Potential.SquarePullback
+public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+public import TauCeti.Analysis.Complex.Hartogs
+public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 
 /-!
 # Smooth representatives of local germs

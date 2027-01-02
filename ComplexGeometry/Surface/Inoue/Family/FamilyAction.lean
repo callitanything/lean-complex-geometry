@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Map.Parameter
-public import ComplexGeometry.Manifold.Product.ProductCharts
 
 /-!
 # A holomorphic action on the product with the parameter line

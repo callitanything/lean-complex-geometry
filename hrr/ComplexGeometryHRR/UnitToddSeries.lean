@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometryHRR.TrivialCoefficientClass
 public import ComplexGeometryHRR.SurfaceTodd
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import AtiyahSinger.Topology.ChernCharacterKZero
 
 @[expose] public section
 

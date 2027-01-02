@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Lift
+import ComplexGeometry.LineBundle.Root.Lift
 public import ComplexGeometry.LineBundle.Root.Action
-public import ComplexGeometry.LineBundle.Tensor.Local
+public import ComplexGeometry.LineBundle.Root.Local
 
 /-!
 # Change of base for the roots of a line bundle

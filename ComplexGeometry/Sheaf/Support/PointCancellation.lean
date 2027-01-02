@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Support.PointSupport
-public import ComplexGeometry.Curve.Chart.SingleParameter
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Cancellation of a function that can vanish only at one point

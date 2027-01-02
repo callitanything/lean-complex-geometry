@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Adapted
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Local holomorphic fiber coordinates after changing the origin

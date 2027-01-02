@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.LocalProduct.RegularFiberHomology
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
-public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberHomology
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
+import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Finite generation on a regular fiber of the restricted map

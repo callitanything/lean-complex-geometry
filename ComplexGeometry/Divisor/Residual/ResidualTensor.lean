@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Divisor.Arc.ArcOrderSum
-public import ComplexGeometry.Divisor.Residual.ResidualDegree
+public import ComplexGeometry.LineBundle.Presentation
+import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!
 # Moving a reduced component to the vanishing subdivisor

@@ -1,5 +1,7 @@
 module
 
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+import Mathlib.Tactic.Positivity.Finset
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDegree
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDivisor
 

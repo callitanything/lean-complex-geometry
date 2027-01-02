@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Group.Deck
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
-public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Surface.Bielliptic.Group.Deck
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Projection of a bi-elliptic product quotient to its horizontal elliptic curve

@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Torus.MapLift
+import ComplexGeometry.Torus.MapLift
 public import ComplexGeometry.Torus.Albanese.Basic
-public import ComplexGeometry.Torus.Affine
-public import ComplexGeometry.Algebra.Affine.UniqueAffine
+import ComplexGeometry.Torus.Affine
+import ComplexGeometry.Algebra.Affine.UniqueAffine
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # The Albanese property of the identity of a compact complex torus

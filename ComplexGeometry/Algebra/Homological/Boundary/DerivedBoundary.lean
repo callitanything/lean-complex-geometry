@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Boundary.DerivedExact
+import ComplexGeometry.Algebra.Homological.Boundary.DerivedExact
+public import ComplexGeometry.Algebra.Homological.Boundary.DerivedConnecting
 
 /-!
 # The first connecting map with underived source

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.ClassVII
+import ComplexGeometry.Surface.Classification.Table.ClassVII
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Table.Membership
+import ComplexGeometry.Surface.MinimalModel.ComparisonDimension
+import ComplexGeometry.Surface.MinimalModel.Uniqueness
 
 /-!
 # Comparison of the minimal models in eight rows of the table

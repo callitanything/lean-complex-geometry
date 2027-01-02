@@ -2,10 +2,10 @@ module
 
 public import ComplexGeometry.Sheaf.Duality.Pairing
 public import ComplexGeometry.Sheaf.Module.Hom.Evaluation
-public import ComplexGeometry.Sheaf.Module.Tensor.Assoc
+import ComplexGeometry.Sheaf.Module.Tensor.Assoc
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Coefficients
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.WedgeSheaf
-public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Evaluation
+import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Evaluation
 
 /-!
 # Evaluation of the coefficients of Serre duality

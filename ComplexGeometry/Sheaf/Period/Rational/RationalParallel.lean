@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalValue
-public import ComplexGeometry.Topology.FiberBundle.Parallel.LocalParallel
+import ComplexGeometry.Topology.FiberBundle.Parallel.LocalParallel
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
 
 /-!
 # The parallel family obtained from a section of the derived direct image

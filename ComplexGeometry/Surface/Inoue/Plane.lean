@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperAffine
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # The upper half-plane times the complex line

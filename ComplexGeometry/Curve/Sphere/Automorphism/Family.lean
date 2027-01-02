@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Automorphism.ThreePoints
-public import ComplexGeometry.Curve.Sphere.Automorphism.LocalLifts
+import ComplexGeometry.Curve.Sphere.Automorphism.ThreePoints
+import ComplexGeometry.Curve.Sphere.Automorphism.LocalLifts
+public import ComplexGeometry.Curve.Sphere.Automorphism.FractionalLinear
 
 /-!
 # Holomorphic matrix representatives for families of sphere automorphisms

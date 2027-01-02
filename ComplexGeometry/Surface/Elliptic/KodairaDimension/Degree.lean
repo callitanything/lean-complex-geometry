@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberCorrection
 
 /-!
 # The rational degree of the elliptic canonical bundle formula

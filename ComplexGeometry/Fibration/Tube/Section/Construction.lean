@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Section.Chart.FiberFamily
 public import ComplexGeometry.LineBundle.Section.Restriction
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Fibration.Section.Chart.FiberTransitions
+public import ComplexGeometry.Fibration.Section.Chart.FiniteFiberCover
+import ComplexGeometry.Fibration.Section.Chart.PatchSection
 
 /-!
 # Building a section on the inverse image of an open set

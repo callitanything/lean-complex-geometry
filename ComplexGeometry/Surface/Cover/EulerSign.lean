@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Cover.CharacteristicNumbers
+import ComplexGeometry.Surface.Cover.CharacteristicNumbers
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Manifold.Covering.FiniteCover
 
 /-!
 # Preservation of the sign of the Euler number under an unramified covering

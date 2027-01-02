@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Hopf.Basic
-public import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
-public import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Covering.Deck
+public import TauCeti.Geometry.Manifold.Instances.HopfManifold
 
 /-!
 # Fundamental groups of punctured quotients

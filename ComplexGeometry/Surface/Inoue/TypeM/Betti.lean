@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.TypeM.Quotient
-public import ComplexGeometry.Surface.Inoue.Upper.Betti
-public import ComplexGeometry.Surface.Bielliptic.Group.DiagonalLattice
+import ComplexGeometry.Surface.Inoue.Upper.Betti
+import ComplexGeometry.Surface.Bielliptic.Group.DiagonalLattice
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The first Betti number in the translation family

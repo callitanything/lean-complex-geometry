@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Meromorphic.PullbackSections
 public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.Manifold.Meromorphic.Field
 
 /-!
 # The complex algebra homomorphism induced by a holomorphic surjection

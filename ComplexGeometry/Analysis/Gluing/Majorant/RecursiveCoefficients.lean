@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Majorant.NonlinearBlocks
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Logic.Function.Basic
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.EReal.Inv
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 /-!
 # Solving a system of coefficient conditions by successive extension

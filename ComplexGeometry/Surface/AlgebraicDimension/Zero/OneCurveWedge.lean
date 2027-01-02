@@ -2,6 +2,12 @@ module
 public import ComplexGeometry.LineBundle.Canonical.DifferentialWedge
 public import ComplexGeometry.Manifold.Product.SumDifferential
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveLocalPair
+public import ComplexGeometry.LineBundle.Canonical.CanonicalOpenEquiv
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodInverse
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 public import ComplexGeometry.LineBundle.Section.Power.FlatJacobian
 
 /-! # The differential wedge of Čech coordinates -/

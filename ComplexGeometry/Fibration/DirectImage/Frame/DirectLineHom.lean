@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.Adjunction
+public import ComplexGeometry.LineBundle.Sheaf.FullFaithful
 
 /-!
 # Linear adjunction for the direct image of a line

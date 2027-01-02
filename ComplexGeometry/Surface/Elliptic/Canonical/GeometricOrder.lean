@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.PowerEvaluation
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberCorrection
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Fibration.Evaluation.Power.IntrinsicPowerOrder
+import ComplexGeometry.Surface.Elliptic.Canonical.BundleFormula
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
 
 /-!
 # Canonical order and geometric multiple fibers

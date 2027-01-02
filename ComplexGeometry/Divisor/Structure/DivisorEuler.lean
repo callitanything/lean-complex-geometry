@@ -3,6 +3,10 @@ module
 public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
 public import ComplexGeometry.Divisor.Structure.DivisorModule
 import Oka.CoherentMaps
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.CohomologyBound
+import ComplexGeometry.Sheaf.Cohomology.Euler.EulerExact
 
 /-!
 # Cohomology and the arithmetic genus of effective divisors

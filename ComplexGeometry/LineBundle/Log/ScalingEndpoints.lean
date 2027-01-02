@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Log.Scaling
 public import ComplexGeometry.LineBundle.Presentation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The two distinguished slices of the scaled logarithm

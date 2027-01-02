@@ -1,7 +1,32 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Modification.Frame
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
+public import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
+public import ComplexGeometry.Surface.LinePair.Modification.Frame
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import ANNS.ChapterII.FlatChernNatural
+public import ComplexGeometry.Analysis.Hypersurface.Path.CodimensionTwo
+public import ComplexGeometry.Analysis.PuncturedSpace.Punctured
+public import ComplexGeometry.Curve.Chern.PointChernEvaluation
+public import ComplexGeometry.Curve.Euler.CurveSectionIndex
+public import ComplexGeometry.Curve.SerreDuality.Basic
+public import ComplexGeometry.Manifold.Topology.RealEmbedding
+public import ComplexGeometry.Manifold.Topology.SmoothRetraction
+public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Directions
+public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.EulerCriterion
+public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Localization
+public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SphereExtension
+public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
+public import ComplexGeometry.Sheaf.Open.Restriction.OpenCohomologyGerm
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionDifferential
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalBetti
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
+public import TauCeti.Analysis.Normed.Module.Connected
+public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Additive
 
 /-!
 # Positive square and the Euler characteristic of a line bundle

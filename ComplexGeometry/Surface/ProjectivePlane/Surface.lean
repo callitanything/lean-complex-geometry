@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.Atlas
-public import ComplexGeometry.Surface.ProjectivePlane.Separation
-public import ComplexGeometry.Surface.ProjectivePlane.Compact
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
+import ComplexGeometry.Surface.ProjectivePlane.Separation
+import ComplexGeometry.Surface.ProjectivePlane.Compact
 public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
 
 /-!
 # The projective plane as a compact complex surface

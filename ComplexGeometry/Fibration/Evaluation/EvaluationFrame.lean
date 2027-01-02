@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Evaluation
-public import ComplexGeometry.LineBundle.Frame.FrameComparison
-public import ComplexGeometry.LineBundle.Frame.FrameIso
+import ComplexGeometry.LineBundle.Frame.FrameComparison
+import ComplexGeometry.LineBundle.Frame.FrameIso
+public import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!
 # Evaluating a homomorphism on a frame

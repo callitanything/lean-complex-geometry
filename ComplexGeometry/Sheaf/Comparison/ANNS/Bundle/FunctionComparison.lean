@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionReading
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionReading
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormHarmonic
 
 /-!

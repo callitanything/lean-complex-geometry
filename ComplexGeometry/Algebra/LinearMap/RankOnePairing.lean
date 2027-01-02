@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.IntegralLattice
-public import ComplexGeometry.Algebra.AbelianGroup.PrimitiveInteger
+import ComplexGeometry.Algebra.LinearMap.IntegralLattice
+import ComplexGeometry.Algebra.AbelianGroup.PrimitiveInteger
 public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 public import Mathlib.Algebra.Group.Int.Units
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 
 /-!
 # Integral unimodular pairings of positive rank one

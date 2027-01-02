@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionBranch
-public import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import ComplexGeometry.Surface.Intersection.Local.IntersectionBranch
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
 
 /-!
 # A repeated smooth factor contributes its multiplicity times the order

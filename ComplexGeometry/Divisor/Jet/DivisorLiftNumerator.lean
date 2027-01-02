@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.ClosedImmersion.CurveLiftQuotient
-public import ComplexGeometry.Sheaf.ClosedImmersion.ClosedImmersionUnit
+import ComplexGeometry.Sheaf.ClosedImmersion.CurveLiftQuotient
+import ComplexGeometry.Sheaf.ClosedImmersion.ClosedImmersionUnit
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Sequence
+public import ComplexGeometry.Fibration.Residue.Sum.PrincipalPartDifferential
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
+import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
 
 /-!
 # Numerator values of a restricted principal part

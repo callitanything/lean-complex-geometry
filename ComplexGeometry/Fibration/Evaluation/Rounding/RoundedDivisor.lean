@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Rounding multiples of a rational divisor

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Ramification.RelativeTangent
-public import ComplexGeometry.Surface.Fibration.Ramification.Contributions
+import ComplexGeometry.Surface.Fibration.Ramification.Contributions
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 
 /-!
 # The lower bound for the relative tangent pairing

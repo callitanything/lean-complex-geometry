@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.LocalPrimitives
 public import TauCeti.Geometry.Manifold.Complex.Analytic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
+public import ComplexGeometry.Surface.Period.Potential.LocalPrimitives
 
 /-!
 # Holomorphicity from the real differential

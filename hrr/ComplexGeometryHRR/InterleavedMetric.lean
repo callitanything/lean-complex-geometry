@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import ComplexGeometryHRR.RealToHolomorphic
 public import ANNS.ChapterIII.HermitianRiemannianMetric
 public import AtiyahSinger.Geometry.TangentMusical
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
 
 @[expose] public section
 

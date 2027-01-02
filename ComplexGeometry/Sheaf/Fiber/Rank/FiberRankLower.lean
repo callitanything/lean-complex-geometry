@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Rank.FiberPeriodSpan
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Sheaf.Fiber.Rank.FiberPeriodSpan
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # A lower bound for the rank from periods of one fiber

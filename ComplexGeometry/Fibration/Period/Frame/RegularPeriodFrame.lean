@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Frame.PeriodFrameCurve
-public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+import ComplexGeometry.Fibration.Period.Frame.PeriodFrameCurve
+import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # A global frame in the holomorphic direct image controls all regular periods

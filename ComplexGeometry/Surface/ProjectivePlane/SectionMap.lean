@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.BijectiveRatios
+import ComplexGeometry.Surface.ProjectivePlane.BijectiveRatios
 public import ComplexGeometry.Surface.ProjectivePlane.ThreeSections
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import ComplexGeometry.Surface.ProjectivePlane.SectionBasis
+import ComplexGeometry.Surface.ProjectivePlane.AffineRatios
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
 
 /-!
 # A net of degree one gives a bijective local biholomorphism

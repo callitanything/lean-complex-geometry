@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Independence
-public import ComplexGeometry.Sheaf.Duality.Trace
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
 
 /-!
 # Integration and changes of model coordinates

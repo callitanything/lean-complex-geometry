@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalTubeEdge
 public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Realizing sections by cohomology classes on the inverse image

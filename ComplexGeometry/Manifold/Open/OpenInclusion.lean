@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
 import ComplexGeometry.Manifold.Product.ProductCharts
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Open inclusions in the original manifold model

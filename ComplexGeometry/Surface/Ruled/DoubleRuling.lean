@@ -1,11 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.DisjointImages
-public import ComplexGeometry.Surface.Intersection.RankOne.Intersection
-public import ComplexGeometry.Surface.Ruled.ModifiedFiber
-public import ComplexGeometry.Surface.Ruled.BaseBetti
-public import ComplexGeometry.Surface.MinimalModel.Reduction
-public import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
+import ComplexGeometry.Surface.Ruled.DisjointImages
+import ComplexGeometry.Surface.Intersection.RankOne.Intersection
+import ComplexGeometry.Surface.Ruled.ModifiedFiber
+import ComplexGeometry.Surface.Ruled.BaseBetti
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
 # Ruled models of a two-sheeted cover force vanishing of the first Betti number in rank one

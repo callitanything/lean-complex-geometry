@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Map.Compact.TubeOnRange
-public import ComplexGeometry.Topology.Winding.DiscWinding
+import ComplexGeometry.Topology.Map.Compact.TubeOnRange
+import ComplexGeometry.Topology.Winding.DiscWinding
 public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # The punctured tube of a function onto the unit disc

@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
-public import ComplexGeometry.Divisor.Weight.WeightedFrame
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.LineBundle.Section.ScalarSection
 
 /-!
 # The pullback of a parameter as an equation of the full fiber

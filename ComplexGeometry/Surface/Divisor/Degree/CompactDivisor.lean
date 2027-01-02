@@ -1,8 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Normalization.CompactNormalization
-public import ComplexGeometry.Divisor.Residual.ResidualComponent
-public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Divisor.Multiplicity.MaximalVanishing
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Normalization.Intersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Compact effective divisors and their irreducible components

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.TransverseKernel
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.RationalMeridians
+import ComplexGeometry.Divisor.Meridian.TransverseKernel
+public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
 
 /-!
 # Spanning the homology of a complement by integral meridians

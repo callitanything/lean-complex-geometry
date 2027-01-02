@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Period.Potential.ClosedCurvature
+public import ComplexGeometry.Surface.Period.Potential.CochainDerivative
+public import ComplexGeometry.Surface.Period.Potential.RealDC
+public import TauCeti.Geometry.Manifold.DifferentialForm.Poincare
+public import Mathlib.Tactic.ENatToNat
+public import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
+public import ComplexGeometry.Surface.Period.Potential.SmoothExtension
 
 /-!
 # Vanishing curvature and local holomorphic potentials

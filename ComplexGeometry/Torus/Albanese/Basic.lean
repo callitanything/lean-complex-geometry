@@ -1,8 +1,11 @@
 module
 
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import ComplexGeometry.Torus.TranslationProjection
 public import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # The universal property of an Albanese map with an unpointed source

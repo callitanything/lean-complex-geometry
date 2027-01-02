@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.GenusOneAlternatives
-public import ComplexGeometry.Surface.Normalization.IrreducibleGenus
-public import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+import ComplexGeometry.Surface.Normalization.GenusOneAlternatives
+import ComplexGeometry.Surface.Normalization.IrreducibleGenus
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Elliptic.Component.GenusOneComponents
+import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-! # Normalizations of irreducible elliptic fibers -/
 

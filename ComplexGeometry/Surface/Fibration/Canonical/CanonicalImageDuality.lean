@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageCriterion
+import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageCriterion
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.LineBundle.Morphism.Iso
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
 
 /-!
 # The two twists detect duality for all pullbacks

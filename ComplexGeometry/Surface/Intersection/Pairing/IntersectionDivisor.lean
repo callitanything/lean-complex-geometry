@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Local.LocalIntersection
-public import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
+import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
 
 /-!
 # Intersection numbers as sums of local orders

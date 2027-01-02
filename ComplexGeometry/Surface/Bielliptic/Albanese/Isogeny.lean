@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Albanese.AlbaneseMap
-public import ComplexGeometry.Torus.Albanese.Isogeny
+import ComplexGeometry.Surface.Bielliptic.Albanese.AlbaneseMap
+import ComplexGeometry.Torus.Albanese.Isogeny
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Torus.Albanese.Basic
+public import ComplexGeometry.Torus.EllipticCurve.Isogeny
 
 /-!
 # Holomorphic maps from bi-elliptic surfaces to elliptic curves

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.LocalAlgebra
+import ComplexGeometry.Manifold.Meromorphic.LocalAlgebra
 public import Mathlib.Algebra.Polynomial.Lifts
+public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+public import ComplexGeometry.Manifold.Meromorphic.SheetGerm
 
 /-!
 # Symmetric polynomials in the germs on the sheets

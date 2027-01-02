@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Support.DiscreteStalks
-public import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # The Euler characteristic of a module with finite support

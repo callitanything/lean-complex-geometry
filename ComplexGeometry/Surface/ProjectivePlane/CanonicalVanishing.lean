@@ -4,6 +4,12 @@ public import ComplexGeometry.Surface.ProjectivePlane.AffineVanishing
 public import ComplexGeometry.Manifold.Canonical.Coordinates.Parametrizations
 public import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
 
 /-!
 # Positive pluricanonical powers on a surface isomorphic to the plane

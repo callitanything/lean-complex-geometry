@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.AnalyticSet.Component.RegularComponentCover
 
 /-!
 # A criterion for irreducibility of a hypersurface

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Affine.Basic
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.Complex.Liouville
 
 /-!
 # Affine maps between vector spaces of different dimensions with lattice differences

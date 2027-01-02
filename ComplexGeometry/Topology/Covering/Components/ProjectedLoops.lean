@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Period.Path.PathInduction
-public import ComplexGeometry.Topology.Covering.Components.ProjectedPath
+import ComplexGeometry.Topology.Period.Path.PathInduction
+import ComplexGeometry.Topology.Covering.Components.ProjectedPath
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+import ComplexGeometry.Topology.Map.Connected.DenseFibers
 
 /-!
 # Surjectivity on fundamental groups by connected preimages

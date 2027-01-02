@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Transform.TotalTransform
-public import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Divisor.Multiplicity.MaximalDivision
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The coefficient of the exceptional divisor in a total transform

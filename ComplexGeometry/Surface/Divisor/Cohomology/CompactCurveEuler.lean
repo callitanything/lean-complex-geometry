@@ -1,6 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Normalization.TotalDelta
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Degree.CurveEulerChar
+import ComplexGeometry.Curve.Normalization.EulerParametrization
+import ComplexGeometry.Divisor.Reduced.ReducedRestrictionExact
+import ComplexGeometry.Sheaf.Coherent.CompactCohomologyBounds
+import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Surface.Normalization.Euler
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # The Euler characteristic of a reduced curve with compact normalization

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.Cycle
-public import ComplexGeometry.Surface.Intersection.Cycle.CycleFiber
+import ComplexGeometry.Surface.Blowup.Numerical.Cycle
+import ComplexGeometry.Surface.Intersection.Cycle.CycleFiber
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Intersection multiplicities at the center and at infinitely near points

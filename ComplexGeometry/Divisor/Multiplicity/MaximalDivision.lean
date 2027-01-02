@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.PowerQuotient
+import ComplexGeometry.LineBundle.Section.Power.PowerQuotient
 public import Mathlib.Data.Nat.Find
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
 
 /-!
 # The largest power of a smooth hypersurface dividing a section

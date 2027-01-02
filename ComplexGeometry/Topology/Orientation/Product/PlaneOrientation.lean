@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Orientation.Product.ProductCoordinates
 public import TauCeti.LinearAlgebra.Complex.Orientation
 public import TauCeti.AlgebraicTopology.Cohomology.Local.OrientedProduct
+public import ComplexGeometry.Topology.Cohomology.Support.SupportedPoint
 
 /-!
 # Local products in two complex coordinates

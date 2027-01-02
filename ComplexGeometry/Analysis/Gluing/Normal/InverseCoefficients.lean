@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Analysis.Gluing.Arc.NormalArc
 public import ComplexGeometry.Analysis.Removable.RemovableBound
+import ComplexGeometry.Analysis.Gluing.Arc.ConvergentArc
+import ComplexGeometry.Analysis.Gluing.Arc.TaylorArc
 
 /-!
 # Normal coefficients in the reciprocal coordinate

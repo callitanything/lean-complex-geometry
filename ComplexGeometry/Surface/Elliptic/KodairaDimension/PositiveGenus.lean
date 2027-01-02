@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.PositiveDegree
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
-public import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRationalTwist
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.PositiveDegree
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRationalTwist
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberValues
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Elliptic.Canonical.GeometricOrder
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # Kodaira dimension over a base of positive genus

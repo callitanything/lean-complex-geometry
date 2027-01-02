@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.CurveOrderSum
+import ComplexGeometry.Divisor.Multiplicity.CurveOrderSum
 public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
 public import ComplexGeometry.Curve.Normalization.Basic
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
 # Counting distinct points to bound the degree on a normalized curve

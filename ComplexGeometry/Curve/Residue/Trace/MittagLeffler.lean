@@ -1,11 +1,17 @@
 module
 
-public import ComplexGeometry.Curve.Residue.Trace.Connecting
-public import ComplexGeometry.Curve.SerreDuality.Naturality
 public import ComplexGeometry.Sheaf.Cohomology.Cech.Connecting
 -- The sections of the sheaf of principal parts have no public description of their
 -- restriction, so the proofs unfold the vendored definition.
 import all TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.PrincipalParts
+public import ANNS.ChapterII.OrderedCech
+public import ComplexGeometry.Curve.Divisor.DivisorCech
+public import ComplexGeometry.Curve.Residue.Trace.Disc
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Tactic.ENatToNat
+public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.MittagLeffler
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Classes of principal parts as connecting classes

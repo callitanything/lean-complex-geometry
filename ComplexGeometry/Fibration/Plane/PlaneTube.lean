@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.PlaneFiber
-public import ComplexGeometry.Topology.Map.Connected.ProperTrace
+import ComplexGeometry.Fibration.Plane.PlaneFiber
+import ComplexGeometry.Topology.Map.Connected.ProperTrace
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeFiberSurjectivity
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # First homology of an open tube over a topological disc

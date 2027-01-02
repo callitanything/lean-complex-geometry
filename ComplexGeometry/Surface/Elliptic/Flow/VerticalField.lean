@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.GluingVelocity
-public import ComplexGeometry.Surface.Elliptic.Flow.VerticalVectorExtension
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Manifold.VectorField.GluingVelocity
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalVectorExtension
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveCorrection
+public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
 # The holomorphic vertical field in each base frame

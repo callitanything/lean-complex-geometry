@@ -1,10 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceImageEuler
-public import ComplexGeometry.Curve.Degree.CurveEulerChar
-public import ComplexGeometry.Fibration.DirectImage.CurvePullbackUnit
-public import ComplexGeometry.LineBundle.Projection.PullbackProjection
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceImageEuler
+import ComplexGeometry.Curve.Degree.CurveEulerChar
+import ComplexGeometry.Fibration.DirectImage.CurvePullbackUnit
+import ComplexGeometry.LineBundle.Projection.PullbackProjection
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveImageEuler
+import ComplexGeometry.Surface.Fibration.DirectImage.HigherSurfaceImage
 
 /-!
 # Degree of the first image line and the holomorphic Euler characteristic

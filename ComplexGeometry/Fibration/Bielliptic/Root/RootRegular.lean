@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.Root.RootPair
-public import ComplexGeometry.Manifold.Submersion.PairSubmersion
+import ComplexGeometry.Fibration.Bielliptic.Root.RootPair
+import ComplexGeometry.Manifold.Submersion.PairSubmersion
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # Regularity of the root parameter over the punctured disc

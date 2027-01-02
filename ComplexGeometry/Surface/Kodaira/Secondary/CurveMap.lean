@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Secondary.PrimaryCover
-public import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Surface.Kodaira.Secondary.PrimaryCover
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Secondary Kodaira surfaces among compact surfaces mapping onto a curve

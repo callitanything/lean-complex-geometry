@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.Minors
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
-public import ComplexGeometry.Curve.Germ.MatrixRank
+import ComplexGeometry.Algebra.LinearMap.Minors
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Curve.Germ.MatrixRank
+public import ComplexGeometry.Manifold.Germ.ScalarGerm
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.Matrix.Rank
+import ComplexGeometry.Algebra.LinearMap.PrincipalMinors
+import ComplexGeometry.Curve.Germ.Principal
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # The rank of a matrix of germs after evaluation at nearby points

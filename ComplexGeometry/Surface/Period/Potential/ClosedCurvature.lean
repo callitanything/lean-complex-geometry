@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Period.Potential.CochainDerivative
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
+public import ComplexGeometry.Surface.Period.Potential.SquaredNorm
+import ComplexGeometry.Surface.Period.Potential.SmoothExtension
+import ComplexGeometry.Surface.Period.Potential.SquareForm
+import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 
 /-!
 # Closed two-forms attached to a splitting

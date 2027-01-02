@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.LengthBound
-public import ComplexGeometry.LineBundle.Stalk.RatioIdeal
+import ComplexGeometry.Surface.Anticanonical.LengthBound
+import ComplexGeometry.LineBundle.Stalk.RatioIdeal
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Surface.Intersection.Local.IntersectionStalk
 
 /-!
 # Local algebras on a chart of the pencil

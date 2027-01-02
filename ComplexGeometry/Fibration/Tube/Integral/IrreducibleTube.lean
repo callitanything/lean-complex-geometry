@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Filling.FilledFrame
-public import ComplexGeometry.Sheaf.Fiber.Rank.RegularRestriction
-public import ComplexGeometry.Fibration.Tube.Filling.TubeRestriction
+import ComplexGeometry.Fibration.Tube.Filling.FilledFrame
+import ComplexGeometry.Sheaf.Fiber.Rank.RegularRestriction
 public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Curve.Topology.CurveHomology
 
 /-!
 # Rational restriction is an isomorphism on a regular fiber of a disc tube

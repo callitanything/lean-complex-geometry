@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.Uniqueness
+import ComplexGeometry.Analysis.Lattice.Weierstrass.Uniqueness
+public import ComplexGeometry.Analysis.Preparation.AnalyticCoefficients
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Analysis.Preparation.PolynomialOrder
 
 /-!
 # Intrinsic degree and uniqueness of Weierstrass preparation

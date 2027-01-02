@@ -26,6 +26,8 @@ import ComplexGeometryHRR
 #check ComplexGeometry.IsEnriquesSurface.secondBetti_eq_ten
 ~~~
 
+If your file also uses names from the core, add `import ComplexGeometry`. The optional import alone exposes only part of it.
+
 For Riemann–Roch alone, use `import ComplexGeometryHRR.NumericalHRR`. This narrower import avoids the surface formulas.
 
 ### Inputs and conventions

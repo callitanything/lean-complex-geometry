@@ -2,8 +2,9 @@ module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineRestriction
 public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
-public import ComplexGeometry.Fibration.Parameter.FiberParameterGerm
-public import ComplexGeometry.Sheaf.Module.Local.StalkNakayama
+import ComplexGeometry.Fibration.Parameter.FiberParameterGerm
+import ComplexGeometry.Sheaf.Module.Local.StalkNakayama
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The specialization kernel and vanishing at one fiber

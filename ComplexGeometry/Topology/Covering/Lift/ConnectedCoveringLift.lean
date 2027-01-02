@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Components.VerticalPathCriterion
-public import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
+import ComplexGeometry.Topology.Covering.Components.VerticalPathCriterion
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Covering.Basic
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # Path connectedness of the fiber of a lift to a covering

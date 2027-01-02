@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Power.DevelopingMap
-public import ComplexGeometry.LineBundle.Section.Power.MultiplierAction
-public import ComplexGeometry.Topology.Covering.ProperDeveloping
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.ProperCover
-public import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
+import ComplexGeometry.LineBundle.Section.Power.MultiplierAction
+import ComplexGeometry.Topology.Covering.ProperDeveloping
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.ProperCover
+import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
+public import ComplexGeometry.Topology.PuncturedSpace.WeightedHeight
 
 /-!
 # Properness of the developing map

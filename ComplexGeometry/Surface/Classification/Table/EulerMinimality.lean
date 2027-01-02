@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.ZeroEulerDimension
+public import ComplexGeometry.Surface.Classification.Table.Membership
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.EulerBetti
+import ComplexGeometry.Surface.Classification.Table.ZeroEulerRecognition
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Torsion
 
 /-!
 # Euler vanishing detects minimality in Kodaira dimension zero with positive first Betti number

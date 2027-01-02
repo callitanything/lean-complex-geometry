@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.TransverseSpan
-public import ComplexGeometry.Divisor.Meridian.TransversePeriods
-public import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.Divisor.Meridian.TransverseSpan
+import ComplexGeometry.Divisor.Meridian.TransversePeriods
+import ComplexGeometry.LineBundle.Picard.Chern
+public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+public import ComplexGeometry.LineBundle.Chern.Basic
+import ComplexGeometry.LineBundle.Log.LogChern
 
 /-!
 # Integral meridians when the component classes vanish

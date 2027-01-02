@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Tensor.Iso
-public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!
 # Relations among sections with coefficients on a curve

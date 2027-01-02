@@ -1,8 +1,21 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Finiteness
-public import ComplexGeometry.Sheaf.Cohomology.Scalar.Zero
+import ComplexGeometry.Sheaf.Cohomology.Scalar.Zero
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import ComplexGeometry.Sheaf.Cohomology.Scalar.Connecting
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Complex.Order
+import Mathlib.Data.EReal.Inv
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Euler characteristics for complexes with complex-linear differentials

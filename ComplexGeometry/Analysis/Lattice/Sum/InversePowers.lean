@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 
 /-!
 # Inverse power sums indexed by a plane lattice

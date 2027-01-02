@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Germ.VanishingOrderMap
 public import ComplexGeometry.Curve.Germ.CurveDivisibility
 public import Mathlib.Topology.LocallyFinsupp
+public import ComplexGeometry.Curve.Germ.VanishingOrder
+public import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.Curve.Germ.VanishingOrderMap
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Zero divisors of holomorphic sections on curves

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Iso
+import ComplexGeometry.LineBundle.Tensor.Iso
+public import ComplexGeometry.LineBundle.Morphism.Basic
 
 /-! # Dimensions of section spaces for Hom bundles between powers of a line bundle -/
 

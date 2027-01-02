@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
-public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
+import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
 
 /-!
 # Plurigenera and Kodaira dimension in algebraic dimension zero

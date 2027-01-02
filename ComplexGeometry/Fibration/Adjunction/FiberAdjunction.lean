@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.LineBundle.Tensor.Iso
 public import ComplexGeometry.Fibration.Adjunction.FiberJacobian
+public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Adjunction along a smooth fiber

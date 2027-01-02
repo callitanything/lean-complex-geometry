@@ -1,7 +1,7 @@
 module
 public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
 public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
-public import ComplexGeometry.Manifold.Open.OpenExtension
+import ComplexGeometry.Manifold.Open.OpenExtension
 
 public noncomputable section
 open CategoryTheory Opposite TopologicalSpace Function Set Filter IsManifold

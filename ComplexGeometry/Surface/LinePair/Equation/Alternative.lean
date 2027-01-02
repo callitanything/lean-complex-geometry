@@ -1,6 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Equation.Correction
+public import ComplexGeometry.Surface.LinePair.Equation.Parallel
+public import ComplexGeometry.Surface.Metric.Adjoint.Transfer
+import ComplexGeometry.Surface.LinePair.Equation.Energy
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
+import Mathlib.Analysis.Distribution.TemperateGrowth
 
 /-!
 # The two alternatives for a solution

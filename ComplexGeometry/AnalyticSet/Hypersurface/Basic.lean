@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
-public import ComplexGeometry.AnalyticSet.Arc.ArcCoordinates
+import ComplexGeometry.AnalyticSet.AnalyticLoci
+public import ComplexGeometry.AnalyticSet.Basic
+public import Mathlib.Analysis.Analytic.Order
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Analytic hypersurfaces and their regular points

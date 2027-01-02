@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
-public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.AnalyticSet.Component.IrreducibleClosure
+import ComplexGeometry.AnalyticSet.Component.RegularComponentCover
 
 /-!
 # Containment of hypersurfaces detects whole components

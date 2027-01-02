@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.CompactProduct
+import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.CompactProduct
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.NormalizedProduct
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.GlobalCoordinates
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.GlobalCoordinates
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 /-!
 # Global products over plane charts

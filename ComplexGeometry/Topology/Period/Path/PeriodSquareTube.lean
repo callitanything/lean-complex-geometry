@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.CenteredPeriodSquare
+import ComplexGeometry.Algebra.Lattice.Complex.CenteredPeriodSquare
+public import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
 
 /-!
 # Uniform exclusion of additional periods in the centered square

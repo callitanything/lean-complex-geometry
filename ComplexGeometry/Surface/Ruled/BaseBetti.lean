@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.TrivialFiberHomology
-public import ComplexGeometry.Surface.Ruled.BundleCriterion
-public import ComplexGeometry.Curve.Sphere.SimplyConnected
-public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Topology.FiberBundle.Exact.TrivialFiberHomology
+import ComplexGeometry.Surface.Ruled.BundleCriterion
+import ComplexGeometry.Curve.Sphere.SimplyConnected
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
 
 /-!
 # Integral first homology of a holomorphic projective line bundle

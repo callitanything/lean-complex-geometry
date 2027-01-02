@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Section.Differential.Jet
 public import ComplexGeometry.Curve.Divisor.DivisorDegree
 public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
+import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
 
 /-!
 # Jets along a divisor on a complex curve

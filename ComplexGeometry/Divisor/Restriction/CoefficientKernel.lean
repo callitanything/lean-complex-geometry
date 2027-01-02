@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Restriction.Cohomology
-public import ComplexGeometry.Divisor.Restriction.DivisorRealClasses
+import ComplexGeometry.Divisor.Restriction.DivisorRealClasses
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
 
 /-!

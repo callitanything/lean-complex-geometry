@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
-public import ComplexGeometry.Analysis.Jet.Independence
-public import ComplexGeometry.Algebra.Polynomial.ExponentSums
+import ComplexGeometry.Analysis.Jet.Independence
+import ComplexGeometry.Algebra.Polynomial.ExponentSums
+public import ComplexGeometry.Algebra.Polynomial.ExponentBox
+public import ComplexGeometry.Analysis.Jet.Initial
+public import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
 
 /-!
 # Independent products from the initial exponents in a frame

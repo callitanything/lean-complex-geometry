@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicExtensionRank
-public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperCommutator
-public import ComplexGeometry.Surface.Inoue.Upper.Quotient
-public import ComplexGeometry.Topology.Covering.Quotient.IntermediateGroup
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicExtensionRank
+import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperCommutator
+import ComplexGeometry.Topology.Covering.Quotient.IntermediateGroup
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Extension
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import TauCeti.Topology.Algebra.ConstMulAction
 
 /-!
 # First Betti number on all connected finite covers of an expanding quotient

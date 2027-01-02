@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
-public import ComplexGeometry.Fibration.Sphere.Canonical.Torsion
-public import ComplexGeometry.Fibration.Sphere.Canonical.Order
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
+import ComplexGeometry.Fibration.Sphere.Canonical.Torsion
+import ComplexGeometry.Fibration.Sphere.Canonical.Order
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Proportional component weights and the exact canonical order

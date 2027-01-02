@@ -1,12 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Function.RealHolomorphic
+import ComplexGeometry.Manifold.Function.RealHolomorphic
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealUpperAffine
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Constancy of real affine changes on holomorphic slices

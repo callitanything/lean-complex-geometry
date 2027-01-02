@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameComponents
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberIrreducible
+import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameComponents
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberIrreducible
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Curve.Sphere.Basic
+import Mathlib.Algebra.CharZero.Infinite
 
 /-!
 # A rank-two integral frame on a cofinite regular open determines the reducible fiber

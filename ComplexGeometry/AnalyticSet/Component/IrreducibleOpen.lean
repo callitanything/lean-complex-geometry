@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.AnalyticSet.AnalyticComponents
-public import ComplexGeometry.AnalyticSet.AnalyticOpen
+import ComplexGeometry.AnalyticSet.AnalyticOpen
+import ComplexGeometry.AnalyticSet.AnalyticOperations
 
 /-!
 # Irreducibility is preserved on an open neighborhood of the entire set

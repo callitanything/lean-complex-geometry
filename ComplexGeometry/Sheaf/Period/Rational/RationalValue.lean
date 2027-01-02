@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Local.LocalCycleValue
+import ComplexGeometry.Sheaf.DirectImage.Local.LocalCycleValue
+public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+public import ComplexGeometry.Sheaf.DirectImage.Projection.ProjectionSections
 
 /-!
 # Fiber values of a section of the first rational higher direct image

@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.DirectImage.Frame.DirectLineHom
 public import ComplexGeometry.Surface.Fibration.DirectImage.PullbackDual
-public import ComplexGeometry.LineBundle.Morphism.Opposite
+import ComplexGeometry.LineBundle.Morphism.Opposite
 
 /-!
 # Two pullback tests for the canonical direct image

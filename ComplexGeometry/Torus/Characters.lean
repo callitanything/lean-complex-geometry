@@ -4,6 +4,7 @@ public import ComplexGeometry.Surface.TorusCover.TorusAction
 public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicLattice
 public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicRelations
 public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 
 /-!
 # First Betti number of a cyclic quotient of a torus

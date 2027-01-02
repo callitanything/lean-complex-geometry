@@ -1,11 +1,20 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Cover.DoubleInvolution
-public import ComplexGeometry.Surface.Ruled.DoubleRuling
-public import ComplexGeometry.Surface.Ruled.RootBundle
-public import ComplexGeometry.LineBundle.Exponential.TorsionBetti
-public import ComplexGeometry.LineBundle.Root.Component.Degree
-public import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.LineBundle.Root.Cover.DoubleInvolution
+import ComplexGeometry.Surface.Ruled.DoubleRuling
+import ComplexGeometry.Surface.Ruled.RootBundle
+import ComplexGeometry.LineBundle.Exponential.TorsionBetti
+import ComplexGeometry.LineBundle.Root.Component.Degree
+import ComplexGeometry.Surface.MinimalModel.Existence
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Root.RootCover
 
 /-!
 # The obstruction from a connected double cover to positive first Betti number

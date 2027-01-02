@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.RegularFiber.FiberPullback
-public import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
+import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
+import ComplexGeometry.Manifold.Derivative.LocalInverse
 
 /-!
 # Characterization of immersions by extension of holomorphic germs

@@ -1,8 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.Atlas
-public import ComplexGeometry.Surface.Exceptional.Basic
 public import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import ComplexGeometry.Surface.Exceptional.Basic
 
 /-!
 # Recognizing a smooth parametrization in an affine plane chart

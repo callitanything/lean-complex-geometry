@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingAlong
-public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdge
+public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeClass
 
 /-!
 # Restricting first syzygy sections to a fiber

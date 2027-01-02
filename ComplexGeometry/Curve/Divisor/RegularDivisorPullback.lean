@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFrameRatio
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
+import ComplexGeometry.Fibration.DirectImage.Frame.RegularFrameRatio
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
+public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
 
 /-!
 # Pullback of an effective divisor with one regular point per marked fiber

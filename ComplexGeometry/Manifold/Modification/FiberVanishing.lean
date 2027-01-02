@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.RegularFiber.FiberPullback
 public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Vanishing of germs along a closed holomorphic image

@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Tower
+public import ComplexGeometry.Surface.EllipticBundle.Deck
+import ComplexGeometry.Algebra.GroupExtension.Central.CentralPowers
+import ComplexGeometry.Surface.EllipticBundle.Betti
 
 /-!
 # Vertical commutators in two finite-index subgroups

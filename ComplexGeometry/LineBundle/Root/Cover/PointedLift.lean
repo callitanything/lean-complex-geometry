@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Component.Degree
-public import ComplexGeometry.LineBundle.Root.TrivializingLift
-public import ComplexGeometry.Topology.Map.Components.PointedComponent
+import ComplexGeometry.LineBundle.Root.TrivializingLift
+import ComplexGeometry.Topology.Map.Components.PointedComponent
+public import ComplexGeometry.LineBundle.Root.Component.Basic
+import ComplexGeometry.LineBundle.Root.Component.Order
+import ComplexGeometry.LineBundle.Root.Lift
+import ComplexGeometry.LineBundle.Root.RootCover
 
 /-!
 # The pointed lifting property of a root component

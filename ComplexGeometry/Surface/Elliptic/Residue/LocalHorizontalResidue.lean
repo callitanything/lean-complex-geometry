@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Morphism.LocalLineFactor
+import ComplexGeometry.LineBundle.Morphism.LocalLineFactor
 public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
 
 /-!
 # Local factorization of the trace through the first direct image

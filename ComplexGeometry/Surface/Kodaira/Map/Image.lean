@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Lines
+import ComplexGeometry.Surface.Kodaira.Lines
 public import ComplexGeometry.Surface.Intersection.Curve.EmbeddedElliptic
+public import ComplexGeometry.Algebra.Affine.FiberMap
+public import ComplexGeometry.Surface.Kodaira.Presentation
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Algebra.Affine.FiberEquiv
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Surface.Kodaira.Group.PlaneDeck
+import ComplexGeometry.Surface.Kodaira.Map.MapTower
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryAffine
 
 /-!
 # Images of holomorphic maps between surfaces with primary Kodaira covers

@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Preparation.WeierstrassPreparation
+import ComplexGeometry.Analysis.Preparation.WeierstrassPreparation
+public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
+import ComplexGeometry.Analysis.Preparation.PolynomialOrder
 
 /-!
 # Uniqueness of analytic division by a germ regular in the last variable

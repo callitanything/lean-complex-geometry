@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.Topology.Lattice.TranslationPeriods
 public import ComplexGeometry.Manifold.FiberBundle.Basic
-public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+public import Mathlib.Topology.Covering.Deck
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # Horizontal and vertical periods of a product covering

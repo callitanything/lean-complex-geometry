@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.IsotropicDimension
-public import ComplexGeometry.Algebra.AlternatingForm.CyclicProducts
+import ComplexGeometry.Algebra.AlternatingForm.IsotropicDimension
+import ComplexGeometry.Algebra.AlternatingForm.CyclicProducts
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 /-!
 # Dependence of three cyclic products in a small nondegenerate space

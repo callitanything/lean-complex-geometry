@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.CharacterSpan
-public import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+import ComplexGeometry.Sheaf.Comparison.Real.CharacterSpan
+import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # The real dimension and codimension of the period image

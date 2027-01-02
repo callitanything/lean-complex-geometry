@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Cover.Euler
-public import ComplexGeometry.Surface.Intersection.Pairing.Torsion
-public import ComplexGeometry.Surface.AlgebraicDimension.RiemannRoch
+import ComplexGeometry.LineBundle.Root.Cover.Euler
+import ComplexGeometry.Surface.Intersection.Pairing.Torsion
+import ComplexGeometry.Surface.AlgebraicDimension.RiemannRoch
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Euler characteristics of torsion powers on compact surfaces

@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Section.Rows
+import ComplexGeometry.Surface.LinePair.Equation.FiniteSum
+import ComplexGeometry.Surface.LinePair.Equation.Product
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
 
 /-!
 # The connection applied to a row

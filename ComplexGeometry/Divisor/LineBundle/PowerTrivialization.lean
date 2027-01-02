@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.LocalPower
-public import ComplexGeometry.Divisor.LineBundle.DivisorFrames
+import ComplexGeometry.Divisor.LineBundle.LocalPower
+import ComplexGeometry.Divisor.LineBundle.DivisorFrames
+public import ComplexGeometry.Divisor.LineBundle.DivisorGenerator
+public import ComplexGeometry.Divisor.Structure.DivisorStalk
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Divisor.LineBundle.DivisorTrivialization
+import ComplexGeometry.LineBundle.Stalk.LineStalkPower
+import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
+import ComplexGeometry.Sheaf.Stalk.StalkSectionGlue
 
 /-!
 # Powers of sections and trivializations on the full divisor

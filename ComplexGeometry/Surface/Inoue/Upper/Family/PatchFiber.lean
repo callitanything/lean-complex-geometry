@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Family.Tube
-public import ComplexGeometry.Surface.Inoue.Upper.Period.RegularBetti
+import ComplexGeometry.Surface.Inoue.Upper.Period.RegularBetti
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+import ComplexGeometry.Manifold.Open.OpenInclusion
+import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyOpen
+import ComplexGeometry.Surface.Inoue.Upper.Family.PatchRestriction
 
 /-!
 # Fibers over a single open covering presentation

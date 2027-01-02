@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.Recognition
-public import ComplexGeometry.Surface.ProjectivePlane.BaseLocus
-public import ComplexGeometry.Surface.Intersection.RankOne.GeneratorCases
+import ComplexGeometry.Surface.ProjectivePlane.Recognition
+import ComplexGeometry.Surface.ProjectivePlane.BaseLocus
+import ComplexGeometry.Surface.Intersection.RankOne.GeneratorCases
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
 
 /-!
 # The rank one case gives the plane or an anticanonical pencil

@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.FinitePair
+import ComplexGeometry.Surface.Anticanonical.FinitePair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.Intersection.Length.Euler
 
 /-!
 # A local bound for the two equations

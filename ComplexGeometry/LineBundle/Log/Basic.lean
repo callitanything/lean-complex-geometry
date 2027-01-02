@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Function.HolomorphicLog
+import ComplexGeometry.Manifold.Function.HolomorphicLog
 public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
+public import ANNS.ChapterI.LineExponential
 
 /-!
 # Lifting line bundle transitions to a holomorphic additive cocycle

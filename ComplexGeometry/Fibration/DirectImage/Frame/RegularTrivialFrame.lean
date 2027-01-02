@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericDirectLine
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericDirectLine
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
 public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrame
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
 
 /-!
 # Local generators with no zeros over the regular values

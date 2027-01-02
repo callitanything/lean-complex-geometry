@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.BaseChange.Parameter.RootSectionRatio
-public import ComplexGeometry.AnalyticSet.Equation.ReducedPullback
-public import ComplexGeometry.AnalyticSet.Equation.ReducedQuotient
+import ComplexGeometry.AnalyticSet.Equation.ReducedPullback
+import ComplexGeometry.AnalyticSet.Equation.ReducedQuotient
 public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.Divisor.Reduced.ReducedCartier
 
 /-!
 # The root coordinate cuts out the reduced preimage

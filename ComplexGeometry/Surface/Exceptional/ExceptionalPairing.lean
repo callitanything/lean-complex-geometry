@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.CurvePairing
+import ComplexGeometry.Surface.Intersection.Pairing.CurvePairing
 public import ComplexGeometry.Algebra.LinearMap.ExceptionalSummand
 public import ComplexGeometry.Surface.Exceptional.RationalIntersection
+public import ComplexGeometry.Surface.Intersection.Pairing.SurfacePairing
 
 /-!
 # The integral homology class of an exceptional curve

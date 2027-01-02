@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Pairing
-public import ComplexGeometry.Surface.Intersection.RankOne.NegativeComponents
+import ComplexGeometry.Surface.Intersection.RankOne.Pairing
+import ComplexGeometry.Surface.Intersection.RankOne.NegativeComponents
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Intersection.Adjoint.Anticanonical
+import ComplexGeometry.Surface.Intersection.Adjoint.CurveAlternative
+import ComplexGeometry.Surface.Intersection.RankOne.Exclusion
+import ComplexGeometry.Surface.MinimalModel.CurveCriterion
 
 /-!
 # The numerical rank one alternative for the whole surface

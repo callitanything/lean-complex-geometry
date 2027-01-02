@@ -2,8 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 public import ANNS.ChapterIII.BundleRecovery
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # Columns of a local frame after changing rings

@@ -2,6 +2,12 @@ module
 
 public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-! # Incompatibility of local curve models -/
 

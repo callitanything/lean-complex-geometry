@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import ComplexGeometry.Curve.Germ.VanishingOrder
+public import ComplexGeometry.Divisor.Hypersurface.Cartier
 
 /-!
 # The local intersection order with a smooth divisor

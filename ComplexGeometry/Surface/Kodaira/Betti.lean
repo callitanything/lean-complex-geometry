@@ -1,8 +1,15 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Group.Character
-public import ComplexGeometry.Algebra.GroupExtension.Central.CentralTransfer
-public import ComplexGeometry.Algebra.Lattice.Rotation.RotationInvariant
+import ComplexGeometry.Algebra.GroupExtension.Central.CentralTransfer
+import ComplexGeometry.Algebra.Lattice.Rotation.RotationInvariant
+public import ComplexGeometry.Surface.EllipticBundle.Deck
+import ComplexGeometry.Algebra.Character.CharacterExtension
+import ComplexGeometry.Algebra.GroupExtension.Central.ExtensionRank
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Surface.Inoue.Upper.VerticalCommutator
+import ComplexGeometry.Surface.Kodaira.Group.Fiber
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 
 /-!
 # First Betti number in the presence of a nonidentity base multiplier

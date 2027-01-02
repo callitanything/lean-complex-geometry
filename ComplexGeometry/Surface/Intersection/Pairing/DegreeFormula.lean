@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Orientation.DegreeOfFiber
+import ComplexGeometry.Surface.Orientation.DegreeOfFiber
 public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionCup
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Pullback of the cup pairing through a finite regular fiber

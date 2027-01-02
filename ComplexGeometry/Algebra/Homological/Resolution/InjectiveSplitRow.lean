@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Algebra.Homological.Resolution.InjectiveRows
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # Injective objects given by split short complexes

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Continuous.ContinuousCocycle
+public import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!
 # Continuous frames and changes of holomorphic presentation

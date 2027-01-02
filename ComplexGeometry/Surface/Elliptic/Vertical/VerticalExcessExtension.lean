@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Vertical.FiberExcessExtension
-public import ComplexGeometry.Surface.Elliptic.Vertical.ExcessUnit
+import ComplexGeometry.Surface.Elliptic.Vertical.FiberExcessExtension
+import ComplexGeometry.Surface.Elliptic.Vertical.ExcessUnit
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalField
+public import ComplexGeometry.Surface.Elliptic.Vertical.VerticalExcess
 
 /-!
 # Cancellation by the product over the exceptional values

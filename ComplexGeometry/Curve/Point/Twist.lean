@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.DivisorPresentation
+import ComplexGeometry.Curve.Divisor.DivisorPresentation
 public import ComplexGeometry.Curve.Point.Divisor
-public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+public import ComplexGeometry.Curve.Point.Index
+import ComplexGeometry.Curve.RiemannRoch.DivisorIndex
 
 /-!
 # Twisting into the effective cone at any chosen point

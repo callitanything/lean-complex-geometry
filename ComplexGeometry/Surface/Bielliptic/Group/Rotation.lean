@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Torus.EllipticCurve.Nontrivial
-public import ComplexGeometry.Torus.Hom
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+import ComplexGeometry.Torus.EllipticCurve.Nontrivial
+import ComplexGeometry.Torus.Hom
 public import ComplexGeometry.Torus.EllipticCurve.Isogeny
+public import ComplexGeometry.Surface.Bielliptic.Group.Data
 
 /-!
 # The fiberwise rotation differs from the identity by an isogeny

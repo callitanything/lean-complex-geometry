@@ -1,6 +1,12 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechDivision
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechFactor
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechDivision
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechFactor
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCech
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
 
 /-!
 # Nonvanishing of a first-killed Čech primitive on a smooth curve

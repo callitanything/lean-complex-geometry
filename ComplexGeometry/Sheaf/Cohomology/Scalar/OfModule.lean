@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Finiteness
 public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.CohomologyBound
 
 /-!
 # Forgetting the function action and retaining the constants

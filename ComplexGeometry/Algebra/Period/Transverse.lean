@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Period.AreaSign
 public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # A complementary system of equations

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberCorrection
 public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDivisor
 
 /-!
 # Denominators and degree of the multiple fiber correction

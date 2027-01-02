@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.FiniteNetFiber
-public import ComplexGeometry.Surface.Divisor.Component.ModificationCriterion
+import ComplexGeometry.Surface.ProjectivePlane.FiniteNetFiber
+import ComplexGeometry.Surface.Divisor.Component.ModificationCriterion
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.ProjectivePlane.ThreeSections
+import ComplexGeometry.Surface.ProjectivePlane.NetEquations
+import ComplexGeometry.Surface.ProjectivePlane.NetNonzero
 
 /-!
 # The map of a generated net of square one is a modification

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Homology
+import ComplexGeometry.Surface.Intersection.RankOne.Homology
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Pairing.ChernPairing
 
 /-!
 # Evaluating intersections on the pushforward of an integral cycle

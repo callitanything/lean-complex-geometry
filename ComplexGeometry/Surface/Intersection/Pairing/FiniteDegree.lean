@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.DegreeFormula
-public import ComplexGeometry.Surface.Intersection.Pairing.ModificationIntersection
+import ComplexGeometry.Surface.Intersection.Pairing.DegreeFormula
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Euler.LineEulerPullback
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDegree
 
 /-!
 # Intersection numbers under maps of known fiber degree

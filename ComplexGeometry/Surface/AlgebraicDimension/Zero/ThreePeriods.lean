@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EffectiveCanonical
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.DoubleCoverHigh
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TrivialExtension
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.EffectiveCanonical
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.DoubleCoverHigh
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.PeriodTorus
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareObstruction
 
 /-!
 # The tests for a torus at irregularity two

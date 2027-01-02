@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Edge.ImageSyzygy
+public import ComplexGeometry.Sheaf.DirectImage.Vanishing.AcyclicDirectImage
 
 /-!
 # Leray in degrees at least two with direct images in degrees zero and one

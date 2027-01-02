@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.Irregularity
-public import ComplexGeometry.Surface.Classification.KodairaZero.CanonicalSection
-public import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Classification.KodairaZero.Irregularity
+import ComplexGeometry.Surface.Classification.KodairaZero.CanonicalSection
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Classification.KodairaZero.AdjointBound
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The three cohomology dimensions of the successor adjoint power

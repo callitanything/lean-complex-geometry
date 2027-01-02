@@ -1,9 +1,15 @@
 module
 
 public import ComplexGeometry.Topology.Plane.PlaneCover
-public import ComplexGeometry.Topology.Covering.Lift.LiftPathHomotopy
-public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import ComplexGeometry.Topology.Covering.Lift.LiftPathHomotopy
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
 public import Mathlib.Analysis.Convex.Contractible
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Surjectivity on loops for a locally trivial map

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.ScalarGerm
+import ComplexGeometry.Manifold.Germ.ScalarGerm
 public import ComplexGeometry.Sheaf.Canonical.PowerModule
 public import ComplexGeometry.Sheaf.HolomorphicForm.Regular
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Representative

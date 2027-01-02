@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientValue
-public import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
+import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
+import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientValue
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
+public import ComplexGeometry.Sheaf.Fiber.Structure.Additive
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # An integral section over the sphere detected on every full fiber

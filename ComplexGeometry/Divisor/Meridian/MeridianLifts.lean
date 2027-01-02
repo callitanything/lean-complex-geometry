@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.TransverseSpan
-public import ComplexGeometry.Divisor.Meridian.TransversePeriods
-public import ComplexGeometry.LineBundle.Log.Period.LogPeriodLifts
+import ComplexGeometry.Divisor.Meridian.TransverseSpan
+import ComplexGeometry.Divisor.Meridian.TransversePeriods
+import ComplexGeometry.LineBundle.Log.Period.LogPeriodLifts
+public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+public import ComplexGeometry.LineBundle.Log.LogClass
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # Lifting rational cohomology from a divisor complement

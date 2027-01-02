@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Map.DiscEllipticMap
-public import ComplexGeometry.Fibration.Tube.Period.SmallPeriodClasses
+import ComplexGeometry.Fibration.Period.Map.DiscEllipticMap
+import ComplexGeometry.Fibration.Tube.Period.SmallPeriodClasses
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # Holomorphic maps to an elliptic curve near an irreducible fiber

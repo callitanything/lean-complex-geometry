@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.Pullback
 public import Mathlib.Topology.Covering.Basic
 public import TauCeti.Geometry.Manifold.Instances.NonzeroVectors
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
 # Holomorphic projections from punctured vector spaces

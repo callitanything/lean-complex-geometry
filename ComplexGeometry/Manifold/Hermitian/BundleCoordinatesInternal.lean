@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.CoordinatesInternal
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle
 public import ANNS.ChapterIII.CompactDolbeaultHodge
 public import ANNS.ChapterIII.BundleBaseChange
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
+public import ComplexGeometry.Manifold.Hermitian.CoordinatesInternal
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle
 
 /-! # Bundle forms in arbitrary linear coordinates -/
 

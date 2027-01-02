@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.OddBetti
-public import ComplexGeometry.Surface.Intersection.Curvature.Periods
+import ComplexGeometry.Surface.Classification.Table.OddBetti
+import ComplexGeometry.Surface.Intersection.Curvature.Periods
+public import ComplexGeometry.Surface.Classification.Table.Membership
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Intersection squares on surfaces of odd first Betti number

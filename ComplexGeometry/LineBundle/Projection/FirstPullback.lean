@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.CurvePullbackUnit
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveFirstImage
-public import ComplexGeometry.LineBundle.Projection.PullbackProjection
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveFirstImage
+import ComplexGeometry.LineBundle.Projection.PullbackProjection
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeKernel
 
 /-!
 # The two summands of the first cohomology dimension for a pullback

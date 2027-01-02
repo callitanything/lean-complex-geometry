@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Extension.BoundedCodiscrete
+import ComplexGeometry.Manifold.Extension.BoundedCodiscrete
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Constancy of bounded holomorphic functions outside a closed discrete set

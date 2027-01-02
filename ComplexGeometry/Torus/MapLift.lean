@@ -1,9 +1,9 @@
 module
 
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import ComplexGeometry.Analysis.Lattice.Affine.AffineLatticeMap
+import ComplexGeometry.Analysis.Lattice.Affine.AffineLatticeMap
 public import ComplexGeometry.Torus.TranslationProjection
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
 public import Mathlib.Analysis.Convex.Contractible
 
 /-!

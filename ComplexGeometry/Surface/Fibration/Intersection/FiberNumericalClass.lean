@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 public import ComplexGeometry.Curve.Euler.CurveEulerDegree
 public import ComplexGeometry.LineBundle.Euler.LineEulerPullback
 public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.LineBundle.Euler.LineEulerClass
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+public import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # Numerical equivalence and arithmetic genus of the full Cartier fibers

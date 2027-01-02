@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Twisted.Coordinates
+import ComplexGeometry.Surface.Intersection.Twisted.Coordinates
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import ComplexGeometry.Surface.Intersection.Twisted.TangentCore
+public import TauCeti.Topology.VectorBundle.Orientation.Complex.Basic
+public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex
+import ComplexGeometry.Manifold.Topology.LocalIndex.Positivity
+import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Degree
 
 /-!
 # Positive section index in the complex orientation

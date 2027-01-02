@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.CriticalSet
+import ComplexGeometry.Surface.Anticanonical.CriticalSet
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.DefiningSection.Transport
+import ComplexGeometry.Surface.Anticanonical.TransverseSection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.Anticanonical.Cubic
 
 /-!
 # The total critical length of an anticanonical pencil

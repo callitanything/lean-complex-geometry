@@ -1,9 +1,8 @@
 module
 public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
-public import ComplexGeometry.LineBundle.Section.Power.PowerSectionCoeff
-public import ComplexGeometry.Fibration.Parameter.FiberParameterGerm
-public import ComplexGeometry.Manifold.Extension.LocalPowerRoot
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.LineBundle.Section.Power.PowerSectionCoeff
+import ComplexGeometry.Manifold.Extension.LocalPowerRoot
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-! # A local power equation for a primitive fiber -/
 

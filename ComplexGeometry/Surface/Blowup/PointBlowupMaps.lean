@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Basic
+public import ComplexGeometry.Surface.Blowup.PointIncidence
 
 /-!
 # The local parametrizations over the center

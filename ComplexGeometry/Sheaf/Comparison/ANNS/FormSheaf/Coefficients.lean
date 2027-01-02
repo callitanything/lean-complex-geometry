@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.ClassFormula
+public import ComplexGeometry.Sheaf.InverseImage.Restriction.RingSheafEquivalence
 
 /-!
 # Coefficients as closed forms

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.IntegralFrame.RegularIntegralFrame
-public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelSurjection
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalDualMap
+import ComplexGeometry.Fibration.IntegralFrame.RegularIntegralFrame
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelSurjection
+import ComplexGeometry.Topology.Cohomology.Rational.RationalDualMap
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # An integral frame gives surjectivity onto the cohomology of a regular fiber

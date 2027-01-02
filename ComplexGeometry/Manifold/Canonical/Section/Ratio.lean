@@ -2,8 +2,13 @@ module
 
 public import ComplexGeometry.Manifold.Canonical.Ring.Basic
 public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
-public import ComplexGeometry.Algebra.Polynomial.Transcendence
+import ComplexGeometry.Algebra.Polynomial.Transcendence
 import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.RingTheory.Algebraic.Defs
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 
 /-!
 # Transcendence degree and ratios of pluricanonical sections

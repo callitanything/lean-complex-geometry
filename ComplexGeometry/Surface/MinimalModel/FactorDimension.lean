@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.ExchangeDimension
-public import ComplexGeometry.Surface.MinimalModel.Factorization
+import ComplexGeometry.Surface.MinimalModel.Sequence.ExchangeDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+import ComplexGeometry.Surface.MinimalModel.Meromorphic
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The minimal projection factors through any contraction sequence in low algebraic dimension

@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Deck
-public import ComplexGeometry.Torus.EllipticCurve.Lift
+import ComplexGeometry.Torus.EllipticCurve.Lift
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The linear character of the fiber action

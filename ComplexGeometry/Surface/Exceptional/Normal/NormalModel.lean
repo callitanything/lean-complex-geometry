@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 public import ComplexGeometry.Analysis.Cousin.GrowthPartition
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+import Mathlib.Geometry.Manifold.Algebra.Monoid
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Weighted normal coordinates on the blow-up of the affine plane

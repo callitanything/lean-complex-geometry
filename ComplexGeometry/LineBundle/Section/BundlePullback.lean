@@ -2,7 +2,6 @@ module
 public import ComplexGeometry.LineBundle.Section.OfBundle
 public import ComplexGeometry.LineBundle.Morphism.Iso
 import ComplexGeometry.LineBundle.Presentation
-public import ComplexGeometry.LineBundle.Pullback.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 
 /-!

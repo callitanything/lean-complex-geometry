@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.Independence
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Fibration.LinearSystem.Independence
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # A dimension bound from independent sections and one extra direction

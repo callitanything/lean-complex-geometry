@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Map.LiftBase
+import ComplexGeometry.Surface.Kodaira.Map.LiftBase
 public import ComplexGeometry.Algebra.Affine.FiberMap
+import ComplexGeometry.Analysis.Lattice.Affine.AffineIncrements
+import ComplexGeometry.Analysis.PlaneCurve.VerticalSlope
 
 /-!
 # Rigidity of entire maps respecting Kodaira periods

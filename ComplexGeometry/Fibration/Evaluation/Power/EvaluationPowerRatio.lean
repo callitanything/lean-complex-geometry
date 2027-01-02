@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerValue
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderComparison
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderRatio
-import ComplexGeometry.Fibration.Evaluation.Ratio.IntrinsicRatio
+import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerValue
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderComparison
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderRatio
 import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+import ComplexGeometry.Fibration.DirectImage.Adjunction
+import ComplexGeometry.Fibration.VerticalDivisor.UniqueDirectImage
 
 /-!
 # Intrinsic ratios and base loci of evaluation for all powers

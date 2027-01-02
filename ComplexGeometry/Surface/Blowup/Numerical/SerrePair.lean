@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.DualPair
-public import ComplexGeometry.Surface.Blowup.Numerical.Anticanonical
-public import ComplexGeometry.LineBundle.Cohomology.SerreEuler
+import ComplexGeometry.Surface.Blowup.Numerical.DualPair
+import ComplexGeometry.Surface.Blowup.Numerical.Anticanonical
+import ComplexGeometry.LineBundle.Cohomology.SerreEuler
+public import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
+public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-! # Orthogonal pairs without auxiliary Serre-duality assumptions -/
 

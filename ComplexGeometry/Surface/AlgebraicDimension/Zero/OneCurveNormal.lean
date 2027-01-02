@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveTorsion
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.NormalPeriod
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveSmooth
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveTorsion
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.NormalPeriod
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveSmooth
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Finite normal order for the unique curve on a class VII surface

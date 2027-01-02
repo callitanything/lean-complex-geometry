@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rank.RankBound
-public import ComplexGeometry.Fibration.Sphere.Rank.RankLower
+import ComplexGeometry.Fibration.Sphere.Rank.RankBound
+import ComplexGeometry.Fibration.Sphere.Rank.RankLower
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # The rank equals the irregularity at a fiber of maximal first Betti number

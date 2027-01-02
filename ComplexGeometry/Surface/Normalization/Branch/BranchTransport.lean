@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Normalization.Uniqueness
-public import ComplexGeometry.Surface.Normalization.Local.PuncturedSupport
+import ComplexGeometry.Curve.Normalization.Uniqueness
+import ComplexGeometry.Surface.Normalization.Local.PuncturedSupport
 public import ComplexGeometry.Surface.Normalization.Branch.BranchSum
-public import ComplexGeometry.Divisor.Multiplicity.OrderPullback
+import ComplexGeometry.Divisor.Multiplicity.OrderPullback
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Transport of orders under a change of normalization

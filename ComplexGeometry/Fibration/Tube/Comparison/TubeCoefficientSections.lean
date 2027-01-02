@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeCoefficientClass
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantAlongMap
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCoefficientClass
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantAlongMap
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
+public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientSections
 
 /-!
 # Changing the coefficients of classes on a tube after shrinking the base

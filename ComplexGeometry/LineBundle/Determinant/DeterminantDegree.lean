@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Determinant.DeterminantIso
-public import ComplexGeometry.LineBundle.Determinant.DeterminantFrame
-public import ComplexGeometry.Curve.Degree.NonpositiveDegree
+import ComplexGeometry.LineBundle.Determinant.DeterminantIso
+import ComplexGeometry.LineBundle.Determinant.DeterminantFrame
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.LineBundle.Determinant.DeterminantSection
 
 /-!
 # Degree and global frames on a compact connected curve

@@ -1,14 +1,15 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Fiber
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Fiber
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseForm
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Tangent
+import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Tangent
 public import TauCeti.Geometry.Manifold.DifferentialForm.Smooth
 public import TauCeti.Geometry.Manifold.DifferentialForm.Chart
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Tangent.CoordChange
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 /-!
 # Scalar forms of type `(p, q)` as smooth differential forms

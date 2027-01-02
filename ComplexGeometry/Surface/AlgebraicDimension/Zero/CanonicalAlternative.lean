@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalObstruction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalObstruction
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Morphism.Opposite
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.GenusOnePart
 
 /-!
 # Consequence of a nonempty pluricanonical divisor for the top-degree comparison

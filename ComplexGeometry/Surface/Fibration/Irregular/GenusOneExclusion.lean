@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Irregular.MaximalExponent
-public import ComplexGeometry.Surface.Fibration.Irregular.DegreeZeroTwist
+import ComplexGeometry.Surface.Fibration.Irregular.MaximalExponent
+import ComplexGeometry.Surface.Fibration.Irregular.DegreeZeroTwist
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Fibration.Divisor.NefCanonicalGenus
+import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
 
 /-!
 # Excluding a genus-one base by the top cohomology comparison

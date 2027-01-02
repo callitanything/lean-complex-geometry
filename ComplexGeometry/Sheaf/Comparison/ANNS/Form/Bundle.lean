@@ -3,9 +3,9 @@ module
 import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.SheafIso
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormHarmonic
 public import ComplexGeometry.Sheaf.Comparison.ANNS.TensorBaseChange
 public import ComplexGeometry.Sheaf.HolomorphicForm.Coefficients
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormDolbeault
 
 /-!
 # Dolbeault cohomology of forms with values in a bundle

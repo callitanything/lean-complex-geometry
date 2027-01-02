@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Quotient.QuotientPullback
+import ComplexGeometry.Topology.Covering.Quotient.QuotientPullback
 public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
+import ComplexGeometry.Topology.Connectedness.TraceConnected
+import ComplexGeometry.Topology.Period.Character.CoverPeriod
+import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Testing a character on a punctured simply connected space

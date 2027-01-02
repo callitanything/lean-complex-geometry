@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import ComplexGeometry.Surface.Intersection.Local.LocalIntersection
+import ComplexGeometry.Divisor.Hypersurface.Adjunction
 
 /-!
 # Transverse intersections of smooth curves

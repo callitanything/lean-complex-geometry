@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Classification.CanonicalComponent
-public import ComplexGeometry.Surface.TorusCover.TorusTower
+import ComplexGeometry.Surface.Classification.CanonicalComponent
+import ComplexGeometry.Surface.TorusCover.TorusTower
+public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
 
 /-!
 # Tori over quotients with a torus cover

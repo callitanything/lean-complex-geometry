@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Residual.ResidualValue
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorCurveDegree
+public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullback
 
 /-!
 # The divided section along a map into the residual support

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Arc.ArcDilation
+import ComplexGeometry.AnalyticSet.Arc.ArcDilation
 public import ComplexGeometry.Divisor.Weight.WeightedOrder
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
 
 /-!
 # Transverse disks in a common open complement

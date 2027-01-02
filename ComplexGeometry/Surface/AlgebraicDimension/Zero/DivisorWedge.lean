@@ -1,7 +1,15 @@
 module
-public import ComplexGeometry.LineBundle.Section.Power.FlatPeriodWedge
-public import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.PeriodRestriction
+import ComplexGeometry.LineBundle.Section.Power.FlatPeriodWedge
+import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.PeriodRestriction
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.LineBundle.Section.Power.FlatJacobian
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-! # A nonzero global wedge from the divisor period obstruction -/
 

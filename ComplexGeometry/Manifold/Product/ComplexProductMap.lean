@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Product.ComplexProductModel
-public import ComplexGeometry.Manifold.Product.ProductCharts
+import ComplexGeometry.Manifold.Product.ProductCharts
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Product maps in the boundaryless complex model

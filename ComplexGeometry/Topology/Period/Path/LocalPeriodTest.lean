@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.Period.Extension.PeriodPullback
-public import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
-public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+import ComplexGeometry.Topology.Period.Extension.PeriodPullback
+import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Local vanishing of periods on the complement of a closed set

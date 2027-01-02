@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
-public import ComplexGeometry.Sheaf.Module.Coordinates.FrameTuple
+import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
+import ComplexGeometry.Sheaf.Module.Coordinates.FrameTuple
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # Local frames of a line bundle

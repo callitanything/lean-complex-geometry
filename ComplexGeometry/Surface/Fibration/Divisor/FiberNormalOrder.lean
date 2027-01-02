@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveTubeOrder
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveTubeOrder
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveRootOrder
 
 /-!
 # The normal line of the primitive fiber has exact order equal to the multiplicity

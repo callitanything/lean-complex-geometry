@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # Differentials of sums and centered functions

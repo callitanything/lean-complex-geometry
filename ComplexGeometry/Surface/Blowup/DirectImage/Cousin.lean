@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.DirectImage.Annulus
+import ComplexGeometry.Surface.Blowup.DirectImage.Annulus
 public import ComplexGeometry.Sheaf.Stein.CousinPair
+public import ComplexGeometry.Sheaf.Stein.CoordinateBidisc
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+import ComplexGeometry.Analysis.Cousin.ReciprocalCousin
+import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+import ComplexGeometry.Surface.Blowup.Chart.Overlap
 
 /-!
 # Splitting holomorphic functions after shrinking around the exceptional curve

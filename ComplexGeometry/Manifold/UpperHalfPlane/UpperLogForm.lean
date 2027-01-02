@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlasPeriod
-public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ClosedOneForm
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPeriod
 
 /-!
 # The closed real one-form of an upper half-plane atlas

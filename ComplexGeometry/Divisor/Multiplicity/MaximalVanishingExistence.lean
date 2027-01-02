@@ -1,7 +1,16 @@
 module
 
 public import ComplexGeometry.Divisor.Multiplicity.MaximalVanishing
-public import ComplexGeometry.Divisor.Arc.ArcOrderMap
+import ComplexGeometry.Divisor.Arc.ArcOrderMap
+import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
+import ComplexGeometry.Divisor.Arc.ArcOrderSum
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.Divisor.Residual.ResidualTensor
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Surface.Normalization.Intersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Existence of a maximal subdivisor on which a given section vanishes

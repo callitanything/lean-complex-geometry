@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageGerm
 public import ComplexGeometry.Divisor.Structure.DivisorIdealSequence
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Fibration.Divisor.FiberConstants
 
 /-!
 # The structure module of the full fiber under direct image

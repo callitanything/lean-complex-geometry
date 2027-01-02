@@ -4,6 +4,8 @@ public import ComplexGeometry.Algebra.LinearMap.CokernelComparison
 public import ComplexGeometry.Sheaf.DirectImage.PushforwardSections
 public import ComplexGeometry.Sheaf.Cohomology.InjectiveAcyclic
 public import ComplexGeometry.Sheaf.Cohomology.CohomologyShift
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
 
 /-!
 # Comparison in degree one by cokernels of restrictions on global sections

@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.ThreeSections
-public import ComplexGeometry.Manifold.Submersion.DisjointSections
-public import ComplexGeometry.Surface.Ruled.RestrictFibers
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.Ruled.ThreeSections
+import ComplexGeometry.Manifold.Submersion.DisjointSections
+import ComplexGeometry.Surface.Ruled.RestrictFibers
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # Holomorphic products over connected neighborhoods of rational fibers

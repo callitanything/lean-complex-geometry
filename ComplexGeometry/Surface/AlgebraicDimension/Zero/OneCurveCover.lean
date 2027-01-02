@@ -1,8 +1,23 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveShearHolomorphic
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveNormal
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveMinimalPower
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTwoFrames
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveShearHolomorphic
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveNormal
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTwoFrames
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
+import ComplexGeometry.LineBundle.Section.Power.HolomorphicCover
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveSmooth
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechFrame
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedgeDivisor
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-! # A punctured cover from a unique curve -/
 

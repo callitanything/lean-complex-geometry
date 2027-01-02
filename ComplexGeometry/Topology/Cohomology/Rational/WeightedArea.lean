@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Algebra.Period.Area
-public import ComplexGeometry.Topology.Cohomology.Rational.AreaRepresentative
+import ComplexGeometry.Topology.Cohomology.Rational.AreaRepresentative
+public import ComplexGeometry.Topology.Cohomology.Rational.ComplexCombination
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+public import ComplexGeometry.Topology.Cohomology.Rational.OrdinaryCocycles
+import ComplexGeometry.Topology.Cohomology.Cech.CupPrimitive
 
 /-!
 # Summing primitives of rational cup corrections

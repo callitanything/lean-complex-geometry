@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.ModelClassification
+import ComplexGeometry.Surface.AlgebraicDimension.One.ModelClassification
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.One.Descent
+import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
+import ComplexGeometry.Surface.MinimalModel.Existence
 
 /-!
 # A common elliptic fibration and the classification on every minimal model

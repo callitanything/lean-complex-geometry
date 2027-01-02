@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.LineBundle.Curvature.Closedness
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
+public import ComplexGeometry.Surface.Period.Pointwise.Cutoff
+import ComplexGeometry.LineBundle.Curvature.Logarithm
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Primitives where a section does not vanish

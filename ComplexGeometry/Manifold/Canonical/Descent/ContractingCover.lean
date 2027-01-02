@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.PuncturedSpace.HopfVanishing
-public import ComplexGeometry.Manifold.Canonical.Section.Pullback
-public import ComplexGeometry.Manifold.Canonical.Coordinates.TopForm
+import ComplexGeometry.Analysis.PuncturedSpace.HopfVanishing
+import ComplexGeometry.Manifold.Canonical.Section.Pullback
+import ComplexGeometry.Manifold.Canonical.Coordinates.TopForm
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
+public import ComplexGeometry.Manifold.Canonical.Coordinates.Basic
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Vanishing on a manifold with a contracting deck transformation

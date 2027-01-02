@@ -1,9 +1,7 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.DivisorCech
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalBetti
-public import ComplexGeometry.Curve.Sphere.ChartComparison
-public import ComplexGeometry.Curve.Sphere.Transition
+import ComplexGeometry.Curve.Divisor.DivisorCech
+import ComplexGeometry.Curve.Sphere.ChartComparison
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.GenusZero
@@ -13,6 +11,10 @@ import ComplexGeometry.Manifold.Chart.SmallModel
 import ComplexGeometry.Topology.Betti.Universe
 import ComplexGeometry.Manifold.Hermitian.Hodge
 import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Curve.Sphere.Basic
 
 /-!
 # Betti numbers of compact curves and the genus-zero criterion

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CupPrimitive
+import ComplexGeometry.Topology.Cohomology.Cech.CupPrimitive
 public import Mathlib.Analysis.Complex.Basic
+public import ComplexGeometry.Topology.Cohomology.Cech.EdgePrimitive
 
 /-!
 # The real correction for the area of a complex singular cocycle

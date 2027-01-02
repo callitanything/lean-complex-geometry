@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
 public import Mathlib.Data.Finsupp.Weight
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import ComplexGeometry.Surface.Intersection.Local.IsolatedLength
 
 /-!
 # The zero-cycle of two sections with finitely many common zeros

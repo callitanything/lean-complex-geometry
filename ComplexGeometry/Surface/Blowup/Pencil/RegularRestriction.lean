@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.RestrictionBound
-public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
+import ComplexGeometry.Surface.Blowup.Pencil.RestrictionBound
+import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.Equation.DivisorClosure
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Blowup.Pencil.FiberLine
+import ComplexGeometry.Surface.Blowup.Pencil.StrictFiber
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
 
 /-!
 # A regular member tests the square at the center

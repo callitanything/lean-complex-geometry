@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Exponential.AnalyticLogCochain
-public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
+import ComplexGeometry.LineBundle.Exponential.AnalyticLogCochain
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
+public import ComplexGeometry.LineBundle.Log.LogClass
 
 /-!
 # Exponentiating a holomorphic cohomology class

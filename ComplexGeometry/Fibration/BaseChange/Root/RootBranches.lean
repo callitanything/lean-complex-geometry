@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Root.RootBaseChange
-public import ComplexGeometry.Manifold.Covering.Lift.CoverSheets
+import ComplexGeometry.Fibration.BaseChange.Root.RootBaseChange
+import ComplexGeometry.Manifold.Covering.Lift.CoverSheets
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # Local splitting of the power base change into holomorphic graphs

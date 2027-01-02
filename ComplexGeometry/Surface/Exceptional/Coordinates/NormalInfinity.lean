@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalDiscs
-public import ComplexGeometry.Surface.Blowup.PointDirections
+import ComplexGeometry.Surface.Blowup.PointDirections
+public import ComplexGeometry.Analysis.Gluing.Normal.InverseCoefficients
+public import ComplexGeometry.Surface.Exceptional.Coordinates.SurfaceNormalArcs
+import ComplexGeometry.Analysis.Gluing.Arc.InverseArc
 
 /-!
 # Normalization of the derivative in the patch at infinity

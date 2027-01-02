@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.ResolutionCurve
-public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+import ComplexGeometry.Surface.Resolution.ResolutionCurve
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Normalizations in the presence of finitely many singularities

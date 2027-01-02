@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.GenusOneComponents
-public import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
+import ComplexGeometry.Surface.Elliptic.Component.GenusOneComponents
+import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
 public import ComplexGeometry.Surface.Elliptic.Basic
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-!
 # Pairwise intersections of components of an elliptic fiber

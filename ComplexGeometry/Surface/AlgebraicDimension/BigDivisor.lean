@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.TwistedLower
+import ComplexGeometry.Surface.AlgebraicDimension.TwistedLower
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Quadratic growth along every fixed twist of a positive effective divisor

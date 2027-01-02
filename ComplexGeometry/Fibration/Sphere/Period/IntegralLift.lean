@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Period.IntegralSection
-public import ComplexGeometry.LineBundle.Log.Period.IntegralPointLift
+import ComplexGeometry.Fibration.Sphere.Period.IntegralSection
+import ComplexGeometry.LineBundle.Log.Period.IntegralPointLift
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientLift
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # A nowhere vanishing integral section on the Riemann sphere

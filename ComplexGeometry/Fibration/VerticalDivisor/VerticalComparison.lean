@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
-public import ComplexGeometry.LineBundle.Frame.FrameComparison
+import ComplexGeometry.LineBundle.Frame.FrameComparison
+public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
 
 /-!
 # Comparing a vertical section with an effective divisor downstairs

@@ -1,9 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Vertical.PrimitiveExcess
-public import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
-public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+public import ComplexGeometry.Surface.Fibration.Divisor.VerticalCanonicalFactor
 
 /-!
 # The excess over each reduced fiber

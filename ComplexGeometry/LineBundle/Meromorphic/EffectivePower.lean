@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.PowerDivisibility
-public import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
-public import ComplexGeometry.LineBundle.Picard.Order
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
-public import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+import ComplexGeometry.Divisor.Equation.PowerDivisibility
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Effectivity descends from a positive multiple of a difference of effective divisors

@@ -1,7 +1,12 @@
 module
 
 public import ComplexGeometry.Fibration.Bielliptic.Fiber.Pair
-public import ComplexGeometry.Surface.Fibration.Primitive.RootFiberFactorization
+import ComplexGeometry.Surface.Fibration.Primitive.RootFiberFactorization
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+import ComplexGeometry.Fibration.Bielliptic.Root.RootPair
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # Bi-elliptic geometry on a root cover away from the center

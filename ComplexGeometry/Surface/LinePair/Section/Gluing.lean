@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Section.Parallelism
+import ComplexGeometry.Surface.LinePair.Section.Parallelism
+public import ComplexGeometry.Surface.LinePair.Equation.Parallel
+public import ComplexGeometry.Surface.LinePair.Section.Connection
+import ComplexGeometry.Surface.LinePair.Equation.FiniteSum
+import ComplexGeometry.Surface.LinePair.Equation.Product
+import ComplexGeometry.Surface.LinePair.Equation.Wedge
+import ComplexGeometry.Surface.Period.Potential.SmoothExtension
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Assembling rows on a change of frame

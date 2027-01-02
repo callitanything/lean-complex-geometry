@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberValue
-public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothValueScalar
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficients
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberValue
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothValueScalar
+import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficients
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # A local basis remains independent on a smooth fiber

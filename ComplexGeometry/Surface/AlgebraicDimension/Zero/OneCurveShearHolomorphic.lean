@@ -1,7 +1,13 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveShearDeveloping
-public import ComplexGeometry.LineBundle.Section.Power.HolomorphicCover
-public import ComplexGeometry.Manifold.Product.ComplexProductModel
+import ComplexGeometry.LineBundle.Section.Power.HolomorphicCover
+public import TauCeti.Geometry.Manifold.Instances.NonzeroVectors
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Topology.Covering.Components.SimplyConnectedBase
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.PicardGroup
 
 /-! # A holomorphic covering from the Čech developing map -/
 

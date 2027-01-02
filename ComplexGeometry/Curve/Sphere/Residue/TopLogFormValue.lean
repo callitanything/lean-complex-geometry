@@ -1,6 +1,9 @@
 module
-public import ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass
-public import ComplexGeometry.Sheaf.Duality.TopTrace
+public import ComplexGeometry.Curve.Residue.Trace.Value
+public import ComplexGeometry.Curve.Sphere.Residue.LogClass
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Global
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Curve.Residue.PlaneIntegral
 
 /-!
 # Point values of the logarithmic density in coordinates

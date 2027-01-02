@@ -3,6 +3,12 @@ module
 public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Coefficient
 public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
 public import Mathlib.LinearAlgebra.Pi
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The coefficient equation for a prescribed defect

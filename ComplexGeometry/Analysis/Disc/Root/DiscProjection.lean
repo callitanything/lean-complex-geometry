@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Analysis.Hypersurface.Path.VanishingPaths
-public import ComplexGeometry.Analysis.Hypersurface.Path.DiscPaths
+import ComplexGeometry.Analysis.Hypersurface.Path.DiscPaths
+public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Finite projection of a hypersurface with auxiliary vanishing tests

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
+import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
 import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
 
 /-!
 # Coordinates adapted to a scalar germ

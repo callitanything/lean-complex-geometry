@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleRank
 
 /-!
 # Specializing a stalk basis at the residue field

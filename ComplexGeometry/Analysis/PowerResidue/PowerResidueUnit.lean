@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.PowerResidue.PowerResidueLinear
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueLinear
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Analysis.Complex.Polynomial.Basic
+public import ComplexGeometry.Analysis.PowerResidue.Basic
 
 /-!
 # A normalized simple principal part for a multiple fiber

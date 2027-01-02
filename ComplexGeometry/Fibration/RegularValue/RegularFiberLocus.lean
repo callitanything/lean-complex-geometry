@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
-public import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
-public import ComplexGeometry.Manifold.Modification.ProperDominant
+import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
+import ComplexGeometry.Manifold.Modification.ProperDominant
 
 /-!
 # Regular points of a level set of a holomorphic map to a curve

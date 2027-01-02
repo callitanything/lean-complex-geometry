@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Algebra.IntersectionMatrix.LargeGraphShape
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Names of Kodaira fiber types -/
 

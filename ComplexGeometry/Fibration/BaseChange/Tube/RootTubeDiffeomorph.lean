@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.EmbeddedProjection
+import ComplexGeometry.Manifold.Embedding.EmbeddedProjection
 public import ComplexGeometry.Fibration.RegularFiber.Basic
-public import ComplexGeometry.Manifold.Open.OpenRestriction
-public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeHomeomorph
+import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeHomeomorph
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # The projection identifies the intrinsic complex structures of regular fibers

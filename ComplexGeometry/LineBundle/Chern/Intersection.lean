@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionCup
-public import ComplexGeometry.LineBundle.Euler.UniversalChernSign
+import ComplexGeometry.LineBundle.Euler.UniversalChernSign
+public import ComplexGeometry.LineBundle.Chern.Comparison
+public import ComplexGeometry.Topology.Cohomology.Linear.AbelianGroups
 
 /-!
 # Intersections with first Chern classes from the continuous exponential sequence

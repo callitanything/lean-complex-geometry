@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.HalfPlane.HalfPlaneAffine
-public import ComplexGeometry.Analysis.HalfPlane.LiouvilleUpper
-public import ComplexGeometry.Manifold.Open.OpenScalar
+import ComplexGeometry.Analysis.HalfPlane.HalfPlaneAffine
+import ComplexGeometry.Analysis.HalfPlane.LiouvilleUpper
+import ComplexGeometry.Manifold.Open.OpenScalar
 public import ComplexGeometry.Surface.Inoue.Upper.Family.Expansion
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Equivariant holomorphic functions with values in the upper half-plane

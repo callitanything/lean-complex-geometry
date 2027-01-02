@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Metric.SelfDual.Orientation
-public import ComplexGeometry.Surface.Period.Potential.RealDC
+public import ComplexGeometry.Surface.Period.Pointwise.Trace
+public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
+import ComplexGeometry.Surface.Period.Pointwise.Orientation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Wedge products with an anti-invariant form

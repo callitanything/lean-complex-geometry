@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
-public import ComplexGeometry.Algebra.AbelianGroup.SecondGenerator
+import ComplexGeometry.Algebra.AbelianGroup.SecondGenerator
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
 
 /-!
 # A pair of integral sections giving bases on the fibers

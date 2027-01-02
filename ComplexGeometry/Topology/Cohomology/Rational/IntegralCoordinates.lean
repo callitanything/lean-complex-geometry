@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.IntegralBasis
+import ComplexGeometry.Algebra.LinearMap.IntegralBasis
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 public import Mathlib.LinearAlgebra.Dual.Basis
 

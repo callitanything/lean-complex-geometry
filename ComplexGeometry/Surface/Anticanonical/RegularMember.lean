@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.RegularRatio
-public import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
+import ComplexGeometry.LineBundle.Meromorphic.RegularRatio
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
 # A regular level meeting every component away from the pencil base

@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # Holomorphic transitions for point blow-ups

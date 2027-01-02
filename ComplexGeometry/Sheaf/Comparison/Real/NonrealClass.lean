@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
-public import ComplexGeometry.Sheaf.Comparison.Real.PairRepresentatives
-public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryLift
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
 
 /-!
 # Nonreal holomorphic cocycles in degree one

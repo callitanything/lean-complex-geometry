@@ -2,7 +2,10 @@ module
 
 public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
 public import ComplexGeometry.Curve.Divisor.DivisorDegree
-public import ComplexGeometry.Curve.Point.Powers
+import ComplexGeometry.Curve.Point.Powers
+public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+public import ComplexGeometry.Curve.Point.Section
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # A section for each point of the projective line

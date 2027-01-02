@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.DifferentialOperator.Index.RealWeight
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Complexification
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Index
+import ComplexGeometry.Manifold.DifferentialOperator.Index.ScalarSymbol
 
 /-!
 # Solvability of a Laplace type operator with trivial kernel

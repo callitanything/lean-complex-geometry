@@ -1,6 +1,14 @@
 module
 
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+public import ComplexGeometry.Manifold.Open.OpenInclusion
+public import ComplexGeometry.Manifold.Product.ProductCharts
+public import ComplexGeometry.Surface.Inoue.Upper.Family.PatchRestriction
 public import ComplexGeometry.Surface.Inoue.Period.LocalUpperPeriod
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Local covering models and their restrictions in the total space

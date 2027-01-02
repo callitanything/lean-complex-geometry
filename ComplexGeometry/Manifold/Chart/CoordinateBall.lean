@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Open.OpenRestriction
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Geometry.Manifold.Diffeomorph
 
 /-!
 # Coordinate balls in a complex manifold

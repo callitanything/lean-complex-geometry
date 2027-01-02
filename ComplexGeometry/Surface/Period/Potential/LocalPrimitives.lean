@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Period.Potential.LocalSplitting
-public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Local primitives of real one-forms

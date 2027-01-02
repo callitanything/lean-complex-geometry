@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
 import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Covering.FiniteCover
 
 /-!
 # Connectedness of a minimal cover trivializing the canonical bundle

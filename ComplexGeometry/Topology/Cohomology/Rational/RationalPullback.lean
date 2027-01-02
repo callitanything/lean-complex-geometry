@@ -1,8 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
-public import ComplexGeometry.Topology.Homotopy.HomotopicMaps
-public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
 
 /-!
 # Rational cohomology as linear functionals, naturally in the space

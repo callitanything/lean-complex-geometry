@@ -1,12 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorusDescent
-public import ComplexGeometry.Manifold.Meromorphic.CoverDimension
-public import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
-public import ComplexGeometry.Surface.MinimalModel.Torsion
-public import ComplexGeometry.Surface.Classification.AnalyticClasses
-public import ComplexGeometry.Sheaf.Finite.Cover.CompactCoverTrace
-public import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorusDescent
+import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Sheaf.Finite.Cover.CompactCoverTrace
+import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Surface.Bielliptic.Presentation.Dimension
 
 /-!
 # The cyclic canonical cover in algebraic dimension zero

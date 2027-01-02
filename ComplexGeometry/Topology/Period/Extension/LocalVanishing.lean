@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Period.Cocycle.PeriodPrimitives
-public import ComplexGeometry.Topology.Period.Cocycle.PeriodPrimitive
+import ComplexGeometry.Topology.Period.Cocycle.PeriodPrimitive
+import ComplexGeometry.Topology.Period.Path.LocalPeriod
 
 /-!
 # Extension of a covering period by local vanishing

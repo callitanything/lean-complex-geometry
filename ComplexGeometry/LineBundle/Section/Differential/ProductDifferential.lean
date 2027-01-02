@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Product.ProductDifferential
 public import ComplexGeometry.LineBundle.Tensor.Map
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
 
 /-!
 # Preferred-frame differentials of products and line maps

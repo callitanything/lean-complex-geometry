@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Tube
+import ComplexGeometry.LineBundle.Tensor.Tube
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalDirectImage
+public import ComplexGeometry.LineBundle.Tensor.Map
+import ComplexGeometry.Fibration.Tube.Section.VerticalTubeMap
 
 /-!
 # A direct image of a vertical section with a base twist

@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperCommutator
 public import Mathlib.LinearAlgebra.Matrix.Notation
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperDiagonal
 
 /-!
 # Shear lattices on the three-dimensional height levels

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChartDegree
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChartDegree
 
 /-!
 # A small chart about a prescribed point

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Module.Tuple.TupleCoefficientMatrix
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
 
 /-!
 # Solving for sections when the pointwise determinant is nonzero

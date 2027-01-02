@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
-public import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
 
 /-!
 # A natural identification on zeroth cohomology for arbitrary analytic modules

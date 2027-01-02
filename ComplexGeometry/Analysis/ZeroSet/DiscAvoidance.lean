@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Map.Finite.PersistentFibers
-public import ComplexGeometry.Analysis.Disc.Root.DiscStability
+import ComplexGeometry.Topology.Map.Finite.PersistentFibers
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
+public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Moving all zeros into a dense open subset of the zero locus

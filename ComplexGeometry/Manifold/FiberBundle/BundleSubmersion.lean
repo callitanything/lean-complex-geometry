@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.FiberBundle.BundleSection
+import ComplexGeometry.Manifold.FiberBundle.BundleSection
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import ComplexGeometry.Manifold.FiberBundle.Basic
 
 /-!
 # Surjectivity of the differential of a holomorphic fiber bundle

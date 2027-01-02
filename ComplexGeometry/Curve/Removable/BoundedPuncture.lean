@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Removable.Countable
 public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
 /-!
 # Removing a bounded isolated singularity on a complex curve

@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.SectionBound
-public import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
-public import ComplexGeometry.Surface.Intersection.NegativePower
-public import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.Surface.Normalization.SectionBound
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # Sections from trivial restriction and a three-term Euler estimate

@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-public import ComplexGeometry.Manifold.Open.OpenRestriction
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Transport of a submersive pair under a local biholomorphic base change

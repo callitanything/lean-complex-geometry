@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantLocalLift
+import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantLocalLift
 public import ComplexGeometry.Sheaf.InverseImage.Germ.SubsetRestriction
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
 
 /-!
 # Gluing locally integral or real classes across singular fibers

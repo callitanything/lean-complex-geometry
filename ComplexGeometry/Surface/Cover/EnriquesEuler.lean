@@ -3,6 +3,12 @@ module
 public import ComplexGeometry.Manifold.Canonical.Cover.ComponentEuler
 public import ComplexGeometry.Surface.Classification.Table.EulerBetti
 public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+import ComplexGeometry.Topology.Betti.BettiDuality
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 
 /-!
 # Euler characteristic and second Betti numbers on an Enriques double cover

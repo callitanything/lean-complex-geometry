@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Period.ProjectionBound
+import ComplexGeometry.Algebra.Period.ProjectionBound
+public import ComplexGeometry.Algebra.Period.LocalEquations
+import ComplexGeometry.Algebra.Period.Projection
 
 /-!
 # Entire sections of the kernels with prescribed projection

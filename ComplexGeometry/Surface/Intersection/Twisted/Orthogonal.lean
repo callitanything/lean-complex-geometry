@@ -1,5 +1,9 @@
 module
 
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import ComplexGeometry.Surface.Intersection.Twisted.Area
 
 /-!

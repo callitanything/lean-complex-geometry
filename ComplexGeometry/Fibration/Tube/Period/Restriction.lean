@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeHolomorphicSections
-public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientScalar
+import ComplexGeometry.Fibration.Tube.Comparison.TubeHolomorphicSections
+import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientScalar
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeRestrict
 
 /-!
 # A relation of periods in the direct image gives a cohomological relation on smaller tubes

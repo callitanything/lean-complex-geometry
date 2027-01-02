@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.DivisorSectionGrowth
+import ComplexGeometry.Surface.AlgebraicDimension.DivisorSectionGrowth
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Bounded losses of sections force numerical triviality

@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Cover.TorsionField
-public import ComplexGeometry.Surface.Elliptic.Discriminant.PeriodLineOrder
-public import ComplexGeometry.Surface.Elliptic.Equality.SimplePrimitiveEquality
-public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Surface.Cover.TorsionField
+import ComplexGeometry.Surface.Elliptic.Discriminant.PeriodLineOrder
+import ComplexGeometry.Surface.Elliptic.Equality.SimplePrimitiveEquality
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
+import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
 
 /-!
 # Vanishing of the topological Euler number in the equality case

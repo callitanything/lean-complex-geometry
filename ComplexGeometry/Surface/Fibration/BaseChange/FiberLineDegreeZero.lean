@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineParameter
-public import ComplexGeometry.Sheaf.DirectImage.Projection.ZeroImageInjection
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineParameter
+import ComplexGeometry.Sheaf.DirectImage.Projection.ZeroImageInjection
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Module.Curve.StalkParameter
+import ComplexGeometry.Divisor.Structure.DivisorModule
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The degree zero correction term vanishes at a Cartier fiber

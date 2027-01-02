@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Determinant.DeterminantLine
-public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+public import ComplexGeometry.LineBundle.Section.Restriction
 
 /-!
 # The exterior product of local and global sections in top degree

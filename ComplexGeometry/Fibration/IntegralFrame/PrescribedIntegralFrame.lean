@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameLift
+import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameLift
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralProductValue
 
 /-!
 # Completing a section with a prescribed complementary value

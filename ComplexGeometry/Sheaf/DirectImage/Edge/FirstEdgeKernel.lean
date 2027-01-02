@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeExact
+public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstEdge
+public import ComplexGeometry.Sheaf.DirectImage.Edge.BaseEdge
 
 /-!
 # The kernel and dimension formula in the first Leray sequence

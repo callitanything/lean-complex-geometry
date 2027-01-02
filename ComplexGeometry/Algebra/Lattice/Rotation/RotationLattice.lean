@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Rotation.EllipticRotation
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # A planar lattice invariant under a nonreal rotation

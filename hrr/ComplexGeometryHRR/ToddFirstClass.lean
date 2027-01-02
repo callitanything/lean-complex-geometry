@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.ToddFirst
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 @[expose] public section
 

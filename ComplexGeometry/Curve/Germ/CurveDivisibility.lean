@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Chart.CurveParameter
+import ComplexGeometry.Curve.Chart.CurveParameter
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.Algebra.Structures
+public import ComplexGeometry.Curve.Germ.CurveOrder
 
 /-!
 # Divisibility of holomorphic germs on a smooth complex curve

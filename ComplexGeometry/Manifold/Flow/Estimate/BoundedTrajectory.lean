@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Estimate.TrajectoryChartBall
+import ComplexGeometry.Manifold.Flow.Estimate.TrajectoryChartBall
 public import Mathlib.Analysis.Complex.Liouville
+public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
+import ComplexGeometry.Analysis.Flow.VelocityBounds
 
 /-!
 # Bounded representatives of an entire trajectory near a stationary point

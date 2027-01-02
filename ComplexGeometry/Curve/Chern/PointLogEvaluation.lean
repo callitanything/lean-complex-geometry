@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Chern.PointLogSingular
+import ComplexGeometry.Curve.Chern.PointLogSingular
 public import ComplexGeometry.Topology.Winding.Circle
 public import ComplexGeometry.Topology.Cohomology.Evaluation.SubsetEvaluation
 public import ComplexGeometry.LineBundle.Chern.Periods
+public import ComplexGeometry.Curve.Point.Divisor
 
 /-!
 # The exponential class of a point evaluated on a relative boundary

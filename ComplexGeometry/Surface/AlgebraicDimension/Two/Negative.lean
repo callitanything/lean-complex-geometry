@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.RuledOrPlane
-public import ComplexGeometry.Surface.MinimalModel.NefCriterion
-public import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.ProjectivePlane.RuledOrPlane
+import ComplexGeometry.Surface.MinimalModel.NefCriterion
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
 
 /-!
 # Kodaira dimension minus infinity in algebraic dimension two

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
+public import ComplexGeometry.Manifold.Meromorphic.Basic
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # Gluing meromorphic functions from compatible local fractions

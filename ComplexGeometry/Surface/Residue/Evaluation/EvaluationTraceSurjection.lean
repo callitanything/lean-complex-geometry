@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Evaluation.EvaluationHorizontalTrace
-public import ComplexGeometry.LineBundle.Stalk.LineStalkSurjection
+import ComplexGeometry.Surface.Residue.Evaluation.EvaluationHorizontalTrace
+import ComplexGeometry.LineBundle.Stalk.LineStalkSurjection
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Fibration.DirectImage.App
+public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Two surjections from principal parts on a common neighborhood

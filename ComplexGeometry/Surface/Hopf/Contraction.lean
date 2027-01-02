@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Hopf.Deck
-public import ComplexGeometry.Analysis.Contraction.TrappingContraction
+import ComplexGeometry.Analysis.Contraction.TrappingContraction
 public import ComplexGeometry.Analysis.Contraction.CompactContraction
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCharacter
+public import Mathlib.Topology.Covering.Basic
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Topology.GroupAction.Proper.ProperQuotient
+import ComplexGeometry.Topology.PuncturedSpace.PuncturedAction
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
+import ComplexGeometry.Surface.Hopf.Deck
 
 /-!
 # Contracting deck transformations of Hopf manifolds

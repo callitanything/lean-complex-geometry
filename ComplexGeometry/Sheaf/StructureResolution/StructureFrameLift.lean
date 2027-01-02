@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.StructureResolution.Basic
-public import ComplexGeometry.LineBundle.Section.HolomorphicOpenLine
 public import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import ComplexGeometry.LineBundle.Section.HolomorphicOpenLine
 
 /-!
 # One ambient quotient section representing a frame of the first direct image

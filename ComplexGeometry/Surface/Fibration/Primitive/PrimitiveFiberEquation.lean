@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.PowerSectionCoeff
+import ComplexGeometry.LineBundle.Section.Power.PowerSectionCoeff
 public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
 
 /-!

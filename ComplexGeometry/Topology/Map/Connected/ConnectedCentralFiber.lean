@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Map.Connected.DenseFibers
+import ComplexGeometry.Topology.Map.Connected.DenseFibers
 public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Algebra.Order.Algebra
 
 /-!
 # Connectedness at the missing value of a function proper onto its image

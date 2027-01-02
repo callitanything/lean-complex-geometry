@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Adding an isotropic line to an integral canonical power

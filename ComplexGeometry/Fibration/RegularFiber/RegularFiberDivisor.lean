@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.DefiningSection.Basic
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
 public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
 
 /-!

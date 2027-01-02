@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.Multiplicity.PersistentSlope
+import ComplexGeometry.Surface.Resolution.Multiplicity.PersistentSlope
 public import ComplexGeometry.Surface.Resolution.Multiplicity.SurfaceContact
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import ComplexGeometry.Analysis.PlaneCurve.VerticalContact
+import ComplexGeometry.Surface.Blowup.Chart.AdaptedBlowup
+import ComplexGeometry.Surface.Resolution.Equation.AdaptedEquation
+import ComplexGeometry.Surface.Resolution.Multiplicity.PlaneMultiplicity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
 
 /-!
 # Drop of contact at a point of persistent multiplicity

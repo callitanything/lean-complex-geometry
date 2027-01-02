@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Adjunction.FiberAdjunction
-public import ComplexGeometry.LineBundle.Log.Period.RationalPullback
+import ComplexGeometry.Fibration.Adjunction.FiberAdjunction
+import ComplexGeometry.LineBundle.Log.Period.RationalPullback
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Chern.RationalChern
 
 /-!
 # A regular ruling forces a nonzero rational canonical class

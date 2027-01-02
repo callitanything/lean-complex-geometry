@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelRestriction
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelExtension
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelRestriction
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelExtension
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Simultaneous lifting from a smaller open set with local products

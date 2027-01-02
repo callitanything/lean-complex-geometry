@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Root.RootSheetValues
-public import ComplexGeometry.Analysis.Hypersurface.Graph.PowerGraphs
+import ComplexGeometry.Fibration.BaseChange.Root.RootSheetValues
+import ComplexGeometry.Analysis.Hypersurface.Graph.PowerGraphs
+public import ComplexGeometry.Analysis.Hypersurface.Graph.GraphBranches
+public import ComplexGeometry.Fibration.BaseChange.Root.RootSheetGerm
 
 /-!
 # The graphs through a point of the power base change indexed by its preimages

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.ProductCharts
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.SubmersionCriterion
+import ComplexGeometry.Surface.Elliptic.LocalProduct.ProductCharts
+import ComplexGeometry.Surface.Elliptic.LocalProduct.SubmersionCriterion
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberEquality
 
 /-!
 # Local triviality without multiple fibers in the equality case

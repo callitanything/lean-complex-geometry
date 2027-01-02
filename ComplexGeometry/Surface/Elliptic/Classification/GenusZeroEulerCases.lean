@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.FiberChernTorsion
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroK3
+import ComplexGeometry.Surface.Elliptic.Classification.FiberChernTorsion
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroK3
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroVanishing
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
 
 /-!
 # Excluding Euler characteristic one over a rational base

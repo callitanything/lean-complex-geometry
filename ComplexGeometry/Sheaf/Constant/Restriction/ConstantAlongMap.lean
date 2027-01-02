@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantAlong
-public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlongSquare
+import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlongSquare
 
 /-!
 # Changing constant coefficients after restricting a class

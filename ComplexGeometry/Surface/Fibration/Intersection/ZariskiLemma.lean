@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+public import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-!
 # The intersection matrix and primitive divisor of a connected compact fiber

@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.PencilAlternative
-public import ComplexGeometry.Surface.Ruled.NonNef
+import ComplexGeometry.Surface.ProjectivePlane.PencilAlternative
+import ComplexGeometry.Surface.Ruled.NonNef
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+import ComplexGeometry.Surface.MinimalModel.CurveCriterion
 
 /-!
 # The ruled and plane cases from a negative canonical degree

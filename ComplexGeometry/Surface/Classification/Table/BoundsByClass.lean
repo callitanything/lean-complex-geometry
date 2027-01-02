@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.RulingDimension
-public import ComplexGeometry.Surface.Classification.Table.Membership
+import ComplexGeometry.Surface.Classification.Table.RulingDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Classification.Table.Negative
+public import ComplexGeometry.Surface.Kodaira.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
+import ComplexGeometry.Surface.Classification.ClassDimensions
+import ComplexGeometry.Surface.Classification.Table.NegativeBetti
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
 
 /-!
 # Algebraic dimensions of the negative and Kodaira dimension zero classes

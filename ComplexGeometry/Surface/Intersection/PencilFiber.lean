@@ -1,11 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.MovingSquare
-public import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
-public import ComplexGeometry.Surface.Elliptic.RegularFiber
-public import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.Surface.Intersection.MovingSquare
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
 
 /-!
 # Genus of a connected fiber contained in a member of canonical degree zero

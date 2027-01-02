@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
+import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
 public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
 
 /-!
 # Transport of nonzero pluricanonical sections through modifications with finite center

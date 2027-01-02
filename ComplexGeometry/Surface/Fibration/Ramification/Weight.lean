@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Vertical.ComponentEquations
+import ComplexGeometry.Surface.Elliptic.Vertical.ComponentEquations
+public import ComplexGeometry.Surface.Elliptic.Vertical.PrimitiveExcess
 
 /-!
 # Repeated components of the full divisor

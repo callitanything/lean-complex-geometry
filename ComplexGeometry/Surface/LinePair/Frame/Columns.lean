@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
+public import ComplexGeometry.Surface.LinePair.Frame.Determinant
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The linear equivalence given by the two columns

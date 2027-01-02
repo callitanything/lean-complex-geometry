@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.Pairing.TracePairingValue
-public import ComplexGeometry.Curve.Trace.PrescribedTraceGerms
-public import ComplexGeometry.Analysis.PowerResidue.PowerResidueUnit
+import ComplexGeometry.Fibration.Residue.Pairing.TracePairingValue
+import ComplexGeometry.Curve.Trace.PrescribedTraceGerms
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueUnit
+public import ComplexGeometry.Curve.Germ.VanishingOrder
+public import ComplexGeometry.Curve.Trace.OpenDifferentialTrace
 
 /-!
 # When a line multiplier gives a unit under the trace

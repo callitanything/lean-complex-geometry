@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Charts.LinearDifferences
+public import ComplexGeometry.Analysis.Cousin.Patching
+import ComplexGeometry.Analysis.Cousin.Growth
 
 /-!
 # Splitting the tangent part of an additive cocycle

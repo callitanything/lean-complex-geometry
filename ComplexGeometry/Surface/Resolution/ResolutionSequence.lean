@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.SingularSupport
 public import ComplexGeometry.Surface.Adjunction.SequenceAdjunction
+public import ComplexGeometry.Surface.Resolution.ResolutionOn
+import ComplexGeometry.Surface.Resolution.Equation.ContactDrop
 
 /-!
 # A resolution as a sequence of strict transforms with a specified unchanged locus

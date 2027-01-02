@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Period.PeriodSlice
-public import ComplexGeometry.Fibration.Stein.RankOne.ScalarAtlas
+import ComplexGeometry.Manifold.OneForm.Period.PeriodSlice
+import ComplexGeometry.Fibration.Stein.RankOne.ScalarAtlas
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+import ComplexGeometry.Manifold.OneForm.Period.LocalLift
+import ComplexGeometry.Torus.Basic
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Topology.Compactness.Paracompact
 
 /-!
 # Factor the period map through a compact curve with connected fibers

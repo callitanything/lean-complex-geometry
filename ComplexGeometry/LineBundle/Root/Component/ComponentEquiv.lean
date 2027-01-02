@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Component.Basic
-public import ComplexGeometry.LineBundle.Root.Equiv
-public import ComplexGeometry.Manifold.Covering.CoverComponentEquiv
+import ComplexGeometry.LineBundle.Root.Equiv
+import ComplexGeometry.Manifold.Covering.CoverComponentEquiv
+public import ComplexGeometry.LineBundle.Root.Change
 
 /-!
 # Independence of the chosen component and of a frame

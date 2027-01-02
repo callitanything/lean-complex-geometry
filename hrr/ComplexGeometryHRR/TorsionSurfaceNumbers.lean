@@ -5,6 +5,8 @@ public import ComplexGeometry.Surface.Period.Trace.Periods
 public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
 public import ComplexGeometry.Surface.MinimalModel.Torsion
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 @[expose] public section
 

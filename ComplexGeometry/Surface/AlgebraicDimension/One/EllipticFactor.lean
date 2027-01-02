@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.RegularFiber
-public import ComplexGeometry.Fibration.Stein.Factorization
-public import ComplexGeometry.Surface.AlgebraicDimension.One.FiberGenus
-public import ComplexGeometry.Surface.AlgebraicDimension.One.FibrationComparison
+import ComplexGeometry.Fibration.Stein.Factorization
+import ComplexGeometry.Surface.AlgebraicDimension.One.FiberGenus
+import ComplexGeometry.Surface.AlgebraicDimension.One.FibrationComparison
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The connected factor of any pencil in algebraic dimension one

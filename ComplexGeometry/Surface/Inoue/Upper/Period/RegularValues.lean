@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
-public import ComplexGeometry.Surface.Inoue.Upper.AnalyticExtension
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Surface.Inoue.Upper.AnalyticExtension
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
+import ComplexGeometry.Topology.Betti.BettiCharacter
 
 /-!
 # Extending the log-height period from the full regular locus

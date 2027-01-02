@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Curve.Normalization.Defect.FiberQuotient
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
-public import ComplexGeometry.Sheaf.Coherent.Grauert
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
+import ComplexGeometry.Sheaf.Coherent.Grauert
 import Oka.CoherentMaps
+public import ComplexGeometry.Sheaf.Coherent.Basic
 
 /-!
 # Coherence and finite stalks for the obstruction to extending functions

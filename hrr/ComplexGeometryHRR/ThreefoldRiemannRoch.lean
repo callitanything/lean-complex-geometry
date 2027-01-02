@@ -4,6 +4,8 @@ public import ComplexGeometryHRR.ActualBundleHRR
 public import ComplexGeometryHRR.BundleChern
 public import ComplexGeometryHRR.ChernNumber
 public import ComplexGeometryHRR.ToddSeries
+import AtiyahSinger.Geometry.CotangentSupport
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 
 public section
 

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.NormalizedProduct
 
 /-!
 # Surjectivity of restriction to a fiber in a product neighborhood

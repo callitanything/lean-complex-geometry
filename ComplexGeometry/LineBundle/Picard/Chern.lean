@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.Operations
+import ComplexGeometry.LineBundle.Chern.Operations
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # The first Chern homomorphism on the Picard group

@@ -4,6 +4,22 @@ public import ComplexGeometry.Curve.Sphere.LineBundle.Dimension
 public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDegree
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalPlurigenus
+public import ComplexGeometry.Curve.Divisor.DivisorDegree
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Analysis.Hypersurface.Path.CodimensionTwo
+public import ComplexGeometry.Curve.Divisor.Section.DivisorSections
+public import ComplexGeometry.Fibration.Adjunction.FiberJacobian
+public import ComplexGeometry.Fibration.VerticalDivisor.VerticalDirectImage
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import TauCeti.Analysis.Complex.Hartogs
 
 /-!
 # Plurigenera over the projective line

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Period.PeriodGraph
+import ComplexGeometry.Manifold.Flow.Period.PeriodGraph
+public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
 
 /-!
 # Persistence of the exclusion of nonzero periods

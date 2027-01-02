@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
+import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
 public import TauCeti.Geometry.Manifold.Complex.Orientation
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import TauCeti.AlgebraicTopology.Cohomology.Basic
 
 /-!
 # Poincaré duality with the complex orientation in positive dimension

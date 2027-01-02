@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # The regular locus of a hypersurface under a local biholomorphism

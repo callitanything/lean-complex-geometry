@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Blowdown
-public import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.AlgebraicDimension.One.Blowdown
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.AlgebraicDimension.One.BlowdownSequence
+import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # The elliptic fibration on the original surface and on a given minimal model

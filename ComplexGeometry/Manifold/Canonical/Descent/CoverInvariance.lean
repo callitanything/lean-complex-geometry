@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
 public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-!
 # Invariance of Kodaira dimension under an unramified covering

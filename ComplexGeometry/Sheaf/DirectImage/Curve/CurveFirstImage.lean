@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeKernel
-public import ComplexGeometry.Sheaf.Module.Curve.CurveHigherVanishing
-public import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeKernel
+import ComplexGeometry.Sheaf.Module.Curve.CurveHigherVanishing
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstEdge
+public import ComplexGeometry.Sheaf.DirectImage.Edge.BaseEdge
+import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeExact
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # First cohomology for a proper map to a compact curve

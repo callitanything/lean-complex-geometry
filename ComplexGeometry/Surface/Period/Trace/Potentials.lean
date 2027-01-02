@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Period.Trace.Criterion
+public import ComplexGeometry.Surface.Period.Potential.CochainDerivative
+import ComplexGeometry.Surface.Period.Potential.ClosedCurvature
+import ComplexGeometry.Surface.Period.Potential.Curvature
+import ComplexGeometry.Surface.Period.Potential.LocalComparison
+import ComplexGeometry.Surface.Period.Potential.RealDC
 
 /-!
 # From trace equations to local potentials

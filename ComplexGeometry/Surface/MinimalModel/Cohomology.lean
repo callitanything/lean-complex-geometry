@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.Cohomology
+import ComplexGeometry.Surface.MinimalModel.Sequence.Cohomology
 public import ComplexGeometry.Surface.MinimalModel.Basic
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
 
 /-!
 # Cohomology and Euler characteristic along a minimal-model projection

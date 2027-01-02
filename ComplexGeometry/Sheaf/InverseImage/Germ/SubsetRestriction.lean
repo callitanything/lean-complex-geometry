@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.RestrictionAlong
-public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.Manifold.Open.LocalOpenTarget
 
 /-!
 # Comparison of restriction to a subset and restriction through an open set

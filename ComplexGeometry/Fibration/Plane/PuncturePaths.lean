@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.FiberTrace
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+import ComplexGeometry.Fibration.Connected.FiberTrace
+import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Topology.Homotopy.Path
+import ComplexGeometry.Topology.Connectedness.TraceConnected
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Paths in a curve after deleting further points

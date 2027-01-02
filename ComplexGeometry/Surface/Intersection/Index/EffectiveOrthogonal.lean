@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Index.Proportionality
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.Intersection.Index.PositiveOrthogonal
+import ComplexGeometry.Surface.Intersection.Index.Radical
+import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+import ComplexGeometry.Surface.Intersection.OrthogonalDivisor
 
 /-!
 # Strict negativity for a nonempty effective orthogonal divisor

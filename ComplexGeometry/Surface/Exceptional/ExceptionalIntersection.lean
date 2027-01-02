@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.RationalIntersection
-public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
-public import ComplexGeometry.Manifold.Embedding.EmbeddingLift
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
+import ComplexGeometry.Manifold.Embedding.EmbeddingLift
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The two possible intersections of exceptional curves

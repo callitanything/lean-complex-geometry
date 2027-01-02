@@ -1,8 +1,42 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Curvature.PositiveLifts
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+public import ComplexGeometry.Surface.Intersection.Pairing.ChernPairing
+public import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Combinatorics.SimpleGraph.Init
+public import ComplexGeometry.Analysis.Gluing.Normal.NormalSeries
+public import ComplexGeometry.LineBundle.Chern.Operations
+public import ComplexGeometry.LineBundle.Curvature.Metric
+public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Model
+public import ComplexGeometry.Manifold.DifferentialOperator.Index.RealWeight
+public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+public import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
+public import ComplexGeometry.Manifold.Topology.RealEmbedding
+public import ComplexGeometry.Manifold.Topology.SmoothRetraction
+public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Directions
+public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Localization
+public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SphereExtension
+public import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Sheaf.DirectImage.Vanishing.LocalDirectImageCriterion
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionChart
+public import ComplexGeometry.Surface.Intersection.Curvature.UnitLocus
+public import ComplexGeometry.Surface.Intersection.Positive.IntegralExpansion
+public import ComplexGeometry.Surface.Metric.SelfDual.Orientation
+public import ComplexGeometry.Surface.Metric.SelfDual.Reduction
+public import ComplexGeometry.Surface.Metric.SelfDual.Solvability
+public import ComplexGeometry.Topology.Betti.BettiDuality
+public import ComplexGeometry.Topology.Orientation.Curve.CircleArcs
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapAdjunction
+public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Wedge
+public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index
+public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Additive
+public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Holomorphic
 
 /-!
 # Obtaining a positive representative from a Chern class

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterRegular
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootFiberConnected
-public import ComplexGeometry.Topology.Map.Compact.ProperImage
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootFiberConnected
+import ComplexGeometry.Topology.Map.Compact.ProperImage
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterProper
 
 /-!
 # Fibers of a root parameter above a base coordinate

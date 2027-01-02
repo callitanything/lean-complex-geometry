@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.FiberCoefficient
-public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberRatio
+import ComplexGeometry.Surface.Elliptic.Canonical.FiberCoefficient
+import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberRatio
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Canonical.GeometricRatio
 
 /-!
 # The evaluation ratio at every fiber, including a singular multiple fiber

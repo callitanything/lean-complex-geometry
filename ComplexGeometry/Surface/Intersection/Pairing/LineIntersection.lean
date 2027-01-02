@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Euler.EulerOperations
-public import ComplexGeometry.LineBundle.Chern.Intersection
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.LineBundle.Chern.Intersection
+public import ComplexGeometry.LineBundle.Chern.Comparison
+public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionCup
+public import ComplexGeometry.Topology.Cohomology.Linear.AbelianGroups
+import ComplexGeometry.LineBundle.Euler.TensorAdditivity
 
 /-!
 # Intersection of arbitrary holomorphic lines on a compact complex surface

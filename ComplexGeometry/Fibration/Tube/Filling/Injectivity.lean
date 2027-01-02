@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Filling.TubeMeridian
-public import ComplexGeometry.Topology.FiberBundle.Restriction.FillingInjection
+import ComplexGeometry.Fibration.Tube.Filling.TubeMeridian
+import ComplexGeometry.Topology.FiberBundle.Restriction.FillingInjection
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Filling an irreducible fiber preserves injectivity from a nearby fiber

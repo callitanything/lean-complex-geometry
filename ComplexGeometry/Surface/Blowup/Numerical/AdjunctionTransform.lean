@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
-public import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Adjunction for a smooth divisor and the change of its numerical terms under blow-up

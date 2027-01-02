@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
 public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
-public import ComplexGeometry.Curve.Degree.NonpositiveDegree
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
 
 /-!
 # Fixed components detected by negative restriction degree

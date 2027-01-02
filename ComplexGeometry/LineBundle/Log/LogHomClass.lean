@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Log.LogHom
+public import ComplexGeometry.LineBundle.Log.LogClass
 
 /-!
 # Additive class of the transition logarithms of a Hom line

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Basic
 public import Mathlib.Algebra.Module.MinimalAxioms
+public import ComplexGeometry.Manifold.Function.Basic
 
 /-!
 # The module of sections of a holomorphic line bundle

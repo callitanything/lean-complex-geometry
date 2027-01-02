@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Residue.Pairing.FirstPairing
-public import ComplexGeometry.Sheaf.Module.Gluing.OpenImageLift
+import ComplexGeometry.Sheaf.Module.Gluing.OpenImageLift
 
 /-!
 # Evaluating the pairing on representatives of the first image

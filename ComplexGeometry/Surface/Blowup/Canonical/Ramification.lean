@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Canonical.Jacobian
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
-public import ComplexGeometry.Divisor.Hypersurface.Adjunction
+import ComplexGeometry.Surface.Blowup.Canonical.Jacobian
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.LineBundle.Canonical.Jacobian
+public import ComplexGeometry.Surface.Blowup.Canonical.Determinant
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 
 /-!
 # The ramification divisor of a blow-down is reduced

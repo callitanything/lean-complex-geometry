@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Manifold.Covering.FiniteCover
 public import TauCeti.Geometry.Manifold.Complex.FiniteCWType
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Covering
 

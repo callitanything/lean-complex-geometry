@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Group.Deck
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 
 /-!
 # The horizontal and vertical subgroups in a product presentation

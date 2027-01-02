@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Arc.ArcParameters
+public import ComplexGeometry.Analysis.Gluing.Arc.ArcSubstitution
+import ComplexGeometry.Analysis.Gluing.Arc.ArcCompatibility
+import ComplexGeometry.Analysis.Gluing.Majorant.RemainderBound
 
 /-!
 # The obstruction at the next order is a linear cocycle

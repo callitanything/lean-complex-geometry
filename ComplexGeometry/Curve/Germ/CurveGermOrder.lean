@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CurveGermLength
+import ComplexGeometry.Curve.Germ.CurveGermLength
+public import ComplexGeometry.Curve.Germ.CurveOrder
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Order of an element of the local ring of a smooth curve

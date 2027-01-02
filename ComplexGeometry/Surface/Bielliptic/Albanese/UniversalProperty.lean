@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Albanese.MapLift
+import ComplexGeometry.Surface.Bielliptic.Albanese.MapLift
 public import ComplexGeometry.Torus.Albanese.Basic
-public import ComplexGeometry.Torus.Affine
-public import ComplexGeometry.Algebra.Affine.UniqueAffine
+import ComplexGeometry.Torus.Affine
+import ComplexGeometry.Algebra.Affine.UniqueAffine
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
+import ComplexGeometry.Surface.Bielliptic.Group.Deck
 
 /-!
 # The horizontal projection is an Albanese map

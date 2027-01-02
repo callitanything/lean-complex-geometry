@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Rational.PencilDegree
-public import ComplexGeometry.Surface.Fibration.Rational.Regularity
-public import ComplexGeometry.Fibration.Stein.Factorization
-public import ComplexGeometry.LineBundle.Meromorphic.PencilMember
+import ComplexGeometry.Surface.Fibration.Rational.PencilDegree
+import ComplexGeometry.Surface.Fibration.Rational.Regularity
+import ComplexGeometry.Fibration.Stein.Factorization
+import ComplexGeometry.LineBundle.Meromorphic.PencilMember
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import TauCeti.Analysis.Complex.RiemannSurface.Degree
 
 /-!
 # Factoring a free pencil through a submersion with rational fibers

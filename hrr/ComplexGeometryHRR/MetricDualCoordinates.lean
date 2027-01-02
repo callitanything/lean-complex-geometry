@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricFramePairing
+public import ANNS.ChapterIII.DualCoefficients
 
 @[expose] public section
 

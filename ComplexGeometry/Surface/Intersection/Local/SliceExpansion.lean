@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.SliceOrder
-public import ComplexGeometry.Surface.Intersection.Local.CentralSlice
-public import ComplexGeometry.Manifold.Germ.RegularGerm
+import ComplexGeometry.Surface.Intersection.Local.SliceOrder
+import ComplexGeometry.Surface.Intersection.Local.CentralSlice
+import ComplexGeometry.Manifold.Germ.RegularGerm
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
 
 /-!
 # An expansion with the local intersection number as order on the central slice

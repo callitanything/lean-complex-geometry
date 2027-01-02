@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Cup.Iterate
+import ComplexGeometry.Sheaf.Cohomology.Cup.Iterate
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Coefficients
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.WedgeSheaf
+public import ComplexGeometry.Sheaf.Cohomology.Cup.Basic
 
 /-!
 # The cup product of Dolbeault classes

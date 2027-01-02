@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.IrreducibleGenus
-public import ComplexGeometry.Surface.Divisor.Connected.ConnectedReducedDivisor
-public import ComplexGeometry.Surface.Divisor.Component.DegreeOneDivisor
-public import ComplexGeometry.Surface.Divisor.Component.DegreeOneComponent
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Normalization.IrreducibleGenus
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedReducedDivisor
+import ComplexGeometry.Surface.Divisor.Component.DegreeOneDivisor
+import ComplexGeometry.Surface.Divisor.Component.DegreeOneComponent
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
 
 /-!
 # Sections of a degree one restriction to a reduced irreducible curve

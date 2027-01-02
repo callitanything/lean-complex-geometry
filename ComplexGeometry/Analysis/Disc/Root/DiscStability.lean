@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Disc.Trace.ArgumentPrinciple
+import ComplexGeometry.Analysis.Disc.Trace.ArgumentPrinciple
 import Mathlib.Topology.Instances.Nat
+public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Persistence of zeros and conservation of their total multiplicity

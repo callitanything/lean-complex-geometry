@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.Surface
-public import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.LineBundle.Section.Ratio
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
 
 /-!
 # Holomorphic maps to the plane from three sections without common zeros

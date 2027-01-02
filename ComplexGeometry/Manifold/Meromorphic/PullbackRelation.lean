@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
+public import ComplexGeometry.Manifold.Meromorphic.Basic
 
 /-!
 # Common representatives for meromorphic functions and their pullbacks

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.PeriodWedgeCurve
-public import ComplexGeometry.Curve.Topology.GenusBound
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
+import ComplexGeometry.Surface.OneForm.PeriodWedgeCurve
+import ComplexGeometry.Curve.Topology.GenusBound
+import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # The genus-one period curve of a surface with irregularity one

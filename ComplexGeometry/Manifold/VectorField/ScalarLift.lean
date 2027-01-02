@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.LiftSupport
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.VectorField.LiftSupport
+import ComplexGeometry.Manifold.Product.ProductDifferential
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.VectorField.ContinuousVelocity
 
 /-!
 # A localized tangent field with nonnegative scalar derivative

@@ -1,9 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Normalization.CompactNormalization
-public import ComplexGeometry.Surface.Normalization.SmoothNormalization
-public import ComplexGeometry.Divisor.Hypersurface.Cohomology
-public import ComplexGeometry.Divisor.Structure.RestrictionBound
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.Divisor.Structure.RestrictionBound
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Bounding sections on a smooth reduced curve using its normalization

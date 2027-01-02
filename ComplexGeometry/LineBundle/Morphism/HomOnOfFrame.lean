@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Frame.FrameIso
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
 
 /-!
 # Evaluating a local map of lines on a frame over a larger open

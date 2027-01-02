@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
-public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Divisor.Structure.DivisorStalk
+public import ComplexGeometry.Sheaf.Coherent.Basic
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # The stalk of the intersection module is the local intersection algebra

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Edge.EdgeBasis
-public import ComplexGeometry.Fibration.Sphere.Edge.PicardParameter
+import ComplexGeometry.Fibration.Sphere.Edge.EdgeBasis
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Chern
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Exponential.Injection
+import ComplexGeometry.LineBundle.Exponential.Range
 
 /-!
 # Exponential coordinates for line bundles with trivial integral first Chern class

@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.Periods
-public import ComplexGeometry.Sheaf.Duality.Dimensions
+import ComplexGeometry.Surface.Period.Trace.Periods
+import ComplexGeometry.Sheaf.Duality.Dimensions
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineCohomology
+import ComplexGeometry.Sheaf.Duality.Groups.Sections
 
 /-!
 # Rank two duality and the exclusion of first Betti number three

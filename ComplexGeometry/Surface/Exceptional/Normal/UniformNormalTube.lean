@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Coordinates.SurfaceNormalArcs
+import ComplexGeometry.Analysis.Gluing.Arc.NormalArc
 
 /-!
 # Common chart domains along the curve

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
-public import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+public import ComplexGeometry.Surface.Divisor.Component.WeightedDegree
 
 /-!
 # An auxiliary degree detects the radical of a connected divisor

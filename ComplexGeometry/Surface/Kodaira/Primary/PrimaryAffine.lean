@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCoordinates
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCoordinates
 public import ComplexGeometry.Surface.Kodaira.Group.PlaneQuotient
+import ComplexGeometry.Surface.EllipticBundle.Betti
 
 /-!
 # Primary Kodaira surfaces as compact affine quotients

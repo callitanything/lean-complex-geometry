@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Presentation.Projection
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
 
 /-!

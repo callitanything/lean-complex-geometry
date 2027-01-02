@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
-public import ComplexGeometry.LineBundle.Section.AssociatedSections
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Orders and point multiplicities under holomorphic pullback

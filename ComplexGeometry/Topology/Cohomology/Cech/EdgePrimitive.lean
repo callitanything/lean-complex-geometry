@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.CupWitness
+import ComplexGeometry.Topology.Cohomology.Rational.CupWitness
 public import ANNS.ChapterI.SingularCohomologyLocal
+public import ANNS.ChapterII.SingularEdgeUnion
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
 
 /-!
 # Primitives on edges inside a contractible subset

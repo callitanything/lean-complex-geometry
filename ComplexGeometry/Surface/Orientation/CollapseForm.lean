@@ -1,12 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Orientation.CollapseDegree
-public import ComplexGeometry.Surface.Period.Pointwise.Integral
-public import ComplexGeometry.Manifold.DifferentialForm.ExtendZero
-public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Manifold.DifferentialForm.ExtendZero
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
 public import TauCeti.Geometry.Manifold.DeRham.Integration.Surjective
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ChangeOfVariables
 public import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
+import ComplexGeometry.Manifold.Open.OpenRestriction
 
 /-!
 # A top form on the sphere with the same integral on every surface

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Family.Pullback
-public import ComplexGeometry.Topology.Homotopy.SimplyConnectedProduct
+import ComplexGeometry.Topology.Homotopy.SimplyConnectedProduct
+public import ComplexGeometry.Surface.Inoue.Family.FamilyFiber
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 
 /-!
 # Universal covers and embedded fibers after base change

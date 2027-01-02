@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberScalarConstant
+import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberScalarConstant
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # Complex scalar multiplication and evaluation on a smooth fiber

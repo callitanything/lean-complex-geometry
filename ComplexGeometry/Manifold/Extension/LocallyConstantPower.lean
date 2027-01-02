@@ -1,6 +1,7 @@
 module
-public import ComplexGeometry.Manifold.Extension.RootRegularity
+import ComplexGeometry.Manifold.Extension.RootRegularity
 public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Locally constant powers of nonvanishing functions

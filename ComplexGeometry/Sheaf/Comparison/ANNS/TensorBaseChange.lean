@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Tensor.Maps
-public import ComplexGeometry.Sheaf.Module.Tensor.Ringed
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 public import ANNS.ChapterII.InternalHomProjective
 

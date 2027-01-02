@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Rank.IndependentSection
-public import ComplexGeometry.Manifold.Germ.ParameterCancellation
-public import ComplexGeometry.Sheaf.Stalk.StalkExact
+import ComplexGeometry.Sheaf.Module.Rank.IndependentSection
+import ComplexGeometry.Manifold.Germ.ParameterCancellation
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 public import ComplexGeometry.Sheaf.Support.PointSupport
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+public import ComplexGeometry.Curve.Germ.CurveGermParameter
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # Eliminating sections supported at a point using parameter cancellation

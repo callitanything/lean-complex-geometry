@@ -2,6 +2,17 @@ module
 
 public import ComplexGeometry.Curve.Canonical.CurvePlurigenus
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
 
 /-!
 # Kodaira dimension zero over a compact curve in the torsion case

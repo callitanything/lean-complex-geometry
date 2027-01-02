@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.SecondBetti
-public import ComplexGeometry.Surface.Ruled.Numerical.CanonicalSquare
-public import ComplexGeometry.Surface.Ruled.BaseBetti
-public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+import ComplexGeometry.Surface.Ruled.Numerical.SecondBetti
+import ComplexGeometry.Surface.Ruled.Numerical.CanonicalSquare
+import ComplexGeometry.Surface.Ruled.BaseBetti
+import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Classification.Table.Negative
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Surface.Ruled.Numerical.StructureEuler
 
 /-!
 # The Betti numbers and characteristic numbers of a ruling over a curve

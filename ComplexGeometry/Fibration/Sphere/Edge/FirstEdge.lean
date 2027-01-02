@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
-public import ComplexGeometry.Fibration.Sphere.Rank.HigherVanishing
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstVanishing
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveUnitImage
+import ComplexGeometry.Fibration.Sphere.Rank.HigherVanishing
+import ComplexGeometry.Fibration.Sphere.Rank.FirstVanishing
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveUnitImage
+public import ComplexGeometry.Curve.Sphere.Charts
 
 /-!
 # Leray in degree one over the Riemann sphere

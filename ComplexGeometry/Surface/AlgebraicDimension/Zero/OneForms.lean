@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.OneForm.Wedge
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Ratio
-public import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
-public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Ratio
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
+import ComplexGeometry.LineBundle.Canonical.Basic
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
 
 /-!
 # Holomorphic one-forms on a surface of algebraic dimension zero

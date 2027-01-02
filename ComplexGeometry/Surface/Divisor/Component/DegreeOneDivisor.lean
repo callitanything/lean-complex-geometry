@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.LinearSeries.DegreeOneImage
-public import ComplexGeometry.Surface.Divisor.Component.DegreeOneComponent
+import ComplexGeometry.Curve.LinearSeries.DegreeOneImage
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Curve.Degree.DegreeOneZero
+import ComplexGeometry.Surface.Divisor.Connected.SingleComponentRestriction
 
 /-!
 # Degree-one lines on numerically connected divisors

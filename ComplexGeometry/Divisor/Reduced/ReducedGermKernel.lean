@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.Curve.Normalization.Defect.FiberQuotient
+public import Mathlib.Algebra.Ring.Subsemiring.Defs
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Fibration.RegularFiber.FiberPullback
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+public import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
 
 /-!
 # Kernel of pullback of germs to a reduced image

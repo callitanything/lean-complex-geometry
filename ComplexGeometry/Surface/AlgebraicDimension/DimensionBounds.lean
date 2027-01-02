@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Growth.Comparison
-public import ComplexGeometry.LineBundle.Growth.Characterization
-public import ComplexGeometry.Surface.AlgebraicDimension.QuadraticGrowth
+import ComplexGeometry.Manifold.Canonical.Growth.Comparison
+import ComplexGeometry.LineBundle.Growth.Characterization
+public import ComplexGeometry.LineBundle.Section.Operations
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Algebra.Polynomial.QuadraticLower
+import ComplexGeometry.LineBundle.Growth.AlgebraicBound
+import ComplexGeometry.LineBundle.Growth.MeromorphicBound
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # Algebraic dimension and quadratic growth on compact complex surfaces

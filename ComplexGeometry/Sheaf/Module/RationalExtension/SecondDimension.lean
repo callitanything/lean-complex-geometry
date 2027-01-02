@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.SurjectiveQuotient
-public import ComplexGeometry.Sheaf.Module.RationalExtension.Exact
+import ComplexGeometry.Sheaf.Cohomology.Connecting.SurjectiveQuotient
+import ComplexGeometry.Sheaf.Module.RationalExtension.Exact
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Arrows
 
 /-!
 # The second cohomology dimension of a triangular extension

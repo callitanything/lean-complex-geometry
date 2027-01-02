@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.CharacteristicNumbers
-public import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
-public import ComplexGeometry.Surface.MinimalModel.Cohomology
+import ComplexGeometry.Surface.Ruled.Numerical.CharacteristicNumbers
+import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
+import ComplexGeometry.Surface.MinimalModel.Cohomology
 public import ComplexGeometry.Surface.Classification.Table.Membership
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.MinimalModel.Square
 
 /-!
 # The ruled row on a minimal model and its blowups

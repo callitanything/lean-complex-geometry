@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Restriction
-public import ComplexGeometry.LineBundle.Section.Ratio
+public import ComplexGeometry.LineBundle.Pullback.Basic
+public import ComplexGeometry.LineBundle.Section.Operations
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Locally extendible values of a line bundle along a subset

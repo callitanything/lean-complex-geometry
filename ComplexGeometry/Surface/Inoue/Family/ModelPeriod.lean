@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.RegularFiber
+import ComplexGeometry.Surface.Inoue.Period.RegularFiber
+public import ComplexGeometry.Surface.Inoue.Family.Models
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
+import ComplexGeometry.Fibration.Curve.CurveFiberPaths
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Surface.Inoue.Upper.AnalyticExtension
+import ComplexGeometry.Surface.Inoue.Upper.Family.Tube
+import ComplexGeometry.Topology.Betti.BettiCharacter
+import ComplexGeometry.Topology.Betti.VerticalCharacter
 
 /-!
 # Periods from local Inoue models over the regular values

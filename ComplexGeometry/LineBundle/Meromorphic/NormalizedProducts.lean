@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.LineBundle.Meromorphic.CommonDenominator
 public import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.LineBundle.Meromorphic.GermProducts
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
+import ComplexGeometry.Divisor.Jet.QuotientValue
 
 /-!
 # Dehomogenization by one nonzero section

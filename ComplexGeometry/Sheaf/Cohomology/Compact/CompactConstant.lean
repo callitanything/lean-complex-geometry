@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConnecting
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantInclusion
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConnecting
+import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantInclusion
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantAlong
 public import ANNS.ChapterII.CompactTraceAcyclic
 

@@ -1,7 +1,13 @@
 module
 
 public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
-public import ComplexGeometry.Surface.Elliptic.Flow.VerticalPeriodBound
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalPeriodBound
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalField
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
 
 /-!
 # The entire flow of the corrected vertical field on regular fibers

@@ -1,6 +1,8 @@
 module
-public import ComplexGeometry.LineBundle.Section.Power.MultiplierAction
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import ComplexGeometry.LineBundle.Section.Power.MultiplierDegree
+public import ComplexGeometry.Topology.PuncturedSpace.WeightedHeight
+import ComplexGeometry.Topology.GroupAction.Proper.FiniteDisplacement
 
 /-! # Shear transformations of ℂ² minus the origin -/
 

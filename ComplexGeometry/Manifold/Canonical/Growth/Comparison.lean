@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Growth.Ratios
-public import ComplexGeometry.LineBundle.Growth.MeromorphicBound
-public import ComplexGeometry.Manifold.Canonical.Growth.GrowthCriterion
+import ComplexGeometry.Manifold.Canonical.Growth.Ratios
+import ComplexGeometry.Manifold.Canonical.Growth.GrowthCriterion
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
+import ComplexGeometry.Manifold.Canonical.Growth.DimensionShift
+import ComplexGeometry.Manifold.Canonical.Growth.HomogeneousGenerators
 
 /-!
 # Comparing Kodaira and algebraic dimension via one pluricanonical system

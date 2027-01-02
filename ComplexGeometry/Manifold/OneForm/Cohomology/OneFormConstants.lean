@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPoincare
 import Mathlib.Analysis.Calculus.MeanValue
+public import ComplexGeometry.Manifold.OneForm.Integral.RealOneForm
+import ComplexGeometry.Manifold.OneForm.Integral.OneFormPullback
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Local constancy of the difference of smooth primitives

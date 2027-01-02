@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfacePullback
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfacePullback
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Testing an analytic hypersurface on a surjective local biholomorphism

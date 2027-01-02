@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineChange
-public import ComplexGeometry.Manifold.Function.RealMaximum
+import ComplexGeometry.Manifold.Function.RealMaximum
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineCharacter
 
 /-!
 # Holomorphic sections with prescribed real affine monodromy

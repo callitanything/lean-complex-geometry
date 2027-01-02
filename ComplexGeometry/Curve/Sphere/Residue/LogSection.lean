@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Curve.Residue.Trace.Residue
 public import ComplexGeometry.Curve.Sphere.Residue.LogClass
+public import ComplexGeometry.Curve.Residue.Trace.Disc
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Sphere.Transition
+import ComplexGeometry.LineBundle.Section.Compact
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+public import ComplexGeometry.Curve.Residue.Trace.Residue
 
 /-!
 # The logarithmic section on the Riemann sphere

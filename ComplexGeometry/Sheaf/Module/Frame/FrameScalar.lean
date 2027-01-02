@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.FrameAlong
-public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+import ComplexGeometry.Sheaf.Module.Frame.FrameAlong
+import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # Reading a morphism from its value on a local frame

@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralEvaluation
-public import ComplexGeometry.Sheaf.Module.Rank.FrameEvaluation
-public import ComplexGeometry.Fibration.LocalProduct.RegularFiberHomology
-public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
+import ComplexGeometry.Sheaf.Period.Integral.IntegralEvaluation
+import ComplexGeometry.Sheaf.Module.Rank.FrameEvaluation
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberHomology
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Integral generators realize every parallel rational value on a regular fiber

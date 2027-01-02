@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Euler
-public import ComplexGeometry.Curve.Degree.CurveEulerChar
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Curve.Degree.CurveEulerChar
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.Normalization.TotalDelta
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
 
 /-!
 # Genus, adjunction and intersection with a reduced curve on a surface

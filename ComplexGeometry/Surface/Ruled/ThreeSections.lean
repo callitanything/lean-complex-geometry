@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.FiberCoordinates
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Surface.Ruled.FiberCoordinates
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Surface.Ruled.FiberPencil
 
 /-!
 # The product over a base admitting three disjoint sections

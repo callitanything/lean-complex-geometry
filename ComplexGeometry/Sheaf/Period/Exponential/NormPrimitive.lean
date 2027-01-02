@@ -1,6 +1,7 @@
 module
-public import ComplexGeometry.Sheaf.Period.Exponential.LocallyConstantPrimitive
+import ComplexGeometry.Sheaf.Period.Exponential.LocallyConstantPrimitive
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import ANNS.ChapterII.TopologicalComparisonCochains
 
 /-! # A real Čech primitive from locally constant coefficient norms -/
 

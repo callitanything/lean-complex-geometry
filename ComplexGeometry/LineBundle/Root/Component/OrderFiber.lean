@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Component.OrderAlong
-public import ComplexGeometry.Fibration.BaseChange.Root.RootBaseParameter
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.LineBundle.Root.Component.OrderAlong
+import ComplexGeometry.Fibration.BaseChange.Root.RootBaseParameter
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.LineBundle.Section.OnSubset.Basic
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # The order of the root line on the central fiber

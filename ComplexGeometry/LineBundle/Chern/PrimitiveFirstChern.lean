@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Chern.IntegralExponentialLine
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.ExponentialBoundary
+import ComplexGeometry.Sheaf.Constant.Holomorphic.ExponentialBoundary
+public import ComplexGeometry.LineBundle.Chern.Basic
+import ComplexGeometry.LineBundle.Chern.IntegralCoboundary
 
 /-!
 # The first Chern class of the line defined by a logarithmic primitive

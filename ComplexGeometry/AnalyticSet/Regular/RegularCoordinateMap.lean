@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
 /-!
 # Reading a local biholomorphism in shifted target coordinates

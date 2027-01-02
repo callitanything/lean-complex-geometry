@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Algebra.Period.LocalEquations
 public import Mathlib.Analysis.Complex.Basic
+import ComplexGeometry.Algebra.Period.AreaSign
+import ComplexGeometry.Algebra.Period.Projection
 
 /-!
 # Persistence of the sign in a holomorphic family

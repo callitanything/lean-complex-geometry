@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Tangent.Extension
 public import ComplexGeometry.LineBundle.Section.Operations
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+import ComplexGeometry.Manifold.VectorField.GluingVelocity
 
 /-!
 # Recovering a twisted field from a common scalar divisor

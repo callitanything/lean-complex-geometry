@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Preparation.CauchyDivision
+import ComplexGeometry.Analysis.Preparation.CauchyDivision
 public import ComplexGeometry.Analysis.Preparation.DiscPreparation
+public import ComplexGeometry.Analysis.Preparation.CauchyRemainder
+import ComplexGeometry.Analysis.Preparation.PolynomialOrder
 
 /-!
 # Division on a disc with no boundary zeros

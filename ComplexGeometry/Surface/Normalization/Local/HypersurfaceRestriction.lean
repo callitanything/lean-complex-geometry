@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceGerm
-public import ComplexGeometry.AnalyticSet.Equation.ReducedEquationComap
-public import ComplexGeometry.Manifold.Open.OpenRestriction
-public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceGerm
+import ComplexGeometry.AnalyticSet.Equation.ReducedEquationComap
+import ComplexGeometry.Manifold.Open.OpenRestriction
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+import ComplexGeometry.Surface.Normalization.Local.PuncturedSupport
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Shrinking a hypersurface germ to exclude other singularities

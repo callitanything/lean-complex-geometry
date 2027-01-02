@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Euler.TensorAdditivity
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Euler.TensorAdditivity
+public import ComplexGeometry.LineBundle.Euler.LineEulerClass
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Tensor.Iso
 
 /-!
 # Isomorphisms, powers and differences of Euler classes

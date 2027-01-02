@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceLineVanishing
-public import ComplexGeometry.Surface.Residue.Evaluation.FiberPrincipalParts
-public import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidueOrder
+import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceLineVanishing
+import ComplexGeometry.Surface.Residue.Evaluation.FiberPrincipalParts
+import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidueOrder
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Boundary
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Trace
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
 
 /-!
 # The residue comparison from numerical order and fiberwise vanishing

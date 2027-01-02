@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Scalar holomorphic germs in arbitrary charts

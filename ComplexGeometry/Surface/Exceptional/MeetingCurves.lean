@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.ExceptionalDisjoint
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Surface.Exceptional.ExceptionalIntersection
+import ComplexGeometry.Surface.Intersection.Curve.DegreeOnPair
 
 /-!
 # The effective sum of two meeting exceptional curves

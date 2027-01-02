@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Algebra.Character.InvariantCharacters
+import ComplexGeometry.Algebra.Character.InvariantCharacters
 public import Mathlib.GroupTheory.Commutator.Basic
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
+import Lean.Meta.Tactic.NormCast
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Extending real characters across a subgroup of finite index in class two

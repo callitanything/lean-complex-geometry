@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Jet.Transcendence
-public import ComplexGeometry.LineBundle.Growth.Powers
-public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.Manifold.Canonical.Ring.Growth
+import ComplexGeometry.Analysis.Jet.Transcendence
+import ComplexGeometry.LineBundle.Growth.Powers
+import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.Manifold.Canonical.Ring.Growth
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 
 /-!
 # Upper bounds for the plurigenera from the canonical ring

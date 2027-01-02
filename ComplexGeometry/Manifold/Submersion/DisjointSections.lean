@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Simultaneous holomorphic sections through finitely many distinct points

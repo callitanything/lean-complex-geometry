@@ -3,6 +3,14 @@ public import ComplexGeometry.Fibration.BaseChange.MatchedLiftConnected
 public import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
 public import ComplexGeometry.Manifold.Meromorphic.CoverDimension
 public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberValues
+public import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
+public import ComplexGeometry.Fibration.BaseChange.MatchedLiftCompact
+public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+import ComplexGeometry.Fibration.BaseChange.MatchedLiftSubmersion
+import ComplexGeometry.Manifold.Covering.Lift.LiftValueHolomorphic
+import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
 
 /-! # Elliptic fibrations from matched lift coverings -/
 

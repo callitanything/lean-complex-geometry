@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Flow.VerticalPeriodBound
-public import ComplexGeometry.Manifold.Flow.Period.PeriodStationary
-public import ComplexGeometry.Divisor.DefiningSection.Basic
+import ComplexGeometry.Manifold.Flow.Period.PeriodStationary
+public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalField
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
 # Smoothness of a primitive fiber from a common lattice up to bounded rescaling

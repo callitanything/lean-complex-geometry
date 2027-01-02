@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlong
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantOpen
-public import ComplexGeometry.Sheaf.Open.Restriction.OpenConnecting
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantOpen
+import ComplexGeometry.Sheaf.Open.Restriction.OpenConnecting
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstSyzygy
+public import ANNS.ChapterII.CechBaseConstant
 
 /-!
 # A local model for the first cohomology of a constant sheaf

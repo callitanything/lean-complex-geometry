@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.EvaluationRemainder
-import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
-import ComplexGeometry.Curve.Picard.Pullback
+import ComplexGeometry.Fibration.Evaluation.EvaluationRemainder
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+import ComplexGeometry.Fibration.Evaluation.Power.DirectImage
+import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
 # Splitting a trivial power using the direct image

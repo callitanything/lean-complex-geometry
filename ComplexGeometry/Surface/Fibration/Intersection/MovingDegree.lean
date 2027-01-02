@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.NefCanonicalGenus
-public import ComplexGeometry.Surface.Intersection.CanonicalMovingDegree
+import ComplexGeometry.Surface.Fibration.Divisor.NefCanonicalGenus
+import ComplexGeometry.Surface.Intersection.CanonicalMovingDegree
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
 # Upper bounds for systems of canonical degree zero in the remaining fibered case

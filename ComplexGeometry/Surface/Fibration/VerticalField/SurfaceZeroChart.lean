@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceZero
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # A criterion for the local index using coordinates on the surface

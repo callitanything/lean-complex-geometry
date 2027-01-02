@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Pullback
-public import ComplexGeometry.Sheaf.Period.Translation.RotationBound
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
-public import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
+import ComplexGeometry.Surface.Bielliptic.Presentation.Pullback
+import ComplexGeometry.Sheaf.Period.Translation.RotationBound
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductAction
 
 /-!
 # The irregularity of a bi-elliptic surface

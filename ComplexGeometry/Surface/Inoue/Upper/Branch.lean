@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Family.PatchGerm
+import ComplexGeometry.Surface.Inoue.Upper.Family.PatchGerm
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlas
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
 
 /-!
 # Holomorphic branches of the horizontal coordinate

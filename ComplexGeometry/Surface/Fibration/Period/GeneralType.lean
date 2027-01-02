@@ -6,7 +6,22 @@ public import ComplexGeometry.Surface.Fibration.Ramification.SteinEuler
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
 public import ComplexGeometry.Manifold.Topology.CompactHomology
 public import ComplexGeometry.Surface.Fibration.Period.FiniteMotion
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Curve.Uniformization.GenusOneUniformization
+import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
+import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Surface.OneForm.Primitive.Irregularity
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 public import ComplexGeometry.Surface.MinimalModel.GeneralTypeEuler
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 
 /-!
 # Strict positivity of the Euler number for surfaces of general type

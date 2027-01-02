@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.LiftPeriods
-public import ComplexGeometry.Surface.Kodaira.Shear.ShearedBundle
-public import ComplexGeometry.Topology.Covering.Lift.LiftTower
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
-public import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Surface.EllipticBundle.LiftPeriods
+import ComplexGeometry.Surface.Kodaira.Shear.ShearedBundle
+import ComplexGeometry.Topology.Covering.Lift.LiftTower
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.FiniteCover
+public import ComplexGeometry.Manifold.Canonical.Descent.CoverCoordinate
+public import ComplexGeometry.Surface.EllipticBundle.Basic
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Connected finite covers of elliptic bundles over elliptic curves

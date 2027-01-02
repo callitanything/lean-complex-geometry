@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.StrictCoefficient
-public import ComplexGeometry.Divisor.DefiningSection.DefiningPlaneEquation
+import ComplexGeometry.Surface.Blowup.Transform.StrictCoefficient
+import ComplexGeometry.Divisor.DefiningSection.DefiningPlaneEquation
+public import ComplexGeometry.Divisor.Equation.PlaneEquation
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # An exact transformed equation up to the chosen local frames

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.ZeroMovingSquare
+import ComplexGeometry.Surface.Intersection.ZeroMovingSquare
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
 # Removing the common factor from two sections when the square vanishes

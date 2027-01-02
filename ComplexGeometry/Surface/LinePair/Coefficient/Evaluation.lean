@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Equation.Alternative
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
 public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Pullback
+public import ComplexGeometry.Surface.LinePair.Equation.Alternative
 
 /-!
 # Evaluations of alternating forms on a complex basis

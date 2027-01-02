@@ -1,10 +1,17 @@
 module
 
 public import ComplexGeometry.Algebra.Lattice.Shear.ShearGroup
-public import ComplexGeometry.Topology.Lattice.LatticeCoordinates
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
-public import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
-public import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCriterion
+import ComplexGeometry.Topology.Lattice.LatticeCoordinates
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCriterion
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+public import ComplexGeometry.Manifold.Quotient.FreeQuotient
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Algebra.Lattice.Complex.ProductLattice
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Compact holomorphic quotients by shear groups

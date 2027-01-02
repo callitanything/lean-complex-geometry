@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Cover.PointedLift
-public import ComplexGeometry.LineBundle.Morphism.Iso
+import ComplexGeometry.LineBundle.Root.Cover.PointedLift
+public import ComplexGeometry.LineBundle.Root.Component.Basic
+import ComplexGeometry.LineBundle.Root.Component.Degree
 
 /-!
 # Comparing connected root covers of different exponents

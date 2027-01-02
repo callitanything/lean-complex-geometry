@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.ZeroEulerRecognition
-public import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Surface.Classification.Table.ZeroEulerRecognition
+import ComplexGeometry.Surface.MinimalModel.Existence
+public import ComplexGeometry.LineBundle.Chern.RationalChern
+public import ComplexGeometry.Surface.Classification.Table.Membership
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.ClassDimensions
+import ComplexGeometry.Surface.Classification.Table.EulerBetti
+import ComplexGeometry.Surface.EllipticBundle.Euler
+import ComplexGeometry.Surface.Kodaira.Order
+import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Surface.TorusCover.Euler
 
 /-!
 # Separate vanishing criteria in Kodaira dimensions zero and minus infinity

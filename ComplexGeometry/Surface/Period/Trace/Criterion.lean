@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.Curvature
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
+import ComplexGeometry.Surface.Period.Pointwise.Vanishing
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 public import ComplexGeometry.Manifold.DifferentialOperator.Index.Cokernel
+public import ComplexGeometry.Surface.Period.Potential.Curvature
 
 /-!
 # Smoothness and the trace criterion for an exact correction

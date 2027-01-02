@@ -1,11 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.GenusObstruction
-public import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceImageEuler
-public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
-public import ComplexGeometry.Curve.Topology.CurveHomology
-public import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Surface.Fibration.Wronskian.GenusObstruction
+import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceImageEuler
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Curve.Topology.CurveHomology
+import ComplexGeometry.Curve.Topology.CurveBetti
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
 
 /-!
 # Numerical constraints from a curve of genus at least the irregularity

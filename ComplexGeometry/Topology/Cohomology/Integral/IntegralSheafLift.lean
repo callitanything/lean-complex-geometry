@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafPeriods
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralPeriodMultiple
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralPeriodMultiple
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralPeriodInjection
 
 /-!
 # Clearing denominators in constant-sheaf cohomology in degree one

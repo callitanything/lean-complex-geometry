@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
-public import ComplexGeometry.Fibration.Period.Frame.IntegerPeriodRatio
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientLift
-public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
+import ComplexGeometry.Fibration.Period.Frame.IntegerPeriodRatio
+import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientLift
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
 
 /-!
 # A relation between local images of an integral frame has non-real coefficient

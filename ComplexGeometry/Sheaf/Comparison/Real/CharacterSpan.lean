@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Period.Character.IntegralSpanning
+import ComplexGeometry.Topology.Period.Character.IntegralSpanning
 public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
-public import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
+public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
 
 /-!
 # An integral spanning set for the image of real periods

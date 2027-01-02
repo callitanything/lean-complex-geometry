@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # Complex trajectories and straight time segments in a chart

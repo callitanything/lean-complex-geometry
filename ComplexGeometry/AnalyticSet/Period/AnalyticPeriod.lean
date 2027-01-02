@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Period.LinePeriod
-public import ComplexGeometry.Topology.Period.Path.PathFamilyPeriod
+import ComplexGeometry.AnalyticSet.Period.LinePeriod
+import ComplexGeometry.Topology.Period.Path.PathFamilyPeriod
 import Mathlib.Analysis.Analytic.Composition
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import ComplexGeometry.AnalyticSet.Period.DiscPeriodTest
+import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
 
 /-!
 # Vanishing of periods on a convex domain off an analytic zero set

@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometryHRR.MetricLocalCoordinateIso
 public import ComplexGeometryHRR.TangentTotal
+public import AtiyahSinger.Topology.ModelBundleTopology
+public import ComplexGeometry.Analysis.Dolbeault.FixedDisplay
 
 @[expose] public section
 

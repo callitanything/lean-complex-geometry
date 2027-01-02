@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Affine.PlaneAffine
-public import ComplexGeometry.Algebra.Lattice.Complex.AreaPairing
+import ComplexGeometry.Algebra.Lattice.Complex.AreaPairing
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+import ComplexGeometry.Analysis.Lattice.Affine.Basic
 
 /-!
 # Entire functions with affine increments along a lattice

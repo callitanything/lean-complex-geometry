@@ -4,6 +4,7 @@ public import ComplexGeometryHRR.DolbeaultDifferential
 public import ComplexGeometryHRR.ScalarSymbol
 public import AtiyahSinger.Analysis.GlobalDifferentialOperator
 public import AtiyahSinger.Geometry.SmoothSectionEvaluation
+public import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
 
 @[expose] public section
 

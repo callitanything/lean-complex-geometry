@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.SingularSupport
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Resolution.SingularSupport
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Divisor.Multiplicity.SmoothSupportAt
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The nonsmooth locus of an analytic hypersurface on a surface is closed and discrete

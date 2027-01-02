@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Thom.ThomPropagation
+import ComplexGeometry.Topology.Thom.ThomPropagation
+public import TauCeti.Topology.VectorBundle.EulerClass
 
 /-!
 # A single fiber detects cohomology of a Thom pair in the rank degree

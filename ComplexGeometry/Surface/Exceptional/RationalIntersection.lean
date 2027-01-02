@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
-public import ComplexGeometry.Surface.MinimalModel.MinimalSurface
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Surface.MinimalModel.MinimalSurface
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # Self-intersection and exceptional curves of the first kind

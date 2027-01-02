@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Descent.CyclicQuotient
-public import ComplexGeometry.Algebra.GroupAction.PairIteration
+import ComplexGeometry.Algebra.GroupAction.PairIteration
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.Manifold.Canonical.Descent.QuotientOrder
+import ComplexGeometry.Manifold.Quotient.FreeQuotient
 
 /-!
 # Holomorphic quotients by two commuting generators

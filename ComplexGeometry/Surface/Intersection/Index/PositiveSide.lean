@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Index.EffectiveGrowth
-public import ComplexGeometry.Surface.Intersection.SectionTest
-public import ComplexGeometry.Surface.Intersection.Index.PositiveOrthogonal
+import ComplexGeometry.Surface.Intersection.Index.EffectiveGrowth
+import ComplexGeometry.Surface.Intersection.SectionTest
+import ComplexGeometry.Surface.Intersection.Index.PositiveOrthogonal
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The effective side of a line of positive square

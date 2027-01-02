@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
-public import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
 
 /-!
 # Relatively prime germs have no common divisor component

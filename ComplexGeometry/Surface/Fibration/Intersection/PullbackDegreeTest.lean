@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.PositiveTest
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+import ComplexGeometry.Surface.Intersection.PositiveTest
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+import ComplexGeometry.LineBundle.Projection.ProjectionDimension
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
 
 /-!
 # The curve test for a line from the base and the sign of its degree

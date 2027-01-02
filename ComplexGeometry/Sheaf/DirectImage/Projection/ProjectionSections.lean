@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
+import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
 
 /-!
 # Local presentation of sections of the first higher direct image

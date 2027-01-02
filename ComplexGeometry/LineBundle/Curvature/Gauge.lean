@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Curvature.Logarithm
-public import ComplexGeometry.Surface.Period.Pointwise.Positive
-public import ComplexGeometry.LineBundle.Basic
-public import ComplexGeometry.Manifold.Function.HolomorphicLog
+import ComplexGeometry.LineBundle.Curvature.Logarithm
+public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import ComplexGeometry.Surface.Period.Potential.Splitting
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 
 /-!
 # A change of gauge for local weights

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Square
+import ComplexGeometry.Surface.MinimalModel.Square
 public import ComplexGeometry.Surface.Classification.Table.Membership
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # Nonpositive square with odd first Betti number

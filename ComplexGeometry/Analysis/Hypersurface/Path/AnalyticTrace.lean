@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
+import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Connected
@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import TauCeti.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Composition
+public import ComplexGeometry.Topology.Connectedness.ConnectedTrace
+import ComplexGeometry.Topology.Connectedness.TraceConnected
 
 /-!
 # Path connectivity off analytic zero sets

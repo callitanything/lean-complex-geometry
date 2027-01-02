@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Section.Operations
 public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # The weight twelve polynomial in the fourth and sixth lattice sums

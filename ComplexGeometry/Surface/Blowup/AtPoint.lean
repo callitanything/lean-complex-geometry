@@ -2,6 +2,12 @@ module
 
 public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
 public import ComplexGeometry.Surface.Blowup.CoordinateComparison
+public import ComplexGeometry.Surface.Exceptional.RationalIntersection
+import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import ComplexGeometry.Curve.Sphere.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Blow-up of a complex surface at a point

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Sum.PeriodNormComparison
+import ComplexGeometry.Analysis.Lattice.Sum.PeriodNormComparison
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Calculus.FDeriv.Pow
+public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
+import ComplexGeometry.Algebra.Lattice.Complex.CenteredPeriodSquare
+import ComplexGeometry.Analysis.Lattice.Sum.SquareLatticeSum
 
 /-!
 # Holomorphic dependence of the lattice sum in a local basis

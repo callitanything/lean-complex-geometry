@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Torus.EllipticCurve.Nontrivial
-public import ComplexGeometry.Torus.Hom
-public import ComplexGeometry.Torus.EllipticCurve.Isogeny
+import ComplexGeometry.Torus.EllipticCurve.Nontrivial
+import ComplexGeometry.Torus.Hom
+import ComplexGeometry.Torus.EllipticCurve.Isogeny
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
 
 /-!
 # Multiplication by a positive integer on an elliptic curve

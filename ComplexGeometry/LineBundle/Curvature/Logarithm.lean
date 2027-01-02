@@ -1,9 +1,16 @@
 module
 
+public import ComplexGeometry.Manifold.Function.HolomorphicLog
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
+public import ComplexGeometry.LineBundle.Basic
 public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Potential
 public import ComplexGeometry.Surface.Period.Pointwise.Positive
-public import ComplexGeometry.LineBundle.Basic
-public import ComplexGeometry.Manifold.Function.HolomorphicLog
 
 /-!
 # A smooth branch of the logarithm of a holomorphic unit

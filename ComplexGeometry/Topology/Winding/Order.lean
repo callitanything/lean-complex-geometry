@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Function.HolomorphicLog
-public import ComplexGeometry.Topology.Winding.Exponential
+import ComplexGeometry.Manifold.Function.HolomorphicLog
 public import Mathlib.Analysis.Analytic.Order
+public import ComplexGeometry.Topology.Winding.Basic
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Topology.Winding.Exponential
 
 /-!
 # Winding around an isolated zero

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.DegreeGrowth
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Fibration.Evaluation.Rounding.DegreeGrowth
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The exact eventual dimension and the increment after clearing denominators

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.Comparison
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.FiniteSpan
+public import ComplexGeometry.Surface.Period.Trace.Criterion
+public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A finite family of vector fields computing the trace

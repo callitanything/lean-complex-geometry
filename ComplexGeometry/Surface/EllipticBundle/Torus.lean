@@ -2,6 +2,15 @@ module
 
 public import ComplexGeometry.Surface.EllipticBundle.Period.CommutativePeriods
 public import ComplexGeometry.Torus.ProductTorus
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Topology.Lattice.LatticeCoordinates
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Torus.FirstBetti
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.RingTheory.Finiteness.Prod
 public import ComplexGeometry.Surface.Classification.CoverClasses
 
 /-!

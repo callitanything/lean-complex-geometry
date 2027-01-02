@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Divisor.Residual.DivisorVanishing
+public import ComplexGeometry.Divisor.LineBundle.DivisorFrames
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # Local coefficients after division by a subdivisor

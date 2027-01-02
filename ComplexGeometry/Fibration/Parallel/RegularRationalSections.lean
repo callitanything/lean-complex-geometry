@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalSections
 public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Rational higher direct images over regular values of a proper holomorphic map

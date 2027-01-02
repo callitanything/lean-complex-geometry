@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
-public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
 public import Oka.ModuleStalk
+public import ComplexGeometry.Sheaf.Module.Scalar.Basic
 
 /-!
 # Complex stalks of holomorphic modules

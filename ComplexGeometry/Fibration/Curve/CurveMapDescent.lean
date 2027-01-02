@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Chart.CurveHolomorphic
-public import ComplexGeometry.Curve.Removable.RemovableCurveMap
+import ComplexGeometry.Curve.Chart.CurveHolomorphic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Manifold.Derivative.LocalInverse
 
 /-!
 # Descent of maps to a complex curve along an open holomorphic surjection

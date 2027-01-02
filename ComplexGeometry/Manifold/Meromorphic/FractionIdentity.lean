@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Meromorphic.Basic
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # Equality of local quotient presentations by cross multiplication

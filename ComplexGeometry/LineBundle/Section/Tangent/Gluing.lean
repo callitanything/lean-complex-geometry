@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.GluingVelocity
 public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+import ComplexGeometry.Manifold.VectorField.GluingVelocity
 
 /-!
 # Change of frames for a line bundle mapping into the tangent bundle

@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
-public import ComplexGeometry.Manifold.Canonical.Section.PowerDivision
+import ComplexGeometry.Manifold.Canonical.Section.PowerDivision
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Manifold.Canonical.Section.Ratio
+import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-!
 # The period of the plurigenera in Kodaira dimension zero

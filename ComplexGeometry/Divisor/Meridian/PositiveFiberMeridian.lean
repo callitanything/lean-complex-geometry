@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Parameter.FiberMeridianWinding
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.IntegralMeridianKernel
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicPeriod
+import ComplexGeometry.Fibration.Parameter.FiberMeridianWinding
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.IntegralMeridianKernel
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicPeriod
+public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Topology.Winding.Period
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
 
 /-!
 # A unique positive integral meridian and its projected winding

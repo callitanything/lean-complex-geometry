@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionReduction
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalAlternative
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CoverObstruction
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionReduction
 
 /-!
 # The adjoint bundle in the two numerical cases of small irregularity

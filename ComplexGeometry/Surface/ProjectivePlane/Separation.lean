@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import ComplexGeometry.Surface.ProjectivePlane.Coordinates
+public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Data.EReal.Inv
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Separation in the quotient topology of the projective plane

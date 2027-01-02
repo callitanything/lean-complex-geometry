@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import ComplexGeometry.Manifold.Derivative.MapJacobian
 
 /-!
 # Volume coefficients computed in local coordinates on a covering

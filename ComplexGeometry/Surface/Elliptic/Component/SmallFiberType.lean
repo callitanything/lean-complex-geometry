@@ -3,6 +3,12 @@ module
 public import ComplexGeometry.Surface.Elliptic.Component.SmallSingular
 public import ComplexGeometry.Surface.Elliptic.Component.SmallWeights
 public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFiberType
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Component.NormalForm
+import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
 
 /-! # Types of elliptic fibers with at most three components -/
 

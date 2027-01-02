@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberNormalOrder
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
+import ComplexGeometry.Surface.Fibration.Divisor.FiberNormalOrder
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedDivisorSections
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-!
 # Sections of powers of the normal bundle of the primitive divisor

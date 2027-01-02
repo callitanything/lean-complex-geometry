@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Arc.ArcCoordinates
-public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianBoxChart
+import ComplexGeometry.AnalyticSet.Arc.ArcCoordinates
+import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianBoxChart
 public import ComplexGeometry.AnalyticSet.Meridian.Local.LocalMeridian
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Constructing a local meridian with transverse order one

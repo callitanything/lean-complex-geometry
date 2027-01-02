@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
+import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
 public import Mathlib.Geometry.Manifold.ChartedSpace
+public import ComplexGeometry.Topology.Connectedness.ConnectedTrace
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Complex.Basic
+import ComplexGeometry.Topology.Connectedness.TraceConnected
+import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
 
 /-!
 # Open sets locally given by the nonvanishing of analytic functions

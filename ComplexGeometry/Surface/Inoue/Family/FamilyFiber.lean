@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Family.Quotient
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The parameter fibers as embedded Inoue surfaces

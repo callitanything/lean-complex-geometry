@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodArea
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodArea
+public import ANNS.ChapterII.TransitionEdges
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
+import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
+import ComplexGeometry.Sheaf.Comparison.Real.NonrealClass
 
 /-!
 # A representative exhibiting the alternating period relation

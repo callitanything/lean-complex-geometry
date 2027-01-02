@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedCoefficientValue
 public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
 
 /-!
 # Local sections induced by constant coefficients

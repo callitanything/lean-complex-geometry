@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Topology.Orientation.Curve.CurveFundamentalClass
-public import ComplexGeometry.Topology.Orientation.Curve.RadialBoundary
+import ComplexGeometry.Topology.Orientation.Curve.RadialBoundary
 public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
+public import ComplexGeometry.Topology.Orientation.Curve.ChartBoundary
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The local circle of the complex fundamental class

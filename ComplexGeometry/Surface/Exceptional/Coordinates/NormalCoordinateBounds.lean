@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalCoordinateChange
-public import ComplexGeometry.Analysis.Gluing.Majorant.CompactExpansion
+import ComplexGeometry.Surface.Exceptional.Coordinates.NormalCoordinateChange
+import ComplexGeometry.Analysis.Gluing.Majorant.CompactExpansion
+public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalCoordinates
 
 /-!
 # Uniform Taylor bounds for changes of ambient coordinates

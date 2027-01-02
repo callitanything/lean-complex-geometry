@@ -5,6 +5,7 @@ public import ComplexGeometryHRR.ChernWeil.IdempotentClass
 public import ComplexGeometryHRR.ChernWeil.ProjectiveDegreeTwo
 public import AtiyahSinger.Analysis.SmoothIdempotentCorrection
 public import TauCeti.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 /-!
 # The Chern–Weil class of a line is a multiple of the first Chern class

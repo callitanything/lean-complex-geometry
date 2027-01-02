@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.ChernWeil.LinesSum
 public import AtiyahSinger.Topology.ChernClass
+import AtiyahSinger.Geometry.SmoothBundlePullback
 
 /-!
 # Flags of an embedded bundle

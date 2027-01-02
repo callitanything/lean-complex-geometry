@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Disc.FiniteRegularTube
-public import ComplexGeometry.Fibration.Tube.Disc.FiniteFromTube
-public import ComplexGeometry.Fibration.Plane.PunctureFinite
-public import ComplexGeometry.Fibration.Plane.OnePuncture
+import ComplexGeometry.Fibration.Tube.Disc.FiniteRegularTube
+import ComplexGeometry.Fibration.Tube.Disc.FiniteFromTube
+import ComplexGeometry.Fibration.Plane.PunctureFinite
+import ComplexGeometry.Fibration.Plane.OnePuncture
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Finite generation in the presence of a single exceptional value

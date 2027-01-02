@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
-public import ComplexGeometry.Topology.FiberBundle.Transport.LiftComparison
+import ComplexGeometry.Topology.FiberBundle.Transport.LiftComparison
 public import Mathlib.Topology.Homotopy.Lifting
 
 /-!

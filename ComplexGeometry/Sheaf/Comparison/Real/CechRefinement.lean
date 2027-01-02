@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+import ANNS.ChapterII.CechRefinementDescent
 
 /-!
 # Holomorphic Čech classes and their values on refinements

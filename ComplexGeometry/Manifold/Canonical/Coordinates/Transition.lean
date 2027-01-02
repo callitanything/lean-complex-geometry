@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.Pullback
+import ComplexGeometry.Manifold.Canonical.Section.Pullback
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Holomorphic transition functions of the canonical powers

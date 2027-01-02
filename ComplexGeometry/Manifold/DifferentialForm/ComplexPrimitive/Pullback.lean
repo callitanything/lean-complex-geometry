@@ -1,13 +1,16 @@
 module
 
 public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Chart
-public import ComplexGeometry.Surface.Period.Potential.RealDC
-public import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Geometry.Manifold.DeRham.Basic
-public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+public import ComplexGeometry.Surface.Period.Pointwise.Trace
+public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Compatibility of the defect with a holomorphic parametrization

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
 public import Oka.SteinCriterion
+public import ComplexGeometry.Manifold.Canonical.Coordinates.ChartFrame
+public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
+public import Oka.SteinChartRestriction
+import ComplexGeometry.Manifold.Chart.CoordinateSections
 
 /-!
 # A chart onto the whole model space is Stein

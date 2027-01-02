@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Map.Connected.ProperTrace
+public import Mathlib.Topology.Connected.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # A closed image open over a dense connected subset

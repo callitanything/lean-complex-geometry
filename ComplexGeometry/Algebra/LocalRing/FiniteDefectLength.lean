@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.SubquotientLength
+import ComplexGeometry.Algebra.LocalRing.SubquotientLength
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Invariance of a local length under an extension of finite codimension

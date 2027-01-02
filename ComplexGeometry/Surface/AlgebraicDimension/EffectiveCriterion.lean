@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
-public import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
 
 /-!
 # A positive effective divisor detects maximal algebraic dimension on a surface

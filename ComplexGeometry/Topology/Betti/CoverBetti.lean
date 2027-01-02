@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometry.Topology.Betti.Basic
 public import ComplexGeometry.Algebra.Character.InvariantCharacters
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # The first Betti number computed on a finite cover

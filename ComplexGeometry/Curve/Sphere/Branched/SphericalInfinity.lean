@@ -1,6 +1,10 @@
 module
-public import ComplexGeometry.Curve.Sphere.Branched.SphericalLocalModel
 import Mathlib.Tactic.FieldSimp
+public import ComplexGeometry.Curve.Sphere.Branched.SphereFraction
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Curve.Sphere.LocalMultiplicity
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-! # Reversed quotients at the point at infinity -/
 

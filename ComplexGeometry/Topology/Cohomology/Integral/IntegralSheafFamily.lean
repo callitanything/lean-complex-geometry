@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.CommonMultiple
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafLift
+import ComplexGeometry.Algebra.AbelianGroup.CommonMultiple
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafLift
+public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafPeriods
 
 /-!
 # A common denominator for a finite family of rational cohomology classes

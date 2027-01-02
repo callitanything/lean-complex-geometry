@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Dolbeault.SymbolParity
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+public import ANNS.ChapterIII.MixedWedgeSymbol
+import ComplexGeometry.Analysis.Dolbeault.SymbolExact
 
 /-! # The antiholomorphic exterior algebra -/
 

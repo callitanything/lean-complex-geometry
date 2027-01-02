@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Period.FiniteImage
-public import ComplexGeometry.Topology.FiberBundle.Transport.TrivialReturn
+import ComplexGeometry.Surface.Fibration.Period.FiniteImage
+import ComplexGeometry.Topology.FiberBundle.Transport.TrivialReturn
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # A common multiple of all periods for a family of compact curves

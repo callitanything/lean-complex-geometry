@@ -1,13 +1,14 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterRank
+import ComplexGeometry.Algebra.Character.CharacterRank
 public import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRham
-public import ComplexGeometry.Manifold.OneForm.Integral.Path
+import ComplexGeometry.Manifold.OneForm.Integral.Path
 public import ComplexGeometry.Manifold.OneForm.Integral.SmoothEdge
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothRepresentative
+import ComplexGeometry.Manifold.OneForm.Integral.SmoothRepresentative
 public import ComplexGeometry.Topology.Cohomology.Real.IntegralValues
-public import ComplexGeometry.Topology.Homology.Singular.EdgeCycle
+import ComplexGeometry.Topology.Homology.Singular.EdgeCycle
 public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv
+import ComplexGeometry.Topology.Betti.BettiCharacter
 
 /-!
 # De Rham classes as functionals on integral homology

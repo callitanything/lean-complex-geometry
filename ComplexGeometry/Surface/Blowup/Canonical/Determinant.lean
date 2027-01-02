@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.PointIncidence
-public import ComplexGeometry.Manifold.Canonical.Coordinates.OpenPower
+import ComplexGeometry.Manifold.Canonical.Coordinates.OpenPower
 public import Mathlib.LinearAlgebra.Basis.Fin
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
 
 /-!
 # The simple Jacobian factor in each blow-up chart

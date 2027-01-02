@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Branch.DefectOneParameters
-public import ComplexGeometry.Manifold.Immersion.SurjectiveGerms
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+import ComplexGeometry.Manifold.Immersion.SurjectiveGerms
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-! # Ramification at a one-branch defect-one point -/
 

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Restriction
-public import ComplexGeometry.Fibration.Curve.PulledParameter
+import ComplexGeometry.Fibration.Curve.PulledParameter
 public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
 
 /-!

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
 # Finiteness of the multiple fibers and their weighted sum

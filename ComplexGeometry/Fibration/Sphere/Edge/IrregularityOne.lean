@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rank.RankBound
-public import ComplexGeometry.Fibration.Sphere.Edge.EdgeFrame
-public import ComplexGeometry.Fibration.Sphere.Edge.PicardParameter
+import ComplexGeometry.Fibration.Sphere.Rank.RankBound
+import ComplexGeometry.Fibration.Sphere.Edge.EdgeFrame
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Chern
+public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
+public import ComplexGeometry.Sheaf.InverseImage.Germ.SubsetRestriction
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Fibration.Sphere.Edge.FrameConsequences
 
 /-!
 # One regular fiber of irregularity at most one

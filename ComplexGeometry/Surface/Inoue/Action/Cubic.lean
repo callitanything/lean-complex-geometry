@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.TypeM.Basis
-public import ComplexGeometry.Surface.Inoue.Group.CubicPeriods
-public import ComplexGeometry.Surface.Inoue.Group.CubicBasis
+import ComplexGeometry.Surface.Inoue.Group.CubicPeriods
+import ComplexGeometry.Surface.Inoue.Group.CubicBasis
 
 /-!
 # An example from the substitution with polynomial X³ − X − 1

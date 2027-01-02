@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.BoundedDegree
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalMovingGrowth
-public import ComplexGeometry.Surface.Classification.PositiveDimension
+import ComplexGeometry.Surface.Intersection.BoundedDegree
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalMovingGrowth
+import ComplexGeometry.Surface.Classification.PositiveDimension
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Positive intersection with systems of unbounded dimension

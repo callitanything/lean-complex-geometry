@@ -5,6 +5,8 @@ public import ComplexGeometryHRR.ChartOrientationSign
 public import ComplexGeometryHRR.CompactIntegration
 public import ComplexGeometryHRR.ScaleIntegration
 public import ComplexGeometryHRR.EvenReindex
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import AtiyahSinger.Topology.CompactManifoldPairing
 
 @[expose] public section
 

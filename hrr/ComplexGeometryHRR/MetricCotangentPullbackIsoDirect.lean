@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricCotangentControl
+public import AtiyahSinger.Geometry.CotangentSupport
 
 @[expose] public section
 

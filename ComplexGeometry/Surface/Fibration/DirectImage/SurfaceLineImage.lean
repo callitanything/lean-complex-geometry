@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineVanishing
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineKernel
 
 /-!
 # Specialization in positive degree for a line bundle on a surface

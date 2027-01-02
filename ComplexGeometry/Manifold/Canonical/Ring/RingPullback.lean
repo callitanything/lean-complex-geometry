@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
-public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
-public import ComplexGeometry.Fibration.RegularValue.CriticalValues
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Fibration.RegularValue.CriticalValues
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
+import ComplexGeometry.Manifold.Canonical.Section.PowerHartogs
 
 /-!
 # The canonical ring is contravariant in equal dimension

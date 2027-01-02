@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.ScalarSection
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
 
 /-!
 # Canceling a scalar coefficient

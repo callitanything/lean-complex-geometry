@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Period.IntegralSection
-public import ComplexGeometry.Sheaf.Constant.Restriction.IntegralRelation
+import ComplexGeometry.Fibration.Sphere.Period.IntegralSection
+import ComplexGeometry.Sheaf.Constant.Restriction.IntegralRelation
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
 
 /-! # Nonvanishing of real periods on fibers over the sphere -/
 

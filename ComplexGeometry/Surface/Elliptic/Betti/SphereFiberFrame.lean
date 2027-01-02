@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroEulerCases
-public import ComplexGeometry.Surface.Elliptic.Betti.RegularBetti
-public import ComplexGeometry.Fibration.Sphere.Edge.EdgeFrame
+import ComplexGeometry.Fibration.Sphere.Edge.EdgeFrame
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Fibration.Sphere.Period.IntegralComparison
+import ComplexGeometry.Fibration.Sphere.Period.IntegralSection
+import ComplexGeometry.LineBundle.Log.Period.IntegralTubes
+import ComplexGeometry.Surface.Elliptic.Classification.FiberChernTorsion
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroVanishing
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
 
 /-!
 # An integral frame in the holomorphic first image over a rational base

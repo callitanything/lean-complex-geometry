@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.TranslationClass
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.HolomorphicTranslationMap
+import ComplexGeometry.Sheaf.Period.EllipticCurve.TranslationClass
+import ComplexGeometry.Sheaf.Period.EllipticCurve.HolomorphicTranslationMap
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # Realizing locally constant classes by pullback from a translation quotient

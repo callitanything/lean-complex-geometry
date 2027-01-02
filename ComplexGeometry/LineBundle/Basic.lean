@@ -1,5 +1,8 @@
 module
 
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.Algebra.Structures
 public import ComplexGeometry.Manifold.Function.Basic
 
 /-!

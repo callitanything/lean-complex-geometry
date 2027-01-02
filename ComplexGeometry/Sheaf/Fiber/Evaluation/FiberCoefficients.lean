@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberValueDivision
-public import ComplexGeometry.Sheaf.Module.Local.MinimalCoefficients
+import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberValueDivision
+import ComplexGeometry.Sheaf.Module.Local.MinimalCoefficients
+public import ComplexGeometry.Fibration.Parameter.FiberParameter
+public import ComplexGeometry.Sheaf.Fiber.Evaluation.LocalFiberValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # Fiber values detect the coefficients of a local frame

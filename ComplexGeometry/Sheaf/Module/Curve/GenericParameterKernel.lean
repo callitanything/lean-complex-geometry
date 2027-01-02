@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Curve.Germ.EvaluatedRank
-public import ComplexGeometry.Sheaf.Module.Curve.StalkIndex
+import ComplexGeometry.Curve.Germ.EvaluatedRank
 public import Mathlib.Topology.DiscreteSubset
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Module.Coordinates.GermCombination
+public import ComplexGeometry.Sheaf.Module.Curve.StalkParameter
+public import Mathlib.LinearAlgebra.Matrix.Rank
+import ComplexGeometry.Curve.Germ.Principal
+import ComplexGeometry.Manifold.Germ.GermCoordinates
+import ComplexGeometry.Sheaf.Module.Coordinates.GermRelations
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleStalkBasis
 
 /-!
 # Vanishing of the parameter kernel away from a closed discrete set

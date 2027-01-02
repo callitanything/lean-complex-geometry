@@ -1,10 +1,12 @@
 module
 
 public import ComplexGeometry.Analysis.FrechetHodge.Dolbeault
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Euler
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Euler
 import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 import ANNS.ChapterIII.SerreMetricExistence
 import ANNS.ChapterIII.SmoothMetricExists
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 
 /-!
 # The Dolbeault operator index and module Euler characteristic

@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # A pair of scalar equations as local coordinates

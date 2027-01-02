@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.SumCancellation
+import ComplexGeometry.Divisor.Equation.SumCancellation
 public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Testing linear combinations on a full fiber

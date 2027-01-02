@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.SmoothTrivialPullback
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Fibration.DirectImage.SmoothTrivialPullback
+import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
 
 /-!
 # Detecting line bundles on a section and the fibers of a proper submersion

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSupport
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSupport
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
+import SeveralComplexVariables.AnalyticGerm.Factorization
 
 /-!
 # Uniqueness of reduced local equations

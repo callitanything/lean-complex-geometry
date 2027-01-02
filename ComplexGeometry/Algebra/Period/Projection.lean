@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.Period.Transverse
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Normed.Operator.Prod
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Topology.Algebra.Module.ModuleTopology
 
 /-!
 # Holomorphic dependence of solutions with fixed projection

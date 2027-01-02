@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
-public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
 /-!
 # Velocity in a fixed chart and comparison on dense sets

@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.EulerExclusion
-public import ComplexGeometry.Surface.Blowup.Pencil.BasePointSquare
-public import ComplexGeometry.Surface.Blowup.Pencil.Elliptic
+import ComplexGeometry.Surface.Blowup.Pencil.EulerExclusion
+import ComplexGeometry.Surface.Blowup.Pencil.BasePointSquare
+import ComplexGeometry.Surface.Blowup.Pencil.Elliptic
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
 # The rank-one anticanonical pencil forces a failure of duality

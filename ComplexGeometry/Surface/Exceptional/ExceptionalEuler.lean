@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Adjunction.SmoothCurveEuler
-public import ComplexGeometry.Surface.Adjunction.MultipleDivisorGenus
+import ComplexGeometry.Surface.Adjunction.SmoothCurveEuler
+import ComplexGeometry.Surface.Adjunction.MultipleDivisorGenus
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Adjunction.DivisorRiemannRoch
+import ComplexGeometry.Surface.Blowup.Numerical.Intersection
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
 
 /-!
 # Arithmetic genus and Euler characteristics on thickenings of the exceptional line

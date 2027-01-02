@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Determinant.DeterminantClasses
-public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+import ComplexGeometry.LineBundle.Determinant.DeterminantGerm
 
 /-!
 # Evaluating exterior products of direct image sections on a fiber

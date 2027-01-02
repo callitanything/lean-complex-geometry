@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Contraction.Descent.Lift
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Contraction.Manifold
+import ComplexGeometry.Surface.Contraction.Outside
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # An explicit inverse to the lifted contraction

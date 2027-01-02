@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Divisor.Factorization.OpenPresentation
+public import ComplexGeometry.Divisor.Weight.WeightedOrder
 
 /-!
 # Restriction of transversal discs centered in an open subset

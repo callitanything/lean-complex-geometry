@@ -1,9 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Stalk.LineStalkPower
-public import ComplexGeometry.Divisor.LineBundle.DivisorTrivialization
-public import ComplexGeometry.Sheaf.Stalk.StalkSectionGlue
 public import Mathlib.Algebra.Ring.GeomSum
+public import ComplexGeometry.Divisor.Structure.DivisorStalk
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
 
 /-!
 # Taking powers modulo a divisor equation in the preferred local frame

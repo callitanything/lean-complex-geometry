@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Curvature.Metric
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
-public import ComplexGeometry.LineBundle.Pullback.Basic
 public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import ComplexGeometry.LineBundle.Curvature.Closedness
+import ComplexGeometry.LineBundle.Curvature.Harmonic
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Vanishing curvature on a curve

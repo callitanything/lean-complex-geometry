@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.DirectImage.Map
 public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.LineBundle.Sheaf.HomSheaf
 
 /-!
 # The pullback and direct image correspondence for lines

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.Descent
+import ComplexGeometry.Manifold.Modification.Descent
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
 
 /-!
 # Uniqueness of a modification target from the fibers of the projection

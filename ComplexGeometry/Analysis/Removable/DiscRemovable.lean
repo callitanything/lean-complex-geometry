@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Analysis.Preparation.DiscCauchy
 public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
-public import ComplexGeometry.Analysis.Removable.RemovableQuotient
+import ComplexGeometry.Analysis.Removable.RemovableQuotient
 public import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-!

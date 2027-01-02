@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.ExceptionalFibers
+import ComplexGeometry.Fibration.VerticalDivisor.ExceptionalFibers
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Direct images and plurigenera from the canonical order of a general fiber

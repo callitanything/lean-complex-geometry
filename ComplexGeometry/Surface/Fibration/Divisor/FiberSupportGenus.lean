@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Connected.NontrivialDivisorLine
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberGenusDivisibility
-public import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
-public import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+import ComplexGeometry.Surface.Divisor.Connected.NontrivialDivisorLine
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedReducedDivisor
+import ComplexGeometry.Surface.Fibration.Divisor.FiberNormalOrder
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
 
 /-!
 # Positive arithmetic genus on the reduced support of a multiple fiber

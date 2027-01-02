@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.TypeM.Data
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
+import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Real eigencharacters of the translation subgroup

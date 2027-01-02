@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.RegularComponentPoints
+import ComplexGeometry.Surface.Divisor.Component.RegularComponentPoints
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.AnalyticSet.Smooth.SmoothDisjointUnion
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A smooth point in a prescribed open of a component away from finitely many points

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Hypersurface.FiniteUnion
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceDescent
+import ComplexGeometry.AnalyticSet.Hypersurface.FiniteUnion
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceDescent
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfacePullback
 
 /-!
 # Images of analytic hypersurfaces under a two-sheeted projection

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Surface.Divisor.Component.WeightedDegree
 
 /-!
 # Divisorial excess of a primitive equation

@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Presentation
-public import ComplexGeometry.Topology.GroupAction.Proper.FiberDisplacement
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Topology.GroupAction.Proper.FiberDisplacement
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+public import ComplexGeometry.Manifold.Quotient.FreeQuotient
+public import Mathlib.RingTheory.Finiteness.Prod
+import ComplexGeometry.Surface.EllipticBundle.Torus
 
 /-!
 # Compact quotients by the affine period group

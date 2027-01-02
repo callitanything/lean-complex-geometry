@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.RepeatedFactor
+import ComplexGeometry.Surface.Fibration.VerticalField.RepeatedFactor
 public import ComplexGeometry.Surface.Fibration.VerticalField.DividedSurfaceVector
+public import ComplexGeometry.Surface.Fibration.VerticalField.ReducedDifferential
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
+import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
 
 /-!
 # Local cancellation in a vertical vector on a surface

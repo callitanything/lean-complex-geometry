@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.AnalyticSet.AnalyticComponents
-public import ComplexGeometry.Manifold.Modification.ProperDominant
+import ComplexGeometry.Manifold.Modification.ProperDominant
 
 /-!
 # Recognizing an explicit family of analytic components

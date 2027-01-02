@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CechDegreeOne
+import ComplexGeometry.Topology.Cohomology.Cech.CechDegreeOne
 public import ANNS.ChapterII.SingularEdgeNatural
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
 
 /-!
 # Pulling ordered cocycles back to a refined cover

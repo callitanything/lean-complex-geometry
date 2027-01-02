@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Determinant.DeterminantLine
+import ComplexGeometry.Sheaf.Module.Tuple.TupleDeterminant
 
 /-!
 # Comparison of the determinants in different systems of frames

@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.IsotropicTest
-public import ComplexGeometry.Surface.Intersection.OrthogonalTest
+import ComplexGeometry.Surface.Intersection.OrthogonalTest
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
+import ComplexGeometry.Surface.Elliptic.Classification.CanonicalTest
+import ComplexGeometry.Surface.Intersection.EllipticPencil
+import ComplexGeometry.Surface.Intersection.IsotropicPencil
+import ComplexGeometry.Surface.Intersection.ZeroMovingSquare
 
 /-!
 # A moving system orthogonal to the canonical line in the residual case

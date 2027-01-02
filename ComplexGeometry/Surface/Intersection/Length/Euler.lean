@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
-public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Sheaf.Support.FiniteSupport
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionStalk
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.Euler.EulerExact
 
 /-!
 # Local lengths and the Euler characteristics of restricted lines

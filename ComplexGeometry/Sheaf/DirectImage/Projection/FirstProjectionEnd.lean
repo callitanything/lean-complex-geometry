@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotientCongr
-public import ComplexGeometry.Sheaf.DirectImage.Projection.FirstProjectionNatural
+import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotientCongr
+import ComplexGeometry.Sheaf.DirectImage.Projection.FirstProjectionNatural
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstPresentation
 
 /-!
 # An endomorphism of a short exact row acts naturally on the derived quotient

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.LineBundle.Sheaf.Module
+import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
 
 /-!
 # The canonical line on an open subset in the inherited atlas

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
+import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
 public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Testing numerical triviality against a positive effective class

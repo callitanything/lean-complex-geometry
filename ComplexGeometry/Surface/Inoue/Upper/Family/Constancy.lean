@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Horizontal
-public import ComplexGeometry.Manifold.Function.RealHolomorphic
+import ComplexGeometry.Surface.Inoue.Upper.Horizontal
+import ComplexGeometry.Manifold.Function.RealHolomorphic
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Expansion
 
 /-!
 # The first-coordinate affine map is constant in connected families

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.ConductorTest
-public import ComplexGeometry.Curve.Germ.ParameterKernel
+import ComplexGeometry.Algebra.LocalRing.ConductorTest
+import ComplexGeometry.Curve.Germ.ParameterKernel
+public import ComplexGeometry.Curve.Germ.CurveGermParameter
 
 /-!
 # A bound for the conductor on every branch

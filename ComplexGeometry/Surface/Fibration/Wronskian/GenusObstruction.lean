@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.RegularFiberObstruction
-public import ComplexGeometry.Curve.Map.Genus
-public import ComplexGeometry.Fibration.Stein.Factorization
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Surface.Fibration.Wronskian.RegularFiberObstruction
+import ComplexGeometry.Curve.Map.Genus
+import ComplexGeometry.Fibration.Stein.Factorization
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
 
 /-!
 # Bounding the genus of every curve image

@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.Curve.Residue.Trace.MittagLeffler
 public import ComplexGeometry.Curve.SerreDuality.PrincipalParts
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Representative
+public import ComplexGeometry.Sheaf.Duality.Trace
+import ComplexGeometry.Curve.Residue.Trace.Connecting
 
 /-!
 # The trace by integration and the residue trace

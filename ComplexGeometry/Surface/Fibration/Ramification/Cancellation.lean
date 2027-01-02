@@ -3,6 +3,10 @@ module
 public import ComplexGeometry.Surface.Fibration.Ramification.Fiber
 public import ComplexGeometry.Surface.Elliptic.Vertical.ExcessCancellation
 public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberEquation
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
 
 /-!
 # Canceling all repeated factors of the fiber differential

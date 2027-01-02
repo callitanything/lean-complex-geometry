@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.AlongComposite
+import ComplexGeometry.Sheaf.InverseImage.Along.AlongComposite
+public import ANNS.ChapterII.CechBaseFunctor
+public import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingAlong
 
 /-!
 # Classes obtained by restricting a connecting map along a continuous map

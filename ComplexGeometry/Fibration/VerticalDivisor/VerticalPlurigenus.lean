@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalTwistSections
+import ComplexGeometry.Fibration.VerticalDivisor.VerticalTwistSections
 public import ComplexGeometry.Fibration.Evaluation.Floor.FloorDivisor
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Picard.Order
 public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Curve.Divisor.DivisorLine
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
 
 /-!
 # Plurigenera from a base line and a vertical section

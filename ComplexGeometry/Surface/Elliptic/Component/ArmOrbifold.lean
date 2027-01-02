@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Algebra.IntersectionMatrix.ArmLengths
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldZero
+public import ComplexGeometry.Algebra.IntersectionMatrix.ArmCover
+public import Mathlib.Algebra.GCDMonoid.Finset
 
 /-! # The three possible lengths of a balanced three-arm graph -/
 

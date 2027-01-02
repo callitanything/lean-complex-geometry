@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Vanishing.AcyclicDirectImage
+import ComplexGeometry.Sheaf.DirectImage.Vanishing.AcyclicDirectImage
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.Basic
 
 /-!
 # Vanishing of cohomology when all direct images vanish

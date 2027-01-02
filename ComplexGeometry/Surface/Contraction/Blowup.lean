@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Contraction.Inverse
-public import ComplexGeometry.Surface.Contraction.Canonical
+import ComplexGeometry.Surface.Contraction.Outside
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Blowing up the contracted point recovers the given surface

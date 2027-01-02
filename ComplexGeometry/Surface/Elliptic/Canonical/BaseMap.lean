@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.Evaluation
 public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import ComplexGeometry.Surface.Elliptic.Canonical.Evaluation
 
 /-!
 # A nonzero map from a base line to the canonical line before minimization

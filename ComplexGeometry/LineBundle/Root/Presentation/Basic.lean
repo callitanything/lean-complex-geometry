@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Fibration.BaseChange.Parameter.RootSectionRatio
-public import ComplexGeometry.LineBundle.Root.RootCover
 public import ComplexGeometry.Divisor.Reduced.ReducedSection
 
 /-!

@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Curve.Branch.BranchDirections
-public import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+import ComplexGeometry.Curve.Branch.BranchDirections
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Branch.BranchCoordinate
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Independent local parameters on two branches

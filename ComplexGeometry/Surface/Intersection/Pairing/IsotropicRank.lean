@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.DisjointCurves
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Intersection.Pairing.SurfacePairing
 
 /-!
 # A lower bound on the second Betti number from an isotropic line

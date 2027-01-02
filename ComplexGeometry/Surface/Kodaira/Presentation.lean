@@ -1,9 +1,16 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Group.Data
-public import ComplexGeometry.Surface.EllipticBundle.Torus
-public import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCriterion
-public import ComplexGeometry.Analysis.Jacobian.ConjugateJacobian
+import ComplexGeometry.Surface.EllipticBundle.Torus
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCriterion
+import ComplexGeometry.Analysis.Jacobian.ConjugateJacobian
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Manifold.Canonical.Descent.CoverVolume
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Torus.FirstBetti
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Recognizing an elliptic bundle from affine periods

@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Chern.PointChernEvaluation
-public import ComplexGeometry.Curve.Euler.CurveEulerDegree
-public import ComplexGeometry.Topology.Cohomology.Support.TopEvaluation
+import ComplexGeometry.Curve.Chern.PointChernEvaluation
+import ComplexGeometry.Curve.Euler.CurveEulerDegree
+import ComplexGeometry.Topology.Cohomology.Support.TopEvaluation
 public import ComplexGeometry.LineBundle.Chern.Comparison
 public import ComplexGeometry.Topology.Cohomology.Linear.AbelianGroups
+public import ComplexGeometry.Curve.RiemannRoch.EffectiveEulerNumber
 
 /-!
 # The exponential Chern class and the Euler class of a holomorphic line

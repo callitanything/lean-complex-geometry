@@ -1,9 +1,18 @@
 module
 
 public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
-public import ComplexGeometry.Surface.Normalization.FiniteNormalization
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberExtension
-public import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
+import ComplexGeometry.Surface.Normalization.FiniteNormalization
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberExtension
+import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+import ComplexGeometry.Surface.Normalization.Branch.DoubleBranches
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import ComplexGeometry.Surface.Normalization.Euler
 
 /-!
 # Only transverse double points occur on multiple elliptic fibers

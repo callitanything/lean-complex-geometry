@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTube
-public import ComplexGeometry.Analysis.HalfPlane.PuncturedDiscPower
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTube
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Fibers of a root after filling the central value

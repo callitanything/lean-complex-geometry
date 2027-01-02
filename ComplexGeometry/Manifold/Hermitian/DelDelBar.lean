@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Hodge
+import ComplexGeometry.Manifold.Hermitian.KahlerIdentities
+import ComplexGeometry.Manifold.Hermitian.Operators
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
 
 /-!
 # The `∂∂̄`-lemma

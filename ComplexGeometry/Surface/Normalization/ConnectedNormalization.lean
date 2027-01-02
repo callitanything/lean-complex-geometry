@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleImage
-public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
-public import ComplexGeometry.Curve.Normalization.Uniqueness
+import ComplexGeometry.AnalyticSet.Component.IrreducibleImage
+import ComplexGeometry.Curve.Normalization.Uniqueness
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.Basic
+import ComplexGeometry.AnalyticSet.Remmert
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Surface.Normalization.Local.PuncturedSupport
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Irreducibility of the image and connectedness of its normalization

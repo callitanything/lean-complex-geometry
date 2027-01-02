@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Stalk.StalkSection
-public import ComplexGeometry.Sheaf.Support.DiscreteStalks
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # From locally representable stalk elements to global sections

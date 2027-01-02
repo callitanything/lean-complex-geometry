@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Equation.Projection
+public import ComplexGeometry.Surface.LinePair.Equation.AntiInvariant
+import ComplexGeometry.Surface.LinePair.Equation.CrossTerms
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 
 /-!
 # Scalar multiplication and the projected differential

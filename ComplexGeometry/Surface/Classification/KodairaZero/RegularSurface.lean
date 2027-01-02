@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.Torsion
-public import ComplexGeometry.Surface.AlgebraicDimension.PluricanonicalExcess
+import ComplexGeometry.Surface.Intersection.Pairing.Torsion
 public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Surface.Intersection.NegativePower
 
 /-!
 # Torsion canonical bundle and irregularity zero in algebraic dimension two

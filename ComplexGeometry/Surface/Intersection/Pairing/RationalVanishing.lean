@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.Projection
-public import ComplexGeometry.LineBundle.Chern.RationalChern
+import ComplexGeometry.Surface.Intersection.Pairing.Projection
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-! # Vanishing of intersections from the rational first Chern class -/
 

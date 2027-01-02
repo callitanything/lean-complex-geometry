@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Dividing a reduced local equation by a holomorphic unit

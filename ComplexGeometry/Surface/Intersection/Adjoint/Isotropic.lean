@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.Effective
-public import ComplexGeometry.Surface.Intersection.Adjoint.Sections
-public import ComplexGeometry.Surface.Intersection.Adjoint.Pair
+import ComplexGeometry.Surface.Intersection.Adjoint.Effective
+import ComplexGeometry.Surface.Intersection.Adjoint.Sections
+import ComplexGeometry.Surface.Intersection.Adjoint.Pair
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Effective isotropic adjoint systems with negative canonical degree

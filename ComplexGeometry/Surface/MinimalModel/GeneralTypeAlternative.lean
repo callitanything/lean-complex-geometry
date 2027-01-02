@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.GeneralTypeEuler
+import ComplexGeometry.Surface.MinimalModel.GeneralTypeEuler
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
+import ComplexGeometry.Surface.MinimalModel.Cohomology
+import ComplexGeometry.Surface.MinimalModel.Existence
 
 /-!
 # The possible minimal models when the Euler number is nonpositive

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Outside
+public import ComplexGeometry.Surface.Contraction.Atlas
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Contraction.Manifold
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Comparing the chart at the contracted point with the standard plane

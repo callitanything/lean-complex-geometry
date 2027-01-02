@@ -1,8 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Period.SmoothProjection
-public import ComplexGeometry.Surface.OneForm.Primitive.Irregularity
-public import ComplexGeometry.Surface.Cover.InvariantIrregularity
+import ComplexGeometry.Surface.Fibration.Period.SmoothProjection
+import ComplexGeometry.Surface.OneForm.Primitive.Irregularity
+import ComplexGeometry.Surface.Cover.InvariantIrregularity
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+import ComplexGeometry.Surface.Fibration.Period.ChangeOfBase
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Excluding periodic first cohomology on a surface of nonpositive Euler number

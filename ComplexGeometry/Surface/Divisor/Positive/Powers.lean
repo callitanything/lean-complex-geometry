@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Positive.Splitting
+import ComplexGeometry.Surface.Divisor.Positive.Splitting
 public import ComplexGeometry.Surface.Divisor.Cohomology.CompactThickening
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Connectedness for all positive multiples of a nef divisor of positive square

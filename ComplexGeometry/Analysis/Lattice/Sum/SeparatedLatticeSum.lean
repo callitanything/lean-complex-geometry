@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Lattice.Sum.SquarePeriodIndex
+public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
 
 /-!
 # A uniform bound for inverse power sums without a choice of basis

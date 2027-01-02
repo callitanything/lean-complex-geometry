@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionForms
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionForms
+public import ANNS.ChapterIII.HolomorphicOmega
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.TensorUnit
 
 /-!
 # Scalar forms of type (p,0) and functions

@@ -1,9 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Morphism.TwoGenerators
+import ComplexGeometry.LineBundle.Morphism.TwoGenerators
 public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
 public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
-public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!
 # The line of a pencil as the pullback of the hyperplane line

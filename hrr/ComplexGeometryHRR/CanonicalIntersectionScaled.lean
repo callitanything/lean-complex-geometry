@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometryHRR.TangentTwistIntersection
 public import ComplexGeometryHRR.SurfaceDetKClass
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Cohomology.Scalar.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 @[expose] public section
 

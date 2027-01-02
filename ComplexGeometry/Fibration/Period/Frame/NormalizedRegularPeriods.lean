@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralFramePeriods
-public import ComplexGeometry.Fibration.Period.Frame.NonrealFiberPeriod
-public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Fibration.IntegralFrame.IntegralFramePeriods
+import ComplexGeometry.Fibration.Period.Frame.NonrealFiberPeriod
+import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
+import ComplexGeometry.Sheaf.Period.Integral.IntegralValueLift
 
 /-!
 # Normalization by an integral section on a regular open

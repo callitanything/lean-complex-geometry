@@ -2,6 +2,17 @@ module
 
 public import ComplexGeometry.Fibration.Plane.PunctureCover
 public import ComplexGeometry.Fibration.Plane.PuncturedPlane
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Plane.PlaneCover
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Divisor.Meridian.PrincipalMeridians
+public import ComplexGeometry.Fibration.Plane.PunctureChart
+public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+public import ComplexGeometry.Topology.Plane.AxisSlitCover
+public import ComplexGeometry.Topology.Plane.FiniteAxis
 
 /-!
 # The open complement of one point of a topological plane

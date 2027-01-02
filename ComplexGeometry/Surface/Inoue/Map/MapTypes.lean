@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Map.Multipliers
-public import ComplexGeometry.Surface.Inoue.Group.CubicPower
+import ComplexGeometry.Surface.Inoue.Map.Multipliers
+import ComplexGeometry.Surface.Inoue.Group.CubicPower
+public import ComplexGeometry.Surface.Inoue.Group.Matrix
+public import ComplexGeometry.Surface.Inoue.TypeN.Quotient
 
 /-!
 # Restrictions on maps between the three Inoue families

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicForm.DegreeOne
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
+import ComplexGeometry.Sheaf.HolomorphicForm.DegreeOne
+import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
 import ComplexGeometry.Sheaf.Module.Rank.LocalFrameComparison
+public import ComplexGeometry.Sheaf.HolomorphicForm.Basic
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
 
 /-!
 # Local frames for holomorphic one-forms

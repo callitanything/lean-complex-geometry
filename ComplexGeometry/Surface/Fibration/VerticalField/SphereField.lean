@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.CriticalField
-public import ComplexGeometry.Curve.Sphere.LineBundle.ContinuousDual
+import ComplexGeometry.Surface.Fibration.VerticalField.CriticalField
+import ComplexGeometry.Curve.Sphere.LineBundle.ContinuousDual
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
 
 /-!
 # A critical point field over the Riemann sphere

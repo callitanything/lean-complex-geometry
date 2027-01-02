@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderRatio
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderRatio
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
 
 /-!
 # Torsion of the remaining line for a vertical section

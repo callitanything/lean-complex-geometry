@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstRowCycle
+public import ComplexGeometry.Algebra.LinearMap.CokernelInclusion
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstBoundaryRows
+public import ComplexGeometry.Sheaf.DirectImage.Edge.ImageCycleClass
 
 /-!
 # Degree one classes from the base

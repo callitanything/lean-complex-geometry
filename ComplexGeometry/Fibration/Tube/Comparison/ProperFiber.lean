@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermKernel
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermLift
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermKernel
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermLift
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantFiber
 
 /-!
 # Proper base change in degree one with constant coefficients

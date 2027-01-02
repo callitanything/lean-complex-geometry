@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.HigherComparison
+import ComplexGeometry.Surface.AlgebraicDimension.HigherComparison
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.AlgebraicDimension.RiemannRoch
 
 /-!
 # Riemann–Roch expressed using only degrees zero to two

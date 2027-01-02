@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Algebra.AlternatingForm.PlaneArea
-public import ComplexGeometry.LineBundle.Section.Differential.Normal
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # Area of the tangent and a fixed test vector in local coordinates

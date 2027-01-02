@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
 
 /-!
 # Nonnegativity of the holomorphic Euler characteristic of an elliptic surface

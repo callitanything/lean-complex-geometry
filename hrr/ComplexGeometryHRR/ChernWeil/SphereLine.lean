@@ -6,6 +6,9 @@ public import ComplexGeometryHRR.LineConvention
 public import ComplexGeometry.Curve.Chern.PointChernEvaluation
 public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
 public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.LineBundle.Picard.Chern
+public import Mathlib.RingTheory.HopkinsLevitzki
 
 /-!
 # The first Chern class of a family of lines from its curvature

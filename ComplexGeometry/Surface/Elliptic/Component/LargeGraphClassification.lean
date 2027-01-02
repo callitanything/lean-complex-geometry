@@ -1,7 +1,13 @@
 module
 
 public import ComplexGeometry.Algebra.IntersectionMatrix.LargeGraphShape
-public import ComplexGeometry.Surface.Elliptic.Component.ArmOrbifold
+import ComplexGeometry.Surface.Elliptic.Component.ArmOrbifold
+public import Mathlib.Algebra.GCDMonoid.Finset
+import ComplexGeometry.Algebra.IntersectionMatrix.ArmLengths
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedDegree
+import ComplexGeometry.Algebra.IntersectionMatrix.EqualCard
+import Mathlib.Data.Rat.Floor
 
 /-! # Classification of positive balanced graphs with at least four vertices -/
 

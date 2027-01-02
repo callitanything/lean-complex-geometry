@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Extremum.HolomorphicMinimum
+import ComplexGeometry.AnalyticSet.Extremum.HolomorphicMinimum
 public import ANNS.ChapterII.AdditiveLocalFunctions
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Topology.Connectedness.LocalImaginaryMinimum
 
 /-!
 # Locally extendible functions on a subset of a complex manifold

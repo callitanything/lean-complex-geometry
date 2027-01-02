@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Contraction.Frame
+public import ComplexGeometry.Sheaf.InverseImage.Germ.IsoOver
+public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarStalk
+import ComplexGeometry.Sheaf.Module.Scalar.LocalMapExt
 
 /-!
 # Local multiplication on a line bundle in the frame dual to a defining equation

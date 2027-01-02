@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleLocalModel
-public import ComplexGeometry.Surface.Normalization.Branch.CuspUniqueness
+import ComplexGeometry.Surface.Elliptic.Component.IrreducibleLocalModel
+import ComplexGeometry.Surface.Normalization.Branch.CuspUniqueness
 public import ComplexGeometry.Surface.Elliptic.FiberType
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Normalization.Branch.OrdinaryCusp
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
 
 /-! # Kodaira types of one-component elliptic fibers -/
 

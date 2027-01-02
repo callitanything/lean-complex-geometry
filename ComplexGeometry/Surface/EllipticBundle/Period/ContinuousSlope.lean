@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.EllipticBundle.Coordinates
 public import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Constancy of the linear part in a continuous family of elliptic maps

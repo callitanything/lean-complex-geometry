@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Transport.ReturnHomotopy
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
 
 /-!
 # Rational monodromy over the translation periods of a parametrization

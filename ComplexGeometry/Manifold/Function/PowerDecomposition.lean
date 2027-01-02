@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.SectionWeight.WeightExpansion
 public import ComplexGeometry.Manifold.SectionWeight.WeightRestriction
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Decomposing functions on inverse images of opens

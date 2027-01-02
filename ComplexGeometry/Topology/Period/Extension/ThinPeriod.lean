@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Topology.Period.Extension.ThinChart
+import ComplexGeometry.Topology.Period.Extension.ThinChart
 public import ComplexGeometry.Topology.Period.Extension.SimpleTrace
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Complex.Order
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Adding back submanifolds of real codimension at least three

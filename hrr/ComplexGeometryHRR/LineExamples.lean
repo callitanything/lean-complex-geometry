@@ -5,6 +5,13 @@ public import ComplexGeometryHRR.IndexIntersection
 public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
 public import ComplexGeometry.Surface.ProjectivePlane.HyperplaneSquare
 public import ComplexGeometry.Surface.Blowup.Numerical.Intersection
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.ProjectivePlane.Hyperplane
+public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 
 @[expose] public section
 

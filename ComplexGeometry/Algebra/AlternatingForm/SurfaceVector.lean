@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.NormalSwap
 import Mathlib.LinearAlgebra.Basis.Fin
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.DFinsupp
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Complex.Order
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Contraction with the coordinate area form on a complex plane

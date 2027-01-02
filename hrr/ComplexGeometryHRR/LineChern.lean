@@ -7,6 +7,7 @@ public import ComplexGeometryHRR.LineModel
 public import ComplexGeometryHRR.IntegerRelative
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 public import AtiyahSinger.Topology.ComplexLineChern
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 @[expose] public section
 

@@ -1,9 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
-public import ComplexGeometry.Surface.Classification.KodairaZero.HodgeRecognition
-public import ComplexGeometry.Surface.MinimalModel.Meromorphic
-public import ComplexGeometry.Surface.MinimalModel.Cohomology
+import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
+import ComplexGeometry.Surface.Classification.KodairaZero.HodgeRecognition
+import ComplexGeometry.Surface.MinimalModel.Meromorphic
+import ComplexGeometry.Surface.MinimalModel.Cohomology
+public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.Classification.KodairaZero.Classes
+import ComplexGeometry.Surface.Classification.KodairaZero.Recognition
+import ComplexGeometry.Surface.MinimalModel.Reduction
 
 /-!
 # Kodaira dimension zero on every minimal model in algebraic dimension two

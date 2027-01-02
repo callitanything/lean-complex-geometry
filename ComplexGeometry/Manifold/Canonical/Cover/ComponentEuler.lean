@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
-public import ComplexGeometry.Manifold.Covering.EulerVanishing
+public import TauCeti.Geometry.Manifold.Complex.FiniteCWType
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Covering
 
 /-!
 # Euler characteristic of a connected component of a canonical root cover

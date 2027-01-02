@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Component.ComponentLocus
-public import ComplexGeometry.Divisor.Meridian.TransverseMeridian
+import ComplexGeometry.Divisor.Component.ComponentLocus
+public import ComplexGeometry.Divisor.Component.ComponentSections
+public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Meridians defined by transverse disks on the reduced support

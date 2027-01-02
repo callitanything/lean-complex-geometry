@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Projection.FirstProjectionEnd
-public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientSections
+import ComplexGeometry.Sheaf.DirectImage.Projection.FirstProjectionEnd
+public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstComparison
+public import ComplexGeometry.Sheaf.DirectImage.Projection.ModuleProjection
 
 /-!
 # Endomorphisms under comparison with the first derived image of additive sheaves

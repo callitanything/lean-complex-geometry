@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Duality.Groups.StrongDual
-public import ComplexGeometry.Sheaf.Comparison.ANNS.LineCohomology
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Sheaf.Duality.Groups.Basic
+public import ComplexGeometry.Sheaf.Duality.Groups.Comparison
 
 /-!
 # Cohomology in degree zero and holomorphic sections

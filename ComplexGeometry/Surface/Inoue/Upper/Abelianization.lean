@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Betti
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicAbelianization
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicAbelianization
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Extension
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Recovering integral homology from the period group and conjugation

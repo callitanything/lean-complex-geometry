@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # A nonzero fiber intersection gives a horizontal component

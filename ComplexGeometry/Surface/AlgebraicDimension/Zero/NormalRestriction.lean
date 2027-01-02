@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCurve
-public import ComplexGeometry.Surface.Normalization.SectionBound
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCurve
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Adjoint sections from the restriction to a smooth curve

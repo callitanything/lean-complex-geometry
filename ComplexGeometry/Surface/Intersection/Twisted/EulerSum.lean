@@ -4,6 +4,10 @@ public import ComplexGeometry.Surface.Intersection.Twisted.FiberMaps
 public import ComplexGeometry.Surface.Intersection.Twisted.Avoidance
 public import ComplexGeometry.Surface.Intersection.Twisted.TotalMaps
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.DisjointZeros
+public import TauCeti.Geometry.Manifold.IsManifold.Basic
+import ComplexGeometry.Surface.Intersection.Twisted.Complement
+import ComplexGeometry.Surface.Intersection.Twisted.Evaluation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
 
 /-!

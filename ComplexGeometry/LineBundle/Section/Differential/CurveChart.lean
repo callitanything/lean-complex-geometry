@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
 public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Curve.Germ.CurveOrder
 
 /-!
 # Sections and their derivatives in a preferred curve chart

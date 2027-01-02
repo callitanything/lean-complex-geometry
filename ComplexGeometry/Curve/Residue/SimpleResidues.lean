@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Canonical.PullbackCanonicalHom
-public import ComplexGeometry.Curve.Residue.TwoPointResidues
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Canonical.PullbackCanonicalHom
+import ComplexGeometry.Curve.Residue.TwoPointResidues
+import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+import ComplexGeometry.Manifold.Open.OpenInclusion
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Residue sum for maps into torsion lines on possibly disconnected compact curves

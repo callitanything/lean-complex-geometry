@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # Rank of a finite local frame and the case of a single generator

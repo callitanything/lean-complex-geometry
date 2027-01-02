@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.PlaneTube
-public import ComplexGeometry.Topology.Cohomology.Rational.InjectiveRationalPullback
-public import ComplexGeometry.Curve.Topology.CurveHomology
+import ComplexGeometry.Fibration.Plane.PlaneTube
+import ComplexGeometry.Topology.Cohomology.Rational.InjectiveRationalPullback
+import ComplexGeometry.Curve.Topology.CurveHomology
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # A rational first cohomology class on a disc tube is determined by one regular fiber

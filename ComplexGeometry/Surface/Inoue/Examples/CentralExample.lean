@@ -1,10 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Examples.SpectralData
-public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomologyEquiv
-public import ComplexGeometry.Surface.Inoue.Group.Homology
+import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomologyEquiv
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Data.ZMod.Basic
+public import ComplexGeometry.Algebra.Lattice.Shear.ShearRelations
+public import ComplexGeometry.Surface.Inoue.TypeN.Quotient
+import ComplexGeometry.Algebra.AbelianGroup.TorsionExponent
+import ComplexGeometry.Surface.Inoue.TypeN.Homology
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Central offsets can change the integral homology

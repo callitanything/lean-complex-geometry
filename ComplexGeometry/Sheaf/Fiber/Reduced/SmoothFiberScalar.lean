@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothValueScalar
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.EvaluationScalar
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothValueScalar
+import ComplexGeometry.Sheaf.Fiber.Evaluation.EvaluationScalar
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # Evaluation of a product on a fiber with a holomorphic inclusion

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Homology.HomologyCover
+public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # A homology character from an additive potential on a regular cover

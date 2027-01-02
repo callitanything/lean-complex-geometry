@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.DivisorEuler
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.Sheaf.Cohomology.Euler.ThreeTerms
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
 
 /-!
 # Bounding sections on a divisor by cohomology on the ambient manifold

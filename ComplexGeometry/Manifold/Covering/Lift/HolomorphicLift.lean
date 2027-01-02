@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Lifting smooth maps through a local diffeomorphism in different models

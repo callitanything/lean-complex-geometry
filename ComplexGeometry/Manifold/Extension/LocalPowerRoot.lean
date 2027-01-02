@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Extension.RootRegularity
+import ComplexGeometry.Manifold.Extension.RootRegularity
 public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # A local holomorphic root of a nonzero function

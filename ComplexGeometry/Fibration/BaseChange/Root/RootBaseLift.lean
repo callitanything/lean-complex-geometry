@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Root.LocalRootLift
-public import ComplexGeometry.Manifold.Covering.Lift.DenseUniqueLift
+import ComplexGeometry.Fibration.BaseChange.Root.LocalRootLift
+import ComplexGeometry.Manifold.Covering.Lift.DenseUniqueLift
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
 
 /-!
 # Unique holomorphic lifts to the root cover for maps meeting the punctured locus densely

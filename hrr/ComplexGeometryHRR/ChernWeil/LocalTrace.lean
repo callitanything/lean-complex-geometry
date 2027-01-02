@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometryHRR.ChernWeil.FrameConnection
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Trace forms in a frame

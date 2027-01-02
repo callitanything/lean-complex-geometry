@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberOrder
-public import ComplexGeometry.Surface.Elliptic.Canonical.GeometricRatio
+import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberOrder
+import ComplexGeometry.Surface.Elliptic.Canonical.GeometricRatio
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
 
 /-!
 # Ratio of the canonical evaluation at smooth multiple fibers

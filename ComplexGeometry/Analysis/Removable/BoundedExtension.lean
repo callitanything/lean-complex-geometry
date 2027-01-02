@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Removable.DiscRemovable
-public import ComplexGeometry.Analysis.Disc.Root.DiscStability
-public import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
+import ComplexGeometry.Analysis.Removable.DiscRemovable
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
+import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
 import ComplexGeometry.Analysis.Preparation.WeierstrassPreparation
 import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Riemann extension across a local analytic hypersurface

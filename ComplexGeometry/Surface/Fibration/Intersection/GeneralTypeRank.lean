@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
-public import ComplexGeometry.Surface.Fibration.Wronskian.CohomologyGrowth
-public import ComplexGeometry.Surface.Intersection.Pairing.IsotropicRank
+import ComplexGeometry.Surface.Fibration.Wronskian.CohomologyGrowth
+import ComplexGeometry.Surface.Intersection.Pairing.IsotropicRank
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+import ComplexGeometry.Surface.Intersection.PositiveTest
 
 /-!
 # Independence of the fiber and the canonical bundle on a surface of general type

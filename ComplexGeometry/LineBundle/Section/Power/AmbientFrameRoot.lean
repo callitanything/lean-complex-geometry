@@ -1,6 +1,7 @@
 module
 public import ComplexGeometry.LineBundle.Section.Power.LocalFrameRoot
-public import ComplexGeometry.LineBundle.Section.HolomorphicOpenLine
+import ComplexGeometry.LineBundle.Section.HolomorphicOpenLine
+public import ComplexGeometry.LineBundle.Morphism.Iso
 
 /-!
 # Power-frame roots on ambient open subsets

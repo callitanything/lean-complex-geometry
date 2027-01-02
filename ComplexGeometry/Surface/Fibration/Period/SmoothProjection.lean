@@ -1,9 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Period.ChangeOfBase
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
-public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
-public import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberSquare
 
 /-!
 # Smoothness of the base projection after an unramified change of base

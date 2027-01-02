@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.TransverseDisks
+import ComplexGeometry.Divisor.Meridian.TransverseDisks
 public import ComplexGeometry.AnalyticSet.Meridian.Kernel.MeridianClasses
+public import ComplexGeometry.Divisor.Weight.WeightedOrder
 
 /-!
 # Meridians around a single smooth component

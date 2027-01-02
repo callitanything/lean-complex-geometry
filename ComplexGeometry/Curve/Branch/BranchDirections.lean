@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Branch.BranchCoordinate
+import ComplexGeometry.Curve.Branch.BranchCoordinate
+public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Independent tangent directions on branches with equal-value extension

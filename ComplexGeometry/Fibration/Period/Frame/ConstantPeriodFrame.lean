@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralPeriodFrame
-public import ComplexGeometry.Sheaf.Period.Exponential.ConstantExponentialPeriod
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameOpen
+import ComplexGeometry.Fibration.IntegralFrame.IntegralPeriodFrame
+import ComplexGeometry.Sheaf.Period.Exponential.ConstantExponentialPeriod
+public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+import ComplexGeometry.Fibration.Period.Frame.UniqueComplement
+import ComplexGeometry.Sheaf.Period.Exponential.PositiveComplement
 
 /-!
 # A global integral frame with constant periods over a compact curve

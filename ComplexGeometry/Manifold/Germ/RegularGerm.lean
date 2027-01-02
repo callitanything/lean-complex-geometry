@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFiber.RegularVanishing
-public import ComplexGeometry.Manifold.Open.OpenInclusion
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Fibration.RegularFiber.RegularVanishing
+import ComplexGeometry.Manifold.Open.OpenInclusion
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+public import ComplexGeometry.Curve.Chart.SingleParameter
 
 /-!
 # Division by a regular holomorphic germ

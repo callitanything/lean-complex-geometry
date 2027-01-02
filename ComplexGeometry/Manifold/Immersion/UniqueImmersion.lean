@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.EmbeddingSlice
-public import ComplexGeometry.Manifold.Open.OpenInclusion
-public import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
+import ComplexGeometry.Manifold.Embedding.EmbeddingSlice
+import ComplexGeometry.Manifold.Open.OpenInclusion
+import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
 
 /-!
 # A smooth slice at an immersive singleton fiber of a closed map

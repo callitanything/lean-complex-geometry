@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.PencilLines
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Surface.ProjectivePlane.ParametrizedChart
 
 /-!
 # Embedding of the compactified pencil lines

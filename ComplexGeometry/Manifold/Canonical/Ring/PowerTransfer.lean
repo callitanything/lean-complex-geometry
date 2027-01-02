@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.Derivative.MapJacobian
-public import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
 public import ComplexGeometry.Manifold.Canonical.Section.PowerHartogs
+public import ComplexGeometry.Manifold.Extension.Hartogs
+public import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
 
 /-!
 # Pullback followed by Hartogs extension

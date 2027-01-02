@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Coefficient
 public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import ComplexGeometry.Surface.Inoue.Plane
 
 /-!
 # The derivative along the complex lines in the upper half-plane product

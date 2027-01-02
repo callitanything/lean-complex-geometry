@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Section.Sections
+import ComplexGeometry.Surface.LinePair.Section.Sections
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.Surface.LinePair.Coefficient.ChartCoefficient
+public import ComplexGeometry.Surface.LinePair.Section.Bundle
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Vanishing of sections and parallel solutions

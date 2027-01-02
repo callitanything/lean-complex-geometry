@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Period.Path.PeriodSquareTube
-public import ComplexGeometry.Analysis.Lattice.Sum.SquareLatticeSum
+import ComplexGeometry.Topology.Period.Path.PeriodSquareTube
+public import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
+import ComplexGeometry.Algebra.Lattice.Complex.CenteredPeriodSquare
 
 /-!
 # A uniform comparison for a moving real basis of the complex plane

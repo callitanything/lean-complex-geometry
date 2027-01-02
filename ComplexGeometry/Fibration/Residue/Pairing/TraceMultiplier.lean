@@ -2,7 +2,8 @@ module
 
 public import ComplexGeometry.Curve.Trace.LocalFormCoefficient
 public import ComplexGeometry.Curve.Germ.VanishingOrder
-public import ComplexGeometry.LineBundle.Morphism.HomAction
+import ComplexGeometry.Curve.Germ.CurveAtlasOrder
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # The order of a multiplier into the canonical line

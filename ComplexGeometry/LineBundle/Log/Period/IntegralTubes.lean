@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientLift
-public import ComplexGeometry.LineBundle.Exponential.Kernel
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
+import ComplexGeometry.LineBundle.Exponential.Kernel
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Integral lifts on tubes for a class with exponential pulled back from the base

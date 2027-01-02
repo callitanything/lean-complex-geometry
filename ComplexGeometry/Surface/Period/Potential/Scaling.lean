@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Period.Potential.LocalPotential
-public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryLift
+import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryLift
+public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
 
 /-!
 # Rescaling a local potential

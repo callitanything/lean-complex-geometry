@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
+public import ComplexGeometry.Topology.Map.Components.FiberComponentSpace
+import ComplexGeometry.Topology.Map.Components.RecognizeFiberComponents
 
 /-!
 # Identification of the connected components on a saturated open slice

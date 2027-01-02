@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.OneForm.DeRham.Chart
-public import ComplexGeometry.Surface.OneForm.DeRham.Change
+import ComplexGeometry.Surface.OneForm.DeRham.Change
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import ComplexGeometry.Surface.OneForm.DeRham.Exterior
 
 /-!
 # The coordinate law for the exterior derivative on a surface

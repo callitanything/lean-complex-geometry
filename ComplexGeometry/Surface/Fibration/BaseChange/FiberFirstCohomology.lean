@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberConstants
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Fibration.Divisor.FiberConstants
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # First cohomology of the structure module of a compact fiber

@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Resolution.Multiplicity.PlaneSlope
+import ComplexGeometry.Analysis.PlaneCurve.VerticalTransform
+import ComplexGeometry.Surface.Resolution.Equation.PlaneInverse
 
 /-!
 # A local change of coordinates lifts through the point blow-up

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Period.RegularValues
-public import ComplexGeometry.Fibration.Curve.CurveFiberPaths
-public import ComplexGeometry.Topology.Betti.VerticalCharacter
+import ComplexGeometry.Surface.Inoue.Upper.Period.RegularValues
+import ComplexGeometry.Fibration.Curve.CurveFiberPaths
+import ComplexGeometry.Topology.Betti.VerticalCharacter
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
 # The log-height character is independent of characters from the base

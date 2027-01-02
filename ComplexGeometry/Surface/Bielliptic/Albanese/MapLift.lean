@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Albanese.Projection
-public import ComplexGeometry.Torus.MapLift
+import ComplexGeometry.Torus.MapLift
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import ComplexGeometry.Surface.Bielliptic.Group.Deck
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Every holomorphic torus-valued map on a bi-elliptic surface has horizontal affine lift

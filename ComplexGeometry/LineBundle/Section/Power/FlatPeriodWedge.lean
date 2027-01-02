@@ -1,6 +1,8 @@
 module
-public import ComplexGeometry.LineBundle.Section.Power.FlatCurve
-public import ComplexGeometry.LineBundle.Section.Power.FlatPeriod
+import ComplexGeometry.LineBundle.Section.Power.FlatCurve
+import ComplexGeometry.LineBundle.Section.Power.FlatPeriod
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.LineBundle.Section.Power.FlatJacobian
 
 /-! # Nonvanishing of the differential wedge from a restricted period -/
 

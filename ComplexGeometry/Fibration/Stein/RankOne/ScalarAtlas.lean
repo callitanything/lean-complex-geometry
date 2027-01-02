@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.RankOne.ProperSlice
-public import ComplexGeometry.Fibration.Stein.RankOne.ComponentEquality
-public import ComplexGeometry.Fibration.Stein.RankOne.NestedCoordinate
+import ComplexGeometry.Fibration.Stein.RankOne.ProperSlice
+import ComplexGeometry.Fibration.Stein.RankOne.ComponentEquality
+import ComplexGeometry.Fibration.Stein.RankOne.NestedCoordinate
+public import ComplexGeometry.Fibration.Stein.CurveQuotientChart
+public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
+public import ComplexGeometry.Topology.Map.Components.FiberComponentSpace
+import ComplexGeometry.Fibration.Stein.ComponentCoordinate
+import ComplexGeometry.Fibration.Stein.CurveQuotientAtlas
+import ComplexGeometry.Fibration.Stein.RankOne.ScalarFiber
+import ComplexGeometry.Topology.Map.Components.ProperFiberComponent
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # The complex curve of connected components from scalar slices

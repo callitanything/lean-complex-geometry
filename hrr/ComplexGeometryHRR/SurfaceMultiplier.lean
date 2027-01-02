@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometryHRR.ChartSourceValue
 public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
+public import AtiyahSinger.Topology.LocalHomologyChart
+public import ComplexGeometry.Topology.Orientation.Product.PlaneOrientation
+public import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
 
 @[expose] public section
 

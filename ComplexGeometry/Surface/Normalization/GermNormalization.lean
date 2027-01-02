@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Local.HypersurfaceRestriction
-public import ComplexGeometry.Surface.Normalization.FiniteNormalization
+import ComplexGeometry.Surface.Normalization.Local.HypersurfaceRestriction
+import ComplexGeometry.Surface.Normalization.FiniteNormalization
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Local normalization at a point of a complex surface

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodDifferential
-public import ComplexGeometry.Sheaf.Period.Rational.FullPeriodLifts
+import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodDifferential
+import ComplexGeometry.Sheaf.Period.Rational.FullPeriodLifts
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.OneForm.Holomorphic.LatticePrimitive
 
 /-!
 # Independence of the differentials of full period coordinates

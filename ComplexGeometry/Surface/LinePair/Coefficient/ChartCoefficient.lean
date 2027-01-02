@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Coefficient.LocalEquation
+public import ComplexGeometry.Surface.LinePair.Coefficient.Area
+public import ComplexGeometry.Surface.LinePair.Coefficient.CovariantDerivative
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Coefficients of the form in complex coordinates

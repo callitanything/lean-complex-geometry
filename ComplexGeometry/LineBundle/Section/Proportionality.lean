@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
 public import ComplexGeometry.AnalyticSet.AnalyticComponents
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.AnalyticSet.AnalyticLoci
+public import ComplexGeometry.LineBundle.Basic
+import ComplexGeometry.AnalyticSet.AnalyticOperations
 
 /-!
 # Proportionality of sections from finitely many ratios on an irreducible set

@@ -4,6 +4,11 @@ public import ComplexGeometry.Torus.Lift
 public import ComplexGeometry.Topology.Lattice.TranslationPeriods
 import ComplexGeometry.Algebra.Affine.Rigidity
 import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+public import ComplexGeometry.Torus.TranslationProjection
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Covering.FiniteCover
+public import ComplexGeometry.Torus.Basic
 
 /-!
 # Deck transformations over a manifold covered by a torus

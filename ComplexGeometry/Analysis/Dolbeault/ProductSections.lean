@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Dolbeault.ProductCore
-public import ComplexGeometry.Analysis.Dolbeault.Glue
+import ComplexGeometry.Analysis.Dolbeault.Glue
+import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
 
 /-! # Gluing coordinates for a finite family of form degrees -/
 

@@ -6,6 +6,14 @@ public import AtiyahSinger.Topology.LocalHomologyChart
 public import ComplexGeometryHRR.PlaneSign
 public import ComplexGeometryHRR.RelativeDuality
 public import AtiyahSinger.Topology.RealOrientationClass
+public import AtiyahSinger.Topology.RelativeEvaluationRationalization
+public import ComplexGeometry.Surface.Orientation.Coordinates
+public import ComplexGeometry.Topology.Cohomology.Evaluation.CochainNaturality
+public import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import TauCeti.AlgebraicTopology.Cohomology.Local.Orientation
 
 @[expose] public section
 

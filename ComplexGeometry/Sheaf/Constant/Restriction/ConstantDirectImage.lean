@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstPresentation
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
 public import ANNS.ChapterII.CechBaseConstant
 
 /-!

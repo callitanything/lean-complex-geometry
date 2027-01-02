@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
 public import ComplexGeometry.Divisor.LineBundle.DivisorSectionBound
+import ComplexGeometry.Divisor.Multiplicity.MaximalVanishingExistence
+import ComplexGeometry.Divisor.Residual.ResidualComponent
+import ComplexGeometry.Divisor.Residual.ResidualDegree
+import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Surface.Divisor.Connected.ResidualIntersection
 
 /-!
 # Sections of nonpositive multidegree on numerically connected curves

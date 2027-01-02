@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
-public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientValue
+import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientValue
 
 /-!
 # Fiber values of holomorphic sections obtained from constant coefficients

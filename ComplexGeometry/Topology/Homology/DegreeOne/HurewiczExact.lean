@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.VerticalLoop
+import ComplexGeometry.Topology.FiberBundle.Exact.VerticalLoop
 public import Mathlib.Algebra.Exact.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
 /-!
 # Right exactness of first homology from a sequence of fundamental groups

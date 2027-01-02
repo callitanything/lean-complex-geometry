@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Manifold.Topology.LocalIndex.ChangeModel
 public import Mathlib.Analysis.Analytic.Linear
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceZero
 
 /-!
 # Transport of tangent fields and their transverse orders

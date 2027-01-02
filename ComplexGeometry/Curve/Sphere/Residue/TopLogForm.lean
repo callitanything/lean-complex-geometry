@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Curve.Residue.Trace.TopTrace
-public import ComplexGeometry.Curve.Sphere.Residue.LogSection
 import ComplexGeometry.Curve.Sphere.Residue.TopLogFormValue
 import ComplexGeometry.Manifold.Hermitian.DolbeaultCoordinates
+public import ComplexGeometry.Curve.Sphere.Residue.LogClass
+import ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass
+public import ComplexGeometry.Curve.Sphere.Residue.LogSection
 
 /-!
 # The logarithmic density on the Riemann sphere

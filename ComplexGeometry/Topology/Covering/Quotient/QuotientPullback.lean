@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
 public import Mathlib.Topology.Covering.Quotient
 
 /-!

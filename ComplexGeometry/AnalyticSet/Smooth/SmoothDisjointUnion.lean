@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.SliceCoordinates
-public import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+import ComplexGeometry.Manifold.Open.OpenRestriction
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
 
 /-!
 # Finite disjoint unions of smooth hypersurfaces and their restrictions

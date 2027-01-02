@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.ConjugateRelation
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Algebra.LinearMap.ConjugateRelation
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
 
 /-!
 # A period relation and its conjugate

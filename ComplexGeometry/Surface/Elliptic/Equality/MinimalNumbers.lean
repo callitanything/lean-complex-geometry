@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportNumbers
-public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Elliptic.Canonical.Square
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.Equality.TopologicalEuler
 
 /-!
 # Characteristic numbers of a minimal surface admitting an elliptic fibration

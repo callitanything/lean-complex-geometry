@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.AnalyticSet.AnalyticComponents
+import ComplexGeometry.AnalyticSet.AnalyticOperations
 
 /-!
 # Locally finite unions of analytic subsets

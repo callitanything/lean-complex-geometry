@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import SeveralComplexVariables.AnalyticGerm
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # A holomorphic germ selected from a finite family is one of those germs

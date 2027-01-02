@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Irregular.GenusOneExclusion
-public import ComplexGeometry.Surface.Fibration.Irregular.GenusOneBase
-public import ComplexGeometry.Surface.MinimalModel.CurveCriterion
-public import ComplexGeometry.Surface.MinimalModel.CanonicalTest
+import ComplexGeometry.Surface.Fibration.Irregular.GenusOneExclusion
+import ComplexGeometry.Surface.Fibration.Irregular.GenusOneBase
+import ComplexGeometry.Surface.MinimalModel.CurveCriterion
+import ComplexGeometry.Surface.MinimalModel.CanonicalTest
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
 
 /-!
 # The canonical curve test up to two cohomological comparisons

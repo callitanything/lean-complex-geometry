@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Jacobian.Ratio
+import ComplexGeometry.LineBundle.Section.Jacobian.Ratio
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # The local equation in a common trivialization

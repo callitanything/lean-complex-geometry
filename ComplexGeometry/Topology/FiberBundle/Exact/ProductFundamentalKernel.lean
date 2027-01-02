@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductPathHomotopy
-public import ComplexGeometry.Topology.FiberBundle.Exact.VerticalPaths
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductPathHomotopy
+import ComplexGeometry.Topology.FiberBundle.Exact.VerticalPaths
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Exactness at the fundamental group of a space with local products

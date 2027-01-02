@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
 public import ComplexGeometry.LineBundle.Stalk.LineStalk
-public import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.Manifold.Meromorphic.Basic
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # The meromorphic quotient of sections of one line

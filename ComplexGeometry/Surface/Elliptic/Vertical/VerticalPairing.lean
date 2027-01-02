@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Vertical.VerticalExcess
-public import ComplexGeometry.Surface.Elliptic.Canonical.Square
+import ComplexGeometry.Surface.Elliptic.Canonical.Square
+public import ComplexGeometry.Surface.Elliptic.Basic
+import ComplexGeometry.Surface.Elliptic.Canonical.PowerPullback
 
 /-!
 # The intersection term for a vertical field

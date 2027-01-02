@@ -1,6 +1,14 @@
 module
 
+public import Mathlib.Algebra.Module.Defs
 public import ComplexGeometry.Algebra.AlternatingForm.WedgeReconstruction
+public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedge
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Data.EReal.Inv
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Tactic.Positivity.Finset
 public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
 
 /-!

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
+import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
 
 /-!
 # Recovering a section from its zero divisor

@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.LineBundle.Euler.LineEulerClass
-public import ComplexGeometry.Curve.Euler.CurveSectionIndex
+import ComplexGeometry.Curve.Euler.CurveSectionIndex
 public import ComplexGeometry.Curve.Degree.Basic
-public import ComplexGeometry.Curve.Divisor.ZeroDivisor
-public import ComplexGeometry.Curve.Divisor.DivisorDegree
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
 
 /-!
 # Effective lines on a compact Riemann surface

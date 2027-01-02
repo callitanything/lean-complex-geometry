@@ -1,11 +1,15 @@
 module
 
 public import ComplexGeometry.Topology.Plane.PlaneCover
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantLifts
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductPath
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductDeformation
-public import ComplexGeometry.Topology.Cohomology.Rational.ConnectedTests
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantLifts
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductPath
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductDeformation
+import ComplexGeometry.Topology.Cohomology.Rational.ConnectedTests
 public import Mathlib.Analysis.Convex.Contractible
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.NormalizedProduct
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMonodromy
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Compatibility of invariant periods on an intersection of two products

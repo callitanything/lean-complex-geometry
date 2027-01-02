@@ -2,7 +2,6 @@ module
 
 public import ComplexGeometry.LineBundle.Sheaf.Basic
 public import ComplexGeometry.LineBundle.Morphism.HomAction
-public import ComplexGeometry.Sheaf.Function.Structure
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!

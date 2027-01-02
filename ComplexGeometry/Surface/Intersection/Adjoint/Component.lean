@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.Effective
-public import ComplexGeometry.Surface.Intersection.ZeroMovingSquare
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Intersection.ZeroMovingSquare
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
 
 /-!
 # A negative component of an effective isotropic system

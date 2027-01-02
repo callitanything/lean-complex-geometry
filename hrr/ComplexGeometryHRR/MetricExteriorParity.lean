@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.MetricExteriorDisplays
 public import ComplexGeometry.Analysis.Dolbeault.ParityComparison
+public import ComplexGeometry.Analysis.Dolbeault.ExteriorComparison
 
 @[expose] public section
 

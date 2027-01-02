@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineEuler
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberUpperBound
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineEuler
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberUpperBound
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Sheaf.Module.Curve.StalkIndex
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineRestriction
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Invariance of the Euler characteristic on full Cartier fibers

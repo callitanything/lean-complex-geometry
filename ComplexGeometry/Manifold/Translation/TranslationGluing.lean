@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Function.Basic
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import ComplexGeometry.Torus.TranslationProjection
 
 /-!

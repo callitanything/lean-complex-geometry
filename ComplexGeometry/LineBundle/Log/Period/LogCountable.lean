@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.LogHomClass
-public import ComplexGeometry.LineBundle.Log.Period.TrivialLogRange
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.LineBundle.Log.LogHomClass
+import ComplexGeometry.LineBundle.Log.Period.TrivialLogRange
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
 public import ComplexGeometry.LineBundle.Picard.Basic
 public import Mathlib.LinearAlgebra.Countable
+public import ComplexGeometry.LineBundle.Log.LogClass
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # Counting additive classes over a given Picard class

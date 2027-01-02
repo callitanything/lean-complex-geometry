@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.LinearSeries.Pullback
+import ComplexGeometry.Curve.LinearSeries.Pullback
 public import ComplexGeometry.LineBundle.Picard.Pullback
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # The Picard group of the base curve under pullback

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.ArmLengths
-public import ComplexGeometry.Algebra.IntersectionMatrix.EqualCard
+public import ComplexGeometry.Algebra.IntersectionMatrix.ArmCover
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Geometric data for the large reducible fiber graph cases -/
 

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.CupWitness
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Irregularity
+import ComplexGeometry.Topology.Cohomology.Rational.CupWitness
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Irregularity
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+import ComplexGeometry.Sheaf.Period.Rational.PairIndependence
 
 /-!
 # An independent pair of rational cocycles with an explicit cup primitive

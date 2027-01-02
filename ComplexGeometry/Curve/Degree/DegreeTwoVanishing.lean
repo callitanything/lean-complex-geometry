@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Degree.DegreeOneGenus
-public import ComplexGeometry.Curve.Point.Divisor
+import ComplexGeometry.Curve.Degree.DegreeOneGenus
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import ComplexGeometry.Curve.Point.Kernel
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Sections of degree two through a common point

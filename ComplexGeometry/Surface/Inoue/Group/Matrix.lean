@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Inoue.Group.ComplexEigenbasis
 public import ComplexGeometry.Surface.Inoue.TypeM.Basis
-public import ComplexGeometry.Surface.Inoue.TypeM.Betti
+public import ComplexGeometry.Surface.Inoue.TypeM.Quotient
 
 /-!
 # The four generators of the first Inoue family

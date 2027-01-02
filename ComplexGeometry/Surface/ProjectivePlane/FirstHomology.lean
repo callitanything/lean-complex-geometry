@@ -1,11 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.Atlas
-public import ComplexGeometry.Surface.ProjectivePlane.Compact
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
-public import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
+import ComplexGeometry.Surface.ProjectivePlane.Compact
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
 public import Mathlib.Analysis.Convex.Contractible
+public import ComplexGeometry.AnalyticSet.Basic
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # The first homology of the projective plane

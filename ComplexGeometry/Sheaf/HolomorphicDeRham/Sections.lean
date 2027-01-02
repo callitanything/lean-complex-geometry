@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.OneForm.DeRham.ExteriorLinearity
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Representative
+public import ComplexGeometry.Surface.OneForm.DeRham.Chart
 public import ComplexGeometry.Manifold.Germ.ScalarGerm
 public import ComplexGeometry.Sheaf.Canonical.PowerModule
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Representative
 
 /-!
 # Sections of the holomorphic cotangent sheaf in preferred frames

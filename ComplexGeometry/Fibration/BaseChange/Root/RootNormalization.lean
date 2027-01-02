@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Root.RootChartGraphs
-public import ComplexGeometry.LineBundle.Root.Presentation.Multiplicity
-public import ComplexGeometry.Analysis.Hypersurface.Graph.GraphQuotient
-public import ComplexGeometry.Analysis.Hypersurface.Graph.GraphNormalization
-public import ComplexGeometry.Analysis.Hypersurface.Graph.PowerEquationReduced
+import ComplexGeometry.Fibration.BaseChange.Root.RootChartGraphs
+import ComplexGeometry.LineBundle.Root.Presentation.Multiplicity
+import ComplexGeometry.Analysis.Hypersurface.Graph.GraphQuotient
+import ComplexGeometry.Analysis.Hypersurface.Graph.GraphNormalization
+import ComplexGeometry.Analysis.Hypersurface.Graph.PowerEquationReduced
+public import ComplexGeometry.Analysis.Hypersurface.Graph.GraphBranches
+public import ComplexGeometry.Analysis.Hypersurface.Graph.PowerEquation
+public import ComplexGeometry.Fibration.BaseChange.Root.RootSheetGerm
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Defs
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Analysis.Hypersurface.Graph.PowerEquationPrime
 
 /-!
 # The local rings of the power base change and their normalization

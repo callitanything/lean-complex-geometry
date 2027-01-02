@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.SurfaceDualCharacter
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 @[expose] public section
 

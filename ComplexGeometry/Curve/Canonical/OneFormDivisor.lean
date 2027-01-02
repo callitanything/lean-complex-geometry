@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrameIso
+import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrameIso
 public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
 public import ComplexGeometry.Curve.Divisor.WeilComparison
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Canonical.Basic
+public import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrame
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Canonical divisors and the canonical cocycle

@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.Section.Chart.FiniteFiberCover
-public import ComplexGeometry.Fibration.Section.Chart.PatchSection
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Fibration.Section.Chart.PatchSection
+public import ComplexGeometry.Fibration.Section.Chart.FiberReading
 
 /-!
 # Fiber sections and solutions of the chart equations

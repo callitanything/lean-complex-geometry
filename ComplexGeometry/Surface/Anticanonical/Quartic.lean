@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.Cubic
-public import ComplexGeometry.LineBundle.Section.Jacobian.ThirdZero
+import ComplexGeometry.LineBundle.Section.Jacobian.ThirdZero
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.DefiningSection.Transport
+import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+import ComplexGeometry.LineBundle.Section.Jacobian.ZeroLocus
+import ComplexGeometry.Surface.Anticanonical.SectionCoordinates
+import ComplexGeometry.Surface.Anticanonical.TransverseSection
 
 /-!
 # The quartic equation on the ramification curve

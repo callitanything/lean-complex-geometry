@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.StrictIntersection
-public import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
-public import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Blowup.Transform.StrictIntersection
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Blowup.Transform.StrictCoefficient
 
 /-!
 # A single blowup resolves a pencil of square one with a simple base point

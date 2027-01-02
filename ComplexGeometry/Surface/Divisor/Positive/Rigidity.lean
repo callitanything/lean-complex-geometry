@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Positive.Restriction
-public import ComplexGeometry.Surface.Divisor.Positive.Powers
+import ComplexGeometry.Surface.Divisor.Positive.Restriction
+import ComplexGeometry.Surface.Divisor.Positive.Powers
+public import ComplexGeometry.Manifold.Germ.ScalarGerm
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Vanishing of compatible ambient germs along a positive divisor

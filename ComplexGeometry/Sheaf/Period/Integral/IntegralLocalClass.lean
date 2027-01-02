@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
 
 /-!
 # Local realization of integral sections by classes on tubes

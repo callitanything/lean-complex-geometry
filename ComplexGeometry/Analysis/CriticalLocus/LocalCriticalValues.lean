@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Path.ZeroSetPaths
-public import ComplexGeometry.Analysis.CriticalLocus.CountableCriticalValues
+import ComplexGeometry.Analysis.Hypersurface.Path.ZeroSetPaths
+import ComplexGeometry.Analysis.CriticalLocus.CountableCriticalValues
 import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
 /-!
 # Local constancy of a holomorphic function on its critical locus

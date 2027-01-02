@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+public import ComplexGeometry.Surface.Blowup.PointBlowupCharts
 
 /-!
 # Transition on the overlap including points of the exceptional curve

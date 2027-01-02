@@ -1,11 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
-public import ComplexGeometry.Torus.Model
-public import ComplexGeometry.Surface.Bielliptic.Group.Fiber
-public import ComplexGeometry.Surface.Bielliptic.Group.Realization
-public import ComplexGeometry.Analysis.Jacobian.ConjugateJacobian
-public import ComplexGeometry.Manifold.Canonical.Descent.JacobianOrder
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
+import ComplexGeometry.Torus.Model
+import ComplexGeometry.Surface.Bielliptic.Group.Fiber
+import ComplexGeometry.Surface.Bielliptic.Group.Realization
+import ComplexGeometry.Analysis.Jacobian.ConjugateJacobian
+import ComplexGeometry.Manifold.Canonical.Descent.JacobianOrder
+public import ComplexGeometry.Surface.Bielliptic.Group.Type
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+import ComplexGeometry.Surface.Classification.CoverClasses
+import ComplexGeometry.Surface.EllipticBundle.Order
 
 /-!
 # Bi-elliptic surfaces as quotients of products

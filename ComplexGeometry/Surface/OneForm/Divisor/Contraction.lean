@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.OneForm.Divisor.Divisibility
-public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
-public import ComplexGeometry.LineBundle.Section.Tangent.Extension
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Algebra.AlternatingForm.SurfaceVectorChange
 
 /-!
 # Contraction of a one-form after removing a divisor

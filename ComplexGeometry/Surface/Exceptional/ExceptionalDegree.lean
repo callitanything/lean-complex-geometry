@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.ExceptionalKernel
+public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+public import ComplexGeometry.Surface.Contraction.Exceptional
+public import ComplexGeometry.Surface.Exceptional.RationalIntersection
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
 
 /-!
 # Degree on the exceptional curve and the exceptional summand

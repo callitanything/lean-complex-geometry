@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeTransport
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeTransport
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
 public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantCohomology
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
 
 /-!
 # Monodromy invariants on the original fiber of a restricted map

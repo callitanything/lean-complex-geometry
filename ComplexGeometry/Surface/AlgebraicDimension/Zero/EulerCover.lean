@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalCover
-public import ComplexGeometry.LineBundle.Root.Cover.BettiCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalCover
+import ComplexGeometry.LineBundle.Root.Cover.BettiCover
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
 
 /-!
 # Cyclic covers of surfaces of algebraic dimension zero

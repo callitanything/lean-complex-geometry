@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Coefficient.Transition
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Surface.LinePair.Section.Gluing
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Surface.Period.Potential.SmoothExtension
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Constructing the line bundle from its rows

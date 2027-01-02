@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberEvaluation
+import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberEvaluation
+public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeValue
 
 /-!
 # Changing the target of evaluation along a fiber

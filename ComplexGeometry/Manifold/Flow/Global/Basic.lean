@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.LongTimeDisc
+import ComplexGeometry.Manifold.Flow.Global.LongTimeDisc
+public import ComplexGeometry.Manifold.Flow.Local.FiberFlowAt
+import ComplexGeometry.Manifold.Flow.Global.TimeDiscAddition
 
 /-!
 # Complete holomorphic flows on compact fibers

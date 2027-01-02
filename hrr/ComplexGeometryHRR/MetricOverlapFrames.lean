@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricDisplayBundleFormula
+public import ComplexGeometry.Analysis.Dolbeault.ColumnTransition
 
 @[expose] public section
 

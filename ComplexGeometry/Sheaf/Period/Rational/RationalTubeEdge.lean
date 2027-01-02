@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalSections
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelExtension
 
 /-!
 # From a rational class over an open set to a section of the derived direct image

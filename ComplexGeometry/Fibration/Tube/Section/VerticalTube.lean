@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Residual.ResidualGeneration
-public import ComplexGeometry.Divisor.Residual.ResidualRestriction
-public import ComplexGeometry.Fibration.Curve.CurveDescent
+import ComplexGeometry.Divisor.Residual.ResidualGeneration
+import ComplexGeometry.Divisor.Residual.ResidualRestriction
+import ComplexGeometry.Fibration.Curve.CurveDescent
+public import ComplexGeometry.Curve.Chart.SingleParameter
+public import ComplexGeometry.Divisor.Residual.ResidualSection
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 
 /-!
 # Residual sections on inverse images of opens in a smooth curve

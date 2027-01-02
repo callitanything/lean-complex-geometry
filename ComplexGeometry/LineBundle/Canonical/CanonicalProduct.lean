@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductTransition
+import ComplexGeometry.Manifold.Product.ProductTransition
 public import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.LineBundle.Presentation
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
 
 /-!
 # Exterior products of pluricanonical sections

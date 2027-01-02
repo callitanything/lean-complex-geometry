@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Branch.DefectOneCoordinates
+import ComplexGeometry.Surface.Normalization.Branch.DefectOneCoordinates
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-! # The local cusp equation at a defect-one point -/
 

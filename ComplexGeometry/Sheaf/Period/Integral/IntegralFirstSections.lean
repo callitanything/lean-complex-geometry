@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
 
 /-!
 # Integral sections and their values with the standard resolution

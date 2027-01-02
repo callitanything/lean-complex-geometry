@@ -3,6 +3,13 @@ module
 public import ComplexGeometryHRR.MetricIndexNumber
 public import ComplexGeometryHRR.SheafOperator
 public import ANNS.ChapterIII.SerreMetricExistence
+import AtiyahSinger.Geometry.CotangentSupport
+import AtiyahSinger.Topology.FiberBundleTopology
+import AtiyahSinger.Topology.FiniteBundleTopology
+public import AtiyahSinger.Topology.ChernCharacterKZero
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 
 @[expose] public section
 

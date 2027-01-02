@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.GermPullback
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
 
 /-!
 # Length one and generation of the maximal ideal

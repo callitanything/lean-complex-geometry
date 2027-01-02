@@ -1,7 +1,18 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Equation.WedgeForm
-public import ComplexGeometry.Surface.Anticanonical.QuarticExpansion
+import ComplexGeometry.Surface.Anticanonical.QuarticExpansion
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.DefiningSection.Transport
+import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+import ComplexGeometry.LineBundle.Section.Jacobian.CubicRatio
+import ComplexGeometry.LineBundle.Section.Jacobian.RatioChart
+import ComplexGeometry.Surface.Anticanonical.CriticalParameters
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+import ComplexGeometry.Surface.Intersection.Equation.WedgeSquare
 
 /-!
 # The two derivatives of the pencil ratio in coordinates at a critical point

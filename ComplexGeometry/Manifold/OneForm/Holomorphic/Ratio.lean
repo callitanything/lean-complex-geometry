@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Identity
-public import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Identity
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
 public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # The meromorphic ratio of pointwise dependent one-forms

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.IsotropicPart
 public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.Surface.Divisor.Component.SupportedPairing
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
 
 /-!
 # Testing a nef class on a fixed support

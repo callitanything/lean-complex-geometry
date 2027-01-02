@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.FrameUnit
+import ComplexGeometry.Sheaf.Module.Frame.FrameUnit
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # Multiples of a holomorphic frame

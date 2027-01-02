@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
 public import Mathlib.Analysis.Analytic.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Holomorphic maps to curves in local coordinates

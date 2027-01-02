@@ -1,7 +1,9 @@
 module
-public import ComplexGeometry.Curve.Sphere.Branched.DihedralOrigin
-public import ComplexGeometry.Curve.Sphere.Branched.SimpleZeroOrder
+import ComplexGeometry.Curve.Sphere.Branched.SimpleZeroOrder
 import Mathlib.Analysis.Calculus.Deriv.Pow
+public import ComplexGeometry.Curve.Sphere.Branched.DihedralMap
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Curve.Sphere.LocalMultiplicity
 
 /-! # Local multiplicities at zeros and poles of dihedral maps -/
 

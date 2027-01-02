@@ -4,6 +4,8 @@ public import ComplexGeometry.Analysis.Hypersurface.Prime.PrimePartition
 public import ComplexGeometry.Analysis.Hypersurface.Branches.GenericRootDensity
 public import ComplexGeometry.Analysis.Hypersurface.Branches.SelectedExtension
 public import ComplexGeometry.Analysis.Preparation.WeierstrassPreparation
+public import Mathlib.Analysis.Analytic.Order
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # Local connectedness along a prime equation of finite vertical order

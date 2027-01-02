@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Rotation.EllipticRotation
 import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Periods of a rotation and a vertical translation on a shear quotient

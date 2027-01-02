@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Descent.MappingProperty
-public import ComplexGeometry.Surface.Contraction.Exceptional
+import ComplexGeometry.Surface.Contraction.Descent.MappingProperty
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Contraction.Atlas
+import ComplexGeometry.Manifold.Modification.Comparison
+import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import ComplexGeometry.Surface.Contraction.Blowup
+import ComplexGeometry.Surface.Contraction.Canonical
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A single point blow-down up to biholomorphism

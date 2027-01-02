@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstBoundary
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
 
 /-!
 # Surjectivity in degree two for the ideal of a full fiber

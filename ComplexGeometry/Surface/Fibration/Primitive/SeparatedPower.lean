@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.SeparatedDivisor
-public import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Divisor.Component.SeparatedDivisor
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
 
 /-!
 # Removing the exact multiple of the primitive divisor from a vertical section

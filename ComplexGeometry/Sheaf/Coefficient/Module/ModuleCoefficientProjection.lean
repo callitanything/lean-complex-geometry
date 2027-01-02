@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientClass
+import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientClass
+public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientSections
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantAlong
+public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
 
 /-!
 # Evaluation after choosing a local representative for the constant sheaf

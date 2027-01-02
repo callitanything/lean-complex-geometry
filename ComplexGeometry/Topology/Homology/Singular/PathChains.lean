@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
 public import TauCeti.AlgebraicTopology.Singular.Reduced
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
 
 /-!
 # Point and path generators with lifted integral coefficients

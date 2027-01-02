@@ -1,8 +1,18 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLiftClassVII
-public import ComplexGeometry.Surface.Elliptic.Classification.TwoMultipleCover
-public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
-public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCoverDescent
+import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLiftClassVII
+import ComplexGeometry.Surface.Elliptic.Classification.TwoMultipleCover
+import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCoverDescent
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLift
+import ComplexGeometry.Surface.MinimalModel.MinimalSurface
+import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
 
 /-! # Punctured covers from matched elliptic lifts -/
 

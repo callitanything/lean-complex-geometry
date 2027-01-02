@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Central.CentralPowers
+import ComplexGeometry.Algebra.GroupExtension.Central.CentralPowers
 public import Mathlib.GroupTheory.Index
 
 /-!

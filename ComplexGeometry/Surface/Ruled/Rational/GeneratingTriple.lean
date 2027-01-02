@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.ThreeSections
-public import ComplexGeometry.LineBundle.Tensor.Map
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Three generating sections from a pair with disjoint zeros

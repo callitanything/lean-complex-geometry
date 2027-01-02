@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Exclusion
+import ComplexGeometry.Surface.Intersection.RankOne.Exclusion
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Surface.Intersection.Index.Determinant
+import ComplexGeometry.Surface.Intersection.RankOne.Complement
 
 /-!
 # The pairing on all holomorphic line bundles

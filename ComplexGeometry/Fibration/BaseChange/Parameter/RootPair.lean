@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Presentation.Projection
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
-public import ComplexGeometry.Manifold.Submersion.PairTransport
-public import ComplexGeometry.Manifold.Extension.RootRegularity
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.Manifold.Submersion.PairTransport
+import ComplexGeometry.Manifold.Extension.RootRegularity
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 
 /-!
 # Joint submersion on a root cover away from the central fiber

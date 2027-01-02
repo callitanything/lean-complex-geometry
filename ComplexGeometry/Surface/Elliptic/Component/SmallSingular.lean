@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.ReducibleLocalModels
+import ComplexGeometry.Surface.Elliptic.Multiple.ReducibleLocalModels
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Elliptic.Component.FiberNodes
 
 /-! # Singular loci of reducible elliptic fibers -/
 

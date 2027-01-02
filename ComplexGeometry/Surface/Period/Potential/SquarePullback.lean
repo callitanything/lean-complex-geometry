@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.LocalComparison
 public import TauCeti.Geometry.Manifold.Complex.DdbarForm.DC
+public import ComplexGeometry.Surface.Period.Potential.SquaredNorm
 
 /-!
 # Pullback formula for the complex Hessian of a squared norm

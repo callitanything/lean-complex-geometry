@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarNaturality
 public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarVanish
+public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlong
+public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import ComplexGeometry.Sheaf.Cohomology.Connecting.ConnectingComparison
 
 /-!

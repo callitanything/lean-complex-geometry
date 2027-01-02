@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Component.CurveComponents
-public import ComplexGeometry.Divisor.Meridian.TransverseCount
+public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Surface.Divisor.Tree.ReducedUnionGenus
 
 /-!
 # Off-diagonal entries of the intersection matrix

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Components.CoveringComponent
-public import ComplexGeometry.Topology.Covering.Homology.HomologyCover
+import ComplexGeometry.Topology.Covering.Components.CoveringComponent
+import ComplexGeometry.Topology.Covering.Homology.HomologyCover
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # First homology and the stabilizer of a component of a finite cover

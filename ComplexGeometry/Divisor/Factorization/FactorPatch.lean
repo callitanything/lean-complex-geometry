@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Equation.MarkedPair
-public import ComplexGeometry.LineBundle.Section.AssociatedSections
+import ComplexGeometry.AnalyticSet.Equation.MarkedPair
+import ComplexGeometry.LineBundle.Section.AssociatedSections
 import ComplexGeometry.AnalyticSet.Equation.LocalFactorization
+public import ComplexGeometry.Analysis.Hypersurface.Reduced.MarkedEquation
+public import ComplexGeometry.AnalyticSet.Equation.ReducedPair
+public import ComplexGeometry.LineBundle.Basic
 
 /-!
 # One patch of a simultaneous factorization

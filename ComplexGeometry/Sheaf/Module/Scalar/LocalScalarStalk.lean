@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Germ.RestrictedStalk
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+public import ComplexGeometry.Sheaf.Open.Restriction.OpenScalarAction
+import ComplexGeometry.Sheaf.InverseImage.Germ.RestrictedLinear
 
 /-!
 # A scalar multiple of a local isomorphism on stalks

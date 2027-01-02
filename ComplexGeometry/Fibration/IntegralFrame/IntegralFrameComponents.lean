@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameInvariants
-public import ComplexGeometry.Fibration.ComponentCount.SphereReducibleFibers
+import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameInvariants
+import ComplexGeometry.Fibration.ComponentCount.SphereReducibleFibers
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Curve.Sphere.Basic
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The unique reducible fiber on the sphere in the presence of an integral frame

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RestrictedClasses
+import ComplexGeometry.Topology.Cohomology.Rational.RestrictedClasses
 public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+public import ComplexGeometry.Topology.Cohomology.Rational.OrdinaryCocycles
 
 /-!
 # The rational cup product on singular simplices

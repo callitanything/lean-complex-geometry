@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Topology.ComplexDuality
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Linear.Basic
 
 /-!
 # The canonical orientation in the chart at the zero

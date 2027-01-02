@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.Coordinates
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Continuity of the normalized affine coordinates

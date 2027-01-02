@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Variation.FrameBound
-public import ComplexGeometry.Sheaf.Period.Variation.FrameRelations
-public import ComplexGeometry.Sheaf.Period.Variation.TubeSection
+import ComplexGeometry.Sheaf.Period.Variation.FrameRelations
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+import ComplexGeometry.Sheaf.Fiber.Rank.FirstRankBound
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
 
 /-!
 # Period relations for a marked regular fiber

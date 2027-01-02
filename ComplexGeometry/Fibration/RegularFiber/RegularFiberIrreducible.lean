@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Regular.RegularCriterion
-public import ComplexGeometry.Fibration.RegularValue.RegularFiberLocus
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.AnalyticSet.Regular.RegularCriterion
+import ComplexGeometry.Fibration.RegularValue.RegularFiberLocus
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
 
 /-!
 # A connected regular fiber over a curve is irreducible

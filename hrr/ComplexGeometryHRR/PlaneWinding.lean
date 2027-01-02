@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.TriangleWinding
 public import ComplexGeometry.Topology.Orientation.Curve.ChartBoundary
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Linear.Basic
+import ComplexGeometry.Curve.Chern.PointChernEvaluation
 
 @[expose] public section
 

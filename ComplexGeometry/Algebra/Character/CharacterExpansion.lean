@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterOrder
 public import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Algebra.Field.GeomSum
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.DFinsupp
+public import Mathlib.RingTheory.RootsOfUnity.Basic
+import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
 # Expansion in powers of a faithful finite character

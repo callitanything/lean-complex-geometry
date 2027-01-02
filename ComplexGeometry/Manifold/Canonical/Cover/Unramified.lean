@@ -3,9 +3,10 @@ module
 public import ComplexGeometry.Manifold.Canonical.Cover.Root
 public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
 public import ComplexGeometry.Manifold.Canonical.Ring.Order
-public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
 import ComplexGeometry.Manifold.Extension.RootRegularity
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+public import Mathlib.Topology.Covering.Basic
 
 /-!
 # The unramified canonical cover

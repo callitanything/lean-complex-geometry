@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.Betti
-public import ComplexGeometry.Topology.Lattice.LatticeCocycle
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Topology.Lattice.LatticeCocycle
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Continuous product coordinates in the commutative case

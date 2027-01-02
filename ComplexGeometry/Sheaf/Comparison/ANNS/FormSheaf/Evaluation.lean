@@ -1,7 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormDolbeault
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.ScalarForms
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.ScalarForms
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Wedge
 public import ANNS.ChapterIII.SerreSheafCoefficients
 

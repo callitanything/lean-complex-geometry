@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometry.Divisor.Component.ComponentSections
 public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.AnalyticSet.Component.RegularComponentCover
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Connectedness and density of the transverse loci of component sections

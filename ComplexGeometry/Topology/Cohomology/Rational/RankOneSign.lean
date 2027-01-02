@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.IntegralCoordinates
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
+import ComplexGeometry.Topology.Cohomology.Rational.IntegralCoordinates
+import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
 public import Mathlib.Algebra.Group.Int.Units
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
 # Return maps in one-dimensional rational cohomology

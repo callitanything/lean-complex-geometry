@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
+public import Mathlib.Analysis.Complex.Norm
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
 
 /-!
 # Comparison with a fixed square period lattice

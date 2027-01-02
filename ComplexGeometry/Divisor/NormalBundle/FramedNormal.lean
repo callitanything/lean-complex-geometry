@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
-public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
 public import Mathlib.Topology.VectorBundle.Constructions
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Framing the normal line

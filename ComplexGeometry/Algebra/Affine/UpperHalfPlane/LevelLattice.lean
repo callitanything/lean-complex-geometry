@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Lattice.LatticeCoordinates
-public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperDiagonal
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Full lattices on real levels of the upper half-plane

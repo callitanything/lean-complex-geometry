@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.CanonicalDegree
-public import ComplexGeometry.LineBundle.Cohomology.EulerEquiv
-public import ComplexGeometry.Manifold.Covering.EulerVanishing
+import ComplexGeometry.Surface.Intersection.Pairing.CanonicalDegree
+import ComplexGeometry.LineBundle.Cohomology.EulerEquiv
 public import ComplexGeometry.Topology.Betti.Euler
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Covering
+import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # Transferring Noether's identity between compact surfaces

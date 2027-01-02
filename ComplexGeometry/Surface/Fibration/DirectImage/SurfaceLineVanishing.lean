@@ -1,6 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceLineImage
+import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceLineImage
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Sheaf.DirectImage.Vanishing.VanishingOpen
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Openness of vanishing on the full fibers of a surface map

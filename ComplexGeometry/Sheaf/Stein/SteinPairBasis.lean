@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Stein.SteinPair
+import ComplexGeometry.Sheaf.Stein.SteinPair
 public import ComplexGeometry.Sheaf.Stein.CousinPair
-public import ComplexGeometry.LineBundle.Cohomology.AcyclicPullback
+public import ComplexGeometry.Sheaf.Stein.AcyclicPair
 
 /-!
 # Higher direct images from a scalar Cousin problem along each fiber

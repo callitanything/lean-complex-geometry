@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 
 /-!
 # Local lifts of holomorphic maps from curves to a point blow-up

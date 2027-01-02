@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.ComponentCount.FiberComponentCard
-public import ComplexGeometry.Fibration.ComponentCount.ComponentExcess
+import ComplexGeometry.Fibration.ComponentCount.FiberComponentCard
+import ComplexGeometry.Fibration.ComponentCount.ComponentExcess
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
 
 /-!
 # Small excess in the number of components of a finite collection of fibers

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.AffineRatios
+import ComplexGeometry.Surface.ProjectivePlane.AffineRatios
 public import ComplexGeometry.Surface.ProjectivePlane.Coordinates
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Surface.ProjectivePlane.SectionBasis
 
 /-!
 # Affine coordinate bijections on the three open sets

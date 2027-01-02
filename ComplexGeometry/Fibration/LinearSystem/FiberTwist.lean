@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
-public import ComplexGeometry.Curve.Degree.CurvePullbackDegree
-public import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Curve.Degree.CurvePullbackDegree
+import ComplexGeometry.LineBundle.Tensor.Local
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Twists from the base on one regular fiber

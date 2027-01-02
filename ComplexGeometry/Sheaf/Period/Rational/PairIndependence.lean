@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.IntegralComparison
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.PeriodObstruction
-public import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
-public import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Sheaf.Period.Rational.IntegralComparison
+import ComplexGeometry.Sheaf.Period.EllipticCurve.PeriodObstruction
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
+import ComplexGeometry.Manifold.Topology.CompactHomology
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
 
 /-!
 # Rational pairs have independent holomorphic images in algebraic dimension zero

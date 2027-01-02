@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.Trace.ResidueTraceRestriction
+import ComplexGeometry.Fibration.Residue.Trace.ResidueTraceRestriction
 public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
+public import ComplexGeometry.Fibration.Residue.Trace.OpenResidueTrace
 
 /-!
 # Descent of the residue functional through the relations on lifts

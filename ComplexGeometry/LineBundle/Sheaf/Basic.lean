@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.LineBundle.Frame.LocalFrame
 public import ComplexGeometry.Sheaf.Canonical.PowerModule
+public import ComplexGeometry.LineBundle.Section.Restriction
+public import ComplexGeometry.LineBundle.Sheaf.Module
 
 /-!
 # Sheaves of sections of holomorphic line bundles

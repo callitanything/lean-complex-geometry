@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Branch.BranchDirections
+import ComplexGeometry.Curve.Branch.BranchDirections
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.Immersion.UniqueImmersion
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Fibers of a normalization with equal-value extension on a surface

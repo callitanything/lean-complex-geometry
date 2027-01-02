@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Degree.NonpositiveDegree
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
 public import ComplexGeometry.Curve.RiemannRoch.Basic
-public import ComplexGeometry.Curve.Point.Evaluation
+import ComplexGeometry.Curve.Point.Evaluation
 
 /-!
 # Bounds on sections of a line of any degree

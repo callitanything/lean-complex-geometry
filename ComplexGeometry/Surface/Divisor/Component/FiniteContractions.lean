@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ContractedComponent
+import ComplexGeometry.Surface.Divisor.Component.ContractedComponent
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
 
 /-!
 # Finiteness of contracted values for fibers cut out by two sections

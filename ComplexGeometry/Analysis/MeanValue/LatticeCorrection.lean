@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.MeanValue.MeanCorrection
-public import ComplexGeometry.Analysis.MeanValue.PeriodicDifference
-public import ComplexGeometry.Topology.Lattice.UniformLatticeCharts
+import ComplexGeometry.Analysis.MeanValue.MeanCorrection
+import ComplexGeometry.Analysis.MeanValue.PeriodicDifference
+import ComplexGeometry.Topology.Lattice.UniformLatticeCharts
+public import ComplexGeometry.Analysis.MeanValue.CauchyRiemann
+public import ComplexGeometry.Analysis.MeanValue.LatticePotentials
 
 /-!
 # Correcting local potentials on an elliptic curve

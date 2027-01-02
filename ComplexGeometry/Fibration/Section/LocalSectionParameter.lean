@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.OrbitCoordinate
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # A local section in a fiber parameter and uniqueness of its graph

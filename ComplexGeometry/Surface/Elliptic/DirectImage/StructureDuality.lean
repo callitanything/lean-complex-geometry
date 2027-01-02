@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Sections
-public import ComplexGeometry.Surface.Elliptic.DirectImage.PullbackDuality
-public import ComplexGeometry.Surface.Fibration.DirectImage.HolomorphicSecondVanishing
+import ComplexGeometry.Fibration.DirectImage.Sections
+import ComplexGeometry.Surface.Fibration.DirectImage.HolomorphicSecondVanishing
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Curve.SerreDuality.Basic
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Surface.Elliptic.DirectImage.ImageDuality
 
 /-!
 # Top-degree duality for the structure sheaf in genus one

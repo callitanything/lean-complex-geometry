@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Bundle
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import ComplexGeometry.LineBundle.Basic
 
 /-!
 # Coordinates for a line mapping to the tangent bundle

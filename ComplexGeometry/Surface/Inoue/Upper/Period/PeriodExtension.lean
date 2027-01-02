@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Period.PeriodComparison
 public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfacePeriod
-public import ComplexGeometry.Topology.Period.Extension.ThinPeriod
+public import ComplexGeometry.Surface.Inoue.Period.LocalUpperPeriod
+import ComplexGeometry.Topology.Betti.BettiCharacter
+import ComplexGeometry.Topology.Connectedness.TraceConnected
 
 /-!
 # Extending the log-height character of a family across the boundary

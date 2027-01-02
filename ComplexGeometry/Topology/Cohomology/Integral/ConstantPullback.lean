@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Betti.FirstBettiZero
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
-public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Topology.Betti.FirstBettiZero
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+public import ANNS.ChapterII.CechBaseSingular
 
 /-!
 # A constant map annihilates degree-one integral classes

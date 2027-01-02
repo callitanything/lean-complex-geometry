@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
-public import ComplexGeometry.Sheaf.Stalk.StalkSection
+import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
+import ComplexGeometry.Sheaf.Stalk.StalkSection
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
 
 /-!
 # The zero stalks of a finite type holomorphic module form an open set

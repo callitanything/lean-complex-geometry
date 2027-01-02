@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Curve.Germ.CurveOrder
-public import ComplexGeometry.Fibration.Curve.CurveDescent
+import ComplexGeometry.Fibration.Curve.CurveDescent
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Testing powers of functions pulled back from a curve

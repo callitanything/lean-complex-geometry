@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Arc.FiniteArc
+import ComplexGeometry.Divisor.Arc.FiniteArc
 public import Mathlib.Data.ENat.Lattice
+public import ComplexGeometry.Divisor.Arc.ArcOrder
 
 /-!
 # The point multiplicity of a holomorphic section

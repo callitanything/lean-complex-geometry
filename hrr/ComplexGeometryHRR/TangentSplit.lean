@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.RealToHolomorphic
 public import ComplexGeometryHRR.SplitBundle
 public import AtiyahSinger.Topology.ModelBundleTopology
+import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

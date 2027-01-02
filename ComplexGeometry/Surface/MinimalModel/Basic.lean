@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownLength
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A minimal model with its projection and a finite blow-down sequence

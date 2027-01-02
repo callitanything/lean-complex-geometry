@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Arc.TaylorArc
+import ComplexGeometry.Analysis.Gluing.Majorant.RemainderBound
 
 /-!
 # Compatibility of coefficients under equal analytic germs

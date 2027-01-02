@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.NormalCovector
+import ComplexGeometry.Algebra.AlternatingForm.NormalCovector
 import Mathlib.LinearAlgebra.Basis.Fin
+public import ComplexGeometry.Algebra.AlternatingForm.NormalDeterminant
+import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Exchanging the two tangent lines in complex dimension two

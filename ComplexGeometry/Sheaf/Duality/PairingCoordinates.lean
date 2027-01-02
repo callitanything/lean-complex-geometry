@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Duality.Cup
-public import ComplexGeometry.Sheaf.Duality.CanonicalTraceCoordinates
+import ComplexGeometry.Sheaf.Duality.Cup
+import ComplexGeometry.Sheaf.Duality.CanonicalTraceCoordinates
+public import ComplexGeometry.Sheaf.Duality.Pairing
 
 /-!
 # Coordinate changes for the Serre pairing

@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
-public import ComplexGeometry.Analysis.Dolbeault.ProductCore
 public import ANNS.ChapterIII.DisplayCocycle
 
 /-! # Simultaneous coefficient-frame and exterior-coordinate changes

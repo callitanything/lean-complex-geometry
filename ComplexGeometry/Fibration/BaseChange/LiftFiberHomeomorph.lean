@@ -1,6 +1,9 @@
 module
-public import ComplexGeometry.Fibration.BaseChange.MatchedLiftCompact
-public import ComplexGeometry.Fibration.BaseChange.MatchedRegularFiber
+import ComplexGeometry.Fibration.BaseChange.MatchedLiftCompact
+import ComplexGeometry.Fibration.BaseChange.MatchedRegularFiber
+public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 
 /-! # Homeomorphisms of regular lift fibers -/
 

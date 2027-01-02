@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.PowerResidue.PowerResidueUnit
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueUnit
+public import ComplexGeometry.Analysis.PowerResidue.Basic
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueIntegral
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueLinear
 
 /-!
 # The central quotient and continuation of residue identities

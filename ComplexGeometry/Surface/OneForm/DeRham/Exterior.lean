@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.Wedge
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import ComplexGeometry.Algebra.AlternatingForm.PlaneArea
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import ComplexGeometry.Surface.OneForm.Wedge
 
 /-!
 # The exterior differential in a complex plane

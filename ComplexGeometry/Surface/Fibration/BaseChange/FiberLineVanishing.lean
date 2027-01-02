@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineKernel
 public import ComplexGeometry.Sheaf.DirectImage.Vanishing.VanishingOpen
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineRestriction
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineEquation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Consequences of vanishing on a single full fiber

@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Transform.StrictTransformSupport
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
+import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The multiplicity function decreases under a point blow-up

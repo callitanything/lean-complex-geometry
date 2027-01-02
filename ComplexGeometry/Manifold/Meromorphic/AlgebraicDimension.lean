@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.Field
+import ComplexGeometry.Manifold.Meromorphic.Field
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import ComplexGeometry.Manifold.Meromorphic.Basic
 
 /-!
 # Algebraic dimension of a complex manifold

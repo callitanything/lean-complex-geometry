@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstBaseChange
-public import ComplexGeometry.Fibration.Parameter.FiberParameterGerm
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstBaseChange
+import ComplexGeometry.Fibration.Parameter.FiberParameterGerm
 public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberBoundaryVanishing
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageScalar
+import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
 
 /-!
 # Specialization and base change on the full Cartier fiber

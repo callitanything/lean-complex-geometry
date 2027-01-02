@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Orientation.RegularIndex
-public import ComplexGeometry.Surface.Orientation.SurfaceDegree
+import ComplexGeometry.Surface.Orientation.RegularIndex
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Local degree at a finite regular fiber of a map between surfaces

@@ -1,11 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Derivative.LocalInverse
 
 /-!
 # A common coordinate for two immersed curve germs

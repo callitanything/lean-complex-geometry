@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometryHRR.TrivialCoefficient
+public import ANNS.ChapterIII.TrivialPresentation
+public import AtiyahSinger.Topology.KZeroRing
 
 @[expose] public section
 

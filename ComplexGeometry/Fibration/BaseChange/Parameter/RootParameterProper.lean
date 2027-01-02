@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
-public import ComplexGeometry.LineBundle.Root.Presentation.Projection
-public import ComplexGeometry.Topology.Map.Compact.ProperRangeSquare
-public import ComplexGeometry.Fibration.Curve.OpenCurveComposite
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
+import ComplexGeometry.Topology.Map.Compact.ProperRangeSquare
+import ComplexGeometry.Fibration.Curve.OpenCurveComposite
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 
 /-!
 # Openness and properness of the parameter on a root cover

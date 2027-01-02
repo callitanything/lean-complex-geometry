@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Removable.BoundedCurveLimits
-public import ComplexGeometry.LineBundle.Frame.GlueCoefficients
+import ComplexGeometry.Curve.Removable.BoundedCurveLimits
+import ComplexGeometry.LineBundle.Frame.GlueCoefficients
+public import ComplexGeometry.LineBundle.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
 /-!
 # Removal of isolated singularities of bounded line bundle coefficients

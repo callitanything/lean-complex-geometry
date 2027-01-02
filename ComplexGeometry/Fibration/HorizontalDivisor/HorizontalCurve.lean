@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Smooth.SmoothDisjointUnion
+import ComplexGeometry.AnalyticSet.Smooth.SmoothDisjointUnion
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
 
 /-!
 # Smooth horizontal curves with finite fibers

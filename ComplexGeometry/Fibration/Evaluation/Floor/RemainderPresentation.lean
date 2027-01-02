@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Weight.WholeFiberPresentation
-public import ComplexGeometry.Divisor.Weight.WeightedQuotient
+import ComplexGeometry.Divisor.Weight.WholeFiberPresentation
+import ComplexGeometry.Divisor.Weight.WeightedQuotient
 public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderWeights
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
+import ComplexGeometry.Divisor.Weight.WeightedPower
 
 /-!
 # Component weights of the remaining section

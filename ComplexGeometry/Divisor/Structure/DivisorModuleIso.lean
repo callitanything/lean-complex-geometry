@@ -2,7 +2,6 @@ module
 
 public import ComplexGeometry.Divisor.Structure.DivisorModule
 public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
-public import ComplexGeometry.LineBundle.Tensor.Iso
 
 /-!
 # Changing the equation and line in a divisor quotient

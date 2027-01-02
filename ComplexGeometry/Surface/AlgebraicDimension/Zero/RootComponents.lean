@@ -1,12 +1,19 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Cover.FrameImage
+import ComplexGeometry.LineBundle.Root.Cover.FrameImage
 public import ComplexGeometry.Curve.Normalization.Basic
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleCover
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleImage
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfacePullback
-public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
-public import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+import ComplexGeometry.AnalyticSet.Component.IrreducibleCover
+import ComplexGeometry.AnalyticSet.Component.IrreducibleImage
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfacePullback
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.LineBundle.Root.Action
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Root.RootCover
 
 /-!
 # Components of a lifted normalization in a cyclic root cover

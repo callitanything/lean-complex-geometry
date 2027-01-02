@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Curve.CurveDescent
+import ComplexGeometry.Fibration.Curve.CurveDescent
 public import ComplexGeometry.Sheaf.Function.Structure
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Direct image of the holomorphic structure sheaf over a curve

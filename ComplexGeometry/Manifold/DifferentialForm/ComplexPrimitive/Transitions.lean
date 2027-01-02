@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.LogPrimitive
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # Holomorphic transition functions of local primitives

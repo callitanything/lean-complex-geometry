@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Immersion.ImmersionFunctions
-public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
+import ComplexGeometry.Manifold.Immersion.ImmersionFunctions
+import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
 
 /-!
 # Local extension of holomorphic line bundle sections from an embedded submanifold

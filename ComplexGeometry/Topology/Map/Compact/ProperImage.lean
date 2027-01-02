@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Map.Compact.ProperRangeSquare
+import ComplexGeometry.Topology.Map.Compact.ProperRangeSquare
 public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # Properness onto the image after an embedding

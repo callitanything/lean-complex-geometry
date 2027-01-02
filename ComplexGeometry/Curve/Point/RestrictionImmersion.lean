@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Curve.Degree.DegreeOneZero
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullback
 
 /-!
 # A simple zero after restriction detects injectivity of the differential

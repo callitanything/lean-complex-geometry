@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Coefficient
-public import ComplexGeometry.Manifold.Canonical.Coordinates.OpenPower
-public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Surface.Inoue.Upper.Coefficient
+import ComplexGeometry.Manifold.Canonical.Coordinates.OpenPower
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Expansion
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Compact quotients of the half-plane times a line

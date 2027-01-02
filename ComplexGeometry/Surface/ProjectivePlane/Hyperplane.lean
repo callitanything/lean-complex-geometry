@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.Atlas
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
 public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
 
 /-!
 # The hyperplane line and its coordinate sections on the plane

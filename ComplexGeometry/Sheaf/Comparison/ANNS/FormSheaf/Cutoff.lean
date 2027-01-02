@@ -1,5 +1,7 @@
 module
 
+public import ANNS.ChapterIII.SmoothFunctionAction
+import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Action
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Sheaf
 
 /-!

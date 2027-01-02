@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.RankOnePairing
 public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import ComplexGeometry.Algebra.LinearMap.IntegralLattice
+import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 
 /-!
 # Two integral intersection tests for the rank of a pairing

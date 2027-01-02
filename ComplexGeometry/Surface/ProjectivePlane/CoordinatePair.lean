@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.ProjectivePlane.Hyperplane
 public import ComplexGeometry.LineBundle.Pullback.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
 
 /-!
 # The two coordinates of a pencil of lines in the plane

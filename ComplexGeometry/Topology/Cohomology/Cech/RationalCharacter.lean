@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
+import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
+public import ANNS.ChapterII.TransitionEdges
 
 /-!
 # Apply a rational character to a locally constant cocycle

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.SurfaceDualCup
+public import ANNS.ChapterIII.DualBundle
 
 @[expose] public section
 

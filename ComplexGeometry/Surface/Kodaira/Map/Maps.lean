@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Map.Lift
-public import ComplexGeometry.Surface.Kodaira.Primary.PrimaryAffine
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
-public import ComplexGeometry.Topology.Covering.Homology.LiftPowers
+import ComplexGeometry.Surface.Kodaira.Map.Lift
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Topology.Covering.Homology.LiftPowers
+public import ComplexGeometry.Algebra.Affine.FiberMap
+public import ComplexGeometry.Surface.Kodaira.Presentation
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # Holomorphic maps between affine presentations

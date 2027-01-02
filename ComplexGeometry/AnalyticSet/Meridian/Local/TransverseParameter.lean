@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Curve.Chart.CurveParameter
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # An arc transverse to a fiber at a regular point

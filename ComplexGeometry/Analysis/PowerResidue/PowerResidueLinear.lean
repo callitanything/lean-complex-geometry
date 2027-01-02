@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.PowerResidue.PowerResidueIntegral
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueIntegral
+public import ComplexGeometry.Analysis.PowerResidue.Basic
 
 /-!
 # Dependence of the residue sum on holomorphic germs

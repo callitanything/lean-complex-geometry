@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
 public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
 
 /-!
 # The intrinsic complex structure on a subset given by holomorphic slices

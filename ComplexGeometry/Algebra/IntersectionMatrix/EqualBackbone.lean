@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.EqualEdge
+import ComplexGeometry.Algebra.IntersectionMatrix.EqualEdge
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # The backbone of a primitive equal-weight branch graph -/
 

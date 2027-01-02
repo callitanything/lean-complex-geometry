@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactEulerStep
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactEulerStep
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+public import ComplexGeometry.Surface.Normalization.TotalDelta
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Divisor.Component.SupportedWeights
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
 
 /-!
 # Riemann–Roch for ambient lines restricted to a compact divisor

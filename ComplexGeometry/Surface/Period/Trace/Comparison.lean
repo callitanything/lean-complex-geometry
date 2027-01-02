@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Period.Trace.Potentials
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+import ComplexGeometry.Surface.Period.Potential.ClosedCurvature
+import ComplexGeometry.Surface.Period.Potential.LocalComparison
 
 /-!
 # Imaginary differences from solvability of trace equations

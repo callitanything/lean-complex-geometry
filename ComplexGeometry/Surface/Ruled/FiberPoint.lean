@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.SectionDivisor
-public import ComplexGeometry.Curve.Degree.SimpleZerosDegree
-public import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
+import ComplexGeometry.Surface.Ruled.SectionDivisor
+import ComplexGeometry.Curve.Degree.SimpleZerosDegree
+import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Divisor.DefiningSection.Basic
 
 /-!
 # Restriction of a horizontal section to a fiber

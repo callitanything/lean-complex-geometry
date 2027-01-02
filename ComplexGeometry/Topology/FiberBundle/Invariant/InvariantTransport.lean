@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
-public import ComplexGeometry.Topology.FiberBundle.Transport.TransportPullback
+import ComplexGeometry.Topology.FiberBundle.Transport.TransportPullback
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeTransport
 
 /-!
 # Transporting an invariant class to the other fibers

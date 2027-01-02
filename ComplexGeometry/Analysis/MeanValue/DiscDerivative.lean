@@ -2,8 +2,8 @@ module
 
 public import ComplexGeometry.Analysis.MeanValue.CauchyRiemann
 public import ComplexGeometry.Analysis.MeanValue.DiscKernel
-public import ComplexGeometry.Analysis.MeanValue.MeanDerivative
-public import ComplexGeometry.Analysis.MeanValue.RadialMean
+import ComplexGeometry.Analysis.MeanValue.MeanDerivative
+import ComplexGeometry.Analysis.MeanValue.RadialMean
 
 /-!
 # The Cauchy-Riemann operator and local averaging

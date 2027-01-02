@@ -3,6 +3,9 @@ module
 public import ComplexGeometryHRR.SurfaceDetNaturality
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Tangent
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.CanonicalLine
+public import ANNS.ChapterIII.TangentBundleObject
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 @[expose] public section
 

@@ -1,7 +1,15 @@
 module
 
 public import ComplexGeometry.LineBundle.Curvature.Weight
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
+public import ComplexGeometry.LineBundle.Curvature.Gauge
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+import ComplexGeometry.LineBundle.Curvature.Logarithm
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Surface.Period.Potential.LocalDefect
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Gluing the curvature form

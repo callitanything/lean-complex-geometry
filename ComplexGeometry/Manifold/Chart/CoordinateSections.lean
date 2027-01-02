@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import ComplexGeometry.Manifold.Canonical.Coordinates.ChartFrame
+public import ComplexGeometry.Manifold.Function.Basic
 
 /-!
 # Holomorphic sections on a chart after a linear change of coordinates

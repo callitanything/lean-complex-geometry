@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorVanishing
-public import ComplexGeometry.Curve.Degree.DistinctZerosDegree
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorVanishing
+import ComplexGeometry.Curve.Degree.DistinctZerosDegree
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A point count sufficient for first cohomology vanishing on a compact divisor

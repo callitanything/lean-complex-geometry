@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Germ.RestrictedLinear
+import ComplexGeometry.Sheaf.InverseImage.Germ.RestrictedLinear
 public import ComplexGeometry.Sheaf.DirectImage.Local.LocalRepresentative
-public import ComplexGeometry.Sheaf.Open.Structure.OpenUnitIso
+import ComplexGeometry.Sheaf.Open.Structure.OpenUnitIso
 
 /-!
 # Checking agreement of local morphisms after a global postcomposition

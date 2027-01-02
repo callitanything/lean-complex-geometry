@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeCriterion
+import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeCriterion
 public import ComplexGeometry.Sheaf.Coherent.Grauert
 public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
+public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdge
 
 /-!
 # Global degree-one classes as sections of a higher direct image

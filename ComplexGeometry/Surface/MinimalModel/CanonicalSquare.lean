@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
-public import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+import ComplexGeometry.Manifold.Modification.Comparison
+import ComplexGeometry.Surface.Intersection.Pairing.ModificationIntersection
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownLength
 
 /-!
 # The canonical square and the number of point contractions

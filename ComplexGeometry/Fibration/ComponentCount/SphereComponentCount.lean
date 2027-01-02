@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.ComponentCount.Basic
-public import ComplexGeometry.Fibration.Plane.PunctureCover
-public import ComplexGeometry.Fibration.Plane.PuncturedSphere
-public import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Fibration.ComponentCount.Basic
+import ComplexGeometry.Fibration.Plane.PunctureCover
+import ComplexGeometry.Fibration.Plane.PuncturedSphere
+import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+import ComplexGeometry.Fibration.Plane.PunctureChart
 
 /-!
 # Counting the components of the fibers over a finite set on the sphere

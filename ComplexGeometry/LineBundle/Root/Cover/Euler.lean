@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Cover.Cohomology
-public import ComplexGeometry.LineBundle.Cohomology.ChernEuler
+import ComplexGeometry.LineBundle.Root.Cover.Cohomology
+import ComplexGeometry.LineBundle.Cohomology.ChernEuler
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.LineBundle.Root.Local
+import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Divisor.Structure.DivisorEuler
 
 /-!
 # Euler characteristic of a root covering

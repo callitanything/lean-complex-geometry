@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Rank.GlobalFrameDimension
-public import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
-public import ComplexGeometry.LineBundle.Exponential.Range
+import ComplexGeometry.Sheaf.Module.Rank.GlobalFrameDimension
+import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
+import ComplexGeometry.LineBundle.Exponential.Range
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Chern
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+import ComplexGeometry.Curve.Sphere.Basic
 
 /-!
 # A basis of the first holomorphic cohomology group from an edge section

@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Classification
-public import ComplexGeometry.Surface.Kodaira.Order
+import ComplexGeometry.Surface.AlgebraicDimension.One.Classification
+import ComplexGeometry.Surface.Kodaira.Order
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Torus.FirstBetti
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # Recognition by Kodaira dimension and the first Betti number in algebraic dimension one

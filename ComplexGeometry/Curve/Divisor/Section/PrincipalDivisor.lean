@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrameIso
+import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrameIso
 public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrame
 
 /-!
 # Principal divisors and degree

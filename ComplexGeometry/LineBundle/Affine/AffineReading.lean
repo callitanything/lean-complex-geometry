@@ -2,7 +2,11 @@ module
 
 public import ComplexGeometry.Manifold.Immersion.AffineSlice
 public import ComplexGeometry.Analysis.Gluing.Charts.AffineChartLimit
-public import ComplexGeometry.Fibration.Section.Chart.FiberSolutions
+public import ComplexGeometry.Fibration.Section.Chart.FiberTransitions
+public import ComplexGeometry.Fibration.Section.Chart.FiniteFiberCover
+public import ComplexGeometry.LineBundle.Affine.CoverLine
+public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
+import ComplexGeometry.Fibration.Section.Chart.FiberReading
 
 /-!
 # Reading an affine section in a finite cover of a regular fiber

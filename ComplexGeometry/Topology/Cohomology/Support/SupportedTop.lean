@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Support.SupportedPoint
-public import ComplexGeometry.Topology.Cohomology.Support.TopEvaluation
+import ComplexGeometry.Topology.Cohomology.Support.TopEvaluation
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
 
 /-!
 # Top classes represented at a single point

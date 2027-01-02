@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticAddition
+import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticAddition
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Manifold.Product.ComplexProductMap
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Fibration.Tube.Comparison.ProductDetection
 
 /-!
 # Additivity of the first holomorphic pullback for elliptic targets

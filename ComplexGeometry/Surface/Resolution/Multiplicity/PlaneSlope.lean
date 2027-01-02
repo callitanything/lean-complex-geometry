@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Resolution.Multiplicity.PlaneDirection
+import ComplexGeometry.Surface.Resolution.Equation.PlaneInverse
 
 /-!
 # Coordinate changes between affine blow-up charts

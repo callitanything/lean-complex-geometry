@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
-public import ComplexGeometry.LineBundle.Section.AssociatedIso
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
+import ComplexGeometry.LineBundle.Section.AssociatedIso
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.LineBundle.Morphism.Iso
 
 /-!
 # Defining sections of smooth hypersurfaces

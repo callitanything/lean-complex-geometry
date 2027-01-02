@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceKernel
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceKernel
+import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
+public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # A single meridian for a compact irreducible hypersurface

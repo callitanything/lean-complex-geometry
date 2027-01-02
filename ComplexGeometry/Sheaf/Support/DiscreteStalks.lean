@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Stalk.StalkExact
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 public import Oka.AbGlue
 public import Oka.FiniteCohomology
 public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
 
 /-!
 # Cohomology for modules with closed discrete support

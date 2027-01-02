@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
-public import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
-public import ComplexGeometry.Surface.Ruled.FiberLine
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
+import ComplexGeometry.Surface.Ruled.FiberLine
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.Surface.Ruled.BundleCriterion
 
 /-!
 # Degree on an arbitrary fiber of a holomorphic projective line bundle

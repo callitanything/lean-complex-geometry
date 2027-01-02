@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.TypeN.Parameters
+import ComplexGeometry.Surface.Inoue.TypeN.Parameters
+public import ComplexGeometry.Surface.Inoue.Map.Equations
+import ComplexGeometry.Analysis.Gluing.Charts.AffineChartDerivative
+import ComplexGeometry.Fibration.Section.Chart.FiberSolutions
 
 /-!
 # Holomorphic dependence of the horizontal coordinate

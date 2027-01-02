@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.Polynomial.IndependentMonomials
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.RingTheory.AlgebraicIndependent.Defs
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.RingTheory.MvPolynomial.Basic
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # The monomial test for algebraic independence in finitely many variables

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
 public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Covering.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Fibers under base change along a continuous map

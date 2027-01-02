@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFiber.ProductDivisor
-public import ComplexGeometry.Surface.Fibration.BaseChange.CartierFiberEuler
+import ComplexGeometry.Fibration.RegularFiber.ProductDivisor
+import ComplexGeometry.Surface.Fibration.BaseChange.CartierFiberEuler
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A line bundle on a product with a connected curve has constant Euler characteristic on slices

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Growth.LowerMultiples
-public import ComplexGeometry.Algebra.Polynomial.GrowthOnSupport
-public import ComplexGeometry.Manifold.Canonical.Growth.TaylorBound
+import ComplexGeometry.Manifold.Canonical.Growth.LowerMultiples
+import ComplexGeometry.Algebra.Polynomial.GrowthOnSupport
+import ComplexGeometry.Manifold.Canonical.Growth.TaylorBound
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 
 /-!
 # Lower growth on multiples and two-sided growth on the support

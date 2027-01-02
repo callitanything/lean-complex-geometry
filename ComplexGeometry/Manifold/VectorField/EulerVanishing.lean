@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceEuler
-public import ComplexGeometry.Manifold.VectorField.PositiveCovector
+import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceEuler
+import ComplexGeometry.Manifold.VectorField.PositiveCovector
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Manifold.VectorField.ContinuousVelocity
 
 /-!
 # Vanishing of the Euler characteristic from a nowhere zero field

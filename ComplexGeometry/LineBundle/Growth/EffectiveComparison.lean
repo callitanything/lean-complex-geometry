@@ -1,11 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.PowerDivisibility
-public import ComplexGeometry.LineBundle.Tensor.Map
-public import ComplexGeometry.LineBundle.Section.Identity
-public import ComplexGeometry.LineBundle.Bundle
-public import ComplexGeometry.Divisor.Residual.CancelSectionGerm
-public import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.Divisor.Equation.PowerDivisibility
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+import ComplexGeometry.Divisor.Equation.CoprimeDivisors
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Comparing dimensions of twisted powers along an effective difference

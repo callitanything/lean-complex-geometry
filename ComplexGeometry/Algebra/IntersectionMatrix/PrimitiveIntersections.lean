@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.IntegralIntersection
+import ComplexGeometry.Algebra.IntersectionMatrix.IntegralIntersection
+public import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveWeights
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # Intersections of nonnegative combinations on a connected support

@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Dolbeault.FirstOrderSymbol
+import ComplexGeometry.Analysis.Dolbeault.FirstOrderSymbol
 public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
-public import ComplexGeometry.Analysis.Dolbeault.ProductSections
 public import ComplexGeometry.Analysis.Dolbeault.FirstJet
+import ComplexGeometry.Analysis.Dolbeault.SymbolExact
 
 /-! # Normal parity coordinates and the Dolbeault commutator
 

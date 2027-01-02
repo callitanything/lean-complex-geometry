@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Homotopy.Lifting

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Reduction
-public import ComplexGeometry.Surface.MinimalModel.Torsion
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
 public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.Surface.MinimalModel.Basic
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
 
 /-!
 # Distinguishing canonical order from the first pluricanonical degree under blowdown

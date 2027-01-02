@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.Divisor
-public import ComplexGeometry.Fibration.VerticalDivisor.UniqueDirectImage
+import ComplexGeometry.Fibration.Evaluation.Ratio.Divisor
+import ComplexGeometry.Fibration.VerticalDivisor.UniqueDirectImage
 import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import Mathlib.Topology.LocallyFinsupp
+import ComplexGeometry.Fibration.DirectImage.Adjunction
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 
 /-!
 # Independence of the presentation of the direct image

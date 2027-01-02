@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 public import Mathlib.Topology.Sets.Opens
+public import Mathlib.Topology.Covering.Quotient
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Preferred local lifts and the corresponding group elements

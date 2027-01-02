@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ScalarHarmonic
+public import ComplexGeometry.Manifold.Hermitian.Dolbeault
+import ComplexGeometry.Manifold.Hermitian.Hodge
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormHarmonic
 
 /-!
 # Scalar harmonic representatives in arbitrary coordinates

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Uniformization.CurveTrajectory
+import ComplexGeometry.Curve.Uniformization.CurveTrajectory
 public import ComplexGeometry.Torus.TranslationProjection
-public import ComplexGeometry.Manifold.Quotient.CommonQuotient
+import ComplexGeometry.Manifold.Quotient.CommonQuotient
+public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
 
 /-!
 # Uniformization of a compact curve with a nonvanishing holomorphic vector field

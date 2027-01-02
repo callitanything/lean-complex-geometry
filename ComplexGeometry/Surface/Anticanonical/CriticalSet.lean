@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.Quartic
-public import ComplexGeometry.Surface.Anticanonical.RegularMember
+import ComplexGeometry.Surface.Anticanonical.Quartic
+import ComplexGeometry.Surface.Anticanonical.RegularMember
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.DefiningSection.Transport
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+import ComplexGeometry.Surface.Anticanonical.TransverseSection
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
 
 /-!
 # A finite intersection supported at the critical points

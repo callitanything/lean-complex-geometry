@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Exponential.Injection
-public import ComplexGeometry.Fibration.Sphere.Edge.FrameConsequences
+import ComplexGeometry.LineBundle.Exponential.Injection
+import ComplexGeometry.Fibration.Sphere.Edge.FrameConsequences
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Chern
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Uniqueness of the exponential parameter for vanishing first Betti number

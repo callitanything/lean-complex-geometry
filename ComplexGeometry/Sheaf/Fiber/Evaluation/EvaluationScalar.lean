@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingScalarAlong
-public import ComplexGeometry.Sheaf.DirectImage.Projection.ModuleProjection
+import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingScalarAlong
+import ComplexGeometry.Sheaf.DirectImage.Projection.ModuleProjection
+public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeValue
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
 
 /-!
 # Evaluating a local multiple on a fiber

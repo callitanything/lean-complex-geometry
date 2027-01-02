@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.DivisorFunctions
 public import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
+public import ComplexGeometry.Curve.Point.Kernel
+public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
+public import ComplexGeometry.Divisor.Structure.DivisorFunctions
 
 /-!
 # The local equation of a section as a contraction

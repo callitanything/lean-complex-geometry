@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Family.OneForm
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothLoopPeriods
+import ComplexGeometry.Manifold.OneForm.Integral.SmoothLoopPeriods
+public import ComplexGeometry.Manifold.UpperHalfPlane.UpperLogForm
+public import ComplexGeometry.Surface.Inoue.Family.InoueOverOpen
+import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
+import ComplexGeometry.Fibration.Connected.FiberTrace
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormRealization
+import ComplexGeometry.Manifold.OneForm.Integral.OneFormNaturality
+import ComplexGeometry.Manifold.OneForm.Integral.Path
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Manifold.OneForm.Integral.SmoothRepresentative
+import ComplexGeometry.Surface.Inoue.Period.TubePeriod
 
 /-!
 # Positive integrals on smooth loops in each Inoue fiber

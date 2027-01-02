@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Group.Powers
+import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
 
 /-!
 # Triangular affine maps and the Kodaira period groups

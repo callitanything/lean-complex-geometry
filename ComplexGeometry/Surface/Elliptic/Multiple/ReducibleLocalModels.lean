@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Curve.Branch.LocalModelIncompatibility
-public import ComplexGeometry.Surface.Elliptic.Component.NormalForm
-public import ComplexGeometry.Surface.Elliptic.Component.FiberNodes
-public import ComplexGeometry.Surface.Elliptic.Nodal.MultipleFiberNodes
+import ComplexGeometry.Curve.Branch.LocalModelIncompatibility
+import ComplexGeometry.Surface.Elliptic.Component.NormalForm
+import ComplexGeometry.Surface.Elliptic.Component.FiberNodes
+import ComplexGeometry.Surface.Elliptic.Nodal.MultipleFiberNodes
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
 
 /-! # Nodal local models for reducible multiple fibers -/
 

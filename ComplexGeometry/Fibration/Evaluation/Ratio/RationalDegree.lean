@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.DivisorDegree
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Topology.LocallyFinsupp
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Rounding a rational divisor on a compact space

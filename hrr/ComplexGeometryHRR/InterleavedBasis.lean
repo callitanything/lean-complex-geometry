@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.RealToHolomorphic
 public import AtiyahSinger.Topology.ComplexBundleRealOrientation
 public import Mathlib.Tactic.FinCases
+import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

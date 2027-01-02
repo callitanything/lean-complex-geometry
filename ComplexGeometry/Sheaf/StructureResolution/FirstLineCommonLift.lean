@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeStructureLift
-public import ComplexGeometry.Fibration.Residue.Pairing.PairingLifts
+import ComplexGeometry.Fibration.Tube.Comparison.TubeStructureLift
+import ComplexGeometry.Fibration.Residue.Pairing.PairingLifts
+public import ComplexGeometry.Fibration.Residue.Pairing.FirstPairing
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
 
 /-!
 # Common representatives for a chosen local section of the first image

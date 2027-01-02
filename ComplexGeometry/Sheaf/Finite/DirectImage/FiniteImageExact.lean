@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Finite.DirectImage.FiniteImage
+import ComplexGeometry.Sheaf.Finite.DirectImage.FiniteImage
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 public import Mathlib.CategoryTheory.Abelian.Exact
+public import Mathlib.Topology.Sheaves.Functors
 
 /-!
 # Exact direct image for a finite map

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.PairLength
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Length of a quotient computed from two surjections

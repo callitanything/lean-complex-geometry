@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.Intersection
+import ComplexGeometry.Surface.Blowup.Numerical.Intersection
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
 
 /-!
 # Products of total and strict transforms and the canonical square

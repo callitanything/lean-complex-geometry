@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Curve.Germ.CurveDivisibility
 public import ComplexGeometry.Manifold.Function.Basic
+public import ComplexGeometry.Curve.Germ.CurveOrder
 
 /-!
 # Holomorphic quotients at a specified point of a smooth curve

@@ -2,6 +2,19 @@ module
 
 public import ComplexGeometry.Fibration.FiberCover.ComponentFiberEquiv
 public import ComplexGeometry.Surface.TorusCover.TorusComponent
+public import ComplexGeometry.Torus.Basic
+public import TauCeti.Geometry.Manifold.Instances.Quotient
+public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+public import ComplexGeometry.Surface.Classification.CanonicalComponent
+public import ComplexGeometry.Surface.Kodaira.Ascent
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.Kodaira.Tower
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import TauCeti.Topology.Algebra.ConstMulAction
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+public import Mathlib.Analysis.RCLike.Lemmas
+public import Mathlib.Topology.Metrizable.Uniformity
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The surface over a regular fiber of the base family

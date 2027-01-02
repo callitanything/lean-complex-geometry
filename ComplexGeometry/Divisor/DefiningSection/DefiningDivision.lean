@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Divisor.DefiningSection.Basic
 public import ComplexGeometry.Divisor.Arc.ArcOrder
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # Division by a transverse section and the order of the quotient

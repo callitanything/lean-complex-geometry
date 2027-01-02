@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Real.IntegralValues
-public import ComplexGeometry.Topology.Homology.Singular.RealNaturality
+import ComplexGeometry.Topology.Homology.Singular.RealNaturality
 
 /-!
 # Integral chains with real coefficients

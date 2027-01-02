@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
-public import ComplexGeometry.Sheaf.Module.Frame.FrameMultiple
-public import ComplexGeometry.Fibration.IntegralFrame.RegularPrimitiveSection
+import ComplexGeometry.Sheaf.Module.Frame.FrameMultiple
+import ComplexGeometry.Fibration.IntegralFrame.RegularPrimitiveSection
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Passing from a holomorphic frame to the image of a primitive integral section

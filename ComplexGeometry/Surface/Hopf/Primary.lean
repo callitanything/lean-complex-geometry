@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Hopf.Group
-public import ComplexGeometry.Manifold.Covering.IntermediateCover
+import ComplexGeometry.Surface.Hopf.Group
+import ComplexGeometry.Manifold.Covering.IntermediateCover
+public import ComplexGeometry.Analysis.Contraction.CompactContraction
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCharacter
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Covering.Quotient
+import ComplexGeometry.Surface.Hopf.Fundamental
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
 
 /-!
 # Primary covers of Hopf manifolds

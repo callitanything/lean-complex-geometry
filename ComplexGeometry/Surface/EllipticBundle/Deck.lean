@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Coordinates
-public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The fundamental group extension of an elliptic bundle

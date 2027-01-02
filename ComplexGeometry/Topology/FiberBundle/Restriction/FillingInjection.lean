@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.VerticalInjection
-public import ComplexGeometry.Topology.FiberBundle.Restriction.NestedTube
+import ComplexGeometry.Topology.FiberBundle.Exact.VerticalInjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.NestedTube
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Injectivity for a larger tube from the kernel of the inclusion of a smaller tube

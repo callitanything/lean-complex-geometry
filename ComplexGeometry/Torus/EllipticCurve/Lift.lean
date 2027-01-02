@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Rotation.EllipticUnit
-public import ComplexGeometry.Torus.Lift
+import ComplexGeometry.Algebra.Lattice.Rotation.EllipticUnit
 import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import ComplexGeometry.Torus.TranslationProjection
+import ComplexGeometry.Analysis.Lattice.Affine.Basic
 
 /-!
 # Linear parts of lifts of automorphisms of an elliptic curve

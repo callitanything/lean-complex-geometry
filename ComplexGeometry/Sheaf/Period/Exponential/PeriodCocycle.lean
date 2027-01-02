@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Lattice.DiscretePeriod
+import ComplexGeometry.Topology.Lattice.DiscretePeriod
 public import ANNS.ChapterII.TransitionEdges
 
 /-!

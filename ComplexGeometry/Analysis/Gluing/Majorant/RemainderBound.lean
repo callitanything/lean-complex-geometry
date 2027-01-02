@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Arc.ArcSubstitution
+import ComplexGeometry.Analysis.Gluing.Majorant.NonlinearSum
 
 /-!
 # Norm of a nonlinear coefficient in terms of scalar coefficient bounds

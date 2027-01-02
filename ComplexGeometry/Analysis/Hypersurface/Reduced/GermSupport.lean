@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSeparation
-public import ComplexGeometry.Algebra.Polynomial.PrimeWeights
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSeparation
+import ComplexGeometry.Algebra.Polynomial.PrimeWeights
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
 
 /-!
 # A common set of primes for two analytic equations

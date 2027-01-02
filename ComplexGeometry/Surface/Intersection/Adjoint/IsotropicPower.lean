@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.FreePencil
+import ComplexGeometry.Surface.Intersection.Adjoint.FreePencil
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Intersection.Adjoint.Sections
 
 /-!
 # Moving pencils from an isotropic line of negative canonical degree

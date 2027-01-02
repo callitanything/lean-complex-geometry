@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Sheaf
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Resolution.ClassOfCycle
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Resolution.ModuleIterate
-public import ComplexGeometry.Sheaf.InverseImage.Restriction.RingSheafEquivalence
+import ComplexGeometry.Sheaf.InverseImage.Restriction.RingSheafEquivalence
 public import ANNS.ChapterIII.DolbeaultFineResolutions
+public import ANNS.ChapterII.UnderlyingDescent
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 /-!
 # Sheaves of forms over the holomorphic functions of the library

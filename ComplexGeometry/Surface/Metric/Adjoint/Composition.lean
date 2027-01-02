@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Manifold.DifferentialOperator.Index.Pairs
 public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Hodge.Index
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Codifferential
 

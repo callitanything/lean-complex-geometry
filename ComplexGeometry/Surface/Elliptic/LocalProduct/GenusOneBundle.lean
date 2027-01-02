@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Uniformization.GenusOneUniformization
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.ProductBundle
-public import ComplexGeometry.Surface.EllipticBundle.Basic
+import ComplexGeometry.Curve.Uniformization.GenusOneUniformization
+import ComplexGeometry.Surface.Elliptic.LocalProduct.ProductBundle
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
 
 /-!
 # Recognizing an elliptic bundle over a genus one base

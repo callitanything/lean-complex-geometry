@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantTransport
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeTransport
 
 /-!
 # Restriction of monodromy invariants across extra punctures

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
 public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Covering.Basic
+import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # Continuous lifts of proper open maps through coverings

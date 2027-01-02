@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.LocalFractions
-public import ComplexGeometry.Manifold.Meromorphic.DescendQuotient
-public import ComplexGeometry.LineBundle.Meromorphic.DetectPullback
+import ComplexGeometry.Manifold.Modification.LocalFractions
+import ComplexGeometry.Manifold.Meromorphic.DescendQuotient
+import ComplexGeometry.LineBundle.Meromorphic.DetectPullback
 public import ComplexGeometry.Manifold.Meromorphic.Pullback
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
 
 /-!
 # Meromorphic descent over a finite center

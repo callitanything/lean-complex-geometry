@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.FiberCover.FiberRoot
-public import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
+import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
 public import ComplexGeometry.Topology.Map.Components.EmbeddedComponent
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
 
 /-!
 # Component covers of a smooth fiber by adjunction

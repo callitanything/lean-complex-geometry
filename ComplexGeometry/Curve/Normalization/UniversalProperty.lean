@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Regular.DiscreteAnalyticCurve
-public import ComplexGeometry.Curve.Normalization.Uniqueness
-public import ComplexGeometry.Surface.Normalization.Local.PuncturedSupport
+import ComplexGeometry.AnalyticSet.Regular.DiscreteAnalyticCurve
+import ComplexGeometry.Surface.Normalization.Local.PuncturedSupport
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.Basic
+import ComplexGeometry.Curve.Normalization.Lift
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Lifting nonconstant holomorphic curves to the normalization

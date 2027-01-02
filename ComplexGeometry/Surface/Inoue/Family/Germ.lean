@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Universal
-public import ComplexGeometry.Surface.Inoue.Map.Equivalence
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealUpperAffine
+public import ComplexGeometry.Surface.Inoue.Basic
 
 /-!
 # The horizontal coordinate as a germ on an Inoue surface

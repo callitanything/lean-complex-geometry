@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Germ.AmbientGerm
-public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
 public import ComplexGeometry.Sheaf.Stalk.StalkEvaluationExtension
+public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicOpenUnit
+public import ComplexGeometry.Sheaf.StructureResolution.Basic
 
 /-!
 # Pointwise values in the ambient injective presentation

@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
-public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+import ANNS.ChapterII.CechBaseExt
 
 /-!
 # Independence of the neighborhood for a local scalar

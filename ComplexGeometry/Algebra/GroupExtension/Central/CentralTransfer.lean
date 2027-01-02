@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Algebra.Character.InvariantCharacters
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
+public import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Data.EReal.Operations
+import Mathlib.GroupTheory.Transfer
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Restricting real characters to a central subgroup in a finite tower

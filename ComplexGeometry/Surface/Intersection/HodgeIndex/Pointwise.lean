@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.Orientation
-public import ComplexGeometry.Surface.Period.Pointwise.Volume
+import ComplexGeometry.Surface.Period.Pointwise.Orientation
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.TwoForm
 public import Mathlib.Analysis.RCLike.Extend
+public import ComplexGeometry.Surface.Period.Pointwise.Trace
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import TauCeti.LinearAlgebra.Complex.Orientation
+import Mathlib.Algebra.Order.Ring.Star
 
 /-!
 # Two-forms orthogonal to a positive form

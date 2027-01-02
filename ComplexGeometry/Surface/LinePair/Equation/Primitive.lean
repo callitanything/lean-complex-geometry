@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Equation.Parallel
+import ComplexGeometry.Surface.LinePair.Equation.Wedge
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Closed forms in a parallel frame

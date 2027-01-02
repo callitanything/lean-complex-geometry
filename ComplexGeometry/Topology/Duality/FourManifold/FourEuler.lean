@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Betti.BettiDuality
+import ComplexGeometry.Topology.Betti.BettiDuality
+public import ComplexGeometry.Topology.Betti.Basic
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
 
 /-!
 # Betti numbers of a closed oriented four-manifold

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Residue.ResiduePairingAgreement
+import ComplexGeometry.Surface.Elliptic.Residue.ResiduePairingAgreement
+public import ComplexGeometry.Surface.Elliptic.Residue.LocalResiduePairing
 
 /-!
 # Gluing the residue pairing of the two image lines

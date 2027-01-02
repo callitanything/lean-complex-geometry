@@ -1,9 +1,14 @@
 module
-public import ComplexGeometry.Curve.Sphere.Branched.ThreeValueTransport
-public import ComplexGeometry.Curve.Sphere.Branched.DihedralRamification
-public import ComplexGeometry.Curve.Sphere.Branched.Spherical233
-public import ComplexGeometry.Curve.Sphere.Branched.Spherical234
-public import ComplexGeometry.Curve.Sphere.Branched.Spherical235
+import ComplexGeometry.Curve.Sphere.Branched.ThreeValueTransport
+import ComplexGeometry.Curve.Sphere.Branched.DihedralRamification
+import ComplexGeometry.Curve.Sphere.Branched.Spherical233
+import ComplexGeometry.Curve.Sphere.Branched.Spherical234
+import ComplexGeometry.Curve.Sphere.Branched.Spherical235
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Curve.Sphere.Branched.DihedralFinite
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! # Three-value maps for spherical multiplicities -/
 

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Adjunction.FiberTubeJacobian
-public import ComplexGeometry.Fibration.Residue.Sum.PrincipalPartTraceSum
+import ComplexGeometry.Fibration.Adjunction.FiberTubeJacobian
+import ComplexGeometry.Fibration.Residue.Sum.PrincipalPartTraceSum
 public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Residue.Sum.StructureResidueSum
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # Horizontal trace on the ambient level set

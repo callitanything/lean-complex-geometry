@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.Derivative.LocalInverse
 import ComplexGeometry.Algebra.LinearMap.ComplementSurjection
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Holomorphic coordinates at regular points

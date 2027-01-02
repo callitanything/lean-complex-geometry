@@ -1,7 +1,19 @@
 module
-public import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
-public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.NumericalTwist
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.NumericalTwist
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Surface.Divisor.Cohomology.TwistCohomology
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Cohomology of nonnegative powers of an effective line

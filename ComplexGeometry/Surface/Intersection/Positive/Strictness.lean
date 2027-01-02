@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Positive.Proportionality
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Strictness in the exceptional directions

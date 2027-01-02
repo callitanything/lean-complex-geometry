@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductFundamentalKernel
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ConnectedLocalProducts
-public import ComplexGeometry.Topology.Homology.DegreeOne.HurewiczExact
-public import ComplexGeometry.Topology.Homology.DegreeOne.FiniteFirstHomology
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductFundamentalKernel
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ConnectedLocalProducts
+import ComplexGeometry.Topology.Homology.DegreeOne.HurewiczExact
+import ComplexGeometry.Topology.Homology.DegreeOne.FiniteFirstHomology
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.RingTheory.Finiteness.Defs
+import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Right exactness on integral first homology for local products

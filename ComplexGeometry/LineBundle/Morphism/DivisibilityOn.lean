@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.LocalDivisibility
-public import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+import ComplexGeometry.LineBundle.Section.DenseExtension
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Checking divisibility on neighborhoods of the zero set

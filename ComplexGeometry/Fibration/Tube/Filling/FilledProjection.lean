@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Local.ProjectedMeridian
-public import ComplexGeometry.Fibration.Connected.FiberTrace
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.RationalMeridians
+import ComplexGeometry.AnalyticSet.Meridian.Local.ProjectedMeridian
+import ComplexGeometry.Fibration.Connected.FiberTrace
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.RationalMeridians
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # The kernel of filling a fiber projects nontrivially on first homology

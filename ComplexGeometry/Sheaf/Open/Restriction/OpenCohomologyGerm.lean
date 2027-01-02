@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
 public import Oka.CartanSerre
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
+public import Oka.ModuleSupport
+import Oka.GrauertSupport
 
 /-!
 # Degree-zero cohomology of an open restriction and its germs

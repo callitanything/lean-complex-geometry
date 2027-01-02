@@ -1,6 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Modification.Difference
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
+import ComplexGeometry.Surface.Blowup.Transform.TransformDifference
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.Surface.Contraction.Canonical
 
 /-!
 # Transforming a line bundle to square zero

@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.MeetingCurves
-public import ComplexGeometry.Surface.Elliptic.Canonical.BaseMap
-public import ComplexGeometry.Surface.AlgebraicDimension.One.VerticalDegree
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
-public import ComplexGeometry.Divisor.Component.NegativeRestriction
+import ComplexGeometry.Surface.Exceptional.MeetingCurves
+import ComplexGeometry.Surface.Elliptic.Canonical.BaseMap
+import ComplexGeometry.Surface.AlgebraicDimension.One.VerticalDegree
+import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
+import ComplexGeometry.Divisor.Component.NegativeRestriction
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Surface.Exceptional.ExceptionalIntersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Distinct exceptional curves are disjoint in algebraic dimension at most one

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeSymmetry
-public import ComplexGeometry.Surface.Divisor.Component.ReducedComponentSplit
+import ComplexGeometry.Surface.Divisor.Component.ReducedComponentSplit
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # Degrees of effective divisors with support in one compact curve

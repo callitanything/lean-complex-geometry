@@ -1,8 +1,13 @@
 module
 
+public import Mathlib.Algebra.Group.Subgroup.Defs
 public import ComplexGeometry.Algebra.LinearMap.PrincipalMinors
 public import ComplexGeometry.Manifold.Germ.ScalarPersistence
 public import ComplexGeometry.Curve.Germ.Principal
+public import ComplexGeometry.Manifold.Germ.ScalarGerm
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.Matrix.Rank
+import ComplexGeometry.Manifold.Germ.GermCoordinates
 
 /-!
 # Local constancy of the rank of a matrix of germs on a complex curve

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.Pairing.TracePairingUnit
+import ComplexGeometry.Fibration.Residue.Pairing.TracePairingUnit
 public import ComplexGeometry.Fibration.Residue.Trace.ResidueMultiplier
 public import ComplexGeometry.Fibration.Residue.Trace.OpenResidueTrace
+import ComplexGeometry.Curve.Trace.OpenTraceCoefficient
 
 /-!
 # Detecting a unit by the order of the two-form along a horizontal branch

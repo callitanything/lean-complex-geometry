@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Period.IntegralComparison
-public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedCoefficientValue
+import ComplexGeometry.Fibration.Sphere.Period.IntegralComparison
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientLift
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicReducedValue
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Fibration.Sphere.Period.IntegralLift
 
 /-!
 # A global integral section whose holomorphic image is detected on every reduced fiber

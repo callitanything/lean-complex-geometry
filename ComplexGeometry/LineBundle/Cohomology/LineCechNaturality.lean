@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Cohomology.LineCech
-public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 
 /-!
 # Naturality of Čech comparison for line bundles

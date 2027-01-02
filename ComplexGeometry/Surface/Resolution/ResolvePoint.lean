@@ -1,6 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Resolution.ResolutionOn
+public import ComplexGeometry.Surface.Resolution.MaximalMultiplicity
+public import ComplexGeometry.Surface.Resolution.Multiplicity.SurfaceContact
+import ComplexGeometry.Surface.Resolution.Equation.ContactDrop
+import ComplexGeometry.Surface.Resolution.SingularSuccessor
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Following one singular point until the multiplicity drops

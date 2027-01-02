@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Stalk.StalkExact
-public import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
 
 /-!
 # Germs of direct images at a chosen point of a fiber

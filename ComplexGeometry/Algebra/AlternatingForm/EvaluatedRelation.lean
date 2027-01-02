@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.CyclicProducts
-public import ComplexGeometry.Algebra.LinearMap.DescendDependence
+import ComplexGeometry.Algebra.AlternatingForm.CyclicProducts
+import ComplexGeometry.Algebra.LinearMap.DescendDependence
+public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 
 /-!
 # An independent pair from a relation on all evaluations

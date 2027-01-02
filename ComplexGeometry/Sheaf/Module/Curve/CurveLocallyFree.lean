@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Curve.CurveFreeTuple
-public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCover
+import ComplexGeometry.Sheaf.Module.Curve.CurveFreeTuple
+import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCover
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Support.PointSupport
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 
 /-!
 # A criterion for local freeness on a smooth curve

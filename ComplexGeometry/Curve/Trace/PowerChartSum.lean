@@ -1,7 +1,13 @@
 module
 
 public import ComplexGeometry.Curve.Trace.LocalFormCoefficient
-public import ComplexGeometry.Curve.Trace.FiberTraceCoefficient
+import ComplexGeometry.Curve.Trace.FiberTraceCoefficient
+public import ComplexGeometry.Analysis.PowerResidue.Basic
+public import ComplexGeometry.Curve.Map.FiberRootCover
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueRegular
+import ComplexGeometry.Curve.Map.FiberRootSums
+import ComplexGeometry.Curve.Trace.DifferentialTraceChart
 
 /-!
 # Finite trace sums for arbitrary fields of covectors

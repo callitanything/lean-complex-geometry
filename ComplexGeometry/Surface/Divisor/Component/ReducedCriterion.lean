@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedUnit
-public import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeSymmetry
+import ComplexGeometry.Divisor.Reduced.ReducedUnit
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeSymmetry
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Divisor.Component.SupportedWeights
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
 
 /-!
 # Reducedness from the intersection with the reduced support

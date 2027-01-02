@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Projection.FiniteCover
+import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
 
 /-!
 # Restricting a decomposition of sections to an open set

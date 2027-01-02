@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.LinePresentation
 public import ComplexGeometryHRR.ChernWeil.ProjectiveDegreeTwo
+import AtiyahSinger.Geometry.SmoothBundlePullback
 
 /-!
 # Line cocycles spanned by vectors

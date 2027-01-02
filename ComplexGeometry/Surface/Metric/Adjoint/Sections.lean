@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Metric.Adjoint.Composition
+import ComplexGeometry.Surface.Metric.Adjoint.Composition
+public import TauCeti.Analysis.Calculus.CoordinateDeriv
+public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Hodge.Basic
+public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Section
+import ComplexGeometry.Manifold.DifferentialOperator.Index.Composition
+import ComplexGeometry.Manifold.DifferentialOperator.Index.Pairs
 
 /-!
 # The kernel on sections

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.ScaledTimeQuotient
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.TimeQuotientRelation
-public import ComplexGeometry.Manifold.Quotient.PartialQuotient
+import ComplexGeometry.Surface.Elliptic.LocalProduct.ScaledTimeQuotient
+import ComplexGeometry.Surface.Elliptic.LocalProduct.TimeQuotientRelation
+import ComplexGeometry.Manifold.Quotient.PartialQuotient
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # Local trivialization from the fibers of an orbit map

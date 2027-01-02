@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.VerticalField.VectorFrame
-public import ComplexGeometry.Surface.Intersection.Local.CentralSlice
 public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
 
 /-!
 # Continuity and invertibility of the frame obtained from coordinates

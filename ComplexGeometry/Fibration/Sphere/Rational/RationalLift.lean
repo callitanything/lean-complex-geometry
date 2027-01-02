@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rational.RationalLinear
-public import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
+import ComplexGeometry.Fibration.Sphere.Rational.RationalLinear
+import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Sheaf.Period.Rational.RationalSectionModule
 
 /-!
 # Lifting rational sections to first cohomology of the total space

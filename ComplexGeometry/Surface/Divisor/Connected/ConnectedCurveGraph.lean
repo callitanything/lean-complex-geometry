@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Topology.Map.Components.IntersectionGraph
 public import ComplexGeometry.Surface.Fibration.Intersection.ComponentIntersection
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.AnalyticSet.Component.RegularComponentCover
 
 /-!
 # Connectedness and the graph of a compact analytic curve

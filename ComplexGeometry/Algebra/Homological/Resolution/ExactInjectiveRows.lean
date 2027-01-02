@@ -2,6 +2,12 @@ module
 
 public import ComplexGeometry.Algebra.Homological.Resolution.InjectiveRows
 public import Mathlib.CategoryTheory.Abelian.Exact
+public import Mathlib.Algebra.Homology.HomologicalComplex
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # Exactness of the complex of split injective rows

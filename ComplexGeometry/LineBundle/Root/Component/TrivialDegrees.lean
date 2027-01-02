@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Tube.TubeSupportedPower
-public import ComplexGeometry.Fibration.DirectImage.Frame.RegularTrivialFrame
+import ComplexGeometry.Fibration.BaseChange.Tube.TubeSupportedPower
+import ComplexGeometry.Fibration.DirectImage.Frame.RegularTrivialFrame
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Extending fiberwise triviality across a multiple fiber on a root cover

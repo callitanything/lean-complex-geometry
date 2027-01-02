@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Period.DiscIntegralPair
-public import ComplexGeometry.Fibration.Tube.Period.Restriction
-public import ComplexGeometry.Fibration.Tube.Period.TubeEdgeMultiple
-public import ComplexGeometry.Fibration.Plane.PlaneNeighborhood
+import ComplexGeometry.Fibration.Tube.Period.DiscIntegralPair
+import ComplexGeometry.Fibration.Tube.Period.Restriction
+import ComplexGeometry.Fibration.Tube.Period.TubeEdgeMultiple
+import ComplexGeometry.Fibration.Plane.PlaneNeighborhood
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeRestrict
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeValues
+import ComplexGeometry.Fibration.Tube.Period.DiscIntegralEdge
 
 /-!
 # A single integral multiple and a holomorphic cohomology relation on a smaller disc

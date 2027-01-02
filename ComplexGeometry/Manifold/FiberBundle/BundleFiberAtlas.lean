@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.FiberBundle.BundleChart
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
+import ComplexGeometry.Manifold.FiberBundle.BundleChart
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.RegularFiber.FiberCoordinate
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Comparing the model fiber of a holomorphic bundle with a level set

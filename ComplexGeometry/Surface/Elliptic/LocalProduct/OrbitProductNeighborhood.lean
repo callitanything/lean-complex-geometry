@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.OrbitProductChart
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.Surface.Elliptic.LocalProduct.OrbitProductChart
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # Constructing a local product from a holomorphic scale of the return lattice

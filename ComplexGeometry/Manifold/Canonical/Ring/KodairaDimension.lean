@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.Ratio
+import ComplexGeometry.Manifold.Canonical.Section.Ratio
 public import Mathlib.SetTheory.Cardinal.ENat
+public import ComplexGeometry.Manifold.Canonical.Ring.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 
 /-!
 # Kodaira dimension from the canonical ring

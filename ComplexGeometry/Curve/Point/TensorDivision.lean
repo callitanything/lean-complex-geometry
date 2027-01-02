@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Adjoint
+import ComplexGeometry.LineBundle.Tensor.Adjoint
 public import ComplexGeometry.Curve.Point.Section
 
 /-!

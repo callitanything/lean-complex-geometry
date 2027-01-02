@@ -1,11 +1,21 @@
 module
 
-public import ComplexGeometry.Surface.TorusCover.TorusRecognition
 import ComplexGeometry.Manifold.Covering.Lift.SimplyConnectedLift
 import ComplexGeometry.Manifold.Quotient.CommonQuotient
 import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 import ComplexGeometry.Topology.Covering.Homology.PeriodicLifts
 import Mathlib.Analysis.Convex.Contractible
+public import ComplexGeometry.Topology.Lattice.TranslationPeriods
+public import ComplexGeometry.Torus.TranslationProjection
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusCoverOrder
+public import ComplexGeometry.Torus.Deck
+public import ComplexGeometry.Torus.Lift
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
 
 /-!
 # Finite covers of tori and of manifolds covered by tori

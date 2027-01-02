@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.DivisorTrivialization
+public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
 
 /-!
 # Frames for a line on an effective divisor

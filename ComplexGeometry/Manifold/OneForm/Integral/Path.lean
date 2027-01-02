@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPeriod
+public import ComplexGeometry.Manifold.OneForm.Integral.OneFormPullback
 
 /-!
 # Integration on smooth paths

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.WedgeComposition
+import ComplexGeometry.Surface.Intersection.Equation.WedgeComposition
+public import ComplexGeometry.Surface.Intersection.Equation.WedgeForm
+import ComplexGeometry.Manifold.Derivative.LinearDeterminant
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # Preservation of the triangular form under changes of coordinates

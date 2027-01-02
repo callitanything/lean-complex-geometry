@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometryHRR.SurfaceEulerChern
 public import ComplexGeometryHRR.CocycleKClass
+import Mathlib.RingTheory.PicardGroup
+public import ANNS.ChapterIII.DualCoefficients
 
 @[expose] public section
 

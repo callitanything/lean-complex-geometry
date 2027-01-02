@@ -4,6 +4,7 @@ public import ComplexGeometry.Sheaf.Duality.Bundle
 public import ComplexGeometry.LineBundle.Cohomology.SerreDuality
 public import ComplexGeometry.LineBundle.Morphism.ModuleHom
 public import ComplexGeometry.LineBundle.Sheaf.LocalFrames
+public import ComplexGeometry.Sheaf.Module.Hom.Frame
 
 /-!
 # Serre duality for bundles and for line bundles

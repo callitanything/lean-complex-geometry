@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeCoefficientSections
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCoefficientSections
 public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeRestrict
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientSection
 

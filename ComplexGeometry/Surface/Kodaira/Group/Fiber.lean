@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Base
+import ComplexGeometry.Surface.Kodaira.Base
+public import ComplexGeometry.Surface.EllipticBundle.Deck
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Analysis.Lattice.Affine.PlaneAffine
+import ComplexGeometry.Surface.Inoue.Upper.VerticalCommutator
+import ComplexGeometry.Surface.Kodaira.Shear.ShearedDeck
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 
 /-!
 # Translations along the fibers of a primary Kodaira cover

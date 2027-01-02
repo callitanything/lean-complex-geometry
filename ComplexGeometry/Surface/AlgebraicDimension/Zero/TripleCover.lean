@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerCover
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerBounds
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerBounds
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+public import Mathlib.Topology.Covering.Deck
 
 /-!
 # A three-sheeted test for the holomorphic Euler characteristic

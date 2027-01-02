@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Divisor.Factorization.FactorPatch
-public import ComplexGeometry.AnalyticSet.Equation.ReducedNonzero
-public import ComplexGeometry.Manifold.Open.LocalOpenTarget
+import ComplexGeometry.AnalyticSet.Equation.ReducedNonzero
+import ComplexGeometry.Manifold.Open.LocalOpenTarget
 public import ComplexGeometry.Divisor.Equation.CartierEquations
+import ComplexGeometry.AnalyticSet.Equation.MarkedPair
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Equations on a neighborhood of the union of the patch centers

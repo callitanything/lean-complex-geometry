@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryCoboundary
-public import ComplexGeometry.Sheaf.Comparison.Real.CechCombination
-public import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
+import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryCoboundary
+import ComplexGeometry.Sheaf.Comparison.Real.CechCombination
+import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
+public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
 
 /-!
 # A real combination from a comparison of imaginary parts

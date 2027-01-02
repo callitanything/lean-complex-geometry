@@ -1,6 +1,9 @@
 module
-public import ComplexGeometry.Surface.Elliptic.Multiple.ThreeValues
-public import ComplexGeometry.Curve.Sphere.Branched.SphericalThreeValues
+import ComplexGeometry.Surface.Elliptic.Multiple.ThreeValues
+import ComplexGeometry.Curve.Sphere.Branched.SphericalThreeValues
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 
 /-! # Matching a spherical map to three multiple fibers -/
 

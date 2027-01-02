@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Automorphism.Action
+import ComplexGeometry.Curve.Sphere.Automorphism.Action
+public import ComplexGeometry.Curve.Sphere.Automorphism.FractionalLinear
+import ComplexGeometry.Curve.Sphere.Automorphism.Pullback
 
 /-!
 # The scalar ambiguity of a projective matrix representative

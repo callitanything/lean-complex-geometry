@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.ComponentCount.ComponentCard
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Fibration.ComponentCount.ComponentCard
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
 
 /-!
 # Irreducible components of fibers of a proper holomorphic map to a curve

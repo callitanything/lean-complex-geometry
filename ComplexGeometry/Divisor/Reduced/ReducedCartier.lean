@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.HypersurfacePieces
+import ComplexGeometry.AnalyticSet.Component.HypersurfacePieces
 public import ComplexGeometry.Divisor.Equation.CartierEquations
+public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
 
 /-!
 # Reduced Cartier equations for an analytic hypersurface

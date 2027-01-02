@@ -2,6 +2,25 @@ module
 
 public import ComplexGeometry.Fibration.Tube.Disc.DiscPlaneCover
 public import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
+public import ComplexGeometry.Topology.Plane.PlaneCover
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
+public import ComplexGeometry.Analysis.PuncturedSpace.Punctured
+public import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+public import ComplexGeometry.Fibration.Plane.OnePuncture
+public import ComplexGeometry.LineBundle.Chern.Comparison
+public import ComplexGeometry.LineBundle.Chern.Operations
+public import ComplexGeometry.LineBundle.Chern.Periods
+public import ComplexGeometry.Manifold.Chart.CoordinateSections
+public import ComplexGeometry.Manifold.Covering.Basic
+public import ComplexGeometry.Manifold.Topology.CompactHomology
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
+public import ComplexGeometry.Topology.Period.Cocycle.ProductPeriod
+public import PaperLib.Analysis.SeveralComplexVariables.HartogsExtension.Figure
 
 /-!
 # The regular part of a disc with at most one omitted point

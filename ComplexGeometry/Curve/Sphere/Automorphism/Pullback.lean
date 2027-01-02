@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Degree.DegreeReparametrization
+import ComplexGeometry.Curve.Degree.DegreeReparametrization
 public import ComplexGeometry.Curve.Sphere.Automorphism.Coordinates
+public import ComplexGeometry.Curve.Sphere.Automorphism.FractionalLinear
+import ComplexGeometry.Curve.Sphere.Automorphism.Forms
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
 
 /-!
 # Every automorphism of the Riemann sphere is projective linear

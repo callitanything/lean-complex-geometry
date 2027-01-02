@@ -1,9 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Iso
 public import ComplexGeometry.LineBundle.Section.Trivial
-public import ComplexGeometry.LineBundle.Tensor.Adjoint
 public import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.LineBundle.Tensor.Adjoint
 
 /-!
 # Building a presentation by one power of a section

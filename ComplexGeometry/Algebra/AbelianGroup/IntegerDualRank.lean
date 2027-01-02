@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.IntegerDualQuotient
+import ComplexGeometry.Algebra.AbelianGroup.IntegerDualQuotient
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Algebra.Module.Torsion.Basic

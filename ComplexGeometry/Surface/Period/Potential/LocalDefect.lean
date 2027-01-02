@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.SmoothExtension
+import ComplexGeometry.Surface.Period.Potential.SmoothExtension
 public import TauCeti.Geometry.Manifold.DifferentialForm.Poincare
+public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+import ComplexGeometry.Surface.Period.Potential.RealDC
 
 /-!
 # The local formula for the defect

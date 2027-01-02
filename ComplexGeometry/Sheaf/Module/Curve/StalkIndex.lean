@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Curve.StalkRank
+import ComplexGeometry.Sheaf.Module.Curve.StalkRank
 public import ComplexGeometry.Sheaf.Module.Curve.StalkParameter
+public import ComplexGeometry.Sheaf.Coherent.Basic
 
 /-!
 # The specialization index of a coherent module on a curve

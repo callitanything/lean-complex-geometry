@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Branch.LocalModelIncompatibility
+import ComplexGeometry.Curve.Branch.LocalModelIncompatibility
 public import ComplexGeometry.Surface.Normalization.Branch.OrdinaryCusp
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! # A cusp is not an ordinary node -/
 

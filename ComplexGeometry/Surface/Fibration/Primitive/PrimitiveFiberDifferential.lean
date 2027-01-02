@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberEquation
-public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceParameterChange
-public import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberEquation
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceParameterChange
+import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # A differential criterion separating the geometric and residual multiplicities

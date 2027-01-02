@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.HolomorphicSecondVanishing
-public import ComplexGeometry.LineBundle.Projection.PullbackFrameImage
+import ComplexGeometry.Surface.Fibration.DirectImage.HolomorphicSecondVanishing
+import ComplexGeometry.LineBundle.Projection.PullbackFrameImage
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveSecondImage
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
 
 /-!
 # Second cohomology for twists from the base of a surface fibration

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Period.LocalLift
+import ComplexGeometry.Manifold.OneForm.Period.LocalLift
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
 
 /-!
 # Pulling back the forms of a period curve

@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Hypersurface.Sequence
+import ComplexGeometry.Divisor.Hypersurface.Sequence
 public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
-public import ComplexGeometry.LineBundle.Tensor.Iso
 public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import ComplexGeometry.Curve.Point.Kernel
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
 /-!
 # The principal parts sequence of a smooth divisor

@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
-public import ComplexGeometry.Fibration.Section.FiberEvaluation
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericDirectLine
+import ComplexGeometry.Fibration.Section.FiberEvaluation
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
 
 /-!
 # Trivial restrictions and evaluation of a direct image

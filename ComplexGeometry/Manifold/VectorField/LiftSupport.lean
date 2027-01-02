@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.ContinuousVelocity
-public import ComplexGeometry.Manifold.Chart.ChartArea
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Chart.ChartArea
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import Mathlib.Topology.UrysohnsLemma
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Support for a local lift of a nonzero scalar differential

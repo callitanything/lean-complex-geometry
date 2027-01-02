@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Growth.AlgebraicBound
-public import ComplexGeometry.Algebra.Polynomial.IndependentGenerators
+import ComplexGeometry.LineBundle.Growth.AlgebraicBound
+import ComplexGeometry.Algebra.Polynomial.IndependentGenerators
+public import ComplexGeometry.LineBundle.Section.Operations
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.Algebra.Polynomial.GrowthOnSupport
+import ComplexGeometry.LineBundle.Growth.MeromorphicBound
+import ComplexGeometry.Manifold.Meromorphic.Field
 
 /-!
 # Algebraic dimension as the largest growth exponent of powers of a line

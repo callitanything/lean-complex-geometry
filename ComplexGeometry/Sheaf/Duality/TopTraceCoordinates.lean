@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Duality.TopTrace
-public import ComplexGeometry.Manifold.Hermitian.DolbeaultCoordinates
+import ComplexGeometry.Manifold.Hermitian.DolbeaultCoordinates
 
 /-!
 # Coordinates for the top-form trace

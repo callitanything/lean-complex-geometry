@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Dolbeault.MetricSymbol
+public import ANNS.ChapterIII.NormalizedDualBound
 
 @[expose] public section
 

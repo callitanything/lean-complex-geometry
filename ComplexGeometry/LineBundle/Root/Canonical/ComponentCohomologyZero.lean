@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Root.Canonical.ComponentCohomology
 public import ComplexGeometry.LineBundle.Root.Canonical.ComponentProjection
-public import ComplexGeometry.Sheaf.Coherent.FiniteCohomologyZero
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomologyZero
 
 /-!
 # Agreement with the decomposition of sections

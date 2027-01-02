@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
-public import ComplexGeometry.Surface.Elliptic.Classification.CanonicalTest
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
-public import ComplexGeometry.Surface.Classification.ClassDimensions
+import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
+import ComplexGeometry.Surface.Elliptic.Classification.CanonicalTest
+import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
+import ComplexGeometry.Surface.Classification.ClassDimensions
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.Elliptic.Canonical.PowerPullback
+import ComplexGeometry.Surface.MinimalModel.CanonicalTest
 
 /-!
 # The canonical curve test on all compact elliptic surfaces

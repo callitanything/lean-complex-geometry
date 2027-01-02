@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Degree.DegreeOneZero
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Curve.Degree.DegreeOneZero
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Curve.Topology.CurveBetti
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+import ComplexGeometry.Curve.Point.Powers
 
 /-!
 # Two independent sections in degree one force genus zero

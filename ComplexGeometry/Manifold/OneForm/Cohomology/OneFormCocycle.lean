@@ -2,7 +2,10 @@ module
 
 public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPeriod
 public import ComplexGeometry.Topology.Period.Cocycle.Covering
-public import ComplexGeometry.Topology.Period.Cocycle.PeriodPrimitive
+import ComplexGeometry.Topology.Period.Cocycle.PeriodPrimitive
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ClosedOneForm
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormConstants
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPoincare
 
 /-!
 # The period of a closed one-form and the obstruction to exactness

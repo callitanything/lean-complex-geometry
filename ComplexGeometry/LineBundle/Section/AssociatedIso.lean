@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.AssociatedSections
+import ComplexGeometry.LineBundle.Section.AssociatedSections
 import ComplexGeometry.LineBundle.Section.OnSubset.Association
 import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+public import ComplexGeometry.LineBundle.Morphism.Iso
 
 /-!
 # Isomorphisms preserving sections with dense nonzero locus

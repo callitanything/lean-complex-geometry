@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Discriminant.PeriodCoefficientScale
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeScaling
-public import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
+import ComplexGeometry.Fibration.Period.Discriminant.PeriodCoefficientScale
+import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeScaling
+import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
+public import ComplexGeometry.Surface.Elliptic.Period.PeriodData
 
 /-!
 # Local homotheties of all regular time lattices in the equality case

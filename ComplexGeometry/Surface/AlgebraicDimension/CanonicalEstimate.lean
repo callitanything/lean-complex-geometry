@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.PlurigenusEstimate
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalGrowth
-public import ComplexGeometry.Surface.AlgebraicDimension.QuadraticGrowth
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalGrowth
+import ComplexGeometry.Surface.AlgebraicDimension.QuadraticGrowth
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
+import ComplexGeometry.Surface.AlgebraicDimension.PluricanonicalExcess
+import ComplexGeometry.Surface.Intersection.NegativePower
 
 /-!
 # The positive-square case of the canonical estimate

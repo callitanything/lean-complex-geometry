@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
-public import ComplexGeometry.Curve.Degree.NonpositiveDegree
-public import ComplexGeometry.Fibration.Evaluation.Rounding.SectionPeriod
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # The exact sequence of dimensions in rational degree zero

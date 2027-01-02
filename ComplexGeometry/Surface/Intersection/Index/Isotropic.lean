@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Index.Radical
+import ComplexGeometry.Surface.Intersection.Index.Radical
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Proportionality of two orthogonal isotropic lines

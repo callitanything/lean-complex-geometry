@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Basic
 
 /-!
 # The canonical square of a minimal model

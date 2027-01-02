@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Map.FiberPowerCharts
-public import ComplexGeometry.Analysis.PowerResidue.Basic
+import ComplexGeometry.Analysis.PowerResidue.Basic
 
 /-!
 # A common neighborhood of a fiber with disjoint power charts

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
-public import ComplexGeometry.Topology.Covering.Lift.LiftComposition
+import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
+import ComplexGeometry.Topology.Covering.Lift.LiftComposition
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberPathLift
 
 /-!
 # Transport on cohomology along concatenated paths

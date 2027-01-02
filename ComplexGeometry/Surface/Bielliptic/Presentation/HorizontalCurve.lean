@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.VerticalTorsionLocus
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceDescent
-public import ComplexGeometry.Surface.Bielliptic.Group.FiberTorsion
-public import ComplexGeometry.Surface.Bielliptic.Albanese.Projection
+import ComplexGeometry.Surface.Bielliptic.Presentation.VerticalTorsionLocus
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceDescent
+import ComplexGeometry.Surface.Bielliptic.Group.FiberTorsion
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # An analytic curve mapping onto the horizontal elliptic curve

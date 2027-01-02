@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Albanese.Surjection
-public import ComplexGeometry.Manifold.Submersion.FiberPairDifferential
+import ComplexGeometry.Surface.Bielliptic.Albanese.Surjection
+import ComplexGeometry.Manifold.Submersion.FiberPairDifferential
 public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
 
 /-!
 # Joint submersion along a regular bi-elliptic fiber

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantSequence
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantSequence
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantCohomology
+public import ComplexGeometry.Topology.Plane.PlaneCover
 
 /-!
 # Counting invariant periods over a base covered by two planes

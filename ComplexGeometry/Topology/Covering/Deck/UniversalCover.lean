@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.LocalCovering
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.LocalCovering
 public import Mathlib.Topology.Covering.Quotient
 import ANNS.ChapterI.MonoUniversal
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Covering.Deck
 
 /-!
 # Existence of a universal covering

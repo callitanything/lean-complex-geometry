@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDegree
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDegree
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
 
 /-!
 # The genus-zero dimension formula in the three degree ranges

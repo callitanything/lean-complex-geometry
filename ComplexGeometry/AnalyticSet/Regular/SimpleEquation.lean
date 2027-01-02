@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Curve.Germ.CurveOrder
-public import ComplexGeometry.Manifold.Chart.ChartDifferential
 import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import Mathlib.Geometry.Manifold.MFDeriv.Basic
+import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 /-!
 # Detecting a simple zero by the manifold derivative

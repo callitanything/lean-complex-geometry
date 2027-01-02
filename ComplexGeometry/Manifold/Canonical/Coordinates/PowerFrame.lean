@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Canonical.Coordinates.ChartFrame
 public import ComplexGeometry.Manifold.Canonical.Section.PowerModule
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Coordinates in a nowhere vanishing section

@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Branches.BranchLabels
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSubproduct
+import ComplexGeometry.Analysis.Hypersurface.Branches.BranchLabels
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSubproduct
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Reduced local equations for closures of labeled regular loci

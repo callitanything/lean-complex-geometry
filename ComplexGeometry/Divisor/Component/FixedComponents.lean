@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Component.NegativeRestriction
-public import ComplexGeometry.Divisor.Arc.ArcOrderSum
+import ComplexGeometry.Divisor.Component.NegativeRestriction
+import ComplexGeometry.Divisor.Arc.ArcOrderSum
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+import ComplexGeometry.Divisor.Arc.FiniteArc
 
 /-!
 # Removing fixed components from an effective line

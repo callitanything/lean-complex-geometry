@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleCover
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleOpen
-public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.AnalyticSet.Component.IrreducibleCover
+import ComplexGeometry.AnalyticSet.Component.IrreducibleOpen
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
 
 /-!
 # Components of a compact hypersurface inside an open neighborhood

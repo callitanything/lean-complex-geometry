@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveUnitImage
-public import ComplexGeometry.Curve.LinearSeries.Pullback
-public import ComplexGeometry.LineBundle.Modification.HartogsUnit
+import ComplexGeometry.Curve.LinearSeries.Pullback
+import ComplexGeometry.LineBundle.Modification.HartogsUnit
+public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Pullback of a line followed by direct image over a curve

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
 
 /-!
 # Testing each component on a transverse arc

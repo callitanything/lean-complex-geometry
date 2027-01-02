@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
-public import ComplexGeometry.Manifold.Germ.GermPullback
+import ComplexGeometry.Manifold.Germ.GermPullback
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Reduced equations under changes of coordinates

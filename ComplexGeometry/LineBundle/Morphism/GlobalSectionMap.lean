@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
-public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
 
 /-!
 # The morphism from the trivial line determined by a global section

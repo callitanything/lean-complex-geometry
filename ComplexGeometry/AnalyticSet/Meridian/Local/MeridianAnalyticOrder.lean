@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
+import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
+public import ComplexGeometry.AnalyticSet.Meridian.Local.Basic
+public import ComplexGeometry.Topology.Winding.Period
+public import Mathlib.Analysis.Analytic.Order
 
 /-!
 # The winding of a positive meridian for an analytic germ

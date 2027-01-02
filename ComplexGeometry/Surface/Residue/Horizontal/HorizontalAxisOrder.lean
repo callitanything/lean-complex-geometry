@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalAxisLift
-public import ComplexGeometry.Divisor.Arc.OrderFromLift
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalAxisLift
+import ComplexGeometry.Divisor.Arc.OrderFromLift
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalCurve
 public import ComplexGeometry.Manifold.Embedding.SliceAtlas
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTubeDisc
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
 
 /-!
 # Testing a section on a horizontal curve containing the central disc

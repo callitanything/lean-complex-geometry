@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
 
 /-!
 # Local detection from injectivity on a basis of tubes

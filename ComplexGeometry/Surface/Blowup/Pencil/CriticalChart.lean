@@ -1,9 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.RatioCharts
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
-public import ComplexGeometry.Surface.Blowup.Canonical.Modification
-public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
 
 /-!
 # Criticality in a fixed chart on the base

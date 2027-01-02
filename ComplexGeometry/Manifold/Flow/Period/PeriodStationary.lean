@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Estimate.BoundedTrajectory
-public import ComplexGeometry.Topology.Lattice.LatticeCoordinates
+import ComplexGeometry.Manifold.Flow.Estimate.BoundedTrajectory
+import ComplexGeometry.Topology.Lattice.LatticeCoordinates
+public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Zeros of a field exclude nearby nonconstant orbits with bounded lattice scales

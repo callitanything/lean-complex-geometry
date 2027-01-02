@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.VerticalLatticeSum
-public import ComplexGeometry.LineBundle.Section.BoundedCoefficients
-public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+import ComplexGeometry.Surface.Elliptic.Discriminant.VerticalLatticeSum
+import ComplexGeometry.LineBundle.Section.BoundedCoefficients
+import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFlow
 
 /-!
 # Global sections of negative powers of the first direct image

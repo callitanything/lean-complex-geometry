@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Torus.Albanese.Factorization
-public import ComplexGeometry.Manifold.Submersion.PairSubmersion
+import ComplexGeometry.Manifold.Submersion.PairSubmersion
 public import ComplexGeometry.Fibration.RegularFiber.Basic
 
 /-!

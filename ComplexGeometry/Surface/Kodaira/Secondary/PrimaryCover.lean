@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.TrivialCanonical
-public import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
-public import ComplexGeometry.Surface.Elliptic.Classification.TorsionFactor
+import ComplexGeometry.Surface.Elliptic.Classification.TrivialCanonical
+import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
+import ComplexGeometry.Surface.Elliptic.Classification.TorsionFactor
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.Covering.FiniteCover
 
 /-!
 # The primary surface on an unramified cover with trivial canonical bundle

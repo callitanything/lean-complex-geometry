@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.BlockDeterminant
+import ComplexGeometry.Algebra.LinearMap.BlockDeterminant
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Determinant
 
 /-!
 # Determinant of a short exact sequence in fixed model spaces

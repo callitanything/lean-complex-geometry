@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.IntegralCoboundary
-public import ComplexGeometry.LineBundle.Chern.Basic
+import ComplexGeometry.LineBundle.Chern.IntegralCoboundary
+public import ANNS.ChapterII.ContinuousAtlasEdges
+public import ComplexGeometry.LineBundle.Continuous.ContinuousCocycle
+public import ComplexGeometry.LineBundle.Exponential.AnalyticLogCochain
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ContinuousHolomorphic
 
 /-!
 # The holomorphic line of a logarithmic primitive

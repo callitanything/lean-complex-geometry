@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicPrimitive
-public import ComplexGeometry.Manifold.Translation.TranslationGluing
+import ComplexGeometry.Sheaf.Function.HolomorphicPrimitive
+import ComplexGeometry.Manifold.Translation.TranslationGluing
 public import ANNS.ChapterII.TransitionEdges
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Realization of a locally constant class by a holomorphic map to a translation quotient

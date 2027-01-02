@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
-public import ComplexGeometry.Topology.Homotopy.HomotopicMaps
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
 
 /-!
 # Lifting an injective fiber class through nested tubes

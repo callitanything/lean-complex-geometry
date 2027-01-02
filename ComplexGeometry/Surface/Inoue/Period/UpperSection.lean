@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.Weight
+import ComplexGeometry.Surface.Inoue.Period.Weight
 public import ComplexGeometry.Manifold.UpperHalfPlane.AffineSection
-public import ComplexGeometry.Surface.Inoue.Upper.Horizontal
+import ComplexGeometry.Surface.Inoue.Upper.Horizontal
 import Mathlib.Geometry.Manifold.Algebra.Monoid
+public import ComplexGeometry.Surface.Inoue.Basic
+import ComplexGeometry.Surface.Inoue.Action.Diagonal
 
 /-!
 # Affine sections over the Inoue plane

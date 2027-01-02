@@ -2,8 +2,10 @@ module
 
 public import ComplexGeometry.Surface.Inoue.Upper.Period.PowerSubgroup
 public import ComplexGeometry.Surface.Inoue.Upper.Quotient
-public import ComplexGeometry.Topology.GroupAction.Proper.CompactRepresentatives
-public import ComplexGeometry.Topology.Covering.Quotient.KernelCover
+import ComplexGeometry.Topology.GroupAction.Proper.CompactRepresentatives
+import ComplexGeometry.Topology.Covering.Quotient.KernelCover
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The cyclic covering corresponding to a power of an expanding generator

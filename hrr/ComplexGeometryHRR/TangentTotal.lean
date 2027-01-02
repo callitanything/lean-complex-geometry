@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.TangentSplit
+import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

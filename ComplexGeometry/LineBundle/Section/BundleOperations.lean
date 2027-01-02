@@ -2,7 +2,6 @@ module
 public import ComplexGeometry.LineBundle.Section.BundleComparison
 public import ComplexGeometry.LineBundle.Section.BundleFiberOperations
 public import ComplexGeometry.LineBundle.Tensor.ModuleTensor
-public import ComplexGeometry.Sheaf.Module.Tensor.Maps
 public import ComplexGeometry.Sheaf.Module.Hom.Maps
 public import ComplexGeometry.LineBundle.Morphism.ModuleHom
 public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso

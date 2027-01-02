@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.Order
+public import ComplexGeometry.Surface.EllipticBundle.Adapted
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Local coordinates on a further étale quotient of an elliptic bundle

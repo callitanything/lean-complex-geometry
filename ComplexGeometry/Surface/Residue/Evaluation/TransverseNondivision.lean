@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.ComponentAvoidance
-public import ComplexGeometry.Surface.Divisor.Component.ComponentDivisibility
+import ComplexGeometry.Surface.Residue.Horizontal.ComponentAvoidance
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+import ComplexGeometry.Divisor.Arc.ArcOrderMap
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Residual.CancelSourceHom
+import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
 
 /-!
 # Detecting failure of divisibility on every transverse arc through one point

@@ -4,6 +4,7 @@ public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
 public import ComplexGeometry.AnalyticSet.Basic
 public import Oka.AnalyticAtlas
 public import Oka.SteinIdeal
+import ComplexGeometry.Manifold.Chart.CoordinateSections
 
 /-!
 # The analytic atlas and the structure morphism of a complex manifold

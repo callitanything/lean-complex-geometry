@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.SquareForm
 public import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
 public import TauCeti.Geometry.Manifold.DifferentialForm.Squared
+public import ComplexGeometry.Surface.Period.Potential.Linearity
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
+import TauCeti.Geometry.Manifold.Complex.DdbarForm.DC
+public import ComplexGeometry.Surface.Period.Potential.SquareForm
 
 /-!
 # A primitive for the real complex differential

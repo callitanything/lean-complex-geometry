@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Lifting a holomorphic map from the punctured disc to the upper half-plane

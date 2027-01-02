@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Divisor.Weight.WeightedTensor
 public import ComplexGeometry.LineBundle.Morphism.Divisibility
-public import ComplexGeometry.LineBundle.Tensor.Adjoint
+import ComplexGeometry.LineBundle.Tensor.Adjoint
 
 /-!
 # Dividing products of component sections

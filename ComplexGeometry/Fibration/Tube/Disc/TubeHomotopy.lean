@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.RealEmbedding
+import ComplexGeometry.Manifold.Topology.RealEmbedding
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
-public import ComplexGeometry.Manifold.Chart.CoordinateBall
+import ComplexGeometry.Manifold.Chart.CoordinateBall
 public import Mathlib.Analysis.Convex.Contractible
 
 /-!

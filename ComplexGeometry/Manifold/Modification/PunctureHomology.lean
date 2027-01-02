@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Topology.Period.Extension.ThinPeriod
-public import ComplexGeometry.Manifold.Covering.Basic
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
-public import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.Topology.Period.Extension.ThinPeriod
+import ComplexGeometry.Manifold.Covering.Basic
+import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+public import ComplexGeometry.Topology.Period.Extension.SimpleTrace
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import ComplexGeometry.Topology.Connectedness.TraceConnected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # First homology after deleting isolated points

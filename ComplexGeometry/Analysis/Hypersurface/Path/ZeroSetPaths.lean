@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Analysis.Hypersurface.Path.HypersurfacePaths
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Local paths on analytic zero sets

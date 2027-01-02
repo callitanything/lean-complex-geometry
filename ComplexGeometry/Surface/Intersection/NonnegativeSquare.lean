@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.SectionTest
+import ComplexGeometry.Surface.Intersection.SectionTest
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Self-intersection for a line of nonnegative degree on curves

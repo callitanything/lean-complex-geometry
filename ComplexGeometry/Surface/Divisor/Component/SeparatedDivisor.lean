@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+import ComplexGeometry.Divisor.Weight.WeightedPower
+import ComplexGeometry.Surface.Divisor.Component.ReducedComponentSplit
+import ComplexGeometry.Surface.Divisor.Component.WeightedDegree
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
 
 /-!
 # Factoring a compact divisor across two disjoint closed sets

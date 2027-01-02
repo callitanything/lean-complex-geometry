@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Twisted.Orthogonal
+import ComplexGeometry.Surface.Intersection.Twisted.Orthogonal
+public import ComplexGeometry.Surface.Intersection.Twisted.Area
+public import ComplexGeometry.Surface.Intersection.Twisted.Cutoff
 
 /-!
 # A local complement supported in one chart

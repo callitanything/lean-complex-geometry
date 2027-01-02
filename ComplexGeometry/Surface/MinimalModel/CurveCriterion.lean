@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.CurveCriterion
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalDegree
+import ComplexGeometry.Surface.Elliptic.Classification.CurveCriterion
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalDegree
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Surface.MinimalModel.CanonicalTest
+import ComplexGeometry.LineBundle.Growth.Characterization
 
 /-!
 # The canonical curve test outside algebraic dimension two

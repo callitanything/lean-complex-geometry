@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.HigherImageRestriction
+import ComplexGeometry.Sheaf.DirectImage.HigherImageRestriction
 public import ComplexGeometry.Sheaf.Module.Gluing.OpenEquivOn
 public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarStalk
 public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.DirectImage.Local.LocalDerivedMap
 
 /-!
 # Restriction and change of local isomorphisms on the higher image

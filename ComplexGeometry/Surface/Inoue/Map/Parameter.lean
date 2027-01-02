@@ -1,8 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Basic
 public import ComplexGeometry.Surface.Inoue.Upper.Abelianization
-public import ComplexGeometry.Surface.Inoue.Upper.Period.PowerSubgroup
+public import ComplexGeometry.Surface.Inoue.TypeN.Quotient
 
 /-!
 # Changing the complex translation parameter in the positive family

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Holomorphic lifts on a simply connected domain

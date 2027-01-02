@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Primitive.LocalPrimitiveSection
-public import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveValue
+import ComplexGeometry.Sheaf.Period.Primitive.LocalPrimitiveSection
+import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveValue
 public import Mathlib.Topology.LocallyConstant.Basic
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+import ComplexGeometry.Algebra.AbelianGroup.PrimitiveGenerator
 
 /-!
 # The positive integral multiplicity is constant on a connected open

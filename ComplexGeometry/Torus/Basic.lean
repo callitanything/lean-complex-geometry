@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import TauCeti.Geometry.Manifold.Algebra.SMul
 public import TauCeti.Geometry.Manifold.Instances.Quotient
 public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 
 /-!
 # Canonical powers of complex tori

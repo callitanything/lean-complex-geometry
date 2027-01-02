@@ -1,11 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.IrreducibleGenus
-public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
-public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
 public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
-public import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-! # Curves on compact surfaces with zero second Betti number -/
 

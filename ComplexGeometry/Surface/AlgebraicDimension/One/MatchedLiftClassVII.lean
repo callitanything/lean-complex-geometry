@@ -1,6 +1,11 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLift
 public import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVIICover
+public import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
+public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
 
 /-! # Class VII for the matched lift covering -/
 

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Projection.FirstImageShift
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveFirstImage
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveSecondImage
+import ComplexGeometry.Sheaf.DirectImage.Projection.FirstImageShift
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveFirstImage
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveSecondImage
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+import ComplexGeometry.Sheaf.Module.Curve.CurveHigherVanishing
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Euler characteristic of a coherent module over a compact curve

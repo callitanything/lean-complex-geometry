@@ -1,11 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.OnePuncture
-public import ComplexGeometry.Fibration.Tube.Filling.FilledProjection
-public import ComplexGeometry.Topology.FiberBundle.Restriction.RankOneProjection
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeFiberSurjectivity
-public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticSetPaths
+import ComplexGeometry.Fibration.Plane.OnePuncture
+import ComplexGeometry.Fibration.Tube.Filling.FilledProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.RankOneProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeFiberSurjectivity
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.AnalyticSet.Complement.AnalyticSetPaths
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Topology.EMetricSpace.Paracompact
 
 /-!
 # First homology over a plane with at most one critical value

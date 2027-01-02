@@ -1,9 +1,19 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.Divisor
-public import ComplexGeometry.Fibration.Evaluation.Power.DirectImage
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Fibration.Evaluation.Ratio.Divisor
+import ComplexGeometry.Fibration.Evaluation.Power.DirectImage
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 import ComplexGeometry.Manifold.Chart.ChartCovers
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.DirectImage.Criterion
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
+import ComplexGeometry.Fibration.DirectImage.RankOne.ProperDirectGerm
+import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFiberOrder
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # All powers from triviality on general connected fibers

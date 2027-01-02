@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Germ.CurveOrder
 public import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Vanishing orders of sections on a curve

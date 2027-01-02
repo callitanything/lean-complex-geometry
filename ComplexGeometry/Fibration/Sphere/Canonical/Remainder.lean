@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
-public import ComplexGeometry.Curve.Sphere.LineBundle.Dimension
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
 public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDegree
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDegree
+public import ComplexGeometry.Curve.Divisor.DivisorDegree
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.Curve.Sphere.LineBundle.Point
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Removing a degree-zero base term on the projective line

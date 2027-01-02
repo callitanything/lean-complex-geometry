@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Betti.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Excision
+public import ComplexGeometry.Topology.Homology.Singular.SimplicialChains
 
 /-!
 # Singular cohomology with support in a subset

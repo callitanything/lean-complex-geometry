@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.HypersurfacePieces
+import ComplexGeometry.AnalyticSet.Component.HypersurfacePieces
 public import ComplexGeometry.AnalyticSet.Component.RegularComponents
 public import Mathlib.Topology.Compactness.LocallyFinite
+import ComplexGeometry.AnalyticSet.Component.RegularComponent
 
 /-!
 # Local finiteness and density of the regular components

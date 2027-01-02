@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Action.AffineAction
+import ComplexGeometry.Surface.Inoue.Action.AffineAction
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineChange
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineCharacter
+public import ComplexGeometry.Surface.Inoue.Basic
+import ComplexGeometry.Surface.Inoue.Action.Diagonal
+import ComplexGeometry.Surface.Inoue.Map.Orientation
 
 /-!
 # Markings of the real affine action of an Inoue group

@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Torus.EllipticCurve.Isogeny
 public import ComplexGeometry.Torus.Albanese.Basic
-public import ComplexGeometry.Torus.Affine
+import ComplexGeometry.Torus.Affine
 
 /-!
 # The isogeny and translation determined by a nonconstant map to an elliptic curve

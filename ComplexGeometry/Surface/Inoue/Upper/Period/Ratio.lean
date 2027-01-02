@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Action.Diagonal
-public import ComplexGeometry.Surface.Inoue.HeightBound
-public import ComplexGeometry.Analysis.HalfPlane.HalfPlaneJet
+import ComplexGeometry.Surface.Inoue.Action.Diagonal
+import ComplexGeometry.Surface.Inoue.HeightBound
+import ComplexGeometry.Analysis.HalfPlane.HalfPlaneJet
+public import ComplexGeometry.Surface.Inoue.Basic
 
 /-!
 # A holomorphic function transforming by a ratio of vertical multipliers

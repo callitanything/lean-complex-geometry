@@ -2,9 +2,9 @@ module
 
 public import ComplexGeometry.Surface.Elliptic.Basic
 public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberGenusDivisibility
-public import ComplexGeometry.Surface.Adjunction.SmoothCurveEuler
-public import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
+import ComplexGeometry.Surface.Fibration.Divisor.FiberGenusDivisibility
+import ComplexGeometry.Surface.Adjunction.SmoothCurveEuler
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
 
 /-!
 # The genus of the smooth support of an elliptic fiber with simple primitive equation

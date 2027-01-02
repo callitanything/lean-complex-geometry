@@ -1,19 +1,32 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.Positive
 public import ComplexGeometry.Surface.Period.Pointwise.Strictness
 public import ComplexGeometry.Surface.Period.Pointwise.Pairings
 public import ComplexGeometry.Surface.Intersection.Positive.Restriction
-public import ComplexGeometry.Surface.Intersection.Positive.IntegralExpansion
-public import ComplexGeometry.Surface.Intersection.Curvature.Pairing
 public import ComplexGeometry.Surface.Period.Trace.ComparisonTheorem
-public import ComplexGeometry.Surface.Period.Pointwise.Nonpositive
-public import ComplexGeometry.Surface.Period.Pointwise.Orthogonality
-public import ComplexGeometry.Surface.Intersection.Positive.Orientation
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Positive.OrthogonalExtension
+public import ComplexGeometry.Surface.Period.Pointwise.Representatives
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+import ComplexGeometry.Surface.Intersection.Positive.Strictness
+import ComplexGeometry.Surface.Metric.SelfDual.ClosedForm
+import ComplexGeometry.Surface.Period.Pointwise.Vanishing
+import ComplexGeometry.Surface.Period.Trace.IndexCriterion
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Surface.Intersection.Curvature.Pairing
+public import ComplexGeometry.Surface.Intersection.Positive.IntegralExpansion
+public import ComplexGeometry.Surface.Intersection.Positive.Orientation
+public import ComplexGeometry.Surface.Period.Pointwise.Nonpositive
+public import ComplexGeometry.Surface.Period.Pointwise.Orthogonality
+public import ComplexGeometry.Surface.Period.Pointwise.Positive
+public import ComplexGeometry.Surface.Period.Trace.Criterion
+import TauCeti.Geometry.Manifold.DeRham.Map
 
 /-!
 # Positive integral square from two exceptional directions

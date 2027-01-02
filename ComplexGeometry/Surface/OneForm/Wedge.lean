@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedge
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
-public import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
+import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
 
 /-!
 # The wedge of holomorphic one-forms on a complex surface

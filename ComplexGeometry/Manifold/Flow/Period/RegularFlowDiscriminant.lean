@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Period.LocalPeriodPair
-public import ComplexGeometry.Curve.Uniformization.CurveLatticeSum
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeDiscriminant
+import ComplexGeometry.Manifold.Flow.Period.LocalPeriodPair
+import ComplexGeometry.Curve.Uniformization.CurveLatticeSum
+import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeDiscriminant
+public import ComplexGeometry.Fibration.Period.Discriminant.Polynomial
+public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
+import ComplexGeometry.Fibration.RegularFiber.Basic
 
 /-!
 # A nowhere vanishing discriminant on the regular family

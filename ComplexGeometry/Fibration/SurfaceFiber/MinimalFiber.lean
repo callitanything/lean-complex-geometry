@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.MinimalSurface
-public import ComplexGeometry.Fibration.Canonical.Restriction.RegularChern
+import ComplexGeometry.Surface.MinimalModel.MinimalSurface
+import ComplexGeometry.Fibration.Canonical.Restriction.RegularChern
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Chern.RationalChern
+public import ComplexGeometry.Surface.Exceptional.Basic
 
 /-!
 # Minimality of the smooth surface fibers of a holomorphic map

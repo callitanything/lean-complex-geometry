@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
+import ComplexGeometry.Fibration.Stein.ComponentCoordinate
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # A whole fiber as an open subspace of a scalar level

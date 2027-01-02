@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
-public import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
 import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # The evaluation section of a trivial direct image line

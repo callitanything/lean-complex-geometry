@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Data.EReal.Operations
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Connected fibers over a dense set of values

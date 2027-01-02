@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SuccessorDimension
-public import ComplexGeometry.LineBundle.Morphism.Opposite
-public import ComplexGeometry.LineBundle.Bundle
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SuccessorDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.LineBundle.Meromorphic.AdjointPower
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.NumericalTwist
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SuccessorTwist
 
 /-!
 # An obstruction in degree two to a nonempty pluricanonical divisor

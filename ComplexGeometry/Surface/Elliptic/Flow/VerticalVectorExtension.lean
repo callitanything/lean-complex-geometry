@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
-public import ComplexGeometry.Surface.Fibration.VerticalField.DividedSurfaceVector
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberEquation
+import ComplexGeometry.Surface.Fibration.VerticalField.DividedSurfaceVector
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberEquation
 public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveCorrection
+import ComplexGeometry.LineBundle.Section.Power.PowerSectionCoeff
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # Extension and zero set of the vertical field at arbitrary fibers

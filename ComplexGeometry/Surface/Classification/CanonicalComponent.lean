@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
-public import ComplexGeometry.Surface.Kodaira.Ascent
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Cover
+import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
+import ComplexGeometry.Surface.Kodaira.Ascent
+import ComplexGeometry.Surface.Bielliptic.Presentation.Cover
+public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
 
 /-!
 # Surface types of canonical root components

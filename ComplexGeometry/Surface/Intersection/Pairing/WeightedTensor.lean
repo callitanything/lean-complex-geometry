@@ -2,7 +2,6 @@ module
 
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 public import ComplexGeometry.Divisor.Weight.WeightedTensor
-public import ComplexGeometry.LineBundle.Presentation
 
 /-!
 # Intersection with finite weighted tensor products

@@ -2,6 +2,12 @@ module
 
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
 public import ComplexGeometry.Algebra.Affine.Coordinates
+public import ComplexGeometry.Torus.Lift
+import Mathlib.RingTheory.Finiteness.Prod
+public import ComplexGeometry.Surface.TorusCover.TorusCoverOrder
+public import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Torus.Deck
+public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Diagonal coordinates for a fixed-point-free automorphism of a torus

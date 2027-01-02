@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroEulerCases
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroEulerCases
 public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+import ComplexGeometry.LineBundle.Picard.Chern
 
 /-!
 # The primitive fiber line also has torsion Chern class

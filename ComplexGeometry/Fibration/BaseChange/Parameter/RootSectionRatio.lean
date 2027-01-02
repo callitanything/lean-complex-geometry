@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Local
-public import ComplexGeometry.LineBundle.Sheaf.Module
 
 /-!
 # The coefficient of a section in the tautological root frame

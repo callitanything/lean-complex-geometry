@@ -1,5 +1,9 @@
 module
 
+public import ComplexGeometry.Topology.Homology.Singular.SimplicialChains
+public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+import TauCeti.AlgebraicTopology.Cohomology.GradedCommutativity
 public import ComplexGeometry.Topology.Cohomology.Support.TopEvaluation
 
 /-!

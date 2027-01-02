@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.EvaluationRemainder
-import ComplexGeometry.Fibration.DirectImage.Adjunction
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Power.DirectImage
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedFiberOrder
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
 
 /-!
 # Evaluating a power after removing its full fibers

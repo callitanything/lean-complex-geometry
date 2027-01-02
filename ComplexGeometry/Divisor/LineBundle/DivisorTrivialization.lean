@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
+import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
+public import ComplexGeometry.Divisor.LineBundle.DivisorSectionMap
+import ComplexGeometry.Sheaf.Stalk.StalkExact
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # Triviality and single generators on a divisor

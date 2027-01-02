@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.CriticalLocus.CountableCriticalValues
-public import ComplexGeometry.Curve.Chart.CurveCharts
+import ComplexGeometry.Analysis.CriticalLocus.CountableCriticalValues
+import ComplexGeometry.Curve.Chart.CurveCharts
 import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Topology.Map.Compact.CountableImage
 
 /-!
 # Critical values of a holomorphic map to a curve

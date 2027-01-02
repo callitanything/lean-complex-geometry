@@ -1,7 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.CurveImage
-public import ComplexGeometry.Surface.OneForm.PeriodCurve
+import ComplexGeometry.Surface.Classification.KodairaZero.CurveImage
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.OneForm.Wedge
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Canonical.OneFormSection
+import ComplexGeometry.Manifold.OneForm.Period.CurvePullback
+import ComplexGeometry.Manifold.OneForm.Period.Descent
+import ComplexGeometry.Manifold.OneForm.Period.PeriodCurve
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Nonvanishing of a wedge of independent period forms

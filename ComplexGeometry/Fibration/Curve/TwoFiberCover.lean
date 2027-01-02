@@ -1,9 +1,14 @@
 module
-public import ComplexGeometry.Fibration.Curve.GenusZeroRealPeriod
-public import ComplexGeometry.LineBundle.Section.Power.HolomorphicCover
-public import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
+import ComplexGeometry.Fibration.Curve.GenusZeroRealPeriod
+import ComplexGeometry.LineBundle.Section.Power.HolomorphicCover
+import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
 public import ComplexGeometry.LineBundle.Section.Power.FlatPeriodWedge
-public import ComplexGeometry.Manifold.Embedding.SliceAtlas
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.LineBundle.Section.Power.IntegralFlatFrames
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
 
 /-! # Punctured coverings from two sections on fibers over a genus-zero curve -/
 

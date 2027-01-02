@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceImage
-public import ComplexGeometry.LineBundle.Root.Cover.ConnectedRootCover
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceImage
+import ComplexGeometry.LineBundle.Root.Cover.ConnectedRootCover
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # Images of the components of the lifted central fiber

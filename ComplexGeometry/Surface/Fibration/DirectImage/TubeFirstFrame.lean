@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
 
 /-!
 # The first image of the structure sheaf on a connected base open

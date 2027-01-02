@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.PointDifference
-public import ComplexGeometry.Surface.Fibration.Irregular.PositiveTwist
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Fibration.LinearSystem.PointDifference
+import ComplexGeometry.Surface.Fibration.Irregular.PositiveTwist
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Fibration.Irregular.CanonicalTwists
+import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
 
 /-!
 # Effective twists of degree zero over a curve of genus one

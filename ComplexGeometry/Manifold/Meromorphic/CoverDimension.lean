@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.SheetPolynomial
+import ComplexGeometry.Manifold.Meromorphic.SheetPolynomial
+public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+public import ComplexGeometry.Manifold.Meromorphic.Pullback
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Manifold.Meromorphic.Field
 
 /-!
 # Invariance of algebraic dimension under a finite unramified cover

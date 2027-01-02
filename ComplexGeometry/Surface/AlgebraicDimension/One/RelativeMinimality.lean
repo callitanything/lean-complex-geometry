@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
-public import ComplexGeometry.Surface.Divisor.Component.ReducedMultiplicityOne
+import ComplexGeometry.Surface.Divisor.Component.ReducedMultiplicityOne
 public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+import ComplexGeometry.Surface.AlgebraicDimension.One.FiberGenus
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.Normalization.ConnectedNormalization
+import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
 
 /-!
 # Vertical curves and the relative minimality hypothesis in the canonical bundle formula

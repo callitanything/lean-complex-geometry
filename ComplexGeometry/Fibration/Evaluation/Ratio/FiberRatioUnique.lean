@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrderUnique
+import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrderUnique
 import Mathlib.Tactic.Linarith
 
 /-!

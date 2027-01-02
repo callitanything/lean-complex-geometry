@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Chern.RationalChern
 public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.LineBundle.Chern.Operations
 
 /-!
 # The rational first Chern class of the canonical bundle of a regular fiber

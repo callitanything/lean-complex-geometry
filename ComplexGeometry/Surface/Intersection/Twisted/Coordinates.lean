@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.LocalIndex.Positivity
 public import ComplexGeometry.Surface.Intersection.Twisted.TangentCore
-public import ComplexGeometry.Manifold.Topology.LocalIndex.Section
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Linear.Basic
+import ComplexGeometry.Manifold.Topology.LocalIndex.ChartOrientation
+import TauCeti.Topology.VectorBundle.RestrictScalars
 
 /-!
 # A holomorphic map germ at a zero of a twisted field

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.LocalPresentation
+public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+public import ComplexGeometry.LineBundle.Section.Ratio
 
 /-!
 # Associated local equations from nonvanishing line maps

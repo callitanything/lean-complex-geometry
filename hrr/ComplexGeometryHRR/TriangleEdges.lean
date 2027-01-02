@@ -5,6 +5,12 @@ public import ComplexGeometryHRR.PlaneSign
 public import ComplexGeometry.Topology.Winding.Cochain
 public import ANNS.ChapterI.TriangleFaces
 public import AtiyahSinger.Topology.ComplexOrientationClass
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+public import ComplexGeometry.Topology.Winding.Basic
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.LineBundle.Determinant.DeterminantGerm
 public import ComplexGeometry.LineBundle.Determinant.DeterminantIso
 public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
 

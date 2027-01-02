@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
-public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceBasis
-public import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceBasis
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+public import ComplexGeometry.Topology.Plane.PlaneCover
 
 /-!
 # Components of omitted fibers and invariant periods

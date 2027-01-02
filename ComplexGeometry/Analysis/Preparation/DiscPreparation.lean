@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Preparation.AnalyticCoefficients
+import ComplexGeometry.Analysis.Preparation.AnalyticCoefficients
 public import ComplexGeometry.Analysis.Preparation.DiscCauchy
 public import ComplexGeometry.Analysis.Disc.Trace.DiscNewton
-public import ComplexGeometry.Analysis.Preparation.PolynomialOrder
-public import ComplexGeometry.Analysis.Removable.RemovableQuotient
+import ComplexGeometry.Analysis.Preparation.PolynomialOrder
+import ComplexGeometry.Analysis.Removable.RemovableQuotient
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # A nonvanishing analytic factor on a Weierstrass disc

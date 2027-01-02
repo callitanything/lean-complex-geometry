@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
 import Mathlib.Algebra.Category.Grp.Injective
+public import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.Data.EReal.Operations
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Characters of a group extension

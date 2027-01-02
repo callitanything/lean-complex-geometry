@@ -1,9 +1,14 @@
 module
-public import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
-public import ComplexGeometry.Fibration.BaseChange.PowerBranchRegular
-public import ComplexGeometry.Surface.Elliptic.Period.LocalRegularFiberPower
-public import ComplexGeometry.Manifold.Covering.Lift.LiftValueSubmersion
-public import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
+import ComplexGeometry.Fibration.BaseChange.PowerBranchRegular
+import ComplexGeometry.Surface.Elliptic.Period.LocalRegularFiberPower
+import ComplexGeometry.Manifold.Covering.Lift.LiftValueSubmersion
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
+public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Manifold.Open.OpenDifferential
 
 /-! # Submersive lift evaluation over smooth fiber supports -/
 

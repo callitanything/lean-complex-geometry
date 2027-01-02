@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Frame.Smoothness
+import ComplexGeometry.Surface.LinePair.Frame.Smoothness
+public import ComplexGeometry.Surface.LinePair.Frame.Columns
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
 
 /-!
 # Smoothness of the induced maps on total spaces

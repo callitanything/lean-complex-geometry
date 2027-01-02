@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusCases
-public import ComplexGeometry.Surface.EllipticBundle.LowDimensionBundle
-public import ComplexGeometry.Torus.FirstBetti
+import ComplexGeometry.Surface.EllipticBundle.LowDimensionBundle
+import ComplexGeometry.Torus.FirstBetti
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusSubmersion
+import ComplexGeometry.Surface.Elliptic.LocalProduct.SubmersionCriterion
+import ComplexGeometry.Surface.EllipticBundle.Order
 
 /-!
 # The positive genus branch in algebraic dimension one

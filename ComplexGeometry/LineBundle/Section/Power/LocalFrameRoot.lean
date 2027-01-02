@@ -1,8 +1,7 @@
 module
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
-public import ComplexGeometry.LineBundle.Section.Ratio
-public import ComplexGeometry.Manifold.Extension.LocalPowerRoot
+import ComplexGeometry.Manifold.Extension.LocalPowerRoot
 public import ComplexGeometry.LineBundle.Morphism.Iso
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Local roots of a nonvanishing power frame

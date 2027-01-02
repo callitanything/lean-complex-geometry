@@ -1,6 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+public import ComplexGeometry.AnalyticSet.Equation.RegularEquation
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
 
 /-!

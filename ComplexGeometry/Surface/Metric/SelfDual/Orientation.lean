@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Metric.SelfDual.Invariant
 public import ComplexGeometry.Surface.Period.Pointwise.Volume
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 public import TauCeti.Geometry.Manifold.Riemannian.AlmostComplex
 public import TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis
+import ComplexGeometry.Surface.Period.Pointwise.Orientation
 
 /-!
 # An orientation compatible with the metric

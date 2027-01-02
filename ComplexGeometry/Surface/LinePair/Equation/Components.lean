@@ -1,6 +1,14 @@
 module
 
+public import ComplexGeometry.Surface.LinePair.Equation.AntiInvariant
+public import ComplexGeometry.Surface.LinePair.Equation.Projection
+public import ComplexGeometry.Surface.Period.Potential.Linearity
+import ComplexGeometry.Surface.LinePair.Equation.Scalars
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 public import ComplexGeometry.Surface.LinePair.Equation.Energy
+import Mathlib.Analysis.Distribution.TemperateGrowth
 
 /-!
 # The anti-invariant residual and its transformation

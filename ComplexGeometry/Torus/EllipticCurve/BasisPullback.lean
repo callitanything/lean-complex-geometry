@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalBasisPullback
-public import ComplexGeometry.Torus.EllipticCurve.Cohomology
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+import ComplexGeometry.Topology.Cohomology.Rational.RationalBasisPullback
+import ComplexGeometry.Torus.EllipticCurve.Cohomology
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Torus.Basic
 
 /-!
 # Restriction of two elliptic classes determining a rational isomorphism

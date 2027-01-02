@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Boundary.BoundaryTransport
+import ComplexGeometry.Algebra.Homological.Boundary.BoundaryTransport
+public import ComplexGeometry.Algebra.Homological.Boundary.BoundarySequenceIso
+public import ComplexGeometry.Algebra.Homological.Resolution.InjectiveSequence
 
 /-!
 # First derived comparison determined by its action on boundaries

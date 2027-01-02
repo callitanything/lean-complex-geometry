@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Picard
-public import ComplexGeometry.Surface.Normalization.IrreducibleGenus
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
-public import ComplexGeometry.Surface.Intersection.RankOne.OddSquare
+import ComplexGeometry.Surface.Normalization.IrreducibleGenus
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
+import ComplexGeometry.Surface.Intersection.RankOne.Generator
+import ComplexGeometry.Surface.Intersection.RankOne.SectionBound
 
 /-!
 # Canonical degree and genus of a member of the square-one system

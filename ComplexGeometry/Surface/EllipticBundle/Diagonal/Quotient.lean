@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Torus.Quotient
+import ComplexGeometry.Torus.Quotient
 public import ComplexGeometry.Algebra.Lattice.Complex.ProductLattice
-public import ComplexGeometry.Algebra.Lattice.Rotation.EllipticRotation
+import ComplexGeometry.Algebra.Lattice.Rotation.EllipticRotation
 import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import ComplexGeometry.Torus.TranslationProjection
+import ComplexGeometry.Surface.TorusCover.TorusCoverOrder
 
 /-!
 # Explicit cyclic quotients of products of elliptic curves

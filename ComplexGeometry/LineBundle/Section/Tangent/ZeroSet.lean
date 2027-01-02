@@ -1,9 +1,10 @@
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.AnalyticSet.AnalyticLoci
 public import ComplexGeometry.LineBundle.Basic
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.AnalyticSet.Basic
 
 /-!
 # Analytic zero locus of a map from a line bundle to the tangent bundle

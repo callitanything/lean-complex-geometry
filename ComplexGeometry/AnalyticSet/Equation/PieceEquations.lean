@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Branches.LabelEquations
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquationCriterion
+import ComplexGeometry.Analysis.Hypersurface.Branches.LabelEquations
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquationCriterion
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import SeveralComplexVariables.AnalyticGerm
 
 /-!
 # Local chart equations for closures of labeled regular points

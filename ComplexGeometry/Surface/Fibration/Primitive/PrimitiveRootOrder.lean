@@ -1,12 +1,17 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Component.OrderFiber
-public import ComplexGeometry.LineBundle.Root.Presentation.PresentationIso
-public import ComplexGeometry.Fibration.Curve.OpenCurveParameter
-public import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
-public import ComplexGeometry.Surface.Residue.Evaluation.TubeComponents
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.LineBundle.Root.Component.OrderFiber
+import ComplexGeometry.LineBundle.Root.Presentation.PresentationIso
+import ComplexGeometry.Fibration.Curve.OpenCurveParameter
+import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.Residue.Evaluation.TubeComponents
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.LineBundle.Section.OnSubset.Basic
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Curve.Chart.SingleParameter
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # Nonzero sections along the support of a multiple fiber

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.Structure
 public import Mathlib.Topology.Germ
 public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.Algebra.Structures
+public import ComplexGeometry.Sheaf.Function.Structure
 
 /-!
 # The local ring of holomorphic function germs on a complex manifold

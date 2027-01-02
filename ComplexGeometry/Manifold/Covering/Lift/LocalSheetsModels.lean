@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Lift.CoverSheets
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Covering.Basic
+import ComplexGeometry.Manifold.Covering.FiniteCover
 
 /-!
 # Simultaneous inverse branches between different complex model spaces

@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrame
-public import ComplexGeometry.Divisor.Arc.ArcQuotient
+import ComplexGeometry.Divisor.Arc.ArcQuotient
 import ComplexGeometry.LineBundle.Section.DenseRestriction
+public import ComplexGeometry.Divisor.Multiplicity.MinimalCoefficient
 
 /-!
 # Extending a direct frame across one point

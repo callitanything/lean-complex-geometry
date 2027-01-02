@@ -2,8 +2,19 @@ module
 
 public import ComplexGeometry.Surface.Classification.Table.Membership
 
-public import ComplexGeometry.Surface.Classification.Table.RationalNumbers
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.RuledOrPlane
+import ComplexGeometry.Surface.Classification.Table.RationalNumbers
+import ComplexGeometry.Surface.AlgebraicDimension.Two.RuledOrPlane
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.NegativeBetti
+import ComplexGeometry.Surface.Classification.Table.PlaneOrRuling
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.ProjectivePlane.RationalDimension
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Characteristic numbers in the rational row

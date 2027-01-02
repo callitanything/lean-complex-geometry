@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Metric.SelfDual.Square
+import ComplexGeometry.Surface.Metric.SelfDual.Square
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Pullback.Average
-public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Potential
 public import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Metric.SelfDual.SolutionMetric
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
+public import ComplexGeometry.Surface.Period.Trace.Charts
+import ComplexGeometry.Manifold.Hermitian.Existence
+import ComplexGeometry.Surface.Metric.SelfDual.Projection
 
 /-!
 # From solvability to a positive closed form

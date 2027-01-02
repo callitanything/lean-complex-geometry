@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Modification.Vanishing
-public import ComplexGeometry.Surface.Intersection.Curvature.Blowup
+import ComplexGeometry.Surface.LinePair.Modification.Vanishing
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Surface.Blowup.Transform.StrictCoefficient
 
 /-!
 # Preserving the four vanishing statements on a modification

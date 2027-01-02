@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.Polynomial.TranscendenceSpecialization
+import ComplexGeometry.Algebra.Polynomial.TranscendenceSpecialization
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # A finite set of possible residues along a zero locus

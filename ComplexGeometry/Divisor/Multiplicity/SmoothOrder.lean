@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.SmoothResidual
-public import ComplexGeometry.Divisor.Multiplicity.BranchMultiplicity
+import ComplexGeometry.Divisor.Multiplicity.SmoothResidual
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+import ComplexGeometry.Curve.Germ.ProductOrders
+import ComplexGeometry.Divisor.Multiplicity.MaximalDivision
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityProduct
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The order along an embedded curve and the pointwise multiplicities

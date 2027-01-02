@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.LengthTwo
-public import ComplexGeometry.Surface.Intersection.Equation.IdealDifferential
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Surface.Intersection.Equation.LengthTwo
+import ComplexGeometry.Surface.Intersection.Equation.IdealDifferential
+import ComplexGeometry.Manifold.Product.ProductDifferential
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # The equation ideal from a common tangent direction

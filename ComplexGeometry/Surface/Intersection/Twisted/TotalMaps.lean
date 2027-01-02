@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Twisted.Evaluation
+import ComplexGeometry.Surface.Intersection.Twisted.Evaluation
 public import Mathlib.Topology.VectorBundle.Constructions
+public import ComplexGeometry.Surface.Intersection.Twisted.Area
+public import ComplexGeometry.Surface.Intersection.Twisted.Cutoff
 
 /-!
 # Continuity on total spaces for the two evaluation maps

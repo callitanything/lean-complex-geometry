@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.Section.SectionMeridian
-public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
+import ComplexGeometry.LineBundle.Log.Section.SectionMeridian
+import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
 public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.AnalyticSet.Meridian.Local.Basic
+public import ComplexGeometry.LineBundle.Log.Section.SectionLogWinding
 
 /-!
 # Orders and the meridians of holomorphic filling disks

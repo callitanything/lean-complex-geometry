@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.JacobianSubmersion
+import ComplexGeometry.Surface.Intersection.Equation.JacobianSubmersion
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+import ComplexGeometry.Manifold.Product.SumDifferential
+import ComplexGeometry.Surface.Intersection.Equation.RankTwoQuotient
+import ComplexGeometry.Surface.Intersection.Equation.TransverseJacobian
 
 /-!
 # Coordinates at a ramification point of a two-dimensional map

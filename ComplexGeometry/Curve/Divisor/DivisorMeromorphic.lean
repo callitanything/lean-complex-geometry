@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.DivisorSectionsOn
+import ComplexGeometry.Curve.Divisor.Section.DivisorSectionsOn
 public import ComplexGeometry.Curve.Divisor.WeilComparison
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Normalize
 import TauCeti.Geometry.Manifold.ChartedSpace
+public import ComplexGeometry.Curve.Germ.CurvePole
+import ComplexGeometry.Curve.Divisor.Section.DivisorSections
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Comparing normalized meromorphic functions with cocycle sections

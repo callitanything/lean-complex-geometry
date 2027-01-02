@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Growth.FrameBounds
-public import ComplexGeometry.Analysis.Jet.Schwarz
+import ComplexGeometry.LineBundle.Growth.FrameBounds
+import ComplexGeometry.Analysis.Jet.Schwarz
+public import ComplexGeometry.Analysis.Jet.Homogeneous
+public import ComplexGeometry.LineBundle.Growth.FramedBall
 
 /-!
 # Detection of sections by Taylor coefficients of linearly bounded order

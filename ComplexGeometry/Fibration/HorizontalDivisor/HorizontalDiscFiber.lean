@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
-public import ComplexGeometry.Analysis.Hypersurface.Extremum.CompactAnalyticLevel
-public import ComplexGeometry.Sheaf.Open.Restriction.OpenPresentation
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
+import ComplexGeometry.Analysis.Hypersurface.Extremum.CompactAnalyticLevel
+import ComplexGeometry.Sheaf.Open.Restriction.OpenPresentation
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBox
 
 /-!
 # A transverse disc meets every fiber in finitely many points

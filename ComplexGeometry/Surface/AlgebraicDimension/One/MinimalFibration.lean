@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.RelativeMinimality
-public import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
+import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
+import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
 
 /-!
 # The canonical bundle formula on a minimal surface of algebraic dimension one

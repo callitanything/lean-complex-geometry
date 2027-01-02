@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
+import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Comparing self-intersections before and after removing a fixed divisor

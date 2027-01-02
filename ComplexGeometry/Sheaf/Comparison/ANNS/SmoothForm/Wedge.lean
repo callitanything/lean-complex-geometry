@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
 public import ANNS.ChapterIII.TensorBidegree
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Global
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Fiber
 
 /-!
 # Products of forms in coordinate displays

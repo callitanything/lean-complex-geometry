@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Majorant.UniformExpansion
+import ComplexGeometry.Analysis.Gluing.Majorant.UniformExpansion
 public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Uniform Taylor bounds over a compact set

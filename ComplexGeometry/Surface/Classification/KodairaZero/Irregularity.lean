@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.WedgePair
-public import ComplexGeometry.Surface.Classification.KodairaZero.PeriodRank
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
+import ComplexGeometry.Surface.OneForm.WedgePair
+import ComplexGeometry.Surface.Classification.KodairaZero.PeriodRank
+import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.OneForm.Wedge
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Canonical.Ring.Truncation
 
 /-!
 # Irregularity and geometric genus in Kodaira dimension zero

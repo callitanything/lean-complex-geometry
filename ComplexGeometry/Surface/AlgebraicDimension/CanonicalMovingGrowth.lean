@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.MovingGrowth
-public import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalGrowth
-public import ComplexGeometry.Manifold.Canonical.Growth.GrowthCriterion
+import ComplexGeometry.Surface.AlgebraicDimension.MovingGrowth
+import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
+import ComplexGeometry.Manifold.Canonical.Growth.GrowthCriterion
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.Manifold.Canonical.Growth.Comparison
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # Plurigenera of surfaces of general type in every sufficiently large degree

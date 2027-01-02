@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Open.Restriction.OpenModuleGerm
-public import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleRank
+import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
 
 /-!
 # A local frame gives a basis of the stalk

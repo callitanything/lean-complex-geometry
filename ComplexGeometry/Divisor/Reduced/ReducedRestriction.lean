@@ -1,5 +1,12 @@
 module
 
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
+import Mathlib.CategoryTheory.Abelian.Exact
 public import ComplexGeometry.Divisor.Reduced.ReducedGermKernel
 public import ComplexGeometry.Divisor.Structure.DivisorStalk
 

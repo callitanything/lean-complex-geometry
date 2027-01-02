@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Surface.Normalization.Genus
 public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Normalization.TotalDelta
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import ComplexGeometry.Surface.Normalization.Euler
 
 /-! # The normalization of a curve of arithmetic genus one -/
 

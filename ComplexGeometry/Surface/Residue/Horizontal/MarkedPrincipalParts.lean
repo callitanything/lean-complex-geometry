@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.MarkedHorizontalVanishing
+import ComplexGeometry.Surface.Residue.Horizontal.MarkedHorizontalVanishing
 public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalPrincipalParts
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTubeDisc
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Fibration.Tube.Filling.FiberDensityOnTube
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # Principal parts generating the first direct image near a prescribed fiber

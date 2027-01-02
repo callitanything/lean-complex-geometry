@@ -1,7 +1,12 @@
 module
 
+public import Mathlib.Algebra.Module.Defs
 public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
 public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Regularizing the vertical field at a fiber of arbitrary multiplicity

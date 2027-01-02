@@ -1,6 +1,6 @@
 module
 public import ComplexGeometry.Fibration.BaseChange.PowerChartBranches
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-! # Submersive branches in power charts -/
 

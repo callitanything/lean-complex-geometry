@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
-public import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
+import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # A fiber avoiding the zero set has whole-fiber order zero

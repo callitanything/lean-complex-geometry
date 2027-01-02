@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
+import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # Rational degree-one periods remain independent over the reals

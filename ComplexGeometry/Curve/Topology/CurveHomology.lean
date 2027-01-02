@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
-public import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
-public import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
+import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Topology.Map.Connected.DenseFibers
 
 /-!
 # Connected fibers and degree-one invariants over a curve

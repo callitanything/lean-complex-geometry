@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Boundary.DerivedExact
+import ComplexGeometry.Algebra.Homological.Boundary.DerivedExact
 public import ComplexGeometry.Sheaf.Coherent.Grauert
-public import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
 public import Oka.CechSequence
+public import ComplexGeometry.Algebra.Homological.Boundary.DerivedConnecting
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Stalk exactness of the higher direct image sequence

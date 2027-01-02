@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Global
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
-public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCoherent
-public import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.HolomorphicDeRham.Global
+import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
+import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCoherent
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Cotangent
 
 /-!
 # Coherence of the cotangent sheaf and finiteness of global one-forms

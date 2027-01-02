@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Open.Restriction.RestrictedResolution
+import ComplexGeometry.Sheaf.Open.Restriction.RestrictedResolution
+public import Oka.OpenResolution
 
 /-!
 # Naturality for a commuting square with open restrictions

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Cousin.AffinePartition
+public import TauCeti.Analysis.Complex.Wirtinger.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 
 /-!
 # Conjugate derivatives of finite holomorphic patchings

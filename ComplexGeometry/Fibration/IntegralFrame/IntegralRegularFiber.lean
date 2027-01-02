@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralConstantRank
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
-public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Sheaf.Period.Integral.IntegralConstantRank
+import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantFiber
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # First integral cohomology of a regular fiber of a proper holomorphic map

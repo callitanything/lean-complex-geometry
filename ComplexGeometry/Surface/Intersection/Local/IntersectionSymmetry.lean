@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CurveRetraction
+import ComplexGeometry.Curve.Germ.CurveRetraction
 public import ComplexGeometry.Surface.Intersection.Local.LocalIntersection
+import ComplexGeometry.Curve.Germ.CommonCurveCoordinate
 
 /-!
 # Symmetry of the intersection multiplicity of two smooth curve germs

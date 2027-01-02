@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Extremum.BoundedHypersurface
-public import ComplexGeometry.Manifold.Extension.RootRegularity
+import ComplexGeometry.AnalyticSet.Extremum.BoundedHypersurface
+import ComplexGeometry.Manifold.Extension.RootRegularity
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Extension of a continuous root through the zero set

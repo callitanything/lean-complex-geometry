@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Duality.TopTrace
-public import ComplexGeometry.Sheaf.Duality.Cup
+import ComplexGeometry.Sheaf.Duality.Cup
 public import ComplexGeometry.Sheaf.HolomorphicForm.CanonicalCoefficients
+public import ComplexGeometry.Sheaf.Cohomology.Cup.Basic
+public import ComplexGeometry.Sheaf.Module.Hom.Evaluation
 
 /-!
 # Serre pairing with values in top forms

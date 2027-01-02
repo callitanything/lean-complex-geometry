@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.RegularComponentPoints
+import ComplexGeometry.Surface.Divisor.Component.RegularComponentPoints
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Choosing a smooth point on each component with one prescribed point

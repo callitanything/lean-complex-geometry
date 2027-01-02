@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Map.Equivalence
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Cover
+import ComplexGeometry.Surface.Inoue.Map.Equivalence
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Surface.EllipticBundle.Tower
 
 /-!
 # Invariance of bi-ellipticity under biholomorphisms

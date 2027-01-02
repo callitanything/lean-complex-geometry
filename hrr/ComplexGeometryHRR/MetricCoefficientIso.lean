@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometryHRR.MetricDisplayPointFormula
 public import ComplexGeometryHRR.ActualCoefficient
+public import AtiyahSinger.Topology.ModelBundleTopology
+public import ComplexGeometry.Analysis.Dolbeault.FixedDisplay
 
 @[expose] public section
 

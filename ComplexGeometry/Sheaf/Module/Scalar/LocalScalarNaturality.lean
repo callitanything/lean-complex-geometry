@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
-public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+public import ComplexGeometry.Sheaf.InverseImage.Along.SectionAlong
 
 /-!
 # Local scalars commute with maps of modules

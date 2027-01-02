@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Central.VirtualNilpotence
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.GroupTheory.Nilpotent
 
 /-!
 # The dilation and translation obstruction to virtual nilpotence

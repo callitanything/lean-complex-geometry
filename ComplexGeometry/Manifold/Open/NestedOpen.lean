@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Open.OpenInclusion
+import ComplexGeometry.Manifold.Open.OpenInclusion
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
 
 /-!
 # Identifying an open set inside a larger open set

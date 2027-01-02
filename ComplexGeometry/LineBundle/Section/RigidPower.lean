@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.EffectivePower
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.LineBundle.Bundle
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Divisor.Equation.PowerDivisibility
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Effective classes and a single one-dimensional power

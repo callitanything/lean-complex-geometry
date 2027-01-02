@@ -1,10 +1,9 @@
 module
 
 public import ComplexGeometry.Curve.Chart.CurveParameter
-public import ComplexGeometry.Curve.Residue.Trace.Disc
-public import ComplexGeometry.Topology.Winding.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.RealForm
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Theorem
+public import ANNS.ChapterI.LineExponential
 
 /-!
 # The logarithmic differential of a coordinate

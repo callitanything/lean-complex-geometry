@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Nodal.NodalResidues
-public import ComplexGeometry.Curve.Residue.SimpleResidues
-public import ComplexGeometry.Surface.Normalization.Branch.BranchDifferences
+import ComplexGeometry.Surface.Elliptic.Nodal.NodalResidues
+import ComplexGeometry.Curve.Residue.SimpleResidues
+import ComplexGeometry.Surface.Normalization.Branch.BranchDifferences
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Surface.Elliptic.Nodal.NodalAdjunction
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A residue obstruction to vanishing of the first adjoint cohomology

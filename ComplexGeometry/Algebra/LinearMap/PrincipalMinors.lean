@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.SpanBaseChange
-public import ComplexGeometry.Algebra.LinearMap.Minors
+import ComplexGeometry.Algebra.LinearMap.SpanBaseChange
+import ComplexGeometry.Algebra.LinearMap.Minors
 public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # A minors criterion for a presentation over a principal ideal domain

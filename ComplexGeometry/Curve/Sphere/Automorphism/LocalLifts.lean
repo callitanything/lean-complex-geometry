@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Sphere.Automorphism.Coordinates
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Local holomorphic lifts of sphere valued maps to homogeneous coordinates

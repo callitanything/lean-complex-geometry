@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterExtension
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.LinearAlgebra.Dimension.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Real characters detected by an integer homomorphism

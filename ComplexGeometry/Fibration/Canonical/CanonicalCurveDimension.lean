@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedKodaira
-public import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedKodaira
+import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
 import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLinePeriod
 
 /-!
 # The numerical Kodaira dimension formula from the geometry of general fibers

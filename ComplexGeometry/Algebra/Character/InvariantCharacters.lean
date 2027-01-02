@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
-public import ComplexGeometry.Algebra.Character.TransferExtension
+import ComplexGeometry.Algebra.Character.TransferExtension
+public import Mathlib.Algebra.Module.Submodule.Equiv
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Real characters of groups with a finite-index subgroup

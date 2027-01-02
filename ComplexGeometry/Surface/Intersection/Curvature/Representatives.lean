@@ -1,11 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Frame.SmoothBundle
-public import ComplexGeometry.LineBundle.Curvature.Unit
-public import ComplexGeometry.Surface.LinePair.Frame.Euler
+import ComplexGeometry.Surface.LinePair.Frame.Euler
 public import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.Whitney
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.EulerCriterion
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Smooth representatives of an orthogonal pair

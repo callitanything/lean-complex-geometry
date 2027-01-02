@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
+import ComplexGeometry.Divisor.Residual.ResidualInclusion
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Uniqueness of the whole-fiber order

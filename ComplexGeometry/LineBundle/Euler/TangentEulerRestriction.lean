@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.Divisor.NormalBundle.FramedNormal
 public import ComplexGeometry.Topology.EulerClass.HyperplaneEuler
-public import ComplexGeometry.Fibration.Adjunction.FiberNormal
+import ComplexGeometry.Fibration.Adjunction.FiberNormal
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
 
 /-!
 # Euler class of the tangent bundle along a hypersurface

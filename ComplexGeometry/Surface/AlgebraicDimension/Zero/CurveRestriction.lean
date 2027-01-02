@@ -1,7 +1,21 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.DivisorVanishing
-public import ComplexGeometry.Surface.Divisor.Component.IrreducibleDegreeOne
-public import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Surface.Divisor.Component.IrreducibleDegreeOne
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Restriction.CoefficientKernel
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.PeriodRestriction
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedReducedDivisor
+import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Restriction to an irreducible curve on a class VII surface

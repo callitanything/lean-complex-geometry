@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Power.IntrinsicPowerOrder
-public import ComplexGeometry.Fibration.Canonical.RegularOrderDivides
-public import ComplexGeometry.Fibration.Canonical.CanonicalFiberPeriod
+import ComplexGeometry.Fibration.Evaluation.Power.IntrinsicPowerOrder
+import ComplexGeometry.Fibration.Canonical.RegularOrderDivides
+import ComplexGeometry.Fibration.Canonical.CanonicalFiberPeriod
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
+import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerTest
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
 
 /-!
 # Canonical order for general fibers of constant finite canonical order

@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Vertical.SaturatedEquality
+import ComplexGeometry.Surface.Elliptic.Vertical.SaturatedEquality
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
+import ComplexGeometry.Surface.Elliptic.Vertical.SaturatedField
+import ComplexGeometry.Surface.Elliptic.Vertical.VerticalPairingSign
 
 /-!
 # A numerical and pointwise criterion on a relatively minimal elliptic surface

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
-public import ComplexGeometry.Sheaf.DirectImage.DirectImageEvaluation
+import ComplexGeometry.Sheaf.DirectImage.DirectImageEvaluation
 public import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
 
 /-!

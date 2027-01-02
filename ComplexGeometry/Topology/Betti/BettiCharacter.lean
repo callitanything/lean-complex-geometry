@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Algebra.Character.ExtendedRank
+import Mathlib.LinearAlgebra.Dimension.Finite
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Detecting nonzero Betti numbers by real characters

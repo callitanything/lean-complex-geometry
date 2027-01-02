@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.CoverEquivalence
-public import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
+import ComplexGeometry.Topology.Covering.Deck.CoverEquivalence
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
 public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedRestriction
-public import ComplexGeometry.Manifold.Quotient.CommonQuotient
-public import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Manifold.Quotient.CommonQuotient
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCharacter
+public import Mathlib.Topology.Covering.Basic
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Biholomorphic conjugacy of punctured covering actions

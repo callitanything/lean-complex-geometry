@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Filling.FiberMeridian
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleOpen
-public import ComplexGeometry.Fibration.Plane.PlaneTube
+import ComplexGeometry.Fibration.Tube.Filling.FiberMeridian
+import ComplexGeometry.AnalyticSet.Component.IrreducibleOpen
+public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Topology.Map.Connected.ProperTrace
+import Mathlib.Topology.EMetricSpace.Paracompact
 
 /-!
 # A meridian of an irreducible central fiber in a disc tube

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 
 /-!
 # A period pair for any full lattice in the complex plane

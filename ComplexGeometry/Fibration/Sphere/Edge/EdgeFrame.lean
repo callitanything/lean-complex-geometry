@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstRank
-public import ComplexGeometry.Fibration.Sphere.Period.IntegralFrame
-public import ComplexGeometry.Fibration.Sphere.Edge.FrameConsequences
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
+public import ComplexGeometry.Sheaf.InverseImage.Germ.SubsetRestriction
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
+import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedValueFrame
 
 /-!
 # An exponential lift of a point multiple furnishing a global frame

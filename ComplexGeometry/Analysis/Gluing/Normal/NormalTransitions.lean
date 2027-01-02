@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Normal.FirstNormalTerm
-public import ComplexGeometry.Analysis.Gluing.Arc.AnalyticArc
-public import ComplexGeometry.Analysis.Gluing.Arc.ArcObstruction
-public import ComplexGeometry.Analysis.Gluing.Majorant.CompactExpansion
+public import ComplexGeometry.Analysis.Gluing.Arc.ArcSubstitution
+public import ComplexGeometry.Analysis.Gluing.Charts.LinearDifferences
+import ComplexGeometry.Analysis.Gluing.Arc.ArcCompatibility
+import ComplexGeometry.Analysis.Gluing.Majorant.RemainderBound
 
 /-!
 # Changes of coordinates along a projective line

@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Morphism.HomAction
-public import ComplexGeometry.LineBundle.Twist.Basic
-public import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 
 /-!
 # Identity theorem and cancellation for holomorphic line bundles

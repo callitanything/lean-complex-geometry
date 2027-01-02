@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Map.GenusOne
+import ComplexGeometry.Curve.Map.GenusOne
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import ComplexGeometry.Manifold.Chart.ChartDifferential
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Submersions through an intermediate curve over a genus-one base

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.IntersectionDiagonal
-public import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+public import ComplexGeometry.Surface.Divisor.Component.WeightedDegree
+public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeSymmetry
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
+import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
 
 /-!
 # The integral intersection matrix of a compact divisor on a complex surface

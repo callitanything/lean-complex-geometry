@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Divisor.Arc.OpenTransverseArcs
-public import ComplexGeometry.Fibration.Parameter.FiberParameterIso
-public import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Divisor.Arc.OpenTransverseArcs
+import ComplexGeometry.Fibration.Parameter.FiberParameterIso
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.LineBundle.Section.ScalarSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Divisor.Factorization.OpenPresentation
+import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-!
 # Common equations for the base parameter and a section on a tube

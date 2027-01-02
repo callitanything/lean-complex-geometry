@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.SimpleBasePoint
-public import ComplexGeometry.Curve.LinearSeries.PencilIsomorphism
+import ComplexGeometry.Surface.Blowup.Pencil.SimpleBasePoint
+import ComplexGeometry.Curve.LinearSeries.PencilIsomorphism
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
 
 /-!
 # Resolving a transverse pencil and restricting it to the exceptional curve

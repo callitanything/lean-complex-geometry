@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 public import ComplexGeometry.Sheaf.Support.FiniteSupport
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Locally representable families of stalk elements

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.Period.TrivialLogRange
+public import ComplexGeometry.LineBundle.Log.LogClass
+public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+import ComplexGeometry.LineBundle.Log.Section.SectionLogComparison
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
 
 /-!
 # An integral lift for the logarithms of a trivial line

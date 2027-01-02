@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Rank.FirstRankBound
-public import ComplexGeometry.Curve.Period.RealImage
-public import ComplexGeometry.Manifold.Topology.CompactHomology
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
+import ComplexGeometry.Sheaf.Fiber.Rank.FirstRankBound
+import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
+import ComplexGeometry.Curve.Topology.CurveBetti
 
 /-!
 # The number of frame coordinates at a connected regular fiber

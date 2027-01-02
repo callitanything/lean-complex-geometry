@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.ResolveMaximum
+import ComplexGeometry.Surface.Resolution.ResolveMaximum
+public import ComplexGeometry.Surface.Resolution.ResolutionOn
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Surface.Resolution.Equation.ContactDrop
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
 
 /-!
 # Finiteness of the singular locus of the support on compact sets

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Jacobian.Frame
+import ComplexGeometry.LineBundle.Section.Jacobian.Frame
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Algebra.AlternatingForm.WeightedWedge
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # The coordinate expression for three weighted sections

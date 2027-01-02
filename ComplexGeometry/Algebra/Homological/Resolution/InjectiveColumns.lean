@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.Algebra.Homological.Resolution.ExactInjectiveRows
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
+import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 
 /-!
 # Injective resolutions obtained from the three projections

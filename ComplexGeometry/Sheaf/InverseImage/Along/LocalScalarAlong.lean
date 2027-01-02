@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExtension
+public import ANNS.ChapterII.CechBaseSections
+public import Oka.ModuleFlasque
+import ANNS.ChapterII.CechBaseExt
 public import ComplexGeometry.Sheaf.InverseImage.Along.BoundaryAlong
 
 /-!

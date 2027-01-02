@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
-public import ComplexGeometry.Topology.Period.Extension.PeriodPullback
+import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
+import ComplexGeometry.Topology.Period.Extension.PeriodPullback
 public import ComplexGeometry.AnalyticSet.Period.DiscPeriodTest
 import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # Testing periods on a plane domain with isolated points removed

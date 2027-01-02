@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # Detecting surjectivity on a line stalk by one section value

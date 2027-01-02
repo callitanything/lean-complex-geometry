@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.Betti
-public import ComplexGeometry.Surface.EllipticBundle.GlobalShear
-public import ComplexGeometry.Topology.Lattice.AffineCocycle
+import ComplexGeometry.Surface.EllipticBundle.GlobalShear
+import ComplexGeometry.Topology.Lattice.AffineCocycle
+public import ComplexGeometry.Surface.EllipticBundle.Character
+public import ComplexGeometry.Surface.EllipticBundle.FiberOrigin
 
 /-!
 # Affine periods for elliptic bundles with translation monodromy

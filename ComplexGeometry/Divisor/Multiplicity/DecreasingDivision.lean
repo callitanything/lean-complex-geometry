@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
-public import ComplexGeometry.Curve.Germ.ProductOrders
-public import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Curve.Germ.ProductOrders
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Removing a divisor lowers the multiplicity at every point on its support

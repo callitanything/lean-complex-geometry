@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberScalar
-public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberKernel
-public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberLift
+import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberKernel
+import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberLift
+import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarRestrict
 
 /-!
 # Divisibility of sections from divisibility on the inverse image

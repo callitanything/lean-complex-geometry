@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import Mathlib.Topology.Connected.PathConnected
+import ComplexGeometry.Topology.Covering.Lift.LiftPathHomotopy
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Path connectedness from one path connected fiber and local products

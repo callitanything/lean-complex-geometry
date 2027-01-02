@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
-public import ComplexGeometry.Topology.FiberBundle.Invariant.BundleBetti
+import ComplexGeometry.Topology.FiberBundle.Invariant.BundleBetti
+public import ComplexGeometry.Topology.Plane.PlaneCover
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantSequence
 
 /-!
 # The exact sequence and Betti count on an open tube

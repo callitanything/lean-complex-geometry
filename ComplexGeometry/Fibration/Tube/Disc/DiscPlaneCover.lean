@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.OnePuncture
+import ComplexGeometry.Fibration.Plane.OnePuncture
+public import ComplexGeometry.Topology.Plane.PlaneCover
+public import Mathlib.Analysis.Complex.Basic
+import ComplexGeometry.Fibration.Plane.PunctureCover
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
 
 /-!
 # Plane covers of an open disc and of its punctured disc

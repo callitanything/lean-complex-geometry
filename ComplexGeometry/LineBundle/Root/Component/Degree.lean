@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.LineBundle.Root.Component.Order
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Root.Component.Order
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.LineBundle.Root.Component.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # Degrees and connectedness of a root covering

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.OddSquare
+import ComplexGeometry.Surface.Intersection.RankOne.OddSquare
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
 # The canonical square modulo eight in the rank one case

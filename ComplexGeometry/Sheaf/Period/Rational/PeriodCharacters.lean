@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.SkewCorrection
+import ComplexGeometry.Topology.Cohomology.Cech.SkewCorrection
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
+public import ComplexGeometry.Topology.Cohomology.Cech.RationalCharacter
 
 /-!
 # Alternating period relations give lifts of rational characters

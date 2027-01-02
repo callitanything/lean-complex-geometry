@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicDenominator
+import ComplexGeometry.LineBundle.Meromorphic.MeromorphicDenominator
 public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
 
 /-!

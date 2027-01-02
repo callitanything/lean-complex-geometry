@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Evaluation.RelativeEvaluation
-public import ComplexGeometry.Topology.Cohomology.Real.RealChain
+import ComplexGeometry.Topology.Cohomology.Real.RealChain
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Basic
+public import ComplexGeometry.Topology.Cohomology.Real.IntegralValues
 
 /-!
 # The connecting maps of Mayer–Vietoris under evaluation

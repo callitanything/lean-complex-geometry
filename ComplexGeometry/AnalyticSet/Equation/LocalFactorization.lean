@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.AnalyticSet.Equation.ReducedPair
 public import ComplexGeometry.Analysis.Hypersurface.Reduced.MarkedEquation
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ChangeOfEquations
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Algebra.Polynomial.MarkedFactors
 
 /-!
 # Factorization of two local holomorphic functions on a manifold

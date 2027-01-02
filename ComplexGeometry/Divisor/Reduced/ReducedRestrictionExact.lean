@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Divisor.Reduced.ReducedRestriction
+public import ComplexGeometry.Divisor.Structure.DivisorStalk
+public import ComplexGeometry.Fibration.DirectImage.Frame.DirectStalkCoefficients
+import ComplexGeometry.Divisor.Reduced.ReducedGermKernel
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # The exact sequence comparing a reduced divisor and a finite parametrization

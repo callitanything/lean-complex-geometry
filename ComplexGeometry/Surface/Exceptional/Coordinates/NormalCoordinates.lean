@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Normal.FiniteNormalCover
+import ComplexGeometry.Surface.Exceptional.Coordinates.SphereCovectors
 
 /-!
 # Translation of the surface charts along the curve

@@ -2,9 +2,11 @@ module
 
 public import ComplexGeometry.Surface.Period.Pointwise.Cutoff
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+public import ComplexGeometry.Surface.Period.Pointwise.Integral
+import ComplexGeometry.Surface.Period.Pointwise.Support
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Orthogonality in the equality case

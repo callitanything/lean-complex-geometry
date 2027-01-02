@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.ChartDifferential
 public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import Mathlib.Analysis.Complex.Basic
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # Holomorphic one-forms in cotangent coordinates

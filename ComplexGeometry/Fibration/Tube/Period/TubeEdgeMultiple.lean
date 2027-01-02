@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeRestrict
-public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeValues
 
 /-!
 # Preserving a prescribed multiple on a smaller tube

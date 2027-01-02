@@ -2,8 +2,8 @@ module
 
 public import ComplexGeometry.Algebra.LinearMap.IntegralLattice
 public import ComplexGeometry.Topology.Duality.FourManifold.HomologyPairing
-public import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
 public import ComplexGeometry.Surface.Intersection.Euler.PoincareDuality
+import TauCeti.Geometry.Manifold.Complex.FiniteCWType
 
 /-!
 # The intersection pairing of a compact complex surface

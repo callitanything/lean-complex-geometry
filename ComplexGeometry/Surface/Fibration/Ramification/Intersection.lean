@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Ramification.Divisor
-public import ComplexGeometry.Surface.Intersection.Pairing.OrthogonalSum
+import ComplexGeometry.Surface.Intersection.Pairing.OrthogonalSum
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Intersection.Pairing.WeightedTensor
 
 /-!
 # Intersection numbers of the repeated parts of fibers

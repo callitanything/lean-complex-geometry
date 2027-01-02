@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Algebra.Lattice.Shear.ShearRelations
 public import ComplexGeometry.Surface.Inoue.Upper.Abelianization
 public import ComplexGeometry.Surface.Inoue.TypeN.Quotient
-public import ComplexGeometry.Topology.Betti.BettiTorsion
+import ComplexGeometry.Topology.Betti.BettiTorsion
 
 /-!
 # Integral first homology of the two shear families

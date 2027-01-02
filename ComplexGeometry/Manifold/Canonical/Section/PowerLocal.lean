@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
-public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
-public import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
+import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
 
 /-!
 # Local tests for sections of canonical powers

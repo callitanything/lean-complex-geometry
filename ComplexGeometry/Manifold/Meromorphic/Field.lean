@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Meromorphic.Basic
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # The meromorphic function field of a connected complex manifold

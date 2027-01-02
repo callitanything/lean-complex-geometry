@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Torus.FirstBetti
-public import ComplexGeometry.Surface.TorusCover.TorusRecognition
-public import ComplexGeometry.Manifold.Topology.CompactHomology
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Torus.FirstBetti
+import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import ComplexGeometry.Torus.Basic
 
 /-!
 # Rational cohomology of a one-dimensional complex torus

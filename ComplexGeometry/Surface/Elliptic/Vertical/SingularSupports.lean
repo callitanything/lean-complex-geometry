@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
-public import ComplexGeometry.Surface.Elliptic.Vertical.FiberExcess
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Fibration.Divisor.VerticalCanonicalFactor
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # Finiteness of the singular points on finitely many fiber supports

@@ -1,6 +1,10 @@
 module
-public import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
+import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
 public import Mathlib.Algebra.Polynomial.Roots
+public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Surface.Elliptic.Period.LocalFiberPower
 
 /-! # Finite fibers of the lift-germ covering -/
 

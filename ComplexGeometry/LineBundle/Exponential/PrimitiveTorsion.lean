@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.Character.ExactExponentialOrder
-public import ComplexGeometry.Topology.Cohomology.Integral.PrimitivePeriod
-public import ComplexGeometry.LineBundle.Exponential.Kernel
-public import ComplexGeometry.LineBundle.Exponential.Range
-public import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
+import ComplexGeometry.Algebra.Character.ExactExponentialOrder
+import ComplexGeometry.LineBundle.Exponential.Kernel
+import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+public import ComplexGeometry.Topology.Period.Character.CochainCharacters
 
 /-!
 # Torsion in the exponential image from an integral class with a primitive period

@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Residual.ResidualHom
+public import ComplexGeometry.Divisor.LineBundle.DivisorFrames
+public import ComplexGeometry.Divisor.Residual.DivisorVanishing
+import ComplexGeometry.Divisor.Residual.ResidualCoefficient
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+import ComplexGeometry.Divisor.Residual.ResidualHom
 
 /-!
 # Testing vanishing on subdivisors in local generators

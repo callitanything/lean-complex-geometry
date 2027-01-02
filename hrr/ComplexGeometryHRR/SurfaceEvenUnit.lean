@@ -1,6 +1,17 @@
 module
 
 public import ComplexGeometryHRR.SurfaceDualAlgebra
+public import AtiyahSinger.Topology.EvenCohomologyPolynomials
+public import AtiyahSinger.Topology.EvenCohomologyRing
+public import ComplexGeometry.Analysis.Cauchy.DiscPrimitive
+public import ComplexGeometry.Analysis.Hypersurface.Path.CodimensionTwo
+public import ComplexGeometry.Analysis.PuncturedSpace.Punctured
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Regular
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 

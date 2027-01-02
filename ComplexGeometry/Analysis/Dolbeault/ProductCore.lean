@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.Analysis.Dolbeault.FixedDisplay
 public import Mathlib.Topology.VectorBundle.Basic
+import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
+import ComplexGeometry.Analysis.Dolbeault.SmoothCoordinates
+import ComplexGeometry.Manifold.Smooth.FiniteOperator
 
 /-!
 # A vector bundle core for finitely many form degrees

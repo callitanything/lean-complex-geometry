@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Chart.CurveCharts
+import ComplexGeometry.Curve.Chart.CurveCharts
 import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 import ComplexGeometry.Manifold.Canonical.Section.PowerModule
 import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Open mapping to a complex curve

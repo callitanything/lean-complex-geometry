@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricExteriorFamilyInverse
+public import ComplexGeometry.Analysis.Dolbeault.ExteriorComparison
 
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Torus.EllipticCurve.Map
-public import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Torus.EllipticCurve.Map
+import ComplexGeometry.Manifold.Covering.FiniteCover
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Torus.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Nonzero holomorphic homomorphisms of elliptic curves are isogenies

@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.ConnectedNormalization
-public import ComplexGeometry.Surface.Normalization.SmoothNormalization
-public import ComplexGeometry.Surface.Resolution.ResolutionDelta
+import ComplexGeometry.Surface.Normalization.ConnectedNormalization
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Surface.Resolution.ResolutionCurve
 
 /-!
 # Nonnegativity and the zero case for the arithmetic genus of an irreducible curve

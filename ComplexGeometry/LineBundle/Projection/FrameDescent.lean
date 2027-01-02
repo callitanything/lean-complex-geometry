@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Projection.FrameWeight
+import ComplexGeometry.LineBundle.Pullback.Descent
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Descent after removing the weight of a line frame

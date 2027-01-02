@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
 public import Mathlib.Analysis.Complex.Basic
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
 # Continuous parametrizations along a map from the complex plane

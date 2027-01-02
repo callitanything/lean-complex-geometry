@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Integral.Path
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothRepresentative
+import ComplexGeometry.Manifold.OneForm.Integral.Path
+import ComplexGeometry.Manifold.OneForm.Integral.SmoothRepresentative
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ClosedOneForm
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPeriod
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
 
 /-!
 # Testing real periods by smooth loops

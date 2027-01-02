@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
-public import ComplexGeometry.Algebra.IntersectionMatrix.Radical
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Algebra.IntersectionMatrix.Radical
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # Intersection of two divisors supported in a fixed divisor

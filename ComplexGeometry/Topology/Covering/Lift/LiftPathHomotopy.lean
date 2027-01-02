@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Transport.FiberPathLift
-public import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
+import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
 public import Mathlib.Topology.Order.ProjIcc
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
 
 /-!
 # Transport of compactly parametrized paths in a locally trivial map

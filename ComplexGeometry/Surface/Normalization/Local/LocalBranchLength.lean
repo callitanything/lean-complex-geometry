@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Length
+import ComplexGeometry.Surface.Normalization.Length
 public import ComplexGeometry.Surface.Normalization.Branch.BranchSum
-public import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Surface.Normalization.Euler
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.Manifold.Modification.FiberVanishing
+import ComplexGeometry.Surface.Normalization.Local.IsolatedBranchOrder
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Branch formula at one isolated intersection

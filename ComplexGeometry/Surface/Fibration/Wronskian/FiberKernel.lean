@@ -1,9 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Wronskian.Section
-public import ComplexGeometry.LineBundle.Section.Differential.BracketRatio
-public import ComplexGeometry.LineBundle.Section.Differential.BracketPullback
-public import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
+import ComplexGeometry.LineBundle.Section.Differential.BracketRatio
+import ComplexGeometry.LineBundle.Section.Differential.BracketPullback
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # The kernel along a connected smooth fiber

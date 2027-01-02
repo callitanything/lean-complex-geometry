@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Exponential.PositiveComplement
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
 
 /-!
 # A local formula for the exponential of a period

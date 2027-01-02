@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Expansion
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
-public import ComplexGeometry.Sheaf.Module.Rank.LocalFrameRank
+import ComplexGeometry.Sheaf.HolomorphicDeRham.Expansion
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
+import ComplexGeometry.Sheaf.Module.Rank.LocalFrameRank
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Coordinates
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 
 /-!
 # Local freeness and rank of the holomorphic cotangent sheaf

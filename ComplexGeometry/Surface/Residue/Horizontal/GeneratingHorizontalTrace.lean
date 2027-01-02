@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.GeneratingHorizontalOrder
+import ComplexGeometry.Surface.Residue.Horizontal.GeneratingHorizontalOrder
 public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
-public import ComplexGeometry.LineBundle.Canonical.CanonicalOpenJacobian
+import ComplexGeometry.LineBundle.Canonical.CanonicalOpenJacobian
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
 
 /-!
 # A local generator detected by a nonzero residue

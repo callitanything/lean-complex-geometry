@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Hermitian.CoordinatesBasic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Global
+import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Commutator
 
 /-! # Internal coordinate presentation of a Hermitian metric -/
 

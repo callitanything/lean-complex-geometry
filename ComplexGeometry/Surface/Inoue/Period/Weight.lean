@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Map.Orientation
-public import ComplexGeometry.Surface.Inoue.HeightBound
-public import ComplexGeometry.Analysis.HalfPlane.HalfPlaneJet
-public import ComplexGeometry.Manifold.Open.OpenScalar
+import ComplexGeometry.Surface.Inoue.Map.Orientation
+import ComplexGeometry.Surface.Inoue.HeightBound
+import ComplexGeometry.Analysis.HalfPlane.HalfPlaneJet
+import ComplexGeometry.Manifold.Open.OpenScalar
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealUpperAffine
+public import ComplexGeometry.Surface.Inoue.Basic
+import ComplexGeometry.Surface.Inoue.Action.Diagonal
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Holomorphic functions with real positive automorphy on Inoue surfaces

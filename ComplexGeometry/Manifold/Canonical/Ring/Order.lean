@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Order of the canonical bundle

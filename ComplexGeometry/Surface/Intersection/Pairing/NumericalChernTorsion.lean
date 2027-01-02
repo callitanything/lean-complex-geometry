@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.ChernPairing
-public import ComplexGeometry.LineBundle.Chern.Lifting
+import ComplexGeometry.Surface.Intersection.Pairing.ChernPairing
+import ComplexGeometry.LineBundle.Chern.Lifting
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Numerical triviality and torsion of a first Chern class

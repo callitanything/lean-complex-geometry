@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Edge.ImageCycleClass
-public import ComplexGeometry.Algebra.LinearMap.CokernelInclusion
+import ComplexGeometry.Algebra.LinearMap.CokernelInclusion
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstBoundaryRows
+import ComplexGeometry.Sheaf.Cohomology.CohomologyShift
+import ComplexGeometry.Sheaf.Cohomology.InjectiveAcyclic
 
 /-!
 # Classes of pushed boundaries and the first row

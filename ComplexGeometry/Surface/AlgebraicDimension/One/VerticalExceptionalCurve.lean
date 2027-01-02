@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.RelativeMinimality
-public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+import ComplexGeometry.Surface.AlgebraicDimension.One.RelativeMinimality
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Divisor.Component.ReducedMultiplicityOne
+import ComplexGeometry.Surface.Normalization.ConnectedNormalization
+import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
 
 /-!
 # An elliptic fibration is constant on each exceptional curve in algebraic dimension one

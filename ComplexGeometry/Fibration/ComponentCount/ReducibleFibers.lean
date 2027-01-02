@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.ComponentCount.FiberComponentExcess
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberIrreducible
-public import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Fibration.ComponentCount.FiberComponentExcess
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberIrreducible
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+import ComplexGeometry.Fibration.ComponentCount.FiberComponentCard
 
 /-!
 # When the component count singles out the reducible fibers

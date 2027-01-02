@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.BundleCriterion
-public import ComplexGeometry.Surface.Intersection.RankOne.Fibration
+import ComplexGeometry.Surface.Intersection.RankOne.Fibration
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Ruled.Bundle
 
 /-!
 # The rational bundle alternative for a minimal surface

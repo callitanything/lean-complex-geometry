@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.SmoothSupportAt
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionBranch
+import ComplexGeometry.Surface.Intersection.Local.IntersectionBranch
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
 
 /-!
 # Finite parametrizations of the normalization of a curve in a surface

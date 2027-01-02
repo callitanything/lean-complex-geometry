@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.PartialTransform
-public import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.Surface.Blowup.Transform.PartialTransform
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Blowup.Transform.StrictIntersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Canceling the smaller exceptional multiplicity of a pair of sections

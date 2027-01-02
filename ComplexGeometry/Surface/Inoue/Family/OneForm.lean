@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.TubePeriod
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperLogForm
-public import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRhamMap
+import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRhamMap
+public import ComplexGeometry.Surface.Inoue.Family.InoueOverOpen
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
+import ComplexGeometry.Manifold.OneForm.Integral.OneFormNaturality
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
 
 /-!
 # The logarithmic one-form of a family of Inoue surfaces

@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrameIso
+import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrameIso
 public import ComplexGeometry.Curve.Divisor.WeilComparison
 public import ComplexGeometry.Curve.Degree.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic
+public import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrame
+import ComplexGeometry.Curve.RiemannRoch.DivisorIndex
 
 /-!
 # Pullback of a meromorphic frame and degree on compact curves

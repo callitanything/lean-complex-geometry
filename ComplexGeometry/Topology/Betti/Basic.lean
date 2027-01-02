@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Homology.HomologyCover
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
-public import ComplexGeometry.Algebra.Character.ExtendedRank
+import ComplexGeometry.Algebra.Character.ExtendedRank
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.TensorProduct.Defs
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Topology.Covering.Basic
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import Mathlib.LinearAlgebra.Dimension.Localization
 
 /-!
 # Betti numbers from integral singular homology

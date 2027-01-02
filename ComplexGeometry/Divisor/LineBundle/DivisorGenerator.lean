@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Stalk.StalkSection
-public import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # Local generators and fiber coordinates for lines on effective divisors

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Basic
-public import ComplexGeometry.LineBundle.Log.Period.RationalPullback
+import ComplexGeometry.LineBundle.Log.Period.RationalPullback
+public import ComplexGeometry.LineBundle.Chern.RationalChern
+import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Minimality from the rational canonical class

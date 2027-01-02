@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Surface Riemann–Roch for differences of effective divisors

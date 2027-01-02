@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.Regular
-public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDegree
+import ComplexGeometry.Manifold.Modification.Regular
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDegree
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
-public import ComplexGeometry.LineBundle.Euler.LineEulerPullback
+import ComplexGeometry.LineBundle.Euler.LineEulerPullback
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+import ComplexGeometry.Surface.Orientation.SurfaceDegree
 
 /-!
 # The integral intersection form under a modification with finite center

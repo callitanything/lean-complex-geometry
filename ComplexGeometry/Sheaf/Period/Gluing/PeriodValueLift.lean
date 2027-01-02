@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Gluing.PeriodValueCongr
+import ComplexGeometry.Sheaf.Period.Gluing.PeriodValueCongr
+public import ComplexGeometry.Manifold.Function.Basic
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+import ComplexGeometry.Sheaf.Period.Integral.IntegralValueLift
 
 /-!
 # An additive period map on each fiber, including singular fibers

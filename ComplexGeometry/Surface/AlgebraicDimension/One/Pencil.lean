@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.PencilMember
-public import ComplexGeometry.Surface.AlgebraicDimension.PencilBasePoints
+import ComplexGeometry.LineBundle.Meromorphic.PencilMember
+import ComplexGeometry.Surface.AlgebraicDimension.PencilBasePoints
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
 
 /-!
 # Pencils on surfaces of algebraic dimension one

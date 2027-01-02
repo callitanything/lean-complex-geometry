@@ -1,5 +1,8 @@
 module
 
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
 public import ComplexGeometry.Sheaf.Module.Frame.RestrictedFrame
 
 /-!

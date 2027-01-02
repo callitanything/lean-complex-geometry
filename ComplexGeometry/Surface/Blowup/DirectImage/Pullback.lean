@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Modification.HartogsUnit
-public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import ComplexGeometry.LineBundle.Modification.HartogsUnit
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.LineBundle.Modification.HartogsPullback
+import ComplexGeometry.Surface.Blowup.Canonical.Exceptional
 
 /-!
 # The direct image of a line bundle pulled back by a point blow-up

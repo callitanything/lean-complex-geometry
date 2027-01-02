@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Integral.IrreducibleTube
-public import ComplexGeometry.Fibration.RegularValue.IsolatedCriticalDisc
+import ComplexGeometry.Fibration.Tube.Integral.IrreducibleTube
+import ComplexGeometry.Fibration.RegularValue.IsolatedCriticalDisc
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Arbitrarily small tubes with bijective restriction at all regular values

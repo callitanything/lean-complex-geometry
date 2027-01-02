@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Scalar.StalkLinearEquation
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineKernel
-public import ComplexGeometry.Sheaf.Module.Curve.StalkParameter
+import ComplexGeometry.Sheaf.Module.Scalar.StalkLinearEquation
+public import ComplexGeometry.Algebra.LocalRing.ParameterAction
+public import ComplexGeometry.Curve.Point.Kernel
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+import ComplexGeometry.Fibration.Parameter.FiberParameterGerm
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineEquation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Changing the source of the fiber ideal map on a higher image stalk

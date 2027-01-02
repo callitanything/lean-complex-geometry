@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
+import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
+public import ComplexGeometry.AnalyticSet.Meridian.Kernel.MeridianClasses
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # First homology of the complement of an analytic subset over the rationals

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.LocalCross
+import ComplexGeometry.Manifold.Meromorphic.LocalCross
+public import ComplexGeometry.Manifold.Meromorphic.Basic
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # A descent criterion for quotients on a dense set

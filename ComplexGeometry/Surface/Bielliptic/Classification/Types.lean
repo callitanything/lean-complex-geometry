@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.SmallAdditive
-public import ComplexGeometry.Surface.Bielliptic.Classification.Invariant
-public import ComplexGeometry.Topology.Covering.Components.FundamentalEquiv
+import ComplexGeometry.Algebra.AbelianGroup.SmallAdditive
+import ComplexGeometry.Surface.Bielliptic.Classification.Invariant
+import ComplexGeometry.Topology.Covering.Components.FundamentalEquiv
+public import ComplexGeometry.Surface.Bielliptic.Classification.Index
+public import ComplexGeometry.Surface.Bielliptic.Group.Type
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+import ComplexGeometry.Surface.Bielliptic.Classification.ProductQuotient
+import ComplexGeometry.Surface.Bielliptic.Group.Homology
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
 
 /-!
 # Integral homology of the seven types and invariance under homotopy

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Euler characteristics for sums of effective divisors

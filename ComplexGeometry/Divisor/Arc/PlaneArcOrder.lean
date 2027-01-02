@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Divisor.Equation.PlaneEquation
-public import ComplexGeometry.Surface.Blowup.Chart.DirectionChart
+import ComplexGeometry.Surface.Blowup.Chart.DirectionChart
+public import ComplexGeometry.Analysis.PlaneCurve.VerticalCenter
+public import ComplexGeometry.Divisor.Arc.ArcOrder
 
 /-!
 # Orders along arcs in plane coordinates

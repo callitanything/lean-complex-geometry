@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.RootComponents
-public import ComplexGeometry.LineBundle.Root.Lift
-public import ComplexGeometry.Manifold.Covering.Lift.CompactLocalInverse
-public import ComplexGeometry.LineBundle.Section.Restriction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.RootComponents
+import ComplexGeometry.LineBundle.Root.Lift
+import ComplexGeometry.Manifold.Covering.Lift.CompactLocalInverse
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 @[expose] public noncomputable section
 

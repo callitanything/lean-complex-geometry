@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Affine.AffineReconstruction
-public import ComplexGeometry.Surface.Inoue.Period.Slice
-public import ComplexGeometry.Analysis.Gluing.Charts.AffineChartDerivative
+import ComplexGeometry.LineBundle.Affine.AffineReconstruction
+import ComplexGeometry.Surface.Inoue.Period.Slice
+public import ComplexGeometry.LineBundle.Affine.AffineReading
+public import ComplexGeometry.Surface.Inoue.Group.Marking
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Fibration.Section.Chart.FiberSolutions
 
 /-!
 # Solvability of the affine coordinate equations on Inoue fibers

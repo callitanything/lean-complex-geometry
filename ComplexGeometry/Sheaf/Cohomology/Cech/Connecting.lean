@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Cech.Godement
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalLifts
+import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalLifts
 
 /-!
 # Connecting maps in Čech and derived cohomology

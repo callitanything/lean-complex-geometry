@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.ScalarSection
-public import ComplexGeometry.Divisor.Weight.WholeFiber
+import ComplexGeometry.Divisor.Weight.WholeFiber
+public import ComplexGeometry.Divisor.Weight.WeightedOrder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberFloor
 
 /-!
 # Removing all whole fibers from a vertical section

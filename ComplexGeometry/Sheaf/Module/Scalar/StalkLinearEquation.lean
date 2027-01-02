@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Germ.OnStalkLinear
+import ComplexGeometry.Sheaf.InverseImage.Germ.OnStalkLinear
 public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarStalk
 
 /-!

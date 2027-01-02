@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCover
+import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCover
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleFiberBasis
+import ComplexGeometry.Sheaf.Module.Tuple.TupleFiberBasis
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 
 /-!
 # Local freeness and fiber dimension from frames of fixed rank

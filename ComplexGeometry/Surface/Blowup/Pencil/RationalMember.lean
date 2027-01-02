@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.StrictFiber
-public import ComplexGeometry.Surface.Blowup.Lift.LiftImmersion
-public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Surface.Blowup.Pencil.StrictFiber
+import ComplexGeometry.Surface.Blowup.Lift.LiftImmersion
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransformSupport
 
 /-!
 # Recognizing the strict transform of a rational member off the base point

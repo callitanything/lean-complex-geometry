@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Homology.DegreeOne.LoopGenerators
+import ComplexGeometry.Topology.Homology.DegreeOne.LoopGenerators
 public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 

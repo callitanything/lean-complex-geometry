@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedDegree
-public import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveWeights
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedDegree
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Cycles and branch constraints for positive balanced graphs -/
 

@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Picard.Pullback
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Compact
 public import ComplexGeometry.Curve.Point.Divisor
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Pullback of a nonempty effective divisor is non-torsion

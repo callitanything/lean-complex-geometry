@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.Products
+public import ComplexGeometry.Manifold.Canonical.Ring.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
 
 /-!
 # Monomials of fixed total degree as pluricanonical sections

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Germ.CurveOrder
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
 /-!
 # A coordinate centered at a point of a smooth curve

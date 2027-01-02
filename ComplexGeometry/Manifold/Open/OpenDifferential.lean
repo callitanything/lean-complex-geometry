@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # The preferred tangent coordinates on an open subset

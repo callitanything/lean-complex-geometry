@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Frame.LocalComplement
+import ComplexGeometry.Surface.LinePair.Frame.LocalComplement
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.LinePair.Frame.Determinant
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Surface.LinePair.Frame.Convexity
+import ComplexGeometry.Surface.LinePair.Frame.SmoothBundle
 
 /-!
 # A frame from vanishing square

@@ -1,10 +1,10 @@
 module
 public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
 public import ComplexGeometry.Curve.Map.FiberRootCover
-public import ComplexGeometry.Manifold.Germ.PowerBranches
-public import ComplexGeometry.Topology.Covering.SheafBranches
+import ComplexGeometry.Manifold.Germ.PowerBranches
+import ComplexGeometry.Topology.Covering.SheafBranches
 public import TauCeti.Geometry.Manifold.Complex.Analytic
-public import ComplexGeometry.Manifold.Open.OpenExtension
+import ComplexGeometry.Manifold.Open.OpenExtension
 
 /-! # Holomorphic lift branches in power charts -/
 

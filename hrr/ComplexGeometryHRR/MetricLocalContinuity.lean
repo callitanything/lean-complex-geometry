@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.MetricExteriorParity
 public import ComplexGeometryHRR.TangentHermitian
 public import AtiyahSinger.Topology.ExteriorFamilyContinuity
+public import ANNS.ChapterIII.FrameBaseMetric
 
 @[expose] public section
 

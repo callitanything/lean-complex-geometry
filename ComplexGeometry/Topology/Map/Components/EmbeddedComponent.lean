@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Components.CoveringComponent
+import ComplexGeometry.Topology.Covering.Components.CoveringComponent
+public import Mathlib.Topology.Algebra.ConstMulAction
 
 /-!
 # Identifying a connected component inside an embedded subspace

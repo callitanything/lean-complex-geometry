@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.Residue.Trace.OpenResidueTrace
-public import ComplexGeometry.Fibration.Residue.Trace.ResidueTraceLift
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Fibration.Residue.Trace.ResidueTraceLift
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+import ComplexGeometry.Curve.Trace.TraceRestriction
 
 /-!
 # Restriction and vanishing for the residue trace

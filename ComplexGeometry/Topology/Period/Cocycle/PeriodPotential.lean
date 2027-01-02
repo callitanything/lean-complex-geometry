@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
-public import ComplexGeometry.Topology.Betti.BettiCharacter
+import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
+import ComplexGeometry.Topology.Betti.BettiCharacter
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Period.Extension.LocalVanishing
+import ComplexGeometry.Topology.Connectedness.TraceConnected
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Periods represented on a discrete covering

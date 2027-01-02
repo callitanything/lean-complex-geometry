@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CurveGermOrder
+import ComplexGeometry.Curve.Germ.CurveGermOrder
+public import ComplexGeometry.Curve.Germ.CurveGermParameter
+import ComplexGeometry.Curve.Germ.CurveGermLength
 
 /-!
 # A germ of bounded order in the kernel of finitely many linear tests

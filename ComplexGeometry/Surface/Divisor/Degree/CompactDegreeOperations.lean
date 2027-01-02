@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # Additivity in the ambient line and computation on a single reduced component

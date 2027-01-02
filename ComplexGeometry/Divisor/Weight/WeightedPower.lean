@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Divisor.Weight.WeightedTensor
 public import Mathlib.Algebra.GCDMonoid.Finset
+public import ComplexGeometry.LineBundle.Section.Power.Root
 
 /-!
 # Powers and roots from a presentation by component sections

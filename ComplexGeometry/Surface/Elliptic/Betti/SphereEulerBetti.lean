@@ -3,6 +3,40 @@ module
 public import ComplexGeometry.Surface.Elliptic.Betti.SphereTubeBetti
 public import ComplexGeometry.Surface.Elliptic.Betti.FiberComplement
 public import ComplexGeometry.Manifold.Topology.CompactHomology
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.Curve.Topology.CurveBetti
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Combinatorics.SimpleGraph.Init
+public import ANNS.ChapterII.FlatChernNatural
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerDualQuotient
+public import ComplexGeometry.Algebra.Character.IntegralMultiple
+public import ComplexGeometry.Analysis.Cauchy.ParameterPrimitive
+public import ComplexGeometry.Analysis.Gluing.Normal.TangentSplitting
+public import ComplexGeometry.Curve.Chern.PointChernEvaluation
+public import ComplexGeometry.Curve.Euler.CurveSectionIndex
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
+public import ComplexGeometry.LineBundle.Euler.TensorAdditivity
+public import ComplexGeometry.Manifold.Covering.Basic
+public import ComplexGeometry.Manifold.Topology.RealEmbedding
+public import ComplexGeometry.Manifold.Topology.SmoothRetraction
+public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
+public import ComplexGeometry.Sheaf.Open.Restriction.OpenCohomologyGerm
+public import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberSecondQuotient
+public import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageCriterion
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+public import ComplexGeometry.Surface.Intersection.Euler.LocalProduct
+public import ComplexGeometry.Surface.Intersection.Pairing.SurfacePairing
+public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTraceSum
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.LinearAlgebra.Countable
+public import Mathlib.RingTheory.Finiteness.Quotient
+public import TauCeti.Analysis.Normed.Module.Connected
+public import TauCeti.Geometry.Manifold.Complex.EulerClass
+public import TauCeti.Geometry.Manifold.Instances.Quotient
 
 /-!
 # First Betti number one when the base is the sphere and the Euler characteristic vanishes

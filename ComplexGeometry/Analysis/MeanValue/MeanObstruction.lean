@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.MeanValue.LatticePotentials
-public import ComplexGeometry.Analysis.MeanValue.DiscMaximum
+public import ComplexGeometry.Analysis.MeanValue.CauchyRiemann
+import ComplexGeometry.Analysis.MeanValue.DiscDerivative
 
 /-!
 # Constant mean differences and the Cauchy-Riemann equation on a torus

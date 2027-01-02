@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.CohomologySegments
-public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Sheaf.Cohomology.CohomologySegments
+import ComplexGeometry.Sheaf.Support.FiniteSupport
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
 
 /-!
 # Cohomology on finite supports and additivity through degree one

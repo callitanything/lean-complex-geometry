@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.ScalarLift
+import ComplexGeometry.Manifold.VectorField.ScalarLift
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.VectorField.ContinuousVelocity
 
 /-!
 # A lift with strictly positive derivative along a compact set

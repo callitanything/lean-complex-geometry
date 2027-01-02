@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.DirectSectionGerm
-public import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
-public import ComplexGeometry.Sheaf.Stalk.StalkSection
+import ComplexGeometry.Fibration.DirectImage.Frame.DirectSectionGerm
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import ComplexGeometry.Sheaf.Stalk.StalkSection
+public import ComplexGeometry.Fibration.DirectImage.Frame.DirectStalkCoefficients
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Lifting a section of a finite direct image quotient

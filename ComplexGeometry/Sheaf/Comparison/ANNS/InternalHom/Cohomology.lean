@@ -1,12 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.LineCohomology
 public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Twist
 public import ComplexGeometry.LineBundle.Tensor.Iso
 public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Derived
 
 /-!
 # Cohomology of the dualizing twist

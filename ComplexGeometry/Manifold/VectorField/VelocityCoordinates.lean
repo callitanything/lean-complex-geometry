@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.VelocityDifferential
-public import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+import ComplexGeometry.Manifold.VectorField.VelocityDifferential
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # The velocity in an arbitrary holomorphic coordinate system

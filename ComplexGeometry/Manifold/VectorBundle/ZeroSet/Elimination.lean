@@ -1,11 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.OrientationChart
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChangeOfModel
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChartExtension
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Directions
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.BallReplacement
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Localization
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.OrientationChart
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChangeOfModel
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChartExtension
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Directions
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.BallReplacement
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Localization
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+public import TauCeti.Topology.VectorBundle.Orientation.EulerClass
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Removing zeros in a single chart

@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.PowerLiftDiscriminant
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
-public import ComplexGeometry.LineBundle.Root.Cover.ProperRootTube
+import ComplexGeometry.Surface.Elliptic.Discriminant.PowerLiftDiscriminant
+import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
+import ComplexGeometry.LineBundle.Root.Cover.ProperRootTube
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
+import ComplexGeometry.Curve.Chart.CurveParameterChart
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterFibers
+import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeSubmersion
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # Nonvanishing on a coordinate tube with smooth central support

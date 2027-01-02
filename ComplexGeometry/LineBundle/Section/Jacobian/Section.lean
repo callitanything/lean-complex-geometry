@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Jacobian.Chart
-public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
 
 /-!
 # The Jacobian as a global section

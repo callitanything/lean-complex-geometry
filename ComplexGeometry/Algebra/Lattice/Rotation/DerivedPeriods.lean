@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Group.Data
-public import ComplexGeometry.Algebra.Lattice.Complex.AdjoinPeriod
+import ComplexGeometry.Algebra.Lattice.Complex.AdjoinPeriod
 
 /-!
 # Differences of fiber periods under a rotation

@@ -3,6 +3,12 @@ module
 public import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRhamMap
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperLogForm
 public import ComplexGeometry.AnalyticSet.Meridian.Kernel.MeridianClasses
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormRealization
+import ComplexGeometry.Manifold.OneForm.Integral.OneFormNaturality
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
 
 /-!
 # Extension of closed one-forms up to an exact form

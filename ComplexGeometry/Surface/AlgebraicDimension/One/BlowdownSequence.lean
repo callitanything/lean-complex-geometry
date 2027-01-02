@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.VerticalExceptionalCurve
-public import ComplexGeometry.Surface.AlgebraicDimension.One.FactorDescent
+import ComplexGeometry.Surface.AlgebraicDimension.One.VerticalExceptionalCurve
+import ComplexGeometry.Surface.AlgebraicDimension.One.FactorDescent
 public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.Meromorphic.Pullback
+import ComplexGeometry.Manifold.Modification.Comparison
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Descent to the same base through a sequence of point blowdowns

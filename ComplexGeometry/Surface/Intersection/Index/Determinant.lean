@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Index.PositiveOrthogonal
+import ComplexGeometry.Surface.Intersection.Index.PositiveOrthogonal
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The determinant inequality for two line bundles

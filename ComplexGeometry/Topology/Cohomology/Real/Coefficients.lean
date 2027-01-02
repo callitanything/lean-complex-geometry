@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.IntegralProduct
+public import ComplexGeometry.Topology.Homology.Singular.SimplicialChains
+public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
+public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import TauCeti.CategoryTheory.Monoidal.Preadditive
 
 /-!
 # Real-valued cochains on integral singular chains

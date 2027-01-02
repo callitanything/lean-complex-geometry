@@ -5,6 +5,8 @@ public import ComplexGeometryHRR.SheafChernCoordinates
 public import ComplexGeometryHRR.ThreefoldLine
 public import ComplexGeometryHRR.ThreefoldTangent
 import ComplexGeometryHRR.TangentSheafIso
+public import ComplexGeometry.LineBundle.Sheaf.LocalFrames
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.TangentSheaf
 
 public section
 

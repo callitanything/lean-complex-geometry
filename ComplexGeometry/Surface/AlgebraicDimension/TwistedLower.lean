@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.DivisorSectionGrowth
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
-public import ComplexGeometry.LineBundle.Picard.Order
-public import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.Surface.AlgebraicDimension.DivisorSectionGrowth
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 
 /-!
 # A quadratic lower estimate for twists by an effective divisor

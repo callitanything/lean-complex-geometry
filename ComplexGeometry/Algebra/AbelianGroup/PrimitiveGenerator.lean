@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.UnimodularPair
-public import ComplexGeometry.Algebra.AbelianGroup.PrimitivePair
+import ComplexGeometry.Algebra.AbelianGroup.UnimodularPair
+import ComplexGeometry.Algebra.AbelianGroup.PrimitivePair
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
+import Mathlib.Tactic.SetLike
 
 /-!
 # Completing the primitive part of a nonzero element to an integral basis

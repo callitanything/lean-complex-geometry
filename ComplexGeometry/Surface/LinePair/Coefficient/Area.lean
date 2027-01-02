@@ -1,5 +1,11 @@
 module
 
+public import ComplexGeometry.Surface.LinePair.Equation.AntiInvariant
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.ReduceModChar
 public import ComplexGeometry.Surface.LinePair.Coefficient.Evaluation
 
 /-!

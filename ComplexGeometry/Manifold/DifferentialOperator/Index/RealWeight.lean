@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.DifferentialOperator.Index.ScalarSymbol
+import ComplexGeometry.Manifold.DifferentialOperator.Index.ScalarSymbol
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Complexification
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Index
 

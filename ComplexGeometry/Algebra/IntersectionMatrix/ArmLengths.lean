@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Algebra.IntersectionMatrix.ArmCover
+public import Mathlib.Algebra.GCDMonoid.Finset
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedDegree
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Lengths and weights of descending arms -/
 

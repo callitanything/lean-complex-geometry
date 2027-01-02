@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Growth.EffectiveComparison
-public import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
+import ComplexGeometry.LineBundle.Growth.EffectiveComparison
+import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Uniform quadratic growth in every residue class for a fixed twist

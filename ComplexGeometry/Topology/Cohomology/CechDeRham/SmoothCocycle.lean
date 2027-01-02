@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.DeRhamCup.Comparison
-public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+import ComplexGeometry.Topology.Cohomology.DeRhamCup.Comparison
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ChainFunctional
+public import Mathlib.Algebra.Category.ModuleCat.Algebra
+public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
+import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv
 
 /-!
 # Cocycles on smooth simplices

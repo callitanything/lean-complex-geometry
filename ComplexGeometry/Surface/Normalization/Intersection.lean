@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Branch.BranchTransport
-public import ComplexGeometry.Surface.Normalization.Local.ReducedBranches
+import ComplexGeometry.Surface.Normalization.Branch.BranchTransport
+import ComplexGeometry.Surface.Normalization.Local.ReducedBranches
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Normalization.Branch.BranchSum
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Intersection multiplicities computed on any normalization

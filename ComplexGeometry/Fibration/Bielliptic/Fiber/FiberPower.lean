@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Torus
+import ComplexGeometry.Surface.Bielliptic.Presentation.Torus
 public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.Surface.Classification.Basic
 
 /-!
 # The twelfth canonical power along a regular bi-elliptic fiber

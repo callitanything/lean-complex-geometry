@@ -4,7 +4,7 @@ public import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.LineBundle.Root.Action
 public import ComplexGeometry.LineBundle.Root.Local
 public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # The original canonical root construction as roots of a line bundle

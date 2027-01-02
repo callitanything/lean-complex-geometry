@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Divisor.Restriction.DivisorThickening
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Basic
 
 /-!
 # Restriction through the successive multiples of an effective divisor

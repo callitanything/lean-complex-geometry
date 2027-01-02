@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioSupport
-public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+import ComplexGeometry.Fibration.Evaluation.Ratio.RatioSupport
+import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
 public import Mathlib.Topology.DiscreteSubset
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import Mathlib.Topology.LocallyFinsupp
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 
 /-!
 # Characterization of sections admitting a rational divisor of fiber ratios

@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometryHRR.SurfaceIndexIntersection
 public import AtiyahSinger.Topology.CohomologyRationalizationPolynomials
+import Mathlib.Data.Nat.Choose.Multinomial
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 @[expose] public section
 

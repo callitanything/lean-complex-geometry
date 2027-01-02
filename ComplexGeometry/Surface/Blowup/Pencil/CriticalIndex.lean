@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalIndex
-public import ComplexGeometry.Surface.Blowup.Pencil.CriticalWedgeForm
+import ComplexGeometry.Surface.Fibration.VerticalField.VerticalIndex
+import ComplexGeometry.Surface.Blowup.Pencil.CriticalWedgeForm
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceZero
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
 
 /-!
 # Local indices equal the critical lengths on the original surface

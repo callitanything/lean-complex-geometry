@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Betti.SphereInvariantRank
-public import ComplexGeometry.Fibration.ComponentCount.SphereComponentCount
+import ComplexGeometry.Surface.Elliptic.Betti.SphereInvariantRank
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Fibration.Plane.PunctureChart
+import ComplexGeometry.Fibration.Plane.PunctureCover
+import ComplexGeometry.Fibration.Plane.PuncturedSphere
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Counting invariant classes above a punctured sphere

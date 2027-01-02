@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Curve.EffectiveCycle
+import ComplexGeometry.Surface.Intersection.Curve.EffectiveCycle
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+import ComplexGeometry.Divisor.Component.FixedComponents
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # Nonnegative restriction degree on a pair of curves

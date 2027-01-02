@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticeIndex
+import ComplexGeometry.Algebra.Lattice.Complex.LatticeIndex
 public import ComplexGeometry.Algebra.Lattice.Rotation.RotationIndex
 public import ComplexGeometry.Algebra.Lattice.Rotation.DerivedPeriods
-public import ComplexGeometry.Surface.Bielliptic.Classification.ProductQuotient
+import ComplexGeometry.Surface.Bielliptic.Classification.ProductQuotient
 
 /-!
 # Index of the vertical commutator lattice

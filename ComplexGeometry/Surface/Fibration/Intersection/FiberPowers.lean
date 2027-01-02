@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.NonnegativeSystems
-public import ComplexGeometry.Curve.RiemannRoch.SectionBounds
-public import ComplexGeometry.LineBundle.Projection.ProjectionDimension
+import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+import ComplexGeometry.LineBundle.Projection.ProjectionDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
 # Nonnegative intersections and growing spaces of sections of fibers

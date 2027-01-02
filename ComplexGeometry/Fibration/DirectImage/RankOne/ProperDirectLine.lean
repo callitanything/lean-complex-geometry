@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.RankOneExtension
-public import ComplexGeometry.Fibration.DirectImage.RankOne.RegularDirectFrame
+import ComplexGeometry.Fibration.DirectImage.RankOne.RankOneExtension
+import ComplexGeometry.Fibration.DirectImage.RankOne.RegularDirectFrame
+public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrame
+public import ComplexGeometry.Fibration.Section.FiberDimension
 
 /-!
 # Rank-one direct images under proper submersions to curves

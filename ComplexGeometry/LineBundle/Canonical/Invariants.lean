@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Cohomology.EulerEquiv
+import ComplexGeometry.LineBundle.Cohomology.EulerEquiv
 public import ComplexGeometry.LineBundle.Canonical.JacobianModels
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Picard.Order
 public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.LineBundle.Cohomology.EquivPullback
+public import ComplexGeometry.LineBundle.Tensor.Iso
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
 
 /-!
 # Canonical powers and the order of the canonical bundle after a change of model

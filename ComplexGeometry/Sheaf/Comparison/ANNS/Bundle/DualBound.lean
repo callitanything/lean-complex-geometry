@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.ScalarBound
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.ScalarBound
 public import ComplexGeometry.LineBundle.Section.Trivial
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.LocalRank
-public import ComplexGeometry.Sheaf.Module.Scalar.Basic
 public import ANNS.ChapterII.InternalHomFunctor
+public import ANNS.ChapterIII.CartanSerreScalars
+public import ANNS.ChapterIII.HolomorphicOmega
+public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.CanonicalLine
 
 /-!
 # Dimension bound for a dual bundle with trivial canonical line

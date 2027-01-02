@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.EulerCriterion
-public import ComplexGeometry.Surface.LinePair.Frame.Euler
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.EulerCriterion
+import ComplexGeometry.Surface.LinePair.Frame.Euler
 public import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.Whitney
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection

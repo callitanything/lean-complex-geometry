@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.ProductDetection
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstConstant
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticTranslation
+import ComplexGeometry.Fibration.Tube.Comparison.ProductDetection
+import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstConstant
+import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticTranslation
 public import ComplexGeometry.Torus.Addition
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Torus.EllipticCurve.Nontrivial
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The primitive class identity on an elliptic curve

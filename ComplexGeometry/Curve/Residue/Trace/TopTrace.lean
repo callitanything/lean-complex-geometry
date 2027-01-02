@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Duality.TopTrace
-public import ComplexGeometry.Curve.Residue.Trace.Residue
+import ComplexGeometry.Curve.Residue.Trace.Residue
+public import ComplexGeometry.Curve.SerreDuality.Naturality
 
 /-!
 # Top-form trace on a compact curve

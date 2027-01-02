@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Betti.KernelRank
-public import ComplexGeometry.Divisor.Meridian.TorsionMeridians
-public import ComplexGeometry.Divisor.Meridian.TransverseKernel
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+import ComplexGeometry.Topology.Betti.KernelRank
+import ComplexGeometry.Divisor.Meridian.TorsionMeridians
+import ComplexGeometry.Divisor.Meridian.TransverseKernel
+import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+public import ComplexGeometry.LineBundle.Chern.Basic
 
 /-!
 # The first Betti number of a complement with torsion divisor classes

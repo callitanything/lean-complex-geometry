@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.SecondDimension
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CupExtension
+import ComplexGeometry.Sheaf.Module.RationalExtension.SecondDimension
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CupExtension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Sheaf
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # The dimension forced by two independent rational classes of zero product

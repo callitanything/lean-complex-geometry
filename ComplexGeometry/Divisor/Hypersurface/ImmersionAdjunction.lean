@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.NormalBundle.NormalChart
+import ComplexGeometry.Divisor.NormalBundle.NormalChart
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.LineBundle.Tensor.Iso
+public import ComplexGeometry.Algebra.AlternatingForm.NormalDeterminant
+public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
+public import ComplexGeometry.LineBundle.Morphism.Iso
+import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
+import ComplexGeometry.Algebra.AlternatingForm.NormalChange
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # Adjunction for holomorphic immersions of codimension one

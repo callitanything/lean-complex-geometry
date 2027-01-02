@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSeparation
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSeparation
 import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
 
 /-!
 # Simple slices avoiding other components

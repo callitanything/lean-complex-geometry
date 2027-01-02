@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Torus
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Dimension
-public import ComplexGeometry.Surface.TorusCover.TorusTower
+import ComplexGeometry.Surface.Bielliptic.Presentation.Torus
+import ComplexGeometry.Surface.Bielliptic.Presentation.Dimension
+import ComplexGeometry.Surface.TorusCover.TorusTower
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Descent of the torus condition in algebraic dimension at most one

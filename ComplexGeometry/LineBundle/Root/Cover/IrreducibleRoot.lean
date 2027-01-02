@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Presentation.Basic
-public import ComplexGeometry.LineBundle.Root.Cover.IrreduciblePower
-public import ComplexGeometry.LineBundle.Section.ScalarSection
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.LineBundle.Root.Cover.IrreduciblePower
+import ComplexGeometry.LineBundle.Section.ScalarSection
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
 
 /-!
 # A root presentation for a function with irreducible zero set

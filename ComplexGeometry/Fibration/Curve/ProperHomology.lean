@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.ProperFiberPaths
-public import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
-public import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+import ComplexGeometry.Fibration.Connected.ProperFiberPaths
+import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
+import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # First homology of the base of a proper holomorphic surjection

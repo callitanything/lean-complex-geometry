@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.RationalComponent
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
 
 /-!
 # A curve computing the last nonnegative adjoint parameter

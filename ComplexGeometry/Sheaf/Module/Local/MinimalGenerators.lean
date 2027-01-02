@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Local.GeneratorRemoval
+import ComplexGeometry.Sheaf.Module.Local.GeneratorRemoval
+public import ComplexGeometry.Sheaf.Module.Local.GeneratorRelations
 
 /-!
 # Minimal local generators of a finite-type holomorphic sheaf

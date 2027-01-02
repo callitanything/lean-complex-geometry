@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Expansion
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Covering presentations over open sets in the parameter curve

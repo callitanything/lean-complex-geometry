@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Coordinates.Basic
 public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import ComplexGeometry.Manifold.Canonical.Coordinates.Basic
 
 /-!
 # Integral powers of the canonical bundle

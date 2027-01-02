@@ -1,5 +1,7 @@
 module
 
+public import ComplexGeometry.LineBundle.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import ComplexGeometry.LineBundle.Log.LogClass
 public import ComplexGeometry.LineBundle.Morphism.Basic
 

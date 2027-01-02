@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Map.Biholomorphism
+import ComplexGeometry.Surface.Inoue.Map.Biholomorphism
+public import ComplexGeometry.Surface.Inoue.Map.Maps
 
 /-!
 # Diagonal multipliers of nonconstant maps of Inoue surfaces

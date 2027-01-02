@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.Topology.Covering.Deck.CoverBranches
 public import ComplexGeometry.LineBundle.Basic
-public import ComplexGeometry.Manifold.UpperHalfPlane.AffineSection
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealUpperAffine
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineCharacter
 
 /-!
 # The linear part of an affine system of local coordinates

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.Restriction.RegularLineRestriction
-public import ComplexGeometry.LineBundle.Section.Ratio
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.Fibration.Canonical.Restriction.RegularLineRestriction
+import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Descent of a proportionality coefficient

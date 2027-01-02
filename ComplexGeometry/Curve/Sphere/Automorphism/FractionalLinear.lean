@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometry.Curve.Sphere.Automorphism.Forms
 public import ComplexGeometry.Curve.LinearSeries.PencilIsomorphism
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
 
 /-!
 # Fractional linear transformations on the whole Riemann sphere

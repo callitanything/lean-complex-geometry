@@ -1,10 +1,14 @@
 module
 
+public import Mathlib.LinearAlgebra.FreeModule.PID
 public import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
 public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
 public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-!
 # A connected fibration of negative canonical fiber degree

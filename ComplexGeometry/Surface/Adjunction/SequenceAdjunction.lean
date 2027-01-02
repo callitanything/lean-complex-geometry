@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Adjunction.SequenceGenus
+import ComplexGeometry.Surface.Adjunction.SequenceGenus
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Adjunction.SmoothCover
+public import ComplexGeometry.Surface.Blowup.Transform.StrictSequence
+import ComplexGeometry.Surface.Adjunction.DivisorRiemannRoch
 
 /-!
 # Adjunction on the original surface from an embedded resolution

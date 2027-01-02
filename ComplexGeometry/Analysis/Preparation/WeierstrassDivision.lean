@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Preparation.DiscDivision
-public import ComplexGeometry.Analysis.Preparation.PreparationUniqueness
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
+import ComplexGeometry.Analysis.Preparation.WeierstrassPreparation
 
 /-!
 # Weierstrass division on a product neighborhood and for germs

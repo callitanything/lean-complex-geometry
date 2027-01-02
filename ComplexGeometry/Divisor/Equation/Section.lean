@@ -2,7 +2,11 @@ module
 
 public import ComplexGeometry.Divisor.Equation.CartierEquations
 public import ComplexGeometry.LineBundle.Section.AssociatedIso
-import ComplexGeometry.LineBundle.Presentation
+public import ComplexGeometry.LineBundle.Morphism.Iso
+public import ComplexGeometry.LineBundle.Section.AssociatedSections
+public import ComplexGeometry.LineBundle.Presentation
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Cartier equations from a section

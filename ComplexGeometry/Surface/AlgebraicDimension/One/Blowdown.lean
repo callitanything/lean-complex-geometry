@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.BlowdownSequence
+import ComplexGeometry.Surface.AlgebraicDimension.One.BlowdownSequence
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.AlgebraicDimension
+import ComplexGeometry.Manifold.Meromorphic.Pullback
+import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Algebraic dimension one is preserved by any sequence of point blowdowns

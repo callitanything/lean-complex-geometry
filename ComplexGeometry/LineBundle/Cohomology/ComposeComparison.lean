@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Cohomology.Basic
-public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!
 # Composing the comparisons with pullback of a line bundle

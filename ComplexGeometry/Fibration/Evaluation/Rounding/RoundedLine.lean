@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDivisor
-public import ComplexGeometry.Curve.Divisor.DivisorClass
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Curve.Divisor.DivisorClass
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Curve.Divisor.DivisorLine
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # The line associated to a rounded multiple of a rational twist

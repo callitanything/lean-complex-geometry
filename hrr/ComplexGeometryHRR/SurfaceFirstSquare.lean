@@ -2,6 +2,14 @@ module
 
 public import ComplexGeometryHRR.SurfaceEulerChern
 public import ComplexGeometryHRR.SurfaceStructureChern
+import AtiyahSinger.Geometry.CotangentSupport
+public import ANNS.ChapterIII.SerreMetricExistence
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import Mathlib.RingTheory.PicardGroup
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 @[expose] public section
 

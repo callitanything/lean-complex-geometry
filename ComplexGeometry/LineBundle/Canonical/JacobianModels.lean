@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Derivative.ModelDeterminant
-public import ComplexGeometry.LineBundle.Canonical.Jacobian
+import ComplexGeometry.Manifold.Derivative.ModelDeterminant
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Iso
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # The determinant morphism between canonical lines with different models

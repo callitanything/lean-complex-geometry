@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
+import ComplexGeometry.LineBundle.Section.Identity
 public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.LineBundle.Basic
 
 /-!
 # Line systems in algebraic dimension zero

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.PowerSectionStep
-public import ComplexGeometry.Divisor.Factorization.ComponentProduct
-public import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+import ComplexGeometry.LineBundle.Section.Power.PowerSectionStep
+import ComplexGeometry.Divisor.Factorization.ComponentProduct
+import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
 
 /-!
 # Powers of a reduced section along a single irreducible hypersurface

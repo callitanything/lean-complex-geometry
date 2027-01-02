@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.MinimalModel.Descent
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Identity, composition and inverse for the induced maps of minimal models

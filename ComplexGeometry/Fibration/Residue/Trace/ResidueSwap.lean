@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.NormalSwap
+import ComplexGeometry.Algebra.AlternatingForm.NormalSwap
 public import ComplexGeometry.Fibration.Residue.Trace.ResidueAdjunction
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
+import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
 
 /-!
 # Residues at the intersections of a smooth fiber with a horizontal divisor

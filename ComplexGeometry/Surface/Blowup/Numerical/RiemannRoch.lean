@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.ExceptionalEuler
-public import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
+import ComplexGeometry.Surface.Exceptional.ExceptionalEuler
+import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
 public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Blowup.Numerical.Intersection
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
 
 /-!
 # Descent of Riemann–Roch identities through a point blow-up

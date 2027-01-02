@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.TubeProduct
-public import ComplexGeometry.Manifold.FiberBundle.TubeProduct
+import ComplexGeometry.Surface.Ruled.TubeProduct
+import ComplexGeometry.Manifold.FiberBundle.TubeProduct
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
 
 /-!
 # A proper submersion with rational fibers is a holomorphic sphere bundle

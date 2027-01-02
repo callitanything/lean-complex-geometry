@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.Sheaf.DirectImage.DirectImageResolution
 public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstPushforwardComparison
 public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Cohomology.CohomologyShift
+public import ComplexGeometry.Sheaf.Cohomology.InjectiveAcyclic
 
 /-!
 # Leray comparison for acyclic direct images of analytic modules

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.PeriodCurve
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
+import ComplexGeometry.Surface.OneForm.PeriodCurve
+import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # A curve of genus at least the irregularity from full periods

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Open.OpenRestriction
-public import ComplexGeometry.Manifold.FiberBundle.Basic
+import ComplexGeometry.Manifold.Open.OpenRestriction
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Product.ProductCharts
+import ComplexGeometry.Manifold.Quotient.PartialQuotient
 
 /-!
 # Partial trivializations from biholomorphic products on open tubes

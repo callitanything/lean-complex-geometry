@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Arc.ArcCompatibility
+import ComplexGeometry.Analysis.Gluing.Arc.ArcCompatibility
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Analytic.Constructions
+public import ComplexGeometry.Analysis.Gluing.Arc.TaylorArc
 
 /-!
 # Holomorphic dependence of a nonlinear obstruction coefficient

@@ -1,11 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CurveGermLength
-public import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
+import ComplexGeometry.Curve.Germ.CurveGermLength
+import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
 public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
-public import ComplexGeometry.Curve.Germ.VanishingOrder
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+public import ComplexGeometry.Divisor.DefiningSection.Basic
 
 /-!
 # Intersection as order on a smooth branch

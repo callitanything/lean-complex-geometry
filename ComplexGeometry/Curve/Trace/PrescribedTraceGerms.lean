@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Section.Chart.FiniteFrameGerms
-public import ComplexGeometry.Curve.Trace.LocalFormCoefficient
+import ComplexGeometry.Fibration.Section.Chart.FiniteFrameGerms
 public import ComplexGeometry.Fibration.Tube.Section.TubeGerm
-public import ComplexGeometry.Curve.Map.FiberRootCover
+import ComplexGeometry.Curve.Map.FiberRootCover
+public import ComplexGeometry.Curve.Map.FiberPowerCharts
+import ComplexGeometry.Curve.Germ.CurveAtlasOrder
 
 /-!
 # Realizing independent analytic germs in the power charts

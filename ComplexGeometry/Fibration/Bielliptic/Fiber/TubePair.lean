@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPair
+import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPair
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
 
 /-!
 # Joint submersion over a punctured open set with bi-elliptic fibers

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Evaluation.FiberNondivision
-public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalAxisOrder
-public import ComplexGeometry.Surface.Residue.Horizontal.MarkedPrincipalParts
+import ComplexGeometry.Surface.Residue.Evaluation.FiberNondivision
+import ComplexGeometry.Surface.Residue.Horizontal.HorizontalAxisOrder
+import ComplexGeometry.Surface.Residue.Horizontal.MarkedPrincipalParts
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalPrincipalParts
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 
 /-!
 # One horizontal curve for local generation and strict order

@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.IsotropicTest
-public import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
+import ComplexGeometry.Surface.Intersection.IsotropicTest
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
 
 /-!
 # Strict positivity of the canonical degree on fibers in the residual case

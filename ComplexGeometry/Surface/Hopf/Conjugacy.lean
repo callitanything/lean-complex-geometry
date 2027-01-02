@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Hopf.Generator
-public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedEquivalence
+import ComplexGeometry.Surface.Hopf.Generator
+import ComplexGeometry.Manifold.PuncturedSpace.PuncturedEquivalence
+public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedRestriction
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCharacter
+public import Mathlib.Topology.Covering.Basic
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicOrientation
+import ComplexGeometry.Surface.Hopf.Contraction
 
 /-!
 # Biholomorphisms of primary Hopf manifolds

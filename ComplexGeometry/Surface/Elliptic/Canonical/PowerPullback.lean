@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
-public import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
-public import ComplexGeometry.Surface.Elliptic.Canonical.PowerEvaluation
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
+import ComplexGeometry.Surface.Elliptic.Canonical.PowerEvaluation
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
 
 /-!
 # A positive canonical power pulled back from the base curve

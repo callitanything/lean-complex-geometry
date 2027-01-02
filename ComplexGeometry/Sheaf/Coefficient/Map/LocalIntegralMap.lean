@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientSection
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
 
 /-!
 # The integral coefficient map on open subsets of a complex curve

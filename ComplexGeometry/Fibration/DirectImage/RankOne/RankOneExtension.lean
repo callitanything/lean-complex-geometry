@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Section.Construction
+import ComplexGeometry.Fibration.Tube.Section.Construction
 public import ComplexGeometry.Fibration.Canonical.Restriction.RegularLineRestriction
-public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+import ComplexGeometry.Fibration.Section.Chart.FiberFamily
 
 /-!
 # Extension of fiber sections in rank one

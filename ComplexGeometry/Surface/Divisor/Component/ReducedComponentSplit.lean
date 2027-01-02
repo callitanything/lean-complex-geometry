@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+public import ComplexGeometry.Surface.Divisor.Connected.ResidualIntersection
+import ComplexGeometry.Divisor.Arc.ArcOrderMap
+import ComplexGeometry.Divisor.Arc.ArcOrderSum
 
 /-!
 # A component of multiplicity one belongs to only one summand

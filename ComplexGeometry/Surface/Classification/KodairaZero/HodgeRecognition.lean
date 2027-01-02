@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.HodgeNumbers
+import ComplexGeometry.Surface.Classification.KodairaZero.HodgeNumbers
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.Classification.KodairaZero.BettiEquality
+import ComplexGeometry.Surface.Classification.KodairaZero.Classes
+import ComplexGeometry.Surface.Classification.KodairaZero.Recognition
+import ComplexGeometry.Torus.FirstBetti
 
 /-!
 # Numerical recognition in Kodaira dimension zero

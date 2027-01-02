@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.Anticanonical
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Surface.Intersection.Adjoint.Effective
+import ComplexGeometry.Surface.Intersection.Adjoint.ProportionalCase
 
 /-!
 # How every curve of negative canonical degree constrains the pairing

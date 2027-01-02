@@ -1,5 +1,6 @@
 module
 public import ComplexGeometry.LineBundle.Section.Power.IntegralFrameTransition
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Refining frames and integral transitions

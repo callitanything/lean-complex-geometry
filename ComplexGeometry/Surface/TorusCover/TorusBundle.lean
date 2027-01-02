@@ -4,6 +4,13 @@ public import ComplexGeometry.Surface.EllipticBundle.Basic
 public import ComplexGeometry.Surface.EllipticBundle.Period.DiagonalPeriods
 public import ComplexGeometry.Torus.Coordinates
 public import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Surface.EllipticBundle.Diagonal.DiagonalAction
+public import ComplexGeometry.Surface.TorusCover.TorusCoverOrder
+public import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Torus.Deck
+public import ComplexGeometry.Torus.Lift
 
 /-!
 # The elliptic bundle of a nontorus surface covered by a torus

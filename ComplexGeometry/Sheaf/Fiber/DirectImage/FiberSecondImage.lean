@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Curve.SecondImageEdge
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageGerm
+public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageSupport
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Sheaf.Stalk.StalkExact
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
 
 /-!
 # Second direct images of modules supported on one fiber

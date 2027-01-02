@@ -1,7 +1,14 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedgeCurve
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedgeCurve
+import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedge
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.PeriodRestriction
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.DivisorWedge
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
 
 /-! # Nonvanishing of the Čech Jacobian on a one-curve surface -/
 

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Component.WeightedComponents
-public import ComplexGeometry.Curve.Germ.ProductOrders
+import ComplexGeometry.Curve.Germ.ProductOrders
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+import ComplexGeometry.Surface.Divisor.Component.ComponentDivisibility
 
 /-!
 # Bounding the sum of component weights and increasing it by one

@@ -1,5 +1,7 @@
 module
 
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 public import ComplexGeometry.Sheaf.Stalk.StalkSection
 
 /-!

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Curve.DegreeOnPair
-public import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
+import ComplexGeometry.Surface.Intersection.Curve.DegreeOnPair
+import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # A smooth curve of negative canonical degree on a surface with effective pluricanonical system

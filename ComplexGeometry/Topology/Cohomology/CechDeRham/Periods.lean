@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.CechDeRham.SmoothCocycle
-public import ComplexGeometry.Topology.Cohomology.Evaluation.ChainEvaluation
+import ComplexGeometry.Topology.Cohomology.Evaluation.ChainEvaluation
+public import ANNS.ChapterII.SingularEdgeCover
+public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
 
 /-!
 # Periods and singular cocycles

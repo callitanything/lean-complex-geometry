@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Degree.CurveEulerChar
-public import ComplexGeometry.Divisor.Hypersurface.Cohomology
-public import ComplexGeometry.Surface.Blowup.Numerical.AdjunctionTransform
-public import ComplexGeometry.Surface.Adjunction.DivisorRiemannRoch
+import ComplexGeometry.Curve.Degree.CurveEulerChar
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.Surface.Blowup.Numerical.AdjunctionTransform
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
 
 /-!
 # Smooth connected curves preserve the Riemann–Roch formula under twisting

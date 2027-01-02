@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.BundleCriterion
+import ComplexGeometry.Surface.Ruled.BundleCriterion
 public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Parametrizing the general fibers after a modification over a finite set

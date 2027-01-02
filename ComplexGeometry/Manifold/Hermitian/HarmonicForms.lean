@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
-public import ComplexGeometry.Manifold.Hermitian.KahlerIdentities
+import ComplexGeometry.Manifold.Hermitian.KahlerIdentities
 public import ComplexGeometry.Manifold.OneForm.Cohomology.ComplexDeRham
+public import ComplexGeometry.Manifold.Hermitian.Adjoint
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
 
 /-!
 # Harmonic forms on compact Kähler manifolds

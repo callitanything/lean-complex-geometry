@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.ProperDominant
-public import ComplexGeometry.Fibration.LocalProduct.RegularHomeomorph
-public import ComplexGeometry.Fibration.Curve.ProperHomology
+import ComplexGeometry.Manifold.Modification.ProperDominant
+import ComplexGeometry.Fibration.LocalProduct.RegularHomeomorph
+import ComplexGeometry.Fibration.Curve.ProperHomology
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.Connected.ProperFiberPaths
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
 
 /-!
 # Testing surjectivity and connectedness on one regular fiber

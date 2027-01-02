@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Cover.ConnectedRootCover
-public import ComplexGeometry.Topology.Map.Compact.ProperImage
+import ComplexGeometry.LineBundle.Root.Cover.ConnectedRootCover
+import ComplexGeometry.Topology.Map.Compact.ProperImage
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 
 /-!
 # Connected root covers for a proper open map in a base coordinate

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Product.ProductDifferential
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # A power rule without choosing a logarithm

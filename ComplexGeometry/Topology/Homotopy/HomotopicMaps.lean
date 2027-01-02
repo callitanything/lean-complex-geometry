@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-public import ComplexGeometry.Topology.Betti.VerticalCharacter
+import ComplexGeometry.Topology.Betti.VerticalCharacter
 
 /-!
 # Functoriality and homotopy invariance on rational homology

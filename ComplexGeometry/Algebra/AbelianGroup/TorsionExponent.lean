@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.TorsionSummand
+import ComplexGeometry.Algebra.AbelianGroup.TorsionSummand
+public import Mathlib.GroupTheory.Torsion
 
 /-!
 # Torsion exponents in additive groups of rank one

@@ -1,7 +1,20 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.ContainedComponents
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Divisor.Arc.ArcOrderMap
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Surface.Normalization.Intersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Independence of transversal order along a component

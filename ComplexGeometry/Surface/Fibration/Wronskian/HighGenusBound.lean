@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.Intersection
-public import ComplexGeometry.Surface.Fibration.Wronskian.RegularFiber
-public import ComplexGeometry.Surface.Fibration.Intersection.MovingDegree
+import ComplexGeometry.Surface.Fibration.Wronskian.Intersection
+import ComplexGeometry.Surface.Fibration.Wronskian.RegularFiber
+import ComplexGeometry.Surface.Fibration.Intersection.MovingDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Fibration.Wronskian.Coordinates
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Fibration.Divisor.NefCanonicalGenus
 
 /-!
 # The two-section bound over a curve of genus at least two

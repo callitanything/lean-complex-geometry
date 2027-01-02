@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Normalization.Defect.TorsionEqualValues
-public import ComplexGeometry.Curve.Chart.CurveParameter
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import TauCeti.Geometry.Manifold.IsManifold.Basic
 
 /-!
 # Coordinates of individual branches from equal-value extension

@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Log.Section.SectionLogClass
-public import ComplexGeometry.Topology.Winding.Transition
+import ComplexGeometry.Topology.Winding.Transition
+public import ComplexGeometry.Topology.Winding.Period
 
 /-!
 # Section classes and winding in one trivialization

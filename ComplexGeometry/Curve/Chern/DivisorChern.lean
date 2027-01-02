@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Degree.Basic
-public import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Picard.Chern
 public import ComplexGeometry.LineBundle.Chern.Periods
 
 /-!

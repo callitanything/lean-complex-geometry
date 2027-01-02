@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Divisor.LineBundle.DivisorGenerator
+public import ComplexGeometry.Divisor.Structure.DivisorStalk
+public import ComplexGeometry.Sheaf.Stalk.StalkSection
+import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
 
 /-!
 # Line bundles on an effective divisor, represented on the ambient manifold

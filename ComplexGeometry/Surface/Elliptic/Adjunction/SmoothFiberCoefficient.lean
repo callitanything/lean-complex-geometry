@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
-public import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointOrder
-public import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
+import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointOrder
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Elliptic.Equality.PrimitiveFiberGenus
+import ComplexGeometry.Surface.Fibration.Divisor.FiberFactorDegree
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # Determination of the vertical coefficient on smooth primitive fibers

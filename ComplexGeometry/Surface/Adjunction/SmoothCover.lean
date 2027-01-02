@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Component.ComponentDivision
+import ComplexGeometry.Divisor.Component.ComponentDivision
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
+import ComplexGeometry.AnalyticSet.Smooth.SmoothComponents
+import ComplexGeometry.Divisor.Reduced.SmoothSupportCurve
 
 /-!
 # Divisor classes supported by finitely many smooth connected curves

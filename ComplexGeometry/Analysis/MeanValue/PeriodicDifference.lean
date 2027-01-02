@@ -1,11 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.MeanValue.CompactSmoothing
-public import ComplexGeometry.Analysis.MeanValue.CompactDifference
-public import ComplexGeometry.Analysis.MeanValue.DiscMaximum
+import ComplexGeometry.Analysis.MeanValue.CompactSmoothing
+import ComplexGeometry.Analysis.MeanValue.CompactDifference
+import ComplexGeometry.Analysis.MeanValue.DiscMaximum
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+public import ComplexGeometry.Analysis.MeanValue.DiscKernel
 
 /-!
 # The periodic averaging equation modulo constants

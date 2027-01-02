@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.ReducedFractionUnit
+import ComplexGeometry.Manifold.Meromorphic.ReducedFractionUnit
 public import ComplexGeometry.Divisor.Equation.CartierEquations
+public import ComplexGeometry.Manifold.Meromorphic.ReducedFraction
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # The denominator divisor of a meromorphic function

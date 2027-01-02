@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicPrimitive
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # Imaginary parts of a pair of holomorphic Čech cochains

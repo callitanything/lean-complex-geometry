@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalSlice
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDiscFiber
-public import ComplexGeometry.AnalyticSet.Smooth.SmoothDisjointUnion
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalSlice
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDiscFiber
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBoundary
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+import ComplexGeometry.Manifold.Open.OpenRestriction
 
 /-!
 # A closed smooth horizontal curve on an open tube

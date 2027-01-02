@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.NormalizedImage
-public import ComplexGeometry.Fibration.VerticalDivisor.UniqueDirectImage
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
+import ComplexGeometry.Fibration.DirectImage.RankOne.NormalizedImage
+import ComplexGeometry.Fibration.VerticalDivisor.UniqueDirectImage
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
 
 /-!
 # Uniqueness of normalized vertical decompositions of a line

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.WedgeForm
-public import ComplexGeometry.Manifold.Derivative.LinearDeterminant
+public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Chart.ChartArea
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # The chain rule for the two-function Jacobian in fixed charts

@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.DeckInclusion
+import ComplexGeometry.Topology.Covering.Deck.DeckInclusion
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Covering.Deck
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Transport of a covering by a homeomorphism of its base

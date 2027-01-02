@@ -1,7 +1,8 @@
 module
 public import ComplexGeometry.Manifold.Function.WeightedNorm
-public import ComplexGeometry.LineBundle.Section.Power.IntegralFlatNorm
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Power.IntegralFlatNorm
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.LineBundle.Section.Power.IntegralFlatFrames
 
 /-! # Balanced norms of sections in common flat frames -/
 

@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Chern.Difference
-public import ComplexGeometry.Manifold.Product.ComplexProductModel
-public import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Manifold.Product.ComplexProductModel
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.LineBundle.Chern.Multiple
 
 /-!
 # A common comparison coefficient on two different bases

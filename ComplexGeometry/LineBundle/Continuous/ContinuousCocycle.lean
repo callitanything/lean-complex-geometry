@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Picard.Pullback
 public import ANNS.ChapterI.GaugeClasses
 public import ANNS.ChapterI.CousinPullback
+public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!
 # The continuous line underlying a holomorphic cocycle

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.AnticanonicalExcess
-public import ComplexGeometry.Surface.ProjectivePlane.NonNef
+import ComplexGeometry.Surface.Blowup.Pencil.AnticanonicalExcess
+import ComplexGeometry.Surface.ProjectivePlane.NonNef
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+import ComplexGeometry.Surface.MinimalModel.CurveCriterion
 
 /-!
 # Reduction of the negative canonical intersection case to cohomology comparisons

@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Cauchy.ParameterDivision
 public import ComplexGeometry.Analysis.Gluing.Charts.ParametricCharts
 public import ComplexGeometry.Fibration.Section.Chart.FiberPatch
+import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 
 /-!
 # Gluing equations from submersion charts

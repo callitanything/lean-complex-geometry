@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.NonnegativeSystems
-public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Curve tests for effective adjoint classes on a minimal surface

@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Section.Identity
 public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Complements of zero divisors of holomorphic sections

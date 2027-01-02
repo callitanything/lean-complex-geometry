@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeTransport
 
 /-!
 # Parallel families in rational cohomology

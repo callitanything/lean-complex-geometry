@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineBounds
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLinePeriod
-public import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineBounds
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLinePeriod
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
 
 /-!
 # Kodaira dimension from a rounded formula on a progression

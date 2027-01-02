@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Open.Restriction.OpenPresentation
+import ComplexGeometry.Sheaf.Open.Restriction.OpenPresentation
 public import ComplexGeometry.Analysis.Coordinate.BidiscScale
+public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
+public import Oka.SteinChartRestriction
 
 /-!
 # Stein bidiscs in arbitrary local holomorphic coordinates

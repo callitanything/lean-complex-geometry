@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Ratio
-public import ComplexGeometry.LineBundle.Section.PowerCancellation
+import ComplexGeometry.LineBundle.Section.PowerCancellation
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # Comparing two roots of sections

@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductIntegralHomology
-public import ComplexGeometry.Fibration.Tube.Disc.RestrictedFiberPath
-public import ComplexGeometry.Fibration.Tube.Disc.RestrictedFiberFinite
-public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductIntegralHomology
+import ComplexGeometry.Fibration.Tube.Disc.RestrictedFiberPath
+import ComplexGeometry.Fibration.Tube.Disc.RestrictedFiberFinite
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Finite generation of first homology over a connected open set of regular values

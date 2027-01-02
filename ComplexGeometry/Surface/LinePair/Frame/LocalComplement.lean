@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Frame.Convexity
+import ComplexGeometry.Surface.LinePair.Frame.Convexity
+public import ComplexGeometry.Surface.LinePair.Frame.Determinant
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # A complementary vector on a local chart

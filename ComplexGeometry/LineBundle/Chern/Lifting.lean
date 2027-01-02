@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.PrimitiveFirstChern
-public import ComplexGeometry.Sheaf.Cohomology.CechTrivialization
+import ComplexGeometry.LineBundle.Chern.PrimitiveFirstChern
+import ComplexGeometry.Sheaf.Cohomology.CechTrivialization
 public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+public import ComplexGeometry.LineBundle.Chern.Basic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Lifting integral classes to holomorphic lines

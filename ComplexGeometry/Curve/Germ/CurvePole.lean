@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Curve.Chart.CurveParameter
 public import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # Pole bounds in a coordinate on a smooth curve

@@ -3,6 +3,12 @@ module
 public import ComplexGeometry.Surface.Divisor.Tree.ReducedUnionGenus
 public import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
 public import ComplexGeometry.Surface.Normalization.IrreducibleGenus
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
 
 /-!
 # Intersections of distinct irreducible components of a compact reduced curve

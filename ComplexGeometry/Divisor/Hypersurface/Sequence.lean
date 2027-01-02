@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.DivisorKernel
-public import ComplexGeometry.Sheaf.ClosedImmersion.ClosedImmersionUnit
+import ComplexGeometry.Divisor.Structure.DivisorKernel
+import ComplexGeometry.Sheaf.ClosedImmersion.ClosedImmersionUnit
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
 
 /-!
 # Restriction to a smooth hypersurface as the cokernel of its equation

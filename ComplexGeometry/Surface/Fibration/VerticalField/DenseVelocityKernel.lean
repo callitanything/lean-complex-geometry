@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.VelocityDifferential
-public import ComplexGeometry.Manifold.Extension.RootRegularity
+import ComplexGeometry.Manifold.VectorField.VelocityDifferential
+import ComplexGeometry.Manifold.Extension.RootRegularity
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
 
 /-!
 # Tangency to a power implies tangency to the root parameter

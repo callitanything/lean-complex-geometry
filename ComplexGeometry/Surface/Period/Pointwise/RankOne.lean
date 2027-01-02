@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.Vanishing
+import ComplexGeometry.Surface.Period.Pointwise.Vanishing
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
 
 /-!
 # Squares of forms of rank one

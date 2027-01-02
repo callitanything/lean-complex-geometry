@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Positive.Rank
-public import ComplexGeometry.Surface.Intersection.Pairing.ChernPairing
 public import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.SurfacePairing
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Integral expansions and comparison of pairings

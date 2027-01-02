@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Surface.Normalization.Genus
 public import ComplexGeometry.Surface.Exceptional.Basic
-public import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Curve.Topology.CurveBetti
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
 
 /-!
 # Smooth rational curves from the normalization genus formula

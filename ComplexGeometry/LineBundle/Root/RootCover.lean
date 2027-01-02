@@ -1,9 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Action
-public import ComplexGeometry.LineBundle.Root.Local
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
-public import ComplexGeometry.Topology.FiberBundle.Transport.Monodromy
+import ComplexGeometry.LineBundle.Root.Local
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # Finite covering of roots with its full group action

@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Classification.ProperlyElliptic
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.PlurigeneraGrowth
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalMovingGrowth
-public import ComplexGeometry.Manifold.Canonical.Growth.GrowthCriterion
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.PlurigeneraGrowth
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalMovingGrowth
+import ComplexGeometry.Manifold.Canonical.Growth.GrowthCriterion
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Surface.Classification.CanonicalPencil
+import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # Growth in every sufficiently large degree on surfaces

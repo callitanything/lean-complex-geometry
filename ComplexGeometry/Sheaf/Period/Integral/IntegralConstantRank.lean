@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Betti.IntegerCharactersRank
-public import ComplexGeometry.Manifold.Topology.CompactHomology
-public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+import ComplexGeometry.Topology.Betti.IntegerCharactersRank
+import ComplexGeometry.Manifold.Topology.CompactHomology
+public import ANNS.ChapterII.TopologicalComparisonCochains
+public import ComplexGeometry.Topology.Betti.Basic
+import ANNS.ChapterII.SingularEdgeSpaces
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Rank two for the first cohomology of the constant integral sheaf

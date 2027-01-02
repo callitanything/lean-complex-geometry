@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
-public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+public import ANNS.ChapterII.CechBaseDerived
 
 /-!
 # Killing a local scalar on a fiber

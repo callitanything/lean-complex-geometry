@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineExact
-public import ComplexGeometry.Sheaf.Module.Curve.StalkIndex
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineExact
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Module.Curve.StalkParameter
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Specialization dimensions for a line bundle under a proper map to a curve

@@ -1,11 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrameGerm
-public import ComplexGeometry.Fibration.DirectImage.RankOne.ProperDirectGerm
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrameGerm
+import ComplexGeometry.Fibration.DirectImage.RankOne.ProperDirectGerm
+import ComplexGeometry.Fibration.Curve.CurveSurjection
 import ComplexGeometry.Manifold.Submersion.Kernel
 import ComplexGeometry.Fibration.Connected.GeneralFibers
 import ComplexGeometry.Topology.Excision.ProperCollapse
+public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrame
+public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # A local basis at an isolated exceptional value

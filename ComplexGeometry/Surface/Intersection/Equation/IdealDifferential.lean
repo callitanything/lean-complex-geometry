@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
-public import ComplexGeometry.Surface.Intersection.Equation.LengthOne
-public import ComplexGeometry.Surface.Blowup.Chart.AdaptedBlowup
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+import ComplexGeometry.Surface.Intersection.Equation.LengthOne
+import ComplexGeometry.Surface.Blowup.Chart.AdaptedBlowup
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Differentiating the ideal of two local equations

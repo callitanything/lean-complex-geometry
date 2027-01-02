@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.Membership
-public import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Surface.MinimalModel.Existence
 
 /-!
 # A single class for all minimal models

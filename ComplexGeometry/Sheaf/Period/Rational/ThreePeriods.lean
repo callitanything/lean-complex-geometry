@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.NonrealMinors
-public import ComplexGeometry.Sheaf.Period.Rational.RelationCoefficients
-public import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+import ComplexGeometry.Algebra.AlternatingForm.NonrealMinors
+import ComplexGeometry.Sheaf.Period.Rational.RelationCoefficients
+import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+public import ComplexGeometry.Sheaf.Period.Rational.LatticeClass
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # Three independent integral periods and a nonreal relation

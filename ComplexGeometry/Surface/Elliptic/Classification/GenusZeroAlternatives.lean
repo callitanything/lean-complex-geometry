@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Betti.GenusZero
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroEulerCases
-public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Surface.Elliptic.Betti.GenusZero
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroEulerCases
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroKodaira
 
 /-!
 # The remaining alternatives for a relatively minimal elliptic fibration over genus zero

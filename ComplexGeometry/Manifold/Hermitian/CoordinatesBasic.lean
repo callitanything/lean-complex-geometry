@@ -2,10 +2,10 @@ module
 
 public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Metric
-public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Commutator
 public import ANNS.ChapterIII.KahlerCondition
 public import ANNS.ChapterIII.RealizeBidegree
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Commutator
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
 
 /-!
 # The coordinate matrix of a Hermitian metric

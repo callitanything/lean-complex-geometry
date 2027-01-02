@@ -1,6 +1,7 @@
 module
 public import ComplexGeometry.Curve.Sphere.Branched.SphereFraction
-public import ComplexGeometry.Curve.Sphere.LocalMultiplicity
+import ComplexGeometry.Curve.Sphere.LocalMultiplicity
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 
 /-! # Local multiplicities of quotients with a simple zero -/
 

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Functoriality of Picard groups

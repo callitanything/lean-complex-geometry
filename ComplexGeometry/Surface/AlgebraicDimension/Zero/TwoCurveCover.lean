@@ -1,10 +1,19 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.HolomorphicCover
-public import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTwoFrames
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwoCurveWedge
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveCount
+import ComplexGeometry.LineBundle.Section.Power.HolomorphicCover
+import ComplexGeometry.LineBundle.Section.Power.FlatPairNorm
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTwoFrames
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwoCurveWedge
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveCount
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-! # A punctured covering from two class VII curves -/
 

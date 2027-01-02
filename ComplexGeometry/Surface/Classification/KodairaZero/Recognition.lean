@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.Classes
-public import ComplexGeometry.Torus.FirstBetti
-public import ComplexGeometry.Surface.Classification.ClassDimensions
+import ComplexGeometry.Torus.FirstBetti
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.EllipticBundle.Order
 
 /-!
 # Separating the four cases by the first Betti number and canonical order

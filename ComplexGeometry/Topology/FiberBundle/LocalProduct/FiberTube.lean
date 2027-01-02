@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Homology.CoveringRetraction
+import ComplexGeometry.Topology.Covering.Homology.CoveringRetraction
 public import Mathlib.Topology.Sets.Opens
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 /-!
 # Restricting a local product to a smaller tube

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Period.FiniteReturns
+import ComplexGeometry.Surface.Fibration.Period.FiniteReturns
 public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Finite periods of a continuous motion in a holomorphic submersion

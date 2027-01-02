@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterExtension
 import Mathlib.Algebra.Category.Grp.Injective
 import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.RingTheory.Finiteness.Defs
+import ComplexGeometry.Algebra.Character.CharacterRank
 
 /-!
 # Invariant characters of a finitely generated abelian group

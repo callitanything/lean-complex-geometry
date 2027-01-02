@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
-public import ComplexGeometry.LineBundle.Section.Jacobian.ZeroLocus
+import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+import ComplexGeometry.LineBundle.Section.Jacobian.ZeroLocus
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
 
 /-!
 # Nonvanishing where the ratio restricts to a local parameter

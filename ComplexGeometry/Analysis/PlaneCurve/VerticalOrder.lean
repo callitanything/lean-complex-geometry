@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Disc.Trace.ArgumentPrinciple
-public import ComplexGeometry.Analysis.Cauchy.ParameterDivision
+import ComplexGeometry.Analysis.Disc.Trace.ArgumentPrinciple
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Calculus.Deriv.CompMul
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Order on vertical lines through points of a plane analytic germ

@@ -1,7 +1,18 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.DirectSectionGerm
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.LiftDiscreteQuotient
+import ComplexGeometry.Fibration.DirectImage.Frame.DirectSectionGerm
+import ComplexGeometry.Sheaf.Constant.Holomorphic.LiftDiscreteQuotient
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Fibration.RegularFiber.FiberPullback
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.Reduced.ReducedRestrictionExact
+import ComplexGeometry.Sheaf.Stalk.StalkExact
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
+import ComplexGeometry.Surface.Normalization.Euler
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Prescribing the normalization defect of a global section

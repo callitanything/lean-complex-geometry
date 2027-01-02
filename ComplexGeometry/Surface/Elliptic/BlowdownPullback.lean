@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.RegularFiber
-public import ComplexGeometry.Surface.MinimalModel.Cohomology
+import ComplexGeometry.Surface.Elliptic.RegularFiber
+import ComplexGeometry.Surface.MinimalModel.Cohomology
 public import ComplexGeometry.Divisor.Structure.DivisorEuler
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
 
 /-!
 # Elliptic fibrations pulled back along point blowdowns

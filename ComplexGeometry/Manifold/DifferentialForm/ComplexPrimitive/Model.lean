@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Equation
+import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Equation
 public import TauCeti.Analysis.Complex.Wirtinger.Polydisc
 public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
 public import Mathlib.LinearAlgebra.Pi
+public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Coefficient
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Solving the primitive equation in the model space

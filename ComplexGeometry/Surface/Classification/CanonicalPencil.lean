@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.EllipticPencil
-public import ComplexGeometry.Surface.MinimalModel.GeneralType
+import ComplexGeometry.Surface.Intersection.EllipticPencil
 public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # The moving pencil in Kodaira dimension one

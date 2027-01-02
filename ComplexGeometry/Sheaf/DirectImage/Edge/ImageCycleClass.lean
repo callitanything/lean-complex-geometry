@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstPushforwardComparison
+public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+public import ComplexGeometry.Sheaf.DirectImage.PushforwardSections
+public import Oka.ModuleDimensionShift
+import ComplexGeometry.Sheaf.Cohomology.CohomologyShift
+import ComplexGeometry.Sheaf.Cohomology.InjectiveAcyclic
 
 /-!
 # Classes of global cycles in the pushforward resolution

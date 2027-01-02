@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.NegativePower
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
 
 /-!
 # Negative powers with a section and the top cohomology comparison

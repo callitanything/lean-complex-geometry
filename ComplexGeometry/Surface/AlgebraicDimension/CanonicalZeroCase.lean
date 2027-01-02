@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.NonnegativeSquare
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalEstimate
-public import ComplexGeometry.Surface.MinimalModel.CanonicalTest
+import ComplexGeometry.Surface.Intersection.NonnegativeSquare
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalEstimate
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.AlgebraicDimension.PluricanonicalExcess
 
 /-!
 # The remaining numerical case for the converse canonical curve test

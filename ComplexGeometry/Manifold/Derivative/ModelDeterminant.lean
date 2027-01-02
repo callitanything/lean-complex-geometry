@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
-public import ComplexGeometry.Manifold.Derivative.LinearDeterminant
+import ComplexGeometry.Manifold.Derivative.LinearDeterminant
 
 /-!
 # Jacobians in fixed tangent charts with different source and target models

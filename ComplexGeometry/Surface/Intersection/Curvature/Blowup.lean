@@ -1,8 +1,15 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Curvature.ExceptionalClasses
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
+import ComplexGeometry.Surface.Blowup.Numerical.Intersection
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownLength
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Computing the pairings after blowing up points

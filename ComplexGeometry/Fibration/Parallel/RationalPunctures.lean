@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
-public import ComplexGeometry.Fibration.Parallel.ParallelPunctures
+import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+import ComplexGeometry.Fibration.Parallel.ParallelPunctures
+public import ComplexGeometry.Sheaf.Period.Rational.RationalSections
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Extending rational sections across extra punctures of a curve

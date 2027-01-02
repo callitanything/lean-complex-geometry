@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.FrameCoordinates
-public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceZeroChart
+import ComplexGeometry.Surface.Fibration.VerticalField.FrameCoordinates
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceZeroChart
 public import ComplexGeometry.Surface.Intersection.Equation.WedgeForm
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceZero
+import ComplexGeometry.Algebra.AlternatingForm.WedgeReconstruction
 
 /-!
 # The local index of a multiple of the field dual to the pencil differential

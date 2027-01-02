@@ -1,6 +1,8 @@
 module
 public import ComplexGeometry.Fibration.BaseChange.PowerChartBranches
-public import ComplexGeometry.Surface.Elliptic.Period.LocalFiberPower
+import ComplexGeometry.Surface.Elliptic.Period.LocalFiberPower
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-! # A covering from matching fiber multiplicities -/
 

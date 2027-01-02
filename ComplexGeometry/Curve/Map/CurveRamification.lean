@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Chart.CurveParameter
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Ramification and changing a local coordinate on a curve

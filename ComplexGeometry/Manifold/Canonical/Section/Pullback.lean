@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
-public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+import ComplexGeometry.Manifold.Canonical.Coordinates.Basic
 
 /-!
 # Pulling back a pluricanonical form to an open set in the model space

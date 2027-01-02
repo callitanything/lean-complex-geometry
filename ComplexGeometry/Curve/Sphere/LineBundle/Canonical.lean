@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Transition
+import ComplexGeometry.Curve.Sphere.Transition
 public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
-public import ComplexGeometry.Curve.Divisor.DivisorClass
+import ComplexGeometry.Curve.Divisor.DivisorClass
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # The canonical line of the projective line

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Eval.Algebra
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 
 /-!
 # The canonical ring of a complex manifold

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.DifferentialOperator.Index.Laplace
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Prod
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Kernel estimates for a composite and diagonal commutators

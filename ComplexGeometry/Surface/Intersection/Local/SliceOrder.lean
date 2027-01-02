@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.SliceRestriction
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionBranch
+import ComplexGeometry.Surface.Intersection.Local.SliceRestriction
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Algebra.LocalRing.QuotientRestriction
+import ComplexGeometry.Curve.Germ.CurveGermLength
 
 /-!
 # The local intersection number in a single complex parameter

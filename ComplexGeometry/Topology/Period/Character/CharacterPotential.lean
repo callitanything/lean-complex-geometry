@@ -1,10 +1,17 @@
 module
 
-public import ComplexGeometry.Topology.Period.Character.CoverCharacter
-public import ComplexGeometry.Topology.Covering.Deck.UniversalCover
+import ComplexGeometry.Topology.Period.Character.CoverCharacter
+import ComplexGeometry.Topology.Covering.Deck.UniversalCover
 public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
 import ComplexGeometry.Topology.Period.Extension.PeriodPullback
 import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+import ComplexGeometry.Topology.Connectedness.TraceConnected
+import ComplexGeometry.Topology.Covering.Quotient.QuotientPullback
+import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Potentials for arbitrary characters

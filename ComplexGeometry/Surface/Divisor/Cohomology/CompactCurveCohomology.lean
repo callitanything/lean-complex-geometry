@@ -1,7 +1,20 @@
 module
 
-public import ComplexGeometry.Sheaf.Coherent.CompactCohomologyBounds
-public import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Sheaf.Coherent.CompactCohomologyBounds
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Curve.Normalization.Defect.FiberQuotient
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Degree.CurveEulerChar
+import ComplexGeometry.Divisor.Reduced.ReducedRestrictionExact
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
+import ComplexGeometry.Sheaf.Cohomology.CohomologySegments
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import ComplexGeometry.Surface.Normalization.Euler
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Cohomology of the restriction of a line to a compact reduced curve

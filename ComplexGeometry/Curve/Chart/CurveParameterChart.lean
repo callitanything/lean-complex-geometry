@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Chart.CurveParameter
-public import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Derivative.LocalInverse
 
 /-!
 # A centered parameter is a local biholomorphism throughout its chart

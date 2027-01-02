@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Disc.FinitePlaneHomology
-public import ComplexGeometry.Fibration.Plane.PlaneTube
+import ComplexGeometry.Fibration.Tube.Disc.FinitePlaneHomology
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Topology.Map.Connected.ProperTrace
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Finite generation of integral first homology on a disc tube

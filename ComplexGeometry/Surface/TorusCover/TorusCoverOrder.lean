@@ -5,6 +5,16 @@ public import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
 import ComplexGeometry.Algebra.Affine.FixedPoint
 import ComplexGeometry.Algebra.Lattice.Complex.LatticeTrace
 import ComplexGeometry.Algebra.Lattice.Rotation.RootRealPart
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Covering.FiniteCover
+public import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Canonical orders of complex surfaces covered by tori

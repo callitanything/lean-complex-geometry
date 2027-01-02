@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.AnalyticSet.Meridian.Kernel.MeridianClasses
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.AnalyticSet.Period.DiscCriterion
 
 /-!
 # Integral first homology after filling an analytic subset

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Affine.Basic
-public import ComplexGeometry.Algebra.Lattice.Rotation.EllipticUnit
+import ComplexGeometry.Analysis.Lattice.Affine.Basic
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+import ComplexGeometry.Algebra.Lattice.Complex.LatticeTrace
+import ComplexGeometry.Algebra.Lattice.Rotation.RootRealPart
 
 /-!
 # Lifts of isogenies and finite-order maps preserving commensurable lattices

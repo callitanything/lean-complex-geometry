@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.Bracket
-public import ComplexGeometry.LineBundle.Section.Ratio
-public import ComplexGeometry.LineBundle.Section.Identity
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.LocallyConstant
+import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Manifold.OneForm.Holomorphic.LocallyConstant
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # Proportionality from a vanishing alternating differential

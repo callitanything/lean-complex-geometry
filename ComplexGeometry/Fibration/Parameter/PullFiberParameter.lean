@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.Parameter.FiberParameter
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberFirstValue
 
 /-!

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.Restriction.RegularFiberComponent
-public import ComplexGeometry.LineBundle.Root.Lift
+import ComplexGeometry.Fibration.Canonical.Restriction.RegularFiberComponent
+import ComplexGeometry.LineBundle.Root.Lift
 public import ComplexGeometry.Manifold.Canonical.Cover.ComponentSubmersion
+public import ComplexGeometry.Fibration.FiberCover.FiberRoot
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 
 /-!
 # The fiber of a fixed component as a holomorphic cover

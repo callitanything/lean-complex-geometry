@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Module.RationalExtension.Restriction
 public import ComplexGeometry.Sheaf.Canonical.PowerModule
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Action
 
 /-!
 # The locally triangular sheaf over the holomorphic structure sheaf

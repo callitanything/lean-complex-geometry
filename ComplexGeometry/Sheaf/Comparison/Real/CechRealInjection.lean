@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveEvaluation
-public import ComplexGeometry.Sheaf.Period.Exponential.LocallyConstantPrimitive
-public import ComplexGeometry.Algebra.GroupAction.TranslationRetraction
+import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveEvaluation
+import ComplexGeometry.Sheaf.Period.Exponential.LocallyConstantPrimitive
+import ComplexGeometry.Algebra.GroupAction.TranslationRetraction
+public import ComplexGeometry.Sheaf.Function.ComplexValues
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
 
 /-!
 # Real and integral cohomology detected by local holomorphic functions

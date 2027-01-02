@@ -3,6 +3,17 @@ module
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
 public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalPlurigenus
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Analysis.Hypersurface.Path.CodimensionTwo
+public import ComplexGeometry.Curve.Divisor.Section.DivisorSections
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.VerticalDivisor.VerticalDirectImage
+public import TauCeti.Analysis.Complex.Hartogs
 
 /-!
 # Rounding the divisor obtained from all local ratios

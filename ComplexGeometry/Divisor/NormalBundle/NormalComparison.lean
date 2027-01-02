@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.NormalBundle.NormalChart
+import ComplexGeometry.Divisor.NormalBundle.NormalChart
 public import ComplexGeometry.LineBundle.Morphism.Iso
+public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
 
 /-!
 # The canonical comparison of two normal projections

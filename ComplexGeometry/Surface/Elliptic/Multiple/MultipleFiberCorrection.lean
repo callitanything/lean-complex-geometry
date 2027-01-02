@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberValues
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
 
 /-!
 # The correction divisor on the base

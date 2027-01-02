@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.RationalExtension.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Sections of the extension in the preferred frames

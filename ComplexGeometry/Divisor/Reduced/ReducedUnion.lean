@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.IsolatedDivision
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.Divisor.Structure.DivisorSum
+import ComplexGeometry.Surface.Intersection.Equation.IsolatedDivision
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Structure.DivisorSum
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.Divisor.Reduced.ReducedCartier
 
 /-!
 # The reduced divisor of a union with isolated intersections

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.Finite.OpenFiniteFibers
+import ComplexGeometry.Topology.Map.Finite.OpenFiniteFibers
 public import Mathlib.Topology.Homotopy.Lifting
 
 /-!

@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Open.Restriction.ResolutionRestriction
-public import ComplexGeometry.Sheaf.DirectImage.Vanishing.LocalDirectImageCriterion
+import ComplexGeometry.Sheaf.DirectImage.Vanishing.LocalDirectImageCriterion
+public import ComplexGeometry.Sheaf.Coherent.Grauert
 
 /-!
 # Testing higher direct images on neighborhoods of a fiber

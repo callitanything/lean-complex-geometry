@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Metric.SelfDual.Orientation
-public import ComplexGeometry.Surface.Metric.Adjoint.Transfer
 public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.AlmostKahler
+public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Basic
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.Surface.Metric.SelfDual.Projection
 
 /-!
 # The self-dual and anti-invariant parts

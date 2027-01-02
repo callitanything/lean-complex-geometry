@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Local.LocalBranchLength
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.Surface.Normalization.Local.LocalBranchLength
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Sum of local intersection lengths on the normalization of a compact curve

@@ -2,6 +2,12 @@ module
 
 public import ComplexGeometry.Surface.Classification.Table.Membership
 public import ComplexGeometry.Surface.Classification.Table.Columns
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
 
 /-!
 # The canonical order of the minimal model

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Integral.RationalPeriods
-public import ComplexGeometry.Topology.Period.Character.CochainCharacters
+import ComplexGeometry.Topology.Period.Character.CochainCharacters
 
 /-!
 # Rationalization in degree one is injective

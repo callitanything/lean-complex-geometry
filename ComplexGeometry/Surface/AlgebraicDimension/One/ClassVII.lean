@@ -1,12 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.MinimalFibration
-public import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusCases
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothFiberEquality
-public import ComplexGeometry.Surface.MinimalModel.MinimalSurface
-public import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.RationalCases
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldNegative
+import ComplexGeometry.Surface.AlgebraicDimension.One.MinimalFibration
+import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusCases
+import ComplexGeometry.Surface.Elliptic.Equality.SmoothFiberEquality
+import ComplexGeometry.Surface.MinimalModel.MinimalSurface
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.RationalCases
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldNegative
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
 
 /-! # Elliptic fibrations of class VII surfaces -/
 

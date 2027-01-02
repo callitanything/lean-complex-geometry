@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Residue.DiscLogDeriv
+import ComplexGeometry.Analysis.Residue.DiscLogDeriv
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.LogDeriv
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # A scaled logarithmic derivative detects the order of a zero

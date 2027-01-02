@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicValues
-public import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
+import ComplexGeometry.Sheaf.Function.HolomorphicValues
+import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
 public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Injectivity for real coefficient groups on compact complex manifolds

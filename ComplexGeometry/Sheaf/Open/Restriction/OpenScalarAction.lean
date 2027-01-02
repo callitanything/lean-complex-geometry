@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Boundary.DerivedScalar
 public import Oka.OpenDirect
 
 /-!

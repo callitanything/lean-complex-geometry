@@ -1,12 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.PuncturedCover
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.LineBundle.Section.Power.PuncturedCover
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
 public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
-public import ComplexGeometry.Manifold.Open.OpenRestriction
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.Derivative.LocalInverse
 public import TauCeti.Geometry.Manifold.Instances.NonzeroVectors
+public import ComplexGeometry.LineBundle.Section.Power.DevelopingMap
+public import ComplexGeometry.Topology.PuncturedSpace.WeightedHeight
 
 /-! # Holomorphicity of the punctured-plane covering -/
 

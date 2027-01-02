@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
-public import ComplexGeometry.Surface.Divisor.Component.RegularComponentPoints
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Divisor.Component.RegularComponentPoints
 public import Mathlib.Algebra.Module.Submodule.Union
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
 
 /-!
 # Choosing a pencil with finite base locus

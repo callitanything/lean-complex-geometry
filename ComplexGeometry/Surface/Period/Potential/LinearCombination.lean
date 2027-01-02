@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Period.Potential.Linearity
+public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+public import ComplexGeometry.Surface.Period.Potential.Splitting
 
 /-!
 # Lifting a linear combination of imaginary parts

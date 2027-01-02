@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalAlternative
-public import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalAlternative
+import ComplexGeometry.Surface.Intersection.NegativePower
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Divisor.LineBundle.PowerTrivialization
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SuccessorTwist
+import ComplexGeometry.Surface.Divisor.Cohomology.AdjointRestriction
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Restriction of the adjoint powers and the top-degree comparison

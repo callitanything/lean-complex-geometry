@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
-public import ComplexGeometry.Divisor.Arc.ArcComponentOrder
+import ComplexGeometry.Divisor.Arc.ArcComponentOrder
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorWeight
+import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
+import ComplexGeometry.Divisor.Arc.ArcOrderMap
+import ComplexGeometry.Divisor.Arc.ArcOrderSum
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Surface.Normalization.Intersection
 
 /-!
 # Induction on the components of a compact divisor without ambient connectedness

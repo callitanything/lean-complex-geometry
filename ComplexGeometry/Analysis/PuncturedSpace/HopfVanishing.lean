@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
 import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import TauCeti.Analysis.Complex.Hartogs
 
 /-!
 # Invariant pluricanonical forms on the punctured cover

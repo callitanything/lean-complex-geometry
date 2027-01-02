@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
 import Mathlib.LinearAlgebra.Dimension.Constructions
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+import ComplexGeometry.Algebra.Character.ExtendedRank
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # A homology character nonzero on a fiber contributes to the first Betti number

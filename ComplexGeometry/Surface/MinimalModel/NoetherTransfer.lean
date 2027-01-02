@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
-public import ComplexGeometry.Surface.MinimalModel.Cohomology
+import ComplexGeometry.Surface.MinimalModel.Cohomology
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Topology.Betti.Euler
 
 /-!
 # Transfer of Noether's equality to an arbitrary minimal model

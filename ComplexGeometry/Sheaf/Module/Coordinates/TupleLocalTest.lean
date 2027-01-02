@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleCoordinates
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
 
 /-!
 # Recognizing a frame by local bijectivity of the expansion maps

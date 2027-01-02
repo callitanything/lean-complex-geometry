@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Open.Restriction.OpenScalarAction
-public import ComplexGeometry.Sheaf.Open.Restriction.OpenDerivedNaturality
+import ComplexGeometry.Sheaf.Open.Restriction.OpenDerivedNaturality
+import ComplexGeometry.Algebra.Homological.Boundary.DerivedScalar
 
 /-!
 # Applying a higher direct image to a morphism on one tube

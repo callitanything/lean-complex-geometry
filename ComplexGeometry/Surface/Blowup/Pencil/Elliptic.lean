@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
-public import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
-public import ComplexGeometry.Surface.Intersection.IsotropicPencil
+import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
+import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
+import ComplexGeometry.Surface.Intersection.IsotropicPencil
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Elliptic.Basic
+import ComplexGeometry.Surface.Blowup.Pencil.FiberLine
+import ComplexGeometry.Surface.Blowup.Pencil.Members
 
 /-!
 # Resolving a genus one pencil of square one

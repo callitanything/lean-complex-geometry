@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
-public import ComplexGeometry.Sheaf.Module.Rank.IndependentNear
+import ComplexGeometry.Sheaf.Module.Rank.IndependentNear
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # A single independent germ of a coherent module

@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberFirstValue
 public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
-public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientValue
+import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientValue
 
 /-!
 # The coefficient map commutes with evaluation before reduction

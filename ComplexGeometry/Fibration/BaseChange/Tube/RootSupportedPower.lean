@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedPowerIso
-public import ComplexGeometry.LineBundle.Root.Component.PowerTrivial
-public import ComplexGeometry.LineBundle.Canonical.Jacobian
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Divisor.Reduced.ReducedPowerIso
+import ComplexGeometry.LineBundle.Root.Component.PowerTrivial
+import ComplexGeometry.LineBundle.Canonical.Jacobian
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Root.Presentation.Projection
+public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Canonical powers with zeros confined to the central fiber

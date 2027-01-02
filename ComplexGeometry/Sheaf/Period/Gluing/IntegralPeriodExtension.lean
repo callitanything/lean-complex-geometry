@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriodRestriction
-public import ComplexGeometry.Sheaf.Module.Rank.FrameDense
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriodRestriction
+import ComplexGeometry.Sheaf.Module.Rank.FrameDense
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
 
 /-!
 # Extending a constant relation between integral periods across the missing fibers

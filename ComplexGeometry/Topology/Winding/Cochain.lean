@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.Winding.Basic
-public import ComplexGeometry.Topology.Homology.Singular.LocalCochain
+import ComplexGeometry.Topology.Homology.Singular.LocalCochain
+public import ANNS.ChapterII.SingularEdgeUnion
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
 
 /-!
 # The winding cochain and its local coboundary

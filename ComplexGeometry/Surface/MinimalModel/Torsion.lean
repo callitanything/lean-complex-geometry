@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.MinimalSurface
-public import ComplexGeometry.LineBundle.Chern.TorsionChern
+import ComplexGeometry.Surface.MinimalModel.MinimalSurface
+import ComplexGeometry.LineBundle.Chern.TorsionChern
+public import ComplexGeometry.LineBundle.Chern.RationalChern
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Minimality for finite canonical order

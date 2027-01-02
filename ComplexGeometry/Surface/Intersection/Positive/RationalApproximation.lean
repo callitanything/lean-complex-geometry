@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionCup
 public import Mathlib.Topology.Instances.Rat
+public import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Passing from a positive real square to a positive integral square

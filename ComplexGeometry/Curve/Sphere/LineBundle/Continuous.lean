@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.HalfPlane.ContinuousLog
+import ComplexGeometry.Analysis.HalfPlane.ContinuousLog
 public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
 public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Continuous nontriviality of the nonzero powers of the hyperplane line

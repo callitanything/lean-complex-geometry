@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.LineBundle.Section.Identity
-public import ComplexGeometry.LineBundle.Tensor.Iso
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Tensor.Iso
+public import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!
 # Opposite sections and maps on a compact connected base

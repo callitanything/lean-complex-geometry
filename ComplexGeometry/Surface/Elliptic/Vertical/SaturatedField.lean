@@ -1,11 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Tangent.Quotient
-public import ComplexGeometry.Surface.Elliptic.Vertical.SingularSupports
-public import ComplexGeometry.Surface.Elliptic.Vertical.VerticalExcessExtension
-public import ComplexGeometry.Surface.Elliptic.Vertical.VerticalPairingSign
+import ComplexGeometry.LineBundle.Section.Tangent.Quotient
+import ComplexGeometry.Surface.Elliptic.Vertical.SingularSupports
+import ComplexGeometry.Surface.Elliptic.Vertical.VerticalExcessExtension
 public import ComplexGeometry.Surface.Elliptic.Period.PeriodData
-public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
+public import ComplexGeometry.Surface.Elliptic.Vertical.VerticalPairing
+import ComplexGeometry.Fibration.Curve.CurveSurjection
 
 /-!
 # A vertical tangent map with finitely many zeros

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.TorsionExponent
+import ComplexGeometry.Algebra.AbelianGroup.TorsionExponent
 public import ComplexGeometry.Surface.Inoue.Basic
 public import ComplexGeometry.Surface.Inoue.TypeM.Homology
-public import ComplexGeometry.Surface.Inoue.TypeN.Homology
+import ComplexGeometry.Surface.Inoue.TypeN.Homology
+public import ComplexGeometry.Algebra.Lattice.Shear.ShearRelations
+public import Mathlib.GroupTheory.Torsion
 
 /-!
 # The integral period group in the three Inoue constructions

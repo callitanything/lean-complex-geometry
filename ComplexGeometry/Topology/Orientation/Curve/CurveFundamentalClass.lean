@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
 public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The fundamental class of a compact curve

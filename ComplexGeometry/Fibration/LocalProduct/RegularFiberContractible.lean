@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFiber.Basic
-public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+public import Mathlib.Topology.Homotopy.LocallyContractible
 
 /-!
 # Local contractibility of regular fibers without choosing a model

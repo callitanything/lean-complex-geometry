@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.Surface.Fibration.Ramification.Weight
 public import ComplexGeometry.Surface.Elliptic.Vertical.FiberExcess
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # The divisorial critical part of a single fiber

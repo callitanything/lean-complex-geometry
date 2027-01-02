@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Curve.Sphere.Residue.TopLogForm
-public import ComplexGeometry.Sheaf.Duality.CanonicalTraceCoordinates
-import ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass
+import ComplexGeometry.Curve.Residue.PlaneIntegral
+import ComplexGeometry.Curve.Residue.Trace.Residue
+import ComplexGeometry.Curve.Sphere.Residue.LogSection
 
 /-!
 # The logarithmic density in arbitrary coordinates

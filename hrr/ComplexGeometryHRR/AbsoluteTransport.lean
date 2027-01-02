@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.IntegerRelative
 public import ComplexGeometry.Topology.Cohomology.Linear.CohomologyLinearMap
+public import ComplexGeometry.Topology.Cohomology.Linear.AbelianGroups
 
 @[expose] public section
 

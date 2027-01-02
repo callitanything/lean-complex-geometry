@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Fibration.Residue.Pairing.TraceMultiplier
-public import ComplexGeometry.Curve.Trace.OpenTraceCoefficient
+import ComplexGeometry.Curve.Trace.OpenTraceCoefficient
+public import ComplexGeometry.Curve.Trace.OpenDifferentialTrace
+public import ComplexGeometry.Fibration.Tube.Section.TubeGerm
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueLinear
+import ComplexGeometry.Curve.Germ.CurveAtlasOrder
 
 /-!
 # Fiber values of the trace pairing with a line multiplier

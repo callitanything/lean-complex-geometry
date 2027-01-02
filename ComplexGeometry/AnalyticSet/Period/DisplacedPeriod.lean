@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.ZeroSet.LineAvoidance
+import ComplexGeometry.Analysis.ZeroSet.LineAvoidance
 public import ComplexGeometry.Topology.Period.Path.LocalPeriodTest
-public import ComplexGeometry.Topology.FiberBundle.Transport.HomologyFamilies
-public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
+import ComplexGeometry.Topology.FiberBundle.Transport.HomologyFamilies
+import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
+public import ComplexGeometry.AnalyticSet.Meridian.Local.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Testing a period after displacing a straight disk

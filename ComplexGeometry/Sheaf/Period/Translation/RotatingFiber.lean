@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Translation.TorsionSlice
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticInvariants
+import ComplexGeometry.Sheaf.Period.Translation.TorsionSlice
+import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticInvariants
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Manifold.Product.ComplexProductMap
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.Torus.Addition
+import ComplexGeometry.Torus.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Sheaf.Finite.Cover.SelfCoverPullback
 
 /-!
 # Restriction to a slice in the presence of a coupled rotation and torsion shift

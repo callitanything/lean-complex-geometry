@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.ComponentLocal
-public import ComplexGeometry.Surface.Divisor.Component.LocalSupport
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentLocal
+import ComplexGeometry.Surface.Divisor.Component.LocalSupport
 public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
 
 /-!
 # Transverse component intersections as ordinary double points

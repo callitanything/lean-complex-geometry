@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Frame.LocalFrame
-public import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.LineBundle.Tensor.Local
+public import ComplexGeometry.LineBundle.Section.Operations
 
 /-!
 # Holomorphic maps of line bundles

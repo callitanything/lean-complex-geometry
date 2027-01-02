@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.RiemannRoch.DivisorInterpolation
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Curve.RiemannRoch.DivisorInterpolation
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.LineBundle.Section.Identity
 public import ComplexGeometry.Curve.Germ.CurveGermParameter
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Simultaneous interpolation modulo powers of curve parameters

@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Equation.ReducedPair
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import SeveralComplexVariables.AnalyticGerm.Fiber
 
 /-!
 # Nonzero germs in a reduced presentation

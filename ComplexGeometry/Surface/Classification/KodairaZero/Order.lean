@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Negative.CurveCriterion
-public import ComplexGeometry.Surface.Classification.KodairaZero.BettiEquality
-public import ComplexGeometry.Surface.Classification.KodairaZero.CanonicalOrder
+import ComplexGeometry.Surface.Classification.KodairaZero.BettiEquality
+import ComplexGeometry.Surface.Classification.KodairaZero.CanonicalOrder
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.Intersection.Curvature.Periods
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Real periods and the order of the canonical line

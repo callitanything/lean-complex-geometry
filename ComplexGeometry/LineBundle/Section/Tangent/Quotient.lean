@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Tangent.Division
+import ComplexGeometry.LineBundle.Section.Tangent.Division
+public import ComplexGeometry.LineBundle.Section.Operations
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+import ComplexGeometry.LineBundle.Section.Tangent.Extension
 
 /-!
 # Dividing a map from a line bundle to the tangent bundle

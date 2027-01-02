@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
 public import ComplexGeometry.Algebra.Polynomial.MarkedProduct
 import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSupport
 import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
 
 /-!
 # Reduced local equations for two zero divisors

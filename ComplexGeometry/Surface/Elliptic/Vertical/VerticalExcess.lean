@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Vertical.FiberExcess
-public import ComplexGeometry.Surface.Intersection.Pairing.WeightedTensor
+import ComplexGeometry.Surface.Intersection.Pairing.WeightedTensor
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # Summing excess divisors over a finite set of values

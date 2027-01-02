@@ -1,9 +1,15 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Basic
-public import ComplexGeometry.Surface.EllipticBundle.Group
-public import ComplexGeometry.Surface.Hopf.Deck
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+import ComplexGeometry.Surface.EllipticBundle.Group
+import ComplexGeometry.Surface.Hopf.Deck
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
+import ComplexGeometry.Algebra.GroupExtension.Central.VirtualNilpotence
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
 
 /-!
 # Fundamental groups of primary and secondary Kodaira surfaces

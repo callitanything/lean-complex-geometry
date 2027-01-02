@@ -1,8 +1,9 @@
 module
-public import ComplexGeometry.Curve.Sphere.LocalMultiplicity
-public import ComplexGeometry.Curve.Sphere.Branched.DihedralFinite
+import ComplexGeometry.Curve.Sphere.LocalMultiplicity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+public import ComplexGeometry.Curve.Sphere.Branched.DihedralMap
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 
 /-! # Local multiplicities at zero and infinity for dihedral maps -/
 

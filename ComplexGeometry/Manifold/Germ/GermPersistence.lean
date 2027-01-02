@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Manifold.Germ.GermCoordinates
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # Persistence of nonzero and relatively prime germs

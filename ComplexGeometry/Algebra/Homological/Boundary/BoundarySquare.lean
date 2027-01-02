@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Boundary.FirstBoundaryUnique
+public import ComplexGeometry.Algebra.Homological.Boundary.FirstBoundaryIso
+import ComplexGeometry.Algebra.Homological.Boundary.BoundaryNaturality
 
 /-!
 # Boundary compatibility for a map to a second presentation

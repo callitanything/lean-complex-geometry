@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.Curve.Chern.PointLogClass
 public import ComplexGeometry.Topology.Cohomology.Cech.CechCochainDescent
 public import ComplexGeometry.Topology.Winding.Cochain
+public import ComplexGeometry.Curve.Chern.PointLogCover
+public import ComplexGeometry.LineBundle.Chern.Basic
 
 /-!
 # A singular representative for the exponential class of a point

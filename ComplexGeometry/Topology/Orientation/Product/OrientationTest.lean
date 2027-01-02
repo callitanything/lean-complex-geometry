@@ -1,5 +1,7 @@
 module
 
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import ComplexGeometry.Surface.Orientation.Coordinates
 
 /-!

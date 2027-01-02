@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Real.ScalarCup
-public import ComplexGeometry.Topology.Cohomology.Real.IntegralSpan
+import ComplexGeometry.Topology.Cohomology.Real.ScalarCup
+import ComplexGeometry.Topology.Cohomology.Real.IntegralSpan
+public import ComplexGeometry.Topology.Cohomology.Real.Coefficients
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralProduct
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # The intersection pairing with real cochain values

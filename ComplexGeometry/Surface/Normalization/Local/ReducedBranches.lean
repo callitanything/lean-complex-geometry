@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
-public import ComplexGeometry.Surface.Normalization.Branch.BranchWeight
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+import ComplexGeometry.Surface.Normalization.Branch.BranchWeight
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Normalization.Branch.BranchSum
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The orders of the branches of a reduced curve

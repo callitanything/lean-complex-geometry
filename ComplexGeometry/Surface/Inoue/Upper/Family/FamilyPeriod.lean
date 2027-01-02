@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Translation
-public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
+import ComplexGeometry.Surface.Inoue.Upper.Translation
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
 public import ComplexGeometry.Topology.Period.Character.PeriodEvaluation
-public import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Surface.Inoue.Upper.Height
+import ComplexGeometry.Surface.Inoue.Upper.Transition
+import ComplexGeometry.Surface.Kodaira.Shear.ShearLevel
 
 /-!
 # The log-height character of a covering presentation

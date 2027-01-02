@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.LengthTwoDirection
-public import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
+import ComplexGeometry.Surface.Intersection.Equation.LengthTwoDirection
+import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Surface.Intersection.Equation.IdealDifferential
 
 /-!
 # Two equations of colength at most two on a complex surface

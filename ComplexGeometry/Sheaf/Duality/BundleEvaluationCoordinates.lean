@@ -1,9 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Duality.BundleEvaluation
-public import ComplexGeometry.Sheaf.Duality.PairingCoordinates
+import ComplexGeometry.Sheaf.Duality.PairingCoordinates
 import ComplexGeometry.Sheaf.Duality.IntegralDegree
-public import ComplexGeometry.Manifold.Hermitian.Decomposition
 
 /-!
 # Coordinate formulas for bundle-valued evaluation

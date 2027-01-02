@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.DenseRestriction
-public import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
+import ComplexGeometry.LineBundle.Section.DenseRestriction
+import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # Dense restriction in a framed module

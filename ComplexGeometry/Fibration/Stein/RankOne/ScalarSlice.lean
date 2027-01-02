@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.FiberComponentAtlas
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Fibration.Stein.ComponentCoordinate
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Local scalar descriptions of a fiber component quotient

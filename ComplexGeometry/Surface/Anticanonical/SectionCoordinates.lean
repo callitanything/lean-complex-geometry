@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.RatioJacobian
-public import ComplexGeometry.LineBundle.Section.Jacobian.RatioChart
+import ComplexGeometry.Surface.Anticanonical.RatioJacobian
+import ComplexGeometry.LineBundle.Section.Jacobian.RatioChart
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
 
 /-!
 # Local parameters for the global ramification section

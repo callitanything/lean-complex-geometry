@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
+import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
 public import Mathlib.Algebra.Squarefree.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
 
 /-!
 # Reducedness near the center of a prime germ

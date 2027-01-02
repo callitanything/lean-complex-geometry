@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Charts
+import ComplexGeometry.Curve.Sphere.Charts
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Data.Set.Card
+public import ComplexGeometry.Curve.Sphere.Inversion
 
 /-!
 # An affine chart adapted to a puncture of the Riemann sphere

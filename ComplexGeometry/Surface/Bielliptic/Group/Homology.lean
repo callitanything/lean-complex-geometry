@@ -1,10 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Classification.Index
-public import ComplexGeometry.Surface.Bielliptic.Group.Commutator
-public import ComplexGeometry.Algebra.GroupExtension.Central.SplitAbelianization
-public import ComplexGeometry.Algebra.AbelianGroup.TorsionSummand
-public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import ComplexGeometry.Surface.Bielliptic.Group.Commutator
+import ComplexGeometry.Algebra.GroupExtension.Central.SplitAbelianization
+import ComplexGeometry.Algebra.AbelianGroup.TorsionSummand
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+import ComplexGeometry.Surface.Bielliptic.Classification.ProductQuotient
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 
 /-!
 # Integral first homology and uniqueness of the two orders

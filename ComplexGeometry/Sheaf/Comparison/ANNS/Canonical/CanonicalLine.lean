@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.TopForm
+import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.TopForm
+public import ANNS.ChapterIII.HolomorphicOmega
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.SectionModule
+import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.Determinant
 
 /-!
 # Identifying the top exterior power with the canonical line

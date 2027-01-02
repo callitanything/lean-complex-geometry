@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.OnePunctureFiber
+import ComplexGeometry.Fibration.Plane.OnePunctureFiber
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # The inclusion of any regular fiber over a plane with at most one critical value

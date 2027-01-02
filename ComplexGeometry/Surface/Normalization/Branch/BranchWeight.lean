@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Normalization.Branch.BranchSum
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
+import ComplexGeometry.Surface.Resolution.SingularSupport
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The branch multiplicity away from and above exceptional centers

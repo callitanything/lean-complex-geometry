@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+public import Mathlib.Topology.Covering.Basic
+import ComplexGeometry.Manifold.Covering.FiniteCover
 
 /-!
 # Local inverse branches for a holomorphic covering of given degree

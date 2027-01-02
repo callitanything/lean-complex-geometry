@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.ProductAction
-public import ComplexGeometry.Sheaf.Finite.Cover.CoverPullback
-public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.Sheaf.Finite.Cover.CoverPullback
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+import ComplexGeometry.Torus.Basic
 
 /-!
 # Detection of degree-one classes on the product cover of a bi-elliptic surface

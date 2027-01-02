@@ -1,7 +1,8 @@
 module
 
+public import ComplexGeometry.Curve.Trace.DifferentialTrace
+public import ComplexGeometry.Fibration.Residue.Trace.ResidueAdjunction
 public import ComplexGeometry.Curve.Trace.DifferentialTraceGerm
-public import ComplexGeometry.Fibration.Residue.Sum.RegularResidueSum
 
 /-!
 # The bilinear pairing with numerators on a horizontal divisor

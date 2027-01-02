@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.FiberComponentAtlas
-public import ComplexGeometry.Topology.Map.Components.FiberComponentCount
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.Stein.FiberComponentAtlas
+import ComplexGeometry.Topology.Map.Components.FiberComponentCount
+import ComplexGeometry.Fibration.Curve.CurveSurjection
 import ComplexGeometry.Topology.Excision.ProperCollapse
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.Stein.ComponentCoordinate
+import ComplexGeometry.Topology.Map.Components.ProperFiberComponent
 
 /-!
 # Stein factorization for proper holomorphic maps onto a curve

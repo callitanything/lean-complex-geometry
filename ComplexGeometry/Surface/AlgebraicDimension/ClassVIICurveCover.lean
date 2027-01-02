@@ -1,10 +1,17 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCover
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwoCurveCover
-public import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVIIPunctured
-public import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
-public import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
-public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwoCurveCover
+import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVIIPunctured
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-! # Punctured covers for class VII surfaces containing a curve -/
 

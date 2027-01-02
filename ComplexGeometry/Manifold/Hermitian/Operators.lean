@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.TotalForm
+import ComplexGeometry.Manifold.Hermitian.Del
+import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Commutator
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
 
 /-!
 # The operators of Hermitian geometry in coordinate displays

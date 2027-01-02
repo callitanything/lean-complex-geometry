@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Evaluation
-public import ComplexGeometry.LineBundle.Tensor.Map
-public import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
+import ComplexGeometry.LineBundle.Tensor.Evaluation
+import ComplexGeometry.LineBundle.Tensor.Map
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
 
 /-!
 # Comparison of two residual divisors after adding the same divisor

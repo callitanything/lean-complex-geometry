@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Canonical
-public import ComplexGeometry.Manifold.Modification.Comparison
+import ComplexGeometry.Surface.Contraction.Canonical
+import ComplexGeometry.Manifold.Modification.Comparison
+public import ComplexGeometry.Surface.Contraction.Atlas
+import ComplexGeometry.Manifold.Modification.Descent
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The holomorphic mapping property of a contraction

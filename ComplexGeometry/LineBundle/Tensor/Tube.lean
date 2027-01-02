@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Tensor.Map
-public import ComplexGeometry.Fibration.Tube.Section.TubeMap
-public import ComplexGeometry.LineBundle.Sheaf.Basic
+import ComplexGeometry.Fibration.Tube.Section.TubeMap
+import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # A direct image comparison remains bijective after twisting

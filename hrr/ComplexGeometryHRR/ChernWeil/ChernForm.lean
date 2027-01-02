@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometryHRR.ChernWeil.LocalTrace
 public import ComplexGeometryHRR.ChernWeil.ChernNewton
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import AtiyahSinger.Topology.EvenCohomologyRing
 
 /-!
 # Chern forms from power sums

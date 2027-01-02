@@ -1,9 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Betti.SphereFiberFrame
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariantRestriction
-public import ComplexGeometry.Fibration.Period.Frame.RegularPeriodFrame
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameInvariants
+import ComplexGeometry.Surface.Elliptic.Betti.SphereFiberFrame
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariantRestriction
+import ComplexGeometry.Fibration.Period.Frame.RegularPeriodFrame
+import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameInvariants
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Surface.Elliptic.Betti.RegularBetti
 
 /-!
 # The invariant cohomology on a regular open of the sphere

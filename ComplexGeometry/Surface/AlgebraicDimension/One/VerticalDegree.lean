@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.VerticalExceptionalCurve
-public import ComplexGeometry.LineBundle.Pullback.PullbackConstant
+import ComplexGeometry.Surface.AlgebraicDimension.One.VerticalExceptionalCurve
+import ComplexGeometry.LineBundle.Pullback.PullbackConstant
 public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A base line has degree zero on an exceptional curve

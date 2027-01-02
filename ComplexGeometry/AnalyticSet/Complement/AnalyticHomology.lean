@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
-public import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
-public import ComplexGeometry.Topology.Connectedness.TracePaths
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
+import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
+import ComplexGeometry.Topology.Connectedness.TracePaths
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
+public import ComplexGeometry.AnalyticSet.Period.DiscPeriodTest
 
 /-!
 # The first homology of the complement of a proper analytic subset

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Duality.Evaluation
+import ComplexGeometry.Sheaf.Duality.Evaluation
 public import ComplexGeometry.Sheaf.Duality.Trace
-public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Cup
+import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Cup
+public import ComplexGeometry.Sheaf.Cohomology.Cup.Basic
+public import ComplexGeometry.Sheaf.Module.Hom.Evaluation
 
 /-!
 # The duality pairing as a cup product

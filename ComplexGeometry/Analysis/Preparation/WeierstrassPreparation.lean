@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Preparation.DiscPreparation
+import ComplexGeometry.Analysis.Preparation.DiscPreparation
+public import ComplexGeometry.Analysis.Disc.Trace.DiscNewton
+public import ComplexGeometry.Analysis.Preparation.AnalyticCoefficients
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # Weierstrass preparation for germs in finite-dimensional complex spaces

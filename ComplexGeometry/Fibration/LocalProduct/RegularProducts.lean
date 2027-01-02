@@ -1,7 +1,14 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
-public import ComplexGeometry.Fibration.LocalProduct.RegularHomeomorph
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.LocalProduct.Ehresmann
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Product charts on open sets of regular values

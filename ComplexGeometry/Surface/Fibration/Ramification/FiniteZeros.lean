@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.TangentMap
-public import ComplexGeometry.Surface.Elliptic.Vertical.SingularSupports
+import ComplexGeometry.Surface.Fibration.Ramification.TangentMap
+import ComplexGeometry.Surface.Elliptic.Vertical.SingularSupports
+public import ComplexGeometry.Surface.Fibration.Ramification.RelativeTangent
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Isolated zeros after cancellation and the submersion criterion

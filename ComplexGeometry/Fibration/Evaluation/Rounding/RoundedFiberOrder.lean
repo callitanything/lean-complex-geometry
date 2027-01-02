@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDivisor
-public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
 
 /-!
 # Rounding a divisor specified by fiber ratios

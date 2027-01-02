@@ -1,10 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.LineBundle.Pullback.Basic
-public import ComplexGeometry.LineBundle.Section.Restriction
+import ComplexGeometry.LineBundle.Section.Compact
 public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!
 # Restriction of a line bundle section from a tube to a regular fiber

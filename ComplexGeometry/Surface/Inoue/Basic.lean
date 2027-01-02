@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.Surface.Inoue.Group.Matrix
 public import ComplexGeometry.Surface.Inoue.TypeN.Quotient
-public import ComplexGeometry.Surface.Inoue.Upper.Ascent
+import ComplexGeometry.Surface.Inoue.Upper.Ascent
+import ComplexGeometry.Surface.Inoue.TypeM.Betti
+import ComplexGeometry.Surface.Inoue.Upper.Betti
 
 /-!
 # The three families of Inoue surfaces

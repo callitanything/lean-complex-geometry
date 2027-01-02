@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
-public import ComplexGeometry.Analysis.Dolbeault.SmoothCoordinates
-public import ComplexGeometry.Manifold.Smooth.FiniteOperator
+import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
+import ComplexGeometry.Analysis.Dolbeault.SmoothCoordinates
+import ComplexGeometry.Manifold.Smooth.FiniteOperator
+public import ComplexGeometry.Analysis.Dolbeault.PointCoordinates
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
 
 /-!
 # Fixed-dimensional displays and smooth coordinate maps

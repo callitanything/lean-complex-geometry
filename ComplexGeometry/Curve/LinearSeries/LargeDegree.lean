@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.Curve.RiemannRoch.SectionBounds
-public import ComplexGeometry.Curve.Point.Divisor
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
 import ComplexGeometry.Curve.Germ.VanishingOrderMap
+public import ComplexGeometry.Curve.Point.Evaluation
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Linear series of large degree on a compact connected curve

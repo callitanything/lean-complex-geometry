@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.DivisorNumbers
-public import ComplexGeometry.Surface.Classification.KodairaZero.TorsionRestriction
+import ComplexGeometry.Surface.Classification.KodairaZero.DivisorNumbers
+import ComplexGeometry.Surface.Classification.KodairaZero.TorsionRestriction
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Classification.KodairaZero.TopNumbers
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # Exclusion of every nonempty pluricanonical divisor

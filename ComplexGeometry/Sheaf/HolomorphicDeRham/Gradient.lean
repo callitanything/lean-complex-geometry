@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Cotangent
-public import ComplexGeometry.Surface.OneForm.DeRham.Gradient
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.OfModule
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Manifold.Germ.ScalarGerm
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
 
 /-!
 # The holomorphic differential on functions as a map of additive sheaves

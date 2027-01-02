@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometry.Curve.Divisor.Dual.DivisorDualSections
 public import ComplexGeometry.LineBundle.Tensor.Evaluation
+public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
+public import ComplexGeometry.Curve.Divisor.Section.DivisorSections
+public import ComplexGeometry.Curve.Divisor.WeilComparison
+public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Sheaf
 
 /-!
 # The dual sections for a line represented by a divisor

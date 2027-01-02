@@ -2,6 +2,12 @@ module
 
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedFiberOrder
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.VerticalDivisor.VerticalTwistSections
+public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+public import ComplexGeometry.LineBundle.Tensor.Evaluation
+public import ComplexGeometry.LineBundle.Tensor.Power
 public import ComplexGeometry.Fibration.Evaluation.EvaluationPlurigenus
 
 /-!

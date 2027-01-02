@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometryHRR.DolElliptic
+import ComplexGeometry.Analysis.Dolbeault.ParitySymbol
+public import ComplexGeometry.Analysis.Dolbeault.FirstJet
+public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
 
 @[expose] public section
 

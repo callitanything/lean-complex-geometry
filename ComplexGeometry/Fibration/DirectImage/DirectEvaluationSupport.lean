@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericDirectLine
 
 /-!
 # Splitting a line bundle trivial over the general fiber

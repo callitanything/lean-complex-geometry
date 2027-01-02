@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Topology.Betti.Basic
 import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomologyEquiv
 import Mathlib.Topology.Homotopy.Equiv
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # First Betti numbers across universes

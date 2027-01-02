@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.ProductLattice
-public import ComplexGeometry.Surface.Bielliptic.Group.Type
-public import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
+import ComplexGeometry.Algebra.Lattice.Complex.ProductLattice
+import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
 # Generators on a product of elliptic curves

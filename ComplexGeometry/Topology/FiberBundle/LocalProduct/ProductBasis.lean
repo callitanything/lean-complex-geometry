@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.CompactProduct
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
-public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.CompactProduct
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Normed.Module.Convex
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import Mathlib.Geometry.Manifold.ChartedSpace
 
 /-!
 # Contractible product neighborhoods for a map over an open subset

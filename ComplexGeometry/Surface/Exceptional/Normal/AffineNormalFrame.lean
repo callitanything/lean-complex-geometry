@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Normal.RegularNormalFrame
+public import ComplexGeometry.Surface.Exceptional.Coordinates.SphereGauge
+import ComplexGeometry.Divisor.NormalBundle.NormalChart
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # An affine tangent vector and its normal quotient

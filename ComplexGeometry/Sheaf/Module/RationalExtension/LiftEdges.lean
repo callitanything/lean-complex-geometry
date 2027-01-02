@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.RationalExtension.LiftCochain
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
 
 /-!
 # Transport of both lifted edges to a common frame

@@ -1,9 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalVanishingBound
-public import ComplexGeometry.Fibration.Tube.Filling.FiberDensityOnTube
-public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalComponents
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Surface.Residue.Horizontal.HorizontalVanishingBound
+import ComplexGeometry.Fibration.Tube.Filling.FiberDensityOnTube
+import ComplexGeometry.Surface.Residue.Horizontal.HorizontalComponents
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalCurve
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTubeDisc
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # A horizontal curve through a marked point with vanishing on the Cartier fiber

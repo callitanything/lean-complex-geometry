@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Remmert
-public import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
-public import ComplexGeometry.AnalyticSet.AnalyticRank
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.AnalyticSet.Remmert
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
 import Mathlib.LinearAlgebra.Dimension.Constructions
+public import ComplexGeometry.AnalyticSet.Basic
+import ComplexGeometry.Manifold.Chart.ChartDifferential
+import Mathlib.LinearAlgebra.Dimension.Localization
 
 /-!
 # A proper holomorphic map of full rank somewhere

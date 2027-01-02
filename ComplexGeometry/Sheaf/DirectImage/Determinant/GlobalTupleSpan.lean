@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleCoordinates
-public import ComplexGeometry.Sheaf.Module.Rank.GlobalFrameDimension
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleCoordinates
+public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+import Mathlib.Geometry.Manifold.Complex
 
 /-!
 # A global frame spans all classes on a compact connected base

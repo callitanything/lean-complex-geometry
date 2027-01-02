@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.Presentation
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # Sections of an associated line bundle and their module structure

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
-public import ComplexGeometry.LineBundle.Section.Differential.CenteredRatio
+import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
+import ComplexGeometry.LineBundle.Section.Differential.CenteredRatio
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
 
 /-!
 # A point shared by two members cuts out their linear span

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
 public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # A triangular expression for two Jacobian determinants

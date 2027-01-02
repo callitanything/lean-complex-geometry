@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.Root.RootAlbanese
-public import ComplexGeometry.Fibration.Bielliptic.Root.RootRegular
-public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeValue
+import ComplexGeometry.Fibration.Bielliptic.Root.RootAlbanese
+import ComplexGeometry.Fibration.Bielliptic.Root.RootRegular
+import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeValue
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Torus.Albanese.Factorization
 
 /-!
 # Albanese factorization over every attained nonzero root value

@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Group.AxisLattice
-public import ComplexGeometry.Algebra.Lattice.Rotation.RotationSum
+import ComplexGeometry.Surface.Bielliptic.Group.AxisLattice
+import ComplexGeometry.Algebra.Lattice.Rotation.RotationSum
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # The extra translations in a rotation-invariant lattice

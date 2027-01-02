@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
 public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # The normal projection along a regular fiber over a curve

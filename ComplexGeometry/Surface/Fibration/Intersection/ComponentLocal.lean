@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
-public import ComplexGeometry.Surface.Intersection.Length.Euler
-public import ComplexGeometry.Surface.Intersection.Local.TransverseLength
+import ComplexGeometry.Surface.Intersection.Length.Euler
+import ComplexGeometry.Surface.Intersection.Local.TransverseLength
 
 /-!
 # Local intersections of components of a compact divisor

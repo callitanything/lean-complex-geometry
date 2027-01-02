@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
 public import Mathlib.LinearAlgebra.Quotient.Basic
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ClosedOneForm
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPoincare
 
 /-!
 # The first real de Rham cohomology group

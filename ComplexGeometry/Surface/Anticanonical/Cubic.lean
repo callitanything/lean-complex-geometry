@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.TransverseSection
-public import ComplexGeometry.Divisor.DefiningSection.Transport
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Anticanonical.TransverseSection
+import ComplexGeometry.Divisor.DefiningSection.Transport
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
 
 /-!
 # An anticanonical ramification curve in the third power

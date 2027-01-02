@@ -1,10 +1,17 @@
 module
 
-public import ComplexGeometry.Divisor.Hypersurface.Cohomology
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.LineBundle.Section.Differential.Normal
-public import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
-public import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.LineBundle.Section.Differential.Normal
+import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Global adjoint sections on a smooth connected compact divisor

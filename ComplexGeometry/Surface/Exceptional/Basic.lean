@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.NormalBundle.NormalLineIso
-public import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+import ComplexGeometry.Divisor.NormalBundle.NormalLineIso
+import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Divisor.NormalBundle.NormalLine
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
 # Embedded rational curves and minimal complex surfaces

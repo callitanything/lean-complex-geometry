@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.LineBundle.Pullback.TwistedField
-public import ComplexGeometry.LineBundle.Root.RootCover
-public import ComplexGeometry.Manifold.Covering.EulerVanishing
-public import ComplexGeometry.Manifold.VectorField.EulerVanishing
+import ComplexGeometry.LineBundle.Pullback.TwistedField
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Manifold.Covering.EulerVanishing
+import ComplexGeometry.Manifold.VectorField.EulerVanishing
+public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.LineBundle.Root.Local
 
 /-!
 # Euler vanishing for a surface with a nowhere vanishing torsion-twisted field

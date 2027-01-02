@@ -1,12 +1,13 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
-public import ComplexGeometry.Sheaf.Cohomology.InjectiveAcyclic
+import ComplexGeometry.Sheaf.Cohomology.InjectiveAcyclic
 public import ComplexGeometry.Sheaf.Module.Tensor.Maps
 public import ANNS.ChapterII.SheafModuleColimits
 public import ANNS.ChapterII.UnderlyingComparison
 public import Mathlib.Algebra.FiveLemma
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
 
 /-!
 # Cohomology as extensions of modules

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.MeanValue.DiscDerivative
+import ComplexGeometry.Analysis.MeanValue.DiscDerivative
 public import Mathlib.Algebra.Module.ZLattice.Basic
+public import ComplexGeometry.Analysis.MeanValue.DiscKernel
 
 /-!
 # Local continuous potentials with holomorphic differences on a torus

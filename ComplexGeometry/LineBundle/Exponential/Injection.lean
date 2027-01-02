@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Betti.FirstBettiZero
-public import ComplexGeometry.LineBundle.Exponential.Kernel
+import ComplexGeometry.Topology.Betti.FirstBettiZero
+import ComplexGeometry.LineBundle.Exponential.Kernel
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Injectivity of the exponential for vanishing first Betti number

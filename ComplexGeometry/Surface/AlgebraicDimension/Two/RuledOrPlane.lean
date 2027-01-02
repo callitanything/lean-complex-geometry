@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.KodairaDimension
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.NegativeRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.Two.NegativeRecognition
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.Intersection.Curvature.Periods
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Recognition of negative Kodaira dimension in algebraic dimension two

@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Topology.Period.Extension.LocalVanishing
-public import ComplexGeometry.Topology.Connectedness.TraceConnected
 
 /-!
 # Local tests at the missing points

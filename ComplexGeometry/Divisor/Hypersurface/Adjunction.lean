@@ -4,6 +4,7 @@ public import ComplexGeometry.LineBundle.Section.Differential.Normal
 public import ComplexGeometry.Divisor.NormalBundle.NormalComparison
 public import ComplexGeometry.Divisor.Hypersurface.Cartier
 import ComplexGeometry.Algebra.AlternatingForm.NormalChange
+import ComplexGeometry.LineBundle.Section.Ratio
 
 /-!
 # Adjunction for the divisor line of a smooth hypersurface

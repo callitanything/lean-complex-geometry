@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Growth.InitialProducts
-public import ComplexGeometry.LineBundle.Growth.MeromorphicBound
+import ComplexGeometry.LineBundle.Growth.InitialProducts
+public import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.LineBundle.Growth.Powers
+import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Growth in any line bundle is bounded by the algebraic dimension

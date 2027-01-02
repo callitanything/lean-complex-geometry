@@ -1,5 +1,6 @@
 module
 public import ComplexGeometry.LineBundle.Section.Power.AmbientFrameRoot
+public import ComplexGeometry.LineBundle.Morphism.Iso
 
 /-!
 # Refining a power model to compatible local frames

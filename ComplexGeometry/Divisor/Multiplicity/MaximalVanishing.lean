@@ -1,9 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Residual.ResidualTensor
-public import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
-public import ComplexGeometry.AnalyticSet.Arc.ComponentArc
-public import ComplexGeometry.Surface.Normalization.Intersection
+public import ComplexGeometry.Divisor.Residual.DivisorVanishing
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Maximal subdivisors of vanishing, with the full multiplicities

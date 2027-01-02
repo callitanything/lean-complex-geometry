@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Euler.LocalProduct
-public import ComplexGeometry.Surface.Orientation.Coordinates
-public import ComplexGeometry.Manifold.Immersion.EquationRetraction
+import ComplexGeometry.Surface.Intersection.Euler.LocalProduct
+import ComplexGeometry.Surface.Orientation.Coordinates
+import ComplexGeometry.Manifold.Immersion.EquationRetraction
+public import ComplexGeometry.LineBundle.Euler.DefiningEuler
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import ComplexGeometry.Topology.Cohomology.Linear.RetractClass
+public import ComplexGeometry.Topology.Cohomology.Support.SupportedCup
+public import ComplexGeometry.Topology.Cohomology.Support.SupportedPoint
+public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 
 /-!
 # The local intersection of a smooth curve with the fiber of a retraction

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Divisor.Factorization.DisjointPresentation
+import ComplexGeometry.Divisor.Factorization.DisjointPresentation
 public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberValues
 
 /-!

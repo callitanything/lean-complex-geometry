@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Function.LocalSquareMaximum
+import ComplexGeometry.Manifold.Function.LocalSquareMaximum
 public import ComplexGeometry.Manifold.Function.Basic
+public import Mathlib.Topology.LocallyConstant.Basic
 
 /-!
 # Locally constant primitives from compatible corrected squares

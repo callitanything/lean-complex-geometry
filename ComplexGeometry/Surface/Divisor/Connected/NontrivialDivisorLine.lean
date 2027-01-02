@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
-public import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedDivisorSections
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
 
 /-!
 # A nontrivial line of multidegree zero forces positive arithmetic genus

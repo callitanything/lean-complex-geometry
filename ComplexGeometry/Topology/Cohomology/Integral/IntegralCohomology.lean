@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Evaluation.CochainNaturality
+import ComplexGeometry.Topology.Cohomology.Evaluation.CochainNaturality
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomology
+public import ComplexGeometry.Topology.Cohomology.Evaluation.CochainEvaluation
 
 /-!
 # Integral comparison in the coefficients of the Thom class

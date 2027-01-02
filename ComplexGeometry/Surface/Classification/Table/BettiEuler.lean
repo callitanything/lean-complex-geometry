@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
 public import ComplexGeometry.Surface.Classification.AnalyticClasses
-public import ComplexGeometry.Surface.Classification.Basic
 public import ComplexGeometry.Topology.Betti.Euler
+import ComplexGeometry.Topology.Betti.BettiDuality
+import TauCeti.Geometry.Manifold.Complex.Orientation
+import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-! # Euler and second Betti numbers for torsion rows -/
 

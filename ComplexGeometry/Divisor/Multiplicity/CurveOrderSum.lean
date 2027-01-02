@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.CurveMultiplicity
 public import ComplexGeometry.Curve.Degree.Basic
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
 
 /-!
 # Upper bounds for the sum of multiplicities at a finite set of points

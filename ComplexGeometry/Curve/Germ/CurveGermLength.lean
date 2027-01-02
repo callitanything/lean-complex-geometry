@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Germ.CurveGermParameter
-public import ComplexGeometry.Surface.Intersection.Equation.LengthOne
-public import ComplexGeometry.Algebra.LocalRing.PairLength
+import ComplexGeometry.Surface.Intersection.Equation.LengthOne
+import ComplexGeometry.Algebra.LocalRing.PairLength
 
 /-!
 # Length and vanishing order on a smooth complex curve

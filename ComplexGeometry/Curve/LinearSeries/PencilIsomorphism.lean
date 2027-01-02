@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.LineBundle.DegreeOneMap
-public import ComplexGeometry.LineBundle.Meromorphic.PencilLine
+import ComplexGeometry.Curve.Sphere.LineBundle.DegreeOneMap
+import ComplexGeometry.LineBundle.Meromorphic.PencilLine
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
 
 /-!
 # A pencil of degree one on a compact curve

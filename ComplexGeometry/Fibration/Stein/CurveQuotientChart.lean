@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Open.OpenScalarDescent
-public import ComplexGeometry.Topology.Covering.Quotient.QuotientCoordinate
+import ComplexGeometry.Manifold.Open.OpenScalarDescent
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Holomorphic changes of quotient coordinates, including over critical values

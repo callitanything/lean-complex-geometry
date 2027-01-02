@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.LineBundle.Curvature.Harmonic
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Analysis.Complex.AbsMax
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import ComplexGeometry.LineBundle.Curvature.Harmonic
 
 /-!
 # A maximum principle for exponentials of harmonic functions

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
 public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBox
 
 /-!
 # The central transverse germ in a horizontal box

@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Manifold.OneForm.Cohomology.RealDeRhamClass
-public import ComplexGeometry.Topology.Cohomology.CechDeRham.Periods
-public import ComplexGeometry.Topology.Cohomology.CechDeRham.TotalPrimitive
+import ComplexGeometry.Topology.Cohomology.CechDeRham.Periods
+import ComplexGeometry.Topology.Cohomology.CechDeRham.TotalPrimitive
 public import TauCeti.Geometry.Manifold.Metrizable
+public import ANNS.ChapterII.SingularEdgeCover
+public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+public import ComplexGeometry.Topology.Cohomology.CechDeRham.SmoothCocycle
 
 /-!
 # Closed two-forms and Čech cocycles

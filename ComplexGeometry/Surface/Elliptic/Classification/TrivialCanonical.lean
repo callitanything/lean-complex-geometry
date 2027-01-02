@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroK3
-public import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusCases
-public import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroK3
+import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusCases
+import ComplexGeometry.Surface.MinimalModel.Torsion
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.EllipticBundle.Order
 
 /-!
 # Elliptic fibrations with trivial canonical bundle

@@ -3,6 +3,10 @@ module
 public import ComplexGeometry.Curve.Canonical.DualCurveFrame
 public import ComplexGeometry.Curve.Map.Genus
 public import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Holomorphic covectors as canonical sections on a curve

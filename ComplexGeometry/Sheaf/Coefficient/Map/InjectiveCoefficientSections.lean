@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedCoefficientValue
+import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedCoefficientValue
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
 
 /-!
 # Detecting classes with real coefficients on compact connected hypersurfaces

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Section.OnSubset.Basic
 public import Mathlib.Geometry.Manifold.Complex
+import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
 /-!
 # Ratios to a frame along a compact image

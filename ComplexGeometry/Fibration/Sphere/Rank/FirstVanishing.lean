@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.LineBundle.Cohomology.Basic
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Curve.Sphere.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # The first cohomology of the structure sheaf of the Riemann sphere

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Period.DiscIntegralEdge
-public import ComplexGeometry.Fibration.PuncturedDisc.DensePunctured
-public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriodExtension
+import ComplexGeometry.Fibration.Tube.Period.DiscIntegralEdge
+import ComplexGeometry.Fibration.PuncturedDisc.DensePunctured
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriodExtension
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
 
 /-!
 # Two integral classes on the tube satisfying the prescribed relation in the direct image

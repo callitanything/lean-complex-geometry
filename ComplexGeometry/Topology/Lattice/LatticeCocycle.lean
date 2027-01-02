@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Lattice.LatticeCoordinates
+import ComplexGeometry.Topology.Lattice.LatticeCoordinates
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.UrysohnsLemma
 import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Continuous primitives of lattice cocycles on the complex line

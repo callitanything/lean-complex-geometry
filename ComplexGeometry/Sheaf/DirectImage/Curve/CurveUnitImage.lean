@@ -1,9 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveDirectImage
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
-public import ComplexGeometry.AnalyticSet.Regular.RegularDensity
-public import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveDirectImage
+import ComplexGeometry.Fibration.Curve.CurveSurjection
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Lift.LocalSheetsModels
+import ComplexGeometry.Manifold.Covering.Lift.LocalSheetsModels
 public import ComplexGeometry.Algebra.LinearMap.FiberAverage
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Covering.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Averaging a holomorphic function over the sheets of a finite cover

@@ -1,6 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Equation.FiniteSum
+public import ComplexGeometry.Surface.LinePair.Equation.Projection
+public import ComplexGeometry.Surface.LinePair.Equation.Product
+public import ComplexGeometry.Surface.LinePair.Equation.Wedge
+public import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Topology.Sheaves.Init
 
 /-!
 # A connection in a smooth frame

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTraceSum
+import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTraceSum
 public import ComplexGeometry.Fibration.Residue.FiberResidueValue
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
+public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # Normalizing the horizontal trace in the original base frames

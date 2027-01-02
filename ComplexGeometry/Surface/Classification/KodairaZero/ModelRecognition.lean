@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.FourTypes
-public import ComplexGeometry.Surface.Classification.KodairaZero.SourceTests
-public import ComplexGeometry.Surface.Classification.KodairaZero.Plurigenera
+import ComplexGeometry.Surface.Classification.KodairaZero.SourceTests
+import ComplexGeometry.Surface.Classification.KodairaZero.Plurigenera
+public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.Intersection.Curvature.Periods
+import ComplexGeometry.Surface.MinimalModel.Existence
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Recognition on arbitrary minimal models and periodicity of the plurigenera

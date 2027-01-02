@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.PullbackLeray
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
+import ComplexGeometry.Surface.Fibration.DirectImage.PullbackLeray
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
 
 /-!
 # Projection and Leray for a genus one fibration

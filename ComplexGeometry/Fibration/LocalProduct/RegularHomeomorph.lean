@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.RegularValue.RegularTrace
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
-public import ComplexGeometry.Fibration.LocalProduct.Ehresmann
+import ComplexGeometry.Fibration.RegularValue.RegularTrace
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
+import ComplexGeometry.Fibration.LocalProduct.Ehresmann
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The homeomorphism type of a regular fiber

@@ -1,6 +1,14 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLiftPunctured
-public import ComplexGeometry.Surface.Elliptic.Multiple.MatchedSphericalMap
+import ComplexGeometry.Surface.AlgebraicDimension.One.MatchedLiftPunctured
+import ComplexGeometry.Surface.Elliptic.Multiple.MatchedSphericalMap
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
+import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVII
+import ComplexGeometry.Surface.Elliptic.Classification.TwoMultipleCover
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-! # Punctured covers in class VII and algebraic dimension one -/
 

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Projection.PullbackProjection
 public import ComplexGeometry.Surface.Fibration.DirectImage.PullbackSecondVanishing
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
 
 /-!
 # Leray comparison for twists of the first image line

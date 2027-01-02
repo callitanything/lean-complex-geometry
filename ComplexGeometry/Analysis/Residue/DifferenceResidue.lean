@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Removable.RegularizedQuotient
+import ComplexGeometry.Analysis.Removable.RegularizedQuotient
+public import TauCeti.Analysis.Contour.Residue.Basic
 
 /-!
 # The residue of two quotients with possibly coincident simple poles

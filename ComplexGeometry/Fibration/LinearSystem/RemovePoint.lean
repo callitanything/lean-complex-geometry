@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.Specialization
+import ComplexGeometry.Fibration.LinearSystem.Specialization
 public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.LinearSystem.Relation
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Remove a common point from a relation over the base

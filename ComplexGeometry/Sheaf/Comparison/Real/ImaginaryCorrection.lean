@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
 
 /-!
 # Changing a holomorphic cocycle by a real cocycle on the same cover

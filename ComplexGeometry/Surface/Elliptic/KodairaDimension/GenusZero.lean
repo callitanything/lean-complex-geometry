@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Plurigenera
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.Plurigenera
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.SectionPeriod
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDivisor
 
 /-!
 # Kodaira dimension over a genus zero base

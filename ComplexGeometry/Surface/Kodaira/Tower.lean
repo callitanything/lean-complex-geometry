@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Shear.ShearedDeck
 public import ComplexGeometry.Topology.Covering.Deck.DeckInclusion
-public import ComplexGeometry.Algebra.GroupExtension.Central.CentralPowers
-public import ComplexGeometry.Analysis.Lattice.Affine.PlaneAffine
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 
 /-!
 # Towers of unramified covers starting with a primary Kodaira surface

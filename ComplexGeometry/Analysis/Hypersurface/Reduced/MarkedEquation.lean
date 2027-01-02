@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
-public import ComplexGeometry.Algebra.Polynomial.MarkedFactors
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
+import ComplexGeometry.Algebra.Polynomial.MarkedFactors
 import ComplexGeometry.Analysis.Hypersurface.Branches.SimpleGerm
-import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Analytic.Order
+public import ComplexGeometry.Algebra.Polynomial.MarkedProduct
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
 
 /-!
 # Local equations selected by their multiplicities

@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.Chart
-public import ComplexGeometry.LineBundle.Section.Tangent.Extension
+import ComplexGeometry.Surface.Fibration.Ramification.Chart
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+import ComplexGeometry.Manifold.VectorField.GluingVelocity
 
 /-!
 # Change of frames after removing a divisor from the differential

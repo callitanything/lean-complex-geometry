@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGerm
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # The stalk of a finite direct image

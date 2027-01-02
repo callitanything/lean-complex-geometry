@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Transform.StrictIntersection
-public import ComplexGeometry.Divisor.Meridian.TransverseCount
-public import ComplexGeometry.Surface.Blowup.Transform.StrictGenus
-public import ComplexGeometry.Surface.Blowup.Numerical.AdjunctionTransform
+import ComplexGeometry.Divisor.Meridian.TransverseCount
+import ComplexGeometry.Surface.Blowup.Transform.StrictGenus
+import ComplexGeometry.Surface.Blowup.Numerical.AdjunctionTransform
+public import ComplexGeometry.Surface.Intersection.Cycle.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
 
 /-!
 # The intersection zero-cycle before and after blowing up a point

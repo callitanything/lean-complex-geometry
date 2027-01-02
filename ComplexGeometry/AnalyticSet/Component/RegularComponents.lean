@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Equation.PieceEquations
-public import ComplexGeometry.AnalyticSet.Component.RegularComponent
+import ComplexGeometry.AnalyticSet.Component.RegularComponent
 
 /-!
 # Connected components of the regular part of a hypersurface

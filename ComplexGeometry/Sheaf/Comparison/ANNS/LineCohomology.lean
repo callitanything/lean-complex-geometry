@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Derived
 public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ANNS.ChapterII.RingedFree
 
 /-!
 # Cohomology of a line bundle in finite coordinates

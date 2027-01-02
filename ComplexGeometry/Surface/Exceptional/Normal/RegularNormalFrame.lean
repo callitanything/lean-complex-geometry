@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Normal.NormalFrame
+public import ComplexGeometry.Analysis.Cousin.GrowthPartition
+import ComplexGeometry.Divisor.NormalBundle.NormalChart
+import ComplexGeometry.Surface.Exceptional.Coordinates.SphereCovectors
 
 /-!
 # Neighborhoods of regular tangent and normal frames

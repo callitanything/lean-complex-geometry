@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Excision.CollapseExcision
 public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
 public import TauCeti.AlgebraicTopology.Singular.ReducedRelative
 public import TauCeti.AlgebraicTopology.Singular.Contractible
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ComplexGeometry.Topology.Orientation.Product.RelativeTransport
 
 /-!
 # The integral homology sequence of a topological pair

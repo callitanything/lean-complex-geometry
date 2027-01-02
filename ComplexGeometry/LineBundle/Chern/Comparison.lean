@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Topology.Cohomology.Integral.IntegralCohomology
 public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
 public import ComplexGeometry.LineBundle.Chern.RationalChern
+import ComplexGeometry.LineBundle.Chern.Operations
 
 /-!
 # The first Chern class in the coefficients used for Thom classes

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
+public import ComplexGeometry.Manifold.Flow.Global.Basic
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # Change of time under a rescaling of the velocity

@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Generator
-public import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.RankOne.Generator
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Intersection.Adjoint.Sections
+import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Lower bounds for sections in each nonnegative degree

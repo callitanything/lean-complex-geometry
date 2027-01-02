@@ -1,7 +1,7 @@
 module
 
 public import TauCeti.Geometry.Manifold.Instances.Quotient
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import ComplexGeometry.Topology.Covering.Deck.DeckAction
 
 /-!

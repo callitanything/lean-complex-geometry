@@ -1,7 +1,22 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCohomology
-public import ComplexGeometry.Surface.Normalization.SectionBound
-public import ComplexGeometry.Divisor.Hypersurface.RestrictionMap
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCohomology
+import ComplexGeometry.Divisor.Hypersurface.RestrictionMap
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # A boundary map for powers of the normal line

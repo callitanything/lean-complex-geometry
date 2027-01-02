@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.PencilLine
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
-public import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
-public import ComplexGeometry.Curve.Degree.CurvePullbackDegree
+import ComplexGeometry.LineBundle.Meromorphic.PencilLine
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
+import ComplexGeometry.Curve.Degree.CurvePullbackDegree
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import TauCeti.Analysis.Complex.RiemannSurface.Degree
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The degree factor in the numerical class of a pencil

@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Cousin.GrowthTransform
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import TauCeti.Analysis.Complex.Wirtinger.Basic
 
 /-!
 # Partitions on the affine chart of a projective line

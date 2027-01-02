@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Preparation.WeierstrassPreparation
+import ComplexGeometry.Analysis.Preparation.WeierstrassPreparation
+public import ComplexGeometry.Analysis.Disc.Trace.ArgumentPrinciple
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # An implicit function as the trace on discs of degree one

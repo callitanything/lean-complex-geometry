@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometryHRR.MetricTangentIso
+import AtiyahSinger.Topology.ExteriorFamilyContinuity
+public import AtiyahSinger.Algebra.ExteriorTopology
+public import AtiyahSinger.Topology.ExteriorBundle
 
 @[expose] public section
 

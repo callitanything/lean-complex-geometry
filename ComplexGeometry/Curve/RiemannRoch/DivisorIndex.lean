@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Point.Divisor
+import ComplexGeometry.Curve.Point.Divisor
 public import ComplexGeometry.Curve.Point.Index
+public import ComplexGeometry.Curve.Divisor.DivisorDegree
+import ComplexGeometry.Curve.Divisor.DivisorClass
 
 /-!
 # The change of index under an arbitrary signed divisor twist

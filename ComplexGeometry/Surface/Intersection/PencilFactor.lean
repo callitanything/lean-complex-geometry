@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.PencilFiber
-public import ComplexGeometry.Fibration.Stein.Factorization
-public import ComplexGeometry.LineBundle.Meromorphic.PencilMember
+import ComplexGeometry.Surface.Intersection.PencilFiber
+import ComplexGeometry.Fibration.Stein.Factorization
+import ComplexGeometry.LineBundle.Meromorphic.PencilMember
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Curve.Sphere.Basic
 
 /-!
 # The connected factor of a base point free pencil of canonical degree zero

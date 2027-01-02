@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Tensor.Adjoint
-public import ComplexGeometry.Fibration.Residue.Trace.ResidueAdjunction
 public import ComplexGeometry.Curve.Germ.VanishingOrder
+public import ComplexGeometry.LineBundle.Section.Differential.Normal
 
 /-!
 # The horizontal residue as a multiplier on a curve

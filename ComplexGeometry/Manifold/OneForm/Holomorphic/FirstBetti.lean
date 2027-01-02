@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.RelationForms
-public import ComplexGeometry.Algebra.LinearMap.RelationRank
-public import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+import ComplexGeometry.Manifold.OneForm.Holomorphic.RelationForms
+import ComplexGeometry.Algebra.LinearMap.RelationRank
+import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # The first Betti number from period relations

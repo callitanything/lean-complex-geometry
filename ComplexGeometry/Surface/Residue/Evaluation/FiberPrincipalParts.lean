@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineVanishing
-public import ComplexGeometry.Fibration.Residue.PrincipalParts.Germ
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineVanishing
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Boundary
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Generation by principal parts from vanishing on one Cartier fiber

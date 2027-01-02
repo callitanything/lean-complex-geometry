@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CupCechClass
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
 public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
-public import ComplexGeometry.Manifold.Chart.CoordinateBall
+import ComplexGeometry.Manifold.Chart.CoordinateBall
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
 
 /-!
 # Čech representatives of rational classes on a complex manifold

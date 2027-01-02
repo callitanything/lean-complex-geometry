@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Exponential.TransitionPullback
-public import ComplexGeometry.Topology.Lattice.DiscretePeriod
+import ComplexGeometry.Sheaf.Period.Exponential.TransitionPullback
+import ComplexGeometry.Topology.Lattice.DiscretePeriod
+public import ANNS.ChapterII.CechBaseSingular
+public import ANNS.ChapterII.TransitionEdges
 
 /-!
 # Comparing two systems of local lifts modulo the same discrete subgroup

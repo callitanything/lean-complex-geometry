@@ -1,5 +1,7 @@
 module
 public import ComplexGeometry.LineBundle.Section.Power.FrameRefinement
+public import ComplexGeometry.LineBundle.Section.Power.IntegralFrameTransition
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Flat frames controlled by an integral cocycle

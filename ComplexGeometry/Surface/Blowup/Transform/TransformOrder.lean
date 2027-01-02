@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Contact formula for a strict transform along any lifted arc

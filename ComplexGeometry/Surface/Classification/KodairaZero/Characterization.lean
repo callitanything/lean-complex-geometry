@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.Recognition
+import ComplexGeometry.Surface.Classification.KodairaZero.Recognition
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.Classification.KodairaZero.Classes
+import ComplexGeometry.Surface.MinimalModel.Torsion
 
 /-!
 # The minimality and Kodaira dimension test for the four classes

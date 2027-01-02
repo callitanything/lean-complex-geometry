@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Cup.Assoc
-public import ComplexGeometry.Sheaf.Cohomology.Cup.YonedaConnecting
+import ComplexGeometry.Sheaf.Cohomology.Cup.YonedaConnecting
+public import ComplexGeometry.Sheaf.Module.Scalar.Function
 
 /-!
 # The cup product with values in the tensor product

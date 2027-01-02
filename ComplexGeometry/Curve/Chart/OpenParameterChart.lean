@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Chart.CurveParameterChart
-public import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Curve.Chart.CurveParameterChart
+import ComplexGeometry.Manifold.Open.OpenRestriction
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Centered parameters on open subsets of curve charts

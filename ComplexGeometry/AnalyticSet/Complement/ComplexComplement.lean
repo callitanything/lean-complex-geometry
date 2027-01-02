@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.Topology.Period.Extension.ThinPeriod
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.Complex.Basic
+import ComplexGeometry.Topology.Connectedness.TraceConnected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Extending periods across a complex submanifold in codimension at least two

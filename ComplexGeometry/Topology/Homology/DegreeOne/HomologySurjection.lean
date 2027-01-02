@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Transporting surjectivity to the first integral homology group

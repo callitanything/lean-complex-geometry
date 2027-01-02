@@ -1,7 +1,7 @@
 module
 public import ComplexGeometry.Divisor.Weight.WeightedTensor
-public import ComplexGeometry.LineBundle.Picard.Order
-public import ComplexGeometry.LineBundle.Presentation
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.LineBundle.Picard.Basic
 
 /-! # Picard classes of finite weighted tensor products -/
 

@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.EffectivePower
-public import ComplexGeometry.Surface.Normalization.EllipticAdjunction
+import ComplexGeometry.Surface.Intersection.EffectivePower
+import ComplexGeometry.Surface.Normalization.EllipticAdjunction
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Canceling a normal power by adding a canonical multiple

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.NegativePower
-public import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
-public import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
 
 /-!
 # Many sections from the Riemann–Roch term and a curve test

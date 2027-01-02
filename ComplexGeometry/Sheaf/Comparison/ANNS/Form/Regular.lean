@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Model
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Tangent
+import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Tangent
 public import ComplexGeometry.Sheaf.HolomorphicForm.Regular
 public import ANNS.ChapterIII.HolomorphicOmega
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 /-!
 # Regularity of forms in the transferred atlas

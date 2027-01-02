@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 /-!
 # One-forms defined by local holomorphic primitives

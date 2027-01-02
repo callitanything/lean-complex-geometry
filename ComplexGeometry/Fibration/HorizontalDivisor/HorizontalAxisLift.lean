@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalAxis
 public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTubeDisc
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
 
 /-!
 # Lifting the marked disc germ to a curve in the tube

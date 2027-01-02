@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+public import ANNS.ChapterII.SingularEdgeCover
 
 /-!
 # Čech cocycles and singular cocycles

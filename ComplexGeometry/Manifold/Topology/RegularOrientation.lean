@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Orientation.Product.OrientationTest
-public import ComplexGeometry.AnalyticSet.Regular.RegularCoordinateMap
+import ComplexGeometry.Topology.Orientation.Product.OrientationTest
+import ComplexGeometry.AnalyticSet.Regular.RegularCoordinateMap
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+import ComplexGeometry.Surface.Orientation.Coordinates
 
 /-!
 # Holomorphic maps taking a regular singleton fiber to its local orientation

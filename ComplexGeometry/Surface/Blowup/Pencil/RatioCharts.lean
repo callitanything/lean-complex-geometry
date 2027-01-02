@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.Members
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # The two ratio coordinates on a resolved pencil

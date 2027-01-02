@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.GraphWeight
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Local inequalities for positive balanced graph weights

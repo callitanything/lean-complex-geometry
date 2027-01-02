@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Equality.SimplePrimitiveEquality
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberDifferential
+import ComplexGeometry.Surface.Elliptic.Equality.SimplePrimitiveEquality
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberDifferential
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
 
 /-!
 # The critical values in the case of equality

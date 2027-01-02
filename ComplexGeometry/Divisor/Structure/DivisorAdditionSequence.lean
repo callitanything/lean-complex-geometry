@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.CokernelSequence
-public import ComplexGeometry.Divisor.Structure.DivisorModuleIso
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
 /-!
 # The restriction sequence for a sum of effective divisors

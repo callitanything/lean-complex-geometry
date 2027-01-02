@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.JetLift
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
-public import ComplexGeometry.Divisor.Component.NegativeRestriction
+import ComplexGeometry.Surface.Normalization.JetLift
+import ComplexGeometry.Divisor.Component.NegativeRestriction
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.Divisor.Residual.DivisorFactorSequence
+import ComplexGeometry.Sheaf.Coherent.CompactCohomologyBounds
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
 
 /-!
 # High multidegree vanishing for compact divisors with arbitrary multiplicities

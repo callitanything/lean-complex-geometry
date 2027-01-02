@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.Multiplicity.SurfaceContact
-public import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Surface.Resolution.Multiplicity.SurfaceContact
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+public import ComplexGeometry.Divisor.Multiplicity.SmoothSupportAt
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
 
 /-!
 # Finiteness of the singular points of maximal multiplicity

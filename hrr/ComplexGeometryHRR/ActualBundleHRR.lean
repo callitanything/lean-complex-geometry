@@ -1,6 +1,14 @@
 module
 
 public import ComplexGeometryHRR.CoefficientSheafIso
+import AtiyahSinger.Geometry.CotangentSupport
+import AtiyahSinger.Topology.FiberBundleTopology
+import AtiyahSinger.Topology.FiniteBundleTopology
+public import ANNS.ChapterIII.SerreMetricExistence
+public import AtiyahSinger.Topology.ChernCharacterKZero
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 
 @[expose] public section
 

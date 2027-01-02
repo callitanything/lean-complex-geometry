@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.RigidPower
-public import ComplexGeometry.Surface.Classification.KodairaZero.AdjointBound
+import ComplexGeometry.LineBundle.Section.RigidPower
+import ComplexGeometry.Surface.Classification.KodairaZero.AdjointBound
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.Curve.Point.Powers
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Torsion lines have no maps to the two effective targets

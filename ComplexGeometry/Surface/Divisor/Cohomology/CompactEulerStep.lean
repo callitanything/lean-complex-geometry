@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveEuler
-public import ComplexGeometry.Surface.Divisor.Component.SupportedWeights
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveEuler
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+public import ComplexGeometry.Surface.Normalization.TotalDelta
+import ComplexGeometry.Curve.Degree.CurveEulerChar
+import ComplexGeometry.Divisor.Residual.DivisorFactorSequence
+import ComplexGeometry.Sheaf.Coherent.CompactCohomologyBounds
 
 /-!
 # Euler characteristics for a factor and for a single component

@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.SteinTest
-public import ComplexGeometry.Surface.Classification.Table.GeneralTypeZero
-public import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
+import ComplexGeometry.Surface.Fibration.Ramification.SteinTest
+import ComplexGeometry.Surface.Classification.Table.GeneralTypeZero
+import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # The Euler number over a curve of positive genus without a connected fiber hypothesis

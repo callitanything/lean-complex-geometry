@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Twisted.Area
+public import ComplexGeometry.LineBundle.Bundle
+public import ComplexGeometry.Surface.Intersection.Twisted.Cutoff
+public import ComplexGeometry.Surface.Intersection.Twisted.TangentCore
 
 /-!
 # Evaluation of a tangent field on a section of its source line

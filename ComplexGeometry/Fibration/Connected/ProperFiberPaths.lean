@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.RegularValue.RegularTrace
-public import ComplexGeometry.Topology.Map.Connected.ProperTrace
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticSetPaths
+import ComplexGeometry.Fibration.RegularValue.RegularTrace
+import ComplexGeometry.Topology.Map.Connected.ProperTrace
+import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.AnalyticSet.Complement.AnalyticSetPaths
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Connectedness and path connectedness over critical values

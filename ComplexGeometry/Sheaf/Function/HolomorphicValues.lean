@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Extremum.HolomorphicMinimum
+import ComplexGeometry.AnalyticSet.Extremum.HolomorphicMinimum
 public import ComplexGeometry.Sheaf.Function.ComplexValues
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
 

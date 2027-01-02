@@ -1,9 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Function.HypersurfaceValues
-public import ComplexGeometry.Sheaf.Function.HolomorphicValues
-public import ComplexGeometry.Manifold.Open.LocalOpenTarget
+import ComplexGeometry.Manifold.Open.LocalOpenTarget
 public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
 
 /-!
 # Restriction of functions and cohomology to a subset

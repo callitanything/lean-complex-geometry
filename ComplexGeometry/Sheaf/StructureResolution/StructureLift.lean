@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.StructureResolution.Basic
 public import ComplexGeometry.Sheaf.Stalk.StalkSection
+public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicOpenUnit
 
 /-!
 # Comparison with prescribed quotient germs upstairs

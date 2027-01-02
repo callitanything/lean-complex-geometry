@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Commutator
+import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Commutator
 public import ANNS.ChapterIII.FrameGram
-public import ComplexGeometry.Manifold.Hermitian.TwoForm
+import ComplexGeometry.Manifold.Hermitian.TwoForm
+public import ANNS.ChapterIII.MetricStar
 
 /-!
 # The inner product of forms in an orthonormal frame

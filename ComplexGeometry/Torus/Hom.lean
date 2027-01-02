@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import ComplexGeometry.Torus.TranslationProjection
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Manifold.Quotient.QuotientModels
 
 /-!
 # Descending a complex linear map of lattices to a holomorphic homomorphism

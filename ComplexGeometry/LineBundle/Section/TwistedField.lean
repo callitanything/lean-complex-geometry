@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Trivial
-public import ComplexGeometry.Manifold.VectorField.VelocityDifferential
+import ComplexGeometry.Manifold.VectorField.VelocityDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
 
 /-!
 # A nowhere vanishing field from a trivial line and compatible local velocities

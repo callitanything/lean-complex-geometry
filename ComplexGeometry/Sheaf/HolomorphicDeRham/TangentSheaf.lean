@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
-public import ComplexGeometry.Sheaf.Module.Hom.Frame
+import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
+import ComplexGeometry.Sheaf.Module.Hom.Frame
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Cotangent
+public import ComplexGeometry.Sheaf.Module.Hom.Basic
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
 
 /-!
 # The sheaf of holomorphic vector fields

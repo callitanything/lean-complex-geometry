@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Descent.Homology
-public import ComplexGeometry.Surface.Contraction.Exceptional
+import ComplexGeometry.Surface.Contraction.Descent.Homology
 public import ComplexGeometry.Curve.Degree.CurveChernPeriod
+public import ComplexGeometry.Surface.Contraction.Descent.Relative
 
 /-!
 # The exceptional class generates the integral kernel in degree two

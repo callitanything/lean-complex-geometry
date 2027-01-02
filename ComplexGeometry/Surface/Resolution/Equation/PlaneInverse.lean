@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.PlaneCurve.VerticalContact
 public import ComplexGeometry.Surface.Blowup.PointIncidence
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 
 /-!
 # Biholomorphic germs of the complex plane with two coordinates

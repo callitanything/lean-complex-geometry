@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantAlong
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantAlong
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantOpenClass
 
 /-!
 # The class of a local cycle in rational singular cohomology

@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.Orientation
+import ComplexGeometry.Surface.Period.Pointwise.Orientation
 public import TauCeti.Geometry.Manifold.Complex.Orientation
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Positivity
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
+public import ComplexGeometry.Surface.Period.Pointwise.Trace
 
 /-!
 # The oriented square of a real two-form on a complex surface

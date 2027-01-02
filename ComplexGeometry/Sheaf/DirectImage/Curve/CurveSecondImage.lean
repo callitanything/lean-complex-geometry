@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.DirectImage.Curve.SecondImageEdge
 public import ComplexGeometry.Sheaf.Module.Curve.CurveHigherVanishing
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Degree two over a compact curve

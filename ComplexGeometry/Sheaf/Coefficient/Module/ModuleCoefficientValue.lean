@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientProjection
+import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientProjection
 public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientSections
 
 /-!
 # A change of coefficients commutes with evaluation on every proper fiber

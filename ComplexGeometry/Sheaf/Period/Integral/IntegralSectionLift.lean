@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralParallel
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelSubtube
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelSubtube
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelRestriction
 
 /-!
 # Extension over a larger tube with prescribed values of an integral section

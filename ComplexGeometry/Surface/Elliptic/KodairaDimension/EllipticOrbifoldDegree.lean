@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldDegree
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
 
 /-!
 # Numerical degrees from the geometric list of multiple fibers

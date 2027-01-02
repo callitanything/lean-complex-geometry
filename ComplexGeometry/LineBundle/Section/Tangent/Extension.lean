@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Tangent.Gluing
+import ComplexGeometry.LineBundle.Section.Tangent.Gluing
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Gluing holomorphic maps from a line bundle to the tangent bundle

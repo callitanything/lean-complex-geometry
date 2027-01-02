@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Algebra.Period.Rigidity
-public import ComplexGeometry.Curve.Period.MarkedArea
-public import ComplexGeometry.Curve.Period.TopDimension
+import ComplexGeometry.Algebra.Period.Rigidity
+import ComplexGeometry.Curve.Period.MarkedArea
+import ComplexGeometry.Curve.Period.TopDimension
+public import ComplexGeometry.Algebra.Period.LocalEquations
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
 
 /-!
 # Constancy of period relations for marked compact curves

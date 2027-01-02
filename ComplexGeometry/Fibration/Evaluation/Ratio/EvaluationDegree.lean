@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
-public import ComplexGeometry.Fibration.Evaluation.Ratio.IntrinsicRatio
-import ComplexGeometry.LineBundle.Sheaf.FullFaithful
+import ComplexGeometry.Fibration.Evaluation.Ratio.IntrinsicRatio
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 
 /-!
 # Independence of the degree and the cleared class from the direct image presentation

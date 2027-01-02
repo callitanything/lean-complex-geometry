@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianBox
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # One local meridian suffices along a connected stratum

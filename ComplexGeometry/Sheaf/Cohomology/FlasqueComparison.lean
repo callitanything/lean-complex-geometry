@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.ConnectingComparison
-public import ComplexGeometry.Sheaf.Cohomology.FlasqueRestriction
+import ComplexGeometry.Sheaf.Cohomology.Connecting.ConnectingComparison
+import ComplexGeometry.Sheaf.Cohomology.FlasqueRestriction
+public import ANNS.ChapterII.LerayLocalLifts
+public import Mathlib.Topology.Sheaves.Flasque
 
 /-!
 # Comparison of boundary relations on every open subspace

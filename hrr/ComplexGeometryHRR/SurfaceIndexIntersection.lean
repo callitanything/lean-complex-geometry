@@ -4,6 +4,8 @@ public import ComplexGeometryHRR.SurfaceChartOrigin
 public import ComplexGeometryHRR.ScaleIntegration
 public import ComplexGeometryHRR.IndexIntersection
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 @[expose] public section
 

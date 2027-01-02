@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Dimension
-public import ComplexGeometry.Surface.EllipticBundle.Order
-public import ComplexGeometry.Surface.EllipticBundle.Torus
+import ComplexGeometry.Surface.Bielliptic.Presentation.Dimension
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.EllipticBundle.Torus
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Elliptic bundles over elliptic curves in low algebraic dimension

@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.FullPeriodTorus
-public import ComplexGeometry.Surface.Elliptic.Classification.FiberTorsionGenus
-public import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusSubmersion
+import ComplexGeometry.Surface.Elliptic.Classification.FiberTorsionGenus
+import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusSubmersion
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Curve.Canonical.OneFormSection
+import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
+import ComplexGeometry.Manifold.OneForm.Period.CurvePullback
+import ComplexGeometry.Manifold.OneForm.Period.Descent
+import ComplexGeometry.Manifold.OneForm.Period.PeriodCurve
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # The bielliptic case of Kodaira dimension zero with full periods

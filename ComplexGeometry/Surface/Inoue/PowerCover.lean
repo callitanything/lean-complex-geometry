@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.Algebra.Lattice.Shear.ShearPower
 public import ComplexGeometry.Surface.Inoue.TypeM.Power
 public import ComplexGeometry.Surface.Inoue.Basic
-public import ComplexGeometry.Surface.Inoue.Upper.Period.PowerCover
+import ComplexGeometry.Surface.Inoue.Upper.Period.PowerCover
 
 /-!
 # Cyclic covers within the three families of Inoue surfaces

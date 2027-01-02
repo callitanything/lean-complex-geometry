@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.LinearSeries.SeparatingPair
-public import ComplexGeometry.LineBundle.Meromorphic.PencilSpecialization
-public import ComplexGeometry.LineBundle.Pullback.Basic
+import ComplexGeometry.Curve.LinearSeries.SeparatingPair
+import ComplexGeometry.LineBundle.Meromorphic.PencilSpecialization
+import ComplexGeometry.LineBundle.Pullback.Basic
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Vertical irreducible sets on surfaces of algebraic dimension at most one

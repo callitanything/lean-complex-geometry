@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.RemovePoint
-public import ComplexGeometry.Fibration.LinearSystem.ConstantRelation
-public import ComplexGeometry.Curve.Degree.NonpositiveDegree
+import ComplexGeometry.Fibration.LinearSystem.RemovePoint
+import ComplexGeometry.Fibration.LinearSystem.ConstantRelation
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
+public import ComplexGeometry.Fibration.LinearSystem.Relation
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Fibration.LinearSystem.Specialization
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Independence over the base in an extra twist

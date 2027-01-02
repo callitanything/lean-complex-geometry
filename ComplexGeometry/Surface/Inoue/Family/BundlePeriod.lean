@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Bundle
-public import ComplexGeometry.Surface.Inoue.Map.Equivalence
-public import ComplexGeometry.Manifold.FiberBundle.BundleFiberAtlas
-public import ComplexGeometry.Surface.Inoue.Upper.Period.RegularBetti
+import ComplexGeometry.Surface.Inoue.Upper.Bundle
+import ComplexGeometry.Surface.Inoue.Map.Equivalence
+import ComplexGeometry.Manifold.FiberBundle.BundleFiberAtlas
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Surface.Inoue.Basic
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Surface.Inoue.Upper.AnalyticExtension
 
 /-!
 # One Inoue fiber in a holomorphically locally trivial family

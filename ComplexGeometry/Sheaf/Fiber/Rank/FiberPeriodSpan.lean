@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Rank.FiberEvaluationSpan
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientLift
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
+import ComplexGeometry.Sheaf.Fiber.Rank.FiberEvaluationSpan
+import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientLift
+import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # The span of the fiber values contains all rational periods

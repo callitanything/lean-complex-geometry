@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.RegularEvaluation
+import ComplexGeometry.Fibration.DirectImage.Frame.RegularEvaluation
 public import ComplexGeometry.Fibration.Canonical.Restriction.RegularLineRestriction
 public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
 
 /-!
 # Base change at a regular value for a direct image line

@@ -4,8 +4,8 @@ public import ComplexGeometry.LineBundle.Section.Differential.ChartBracket
 public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedge
 public import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.LineBundle.Morphism.Basic
-public import ComplexGeometry.LineBundle.Pullback.Basic
-public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceParameterChange
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceParameterChange
+public import ComplexGeometry.Curve.Chart.CurveParameter
 
 /-!
 # The relative Wronskian in surface coordinates

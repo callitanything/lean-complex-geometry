@@ -1,6 +1,9 @@
 module
 public import ComplexGeometry.LineBundle.Section.Power.IntegralFlatNorm
 public import ComplexGeometry.Sheaf.Period.Exponential.NormPullback
+public import ComplexGeometry.LineBundle.Section.Power.IntegralFlatFrames
+import ComplexGeometry.Sheaf.Period.Exponential.NormPrimitive
+import ComplexGeometry.Sheaf.Period.Exponential.TransitionValue
 
 /-! # Restricting a period using a locally constant flat coefficient -/
 

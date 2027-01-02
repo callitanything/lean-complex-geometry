@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.ConstantDifferences
-public import ComplexGeometry.Sheaf.Period.Rational.RelationPrimitives
-public import ComplexGeometry.Sheaf.Period.Rational.RelationCoefficients
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodDifferential
+import ComplexGeometry.Manifold.OneForm.Holomorphic.ConstantDifferences
+import ComplexGeometry.Sheaf.Period.Rational.RelationPrimitives
+import ComplexGeometry.Sheaf.Period.Rational.RelationCoefficients
+import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodDifferential
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
 
 /-!
 # Independent holomorphic differentials from arbitrary relations among integral periods

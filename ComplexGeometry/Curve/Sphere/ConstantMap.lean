@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Map.Genus
-public import ComplexGeometry.Curve.Topology.CurveBetti
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Curve.Map.Genus
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Curve.Sphere.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Maps from the projective line to a curve with positive first Betti number

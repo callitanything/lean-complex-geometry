@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Boundary.FirstBoundaryUnique
 public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicOpenDirect
 public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
+public import ComplexGeometry.Algebra.Homological.Boundary.FirstBoundaryIso
 
 /-!
 # First direct image on an open base, compatible with boundaries

@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Factorization.ComponentProduct
+import ComplexGeometry.Divisor.Factorization.ComponentProduct
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Divisor.Arc.ArcComponentOrder
+import ComplexGeometry.Divisor.Arc.ArcOrderMap
 
 /-!
 # Independence of multiplicity from the choice of transverse arc

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Tensor.ImageFrame
-public import ComplexGeometry.Sheaf.DirectImage.Local.LocalEquivSquare
+import ComplexGeometry.Sheaf.DirectImage.Local.LocalEquivSquare
 
 /-!
 # Local projection formula for a higher direct image represented by a line

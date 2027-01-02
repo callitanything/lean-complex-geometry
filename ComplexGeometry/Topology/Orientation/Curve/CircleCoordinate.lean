@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Plane.ComplexEquator
+import ComplexGeometry.Topology.Plane.ComplexEquator
+public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+public import ComplexGeometry.Topology.Orientation.Product.SphereSuspension
+public import TauCeti.Topology.Circle.Degree
 
 /-!
 # The sphere coordinate of the positively oriented circle

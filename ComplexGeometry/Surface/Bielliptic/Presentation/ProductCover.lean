@@ -1,8 +1,18 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Periods
-public import ComplexGeometry.Topology.Covering.Quotient.TransportCover
+import ComplexGeometry.Surface.Bielliptic.Presentation.Periods
+import ComplexGeometry.Topology.Covering.Quotient.TransportCover
+public import ComplexGeometry.Surface.Bielliptic.Group.Type
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
+import ComplexGeometry.Manifold.Canonical.Descent.CyclicQuotient
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Surface.Bielliptic.Presentation.Torus
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Torus.Coordinates
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # The product cover of an arbitrary bi-elliptic surface

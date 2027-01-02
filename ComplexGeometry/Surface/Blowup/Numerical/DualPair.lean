@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.OrthogonalPair
-public import ComplexGeometry.LineBundle.Tensor.Evaluation
+import ComplexGeometry.Surface.Blowup.Numerical.OrthogonalPair
+public import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
+public import ComplexGeometry.Surface.Blowup.Canonical.Modification
 
 /-!
 # Testing surface Riemann–Roch on an orthogonal pair above a prescribed point

@@ -1,11 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Orientation.FundamentalClass
-public import ComplexGeometry.Surface.Intersection.Pairing.RealSquare
+import ComplexGeometry.Surface.Intersection.Pairing.RealSquare
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 public import ComplexGeometry.Topology.Cohomology.Real.RestrictionCup
 public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ClassProduct
-public import ComplexGeometry.LineBundle.Chern.Comparison
+public import ComplexGeometry.LineBundle.Chern.Periods
+public import ComplexGeometry.Surface.Intersection.Pairing.RealIntersection
 
 /-!
 # The intersection form on de Rham classes

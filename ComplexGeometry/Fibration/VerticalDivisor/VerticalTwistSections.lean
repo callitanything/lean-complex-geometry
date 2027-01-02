@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalTwist
+import ComplexGeometry.Curve.LinearSeries.Pullback
+import ComplexGeometry.LineBundle.Tensor.Tube
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
 
 /-!
 # Sections of a vertical line with a twist from the base

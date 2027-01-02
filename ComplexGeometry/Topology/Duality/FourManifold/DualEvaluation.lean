@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.IntegralCap
+import ComplexGeometry.Topology.Duality.FourManifold.IntegralCap
 public import TauCeti.CategoryTheory.Linear.Int
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralProduct
 
 /-!
 # Detecting an integral Poincaré dual in degree two

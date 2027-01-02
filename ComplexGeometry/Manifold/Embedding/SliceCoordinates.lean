@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import ComplexGeometry.AnalyticSet.Equation.RegularEquation
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
 
 /-!
 # Local invariance of slices and regular equations

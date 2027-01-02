@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Euler
-public import ComplexGeometry.LineBundle.Cohomology.SerreEuler
+import ComplexGeometry.Sheaf.HolomorphicDeRham.Euler
+import ComplexGeometry.LineBundle.Cohomology.SerreEuler
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Cotangent
+public import ComplexGeometry.Topology.Betti.Euler
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.ReduceModChar
 
 /-! # The Euler characteristic of a compact complex surface -/
 

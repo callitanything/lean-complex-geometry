@@ -1,6 +1,13 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveShearTransition
-public import ComplexGeometry.LineBundle.Section.Power.DevelopingProper
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedge
+import ComplexGeometry.LineBundle.Section.Power.DevelopingMap
+import ComplexGeometry.Topology.Covering.ProperDeveloping
+import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.ProperCover
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 /-! # Developing Čech coordinates on the multiplier covering -/
 

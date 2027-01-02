@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.DirectGenerator
+import ComplexGeometry.Fibration.DirectImage.Frame.DirectGenerator
 public import ComplexGeometry.Fibration.DirectImage.Map
 public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFiberOrder
+import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFiberOrder
 
 /-!
 # An evaluation section has order zero along the whole fiber

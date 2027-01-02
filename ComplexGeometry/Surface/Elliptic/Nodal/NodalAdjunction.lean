@@ -3,6 +3,18 @@ module
 public import ComplexGeometry.Surface.Adjunction.Branch.BranchAdjunctionZeros
 public import ComplexGeometry.Surface.Adjunction.Branch.AdjunctionDerivative
 public import ComplexGeometry.Curve.Branch.BranchAxes
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Adjunction.Branch.BranchAdjunction
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+public import ComplexGeometry.Curve.Branch.BranchDirections
+public import ComplexGeometry.Surface.Normalization.Branch.DoubleBranches
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-!
 # Opposite first derivatives of adjunction on the two branches of a node

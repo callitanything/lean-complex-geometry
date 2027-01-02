@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusSubmersion
-public import ComplexGeometry.Surface.EllipticBundle.Order
-public import ComplexGeometry.Surface.EllipticBundle.Torus
+import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusSubmersion
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.EllipticBundle.Torus
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.Elliptic.LocalProduct.GenusOneBundle
+import ComplexGeometry.Surface.Elliptic.LocalProduct.SubmersionCriterion
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # The Kodaira alternatives over a positive genus base

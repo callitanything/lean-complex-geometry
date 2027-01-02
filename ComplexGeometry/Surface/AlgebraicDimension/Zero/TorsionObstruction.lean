@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.TorsionDifference
-public import ComplexGeometry.Divisor.Restriction.PeriodObstruction
-public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
-public import ComplexGeometry.LineBundle.Cohomology.ChernEuler
-public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.LineBundle.Meromorphic.TorsionDifference
+import ComplexGeometry.Divisor.Restriction.PeriodObstruction
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.LineBundle.Cohomology.ChernEuler
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # A torsion obstruction from a connected divisor of irregularity one

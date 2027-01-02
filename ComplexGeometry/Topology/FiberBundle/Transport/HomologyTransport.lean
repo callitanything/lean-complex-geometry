@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Topology.Covering.Lift.LiftPathHomotopy
-public import ComplexGeometry.Topology.Covering.Lift.LiftComposition
-public import ComplexGeometry.Topology.Homotopy.HomotopicMaps
+import ComplexGeometry.Topology.Covering.Lift.LiftComposition
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+import ComplexGeometry.Topology.FiberBundle.Transport.LiftComparison
 
 /-!
 # Transport of rational homology factors through the fundamental groupoid

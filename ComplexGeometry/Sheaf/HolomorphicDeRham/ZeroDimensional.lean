@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Euler
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Sheaf.Cohomology.Scalar.ConstantBetti
+import ComplexGeometry.Sheaf.HolomorphicDeRham.Constants
 
 /-!
 # Euler characteristics in dimension zero

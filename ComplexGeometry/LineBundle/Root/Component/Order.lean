@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterOrder
-public import ComplexGeometry.LineBundle.Pullback.Descent
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Algebra.Character.CharacterOrder
+import ComplexGeometry.LineBundle.Pullback.Descent
+import ComplexGeometry.LineBundle.Picard.Order
 public import ComplexGeometry.LineBundle.Root.Component.Basic
-public import ComplexGeometry.LineBundle.Tensor.Local
+public import ComplexGeometry.LineBundle.Picard.Basic
 
 /-!
 # Descent from a component and the order of a torsion line

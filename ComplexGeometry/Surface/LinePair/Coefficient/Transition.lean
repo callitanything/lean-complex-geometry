@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Section.Gluing
-public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.LineBundle.Morphism.Basic
-public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import ComplexGeometry.Surface.LinePair.Coefficient.ChartCoefficient
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import TauCeti.Geometry.Manifold.Complex.Analytic
 
 /-!
 # The transition law for a holomorphic coefficient

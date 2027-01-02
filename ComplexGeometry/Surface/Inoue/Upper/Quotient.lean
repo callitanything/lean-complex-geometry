@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.Surface.Inoue.Upper.Family.Extension
 public import ComplexGeometry.Surface.Inoue.ExpandingCover
-public import ComplexGeometry.Topology.GroupAction.Proper.CyclicDisplacement
+import ComplexGeometry.Topology.GroupAction.Proper.CyclicDisplacement
+public import ComplexGeometry.Manifold.Quotient.FreeQuotient
+public import ComplexGeometry.Surface.Classification.Basic
 
 /-!
 # From the group of a height level to the compact surface

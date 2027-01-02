@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
-public import ComplexGeometry.Analysis.Removable.RemovableQuotient
+import ComplexGeometry.Analysis.Removable.RemovableQuotient
 public import Mathlib.Analysis.Calculus.LogDeriv
 
 /-!

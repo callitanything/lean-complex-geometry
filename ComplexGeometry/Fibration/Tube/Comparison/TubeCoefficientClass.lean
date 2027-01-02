@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Integral.TubeClassComparison
+import ComplexGeometry.Fibration.Tube.Integral.TubeClassComparison
 public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientSections
+public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlong
 
 /-!
 # Equality after change of coefficients on every map into a smaller tube

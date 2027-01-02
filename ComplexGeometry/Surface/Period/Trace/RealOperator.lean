@@ -3,6 +3,10 @@ module
 public import ComplexGeometry.Surface.Period.Trace.Charts
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
 public import TauCeti.Analysis.Calculus.CoordinateDeriv
+public import ComplexGeometry.Surface.Period.Trace.Operator
+public import Mathlib.Algebra.Module.LinearMap.Index
+public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Section
+import ComplexGeometry.Surface.Period.Trace.Weight
 
 /-!
 # The operator in the real model

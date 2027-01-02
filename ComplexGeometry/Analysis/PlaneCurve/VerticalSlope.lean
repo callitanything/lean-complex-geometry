@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Affine.PlaneAffine
+import ComplexGeometry.Analysis.Lattice.Affine.PlaneAffine
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # Vertical increments of a holomorphic function on the plane squared

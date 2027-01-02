@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
 public import Mathlib.Algebra.Module.ZLattice.Basic
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # Differentials of holomorphic functions with lattice differences

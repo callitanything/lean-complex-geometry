@@ -1,5 +1,14 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurvePowerMap
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurvePowerMap
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # The first power that kills a cohomology class

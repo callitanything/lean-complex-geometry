@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.Sheaf
+public import ComplexGeometry.Manifold.Function.Basic
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Sections
 
 /-!
 # Passing between a local frame and the stored values

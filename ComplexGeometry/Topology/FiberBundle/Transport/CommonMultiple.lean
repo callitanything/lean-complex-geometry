@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Transport.MarkingMonodromy
+import ComplexGeometry.Topology.FiberBundle.Transport.MarkingMonodromy
 public import Mathlib.GroupTheory.OrderOfElement
+public import ComplexGeometry.Topology.FiberBundle.Transport.ReturnHomotopy
 
 /-!
 # A common multiple acting trivially on every return

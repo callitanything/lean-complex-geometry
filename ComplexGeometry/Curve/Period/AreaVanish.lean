@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Curve.Period.AreaCorrection
-public import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
-public import ComplexGeometry.Sheaf.Comparison.Real.RefinedPeriod
-public import ComplexGeometry.Sheaf.Period.Exponential.LocallyConstantPrimitive
+import ComplexGeometry.Curve.Period.AreaCorrection
+import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
+import ComplexGeometry.Sheaf.Comparison.Real.RefinedPeriod
+import ComplexGeometry.Sheaf.Period.Exponential.LocallyConstantPrimitive
+public import ANNS.ChapterII.TransitionEdges
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+import ComplexGeometry.Curve.Period.CorrectedSquare
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodDifference
 
 /-!
 # A holomorphic period with exact area vanishes on a compact curve

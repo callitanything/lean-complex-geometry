@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Invariants
+public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownLength
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Reduction to a minimal surface with the numerical and canonical invariants

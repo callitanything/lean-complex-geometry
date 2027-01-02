@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
 public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
 # The cleared base line when all component ratios agree

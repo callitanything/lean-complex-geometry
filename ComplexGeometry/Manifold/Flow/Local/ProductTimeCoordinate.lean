@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Cauchy.ParameterPrimitive
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Analysis.Cauchy.ParameterPrimitive
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # A fiber coordinate with derivative one along a prescribed nonzero velocity

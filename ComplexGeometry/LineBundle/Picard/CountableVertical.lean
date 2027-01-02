@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Canonical.PullbackRange
-public import ComplexGeometry.LineBundle.Picard.CountableSupport
-public import ComplexGeometry.Fibration.DirectImage.DirectEvaluationSupport
+import ComplexGeometry.Fibration.Sphere.Canonical.PullbackRange
+import ComplexGeometry.LineBundle.Picard.CountableSupport
+import ComplexGeometry.Fibration.DirectImage.DirectEvaluationSupport
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import Mathlib.Algebra.CharZero.Infinite
 
 /-!
 # Countability of classes trivial over the regular part of a fibration

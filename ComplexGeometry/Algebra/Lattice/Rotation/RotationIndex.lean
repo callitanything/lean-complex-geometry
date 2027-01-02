@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Group.Type
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # The norm of one minus an elliptic rotation

@@ -1,9 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveCorrection
-public import ComplexGeometry.Surface.Elliptic.Canonical.Plurigenera
-public import ComplexGeometry.Surface.Fibration.Divisor.RegularGenus
-public import ComplexGeometry.Fibration.DirectImage.Change
+import ComplexGeometry.Surface.Elliptic.Canonical.Plurigenera
+import ComplexGeometry.Surface.Fibration.Divisor.RegularGenus
+import ComplexGeometry.Fibration.DirectImage.Change
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Surface.Elliptic.Fibers
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
 # Fiberwise evaluation for any presentation of the canonical image

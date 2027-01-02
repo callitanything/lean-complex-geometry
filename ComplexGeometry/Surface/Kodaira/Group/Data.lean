@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.AreaPairing
-public import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
-public import ComplexGeometry.Manifold.Quotient.FreeQuotient
+import ComplexGeometry.Algebra.Lattice.Complex.AreaPairing
+import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Geometry.Manifold.Algebra.SMul
 
 /-!
 # Affine period groups for principal elliptic bundles

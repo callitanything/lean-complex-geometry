@@ -3,6 +3,8 @@ module
 public import ComplexGeometryHRR.LineChern
 public import ComplexGeometryHRR.AbsoluteTransport
 public import ComplexGeometry.LineBundle.Euler.UniversalChernSign
+public import ComplexGeometry.LineBundle.Chern.Comparison
+public import ComplexGeometry.LineBundle.Euler.LineEulerClass
 
 public section
 

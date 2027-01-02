@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.GenusOneAlternatives
+import ComplexGeometry.Surface.Normalization.GenusOneAlternatives
 public import ComplexGeometry.Surface.Normalization.Branch.OrdinaryCusp
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Surface.Normalization.Euler
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! # Local models of irreducible genus-one curves -/
 

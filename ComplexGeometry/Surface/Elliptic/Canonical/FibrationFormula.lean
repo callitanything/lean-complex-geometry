@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.RegularFiber
 public import ComplexGeometry.Surface.Elliptic.Canonical.BundleFormula
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.SectionPeriod
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.SectionPeriod
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
 
 /-!
 # Applying the canonical bundle formula without auxiliary fiber data

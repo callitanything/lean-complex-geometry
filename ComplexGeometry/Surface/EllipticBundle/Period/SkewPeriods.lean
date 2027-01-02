@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
-public import ComplexGeometry.Manifold.Quotient.CommonQuotient
-public import ComplexGeometry.Algebra.Lattice.Complex.ProductLattice
+import ComplexGeometry.Manifold.Quotient.CommonQuotient
+import ComplexGeometry.Algebra.Lattice.Complex.ProductLattice
+import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Recognizing a complex torus from two lattices and real-linear skew periods

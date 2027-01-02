@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
 import ComplexGeometry.Analysis.Removable.PowerQuotient
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 
 /-!
 # Dividing canonical sections in different degrees

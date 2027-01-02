@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Extension.HartogsDescent
+import ComplexGeometry.Manifold.Extension.HartogsDescent
 public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+public import ComplexGeometry.Manifold.Extension.Hartogs
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Descent of line bundle sections across a modification in codimension two

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.IdentifiedModels
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
+import ComplexGeometry.Manifold.Chart.IdentifiedModels
 public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedge
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # Local inversion using the wedge of two component differentials

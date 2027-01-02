@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Curve.Topology.CurveBetti
 public import ComplexGeometry.Topology.Homology.DegreeOne.FirstCohomology
-public import ComplexGeometry.Fibration.Curve.CurveFiberPaths
+import ComplexGeometry.Fibration.Curve.CurveFiberPaths
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+import ComplexGeometry.Curve.Topology.CurveHomology
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
 
 /-!
 # The base of a fibration with small first Betti number

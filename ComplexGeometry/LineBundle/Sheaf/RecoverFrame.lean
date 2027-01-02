@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Sheaf.FrameCoverIso
+public import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
 
 /-!
 # Recovering the original line from its module of sections

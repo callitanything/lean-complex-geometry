@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Family.Germ
-public import ComplexGeometry.Surface.Inoue.Period.Slice
+public import ComplexGeometry.Manifold.Immersion.AffineSlice
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Manifold.Covering.UniversalComparison
+import ComplexGeometry.Surface.Inoue.Period.UpperSection
+import ComplexGeometry.Topology.Covering.Quotient.QuotientMarking
 
 /-!
 # Horizontal germs obtained from a covering over an embedded surface

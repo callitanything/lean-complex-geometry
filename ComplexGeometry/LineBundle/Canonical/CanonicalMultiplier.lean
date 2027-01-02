@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Frame.RestrictedLineIso
+public import ComplexGeometry.LineBundle.Canonical.HolomorphicOpenCanonical
 
 /-!
 # The multiplier of a local map to the canonical line in ambient coordinates

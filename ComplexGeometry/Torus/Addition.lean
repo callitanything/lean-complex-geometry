@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Torus.Hom
 public import ComplexGeometry.Manifold.Product.ComplexProductModel
-public import ComplexGeometry.Manifold.Product.ProductCharts
+import ComplexGeometry.Manifold.Product.ProductCharts
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Holomorphic addition on a complex torus

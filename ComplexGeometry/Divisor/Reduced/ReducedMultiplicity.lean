@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
 public import ComplexGeometry.Divisor.Multiplicity.SmoothSupportAt
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+import ComplexGeometry.Manifold.Germ.RegularGerm
 
 /-!
 # Simple zeros and the smooth points of a reduced curve

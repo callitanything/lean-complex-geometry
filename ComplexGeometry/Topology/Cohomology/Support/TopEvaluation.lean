@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+public import ComplexGeometry.Topology.Homology.Singular.SimplicialChains
+import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Manifold
 
 /-!
 # Top-degree evaluation with arbitrary abelian coefficients

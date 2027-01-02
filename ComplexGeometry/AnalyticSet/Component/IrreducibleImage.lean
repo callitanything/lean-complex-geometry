@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.AnalyticSet.AnalyticComponents
-public import ComplexGeometry.Manifold.Modification.ProperDominant
+import ComplexGeometry.Manifold.Modification.ProperDominant
+import ComplexGeometry.AnalyticSet.Remmert
 
 /-!
 # Analytic images of connected manifolds

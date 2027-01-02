@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Cover.GeneralTypeAlternative
-public import ComplexGeometry.Fibration.Parallel.InvariantIrregularity
+import ComplexGeometry.Fibration.Parallel.InvariantIrregularity
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Surface.Cover.EulerSign
+import ComplexGeometry.Surface.Cover.GeneralType
+import ComplexGeometry.Surface.MinimalModel.GeneralTypeAlternative
 
 /-!
 # Reduction of the Euler inequality using an invariant class on a finite cover

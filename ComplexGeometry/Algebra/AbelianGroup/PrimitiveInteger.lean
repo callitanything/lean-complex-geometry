@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.IntegerDualRank
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.Algebra.EuclideanDomain.Int
+import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-!
 # A primitive integral functional on a group of positive finite rank

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Equation.ReducedSimpleEquation
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
 
 /-!
 # Transverse holomorphic arcs defined from the support alone

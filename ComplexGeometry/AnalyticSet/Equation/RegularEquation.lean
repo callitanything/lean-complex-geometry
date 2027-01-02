@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.RegularGerm
+import ComplexGeometry.Manifold.Germ.RegularGerm
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
 import ComplexGeometry.Manifold.Submersion.Kernel
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Regular equations of a smooth hypersurface

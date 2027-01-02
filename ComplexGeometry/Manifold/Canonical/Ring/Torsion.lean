@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 import Mathlib.Geometry.Manifold.Complex
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
 /-!
 # Plurigenera for a torsion canonical bundle

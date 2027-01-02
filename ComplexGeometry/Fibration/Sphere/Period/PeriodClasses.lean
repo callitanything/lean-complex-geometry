@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Period.SmallPeriodClasses
-public import ComplexGeometry.Fibration.Sphere.Period.PeriodFrame
+import ComplexGeometry.Fibration.Tube.Period.SmallPeriodClasses
+import ComplexGeometry.Fibration.Sphere.Period.PeriodFrame
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
 
 /-!
 # Periods in cohomology near irreducible fibers over the sphere

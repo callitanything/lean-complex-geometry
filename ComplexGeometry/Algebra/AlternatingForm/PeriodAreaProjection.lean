@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.RationalDeterminant
+import ComplexGeometry.Algebra.AlternatingForm.RationalDeterminant
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 

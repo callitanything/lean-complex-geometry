@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
-public import ComplexGeometry.Manifold.Submersion.FiberParameterDifferential
+import ComplexGeometry.Manifold.Submersion.FiberParameterDifferential
+public import ComplexGeometry.Manifold.Flow.Global.Basic
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+import ComplexGeometry.Manifold.Flow.Global.FiberOrbit
 
 /-!
 # Local coordinates from the orbit of a holomorphic section

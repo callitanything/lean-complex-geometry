@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Regular
+import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Regular
 public import ComplexGeometry.Sheaf.HolomorphicForm.Basic
 public import ANNS.ChapterIII.BundleOpenSections
+public import ANNS.ChapterIII.HolomorphicOmega
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Model
 
 /-!
 # The two sheaves of holomorphic forms

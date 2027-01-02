@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Analysis.Dolbeault.ExteriorComparison
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 public import Mathlib.LinearAlgebra.Pi
+public import ComplexGeometry.Analysis.Dolbeault.SymbolParity
 
 /-! # Comparison of the exterior and Clifford parity gradings -/
 

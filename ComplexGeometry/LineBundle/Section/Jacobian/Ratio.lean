@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Jacobian.RatioDifferential
+import ComplexGeometry.LineBundle.Section.Jacobian.RatioDifferential
 public import ComplexGeometry.LineBundle.Section.Jacobian.Section
 
 /-!

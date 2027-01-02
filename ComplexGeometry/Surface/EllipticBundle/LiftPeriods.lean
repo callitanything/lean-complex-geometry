@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
-public import ComplexGeometry.Topology.Covering.Deck.DeckInclusion
-public import ComplexGeometry.Algebra.Lattice.Complex.Overlattice
-public import ComplexGeometry.Surface.EllipticBundle.Deck
+import ComplexGeometry.Topology.Covering.Deck.DeckInclusion
+import ComplexGeometry.Algebra.Lattice.Complex.Overlattice
+import ComplexGeometry.Surface.EllipticBundle.Deck
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 
 /-!
 # Lifting the periods of a product covering to a finite cover

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberEquality
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberEquality
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberDifferential
 
 /-!
 # Regularity of every fiber via the Euler characteristic and multiplicities

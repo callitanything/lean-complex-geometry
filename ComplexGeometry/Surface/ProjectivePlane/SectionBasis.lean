@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.BasePoint
+import ComplexGeometry.Surface.ProjectivePlane.BasePoint
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
 
 /-!
 # Coordinates from a basis of three sections

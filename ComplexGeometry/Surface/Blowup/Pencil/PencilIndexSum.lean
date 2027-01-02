@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.CriticalIndex
-public import ComplexGeometry.Surface.Blowup.Pencil.CriticalSum
-public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceEuler
+import ComplexGeometry.Surface.Blowup.Pencil.CriticalIndex
+import ComplexGeometry.Surface.Blowup.Pencil.CriticalSum
+import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceEuler
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # Sum the indices of vertical germs at the critical points

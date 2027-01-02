@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.LiftFromCurve
-public import ComplexGeometry.LineBundle.Picard.Pullback
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Intersection.LiftFromCurve
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Effectivity of a power from restriction to a curve of square zero

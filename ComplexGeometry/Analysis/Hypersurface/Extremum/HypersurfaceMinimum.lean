@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Extremum.IsolatedDiscMaximum
-public import ComplexGeometry.Analysis.Hypersurface.Extremum.ImaginaryMinimum
+import ComplexGeometry.Analysis.Hypersurface.Extremum.IsolatedDiscMaximum
+import ComplexGeometry.Analysis.Hypersurface.Extremum.ImaginaryMinimum
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import ComplexGeometry.Analysis.ZeroSet.LineZeros
 
 /-!
 # The minimum principle at singular points of a hypersurface

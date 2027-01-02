@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.ProjectionOnKernel
-public import ComplexGeometry.Topology.Homotopy.HomotopicMaps
+import ComplexGeometry.Algebra.AbelianGroup.ProjectionOnKernel
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # Injectivity of a vertical map survives killing a class projecting nontrivially

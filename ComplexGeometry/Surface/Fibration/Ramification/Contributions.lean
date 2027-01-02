@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.Intersection
-public import ComplexGeometry.Surface.Fibration.Ramification.ZeroContribution
+import ComplexGeometry.Surface.Fibration.Ramification.Intersection
+import ComplexGeometry.Surface.Fibration.Ramification.ZeroContribution
+public import ComplexGeometry.Surface.Fibration.Ramification.Divisor
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Surface.Intersection.Pairing.OrthogonalSum
+import ComplexGeometry.Surface.Intersection.Pairing.WeightedTensor
 
 /-!
 # Summing the numerical correction over critical values

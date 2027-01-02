@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Upper.Abelianization
-public import ComplexGeometry.Surface.Inoue.TypeM.Betti
-public import ComplexGeometry.Topology.Betti.BettiTorsion
+import ComplexGeometry.Surface.Inoue.TypeM.Betti
+import ComplexGeometry.Topology.Betti.BettiTorsion
 public import Mathlib.LinearAlgebra.Quotient.Basic
+public import ComplexGeometry.Surface.Inoue.TypeM.Quotient
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Integral first homology of the translation family

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
 
 /-!
 # The exceptional section and the two equations of a pencil member

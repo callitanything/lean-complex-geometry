@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Map.MapTower
-public import ComplexGeometry.Algebra.Affine.FiberEquiv
-public import ComplexGeometry.Topology.GroupAction.Orbit.VerticalImage
+import ComplexGeometry.Surface.Kodaira.Map.MapTower
+import ComplexGeometry.Topology.GroupAction.Orbit.VerticalImage
+public import ComplexGeometry.Algebra.Affine.FiberMap
+public import ComplexGeometry.Surface.Kodaira.Presentation
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Topology.Covering.Homology.LiftPowers
 
 /-!
 # The affine deck group on the plane over a Kodaira surface

@@ -4,6 +4,10 @@ public import ComplexGeometry.Surface.Blowup.Canonical.Ramification
 public import ComplexGeometry.LineBundle.Pullback.PullbackConstant
 public import ComplexGeometry.LineBundle.Tensor.Evaluation
 public import ComplexGeometry.Surface.Exceptional.RationalIntersection
+public import ComplexGeometry.LineBundle.Canonical.Jacobian
+public import ComplexGeometry.Surface.Blowup.Canonical.Exceptional
+public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The canonical bundle and the exceptional curve of a point blow-up

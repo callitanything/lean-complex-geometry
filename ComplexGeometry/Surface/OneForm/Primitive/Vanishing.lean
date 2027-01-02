@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Positive.Rigidity
+import ComplexGeometry.Surface.Divisor.Positive.Rigidity
 public import ComplexGeometry.Surface.OneForm.Primitive.LinearCombination
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Manifold.Germ.GermPersistence
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Identity
+import ComplexGeometry.Surface.OneForm.Primitive.CriticalLocus
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # A form with local primitives cannot vanish along a positive divisor

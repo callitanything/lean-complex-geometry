@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPeriod
+public import ComplexGeometry.Manifold.OneForm.Integral.OneFormPullback
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Naturality and the period obstruction to exactness

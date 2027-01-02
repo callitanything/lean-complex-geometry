@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Iso
-public import ComplexGeometry.Fibration.Evaluation.EvaluationFrame
-public import ComplexGeometry.Fibration.Tube.Section.VerticalTubeMap
+import ComplexGeometry.Fibration.DirectImage.Iso
+import ComplexGeometry.Fibration.Evaluation.EvaluationFrame
+import ComplexGeometry.Fibration.Tube.Section.VerticalTubeMap
+public import ComplexGeometry.Fibration.DirectImage.Map
+public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
+import ComplexGeometry.Fibration.Tube.Section.TubeMap
 
 /-!
 # An evaluation multiplier of order zero gives a direct image line

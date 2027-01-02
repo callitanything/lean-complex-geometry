@@ -1,6 +1,9 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechFrame
 public import ComplexGeometry.LineBundle.Section.Power.IntegralFlatFrames
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCech
+import ComplexGeometry.LineBundle.Tensor.Local
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Local coefficients of a Čech primitive in flat frames

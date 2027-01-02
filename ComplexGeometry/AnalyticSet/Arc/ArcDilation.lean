@@ -2,8 +2,8 @@ module
 
 public import ComplexGeometry.Divisor.Arc.ArcOrder
 public import ComplexGeometry.Curve.Map.CurveRamification
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Representing transverse germs by unit disks

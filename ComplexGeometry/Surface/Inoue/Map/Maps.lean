@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Map.Lift
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Surface.Inoue.Map.Lift
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+public import ComplexGeometry.Surface.Inoue.Basic
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Conjugacy
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Lifting and descending maps of Inoue surfaces

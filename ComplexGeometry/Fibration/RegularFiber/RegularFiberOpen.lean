@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Fibration.RegularValue.RegularValues
 import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 
 /-!
 # Compatibility of regular fibers with restriction to the base

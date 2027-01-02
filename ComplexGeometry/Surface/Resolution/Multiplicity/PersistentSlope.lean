@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.Equation.AdaptedEquation
-public import ComplexGeometry.Surface.Resolution.Multiplicity.PlaneMultiplicity
+public import ComplexGeometry.Analysis.PlaneCurve.VerticalCenter
+public import ComplexGeometry.Surface.Blowup.PointIncidence
+import ComplexGeometry.Analysis.PlaneCurve.VerticalContact
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # A point of unchanged multiplicity has slope zero in a centered chart

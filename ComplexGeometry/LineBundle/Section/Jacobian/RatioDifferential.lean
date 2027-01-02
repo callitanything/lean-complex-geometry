@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Differential.PowerFrame
-public import ComplexGeometry.LineBundle.Section.Differential.BracketRatio
+import ComplexGeometry.LineBundle.Section.Differential.PowerFrame
+import ComplexGeometry.LineBundle.Section.Differential.BracketRatio
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.LineBundle.Section.Operations
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Covectors calculated in the frame of a nonvanishing section

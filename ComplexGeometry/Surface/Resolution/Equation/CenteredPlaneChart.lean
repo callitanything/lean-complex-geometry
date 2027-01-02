@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.PointIncidence
-public import ComplexGeometry.Topology.PointReplacement.ReplacementMap
+public import ComplexGeometry.Surface.Blowup.PointDirections
+import Mathlib.Geometry.Manifold.Algebra.Monoid
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
 /-!
 # Coordinates centered at a point of a complex surface

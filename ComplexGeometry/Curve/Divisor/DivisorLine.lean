@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Divisor.DivisorChart
 public import ComplexGeometry.LineBundle.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # The holomorphic line of an integral divisor on a smooth curve

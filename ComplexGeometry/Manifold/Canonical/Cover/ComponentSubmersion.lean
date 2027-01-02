@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
-public import ComplexGeometry.Fibration.LocalProduct.Ehresmann
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
+import ComplexGeometry.Fibration.LocalProduct.Ehresmann
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Families arising from one component of a canonical root cover

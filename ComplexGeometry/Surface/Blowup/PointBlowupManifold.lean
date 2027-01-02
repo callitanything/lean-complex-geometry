@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.PointBlowupTransition
+import ComplexGeometry.Surface.Blowup.PointBlowupTransition
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # The holomorphic blow-up and its projection

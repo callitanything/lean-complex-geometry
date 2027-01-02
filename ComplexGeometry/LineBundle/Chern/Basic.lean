@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Continuous.FlatFrame
-public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 public import ANNS.ChapterII.FlatChernSingular
+public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
+public import ComplexGeometry.LineBundle.Presentation
+import ComplexGeometry.LineBundle.Continuous.ContinuousRefinement
 
 /-!
 # Integral first Chern class of a holomorphic line bundle

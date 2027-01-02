@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.FiberTwist
-public import ComplexGeometry.Divisor.Structure.SectionIncrement
-public import ComplexGeometry.Divisor.Structure.RestrictionBound
+import ComplexGeometry.Fibration.LinearSystem.FiberTwist
+import ComplexGeometry.Divisor.Structure.SectionIncrement
+import ComplexGeometry.Divisor.Structure.RestrictionBound
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Tensor.Local
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
 # An upper bound by repeated restriction to one regular fiber

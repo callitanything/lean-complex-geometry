@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Homology.Singular.SingularLoops
+public import ComplexGeometry.Topology.Homology.Singular.SingularQuotient
+import ComplexGeometry.Topology.Homology.Singular.SingularEdge
 
 /-!
 # Generation of singular one-cycles by loops on a possibly disconnected space

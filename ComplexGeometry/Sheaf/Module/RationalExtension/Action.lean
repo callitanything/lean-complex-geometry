@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Module.RationalExtension.Sections
 public import Mathlib.Algebra.Module.MinimalAxioms
+public import ComplexGeometry.Manifold.Function.Basic
 
 /-!
 # Scalar multiplication of triangular sections

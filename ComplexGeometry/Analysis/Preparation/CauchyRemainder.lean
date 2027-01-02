@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Preparation.DiscCauchy
 public import ComplexGeometry.Analysis.Preparation.AnalyticCoefficients
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 /-!
 # The polynomial part of a Cauchy integral

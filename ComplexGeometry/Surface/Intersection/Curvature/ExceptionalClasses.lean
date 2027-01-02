@@ -1,15 +1,15 @@
 module
 
-public import ComplexGeometry.LineBundle.Curvature.Independence
-public import ComplexGeometry.Surface.Blowup.Numerical.Intersection
-public import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownLength
-public import ComplexGeometry.Surface.Period.Pointwise.ExceptionalPairings
-public import ComplexGeometry.Surface.Intersection.Curvature.Pairing
-public import ComplexGeometry.Surface.Intersection.Positive.IntegralExpansion
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
-public import ComplexGeometry.LineBundle.Pullback.Basic
+import ComplexGeometry.LineBundle.Curvature.Independence
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
 public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import ComplexGeometry.LineBundle.Curvature.Closedness
+public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+import ComplexGeometry.Surface.Blowup.Numerical.LiftDegrees
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Independence of the two exceptional curvature classes

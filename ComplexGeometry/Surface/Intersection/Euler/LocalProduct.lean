@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Topology.Orientation.Product.PlaneOrientation
-public import ComplexGeometry.Curve.Euler.CurvePointClass
+import ComplexGeometry.Curve.Euler.CurvePointClass
 public import ComplexGeometry.LineBundle.Euler.DefiningEuler
 public import ComplexGeometry.Topology.Cohomology.Linear.RetractClass
+public import ComplexGeometry.Topology.Cohomology.Support.SupportedCup
+public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
+import ComplexGeometry.Topology.Orientation.Product.ProductCoordinates
 
 /-!
 # Local evaluation of the Euler class against a class from a smooth curve

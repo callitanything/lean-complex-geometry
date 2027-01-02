@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicInvariance
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicInvariance
 public import Mathlib.Analysis.Complex.Basic
+public import ComplexGeometry.Algebra.Character.InvariantCharacters
 
 /-!
 # Real characters of a cyclic extension of a full lattice

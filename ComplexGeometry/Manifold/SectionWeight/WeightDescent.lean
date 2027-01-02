@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Quotient.DeckDescent
-public import ComplexGeometry.Manifold.Canonical.Section.PowerModule
+import ComplexGeometry.Manifold.Quotient.DeckDescent
+import ComplexGeometry.Manifold.Canonical.Section.PowerModule
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Holomorphic functions of a given weight

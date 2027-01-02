@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Sheaf.DirectImage.HigherImageSections
 public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
+public import ComplexGeometry.Sheaf.DirectImage.PushforwardSections
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
 
 /-!
 # Direct images of modules supported on a fiber in all degrees

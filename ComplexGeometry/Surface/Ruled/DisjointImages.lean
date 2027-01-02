@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.ConstantMap
-public import ComplexGeometry.AnalyticSet.Hypersurface.DoubleImage
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Curve.Sphere.ConstantMap
+import ComplexGeometry.AnalyticSet.Hypersurface.DoubleImage
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Disjoint images of fibers under a two-sheeted projection

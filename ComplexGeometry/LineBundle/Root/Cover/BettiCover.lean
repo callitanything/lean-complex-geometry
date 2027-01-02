@@ -4,6 +4,11 @@ public import ComplexGeometry.LineBundle.Root.Cover.Euler
 public import ComplexGeometry.LineBundle.Root.Component.Degree
 public import ComplexGeometry.LineBundle.Exponential.TorsionBetti
 public import ComplexGeometry.Topology.Covering.Deck.DeckAction
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.LineBundle.Root.Action
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.LineBundle.Root.RootCover
 
 /-!
 # Connected cyclic coverings with prescribed degree and holomorphic Euler characteristic

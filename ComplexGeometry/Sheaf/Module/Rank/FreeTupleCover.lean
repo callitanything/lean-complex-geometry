@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
+import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 
 /-!
 # A cover by finite frames gives a locally free module sheaf

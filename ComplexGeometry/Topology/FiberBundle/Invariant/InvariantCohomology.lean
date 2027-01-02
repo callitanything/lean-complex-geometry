@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantLifts
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantLifts
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMonodromy
 
 /-!
 # Invariant rational cohomology of a fiber

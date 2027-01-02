@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionForms
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionForms
 public import ANNS.ChapterIII.DolbeaultUnderlying
 
 /-!

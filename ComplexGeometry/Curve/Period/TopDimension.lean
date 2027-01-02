@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Betti.BettiDuality
+import ComplexGeometry.Topology.Betti.BettiDuality
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
 public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 public import TauCeti.AlgebraicTopology.Singular.Reduced

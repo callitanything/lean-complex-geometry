@@ -3,6 +3,9 @@ module
 public import ComplexGeometryHRR.ChartCycle
 public import ComplexGeometryHRR.RealToHolomorphic
 public import TauCeti.LinearAlgebra.Complex.Determinant
+public import AtiyahSinger.Topology.HomologicalOrientation
+public import AtiyahSinger.Topology.LocalHomologyChart
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
 
 @[expose] public section
 

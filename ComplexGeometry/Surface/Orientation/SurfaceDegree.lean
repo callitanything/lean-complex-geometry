@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.RegularOrientation
+import ComplexGeometry.Manifold.Topology.RegularOrientation
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Degree one from regular singleton fibers on each component

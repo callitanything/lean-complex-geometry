@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Dolbeault.LocalSymbol
 public import ComplexGeometry.Analysis.Dolbeault.ParityComparison
 public import ANNS.ChapterIII.RiemannianHermitianPair
+public import ANNS.ChapterIII.NormalizedDualBound
+public import ComplexGeometry.Analysis.Dolbeault.ExteriorComparison
+public import ComplexGeometry.Analysis.Dolbeault.LocalSymbol
 
 /-! # The real metric and the antiholomorphic symbol -/
 

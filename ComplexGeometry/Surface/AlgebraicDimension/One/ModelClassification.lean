@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Descent
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
+import ComplexGeometry.Surface.AlgebraicDimension.One.Descent
+import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.One.Classification
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Reduction
 
 /-!
 # Classification of any minimal model using invariants of the original surface

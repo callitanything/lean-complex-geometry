@@ -1,8 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicPrimitive
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
 public import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # A smooth splitting of a holomorphic Čech cocycle

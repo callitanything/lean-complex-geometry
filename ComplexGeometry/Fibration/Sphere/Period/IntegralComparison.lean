@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralSmoothValue
-public import ComplexGeometry.Fibration.Sphere.Period.IntegralLift
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstValueExt
+import ComplexGeometry.Sheaf.Period.Integral.IntegralSmoothValue
+import ComplexGeometry.Fibration.Sphere.Rank.FirstValueExt
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
+public import ComplexGeometry.Sheaf.InverseImage.Germ.SubsetRestriction
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
 # Identification of the global coefficient image by regular fiber values

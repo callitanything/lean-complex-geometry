@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
 public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
-public import ComplexGeometry.Sheaf.Stalk.StalkSection
 import Oka.CechColumns
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
 
 /-!
 # Stalk injections and evaluation on the structure module

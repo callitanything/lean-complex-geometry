@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Product.SumDifferential
 
 /-!
 # Differentiating the square relation in a fixed chart

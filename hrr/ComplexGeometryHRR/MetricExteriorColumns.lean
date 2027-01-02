@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricExteriorNatural
+public import ComplexGeometry.Analysis.Dolbeault.ColumnTransition
 
 @[expose] public section
 

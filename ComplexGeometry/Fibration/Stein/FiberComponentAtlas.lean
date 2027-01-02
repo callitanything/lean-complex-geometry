@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.ComponentCoordinate
-public import ComplexGeometry.Fibration.Stein.CurveQuotientAtlas
-public import ComplexGeometry.Fibration.Curve.CurveMapDescent
+import ComplexGeometry.Fibration.Stein.ComponentCoordinate
+import ComplexGeometry.Fibration.Stein.CurveQuotientAtlas
+import ComplexGeometry.Fibration.Curve.CurveMapDescent
+public import ComplexGeometry.Fibration.Stein.CurveQuotientChart
+public import ComplexGeometry.Topology.Map.Components.FiberComponentSpace
+import ComplexGeometry.Topology.Covering.Quotient.QuotientCoordinate
 
 /-!
 # A complex atlas on the space of fiber components of a proper open map

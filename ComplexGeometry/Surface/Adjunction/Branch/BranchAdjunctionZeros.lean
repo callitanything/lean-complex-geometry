@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedSmoothEquation
+import ComplexGeometry.Divisor.Reduced.ReducedSmoothEquation
 public import ComplexGeometry.Surface.Adjunction.Branch.BranchAdjunction
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Where the adjunction map of a branch vanishes

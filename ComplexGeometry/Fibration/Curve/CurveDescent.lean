@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.CurveFiberConstant
-public import ComplexGeometry.Curve.Chart.CurveHolomorphic
-public import ComplexGeometry.Fibration.Curve.CurveOpenMap
+import ComplexGeometry.Fibration.Connected.CurveFiberConstant
+import ComplexGeometry.Curve.Chart.CurveHolomorphic
 public import ComplexGeometry.Manifold.Function.Basic
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Descent of holomorphic functions to a smooth curve

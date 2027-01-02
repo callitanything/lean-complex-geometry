@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Finite.Cover.CoverPullback
-public import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Sheaf.Finite.Cover.CoverPullback
+import ComplexGeometry.Manifold.Covering.FiniteCover
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # Pullback in degree one along a compact local biholomorphism

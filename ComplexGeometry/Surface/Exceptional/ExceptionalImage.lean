@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Canonical.JacobianAlong
+import ComplexGeometry.LineBundle.Canonical.JacobianAlong
 public import ComplexGeometry.Surface.Exceptional.Basic
 
 /-!

@@ -6,6 +6,14 @@ public import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
 public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+public import ComplexGeometry.Surface.Blowup.Basic
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+public import ComplexGeometry.Surface.ProjectivePlane.Atlas
+public import ComplexGeometry.Surface.ProjectivePlane.Compact
+public import ComplexGeometry.Surface.ProjectivePlane.Separation
+public import ComplexGeometry.Topology.Betti.BettiDuality
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 @[expose] public section
 

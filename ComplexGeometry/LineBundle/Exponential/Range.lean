@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Exponential.Class
-public import ComplexGeometry.LineBundle.Log.LogChern
+import ComplexGeometry.LineBundle.Log.LogChern
 public import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Chern.Comparison
 
 /-!
 # Exactness at the Picard group

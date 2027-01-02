@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdge
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.BoundaryAcyclic
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.GlobalBoundaries
+import ComplexGeometry.Sheaf.Cohomology.Connecting.BoundaryAcyclic
+import ComplexGeometry.Sheaf.Cohomology.Connecting.GlobalBoundaries
 
 /-!
 # Low-degree criteria for the edge homomorphism

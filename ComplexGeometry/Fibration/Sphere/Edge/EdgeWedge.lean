@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Determinant.FirstDeterminantDegree
-public import ComplexGeometry.Fibration.Sphere.Edge.EdgeBasis
-public import ComplexGeometry.Fibration.Sphere.Rank.TupleCover
+import ComplexGeometry.Sheaf.DirectImage.Determinant.FirstDeterminantDegree
+import ComplexGeometry.Fibration.Sphere.Edge.EdgeBasis
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Determinant.DeterminantLine
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # A cohomology basis from restrictions to one regular fiber

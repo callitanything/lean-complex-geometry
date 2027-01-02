@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
 
 /-!
 # The differential of a reduced equation at a regular point

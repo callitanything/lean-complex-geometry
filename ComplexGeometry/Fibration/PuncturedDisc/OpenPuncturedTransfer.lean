@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Topology.Sets.Opens
+import Mathlib.Tactic.Positivity.Finset
 public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
 
 /-!

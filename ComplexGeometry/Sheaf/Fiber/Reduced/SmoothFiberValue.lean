@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberStructure
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberValueMap
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberStructure
+import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberValueMap
+public import ComplexGeometry.Sheaf.Fiber.Evaluation.LocalFiberValue
 
 /-!
 # Evaluation on the smooth fiber and evaluation on the fiber divisor

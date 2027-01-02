@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The total defect of a compact reduced curve

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Resolution.Equation.CenteredPlaneChart
+public import ComplexGeometry.Topology.PointReplacement.ReplacementMap
 
 /-!
 # The topological blow-up of a complex surface at a point

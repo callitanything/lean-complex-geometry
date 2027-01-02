@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.PuncturedSpace.TrappingLevel
-public import ComplexGeometry.Topology.PuncturedSpace.TrappingSphere
-public import ComplexGeometry.Topology.GroupAction.Proper.CompactRepresentatives
-public import ComplexGeometry.Topology.PuncturedSpace.PuncturedShell
+import ComplexGeometry.Topology.PuncturedSpace.TrappingLevel
+import ComplexGeometry.Topology.PuncturedSpace.TrappingSphere
+import ComplexGeometry.Topology.GroupAction.Proper.CompactRepresentatives
+import ComplexGeometry.Topology.PuncturedSpace.PuncturedShell
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Topology.Connected.PathConnected
 
 /-!
 # The cyclic subgroup of a punctured-space action

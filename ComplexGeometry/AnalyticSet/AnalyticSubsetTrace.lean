@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Basic
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
 public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
+public import ComplexGeometry.AnalyticSet.Period.DiscPeriodTest
 
 /-!
 # Complements of closed analytic subsets

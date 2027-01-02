@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.PrincipalMeridians
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Divisor.Meridian.PrincipalMeridians
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.Complex.Basic
+import ComplexGeometry.LineBundle.Chern.Operations
+import Mathlib.Algebra.CharZero.Infinite
 
 /-!
 # First homology of the plane with finitely many punctures

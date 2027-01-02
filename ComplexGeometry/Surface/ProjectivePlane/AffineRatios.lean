@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.SectionBasis
+import ComplexGeometry.Surface.ProjectivePlane.SectionBasis
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.LineBundle.Section.Differential.CenteredRatio
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+import ComplexGeometry.Surface.ProjectivePlane.BasePoint
+import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
+import ComplexGeometry.Curve.Branch.BranchPair
 
 /-!
 # Existence, uniqueness and nonsingularity in each affine coordinate system

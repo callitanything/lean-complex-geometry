@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Coordinates.SphereGauge
-public import ComplexGeometry.Surface.Exceptional.Coordinates.SphereCovectors
-public import ComplexGeometry.Divisor.NormalBundle.NormalChart
+import ComplexGeometry.Surface.Exceptional.Coordinates.SphereCovectors
+import ComplexGeometry.Divisor.NormalBundle.NormalChart
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # Local tangent and normal frames in a fixed ambient chart

@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Analysis.Cauchy.HolomorphicIntegral
 public import Mathlib.Analysis.Complex.HasPrimitives
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Resolution.HorseshoeComparison
+import ComplexGeometry.Algebra.Homological.Resolution.HorseshoeComparison
 public import ComplexGeometry.Algebra.Homological.Boundary.DerivedBoundary
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 

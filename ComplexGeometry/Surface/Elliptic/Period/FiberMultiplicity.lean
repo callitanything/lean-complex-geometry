@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ReducedMultiplicityOne
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.Surface.Divisor.Component.ReducedMultiplicityOne
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
 public import ComplexGeometry.Surface.Fibration.Divisor.VerticalCanonicalFactor
 
 /-!

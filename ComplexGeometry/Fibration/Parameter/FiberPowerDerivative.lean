@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Curve.Map.FiberPowerCharts
-public import ComplexGeometry.Curve.Trace.DifferentialTraceChart
+import ComplexGeometry.Curve.Trace.DifferentialTraceChart
 public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # The trace summand in a power chart

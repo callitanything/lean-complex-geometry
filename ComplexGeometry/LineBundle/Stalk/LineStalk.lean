@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Frame.FrameGerm
 public import ComplexGeometry.Curve.Point.Kernel
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
 
 /-!
 # Local equations and stalks of holomorphic lines

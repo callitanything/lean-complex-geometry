@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Map.FiberRootSums
+import ComplexGeometry.Curve.Map.FiberRootSums
 public import ComplexGeometry.Fibration.Parameter.FiberPowerDerivative
-public import ComplexGeometry.Analysis.PowerResidue.PowerResidueRegular
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueRegular
+public import ComplexGeometry.Analysis.PowerResidue.Basic
+public import ComplexGeometry.Curve.Map.FiberRootCover
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueIntegral
 
 /-!
 # A local coefficient for the trace of a holomorphic differential

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Pullback of a holomorphic line bundle

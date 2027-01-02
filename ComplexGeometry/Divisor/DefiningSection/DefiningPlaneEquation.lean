@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Arc.PlaneArcOrder
 public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Equation.PlaneEquation
+public import ComplexGeometry.Surface.Blowup.Basic
+public import ComplexGeometry.Surface.Blowup.PointIncidence
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+import ComplexGeometry.Surface.Resolution.Equation.PlaneInverse
 
 /-!
 # Equations of transverse sections in plane charts

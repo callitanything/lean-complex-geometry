@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometry.Manifold.Modification.MeromorphicDescent
 public import ComplexGeometry.Surface.MinimalModel.Invariants
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The meromorphic field of a minimal model

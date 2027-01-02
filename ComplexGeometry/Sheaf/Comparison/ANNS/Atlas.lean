@@ -3,11 +3,11 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ComplexGeometry.Sheaf.Cohomology.Basic
 public import ComplexGeometry.Manifold.Germ.ScalarGerm
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
-public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import ANNS.ChapterIII.OkaManifoldAtlas
 public import ANNS.ChapterIII.AtlasDimension
 public import ANNS.ChapterIII.PureCharts
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # The structure sheaf in finite complex coordinates

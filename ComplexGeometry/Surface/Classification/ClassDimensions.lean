@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Classification.PositiveDimension
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.ExcludedFibrations
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Dimension
-public import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.ExcludedFibrations
+import ComplexGeometry.Surface.Bielliptic.Presentation.Dimension
+import ComplexGeometry.Surface.MinimalModel.Torsion
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Kodaira.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.Kodaira.Order
 
 /-!
 # Dimension restrictions for the named surface classes

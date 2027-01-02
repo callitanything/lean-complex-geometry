@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Gradient
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Scalar.OfModule
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Cotangent
+public import ComplexGeometry.Surface.OneForm.DeRham.ChartChange
+import ComplexGeometry.Surface.OneForm.DeRham.ExteriorLinearity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The exterior differential with values in the canonical module

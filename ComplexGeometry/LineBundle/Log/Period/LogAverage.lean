@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.LogCoboundary
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicAverage
-public import ComplexGeometry.LineBundle.Log.LogPullback
+import ComplexGeometry.LineBundle.Log.LogCoboundary
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicAverage
+import ComplexGeometry.LineBundle.Log.LogPullback
+public import ComplexGeometry.LineBundle.Log.LogClass
+import ComplexGeometry.LineBundle.Log.LogPrimitive
 
 /-!
 # Descent of a holomorphic primitive by the normalized trace

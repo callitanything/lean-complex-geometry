@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Numerical.SignedTransform
+public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
+import ComplexGeometry.Surface.Blowup.Numerical.Intersection
+import ComplexGeometry.Surface.Blowup.Numerical.RiemannRoch
 
 /-!
 # Tensor products and the Euler characteristic of signed transforms

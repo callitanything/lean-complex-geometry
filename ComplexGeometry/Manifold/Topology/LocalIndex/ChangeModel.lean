@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceZero
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Transport of preferred tangent coordinates to an equivalent model

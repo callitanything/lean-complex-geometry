@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Algebra.Period.RationalAction
-public import ComplexGeometry.Algebra.Period.KernelSplit
-public import ComplexGeometry.Algebra.Period.AreaBound
+import ComplexGeometry.Algebra.Period.KernelSplit
+import ComplexGeometry.Algebra.Period.AreaBound
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Uniform entry bounds for rational transformations preserving a period kernel

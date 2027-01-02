@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Primary.PrimaryHomology
 public import ComplexGeometry.Surface.Kodaira.Shear.ShearQuotient
+import ComplexGeometry.Algebra.GroupExtension.Central.SplitAbelianization
+import ComplexGeometry.Algebra.GroupExtension.Central.TwoGenerators
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # The commutator lattice of a shear quotient

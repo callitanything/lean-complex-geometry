@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.FiberPoint
-public import ComplexGeometry.Surface.Ruled.FiberLine
-public import ComplexGeometry.LineBundle.Section.Triviality
+import ComplexGeometry.Surface.Ruled.FiberPoint
+import ComplexGeometry.Surface.Ruled.FiberLine
+import ComplexGeometry.LineBundle.Section.Triviality
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.LineBundle.Tensor.Local
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # Two sections of a rational fibration compared along a third

@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
-public import ComplexGeometry.Sheaf.Coherent.Grauert
-public import ComplexGeometry.Sheaf.Support.SupportGerm
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
+import ComplexGeometry.Sheaf.Coherent.Grauert
+import ComplexGeometry.Sheaf.Support.SupportGerm
+import ComplexGeometry.LineBundle.Frame.LocalFrame
 public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+public import ComplexGeometry.LineBundle.Section.Restriction
 
 /-!
 # Nonzero germs of the direct image of a line under a modification

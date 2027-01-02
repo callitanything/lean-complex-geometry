@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Differential.BracketRatio
+import ComplexGeometry.LineBundle.Section.Differential.BracketRatio
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # Differentials of centered ratios and linear combinations

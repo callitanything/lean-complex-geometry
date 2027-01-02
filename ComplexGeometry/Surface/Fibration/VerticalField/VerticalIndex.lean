@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.WedgeIndex
-public import ComplexGeometry.Surface.Fibration.VerticalField.LocalCoefficient
+import ComplexGeometry.Surface.Fibration.VerticalField.WedgeIndex
+import ComplexGeometry.Surface.Fibration.VerticalField.LocalCoefficient
+public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceZero
+public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
+public import ComplexGeometry.Surface.Intersection.Equation.WedgeForm
+import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
 /-!
 # Local index data for a continuous multiple of a vertical field

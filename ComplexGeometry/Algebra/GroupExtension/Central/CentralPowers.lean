@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Central.TwoGenerators
+public import Mathlib.GroupTheory.Commutator.Basic
 
 /-!
 # Commutators and finite-index restrictions of central extensions

@@ -2,7 +2,6 @@ module
 
 public import ComplexGeometry.Manifold.Germ.GermPullback
 public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
-public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!
 # Local intersection algebras under a change of coordinates

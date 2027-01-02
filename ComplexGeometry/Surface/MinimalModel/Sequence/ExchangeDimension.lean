@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.DisjointDimension
-public import ComplexGeometry.Surface.MinimalModel.Sequence.ExchangeBlowdowns
-public import ComplexGeometry.Surface.MinimalModel.Meromorphic
+import ComplexGeometry.Surface.Exceptional.DisjointDimension
+import ComplexGeometry.Surface.MinimalModel.Meromorphic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Contraction.Manifold
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import ComplexGeometry.Surface.MinimalModel.Sequence.CommutingContractions
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Exchanging first blowdowns in algebraic dimension at most one

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Period.SingularArea
-public import ComplexGeometry.Curve.Period.CombinationMap
-public import ComplexGeometry.Topology.Cohomology.Rational.WeightedArea
+import ComplexGeometry.Curve.Period.SingularArea
+import ComplexGeometry.Curve.Period.CombinationMap
+import ComplexGeometry.Topology.Cohomology.Rational.WeightedArea
+public import ComplexGeometry.Algebra.Period.Area
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Topology.Cohomology.Rational.CochainRestriction
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
 
 /-!
 # Nonzero holomorphic relations have nonzero area

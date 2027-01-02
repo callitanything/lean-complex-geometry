@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.DenseExtension
+import ComplexGeometry.LineBundle.Section.DenseExtension
 public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Testing divisibility by local equations

@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Filling.FilledFrame
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralSectionLift
-public import ComplexGeometry.Fibration.PuncturedDisc.RegularDiscCover
+import ComplexGeometry.Fibration.Tube.Filling.FilledFrame
+import ComplexGeometry.Sheaf.Period.Integral.IntegralSectionLift
+import ComplexGeometry.Fibration.PuncturedDisc.RegularDiscCover
 public import ComplexGeometry.Fibration.IntegralFrame.RegularIntegralValue
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # A single rational class inducing the prescribed integral section on every regular fiber

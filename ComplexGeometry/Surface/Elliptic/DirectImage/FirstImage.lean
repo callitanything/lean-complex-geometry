@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveBaseEdge
-public import ComplexGeometry.Surface.Fibration.DirectImage.HolomorphicSecondVanishing
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveBaseEdge
+import ComplexGeometry.Surface.Fibration.DirectImage.HolomorphicSecondVanishing
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
 
 /-!
 # The first image and numerical invariants of a genus one fibration

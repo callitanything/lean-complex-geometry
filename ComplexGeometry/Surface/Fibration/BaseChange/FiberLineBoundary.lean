@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineParameter
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineRestriction
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The boundary after restriction to a Cartier fiber in arbitrary degree

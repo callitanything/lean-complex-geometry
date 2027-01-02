@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.StructureResolution.PrincipalPartLift
-public import ComplexGeometry.Curve.Residue.ScalarFormResidue
+import ComplexGeometry.Curve.Residue.ScalarFormResidue
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Basic
 
 /-!
 # A single differential for two systems of principal parts

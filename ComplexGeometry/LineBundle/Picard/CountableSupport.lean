@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Factorization.ComponentProduct
+import ComplexGeometry.Divisor.Factorization.ComponentProduct
 public import ComplexGeometry.Curve.Divisor.Section.EffectiveSupport
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
 
 /-!
 # Countability of line classes with a prescribed compact support

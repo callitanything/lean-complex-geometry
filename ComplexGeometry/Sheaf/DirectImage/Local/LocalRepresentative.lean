@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Scalar.LocalMapExt
+import ComplexGeometry.Sheaf.Module.Scalar.LocalMapExt
 public import ComplexGeometry.Sheaf.Open.Structure.OpenInclusionUnit
+public import ComplexGeometry.Sheaf.Open.Restriction.RestrictedSections
 
 /-!
 # Writing a local map using two global morphisms

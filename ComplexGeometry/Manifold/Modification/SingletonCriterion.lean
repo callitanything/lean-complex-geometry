@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.ProperDominant
+import ComplexGeometry.Manifold.Modification.ProperDominant
 public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
-public import ComplexGeometry.AnalyticSet.AnalyticComponents
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.AnalyticSet.AnalyticComponents
+import ComplexGeometry.AnalyticSet.AnalyticLoci
 
 /-!
 # Regular singletons outside a finite set give a modification

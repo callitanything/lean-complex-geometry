@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticeTrace
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Finite enlargements of a full lattice

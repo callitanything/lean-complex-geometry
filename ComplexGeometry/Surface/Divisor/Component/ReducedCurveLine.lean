@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedUnion
-public import ComplexGeometry.Surface.Normalization.Euler
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Divisor.Reduced.ReducedUnion
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
 
 /-!
 # Divisor line and numerical invariants of a reduced curve

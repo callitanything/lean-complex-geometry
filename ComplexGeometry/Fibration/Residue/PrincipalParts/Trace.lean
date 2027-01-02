@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.PrincipalParts.Boundary
 public import ComplexGeometry.Fibration.Residue.Trace.ResidueTraceHom
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The residue on the quotient by lifted principal parts

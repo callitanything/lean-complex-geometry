@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
 
 /-!
 # Detecting nonconstant maps by rational cohomology in degree one

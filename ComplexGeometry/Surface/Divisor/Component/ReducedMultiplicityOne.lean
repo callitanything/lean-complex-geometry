@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
-public import ComplexGeometry.Divisor.DefiningSection.Basic
 
 /-!
 # The geometric multiplicity of a nonempty reduced divisor

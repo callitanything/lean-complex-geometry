@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.ResolvePoint
+import ComplexGeometry.Surface.Resolution.ResolvePoint
+public import ComplexGeometry.Surface.Resolution.MaximalMultiplicity
+public import ComplexGeometry.Surface.Resolution.ResolutionOn
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Removing the finite set of singular points of maximal multiplicity

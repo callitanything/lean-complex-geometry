@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Basic
-public import ComplexGeometry.LineBundle.Picard.Order
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # K3 and properly elliptic surfaces

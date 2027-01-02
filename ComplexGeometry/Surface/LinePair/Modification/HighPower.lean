@@ -1,7 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Modification.Transform
-public import ComplexGeometry.Surface.Intersection.Curvature.Blowup
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Vanishing for high powers and both adjoint lines

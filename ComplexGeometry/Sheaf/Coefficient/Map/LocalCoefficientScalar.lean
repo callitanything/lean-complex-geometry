@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalarEnd
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalarEnd
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientSection
 
 /-!

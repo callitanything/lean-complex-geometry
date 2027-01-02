@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Map.DiscEllipticMap
-public import ComplexGeometry.Fibration.Sphere.Period.PeriodClasses
+import ComplexGeometry.Fibration.Period.Map.DiscEllipticMap
+import ComplexGeometry.Fibration.Sphere.Period.PeriodClasses
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # One elliptic curve for all irreducible fibers over the sphere

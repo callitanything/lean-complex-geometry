@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalComparison
-public import ComplexGeometry.Fibration.Tube.Section.VerticalTube
-public import ComplexGeometry.Fibration.Tube.Section.TubeMap
+import ComplexGeometry.Fibration.VerticalDivisor.VerticalComparison
+import ComplexGeometry.Fibration.Tube.Section.TubeMap
+public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
+import ComplexGeometry.Divisor.Residual.ResidualGeneration
+import ComplexGeometry.Fibration.Curve.CurveDescent
+import ComplexGeometry.LineBundle.Frame.FrameComparison
 
 /-!
 # The comparison for a vertical section is bijective over every tube

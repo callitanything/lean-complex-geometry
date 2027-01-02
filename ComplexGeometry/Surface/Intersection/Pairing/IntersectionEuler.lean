@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Euler.CurveEulerDegree
-public import ComplexGeometry.LineBundle.Euler.LineEulerPullback
+import ComplexGeometry.Curve.Euler.CurveEulerDegree
+import ComplexGeometry.LineBundle.Euler.LineEulerPullback
 public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import ComplexGeometry.Curve.RiemannRoch.EffectiveEulerNumber
 
 /-!
 # Evaluating a line on the homology class of a compact curve

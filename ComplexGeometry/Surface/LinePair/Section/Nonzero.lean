@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Section.Vanishing
+import ComplexGeometry.Surface.LinePair.Section.Vanishing
 public import ComplexGeometry.Surface.Metric.Adjoint.Perturbation
-public import ComplexGeometry.Surface.Metric.SelfDual.Orientation
-public import ComplexGeometry.Surface.Metric.SelfDual.Hermitian
+import ComplexGeometry.Surface.Metric.SelfDual.Orientation
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.Surface.LinePair.Section.Bundle
+import ComplexGeometry.Manifold.Hermitian.Existence
+import ComplexGeometry.Surface.LinePair.Equation.Alternative
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Nonvanishing of the rows

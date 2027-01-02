@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.EffectiveCriterion
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
+import ComplexGeometry.Surface.AlgebraicDimension.QuadraticGrowth
 
 /-!
 # Positive canonical square in the presence of a pluricanonical section

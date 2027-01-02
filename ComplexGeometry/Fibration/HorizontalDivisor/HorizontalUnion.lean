@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalFamily
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalFamily
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalCurve
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTubeDisc
 
 /-!
 # A common base open for finitely many boxes

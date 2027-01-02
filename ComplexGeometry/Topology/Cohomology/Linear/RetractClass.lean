@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Support.SupportedPoint
+public import ComplexGeometry.Topology.Cohomology.Support.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Classes on a neighborhood of a retract

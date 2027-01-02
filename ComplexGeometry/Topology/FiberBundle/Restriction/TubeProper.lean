@@ -4,6 +4,8 @@ public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 public import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.LocalAtTarget
 import Mathlib.Topology.Connected.Clopen
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Proper projections and connected tubes

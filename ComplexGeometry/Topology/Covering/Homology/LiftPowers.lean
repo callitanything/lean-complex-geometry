@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.DeckInclusion
-public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Covering.Deck.DeckInclusion
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Covering.Quotient
+import ComplexGeometry.Topology.Covering.Deck.DeckAction
 
 /-!
 # Lifting periods through the intermediate space of a finite covering

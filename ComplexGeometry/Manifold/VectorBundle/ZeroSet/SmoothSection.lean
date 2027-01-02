@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Elimination
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Elimination
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+public import TauCeti.Topology.VectorBundle.Orientation.EulerClass
+import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
+import TauCeti.Geometry.Manifold.VectorBundle.Section.Nonvanishing
 
 /-!
 # Smoothing a nowhere vanishing continuous section

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.MaximalVanishingExistence
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.Divisor.Multiplicity.MaximalVanishing
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Residual.ResidualHom
+import ComplexGeometry.Divisor.Residual.VanishingCriterion
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A residual section cannot vanish on a whole component after maximal division

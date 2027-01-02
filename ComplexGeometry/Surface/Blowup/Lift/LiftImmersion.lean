@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.Multiplicity.SimpleContact
-public import ComplexGeometry.Curve.Point.Section
+import ComplexGeometry.Surface.Resolution.Multiplicity.SimpleContact
+public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Lifting immersions and embedded curves through a blow-up

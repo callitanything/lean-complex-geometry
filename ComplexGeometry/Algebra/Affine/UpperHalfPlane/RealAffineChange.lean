@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineCharacter
+import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineCharacter
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealUpperAffine
 
 /-!
 # Changing real affine coordinates

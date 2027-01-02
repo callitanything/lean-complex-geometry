@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.DirectImage.FirstImage
-public import ComplexGeometry.Surface.Elliptic.DirectImage.StructureDuality
-public import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
-public import ComplexGeometry.Curve.RiemannRoch.SectionBounds
-public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.DirectImage.FirstImage
+import ComplexGeometry.Surface.Elliptic.DirectImage.StructureDuality
+import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # The irregularity and geometric genus over a curve of genus zero

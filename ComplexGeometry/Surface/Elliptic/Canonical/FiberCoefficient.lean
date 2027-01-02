@@ -1,9 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Adjunction.FiberAdjointTorsion
-public import ComplexGeometry.Surface.Elliptic.Nodal.NodalAdjointTrivial
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberExtension
-public import ComplexGeometry.Surface.Normalization.FiniteNormalization
+import ComplexGeometry.Surface.Elliptic.Adjunction.FiberAdjointTorsion
+import ComplexGeometry.Surface.Elliptic.Nodal.NodalAdjointTrivial
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberExtension
+import ComplexGeometry.Surface.Normalization.FiniteNormalization
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Divisor.Connected.NontrivialDivisorLine
+import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointOrder
+import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberOrder
+import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+import ComplexGeometry.Surface.Fibration.Divisor.FiberFactorDegree
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Normalization.Euler
 
 /-!
 # The geometric coefficient of a multiple fiber of a relatively minimal surface

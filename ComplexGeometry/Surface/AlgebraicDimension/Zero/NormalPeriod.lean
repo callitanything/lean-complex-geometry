@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
-public import ComplexGeometry.LineBundle.Exponential.Kernel
-public import ComplexGeometry.LineBundle.Exponential.Range
-public import ComplexGeometry.Curve.Period.RealImage
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
+import ComplexGeometry.LineBundle.Exponential.Kernel
+import ComplexGeometry.LineBundle.Exponential.Range
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
 
 /-!
 # A topologically trivial line with a trivial restriction to a genus-one curve

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.LineBundle.Section.Operations
 
 /-!
 # Negative powers of a line with a nonzero effective divisor

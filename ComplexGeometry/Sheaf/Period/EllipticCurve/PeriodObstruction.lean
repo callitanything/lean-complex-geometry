@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Integral.ConstantPullback
-public import ComplexGeometry.Curve.NoMaps
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticPeriods
-public import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Topology.Cohomology.Integral.ConstantPullback
+import ComplexGeometry.Curve.NoMaps
+import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticPeriods
+import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The obstruction to two integral periods with nonreal ratio

@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 public import ANNS.ChapterIII.BundleOpenSections
-public import ComplexGeometry.LineBundle.Sheaf.LocallyFree
+public import ComplexGeometry.LineBundle.Section.Restriction
 
 /-!
 # Coordinate descriptions of holomorphic sections

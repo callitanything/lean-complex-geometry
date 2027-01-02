@@ -20,6 +20,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from imports import check_imports  # noqa: E402
 from interface import check_interface  # noqa: E402
 from libraries import ADAPTED, AXIOMS, IMPORTED, LIBRARIES, PROJECTS, VENDORED  # noqa: E402
 
@@ -190,6 +191,7 @@ def main():
         parser.error("--overlap-interface requires --example-jobs 2")
     with stage("Inventory", args.timings):
         modules, mathlib = inventory()
+        check_imports(ROOT)
     if args.cache:
         with stage("Mathlib", args.timings):
             run("lake", "exe", "cache", "get", *mathlib)

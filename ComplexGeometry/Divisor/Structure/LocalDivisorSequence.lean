@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.LocalContraction
-public import ComplexGeometry.Sheaf.Module.Frame.FrameScalar
-public import ComplexGeometry.Divisor.Restriction.DivisorTraceSequence
-public import ComplexGeometry.Sheaf.Fiber.Structure.ExactLocalEquation
+import ComplexGeometry.Divisor.Equation.LocalContraction
+import ComplexGeometry.Sheaf.Module.Frame.FrameScalar
+import ComplexGeometry.Divisor.Restriction.DivisorTraceSequence
+import ComplexGeometry.Sheaf.Fiber.Structure.ExactLocalEquation
+public import ComplexGeometry.Divisor.Structure.DivisorFunctions
+public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
 
 /-!
 # The exact divisor sequence in a trivialization along the support

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SphereExtension
+public import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Replacing a section on a closed ball

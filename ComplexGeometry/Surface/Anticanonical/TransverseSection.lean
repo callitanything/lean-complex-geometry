@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.SectionCoordinates
-public import ComplexGeometry.LineBundle.Section.Jacobian.ZeroLocus
-public import ComplexGeometry.Divisor.DefiningSection.Basic
+import ComplexGeometry.Surface.Anticanonical.SectionCoordinates
+import ComplexGeometry.LineBundle.Section.Jacobian.ZeroLocus
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
 
 /-!
 # The ramification divisor of a degree-one pencil

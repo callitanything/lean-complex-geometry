@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionSymmetry
-public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
-public import ComplexGeometry.Curve.Degree.DegreeReparametrization
-public import ComplexGeometry.Manifold.Embedding.EmbeddingLift
+import ComplexGeometry.Surface.Intersection.Local.IntersectionSymmetry
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
+import ComplexGeometry.Curve.Degree.DegreeReparametrization
+import ComplexGeometry.Manifold.Embedding.EmbeddingLift
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
 
 /-!
 # Symmetry and independence of parametrizations for smooth curves

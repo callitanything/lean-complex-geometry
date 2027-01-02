@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Disc.Root.DiscSelection
+import ComplexGeometry.Analysis.Disc.Root.DiscSelection
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import ComplexGeometry.Analysis.Disc.Trace.DiscMoments
 
 /-!
 # Lifting paths through a multiple root

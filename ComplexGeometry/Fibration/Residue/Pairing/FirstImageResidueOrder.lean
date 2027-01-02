@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.Pairing.ResidueUnit
-public import ComplexGeometry.Fibration.Parameter.ParameterMultiplicity
-public import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidueTest
+import ComplexGeometry.Fibration.Residue.Pairing.ResidueUnit
+import ComplexGeometry.Fibration.Parameter.ParameterMultiplicity
+import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidueTest
+public import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidue
 
 /-!
 # An order criterion for the first image residue to be an isomorphism

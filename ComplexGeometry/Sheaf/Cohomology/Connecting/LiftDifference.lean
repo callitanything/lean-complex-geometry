@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Stalk.StalkEvaluationExtension
+public import ComplexGeometry.Sheaf.Stalk.StalkSection
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Holomorphicity of the difference of two lifts with the same image germ

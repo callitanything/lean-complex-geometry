@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Homology.Singular.PathChains
-public import ComplexGeometry.Topology.Homology.MayerVietoris.MayerVietorisSplit
+import ComplexGeometry.Topology.Homology.Singular.PathChains
+import ComplexGeometry.Topology.Homology.MayerVietoris.MayerVietorisSplit
+public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
 
 /-!
 # The connecting class of a loop in two arcs

@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantCohomology
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantExtension
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductKernel
-public import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantExtension
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductKernel
+import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
+public import ComplexGeometry.Topology.Plane.PlaneCover
+import ComplexGeometry.Topology.Cohomology.Linear.CompatibleFunctionals
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
 
 /-!
 # The degree-one exact sequence for a base covered by two planes

@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.Curve.Sphere.Charts
-public import ComplexGeometry.Topology.Homotopy.SimplyConnectedUnion
+import ComplexGeometry.Topology.Homotopy.SimplyConnectedUnion
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Simple connectivity of the Riemann sphere by its two affine charts

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Disc.DiscPlaneCover
-public import ComplexGeometry.Fibration.Tube.Filling.IntegralTube
+import ComplexGeometry.Fibration.Tube.Disc.DiscPlaneCover
+import ComplexGeometry.Fibration.Tube.Filling.IntegralTube
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # An integral frame on the regular locus controls each smaller disc and punctured disc

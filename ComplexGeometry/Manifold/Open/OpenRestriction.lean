@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Open inclusions and restrictions of local diffeomorphisms

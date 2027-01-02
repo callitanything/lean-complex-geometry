@@ -1,12 +1,14 @@
 module
 
 public import ComplexGeometry.Topology.Plane.PlaneCover
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductDeformation
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductComponents
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.PlaneProducts
-public import ComplexGeometry.Topology.Homotopy.HomotopicMaps
-public import ComplexGeometry.Topology.Homology.MayerVietoris.CoverFunctionals
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductDeformation
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductComponents
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.PlaneProducts
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
+import ComplexGeometry.Topology.Homology.MayerVietoris.CoverFunctionals
 public import Mathlib.Analysis.Convex.Contractible
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.NormalizedProduct
 
 /-!
 # The kernel of projection on degree-one homology

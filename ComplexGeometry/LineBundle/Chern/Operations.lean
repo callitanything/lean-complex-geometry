@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.LineBundle.Chern.Basic
 public import ANNS.ChapterII.FlatChernNatural
+import ComplexGeometry.LineBundle.Continuous.ContinuousRefinement
+import ComplexGeometry.LineBundle.Tensor.Iso
 
 /-!
 # Tensor products and naturality of the first Chern class

@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.FiberPencil
-public import ComplexGeometry.Manifold.Submersion.FiberPairDifferential
-public import ComplexGeometry.Manifold.Chart.IdentifiedModels
-public import ComplexGeometry.Manifold.Product.ComplexProductModel
+import ComplexGeometry.Manifold.Submersion.FiberPairDifferential
+import ComplexGeometry.Manifold.Chart.IdentifiedModels
+import ComplexGeometry.Manifold.Product.ComplexProductModel
+public import ComplexGeometry.Surface.Exceptional.Basic
 
 /-!
 # Passing from fiber coordinates to a local inverse on the total space

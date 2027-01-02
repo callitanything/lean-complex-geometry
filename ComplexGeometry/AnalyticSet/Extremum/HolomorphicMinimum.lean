@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Extremum.HypersurfaceMinimum
+import ComplexGeometry.Analysis.Hypersurface.Extremum.HypersurfaceMinimum
 public import ComplexGeometry.Topology.Connectedness.LocalImaginaryMinimum
 public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import Mathlib.Analysis.Complex.AbsMax
 
 /-!
 # Minimum principles in the ambient manifold and on a hypersurface

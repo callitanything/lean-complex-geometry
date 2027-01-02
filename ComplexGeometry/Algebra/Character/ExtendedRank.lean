@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterRank
+import ComplexGeometry.Algebra.Character.CharacterRank
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Dimension.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Defs
 
 /-!
 # Ranks of character spaces including the infinite case

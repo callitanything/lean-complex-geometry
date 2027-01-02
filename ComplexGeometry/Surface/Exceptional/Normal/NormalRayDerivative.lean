@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Normal.NormalRay
-public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalParametrization
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressions
+import ComplexGeometry.Divisor.NormalBundle.NormalChart
+import ComplexGeometry.Surface.Exceptional.Coordinates.NormalInfinity
 
 /-!
 # The normal derivative is the prescribed generator

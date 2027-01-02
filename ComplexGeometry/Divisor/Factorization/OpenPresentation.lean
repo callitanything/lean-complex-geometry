@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
-public import ComplexGeometry.LineBundle.Section.Restriction
+import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
 
 /-!
 # Presentations on inverse images and restrictions to open sets

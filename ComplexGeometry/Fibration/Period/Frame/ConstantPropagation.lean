@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
+import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
 
 /-!
 # Propagation of nonvanishing to singular fibers of a proper map

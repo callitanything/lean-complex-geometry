@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.SupportedPairing
-public import ComplexGeometry.Surface.Divisor.Component.WeightDecrease
+import ComplexGeometry.Surface.Divisor.Component.SupportedPairing
+import ComplexGeometry.Surface.Divisor.Component.WeightDecrease
 public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
-public import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # A numerically connected part supported in the radical

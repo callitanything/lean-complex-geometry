@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.FiberwiseInoue
-public import ComplexGeometry.Surface.Inoue.Period.SliceGerm
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductCoverSlice
-public import ComplexGeometry.Surface.Inoue.Family.Branch
+import ComplexGeometry.Surface.Inoue.Period.SliceGerm
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductCoverSlice
+import ComplexGeometry.Surface.Inoue.Family.Branch
+public import ComplexGeometry.Surface.Inoue.Map.Equations
+import ComplexGeometry.Topology.Covering.Quotient.QuotientPullback
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
 
 /-!
 # The local coordinate on a topologically trivial family

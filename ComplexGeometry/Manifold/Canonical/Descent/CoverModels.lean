@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Canonical.Invariants
-public import ComplexGeometry.Manifold.Canonical.Growth.ComparisonMultiples
-public import ComplexGeometry.Manifold.Chart.RechartEquiv
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
+import ComplexGeometry.LineBundle.Canonical.Invariants
+import ComplexGeometry.Manifold.Canonical.Growth.ComparisonMultiples
+import ComplexGeometry.Manifold.Chart.RechartEquiv
+import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Kodaira dimension for unramified maps with different model spaces

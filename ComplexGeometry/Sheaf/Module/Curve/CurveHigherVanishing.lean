@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Map.FiniteCurveComponents
-public import ComplexGeometry.Fibration.Sphere.Rank.HigherVanishing
-public import ComplexGeometry.Sheaf.Coherent.Grauert
-public import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
+import ComplexGeometry.Curve.Map.FiniteCurveComponents
+import ComplexGeometry.Fibration.Sphere.Rank.HigherVanishing
+import ComplexGeometry.Sheaf.Coherent.Grauert
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
 public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+import ComplexGeometry.Curve.Sphere.Basic
 
 /-!
 # Vanishing in degrees at least two on every compact complex curve

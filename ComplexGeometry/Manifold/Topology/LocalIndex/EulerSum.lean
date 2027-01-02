@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.LocalIndex.Section
-public import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
+import ComplexGeometry.Manifold.Topology.LocalIndex.Section
+import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
+public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceZero
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # The Euler characteristic as a sum of transverse orders

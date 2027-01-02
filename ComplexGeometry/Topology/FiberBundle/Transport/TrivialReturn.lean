@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Transport.CommonMultiple
+import ComplexGeometry.Topology.FiberBundle.Transport.CommonMultiple
+public import ComplexGeometry.Topology.FiberBundle.Transport.ReturnHomotopy
 
 /-!
 # Comparing pullbacks to the original fiber at repeated periods

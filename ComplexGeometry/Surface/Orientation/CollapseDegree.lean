@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Manifold.Topology.SphereCollapse
-public import ComplexGeometry.Surface.Orientation.RegularIndex
+import ComplexGeometry.Surface.Orientation.RegularIndex
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
+import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Manifold.Topology.RegularOrientation
 
 /-!
 # The degree of the collapse of a coordinate ball

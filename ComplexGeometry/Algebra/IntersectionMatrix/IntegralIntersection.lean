@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.IntersectionKernel
+import ComplexGeometry.Algebra.IntersectionMatrix.IntersectionKernel
 public import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveWeights
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+import ComplexGeometry.Algebra.IntersectionMatrix.IntersectionSquares
 
 /-!
 # Integer coefficients in the null space of a connected intersection matrix

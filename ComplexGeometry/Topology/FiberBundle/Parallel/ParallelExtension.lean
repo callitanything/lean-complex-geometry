@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeTransport
 
 /-!
 # Simultaneous realization of a parallel family by one degree-one class

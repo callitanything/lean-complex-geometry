@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.Period.Character.PeriodEvaluation
-public import ComplexGeometry.Topology.Period.Character.CoverPeriod
+import ComplexGeometry.Topology.Period.Character.CoverPeriod
 import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 
 /-!

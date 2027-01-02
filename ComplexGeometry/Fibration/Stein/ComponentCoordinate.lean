@@ -1,12 +1,19 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.CentralDiscPart
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticSetPaths
-public import ComplexGeometry.Fibration.Curve.CurveOpenMap
-public import ComplexGeometry.Fibration.RegularValue.IsolatedCriticalDisc
-public import ComplexGeometry.Topology.Map.Components.ProperFiberComponent
-public import ComplexGeometry.Topology.Map.Components.RecognizeFiberComponents
+import ComplexGeometry.Fibration.Stein.CentralDiscPart
+import ComplexGeometry.AnalyticSet.Complement.AnalyticSetPaths
+import ComplexGeometry.Fibration.Curve.CurveOpenMap
+import ComplexGeometry.Fibration.RegularValue.IsolatedCriticalDisc
+import ComplexGeometry.Topology.Map.Components.ProperFiberComponent
+import ComplexGeometry.Topology.Map.Components.RecognizeFiberComponents
 public import Mathlib.Algebra.Polynomial.Roots
+public import ComplexGeometry.Topology.Map.Components.FiberComponentSpace
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Curve.Chart.UnitDiscCoordinate
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTube
+import ComplexGeometry.Topology.Map.Components.ClopenTube
+import ComplexGeometry.Topology.Map.Components.ConnectedClopenPart
 
 /-!
 # Coordinates separating the components of each fiber near a given component

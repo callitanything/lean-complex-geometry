@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Cohomology
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.LocalRank
-public import ComplexGeometry.Sheaf.Module.Scalar.Basic
 public import ANNS.ChapterII.InternalHomFunctor
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.LocalRank
+public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Cohomology
+public import ComplexGeometry.Sheaf.Module.Scalar.Basic
 
 /-!
 # Global sections of the dual and maps to the structure sheaf

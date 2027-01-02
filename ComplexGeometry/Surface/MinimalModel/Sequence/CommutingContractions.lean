@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownAway
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownAway
+public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
+import ComplexGeometry.Manifold.Modification.Comparison
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import ComplexGeometry.Surface.Contraction.Canonical
+import ComplexGeometry.Surface.Contraction.Descent.MappingProperty
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Contractions of disjoint exceptional curves commute

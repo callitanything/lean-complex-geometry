@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
-public import ComplexGeometry.Curve.Degree.NonpositiveDegree
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
 
 /-!
 # Degree and support of the discriminant divisor

@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Meromorphic.PullbackRelation
+import ComplexGeometry.Manifold.Germ.GermPersistence
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
 
 /-!
 # Choosing the local representative of a meromorphic pullback

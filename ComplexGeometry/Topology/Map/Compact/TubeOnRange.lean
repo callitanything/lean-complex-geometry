@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Restricting a map proper onto its image to an open subset of that image

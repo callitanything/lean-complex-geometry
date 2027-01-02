@@ -3,6 +3,9 @@ module
 public import ComplexGeometryHRR.BundleChern
 public import ComplexGeometryHRR.CocycleKClass
 public import ComplexGeometryHRR.SectionContinuity
+import ANNS.ChapterIII.BundleTransport
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 @[expose] public section
 

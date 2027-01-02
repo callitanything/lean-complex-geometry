@@ -1,9 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Section.FiberDimension
-import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
 import ComplexGeometry.Manifold.Submersion.Kernel
-import ComplexGeometry.LineBundle.Bundle
 
 /-!
 # Dimension of the section space of one regular fiber

@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
-public import ComplexGeometry.Manifold.Topology.ComplexDuality
-public import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
-public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceEuler
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
+import ComplexGeometry.Manifold.Topology.ComplexDuality
+import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The Euler characteristic of the blowup in the rank-one case

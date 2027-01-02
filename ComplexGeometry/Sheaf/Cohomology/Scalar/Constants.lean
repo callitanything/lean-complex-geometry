@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Basic
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
+public import ANNS.ChapterII.TopologicalComparisonCochains
 
 /-!
 # The complex action on the locally constant sheaf

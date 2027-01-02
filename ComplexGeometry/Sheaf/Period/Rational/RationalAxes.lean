@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.CharacterClass
+import ComplexGeometry.Sheaf.Period.Rational.CharacterClass
+public import ComplexGeometry.Sheaf.Period.Rational.LatticeClass
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Topology.Cohomology.Cech.RationalCharacter
 
 /-!
 # Real independence detected by two integral coordinates

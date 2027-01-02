@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
 
 /-!
 # Surjectivity on first homology and restriction of the base

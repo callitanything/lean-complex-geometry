@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Finite.DirectImage.FiniteStalk
 public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
 public import ComplexGeometry.LineBundle.Stalk.LineStalk
-public import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
+public import ComplexGeometry.Manifold.Germ.GermPullback
+public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGerm
 
 /-!
 # Pullback of the coefficient of a line on each branch

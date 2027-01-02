@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.NegativePower
-public import ComplexGeometry.Surface.Intersection.BoundedDegree
+import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.Intersection.BoundedDegree
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
 
 /-!
 # The sign on the orthogonal complement of a moving line

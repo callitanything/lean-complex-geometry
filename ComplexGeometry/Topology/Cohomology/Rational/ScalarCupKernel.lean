@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.ThreeMinors
-public import ComplexGeometry.Topology.Cohomology.Rational.CupKernel
+import ComplexGeometry.Algebra.AlternatingForm.ThreeMinors
+import ComplexGeometry.Topology.Cohomology.Rational.CupKernel
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
 # A pair with zero rational cup product from a scalar extension

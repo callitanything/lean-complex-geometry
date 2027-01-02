@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.OneForm.Cohomology.ComplexPeriods
-public import ComplexGeometry.Topology.Homology.Singular.RealNaturality
+import ComplexGeometry.Topology.Homology.Singular.RealNaturality
+public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
 
 /-!
 # Periods and pullback by smooth maps

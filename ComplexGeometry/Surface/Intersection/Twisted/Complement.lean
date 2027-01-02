@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Twisted.LocalComplement
+import ComplexGeometry.Surface.Intersection.Twisted.LocalComplement
+public import ComplexGeometry.Surface.Intersection.Twisted.Area
+public import ComplexGeometry.Surface.Intersection.Twisted.Cutoff
 
 /-!
 # A continuous complement away from the zeros of a field

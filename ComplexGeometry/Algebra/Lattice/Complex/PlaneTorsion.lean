@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Group.AxisLattice
 public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Torsion of the quotient by a planar lattice

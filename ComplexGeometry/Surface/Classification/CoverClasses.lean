@@ -1,9 +1,15 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Basic
-public import ComplexGeometry.Torus.Betti
-public import ComplexGeometry.Surface.TorusCover.TorusBundle
-public import ComplexGeometry.Surface.EllipticBundle.Diagonal.Quotient
+import ComplexGeometry.Torus.Betti
+import ComplexGeometry.Surface.TorusCover.TorusBundle
+import ComplexGeometry.Surface.EllipticBundle.Diagonal.Quotient
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import Mathlib.RingTheory.Finiteness.Prod
+import ComplexGeometry.Manifold.Canonical.Cover.Homology
+import ComplexGeometry.Surface.Hopf.PuncturedCover
+import ComplexGeometry.Torus.FirstBetti
 
 /-!
 # Recognizing surface classes from unramified covers

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Flow.VerticalPeriodPair
-public import ComplexGeometry.Curve.Uniformization.CurveLatticeSum
-public import ComplexGeometry.Analysis.Lattice.Sum.SeparatedLatticeSum
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalPeriodPair
+import ComplexGeometry.Curve.Uniformization.CurveLatticeSum
+import ComplexGeometry.Analysis.Lattice.Sum.SeparatedLatticeSum
+public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFlow
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalFlowChange
 
 /-!
 # Holomorphicity and boundedness of the vertical inverse power sums

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Map.FiberPowerCharts
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Curve.Map.FiberPowerCharts
+import ComplexGeometry.Curve.Germ.CurveDivisibility
 public import ComplexGeometry.Curve.Germ.VanishingOrder
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 
 /-!
 # The finite fiber ideal in a curve coordinate

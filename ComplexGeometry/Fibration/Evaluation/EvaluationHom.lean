@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.App
+public import ComplexGeometry.LineBundle.Morphism.HomAction
+public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
 
 /-!
 # Recovering a multiplier from its action on base frames

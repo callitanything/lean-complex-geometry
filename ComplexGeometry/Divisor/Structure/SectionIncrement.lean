@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.DivisorEuler
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
 
 /-!
 # Section increments controlled by a divisor, including all its multiplicities

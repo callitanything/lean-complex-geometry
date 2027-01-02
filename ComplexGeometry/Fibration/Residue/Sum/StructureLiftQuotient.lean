@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Jet.LiftValueQuotient
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.CorrectedLift
-public import ComplexGeometry.Fibration.Tube.Section.TubeGerm
+import ComplexGeometry.Divisor.Jet.LiftValueQuotient
+import ComplexGeometry.Sheaf.Cohomology.Connecting.CorrectedLift
+import ComplexGeometry.Fibration.Tube.Section.TubeGerm
 public import ComplexGeometry.Sheaf.StructureResolution.PrincipalPartLift
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Sequence
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
 
 /-!
 # The meromorphic quotient determined by local numerators in one presentation

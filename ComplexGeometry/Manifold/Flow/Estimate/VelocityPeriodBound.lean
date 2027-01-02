@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Estimate.TrajectoryChartBall
+import ComplexGeometry.Manifold.Flow.Estimate.TrajectoryChartBall
+public import ComplexGeometry.Manifold.Flow.Estimate.VelocityChartBall
+import ComplexGeometry.Analysis.Flow.ShortPeriod
+import ComplexGeometry.Analysis.Flow.VelocityBounds
 
 /-!
 # Uniform separation of nonzero return times near any point

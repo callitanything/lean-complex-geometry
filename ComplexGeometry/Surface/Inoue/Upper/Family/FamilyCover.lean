@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.PullbackFiber
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
+public import ComplexGeometry.Surface.Inoue.Family.Pullback
+import ComplexGeometry.Manifold.Product.ProductCharts
+import ComplexGeometry.Surface.Inoue.Family.FamilyFiber
 
 /-!
 # Families covered by a product with the upper half-plane and the line

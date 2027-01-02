@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
-public import ComplexGeometry.Fibration.Parallel.ParallelRealization
+import ComplexGeometry.Fibration.Parallel.ParallelRealization
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+public import ComplexGeometry.Topology.Plane.PlaneCover
 
 /-!
 # One section realizing a parallel family on every fiber over the open set

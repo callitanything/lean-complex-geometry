@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Algebra.Homological.Resolution.InjectiveHorseshoe
+public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 
 /-!
 # Connecting morphisms for right derived functors

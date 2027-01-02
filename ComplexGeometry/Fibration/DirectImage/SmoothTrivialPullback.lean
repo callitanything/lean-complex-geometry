@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericDirectLine
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
-public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericDirectLine
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
 
 /-!
 # A line bundle trivial on every fiber of a proper submersion to a curve

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Finite.Cover.CompactCoverTrace
-public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
-public import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Finite.Cover.CompactCoverTrace
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # Maps agreeing after a finite self-cover have the same pullback in degree one

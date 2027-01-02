@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.IndexCriterion
+public import ComplexGeometry.Surface.Period.Trace.Operator
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The product formula for the trace operator

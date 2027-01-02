@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.Lifting
+import ComplexGeometry.LineBundle.Chern.Lifting
 public import ComplexGeometry.LineBundle.Chern.Comparison
-public import ComplexGeometry.LineBundle.Exponential.Range
+import ComplexGeometry.LineBundle.Exponential.Range
+public import ComplexGeometry.LineBundle.Picard.Chern
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # The integral Chern map under vanishing of the first two structure cohomology groups

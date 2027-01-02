@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Function.Basic
-public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 public import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!

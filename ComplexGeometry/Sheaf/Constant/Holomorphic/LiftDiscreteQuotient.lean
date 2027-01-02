@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
-public import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Prescribing the stalks of a quotient with discrete support

@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Compact
 public import ComplexGeometry.LineBundle.Root.Change
 public import ComplexGeometry.LineBundle.Root.Local
-public import ComplexGeometry.LineBundle.Tensor.Iso
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.LineBundle.Tensor.Iso
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!

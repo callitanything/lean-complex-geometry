@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Manifold
-public import ComplexGeometry.Topology.Excision.CollapseExcision
-public import ComplexGeometry.Fibration.Tube.Disc.TubeHomotopy
+import ComplexGeometry.Surface.Contraction.Manifold
+import ComplexGeometry.Topology.Excision.CollapseExcision
+import ComplexGeometry.Fibration.Tube.Disc.TubeHomotopy
+public import ComplexGeometry.Surface.Contraction.CurveContraction
+public import ComplexGeometry.Topology.Orientation.Product.RelativeTransport
 
 /-!
 # The contraction induces an isomorphism on relative singular homology

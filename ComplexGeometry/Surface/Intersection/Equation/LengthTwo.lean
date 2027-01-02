@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.LengthOne
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
 
 /-!
 # The maximal ideal of a quotient of length at most two

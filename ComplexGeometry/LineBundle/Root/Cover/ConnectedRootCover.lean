@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootFiberConnected
-public import ComplexGeometry.Topology.Map.Connected.OneConnectedFiber
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootFiberConnected
+import ComplexGeometry.Topology.Map.Connected.OneConnectedFiber
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # Connectedness of the unramified cover above a connected domain

@@ -5,6 +5,7 @@ public import ComplexGeometryHRR.TangentCycle
 public import ComplexGeometryHRR.InterleavedBasis
 public import ComplexGeometryHRR.TangentTotal
 public import ComplexGeometryHRR.HolomorphicOrientation
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 

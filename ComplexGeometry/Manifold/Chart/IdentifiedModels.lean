@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
-public import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Derivative.LocalInverse
 
 /-!
 # The inverse function criterion for linearly isomorphic complex models

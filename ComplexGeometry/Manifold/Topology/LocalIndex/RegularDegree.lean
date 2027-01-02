@@ -3,7 +3,6 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Holomorphic
 public import TauCeti.Analysis.Calculus.FDeriv.Equiv
 public import TauCeti.Geometry.Manifold.Sard.Meagre
-public import ComplexGeometry.Fibration.RegularValue.ComplexSard
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional

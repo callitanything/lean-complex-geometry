@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Detection.TubeDetectionBasis
+import ComplexGeometry.Fibration.Tube.Detection.TubeDetectionBasis
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
+import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
 
 /-!
 # Propagation of vanishing through a connected open set

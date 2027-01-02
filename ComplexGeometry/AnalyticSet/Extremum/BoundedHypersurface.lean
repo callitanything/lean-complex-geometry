@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Removable.BoundedExtension
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
-public import ComplexGeometry.Manifold.Covering.Lift.DenseUniqueLift
+import ComplexGeometry.Analysis.Removable.BoundedExtension
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Covering.Lift.DenseUniqueLift
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Extending bounded holomorphic functions on a complex manifold across a hypersurface

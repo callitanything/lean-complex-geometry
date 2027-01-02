@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometryHRR.MetricFrameSections
+public import ANNS.ChapterIII.BundlePresentation
+public import AtiyahSinger.Topology.HermitianFixedRankModel
 
 @[expose] public section
 

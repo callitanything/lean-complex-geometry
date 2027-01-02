@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
+import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberTransport
 
 /-!
 # Transport of individual points in a local product

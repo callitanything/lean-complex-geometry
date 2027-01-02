@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Group.SquarePeriods
-public import ComplexGeometry.Surface.Kodaira.Shear.ShearHomology
+import ComplexGeometry.Surface.Bielliptic.Group.SquarePeriods
+import ComplexGeometry.Surface.Kodaira.Shear.ShearHomology
+public import ComplexGeometry.Algebra.Lattice.Complex.ProductLattice
+public import ComplexGeometry.Surface.Kodaira.Shear.ShearQuotient
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Every cyclic torsion order occurs on a primary Kodaira surface

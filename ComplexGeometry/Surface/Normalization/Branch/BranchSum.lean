@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Resolution.ResolutionCurve
+import ComplexGeometry.Divisor.Reduced.SmoothSupportLength
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Surface.Blowup.Transform.StrictCycle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Local intersection length as a weighted sum over branches

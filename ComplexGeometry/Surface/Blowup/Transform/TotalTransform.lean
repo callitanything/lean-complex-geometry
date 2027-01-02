@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.Arc
-public import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
-public import ComplexGeometry.Divisor.Multiplicity.MaximalDivision
+import ComplexGeometry.Surface.Blowup.Transform.Arc
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
+import ComplexGeometry.Divisor.Multiplicity.MaximalDivision
 public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Multiplicity as the upper bound on exceptional factors of the total transform

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Normal.AffineNormalFrame
+import ComplexGeometry.Surface.Exceptional.Coordinates.SphereCovectors
 
 /-!
 # Analyticity of the affine tangent and normal frames

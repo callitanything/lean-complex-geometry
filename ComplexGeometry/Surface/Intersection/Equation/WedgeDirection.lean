@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.WedgeSquare
+import ComplexGeometry.Surface.Intersection.Equation.WedgeSquare
+public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Product.SumDifferential
 
 /-!
 # The second derivative along the common tangent

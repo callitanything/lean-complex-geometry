@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Lift.LiftTower
-public import ComplexGeometry.Topology.Covering.Deck.DeckInclusion
+import ComplexGeometry.Topology.Covering.Lift.LiftTower
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # The subgroup of a universal covering through an intermediate cover

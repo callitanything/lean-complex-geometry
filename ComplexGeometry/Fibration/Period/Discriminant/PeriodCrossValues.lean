@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Curve.Degree.SimpleZerosDegree
-public import ComplexGeometry.Fibration.Period.Discriminant.Polynomial
+import ComplexGeometry.Curve.Degree.SimpleZerosDegree
+public import ComplexGeometry.Curve.Degree.Basic
 
 /-!
 # The relation between the weight four and weight six coefficients in degree zero

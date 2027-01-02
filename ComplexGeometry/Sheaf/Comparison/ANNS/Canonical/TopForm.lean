@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.SectionModule
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.Determinant
 public import ANNS.ChapterIII.HolomorphicOmega
 public import ANNS.ChapterIII.DualTransition
 public import ANNS.ChapterIII.DeterminantAction
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.Determinant
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.SectionModule
 
 /-!
 # A top form in a basis

@@ -1,7 +1,18 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicOrientation
-public import ComplexGeometry.Surface.Hopf.Group
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicOrientation
+import ComplexGeometry.Surface.Hopf.Group
+public import ComplexGeometry.Analysis.Contraction.CompactContraction
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCharacter
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Covering.Basic
+import ComplexGeometry.Surface.Hopf.Contraction
+import ComplexGeometry.Surface.Hopf.Deck
+import ComplexGeometry.Surface.Hopf.Fundamental
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Topology.GroupAction.Proper.CompactRepresentatives
+import ComplexGeometry.Topology.PuncturedSpace.PuncturedShell
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
 
 /-!
 # The generator of a primary Hopf manifold

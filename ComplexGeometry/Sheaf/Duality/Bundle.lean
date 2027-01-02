@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Duality.Dimensions
 public import ComplexGeometry.Sheaf.Comparison.ANNS.HomBaseChange
 public import ComplexGeometry.Sheaf.Comparison.ANNS.TensorBaseChange
-public import ComplexGeometry.Sheaf.Module.Hom.Frame
+import ComplexGeometry.Sheaf.Module.Hom.Frame
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.CanonicalLine
+public import ComplexGeometry.Sheaf.Duality.Groups.Basic
+public import ComplexGeometry.Sheaf.Duality.Groups.Equivalence
 
 /-!
 # Serre duality for holomorphic vector bundles

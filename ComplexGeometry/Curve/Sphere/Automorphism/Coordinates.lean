@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Automorphism.FractionalLinear
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
 
 /-!
 # Homogeneous coordinates and common scaling on the projective line

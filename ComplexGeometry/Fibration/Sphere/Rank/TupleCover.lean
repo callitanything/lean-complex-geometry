@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Coordinates.TupleCover
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstLocallyFree
+import ComplexGeometry.Fibration.Sphere.Rank.FirstLocallyFree
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleReindex
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # A system of frames of fixed size for the first direct image over the sphere

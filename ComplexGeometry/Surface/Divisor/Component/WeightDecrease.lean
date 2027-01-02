@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Component.SupportedWeights
+import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
+import ComplexGeometry.Divisor.Arc.ArcOrderSum
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
 
 /-!
 # Strict decrease of component weights under removal of a nonempty factor

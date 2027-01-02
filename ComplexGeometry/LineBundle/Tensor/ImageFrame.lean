@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Tensor.FrameIsoOver
-public import ComplexGeometry.Sheaf.DirectImage.Local.ImageEquivTransition
+import ComplexGeometry.Sheaf.DirectImage.Local.ImageEquivTransition
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.DirectImage.Local.LocalDerivedMap
 
 /-!
 # Transitions of a pulled back frame on higher direct images

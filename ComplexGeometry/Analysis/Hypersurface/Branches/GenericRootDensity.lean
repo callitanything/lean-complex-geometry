@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Branches.AnalyticRoots
+import ComplexGeometry.Analysis.Hypersurface.Branches.AnalyticRoots
+public import ComplexGeometry.Analysis.Hypersurface.Branches.GenericRoots
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # Approximating the selected graph over generic parameters

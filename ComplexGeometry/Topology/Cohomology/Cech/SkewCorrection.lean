@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.RationalCharacter
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
 
 /-!
 # From the alternating difference to a triangular lift

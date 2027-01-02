@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.ProductBundle
-public import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+import ComplexGeometry.Surface.Elliptic.LocalProduct.ProductBundle
+import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Surface.Elliptic.LocalProduct.SubmersionCriterion
 
 /-!
 # Local triviality of an elliptic fibration characterized by its differential

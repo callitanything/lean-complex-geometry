@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionPullback
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
-public import ComplexGeometry.Surface.Intersection.Length.Euler
-public import ComplexGeometry.Manifold.Open.OpenInclusion
-public import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Surface.Intersection.Local.IntersectionPullback
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
+import ComplexGeometry.Manifold.Open.OpenInclusion
+import ComplexGeometry.Manifold.Chart.ChartCovers
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Surface.Intersection.Local.IntersectionStalk
 
 /-!
 # Finite length at any isolated common zero

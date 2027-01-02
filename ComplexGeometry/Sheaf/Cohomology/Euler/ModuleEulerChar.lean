@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.CohomologyBound
+import ComplexGeometry.Sheaf.Cohomology.CohomologyBound
 public import ComplexGeometry.Sheaf.Cohomology.Euler.Index01
 public import Mathlib.Algebra.BigOperators.Finprod
+public import ComplexGeometry.Sheaf.Coherent.Basic
 
 /-!
 # The holomorphic Euler characteristic of a coherent module

@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.FiberNodes
+import ComplexGeometry.Surface.Elliptic.Component.FiberNodes
 public import ComplexGeometry.Surface.Elliptic.FiberType
-public import ComplexGeometry.Surface.Elliptic.Component.LargeGraphClassification
+import ComplexGeometry.Surface.Elliptic.Component.LargeGraphClassification
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Component.FiberGraph
 
 /-! # Classification of elliptic fibers with at least four components -/
 

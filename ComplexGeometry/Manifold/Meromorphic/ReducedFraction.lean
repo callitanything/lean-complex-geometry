@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
 public import Mathlib.RingTheory.Localization.NumDen
+public import ComplexGeometry.Manifold.Meromorphic.Basic
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # Reduced representatives of a meromorphic function on a neighborhood

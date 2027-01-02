@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Action.FiniteActions
+import ComplexGeometry.Surface.Inoue.Action.FiniteActions
 public import Mathlib.Order.Filter.Finite
+public import ComplexGeometry.Surface.Inoue.Group.Marking
 
 /-!
 # Local constancy of a realizable class of marked actions

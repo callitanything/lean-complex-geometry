@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConstant
-public import ComplexGeometry.Sheaf.Cohomology.FlasqueComparison
-public import ComplexGeometry.Sheaf.Derived.Presentation.FirstComparison
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConstant
+import ComplexGeometry.Sheaf.Cohomology.FlasqueComparison
+import ComplexGeometry.Sheaf.Derived.Presentation.FirstComparison
+public import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingAlong
+public import Mathlib.Topology.Sheaves.Flasque
+import ComplexGeometry.Sheaf.Cohomology.Connecting.ConnectingComparison
 
 /-!
 # Connecting classes on compact sets from a flasque presentation

@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Component.ComponentImage
-public import ComplexGeometry.Fibration.BaseChange.Root.RootBaseParameter
-public import ComplexGeometry.LineBundle.Root.Cover.IrreducibleRoot
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.LineBundle.Root.Component.ComponentImage
+import ComplexGeometry.Fibration.BaseChange.Root.RootBaseParameter
+import ComplexGeometry.LineBundle.Root.Cover.IrreducibleRoot
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 
 /-!
 # A connected unramified cover with reduced central fiber for a map to a coordinate domain

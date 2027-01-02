@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.PairIndependence
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Sheaf.Period.Rational.PairIndependence
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # Irregularity and pairs of periods in algebraic dimension zero

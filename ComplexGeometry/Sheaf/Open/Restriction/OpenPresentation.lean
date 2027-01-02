@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
+public import Oka.SteinChartRestriction
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import Oka.AnalyticAtlas
 
 /-!
 # Open coordinate presentations of the sheaf of holomorphic functions

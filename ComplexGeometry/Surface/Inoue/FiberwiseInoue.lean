@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Family.Germ
-public import ComplexGeometry.Manifold.Submersion.SubmersionAffine
+import ComplexGeometry.Manifold.Submersion.SubmersionAffine
 public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlas
 

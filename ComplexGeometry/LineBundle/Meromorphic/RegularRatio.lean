@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
-public import ComplexGeometry.LineBundle.Section.Ratio
-public import ComplexGeometry.LineBundle.Section.Identity
-public import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+public import ComplexGeometry.LineBundle.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Regular levels of the ratio away from the base locus

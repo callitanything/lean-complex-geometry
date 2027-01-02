@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberProduct
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberProduct
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
 
 /-!
 # The fiberwise factorization needed to compare a differential with evaluation

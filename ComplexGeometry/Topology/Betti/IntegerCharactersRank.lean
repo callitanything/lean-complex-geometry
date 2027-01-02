@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.IntegerDualRank
-public import ComplexGeometry.Topology.Period.Character.CochainCharacters
+import ComplexGeometry.Algebra.AbelianGroup.IntegerDualRank
+import ComplexGeometry.Topology.Period.Character.CochainCharacters
 public import ComplexGeometry.Topology.Betti.Basic
+public import ANNS.ChapterI.SingularCohomology
 
 /-!
 # Integral cohomology in degree one when the first Betti number is two

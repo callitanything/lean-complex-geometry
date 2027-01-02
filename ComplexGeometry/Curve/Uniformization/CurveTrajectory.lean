@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
-public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
+import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
+public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
+public import ComplexGeometry.Topology.Lattice.TranslationPeriods
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+import ComplexGeometry.Manifold.Flow.Global.OrbitLattice
+import ComplexGeometry.Manifold.Flow.Global.TransitiveFiberFlow
 
 /-!
 # A complete velocity on a compact curve and its group of returns

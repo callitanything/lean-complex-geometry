@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Algebra.Homological.Resolution.InjectiveSplitRow
+public import ComplexGeometry.Algebra.Homological.Resolution.ExactInjectiveRows
+public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import ComplexGeometry.Algebra.Homological.Resolution.InjectiveColumns
 
 /-!

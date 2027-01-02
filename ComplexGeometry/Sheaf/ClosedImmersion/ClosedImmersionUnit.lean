@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Hypersurface.ImmersionSections
+import ComplexGeometry.Divisor.Hypersurface.ImmersionSections
 public import Oka.LocalImage
+public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
 
 /-!
 # Exactness on the right for restriction to a closed submanifold

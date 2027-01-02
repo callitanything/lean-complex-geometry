@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.PositiveMultiple
+import ComplexGeometry.Algebra.IntersectionMatrix.PositiveMultiple
 public import ComplexGeometry.Fibration.IntegralFrame.Basic
 
 /-!

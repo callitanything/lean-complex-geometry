@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Connectedness.ConstantLabel
-public import ComplexGeometry.Analysis.Hypersurface.Prime.PrimeConnected
-public import ComplexGeometry.Analysis.Hypersurface.Branches.BranchWindow
+import ComplexGeometry.Topology.Connectedness.ConstantLabel
+import ComplexGeometry.Analysis.Hypersurface.Prime.PrimeConnected
+import ComplexGeometry.Analysis.Hypersurface.Branches.BranchWindow
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSeparation
 
 /-!
 # One label on a dense part of a prime germ

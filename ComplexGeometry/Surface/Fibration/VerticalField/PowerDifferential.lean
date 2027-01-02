@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Product.ProductDifferential
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # Canceling the derivative of a power with a variable unit

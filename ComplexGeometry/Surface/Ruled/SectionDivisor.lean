@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Immersion.EquationRetraction
-public import ComplexGeometry.Divisor.Hypersurface.Cartier
+import ComplexGeometry.Manifold.Immersion.EquationRetraction
+import ComplexGeometry.Divisor.Hypersurface.Cartier
+public import ComplexGeometry.Divisor.DefiningSection.Basic
 
 /-!
 # A defining section for the image of a section of a surface over a curve

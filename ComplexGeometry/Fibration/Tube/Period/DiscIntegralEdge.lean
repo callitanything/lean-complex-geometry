@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Period.DiscIntegralLift
-public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeValues
+import ComplexGeometry.Fibration.Tube.Period.DiscIntegralLift
+import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeValues
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
 
 /-!
 # A common multiple on the intersection with the regular locus

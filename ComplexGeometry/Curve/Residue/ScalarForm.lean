@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.CurveChart
+public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
 
 /-!
 # Pointwise scalar multiples of a holomorphic differential

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.IntegralCharacterSystem
-public import ComplexGeometry.Topology.Period.Character.CochainCharacters
-public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
+import ComplexGeometry.Algebra.AbelianGroup.IntegralCharacterSystem
+import ComplexGeometry.Topology.Period.Character.CochainCharacters
+import ComplexGeometry.Topology.Homology.Singular.SingularPairing
+public import ANNS.ChapterI.UCTPureTensor
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # Integral generators for degree one with torsion-free coefficients

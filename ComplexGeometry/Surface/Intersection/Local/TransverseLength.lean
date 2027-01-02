@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.IdealDifferential
-public import ComplexGeometry.Surface.Intersection.Equation.PlaneQuotient
-public import ComplexGeometry.Surface.Intersection.Local.IsolatedLength
+import ComplexGeometry.Surface.Intersection.Equation.IdealDifferential
+import ComplexGeometry.Surface.Intersection.Equation.PlaneQuotient
 public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Manifold.Germ.GermPullback
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
 
 /-!
 # Simple intersections and transverse pairs of sections

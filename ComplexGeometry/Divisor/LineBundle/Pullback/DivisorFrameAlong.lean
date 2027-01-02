@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.OnSubset.Basic
-public import ComplexGeometry.Sheaf.Stalk.StalkSectionGlue
-public import ComplexGeometry.Divisor.LineBundle.DivisorFrames
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Sheaf.Stalk.StalkSectionGlue
+import ComplexGeometry.Divisor.LineBundle.DivisorFrames
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.Divisor.LineBundle.DivisorTrivialization
+import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
 
 /-!
 # Passing from a divisor generator to values on its support

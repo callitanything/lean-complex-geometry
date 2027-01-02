@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.Support
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import ComplexGeometry.Surface.Period.Pointwise.Support
+public import ComplexGeometry.Surface.Period.Trace.Criterion
 
 /-!
 # Cutting off a primitive near a closed set

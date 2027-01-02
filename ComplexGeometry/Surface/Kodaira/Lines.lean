@@ -3,6 +3,11 @@ module
 public import ComplexGeometry.Surface.Kodaira.Group.PlaneDeck
 public import ComplexGeometry.Topology.Lattice.TranslationPeriods
 public import ComplexGeometry.Algebra.Lattice.Complex.Overlattice
+public import ComplexGeometry.Surface.Kodaira.Presentation
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Surface.Kodaira.Map.MapTower
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Elliptic curves from the vertical lines of the affine universal cover

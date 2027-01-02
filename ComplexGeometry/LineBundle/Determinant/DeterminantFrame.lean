@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Determinant.DeterminantSection
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleDeterminantTest
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
+import ComplexGeometry.Sheaf.Module.Tuple.TupleDeterminantTest
+import ComplexGeometry.Sheaf.Module.Tuple.TupleDeterminant
 
 /-!
 # A local tuple is a frame exactly where its determinant never vanishes

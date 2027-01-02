@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Scalar.ConstantEvaluation
+import ComplexGeometry.Sheaf.Cohomology.Scalar.ConstantEvaluation
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Finiteness
-public import ComplexGeometry.Topology.Betti.BettiDuality
+import ComplexGeometry.Topology.Betti.BettiDuality
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import ComplexGeometry.Sheaf.Cohomology.Scalar.Constants
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Topology.Homotopy.LocallyContractible
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 
 /-!
 # Betti numbers from complex dimensions of sheaf cohomology

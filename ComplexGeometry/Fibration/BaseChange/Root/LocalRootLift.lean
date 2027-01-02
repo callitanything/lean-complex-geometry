@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Root.RootBranches
-public import ComplexGeometry.Manifold.Germ.FiniteAnalyticChoice
+import ComplexGeometry.Fibration.BaseChange.Root.RootBranches
+import ComplexGeometry.Manifold.Germ.FiniteAnalyticChoice
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
 
 /-!
 # Choosing one holomorphic sheet of a power base change locally

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.OnSubset.Ratio
-public import ComplexGeometry.Manifold.Extension.RootRegularity
+import ComplexGeometry.LineBundle.Section.OnSubset.Ratio
+import ComplexGeometry.Manifold.Extension.RootRegularity
+public import ComplexGeometry.LineBundle.Section.OnSubset.Basic
+import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Extending equal values on a fiber of a compact source for a torsion line

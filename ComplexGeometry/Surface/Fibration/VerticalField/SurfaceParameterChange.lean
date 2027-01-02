@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
 public import ComplexGeometry.Curve.Chart.CurveParameter
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
 
 /-!
 # Variation of a base parameter in the preferred tangent frames

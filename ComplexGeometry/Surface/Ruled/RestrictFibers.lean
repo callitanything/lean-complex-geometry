@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Basic
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Parametrized rational fibers over an open part of the base

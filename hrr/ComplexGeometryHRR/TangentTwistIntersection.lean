@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometryHRR.SurfaceFirstSquare
 public import ComplexGeometryHRR.TangentTwistSquare
+public import ANNS.ChapterIII.TangentBundleObject
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 @[expose] public section
 

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
-public import ComplexGeometry.LineBundle.Pullback.PullbackConstant
+import ComplexGeometry.LineBundle.Pullback.PullbackConstant
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
 
 /-!
 # Intersection with the Cartier divisor of an arbitrary compact fiber

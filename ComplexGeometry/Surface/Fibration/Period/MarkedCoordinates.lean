@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Topology.FiberBundle.Transport.ChangeMarking
 public import ComplexGeometry.Algebra.Period.BasisAction
 public import ComplexGeometry.Sheaf.Period.Variation.FiberRelations
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
 
 /-!
 # Transforming period relations between two markings of one regular fiber

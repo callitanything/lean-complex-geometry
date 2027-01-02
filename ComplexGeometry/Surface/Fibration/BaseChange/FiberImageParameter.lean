@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberIdealEquation
-public import ComplexGeometry.Sheaf.DirectImage.Local.LocalDerivedMap
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberIdealEquation
+import ComplexGeometry.Sheaf.DirectImage.Local.LocalDerivedMap
+public import ComplexGeometry.Fibration.Parameter.FiberParameter
+public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarStalk
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberIdealFirstMap
+public import Mathlib.RingTheory.PicardGroup
 
 /-!
 # The local equation for fiber ideals on higher direct images

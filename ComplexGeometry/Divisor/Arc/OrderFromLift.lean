@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Parameter.FiberHorizontalOrder
+import ComplexGeometry.Fibration.Parameter.FiberHorizontalOrder
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Divisor.Multiplicity.CurveMultiplicity
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
 
 /-!
 # Strict comparison of orders after lifting a germ to the horizontal curve

@@ -2,6 +2,10 @@ module
 
 public import ComplexGeometryHRR.SurfaceIntegration
 public import ComplexGeometryHRR.CocycleChern
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 @[expose] public section
 
