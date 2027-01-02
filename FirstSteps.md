@@ -1,6 +1,25 @@
 # First steps with complex manifolds
 
-After [building the library](README.md#getting-started), copy the Lean blocks below into one file in order. Check the file with `lake env lean MyExample.lean`. The examples use the core package. The [optional package](hrr/README.md#use-the-theorem) also provides `ComplexGeometryHRR` for Riemann–Roch and Noether’s formula.
+After [building the library](README.md#getting-started), try [the Riemann sphere and its square](#the-riemann-sphere-and-its-square). Copy the [setup block](#set-up-the-manifold) and the two blocks from that section into `MyExample.lean`. Check the file with `lake env lean MyExample.lean`. You can also copy every Lean block on this page into one file in order. The examples use the core package. The [optional package](hrr/README.md#use-the-theorem) also provides `ComplexGeometryHRR` for Riemann–Roch and Noether’s formula.
+
+## Find a worked example
+
+Start with the [manifold variables and imports](#set-up-the-manifold). The examples below use `E` for the model vector space, `X` for the manifold and `L` for a line bundle given by transition functions. The examples in the optional package have their own imports.
+
+| Goal | Starting point |
+|---|---|
+| Use a Mathlib holomorphic line bundle | [Turn it into a line cocycle](#from-a-mathlib-line-bundle-to-its-cohomology) |
+| Form $H^q(X,L)$ and prove it is finite-dimensional | [Sections and cohomology](#from-a-mathlib-line-bundle-to-its-cohomology) |
+| Apply Serre duality to $L$ | [Duality and sections in degree zero](#recover-a-class-for-a-line-bundle) |
+| Pass from $c_1(L)$ to de Rham cohomology | [Integral first Chern classes](#compute-an-integral-first-chern-class) and [a curvature representative](hrr/README.md#from-integral-classes-to-the-degree-of-a-line-bundle) |
+| Find Hodge numbers on a compact Kähler manifold | [Hodge decomposition and symmetry](#hodge-pieces-and-the-kähler-class) |
+| Apply hard Lefschetz | [Cup powers of the Kähler class](#hard-lefschetz) |
+| Compute a Riemann–Roch index from degree and genus | [A double point on the sphere](#the-riemann-sphere-and-its-square) |
+| Construct the line bundle of a divisor | [Signed multiplicities on a curve](#from-a-divisor-on-a-curve-to-its-line-bundle) or [local defining equations](#describe-an-effective-divisor) |
+| Use the canonical bundle and adjunction | [Top forms](#the-canonical-line-and-top-forms) and [self-intersection](#compute-a-self-intersection-by-adjunction) |
+| Compare surface invariants | [Intersection numbers](#compute-an-intersection-number) and [Noether’s formula in the optional package](hrr/README.md#noethers-formula-on-a-surface) |
+| Blow up a point | [The map and its exceptional curve](#blow-up-a-point) |
+| Apply the Enriques–Kodaira classification | [A product of two spheres](#the-riemann-sphere-and-its-square) and [the ten classes](MainTheorems.md#ten-classes-of-compact-complex-surfaces) |
 
 ## Set up the manifold
 
@@ -30,6 +49,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Integral first Chern classes and periods | [ComplexGeometry.LineBundle.Chern.Comparison](ComplexGeometry/LineBundle/Chern/Comparison.lean), [ComplexGeometry.Curve.Chern.PointChernEvaluation](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean), [ComplexGeometry.Curve.Sphere.LineBundle.Picard](ComplexGeometry/Curve/Sphere/LineBundle/Picard.lean), [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean), and [ComplexGeometry.Topology.Cohomology.Linear.CohomologyLinearMap](ComplexGeometry/Topology/Cohomology/Linear/CohomologyLinearMap.lean) |
 | Integral classes of type $(1,1)$ | [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) |
 | Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
+| Cup products and intersection numbers | [ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection](ComplexGeometry/Surface/Intersection/Cycle/ProperIntersection.lean) and [ComplexGeometry.Surface.Orientation.ProductPeriod](ComplexGeometry/Surface/Orientation/ProductPeriod.lean) |
 | Hodge index theorem | [ComplexGeometry.Surface.Intersection.HodgeIndex.Index](ComplexGeometry/Surface/Intersection/HodgeIndex/Index.lean) |
 | From a Mathlib vector bundle to its sheaf | [ComplexGeometry.Sheaf.Bundle.Sections](ComplexGeometry/Sheaf/Bundle/Sections.lean) |
 | Local frames of fixed rank | [ComplexGeometry.Sheaf.Module.Rank.LocalFrameComparison](ComplexGeometry/Sheaf/Module/Rank/LocalFrameComparison.lean) |
@@ -59,6 +79,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Vanishing on regular fibers | [ComplexGeometry.Fibration.BaseChange.RegularSectionJump](ComplexGeometry/Fibration/BaseChange/RegularSectionJump.lean) |
 | Effective divisors and arithmetic adjunction | [ComplexGeometry.Divisor.Equation.Section](ComplexGeometry/Divisor/Equation/Section.lean) and [ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction](ComplexGeometry/Surface/Adjunction/ArithmeticAdjunction.lean) |
 | Divisors and line bundles on curves | [ComplexGeometry.Curve.Point.Divisor](ComplexGeometry/Curve/Point/Divisor.lean), [ComplexGeometry.Curve.Degree.Basic](ComplexGeometry/Curve/Degree/Basic.lean), [ComplexGeometry.Curve.Divisor.Section.DivisorSheafEquiv](ComplexGeometry/Curve/Divisor/Section/DivisorSheafEquiv.lean), [ComplexGeometry.Curve.Divisor.Section.EffectiveOperations](ComplexGeometry/Curve/Divisor/Section/EffectiveOperations.lean), and [ComplexGeometry.Curve.Divisor.Section.DenseComparison](ComplexGeometry/Curve/Divisor/Section/DenseComparison.lean) |
+| Riemann–Roch on the sphere and classification of its square | [ComplexGeometry.Curve.RiemannRoch.Basic](ComplexGeometry/Curve/RiemannRoch/Basic.lean), [ComplexGeometry.Curve.Topology.CurveBetti](ComplexGeometry/Curve/Topology/CurveBetti.lean), [ComplexGeometry.Manifold.FiberBundle.ProductBundle](ComplexGeometry/Manifold/FiberBundle/ProductBundle.lean), [ComplexGeometry.Surface.Ruled.Rational.RationalRuling](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean), [ComplexGeometry.Surface.Classification.Table.NegativeBetti](ComplexGeometry/Surface/Classification/Table/NegativeBetti.lean), and [ComplexGeometry.Surface.Classification.EnriquesKodaira](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) |
 | Smooth hypersurfaces and their divisor lines | [ComplexGeometry.Divisor.Hypersurface.Adjunction](ComplexGeometry/Divisor/Hypersurface/Adjunction.lean) |
 | Self-intersection and genus | [ComplexGeometry.Surface.Adjunction.AdjunctionGenus](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) |
 | Local order of contact | [ComplexGeometry.Surface.Intersection.Local.LocalIntersection](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) |
@@ -68,7 +89,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Pair classes of complementary degrees | [ComplexGeometry.Sheaf.Duality.TopPairing](ComplexGeometry/Sheaf/Duality/TopPairing.lean) |
 | Evaluate the pairing on forms | [ComplexGeometry.Sheaf.Duality.BundleEvaluation](ComplexGeometry/Sheaf/Duality/BundleEvaluation.lean) |
 | Recover a class for a line bundle | [ComplexGeometry.Sheaf.Duality.LineTopPairing](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean) |
-| Riemann sphere examples | [ComplexGeometry.Curve.Sphere.Residue.TopLogForm](ComplexGeometry/Curve/Sphere/Residue/TopLogForm.lean) |
+| Dolbeault and residue examples on the sphere | [ComplexGeometry.Curve.Sphere.Residue.TopLogForm](ComplexGeometry/Curve/Sphere/Residue/TopLogForm.lean) |
 
 The Hodge module reexports the Dolbeault module. A file starting with `module` sees the declarations provided by its imports and their public imports. A file without `module` can also see implementation details.
 
@@ -260,7 +281,18 @@ example (hK : ∃ g : HermitianMetric E X, g.IsKahler) (k : ℕ) :
 example (hK : ∃ g : HermitianMetric E X, g.IsKahler) (p q : ℕ) :
     hodgeNumber E X p q = hodgeNumber E X q p :=
   hodgeNumber_symm hK p q
+
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler) (k : ℕ) :
+    bettiNumber X k =
+      ((∑ pq ∈ Finset.antidiagonal k, hodgeNumber E X pq.1 pq.2 : ℕ) : ENat) :=
+  bettiNumber_eq_sum_hodgeNumber hK k
+
+example (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
+    firstBettiNumber X = ((2 * hodgeNumber E X 0 1 : ℕ) : ENat) := by
+  rw [hodgeNumber_zero_left, firstBettiNumber_eq_twice_irregularity hK]
 ```
+
+The last two examples sum the Hodge numbers in a fixed degree and specialize the result to $b_1=2h^{0,1}$. Betti numbers take values in `ENat`, so the formulas cast the sum of natural numbers after computing it.
 
 To recover a component of a de Rham class, apply the inverse of `hodgeEquiv` and evaluate at an index in the antidiagonal. For a total degree written as a numeral, specify the bidegree explicitly so that Lean need not infer the summands from their sum.
 
@@ -363,7 +395,7 @@ example {g : HermitianMetric E X} (hg : g.IsKahler) {k : ℕ}
 example {n k : ℕ} (hk : k ≤ n) : k + 2 * (n - k) = 2 * n - k := by omega
 ```
 
-On a surface the map in degree one takes values in degree three. Rewrite the number of iterations in the theorem before using the result.
+On a surface the map in degree one takes values in degree three. Rewrite the number of iterations in the theorem before using the result. For $k=0$, use `simp only [Nat.sub_zero] at h` before rewriting the dimension in `h`.
 
 ```lean
 example {g : HermitianMetric E X} (hg : g.IsKahler)
@@ -375,6 +407,59 @@ example {g : HermitianMetric E X} (hg : g.IsKahler)
   rw [hr] at h
   exact h
 ```
+
+## Compute an intersection number
+
+On a compact Hausdorff complex surface, `L.intersectionNumber d K` pairs two integral Euler classes using the complex orientation. Tensor products add in either argument, even on a disconnected surface. For sections $s,t$ with finitely many common zeros, the sum below includes the local multiplicities. The first section must be nonzero on a dense set.
+
+```lean
+section
+open Singular TauCeti SurfaceAnalysis.Pointwise
+
+variable (d : Module.finrank ℂ E = 2)
+variable {ι κ : Type*} (L : LineCocycle E X ι) (K : LineCocycle E X κ)
+
+example {p q n : ℕ} (h : p + q = n) (a : IntegralCohomology X p)
+    (b : IntegralCohomology X q) (r s : ℝ) :=
+  cup_toRealValues X p q n h (integralEvaluationEquiv X p a)
+    (integralEvaluationEquiv X q b) r s
+
+example (m : ℤ) :
+    (L.power m).intersectionNumber d K = m * L.intersectionNumber d K :=
+  L.intersectionNumber_power_left d K m
+
+example {s : L.sections} {t : K.sections} (hs : Dense {x | s.val x ≠ 0})
+    (hf : (LineCocycle.commonZeros s t).Finite) :
+    L.intersectionNumber d K =
+      ∑ x ∈ hf.toFinset, (LineCocycle.localIntersection s t x : ℤ) :=
+  LineCocycle.intersectionNumber_eq_sum_commonZeros d hs hf
+
+example [ConnectedSpace X] :
+    L.intersectionNumber d K = surfaceIntersectionForm X d
+      (integralEvaluationEquiv X 2 L.firstChernLift)
+      (integralEvaluationEquiv X 2 K.firstChernLift) :=
+  L.intersectionNumber_eq_chern d K
+
+example [ConnectedSpace X] (σ τ : closedForms 𝓘(ℝ, E) X 2) :
+    surfaceRealIntersectionForm X d
+      (deRhamRestriction E 2 (realDeRhamClass E X 2 σ))
+      (deRhamRestriction E 2 (realDeRhamClass E X 2 τ)) =
+      integrated X d σ.val τ.val :=
+  surfaceRealIntersectionForm_eq_integrated d σ τ
+
+example [ConnectedSpace X]
+    (σ τ : closedForms 𝓘(ℝ, E) X 2)
+    (hs : ∀ z, deRhamPeriodEquiv E X 2 (realDeRhamClass E X 2 σ) z = (L.chernPeriods z : ℝ))
+    (ht : ∀ z, deRhamPeriodEquiv E X 2 (realDeRhamClass E X 2 τ) z = (K.chernPeriods z : ℝ)) :
+    integrated X d σ.val τ.val = (L.intersectionNumber d K : ℝ) := by
+  rw [← deRhamIntersectionForm_realDeRhamClass d σ τ]
+  exact period_product_eq_intersectionNumber d L K _ _ hs ht
+end
+```
+
+The first example converts integral classes of degrees $p$ and $q$ to real coefficients with weights $r$ and $s$. Their cup product has weight $rs$. Set both weights to $1$ for the usual change of coefficients. Applying `cup_toRealValues` directly lets Lean infer the integer action in the product.
+
+On a connected surface, `integralEvaluationEquiv` transports the two first Chern classes to the integer action used for the cup product. Each transported class is the negative of the Euler class in the library's convention, so the two signs cancel. For closed real two-forms, use [`realDeRhamClass`](ComplexGeometry/Manifold/OneForm/Cohomology/RealDeRhamClass.lean) to take their de Rham classes, then use `deRhamRestriction` to evaluate them on integral chains. Two closed forms give the same class exactly when their difference is exact. The pairing is $\int_X \sigma\wedge\tau$. If the two forms have the respective first Chern periods, the last example identifies that integral with the intersection number.
 
 ## Hodge index theorem
 
@@ -849,7 +934,7 @@ end
 
 ## From a divisor on a curve to its line bundle
 
-On a complex curve, use `D : Function.locallyFinsupp C ℤ`. Its value at a point is the signed multiplicity, and `CurveDivisor.line D` is $\mathcal O_C(D)$. For $D\ge 0$ the canonical section has vanishing order $D(x)$ at $x$. The following examples recover the original divisor and compute the degree of a double point. On a compact curve, `CurveDivisor.toWeil` also identifies the divisor with a finite sum. Use `toWeil_le_iff` to compare multiplicities point by point.
+On a complex curve, use `D : Function.locallyFinsupp C ℤ`. Its value at a point is the signed multiplicity, and `CurveDivisor.line D` is $\mathcal O_C(D)$. For $D\ge 0$ the canonical section has vanishing order $D(x)$ at $x$. Use `point_nonneg p` twice to construct the canonical section for a double point. Its order at `p` is two. The examples also recover the original divisor and compute its degree in the compact connected case. On a compact curve, `CurveDivisor.toWeil` also identifies the divisor with a finite sum. Use `toWeil_le_iff` to compare multiplicities point by point.
 
 ```lean
 section
@@ -859,6 +944,13 @@ example {C : Type*} [TopologicalSpace C] [ChartedSpace ℂ C]
     [IsManifold 𝓘(ℂ) ∞ C] (D : Function.locallyFinsupp C ℤ) (h : 0 ≤ D) (x : C) :
     (line D).vanishingOrder (canonicalSection D h) x = ((D x).toNat : ENat) :=
   vanishingOrder_canonicalSection D h x
+
+example {C : Type*} [TopologicalSpace C] [ChartedSpace ℂ C]
+    [IsManifold 𝓘(ℂ) ∞ C] (p : C) :
+    (line (point p + point p)).vanishingOrder
+      (canonicalSection (point p + point p) (add_nonneg (point_nonneg p) (point_nonneg p))) p = 2 := by
+  rw [vanishingOrder_canonicalSection]
+  simp [point]
 
 example {C : Type*} [TopologicalSpace C] [ChartedSpace ℂ C]
     [IsManifold 𝓘(ℂ) ∞ C] (D : Function.locallyFinsupp C ℤ) (h : 0 ≤ D) :
@@ -905,6 +997,53 @@ For the reverse construction on a possibly disconnected curve, assume that the n
 
 For the description by meromorphic functions, use `CurveDivisor.divisorSectionsEquiv D U` on an open set $U$. Its value agrees with the preferred coefficient of the original section at points where $D(x)=0$. The local meromorphic order must be at least $-D(x)$. At a point with $D(x)>0$, a pole is allowed and the meromorphic representative stores the value zero, even for a regular germ. This normalization says nothing about the value of the original section there. The comparison between the degree of the line bundle and the sum of the multiplicities assumes that the curve is connected.
 
+## The Riemann sphere and its square
+
+Choose a point $p$ on the Riemann sphere. The divisor $2p$ has degree two and the sphere has genus zero, so Riemann–Roch gives $h^0-h^1=2+1-0=3$ for $\mathcal O(2p)$. Here $h^q$ denotes the complex dimension of the $q$th sheaf cohomology group.
+
+```lean
+section SphereRiemannRoch
+open CurveDivisor Module
+open scoped RiemannSphere
+
+example (p : RiemannSphere) :
+    (finrank ℂ (line (point p + point p)).sections : ℤ) -
+      finrank ℂ ((line (point p + point p)).cohomology 1) = 3 := by
+  have hg : curveGenus RiemannSphere = 0 :=
+    (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
+  rw [LineCocycle.riemannRoch, LineCocycle.degree_divisor, map_add, degree_point, hg]
+  norm_num
+end SphereRiemannRoch
+```
+
+Now take the product of two Riemann spheres. The projection to the second factor is a holomorphic sphere bundle over a curve of genus zero, so the surface is rational. Its Kodaira dimension is $-\infty$ and its first Betti number is zero. Apply the [classification](MainTheorems.md#ten-classes-of-compact-complex-surfaces) to obtain a minimal model, then use these two invariants of the original surface to identify the class of every minimal model.
+
+`productCharts F D Y B` is Mathlib’s `prodChartedSpace F Y D B`. Here the model is `ℂ × ℂ`. Register the product charts and the manifold instance locally so the declarations apply just to this section.
+
+```lean
+section ProductOfSpheres
+open Module
+open scoped RiemannSphere
+
+attribute [local instance] productCharts isManifold_product
+
+example : Nonempty (MinimalModel (ℂ × ℂ) (RiemannSphere × RiemannSphere)) := by
+  have hd : finrank ℂ (ℂ × ℂ) = 2 := by simp [finrank_prod]
+  obtain ⟨M, _⟩ := (enriques_kodaira_classification
+    (X := RiemannSphere × RiemannSphere) hd).1
+  exact ⟨M⟩
+
+example (M : MinimalModel (ℂ × ℂ) (RiemannSphere × RiemannSphere)) :
+    M.HasClass .rational := by
+  have hg : curveGenus RiemannSphere = 0 :=
+    (curveGenus_eq_zero_iff_sphere RiemannSphere).mpr ⟨Diffeomorph.refl _ _ _⟩
+  have hp := isHolomorphicFiberBundle_product_snd ℂ ℂ RiemannSphere RiemannSphere
+  have h := hp.isRationalSurface_of_genus_zero hg
+  exact (M.hasClass_iff_matches .rational).mpr
+    ⟨h.kodairaDimension_eq_bot, h.firstBettiNumber_eq_zero⟩
+end ProductOfSpheres
+```
+
 ## From a smooth hypersurface to its divisor line
 
 Given `h : IsSmoothHypersurface F E S` for a closed smooth hypersurface `S`, the [divisor line](ComplexGeometry/Divisor/Hypersurface/Cartier.lean) is `h.line` and its canonical section is `h.canonicalSection`. The local equations for `S` can differ by a nowhere-zero holomorphic factor on an overlap. They give the local expressions of this one section.
@@ -933,20 +1072,27 @@ Both results hold without compactness or the Hausdorff assumption. A section wit
 
 ## Compute a self-intersection by adjunction
 
-Suppose a compact connected Hausdorff curve of genus zero lies on a complex surface. If the canonical line of the surface has degree zero on the curve, [adjunction](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) gives self-intersection $-2$. For instance, a trivial canonical line has degree zero on every such curve.
+For a compact connected Hausdorff curve on a complex surface, [adjunction](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) gives $K_X\cdot B+B^2=\deg K_B$. In genus zero, if the canonical line of the surface has degree zero on the curve, then $B^2=-2$. A trivial canonical line gives one instance of this hypothesis.
 
 ```lean
-example {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
-    [IsManifold 𝓘(ℂ) ∞ B] [CompactSpace B] [T2Space B] [ConnectedSpace B]
-    {i : B → X} (hi : ContMDiff 𝓘(ℂ) 𝓘(ℂ, E) ∞ i)
-    (hd : ∀ b, Function.Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ, E) i b))
-    (C : IsSmoothHypersurface ℂ E (Set.range i))
+section
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B]
+  [IsManifold 𝓘(ℂ) ∞ B] [CompactSpace B] [T2Space B] [ConnectedSpace B]
+  {i : B → X} (hi : ContMDiff 𝓘(ℂ) 𝓘(ℂ, E) ∞ i)
+  (C : IsSmoothHypersurface ℂ E (Set.range i))
+
+example (hd : ∀ b, Function.Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ, E) i b)) :
+    (canonicalLine E X).degreeOnCurve hi + C.selfIntersection hi = (canonicalLine ℂ B).degree :=
+  C.adjunction_degree hi hd
+
+example (hd : ∀ b, Function.Injective (mfderiv 𝓘(ℂ) 𝓘(ℂ, E) i b))
     (hg : curveGenus B = 0) (hk : (canonicalLine E X).degreeOnCurve hi = 0) :
     C.selfIntersection hi = -2 := by
   simpa [hg, hk] using C.adjunction_genus hi hd
+end
 ```
 
-Here `hd` makes the holomorphic map an immersion. The formula uses the degree of the divisor line pulled back to `B`. For an embedding, this degree is the self-intersection of the image. The ambient surface can be noncompact.
+Here `hd` makes the holomorphic map an immersion. Both examples bind `hd` explicitly because it occurs only in the proof. If you declare it as a section variable, put `include hd in` before the example. The formula uses the degree of the divisor line pulled back to `B`. For an embedding, this degree is the self-intersection of the image. The ambient surface can be noncompact.
 
 See the [theorem guide](MainTheorems.md) for the hypotheses and the [conventions](Conventions.md) for the normalization of Chern classes and integration.
 
@@ -993,6 +1139,10 @@ Given `a : X` and a proof `d` that the complex dimension of `X` is two, use [`Bl
 example (d : Module.finrank ℂ E = 2) (a : X) :
     IsPointBlowdown E (BlowupAt.blowdown d a) :=
   BlowupAt.isPointBlowdown d a
+
+example (d : Module.finrank ℂ E = 2) (a : X) :
+    Set.range (BlowupAt.exceptional d a) = (BlowupAt.blowdown d a) ⁻¹' {a} :=
+  BlowupAt.range_exceptional d a
 
 example (d : Module.finrank ℂ E = 2) (a : X) :
     (BlowupAt.isEmbeddedRationalCurve d a).selfIntersection d = -1 :=
@@ -1173,10 +1323,17 @@ example (f : Module.Dual ℂ (moduleCohomology
       SerreDuality.topDualityEquiv E X d L.moduleSheaf L.hasLocalFrames (Nat.add_zero n) x = f := by
   let D := SerreDuality.topDualityEquiv E X d L.moduleSheaf L.hasLocalFrames (Nat.add_zero n)
   exact ⟨D.symm f, D.apply_symm_apply f, fun x hx => D.injective (hx.trans (D.apply_symm_apply f).symm)⟩
+
+example (e : E ≃L[ℂ] (Fin n → ℂ)) (x : L.cohomology n)
+    (s : (L.homLine (canonicalLine E X)).sections) :
+    L.topCohomologyEquiv e x s = (-1 : ℂ) ^ n *
+      SerreDuality.topDualityEquiv E X d L.moduleSheaf L.hasLocalFrames (Nat.add_zero n) x
+        ((SerreDuality.lineTopSectionsEquiv E X e L).symm s) :=
+  SerreDuality.topCohomologyEquiv_eq_topDuality E X e L x s
 end
 ```
 
-If your input is a global section of $\mathcal{H}om(L,K_X)$, use the inverse of `SerreDuality.lineTopSectionsEquiv` to recover the class with top-form coefficients. The [comparison with canonical-line duality](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean) records the choice of basis and the sign $(-1)^n$.
+The second example starts with a section `s` of $\mathcal{H}om(L,K_X)$. Choose coordinates `e` to evaluate top forms on a basis. Then `(SerreDuality.lineTopSectionsEquiv E X e L).symm s` recovers the class in $H^0(X,\Omega_X^n\otimes L^\vee)$. The [two evaluations](ComplexGeometry/Sheaf/Duality/LineTopPairing.lean) differ by the sign $(-1)^n$.
 
 For the presentation by the canonical line, the dimension formula uses only the equality of the degrees. If you want a particular isomorphism to the dual of $H^\ell(X,\mathcal{H}om(L,K_X))$, `modelCoordinates E` supplies a fixed basis. This basis can be arbitrary even on $\mathbb C^n$.
 

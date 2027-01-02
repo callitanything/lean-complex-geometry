@@ -8,7 +8,7 @@ public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionEuler
 # Analytic intersection numbers as integral cup products on a compact complex surface
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open CategoryTheory TauCeti Module Function Set
 open scoped Manifold ContDiff
@@ -28,12 +28,13 @@ variable {E X B : Type} {ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ 
 
 variable (X) in
 /-- The intersection pairing in degree two of a compact complex surface. -/
-def surfaceIntersectionForm (h : finrank ℂ E = 2) :
+@[expose] def surfaceIntersectionForm (h : finrank ℂ E = 2) :
     LinearMap.BilinForm ℤ ((TopCat.of X).singularCohomology integerCoefficients.{0} ℤ
       integerCoefficients.{0} 2) :=
   intersectionForm (complexFundamentalOrientation X (r := 1) h)
     (real_dimension_of_complex (r := 1) h)
 
+/-- The integral intersection form of a compact Hausdorff complex surface is symmetric. -/
 theorem surfaceIntersectionForm_comm (h : finrank ℂ E = 2)
     (a b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ integerCoefficients.{0} 2) :
     surfaceIntersectionForm X h a b = surfaceIntersectionForm X h b a :=

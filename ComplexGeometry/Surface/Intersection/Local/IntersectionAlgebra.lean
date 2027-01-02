@@ -7,7 +7,7 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 # Local intersection algebras and the common zero set
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -24,16 +24,17 @@ variable {E ι κ ν : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ
   (s : L.sections) (t : K.sections) (A : LineCocycle E M ν) (x : M)
 
 /-- The scheme-theoretic intersection, described by the two equations in the chosen frames. -/
-def intersectionIdeal : Ideal (holomorphicGerms E x) :=
+@[expose] def intersectionIdeal : Ideal (holomorphicGerms E x) :=
   Ideal.span {sectionGerm s x,sectionGerm t x}
 
 abbrev IntersectionAlgebra := ↥(holomorphicGerms E x) ⧸ intersectionIdeal s t x
 
 /-- Local intersection multiplicity, to be used at isolated intersections where the
 local algebra is finite-dimensional. This definition also gives zero off the intersection. -/
-def localIntersection : ℕ := finrank ℂ (IntersectionAlgebra s t x)
+@[expose] def localIntersection : ℕ := finrank ℂ (IntersectionAlgebra s t x)
 
-def commonZeros : Set M := {y | s.val y = 0 ∧ t.val y = 0}
+/-- The set of points where both sections vanish. -/
+@[expose] def commonZeros : Set M := {y | s.val y = 0 ∧ t.val y = 0}
 
 theorem intersectionIdeal_comm : intersectionIdeal s t x = intersectionIdeal t s x :=
   Ideal.span_pair_comm

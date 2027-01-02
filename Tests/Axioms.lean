@@ -17078,7 +17078,7 @@ run_cmd do
 #print axioms ComplexGeometry.period_product_eq_intersectionNumber
 #print axioms ComplexGeometry.finite_realHodgePiece
 #print axioms ComplexGeometry.finrank_realHodgePiece
-#print axioms ComplexGeometry.deRhamIntersectionForm_mk
+#print axioms ComplexGeometry.deRhamIntersectionForm_realDeRhamClass
 #print axioms ComplexGeometry.HermitianMetric.intersectionForm_realClass_pos
 #print axioms ComplexGeometry.HermitianMetric.intersectionForm_neg
 #print axioms ComplexGeometry.intersectionForm_neg_of_orthogonal
@@ -17309,3 +17309,14 @@ run_cmd do
 #print axioms ComplexGeometry.period_integralDeRhamClass
 #print axioms ComplexGeometry.integralDeRhamClass_add
 #print axioms ComplexGeometry.curveFundamentalClass
+#print axioms ComplexGeometry.realDeRhamClass
+#print axioms ComplexGeometry.realDeRhamClass_surjective
+#print axioms ComplexGeometry.realDeRhamClass_eq_zero_iff
+#print axioms ComplexGeometry.realDeRhamClass_eq_iff
+#print axioms ComplexGeometry.surfaceFundamentalClass
+#print axioms ComplexGeometry.deRhamRestriction
+#print axioms ComplexGeometry.kronecker_deRhamRestriction
+#print axioms ComplexGeometry.fundamentalPeriod
+#print axioms ComplexGeometry.deRhamIntersectionForm
+#print axioms ComplexGeometry.deRhamIntersectionForm_comm
+#print axioms ComplexGeometry.deRhamRestriction_eq_of_chernPeriods

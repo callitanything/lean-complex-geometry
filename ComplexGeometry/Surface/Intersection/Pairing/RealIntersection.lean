@@ -8,7 +8,7 @@ public import ComplexGeometry.Manifold.Topology.CompactHomology
 # Real cup evaluation and the integral intersection matrix of a complex surface
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -27,12 +27,13 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable (X) in
 /-- Real-valued cochains on integral chains, evaluated in precisely the
 orientation used for the integral surface intersection form. -/
-def surfaceRealIntersectionForm (d : finrank ℂ E = 2) :
+@[expose] def surfaceRealIntersectionForm (d : finrank ℂ E = 2) :
     (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ (ModuleCat.of ℤ ℝ) 2 →ₗ[ℤ]
       (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ (ModuleCat.of ℤ ℝ) 2 →ₗ[ℤ] ℝ :=
   realIntersectionForm (complexFundamentalOrientation X (r := 1) d)
     (real_dimension_of_complex (r := 1) d)
 
+/-- The real intersection form evaluates the cup product on the surface fundamental class. -/
 theorem surfaceRealIntersectionForm_apply (d : finrank ℂ E = 2)
     (a b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ (ModuleCat.of ℤ ℝ) 2) :
     surfaceRealIntersectionForm X d a b =
