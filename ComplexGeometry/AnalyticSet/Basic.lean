@@ -9,7 +9,7 @@ The number of local scalar equations may depend on the point. Points of
 the complement are included in the local condition.
 -/
 
-@[expose] public section
+public section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped Topology Manifold ContDiff
@@ -18,7 +18,9 @@ namespace ComplexGeometry
 
 variable {M : Type*} [TopologicalSpace M]
 
-def IsAnalyticSubset (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
+/-- Around every point of the ambient space, `S` is the common zero set of finitely many
+holomorphic functions. The number of equations can vary with the neighborhood. -/
+@[expose] def IsAnalyticSubset (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [ChartedSpace E M] (S : Set M) : Prop :=
   ∀ p : M, ∃ U : Opens M, p ∈ U ∧ ∃ (n : ℕ) (g : Fin n → HolomorphicFunction E U),
     ∀ x : U, x.val ∈ S ↔ ∀ i, g i x = 0

@@ -9,7 +9,7 @@ All isomorphisms on pluricanonical sections use the pullback of the actual
 projection. The target is not required to come with any choice of center.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -26,6 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {X : Type w}
 variable (M : MinimalModel E X)
 
 include M in
+/-- The dimension of the model space, also available as `M.minimal.dimension`. -/
 theorem finrank : Module.finrank ℂ E = 2 := M.minimal.dimension
 
 theorem minimal_iff_steps_eq_zero : IsMinimalSurface E X ↔ M.steps = 0 := by
@@ -59,11 +60,11 @@ theorem kodairaDimension_eq :
     kodairaDimension E X = kodairaDimension E M.Space :=
   M.isModificationOffFinite.kodairaDimension_eq M.finrank.ge
 
-def canonicalPowerEquiv (n : ℕ) :
+@[expose] def canonicalPowerEquiv (n : ℕ) :
     canonicalPower E M.Space (n : ℤ) ≃ₗ[ℂ] canonicalPower E X (n : ℤ) :=
   LinearEquiv.ofBijective _ (M.pluricanonicalPullback_bijective n)
 
-def canonicalRingEquiv : canonicalRing E M.Space ≃ₐ[ℂ] canonicalRing E X :=
+@[expose] def canonicalRingEquiv : canonicalRing E M.Space ≃ₐ[ℂ] canonicalRing E X :=
   AlgEquiv.ofBijective _ M.canonicalRingPullback_bijective
 
 @[simp] theorem canonicalRingEquiv_term (n : ℕ) (s : canonicalPower E M.Space (n : ℤ)) :

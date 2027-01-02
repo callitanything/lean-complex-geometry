@@ -255,6 +255,7 @@ ComplexGeometry.IsClassVII.eulerChar_nonneg
 ComplexGeometry.IsClassVII.hasPuncturedCover_of_curve
 ComplexGeometry.IsCoherent.finiteDimensional_cohomology
 ComplexGeometry.IsCoherent.higherDirectImage
+ComplexGeometry.IsCompactComplexSurface.dimension
 ComplexGeometry.IsCompactComplexSurface.nontrivial_model
 ComplexGeometry.IsEllipticFibration.FiberGeometry
 ComplexGeometry.IsEllipticFibration.connected
@@ -295,6 +296,7 @@ ComplexGeometry.IsInoueSurface
 ComplexGeometry.IsInoueSurface.hasExpandingCover
 ComplexGeometry.IsInoueSurface.isClassVII
 ComplexGeometry.IsK3Surface.eulerChar_eq_twentyFour_iff
+ComplexGeometry.IsMinimalSurface.dimension
 ComplexGeometry.IsMinimalSurface.recognition_of_algebraicDimension_one
 ComplexGeometry.IsPointBlowdown.bettiNumbers
 ComplexGeometry.IsPointBlowdown.canonicalSquare_eq
@@ -409,6 +411,7 @@ ComplexGeometry.LineCocycle.firstChern_eq_iff
 ComplexGeometry.LineCocycle.firstChern_eq_zero_iff
 ComplexGeometry.LineCocycle.firstChern_pullback
 ComplexGeometry.LineCocycle.firstChern_tensor
+ComplexGeometry.LineCocycle.hasLocalFrames
 ComplexGeometry.LineCocycle.homCanonical
 ComplexGeometry.LineCocycle.integralCohomologyEquiv_firstChernLift
 ComplexGeometry.LineCocycle.intersectionNumber
@@ -499,6 +502,7 @@ ComplexGeometry.MinimalModel.existsUnique_equiv
 ComplexGeometry.MinimalModel.hasClass_iff_matches
 ComplexGeometry.MinimalModel.isPrimaryKodairaSurface_iff
 ComplexGeometry.MinimalModel.isSecondaryKodairaSurface_iff
+ComplexGeometry.MinimalModel.minimal
 ComplexGeometry.MinimalModel.noether_eq_iff
 ComplexGeometry.PicardGroup.injective_pullback_curve
 ComplexGeometry.PointBlowup
@@ -781,6 +785,7 @@ ComplexGeometry.mapJacobian
 ComplexGeometry.mem_hodgePiece
 ComplexGeometry.moduleCohomology
 ComplexGeometry.moduleEulerChar
+ComplexGeometry.moduleEulerChar_eq_sum
 ComplexGeometry.noether_eq_iff_of_diffeomorph
 ComplexGeometry.noether_eq_iff_of_localDiffeomorph
 ComplexGeometry.paracompactSpace_of_sigmaCompact_complexManifold
@@ -815,6 +820,7 @@ ComplexGeometry.smallManifoldModelOfFinrank
 ComplexGeometry.small_of_secondCountable_t0
 ComplexGeometry.small_of_sigmaCompact
 ComplexGeometry.standardSmallManifoldModel
+ComplexGeometry.structureEulerChar_curve
 ComplexGeometry.surfaceFundamentalClass
 ComplexGeometry.surfaceIntersectionForm
 ComplexGeometry.surfaceIntersectionForm_comm

@@ -9,7 +9,7 @@ The manifold structure is supplied locally to avoid imposing a global
 choice of charts or a global model for the subset.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Module Set IsManifold
 open scoped Manifold ContDiff Topology
@@ -31,11 +31,12 @@ namespace EmbeddedAtlas
 
 variable (A : EmbeddedAtlas F E S)
 
-def coord (a : S) : OpenPartialHomeomorph S F :=
+@[expose] def coord (a : S) : OpenPartialHomeomorph S F :=
   (A.chart a).chart a
 
-@[instance_reducible]
-def chartedSpace : ChartedSpace F S where
+/-- The charted space on `S` modeled on `F`, using the chart chosen by `A` at each point.
+Install `A.chartedSpace` locally when working with this atlas. -/
+@[expose, instance_reducible] def chartedSpace : ChartedSpace F S where
   atlas := range A.coord
   chartAt := A.coord
   mem_chart_source := by

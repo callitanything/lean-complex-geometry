@@ -11,7 +11,7 @@ finite-dimensionality of these products is asserted. The component in degree
 `2*i + 1` contains the differential from `2*i` and the adjoint from `2*i + 2`.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 set_option backward.isDefEq.respectTransparency false
 open ANNS.ChapterIII.FrechetHodge
 open scoped InnerProductSpace
@@ -20,7 +20,9 @@ namespace ComplexGeometry.FrechetOperator
 
 variable (C : ComplexData)
 
-def evenDegree : ℕ → ℕ
+/-- The degree of even component `i` is `2 * i`. Recursion makes the step by two
+hold by definitional equality. -/
+@[expose] def evenDegree : ℕ → ℕ
   | 0 => 0
   | i + 1 => evenDegree i + 2
 
@@ -30,12 +32,15 @@ theorem evenDegree_eq (i : ℕ) : evenDegree i = 2 * i := by
   | zero => rfl
   | succ i ih => simp [evenDegree, ih, Nat.mul_succ]
 
+/-- The product of the spaces in even degrees of `C`, starting in degree zero. -/
 abbrev EvenForms := ∀ i : ℕ, F C (evenDegree i)
+
+/-- The product of the spaces in odd degrees of `C`, starting in degree one. -/
 abbrev OddForms := ∀ i : ℕ, F C (evenDegree i + 1)
 
 /-- At odd degree 2i+1, the differential of degree 2i and the adjoint
 from degree 2i+2 both contribute. Degree zero has no preceding adjoint. -/
-def operator : EvenForms C →ₗ[ℂ] OddForms C where
+@[expose] def operator : EvenForms C →ₗ[ℂ] OddForms C where
   toFun u i := C.d (evenDegree i) (u i) + C.b (evenDegree i + 1) (u (i+1))
   map_add' u v := by
     funext i
@@ -79,7 +84,7 @@ theorem component_zero (u : EvenForms C) (i : ℕ)
   exact ⟨hz, hz'⟩
 
 /-- Families whose even components are harmonic. -/
-def evenHarmonic : Submodule ℂ (EvenForms C) :=
+@[expose] def evenHarmonic : Submodule ℂ (EvenForms C) :=
   Submodule.pi Set.univ (fun i ↦ Harmonic C (evenDegree i))
 
 theorem mem_kernel_iff (u : EvenForms C) :
@@ -125,9 +130,11 @@ theorem adjoint_exact (q : ℕ) (h : Regular C) (hf : FiniteCohomology C)
   rfl
 
 /-- Families whose odd components are exact plus coexact. -/
-def oddRest : Submodule ℂ (OddForms C) :=
+@[expose] def oddRest : Submodule ℂ (OddForms C) :=
   Submodule.pi Set.univ (fun i ↦ Exact C (evenDegree i + 1) ⊔ Coexact C (evenDegree i + 1))
 
+/-- The odd components in the image are sums of exact and coexact terms. This inclusion
+holds for any smooth Hodge complex. -/
 theorem range_le_rest : (operator C).range ≤ oddRest C := by
   rintro y ⟨u,rfl⟩
   simp only [oddRest, Submodule.mem_pi, Set.mem_univ, true_implies]
@@ -135,7 +142,7 @@ theorem range_le_rest : (operator C).range ≤ oddRest C := by
   apply Submodule.mem_sup.mpr
   exact ⟨_, ⟨u i, rfl⟩, _, ⟨u (i+1), rfl⟩, rfl⟩
 
-theorem rest_le_range (h : Regular C) (hf : FiniteCohomology C) :
+private theorem rest_le_range (h : Regular C) (hf : FiniteCohomology C) :
     oddRest C ≤ (operator C).range := by
   intro y hy
   simp only [oddRest, Submodule.mem_pi, Set.mem_univ, true_implies] at hy
@@ -175,12 +182,14 @@ theorem rest_le_range (h : Regular C) (hf : FiniteCohomology C) :
     simp
   rw [hd,hb]
 
+/-- For a regular complex with finite cohomology the image consists exactly of the
+families of exact plus coexact odd components. -/
 theorem range_eq_rest (h : Regular C) (hf : FiniteCohomology C) :
     (operator C).range = oddRest C :=
   le_antisymm (range_le_rest C) (rest_le_range C h hf)
 
 /-- Families whose odd components are harmonic. -/
-def oddHarmonic : Submodule ℂ (OddForms C) :=
+@[expose] def oddHarmonic : Submodule ℂ (OddForms C) :=
   Submodule.pi Set.univ (fun i ↦ Harmonic C (evenDegree i + 1))
 
 theorem rest_harmonic_isCompl (h : Regular C) (hf : FiniteCohomology C) :
@@ -211,10 +220,10 @@ theorem rest_harmonic_isCompl (h : Regular C) (hf : FiniteCohomology C) :
     · funext i
       exact (he i).symm
 
-def kernelHarmonic : (operator C).ker ≃ₗ[ℂ] evenHarmonic C :=
+@[expose] def kernelHarmonic : (operator C).ker ≃ₗ[ℂ] evenHarmonic C :=
   LinearEquiv.ofEq _ _ (Submodule.ext (mem_kernel_iff C))
 
-def cokernelHarmonic (h : Regular C) (hf : FiniteCohomology C) :
+@[expose] def cokernelHarmonic (h : Regular C) (hf : FiniteCohomology C) :
     (OddForms C ⧸ (operator C).range) ≃ₗ[ℂ] oddHarmonic C := by
   rw [range_eq_rest C h hf]
   exact (oddRest C).quotientEquivOfIsCompl (oddHarmonic C) (rest_harmonic_isCompl C h hf)

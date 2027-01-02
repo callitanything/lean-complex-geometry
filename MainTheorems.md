@@ -505,7 +505,7 @@ $$
 H^k_{\mathrm{dR}}(X,\mathbb C)=\bigoplus_{0\le2i\le k}P^{k-2i}\,\kappa^i.
 $$
 
-Neither statement mentions coordinates, and both depend on the metric only through $\kappa$. The product with $\kappa$ sends $H^{p,q}(X)$ to $H^{p+1,q+1}(X)$ by `classLefschetz_mem_hodgePiece`. The decomposition of $P^k$ by types and the description of $P^k$ as the kernel of the adjoint of the product with $\kappa$ are not stated.
+Both statements depend on the metric only through $\kappa$. For the product alone, `classLefschetz_apply` identifies `classLefschetz c k a` with right multiplication of $a$ by any degree-two class $c$ on a $\sigma$-compact Hausdorff complex manifold with a finite-dimensional model. The product with $\kappa$ sends $H^{p,q}(X)$ to $H^{p+1,q+1}(X)$ by `classLefschetz_mem_hodgePiece`. The decomposition of $P^k$ by types and the description of $P^k$ as the kernel of the adjoint of the product with $\kappa$ are not stated.
 
 ### Integral first Chern classes
 

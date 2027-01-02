@@ -12,7 +12,7 @@ their spectral data. The first Betti number and the canonical sections
 are consequences of the presentations.
 -/
 
-@[expose] public section
+public section
 
 open Function
 open scoped Manifold ContDiff
@@ -33,7 +33,7 @@ theorem IsInoueGroup.exists_extension {H : Subgroup UpperAffine} (h : IsInoueGro
   | shear d => exact ⟨_, d.group_eq.symm, d.rank_one⟩
 
 /-- A compact complex surface presented as one of Inoue's three quotients. -/
-def IsInoueSurface (E Y : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
+@[expose] def IsInoueSurface (E Y : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [TopologicalSpace Y] [ChartedSpace E Y] : Prop :=
   IsCompactComplexSurface E Y ∧ ∃ (H : Subgroup UpperAffine) (p : InouePlane → Y),
     IsInoueGroup H ∧ IsQuotientCoveringMap p H ∧ IsLocalDiffeomorph 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, E) ∞ p
@@ -56,6 +56,8 @@ include h
 
 theorem surface : IsCompactComplexSurface E Y := h.1
 
+/-- The quotient presentation of an Inoue surface gives a covering by the Inoue plane
+whose group contains an element with expanding horizontal scale. -/
 theorem hasExpandingCover : HasExpandingCover E Y := by
   obtain ⟨_, H, p, hg, hp, hd⟩ := h
   obtain ⟨d, rfl, _⟩ := hg.exists_extension
@@ -100,6 +102,7 @@ theorem canonicalPower_eq_bot {m : ℤ} (hm : m ≠ 0) : canonicalPower E Y m = 
   have := h.surface.compact
   exact h.hasExpandingCover.canonicalPower_eq_bot h.surface.dimension hm
 
+/-- An Inoue surface has Kodaira dimension minus infinity and first Betti number one. -/
 theorem isClassVII : IsClassVII E Y := by
   have := h.surface.compact
   have := h.surface.hausdorff

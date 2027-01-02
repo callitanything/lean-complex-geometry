@@ -3131,6 +3131,7 @@ run_cmd do
 #print axioms ComplexGeometry.exists_deck_projection
 #print axioms ComplexGeometry.exists_exact_deck_tower
 #print axioms ComplexGeometry.IsCompactComplexSurface
+#print axioms ComplexGeometry.IsCompactComplexSurface.dimension
 #print axioms ComplexGeometry.horizontalPeriods
 
 #print axioms ComplexGeometry.exists_cyclic_derived_lattice_extension
@@ -5560,6 +5561,7 @@ run_cmd do
 #print axioms ComplexGeometry.IsEmbeddedRationalCurve
 #print axioms ComplexGeometry.IsExceptionalCurveOfFirstKind
 #print axioms ComplexGeometry.IsMinimalSurface
+#print axioms ComplexGeometry.IsMinimalSurface.dimension
 
 #print axioms ComplexGeometry.LineCocycle.degreeOnCurve
 #print axioms ComplexGeometry.LineCocycle.degreeOnCurve_tensor
@@ -7755,6 +7757,7 @@ run_cmd do
 #print axioms ComplexGeometry.exists_minimalModel
 #print axioms ComplexGeometry.IsBlowdownSequence
 #print axioms ComplexGeometry.MinimalModel
+#print axioms ComplexGeometry.MinimalModel.minimal
 #print axioms ComplexGeometry.MinimalModel.sequence
 #print axioms ComplexGeometry.LineCocycle.orderAlong_eq_top
 #print axioms ComplexGeometry.LineCocycle.exists_orderAlong_ne_top
@@ -15498,7 +15501,6 @@ run_cmd do
 #print axioms ComplexGeometry.FrechetOperator.adjoint_exact
 #print axioms ComplexGeometry.FrechetOperator.oddRest
 #print axioms ComplexGeometry.FrechetOperator.range_le_rest
-#print axioms ComplexGeometry.FrechetOperator.rest_le_range
 #print axioms ComplexGeometry.FrechetOperator.range_eq_rest
 #print axioms ComplexGeometry.FrechetOperator.oddHarmonic
 #print axioms ComplexGeometry.FrechetOperator.rest_harmonic_isCompl
@@ -15519,8 +15521,6 @@ run_cmd do
 #print axioms ComplexGeometry.DolIndex.complex
 #print axioms ComplexGeometry.DolIndex.harmonicDol
 #print axioms ComplexGeometry.DolIndex.harmonic_vanish
-#print axioms ComplexGeometry.DolIndex.index_paired
-#print axioms ComplexGeometry.DolIndex.paired_sum
 #print axioms ComplexGeometry.DolIndex.kernel_finite
 #print axioms ComplexGeometry.DolIndex.cokernel_finite
 #print axioms ComplexGeometry.DolIndex.index_eq_sum
@@ -16737,7 +16737,6 @@ run_cmd do
 #print axioms ComplexGeometry.RiemannSphere.serreTrace_sphereLogClass
 #print axioms ComplexGeometry.RiemannSphere.sphere_integral_eq_residue_trace
 #print axioms ComplexGeometry.SerreDuality.isPerfPair_serrePairing
-#print axioms ComplexGeometry.SerreDuality.dualDolbeaultEquiv_eq
 #print axioms ComplexGeometry.SerreDuality.serrePairing_dolbeault
 #print axioms ComplexGeometry.SerreDuality.serreFormIntegral
 #print axioms ComplexGeometry.SerreDuality.serreFormIntegral_independent

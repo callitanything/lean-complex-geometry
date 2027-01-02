@@ -6,7 +6,7 @@ public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownLength
 # A minimal model with its projection and a finite blow-down sequence
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -19,13 +19,18 @@ universe w
 The sequence certifies that each step blows down a single point blow-up. -/
 structure MinimalModel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] (X : Type w)
     [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X] where
+  /-- The minimal surface obtained by the sequence of point contractions. -/
   Space : Type w
   [topology : TopologicalSpace Space]
   [charts : ChartedSpace E Space]
   [manifold : IsManifold 𝓘(ℂ,E) ∞ Space]
   [hausdorff : T2Space Space]
+  /-- The target contains no exceptional curve of the first kind. Its dimension proof is
+  `M.minimal.dimension` for a model `M`. -/
   minimal : IsMinimalSurface E Space
+  /-- The map from the original surface to the minimal surface, given by the contractions. -/
   projection : X → Space
+  /-- The number of point contractions in `sequence`. -/
   steps : ℕ
   sequence : IsBlowdownSequence E steps projection
 
@@ -38,14 +43,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {X Y : Type w}
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
   [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℂ,E) ∞ Y] [T2Space Y]
 
-def of_minimal (h : IsMinimalSurface E X) : MinimalModel E X where
+@[expose] def of_minimal (h : IsMinimalSurface E X) : MinimalModel E X where
   Space := X
   minimal := h
   projection := id
   steps := 0
   sequence := .refl E X
 
-def precompose (N : MinimalModel E Y) {p : X → Y} (hp : IsPointBlowdown E p) :
+@[expose] def precompose (N : MinimalModel E Y) {p : X → Y} (hp : IsPointBlowdown E p) :
     MinimalModel E X where
   Space := N.Space
   minimal := N.minimal

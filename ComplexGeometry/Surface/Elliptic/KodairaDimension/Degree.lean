@@ -5,9 +5,13 @@ public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
 
 /-!
 # The rational degree of the elliptic canonical bundle formula
+
+The formula uses a surjective holomorphic map from a compact preconnected complex
+manifold to a nontrivial compact Hausdorff complex curve. The spaces and chart model
+are in `Type` as in the curve genus and multiple-fiber formula.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -26,11 +30,13 @@ variable {E X B : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- The rational degree in the canonical bundle formula, computed
 entirely from the fibration. -/
-def ellipticDegree : ℚ :=
+@[expose] def ellipticDegree : ℚ :=
   rationalDegree (multipleFiberCorrection hp hs)
     (2 * (curveGenus B : ℤ) - 2 + structureEulerChar E X)
 
 omit [ConnectedSpace B] [T2Space X] in
+/-- Expand the degree as `2g(B) - 2 + χ(𝒪_X)` plus a contribution `1 - 1/m` for each
+multiple fiber of multiplicity `m`. -/
 theorem ellipticDegree_eq_sum :
     ellipticDegree hp hs =
       2 * (curveGenus B : ℚ) - 2 + (structureEulerChar E X : ℚ) +

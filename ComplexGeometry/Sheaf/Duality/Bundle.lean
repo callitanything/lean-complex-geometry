@@ -12,9 +12,12 @@ On a compact Hausdorff complex manifold of dimension `n` let `N` be a module
 with local frames of fixed rank. The cohomology of `N` in degree `q` is dual
 to that of `K ⊗ N^∨` in degree `n - q`. No connectedness and no Kähler
 condition is assumed.
+
+The manifold lies in `Type` as in `moduleCohomology`. The finite-dimensional
+complex chart model may lie in a larger universe.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Module TopologicalSpace IsManifold CategoryTheory
 open scoped ContDiff Manifold
@@ -38,7 +41,7 @@ abbrev dualCoefficients : SheafOfModules.{0} (holomorphicStructureSheaf E M) :=
 
 /-- The twisted dual of the comparison is `K ⊗ N^∨`. The canonical line is
 read in the coordinates of `e`. -/
-def twistBundleIso : Serre.twist (ANNSComparison.pure E M e) (changeBase E M e N) ≅
+@[expose] def twistBundleIso : Serre.twist (ANNSComparison.pure E M e) (changeBase E M e N) ≅
     changeBase E M e (dualCoefficients E M N) :=
   (RankDescent.tensorSecond (X := InternalHom.space (coordinateAtlas E M e).functions)
     (Tangent.omega (ANNSComparison.pure E M e) n)).mapIso (baseChangeDualIso E M e N) ≪≫
@@ -68,7 +71,7 @@ theorem twistBundleIso_pure (U : Opens M)
       (baseChangeMap_pure E M e (canonicalLine E M).moduleSheaf (moduleDual N) U _ _))
 
 /-- Cohomology of the dual coefficients through the comparison. -/
-def groupDualBundle (q : ℕ) :
+@[expose] def groupDualBundle (q : ℕ) :
     Serre.Group (coordinateAtlas E M e) (Serre.twist (ANNSComparison.pure E M e)
       (changeBase E M e N)) q ≃ₗ[ℂ] moduleCohomology (dualCoefficients E M N) q := by
   let _ := scalarModule (Serre.twist (ANNSComparison.pure E M e) (changeBase E M e N))
@@ -79,7 +82,7 @@ variable [T2Space M] [CompactSpace M] {r : ℕ}
 
 variable {N} in
 /-- Duality through a presentation of `N` as the sheaf of sections of a bundle. -/
-def serreDualityOf {B : HolBundle.Object (coordinateAtlas E M e) r}
+@[expose] def serreDualityOf {B : HolBundle.Object (coordinateAtlas E M e) r}
     (u : changeBase E M e N ≅ B.sheaf) {q l : ℕ} (h : q + l = n) :
     moduleCohomology N q ≃ₗ[ℂ] Module.Dual ℂ (moduleCohomology (dualCoefficients E M N) l) :=
   (groupComparison E M e N q).symm.trans
@@ -96,16 +99,18 @@ variable (hf : HasLocalFrames N r)
 
 /-- Serre duality in complementary degrees, through the bundle recovered from
 local frames. On classes of forms it integrates the product with the form in the
-dual bundle on the left. The construction uses the atlas read in the coordinates `e`. The
-expected dependence on `e` is only through the identification of top forms with
-the canonical line, hence by a nonzero constant. This is not proved here. -/
-def serreDualityEquiv {q l : ℕ} (h : q + l = n) :
+dual bundle on the left. For fixed cohomology classes, `serreDualityEquiv_change`
+in `ComplexGeometry.Sheaf.Duality.PairingCoordinates` gives the value in coordinates
+`e` as the value in `e'` multiplied by the determinant of `e ∘ e'.symm`. -/
+@[expose] def serreDualityEquiv {q l : ℕ} (h : q + l = n) :
     moduleCohomology N q ≃ₗ[ℂ] Module.Dual ℂ (moduleCohomology (dualCoefficients E M N) l) :=
   serreDualityOf E M e (framedBundleIso E M e N hf) h
 
 variable {N}
 
 include hf in
+/-- In complementary degrees, the cohomology of a sheaf `N` with local frames of fixed
+rank and that of `K ⊗ N^∨` have the same complex dimension. -/
 theorem finrank_serreDuality {q l : ℕ} (h : q + l = finrank ℂ E) :
     finrank ℂ (moduleCohomology N q) = finrank ℂ (moduleCohomology (dualCoefficients E M N) l) :=
   (serreDualityEquiv E M (ContinuousLinearEquiv.ofFinrankEq (finrank_fin_fun ℂ).symm) N hf

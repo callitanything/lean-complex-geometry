@@ -28,8 +28,8 @@ omit [FiniteDimensional ℂ E] in
 exactly when it holds on its minimal model. The model and surface lie in `Type` as in the
 canonical-square comparison. -/
 theorem noether_eq_iff :
-    canonicalSquare X M.finrank + topologicalEulerChar X = 12 * structureEulerChar E X ↔
-      canonicalSquare M.Space M.finrank + topologicalEulerChar M.Space =
+    canonicalSquare X M.minimal.dimension + topologicalEulerChar X = 12 * structureEulerChar E X ↔
+      canonicalSquare M.Space M.minimal.dimension + topologicalEulerChar M.Space =
         12 * structureEulerChar E M.Space := by
   rw [M.canonicalSquare_add_eulerChar, M.structureEulerChar_eq]
 
