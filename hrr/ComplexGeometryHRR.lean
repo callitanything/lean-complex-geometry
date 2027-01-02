@@ -11,6 +11,7 @@ public import ComplexGeometryHRR.ThreefoldTangent
 public import ComplexGeometryHRR.Threefold
 public import ComplexGeometryHRR.TopChernNumber
 public import ComplexGeometryHRR.OrientationSignValues
+public import ComplexGeometryHRR.CurveLineIntegral
 public import ComplexGeometryHRR.SheafChernCoordinates
 public import ComplexGeometryHRR.ChernWeil.LineClass
 public import ComplexGeometryHRR.ChernWeil.ChernType

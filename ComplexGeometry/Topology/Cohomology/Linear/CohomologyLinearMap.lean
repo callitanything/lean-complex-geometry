@@ -14,6 +14,7 @@ namespace ComplexGeometry.Singular
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (n : ℕ)
 
+/-- The change of integral linear structure commutes with pullback. -/
 theorem integralEvaluationEquiv_pullback (f : C(Y, X)) (α : IntegralCohomology X n) :
     integralEvaluationEquiv Y n
       (@TopCat.singularCohomologyMap _ _ _ _ integerCoefficients.{0} ℤ _ ModuleCat.instLinear
@@ -23,6 +24,7 @@ theorem integralEvaluationEquiv_pullback (f : C(Y, X)) (α : IntegralCohomology 
     integerCoefficients.{0} integerCoefficients.{0} ModuleCat.instLinear
     Linear.preadditiveIntLinear (Subsingleton.elim _ _) (TopCat.ofHom f) n α
 
+/-- The inverse change of integral linear structure commutes with pullback. -/
 theorem integralEvaluationEquiv_symm_pullback (f : C(Y, X)) (α : SingularCohomology X ℤ n) :
     integralEvaluationEquiv Y n
       ((integralCohomologyEquiv Y n).symm (singularPullback ℤ f n α)) =

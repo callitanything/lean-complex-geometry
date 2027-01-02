@@ -34,6 +34,7 @@ def integralCohomologyEquiv (X : Type) [TopologicalSpace X] (n : ℕ) :
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (n : ℕ)
 
+/-- The comparison with cochain cohomology commutes with pullback. -/
 theorem integralCohomologyEquiv_pullback (f : C(Y, X)) (α : IntegralCohomology X n) :
     integralCohomologyEquiv Y n (TopCat.singularCohomologyMap (TopCat.ofHom f) n α) =
       singularPullback ℤ f n (integralCohomologyEquiv X n α) := by
@@ -46,6 +47,7 @@ theorem integralCohomologyEquiv_pullback (f : C(Y, X)) (α : IntegralCohomology 
   rw [TopCat.singularCohomologyValueMap_singularCohomologyMap_apply,
     singularCohomologyEquiv_pullback]
 
+/-- The inverse cochain comparison commutes with pullback. -/
 theorem integralCohomologyEquiv_symm_pullback (f : C(Y, X)) (α : SingularCohomology X ℤ n) :
     (integralCohomologyEquiv Y n).symm (singularPullback ℤ f n α) =
       TopCat.singularCohomologyMap (TopCat.ofHom f) n ((integralCohomologyEquiv X n).symm α) := by
@@ -53,6 +55,7 @@ theorem integralCohomologyEquiv_symm_pullback (f : C(Y, X)) (α : SingularCohomo
   rw [LinearEquiv.apply_symm_apply, integralCohomologyEquiv_pullback,
     LinearEquiv.apply_symm_apply]
 
+/-- The cochain comparison preserves evaluation on integral homology. -/
 theorem eval_integralCohomologyEquiv (α : IntegralCohomology X n) (z : IntegralHomology X n) :
     evalSingular X ℤ n (integralCohomologyEquiv X n α) z =
       (((TopCat.of X).singularKronecker ℤ n α).hom z).down := by
@@ -69,6 +72,7 @@ theorem eval_integralCohomologyEquiv (α : IntegralCohomology X n) (z : Integral
   have hh := ConcreteCategory.congr_hom hk z
   exact hh
 
+/-- Rationalization commutes with the comparison from integral singular cohomology. -/
 theorem rationalize_integralCohomologyEquiv (α : IntegralCohomology X n) :
     rationalize X n (integralCohomologyEquiv X n α) =
       singularCohomologyEquiv X ℚ n

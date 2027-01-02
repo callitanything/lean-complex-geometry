@@ -18,6 +18,7 @@ namespace ComplexGeometry.Singular
 
 variable (X : Type) [TopologicalSpace X] (n : ℕ)
 
+/-- Identifies the two integral linear structures on singular cohomology. -/
 def integralEvaluationEquiv :
     IntegralCohomology X n ≃ₗ[ℤ]
       (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ integerCoefficients.{0} n :=
@@ -26,6 +27,7 @@ def integralEvaluationEquiv :
       integerCoefficients.{0} (TopCat.of X) n)
     (Subsingleton.elim ModuleCat.instLinear Linear.preadditiveIntLinear))).toLinearEquiv
 
+/-- Kronecker evaluation is preserved by the change of integral linear structure. -/
 theorem singularKronecker_integralEvaluationEquiv (a : IntegralCohomology X n) :
     (TopCat.of X).singularKronecker ℤ n (integralEvaluationEquiv X n a) =
       @TopCat.singularKronecker _ _ _ _ integerCoefficients.{0} integerCoefficients.{0}

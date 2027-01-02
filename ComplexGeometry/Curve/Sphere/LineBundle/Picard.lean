@@ -19,6 +19,7 @@ namespace ComplexGeometry.RiemannSphere
 
 open LineCocycle
 
+/-- The hyperplane line on the Riemann sphere has degree one. -/
 @[simp] theorem degree_hyperplane : hyperplane.degree = 1 := by
   exact (pointSection_isPointSection infinity).degree_eq_one
 

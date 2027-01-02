@@ -49,8 +49,10 @@ theorem bettiNumber_eq_of_equiv_finite {A : Type*} [AddCommGroup A] [Module ℤ 
     bettiNumber X n = finrank ℤ A := by
   rw [bettiNumber_eq_of_equiv X e, ← finrank_eq_rank, map_natCast]
 
-theorem firstBettiNumber_eq_of_homeomorph {Y : Type u} [TopologicalSpace Y] (e : X ≃ₜ Y) :
+/-- Homeomorphic spaces in the same universe have the same first Betti number. -/
+theorem firstBettiNumber_eq_of_homeomorph {Y : Type u} [TopologicalSpace Y] (h : Nonempty (X ≃ₜ Y)) :
     firstBettiNumber X = firstBettiNumber Y := by
+  obtain ⟨e⟩ := h
   exact bettiNumber_eq_of_equiv X (A := FirstHomology Y) (n := 1)
     (FirstHomology.homeomorphEquiv e)
 

@@ -16,7 +16,7 @@ The page lists the differences we found. The comparison is not complete, and a s
 
 ## Chern classes and fundamental classes
 
-The first Chern class $c_1(L)$ is [`LineCocycle.firstChern`](ComplexGeometry/LineBundle/Chern/Basic.lean), and the fundamental class $[C]$ of a compact curve is [`curveFundamentalClass`](ComplexGeometry/Topology/Orientation/Curve/CurveFundamentalClass.lean). On a compact connected curve the signs are fixed by two theorems.
+Use [`L.firstChernLift`](ComplexGeometry/LineBundle/Chern/Comparison.lean) for the integral class $c_1(L)$. Its image under `Singular.integralCohomologyEquiv` is the exponential class [`L.firstChern`](ComplexGeometry/LineBundle/Chern/Basic.lean). The fundamental class $[C]$ of a compact curve is [`curveFundamentalClass`](ComplexGeometry/Topology/Orientation/Curve/CurveFundamentalClass.lean). On a compact connected curve the signs are fixed by two theorems.
 
 - The period of a closed two-form on $[C]$ is its integral for the complex orientation ([`deRhamPeriod_curveFundamentalClass`](ComplexGeometry/Curve/Orientation/Period.lean)). In particular, a form that is positive on the pairs $v,iv$ has positive period.
 - $\langle c_1(L),[C]\rangle=\deg L$ ([`chernPeriods_curveFundamentalClass`](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean)). The value for $\mathcal O(1)$ on $\mathbb P^1$ is $1$.

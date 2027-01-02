@@ -16028,10 +16028,10 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M] [CompactSpace M] [T2Space M]
 
 -- The sum of two integral classes of type `(1, 1)` is the first Chern class of a line bundle.
-example (a b : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2)
+example (a b : Singular.IntegralCohomology M 2)
     (ha : integralDeRhamClass E a ∈ hodgePiece E M 2 1 1)
     (hb : integralDeRhamClass E b ∈ hodgePiece E M 2 1 1) :
-    ∃ L : LineCocycle E M M, L.firstChern = a + b := by
+    ∃ L : LineCocycle E M M, L.firstChernLift = a + b := by
   refine lefschetz_one_one _ ?_
   rw [integralDeRhamClass_add]
   exact Submodule.add_mem _ ha hb
@@ -16040,10 +16040,10 @@ omit [CompactSpace M] in
 -- The manifold need not be compact: if the de Rham class of an integral class contains a closed form
 -- of type `(2, 0)`, then the integral class is the first Chern class of a line bundle.
 example [LocallyCompactSpace M] [SecondCountableTopology M]
-    (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2) (φ : complexClosedForms E M 2)
+    (a : Singular.IntegralCohomology M 2) (φ : complexClosedForms E M 2)
     (hφ : φ.val.IsOfType (SmoothAlmostComplexStructure.ofComplexManifold E M) 2 0)
     (h : deRhamClass E M 2 φ = integralDeRhamClass E a) :
-    ∃ L : LineCocycle E M M, L.firstChern = a :=
+    ∃ L : LineCocycle E M M, L.firstChernLift = a :=
   exists_firstChern_of_typeProjection_eq_zero a φ (hφ.typeProjection_of_ne (by simp)) h
 
 end OneOneTests
@@ -16303,33 +16303,41 @@ example [CompactSpace M] (h : finrank ℂ E = 2) :
   SurfaceAnalysis.Pointwise.integrated M h
 
 -- The Lefschetz theorem derives paracompactness from its other assumptions.
-example [T2Space M] [SigmaCompactSpace M] (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2)
+example [T2Space M] [SigmaCompactSpace M] (a : Singular.IntegralCohomology M 2)
     (h : integralDeRhamClass E a ∈ hodgePiece E M 2 1 1) :
     ∃ L : LineCocycle E M M,
-      @LineCocycle.firstChern E M M _ _ _ _ _
+      @LineCocycle.firstChernLift E M M _ _ _ _ _
         (paracompactSpace_of_sigmaCompact_complexManifold E) L = a := lefschetz_one_one a h
 
-example [T2Space M] [SigmaCompactSpace M] (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2)
+example [T2Space M] [SigmaCompactSpace M] (a : Singular.IntegralCohomology M 2)
     (φ : complexClosedForms E M 2)
     (hφ : (TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M).typeProjection 0 2 φ.val = 0)
     (h : deRhamClass E M 2 φ = integralDeRhamClass E a) :
     ∃ L : LineCocycle E M M,
-      @LineCocycle.firstChern E M M _ _ _ _ _
+      @LineCocycle.firstChernLift E M M _ _ _ _ _
         (paracompactSpace_of_sigmaCompact_complexManifold E) L = a :=
   exists_firstChern_of_typeProjection_eq_zero a φ hφ h
 
 -- Existing callers may retain their paracompactness instance and the original conclusion.
 example [T2Space M] [SigmaCompactSpace M] [ParacompactSpace M]
     (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2)
-    (h : integralDeRhamClass E a ∈ hodgePiece E M 2 1 1) :
-    ∃ L : LineCocycle E M M, L.firstChern = a := lefschetz_one_one a h
+    (h : integralDeRhamClass E ((Singular.integralCohomologyEquiv M 2).symm a) ∈ hodgePiece E M 2 1 1) :
+    ∃ L : LineCocycle E M M, L.firstChern = a := by
+  obtain ⟨L, hL⟩ := lefschetz_one_one ((Singular.integralCohomologyEquiv M 2).symm a) h
+  refine ⟨L, ?_⟩
+  have hc := congrArg (Singular.integralCohomologyEquiv M 2) hL
+  simpa only [L.integralCohomologyEquiv_firstChernLift, LinearEquiv.apply_symm_apply] using hc
 
 example [T2Space M] [SigmaCompactSpace M] [ParacompactSpace M]
     (a : ANNS.AlgebraicTopology.SingularCohomology M ℤ 2) (φ : complexClosedForms E M 2)
     (hφ : (TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M).typeProjection 0 2 φ.val = 0)
-    (h : deRhamClass E M 2 φ = integralDeRhamClass E a) :
-    ∃ L : LineCocycle E M M, L.firstChern = a :=
-  exists_firstChern_of_typeProjection_eq_zero a φ hφ h
+    (h : deRhamClass E M 2 φ = integralDeRhamClass E ((Singular.integralCohomologyEquiv M 2).symm a)) :
+    ∃ L : LineCocycle E M M, L.firstChern = a := by
+  obtain ⟨L, hL⟩ := exists_firstChern_of_typeProjection_eq_zero
+    ((Singular.integralCohomologyEquiv M 2).symm a) φ hφ h
+  refine ⟨L, ?_⟩
+  have hc := congrArg (Singular.integralCohomologyEquiv M 2) hL
+  simpa only [L.integralCohomologyEquiv_firstChernLift, LinearEquiv.apply_symm_apply] using hc
 
 end ManifoldAssumptions
 
@@ -16845,3 +16853,25 @@ end CoordinateChange
 end SerreBundleEvaluationCoordinateExamples
 
 end ComplexGeometry.Tests
+
+section IntegralChernClient
+
+open CategoryTheory ComplexGeometry ComplexGeometry.Singular
+open scoped Manifold ContDiff
+variable {E F ι : Type*} {M N : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [T2Space M] [ParacompactSpace M]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace N] [ChartedSpace F N]
+  [T2Space N] [ParacompactSpace N] (L : LineCocycle E M ι) {f : N → M}
+  (hf : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,E) ∞ f)
+example : integralEvaluationEquiv N 2 (L.pullback hf).firstChernLift =
+    TopCat.singularCohomologyMap (TopCat.ofHom (⟨f, hf.continuous⟩ : C(N, M))) 2
+      (integralEvaluationEquiv M 2 L.firstChernLift) := by
+  have h := congrArg (integralEvaluationEquiv N 2) (L.firstChernLift_pullback hf)
+  exact h.trans (integralEvaluationEquiv_pullback 2 ⟨f, hf.continuous⟩ L.firstChernLift)
+example (z : IntegralHomology M 2) :
+    (((TopCat.of M).singularKronecker ℤ 2 (integralEvaluationEquiv M 2 L.firstChernLift)).hom z).down =
+      ANNS.AlgebraicTopology.evalSingular M ℤ 2 L.firstChern z := by
+  rw [singularKronecker_integralEvaluationEquiv]
+  exact L.kronecker_firstChernLift z
+
+end IntegralChernClient

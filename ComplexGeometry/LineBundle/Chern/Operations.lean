@@ -41,6 +41,7 @@ private theorem tensorGauge (A : LineCocycle E M M) (B : LineCocycle E M M) :
     rw [Units.val_mul,A.continuousCocycle_val hi.1 hj.1,B.continuousCocycle_val hi.2 hj.2]
     rfl)
 
+/-- The first Chern class of a tensor product is the sum of the classes. -/
 theorem firstChern_tensor :
     (L.tensor K).firstChern = L.firstChern + K.firstChern := by
   rw [← (L.centeredIso.tensor K.centeredIso).firstChern_eq,firstChern_eq_singularChern]
@@ -58,6 +59,7 @@ theorem firstChern_trivial (E : Type*) (M : Type) [NormedAddCommGroup E] [Normed
   rw [firstChern_tensor,add_eq_left] at h
   exact h
 
+/-- The first Chern class vanishes exactly for continuously trivial lines. -/
 theorem firstChern_eq_zero_iff :
     L.firstChern = 0 ↔ L.IsContinuouslyTrivial := by
   rw [← firstChern_trivial E M,eq_comm,firstChern_eq_iff_gauge,isContinuouslyTrivial_iff_gauge]
@@ -67,6 +69,7 @@ variable {F : Type*} {N : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {f : N → M}
   (hf : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,E) ∞ f)
 
+/-- The first Chern class commutes with pullback. -/
 theorem firstChern_pullback :
     (L.pullback hf).firstChern = singularPullback ℤ (⟨f,hf.continuous⟩ : C(N,M)) 2 L.firstChern := by
   rw [← (L.centeredIso.pullback hf).firstChern_eq,firstChern_eq_singularChern,

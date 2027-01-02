@@ -38,6 +38,7 @@ theorem Iso.rationalFirstChern_eq {L : LineCocycle E M ι} {K : LineCocycle E M 
     (e : L.Iso K) : L.rationalFirstChern = K.rationalFirstChern :=
   congrArg (rationalize M 2) e.firstChern_eq
 
+/-- The rational first Chern class of a tensor product is the sum of the classes. -/
 theorem rationalFirstChern_tensor :
     (L.tensor K).rationalFirstChern = L.rationalFirstChern + K.rationalFirstChern := by
   rw [rationalFirstChern,firstChern_tensor,map_add]
@@ -48,6 +49,7 @@ variable {F : Type*} {N : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {f : N → M}
   (hf : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,E) ∞ f)
 
+/-- The rational first Chern class commutes with pullback. -/
 theorem rationalFirstChern_pullback :
     (L.pullback hf).rationalFirstChern =
       singularPullback ℚ (⟨f,hf.continuous⟩ : C(N,M)) 2 L.rationalFirstChern := by

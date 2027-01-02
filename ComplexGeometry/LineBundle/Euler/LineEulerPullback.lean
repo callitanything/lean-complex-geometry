@@ -32,6 +32,7 @@ theorem continuous_pullbackBundleEquiv :
     (x₀ := v)).mp continuousAt_id
   exact ⟨hf.continuous.continuousAt.comp h.1, h.2⟩
 
+/-- The Euler class of a line bundle commutes with pullback. -/
 theorem eulerClass_pullback :
     (L.pullback hf).eulerClass =
       TopCat.singularCohomologyMap (TopCat.ofHom (⟨f,hf.continuous⟩ : C(N,M))) 2 L.eulerClass := by

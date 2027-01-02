@@ -39,13 +39,14 @@ open scoped RiemannSphere
 namespace LineCocycle
 
 variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [T2Space M] [ParacompactSpace M]
+  [TopologicalSpace M] [ChartedSpace E M] [T2Space M]
   [ConnectedSpace M] [LocallyCompactSpace M] [SecondCountableTopology M]
   (L : LineCocycle E M ι)
 
 /-- Comparison of the exponential and Euler classes in every dimension.
 The coefficient is forced by a line of degree one on the second factor of a
-product. The argument applies unchanged to a line with torsion Chern class. -/
+product. The argument applies unchanged to a line with torsion Chern class.
+Paracompactness follows from the Hausdorff, locally compact, second-countable assumptions. -/
 theorem firstChernLift_eq_neg_eulerClass_of_connected :
     integralEvaluationEquiv M 2 L.firstChernLift = -L.eulerClass := by
   have := ChartedSpace.secondCountable_of_sigmaCompact ℂ RiemannSphere

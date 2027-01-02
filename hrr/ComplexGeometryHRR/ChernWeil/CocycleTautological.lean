@@ -26,7 +26,7 @@ variable (V) in
 /-- The projective space of a Hermitian space, as the space of projections onto lines. -/
 abbrev LineSpace : Type := HermitianProjectiveSpace V InnerProductSpace.toCore
 
-variable {E X ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace X]
+variable {E X : Type} {ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace X]
   [ChartedSpace E X] (K : LineCocycle E X ι)
 
 local instance : IsFiniteRank (X := LineSpace V) (HermitianProjectiveSpace.TautologicalLine V) :=

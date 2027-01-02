@@ -48,11 +48,14 @@ theorem smooth_raw : IsSmoothForm R ∞ a.raw := by
   obtain ⟨θ,hh⟩ := a.locally_differential y
   exact ⟨mextDerivₗ R 1 θ,by rw [mextDerivₗ_apply];exact hh⟩
 
+/-- The global real curvature form assembled from the local weights. -/
 def form : SmoothForm R M ℝ 2 := ⟨a.raw, a.smooth_raw.mem_smoothBundleForms⟩
 
+/-- On each cocycle domain the curvature is minus twice `ddbarForm` of the weight. -/
 theorem form_apply {i : ι} (hi : x ∈ L.domain i) :
     a.form.val x = (-2 : ℝ) • ddbarForm E (a.u i) x := a.raw_eq hi
 
+/-- The real curvature form is closed. -/
 theorem closed : a.form ∈ closedForms R M 2 := by
   rw [mem_closedForms]
   funext y

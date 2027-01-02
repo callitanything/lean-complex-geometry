@@ -27,6 +27,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Scalar Dolbeault cohomology | [ComplexGeometry.Manifold.Hermitian.Dolbeault](ComplexGeometry/Manifold/Hermitian/Dolbeault.lean) |
 | Scalar harmonic representatives, Hodge pieces, and Hodge numbers | [ComplexGeometry.Manifold.Hermitian.Hodge](ComplexGeometry/Manifold/Hermitian/Hodge.lean) |
 | Choosing a metric on the trivial line | [ComplexGeometry.Manifold.Hermitian.ScalarHarmonic](ComplexGeometry/Manifold/Hermitian/ScalarHarmonic.lean) |
+| Integral first Chern classes and periods | [ComplexGeometry.LineBundle.Chern.Comparison](ComplexGeometry/LineBundle/Chern/Comparison.lean), [ComplexGeometry.Curve.Chern.PointChernEvaluation](ComplexGeometry/Curve/Chern/PointChernEvaluation.lean), [ComplexGeometry.Curve.Sphere.LineBundle.Picard](ComplexGeometry/Curve/Sphere/LineBundle/Picard.lean), [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean), and [ComplexGeometry.Topology.Cohomology.Linear.CohomologyLinearMap](ComplexGeometry/Topology/Cohomology/Linear/CohomologyLinearMap.lean) |
 | Integral classes of type $(1,1)$ | [ComplexGeometry.LineBundle.Chern.OneOneClass](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) |
 | Hard Lefschetz | [ComplexGeometry.Manifold.Hermitian.HardLefschetz](ComplexGeometry/Manifold/Hermitian/HardLefschetz.lean) |
 | Hodge index theorem | [ComplexGeometry.Surface.Intersection.HodgeIndex.Index](ComplexGeometry/Surface/Intersection/HodgeIndex/Index.lean) |
@@ -97,7 +98,7 @@ example {D : Type v} [TopologicalSpace D] [ChartedSpace ℂ D]
   let := A.t2Space
   let := B.compactSpace
   let := B.t2Space
-  have h := firstBettiNumber_eq_of_homeomorph A.carrier (A.comparison B).toHomeomorph
+  have h := firstBettiNumber_eq_of_homeomorph A.carrier ⟨(A.comparison B).toHomeomorph⟩
   rw [firstBettiNumber_eq_two_mul_curveGenus A.carrier,
       firstBettiNumber_eq_two_mul_curveGenus B.carrier] at h
   exact Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2) (ENat.natCast_inj.mp h)
@@ -274,18 +275,79 @@ example (hK : ∃ g : HermitianMetric E X, g.IsKahler) :
   hodgePieceEquiv (p := 1) (q := 1) hK
 ```
 
-## From an integral class to a line bundle
+## Compute an integral first Chern class
 
-For an integral class `a` of degree two, `integralDeRhamClass E a` is the complex de Rham class with the same periods. If this class has a closed representative of type $(1,1)$, the Lefschetz theorem gives a holomorphic line bundle with first Chern class `a`. No Kähler metric is needed.
+Use `Singular.IntegralCohomology X k` for $H^k(X,\mathbb Z)$ and `L.firstChernLift` for $c_1(L)$. The equivalence `Singular.integralCohomologyEquiv X k` takes a class to the quotient of cocycles by coboundaries. The image of `L.firstChernLift` is `L.firstChern`. This comparison keeps the integral coefficients, including torsion. The image `integralDeRhamClass E L.firstChernLift` retains the periods over $\mathbb C$ and sends torsion to zero. For a connected compact manifold, the [curvature formula](hrr/README.md#from-integral-classes-to-the-degree-of-a-line-bundle) in the optional package gives a differential form representing this class.
+
+The cohomology comparison and Mathlib’s evaluation maps use two constructions of the integer scalar action. Use `integralEvaluationEquiv X k` for evaluation and pullback with the default action. It keeps the coefficients integral.
 
 ```lean
-example (a : ANNS.AlgebraicTopology.SingularCohomology X ℤ 2)
-    (h : integralDeRhamClass E a ∈ hodgePiece E X 2 1 1) :
-    ∃ L : LineCocycle E X X, L.firstChern = a :=
-  lefschetz_one_one a h
+section
+open Singular
+
+variable {ι κ : Type*} (L : LineCocycle E X ι) (K : LineCocycle E X κ)
+
+example : (integralCohomologyEquiv X 2).symm L.firstChern = L.firstChernLift := rfl
+
+example : integralCohomologyEquiv X 2 L.firstChernLift = L.firstChern :=
+  L.integralCohomologyEquiv_firstChernLift
+
+example : (L.tensor K).firstChernLift = L.firstChernLift + K.firstChernLift :=
+  L.firstChernLift_tensor K
+
+example {f : X → X} (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f) :
+    integralEvaluationEquiv X 2 (L.pullback hf).firstChernLift =
+      TopCat.singularCohomologyMap (TopCat.ofHom (⟨f, hf.continuous⟩ : C(X, X))) 2
+        (integralEvaluationEquiv X 2 L.firstChernLift) := by
+  have h := congrArg (integralEvaluationEquiv X 2) (L.firstChernLift_pullback hf)
+  exact h.trans (integralEvaluationEquiv_pullback 2 ⟨f, hf.continuous⟩ L.firstChernLift)
+
+example (z : IntegralHomology X 2) :
+    (((TopCat.of X).singularKronecker ℤ 2
+      (integralEvaluationEquiv X 2 L.firstChernLift)).hom z).down = L.chernPeriods z := by
+  rw [singularKronecker_integralEvaluationEquiv]
+  exact L.kronecker_firstChernLift z
+
+example (z : IntegralHomology X 2) :
+    complexDeRhamPeriodEquiv E X 2 (integralDeRhamClass E L.firstChernLift) z =
+      (L.chernPeriods z : ℂ) := by
+  simpa only [singularKronecker_integralEvaluationEquiv, L.kronecker_firstChernLift,
+    LineCocycle.chernPeriods] using period_integralDeRhamClass (E := E) L.firstChernLift z
+
+open TauCeti RiemannSphere
+open scoped ComplexGeometry.RiemannSphere
+
+example : hyperplane.chernPeriods (curveFundamentalClass RiemannSphere) = 1 := by
+  rw [LineCocycle.chernPeriods_curveFundamentalClass, degree_hyperplane]
+end
 ```
 
-In this example compactness and the Hausdorff property give Lean the paracompactness instance needed to write `L.firstChern`. The theorem itself also applies to a Hausdorff space with `[SigmaCompactSpace X]`. In that setting use `obtain ⟨L, hL⟩ := lefschetz_one_one a h` in your proof. To write `L.firstChern` explicitly inside the proof, first add `have : ParacompactSpace X := paracompactSpace_of_sigmaCompact_complexManifold E`.
+On a compact connected complex curve $C$, `L.chernPeriods (curveFundamentalClass C)` is the degree of $L$. The class `TauCeti.complexFundamentalClass C` has the opposite sign in complex dimension one. The [orientation conventions](Conventions.md) explain both signs.
+
+## From an integral class to a line bundle
+
+For an integral class `a` of degree two, `integralDeRhamClass E a` is the complex de Rham class with the same periods. If this class has a closed representative of type $(1,1)$, the Lefschetz theorem gives a holomorphic line bundle with first Chern class `a`. No Kähler metric is needed. In the second example, a positive integer annihilates `a`. Its image over $\mathbb C$ is zero, so it satisfies the type condition. The resulting line bundle has the original **integral** class `a`.
+
+```lean
+example (a : Singular.IntegralCohomology X 2)
+    (h : integralDeRhamClass E a ∈ hodgePiece E X 2 1 1) :
+    ∃ L : LineCocycle E X X, L.firstChernLift = a :=
+  lefschetz_one_one a h
+
+example (a : Singular.IntegralCohomology X 2) {m : ℕ} (hm : m ≠ 0) (ha : m • a = 0) :
+    ∃ L : LineCocycle E X X, L.firstChernLift = a := by
+  let P : Singular.IntegralCohomology X 2 →+ ComplexDeRham E X 2 :=
+    AddMonoidHom.mk' (integralDeRhamClass E) (integralDeRhamClass_add (E := E))
+  have h : (m : ℂ) • P a = 0 := by
+    rw [Nat.cast_smul_eq_nsmul, ← map_nsmul, ha, map_zero]
+  have hz : integralDeRhamClass E a = 0 :=
+    (smul_eq_zero.mp h).resolve_left (Nat.cast_ne_zero.mpr hm)
+  apply lefschetz_one_one a
+  rw [hz]
+  exact Submodule.zero_mem _
+```
+
+In these examples compactness and the Hausdorff property give Lean the paracompactness instance needed to write `L.firstChernLift`. The theorem itself also applies to a Hausdorff space with `[SigmaCompactSpace X]`. In that setting use `obtain ⟨L, hL⟩ := lefschetz_one_one a h` in your proof. To write `L.firstChernLift` explicitly inside the proof, first add `have : ParacompactSpace X := paracompactSpace_of_sigmaCompact_complexManifold E`.
 
 ## Hard Lefschetz
 

@@ -443,16 +443,28 @@ example (a : SurfaceAnalysis.Curvature.Weight RiemannSphere.hyperplane) :
 
 /-- On the Riemann sphere every integral class of degree two has type `(1, 1)`. -/
 example (c : ANNS.AlgebraicTopology.SingularCohomology RiemannSphere ℤ 2) :
-    integralDeRhamClass ℂ c ∈ hodgePiece ℂ RiemannSphere 2 1 1 := by
+    integralDeRhamClass ℂ ((Singular.integralCohomologyEquiv RiemannSphere 2).symm c) ∈
+      hodgePiece ℂ RiemannSphere 2 1 1 := by
   have h₀ : Subsingleton (moduleCohomology (HolomorphicForm.moduleSheaf ℂ RiemannSphere 0) 2) :=
     ComplexGeometry.ANNSComparison.subsingleton_holomorphicForm_cohomology ℂ RiemannSphere
       (Or.inr (by simp))
   have h : Subsingleton (holomorphicCohomology ℂ RiemannSphere 2) :=
     (moduleCohomologyEquiv (q := 2) (HolomorphicForm.zeroIso ℂ RiemannSphere)).toEquiv.subsingleton
   obtain ⟨L, hL⟩ := LineCocycle.surjective_firstChern ℂ RiemannSphere h c
-  exact (exists_firstChern_iff_mem_hodgePiece c).mp ⟨L, hL⟩
+  apply (exists_firstChern_iff_mem_hodgePiece ((Singular.integralCohomologyEquiv RiemannSphere 2).symm c)).mp
+  refine ⟨L, ?_⟩
+  apply (Singular.integralCohomologyEquiv RiemannSphere 2).injective
+  simpa only [L.integralCohomologyEquiv_firstChernLift, LinearEquiv.apply_symm_apply] using hL
 
 end ChernWeil
+
+open ComplexGeometry in
+open scoped RiemannSphere in
+/-- The first Chern number of the hyperplane line on the sphere is one. -/
+example : IndexInterop.evenIntegral ℂ RiemannSphere
+    (IndexInterop.lineChern ℂ RiemannSphere RiemannSphere.hyperplane) = 1 := by
+  rw [IndexInterop.evenIntegral_lineChern, RiemannSphere.degree_hyperplane]
+  norm_num
 
 #print axioms IndexInterop.absolute_transport
 #print axioms IndexInterop.absolute_forget
@@ -1073,3 +1085,7 @@ end ChernWeil
 #print axioms IndexInterop.ChernWeil.period_weight_form
 #print axioms IndexInterop.ChernWeil.integralDeRhamClass_firstChern_mem_hodgePiece
 #print axioms IndexInterop.ChernWeil.exists_firstChern_iff_mem_hodgePiece
+
+#print axioms IndexInterop.ChernWeil.deRhamClass_complexCurvatureForm
+#print axioms IndexInterop.evenIntegral_lineChern
+#print axioms IndexInterop.lineChern

@@ -22,7 +22,7 @@ open ComplexGeometry.SurfaceAnalysis.Potentials ComplexGeometry.SurfaceAnalysis.
 open ComplexGeometry.SurfaceAnalysis.Pointwise
 open scoped Bundle Manifold ContDiff Topology TauCeti.ComplexManifold
 
-variable {E M ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable {E M : Type} {ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] (L : LineCocycle E M ι)
 
 /-- The norm of the preferred coordinate on a fiber of a line bundle. -/
