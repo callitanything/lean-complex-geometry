@@ -30,8 +30,11 @@ variable {r s : ℕ} (hf : HasLocalFrames N r) (hf' : HasLocalFrames N s)
 variable (e : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ))
 variable (G : Fundamental.Metric (pure E M e))
 
-/-- Compare dual-bundle Dolbeault classes in the fixed display and in the
-chosen coordinates and local frames, through canonical-line cohomology. -/
+/-- On a compact Hausdorff complex manifold of dimension `n`, compare dual-bundle Dolbeault classes
+of type `(n, l)` in the fixed display with those in the chosen coordinates and local frames.
+Corresponding classes have the same image in cohomology with canonical-line coefficients, by
+`dualBundleDolbeaultCoordinatesEquiv_apply`. When the bundle-valued classes also correspond, the
+integral of the pairing changes by the determinant in `bundleSerreIntegral_change_coordinates`. -/
 @[expose] def dualBundleDolbeaultCoordinatesEquiv (l : ℕ) :
     dualBundleDolbeaultCohomology E M N hf (Module.finrank ℂ E) l ≃ₗ[ℂ]
       presentationDolbeaultCohomology (Dual.bundle (framedBundle E M e N hf').data).data

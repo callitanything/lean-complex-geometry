@@ -134,9 +134,12 @@ omit [T2Space M] [CompactSpace M] in
     typedForms E M n n →ₗ[ℂ] typedDolbeaultCycles E M n n :=
   LinearMap.codRestrict _ LinearMap.id (fun φ ↦ typedDelBar_top E M d φ)
 
-/-- Integration of a smooth top-degree typed form on a compact Hausdorff complex manifold.
-The complex orientation and normalization agree with `topTrace`. The model and manifold are in
-`Type`, as required by the typed-form and sheaf-cohomology constructions. -/
+/-- Integration of a smooth form of type `(n, n)`, for the complex orientation, on a compact
+Hausdorff complex manifold of dimension `n`. It is defined as `topTrace` of the class of the form.
+By `integralTopForm_eq_coordinates` in `ComplexGeometry.Sheaf.Duality.TopTraceCoordinates`, it is
+the integral of the scalar form in any linear coordinates and for any Hermitian metric, without a
+further factor. The model and manifold are in `Type`, as required by the typed-form and
+sheaf-cohomology constructions. -/
 noncomputable def integralTopForm {n : ℕ} (d : Module.finrank ℂ E = n) :
     typedForms E M n n →ₗ[ℂ] ℂ :=
   (topTrace E M d).comp ((typedDolbeaultClass E M n n).comp (toTopCycle E M d))

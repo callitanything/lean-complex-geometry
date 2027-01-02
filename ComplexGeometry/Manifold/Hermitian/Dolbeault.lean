@@ -79,8 +79,13 @@ theorem typedDolbeaultClassOf_exact (ψ : typedForms E M p q) :
 
 variable (E M p q) in
 /-- The Dolbeault isomorphism from the cohomology of typed forms to sheaf cohomology on a compact
-Hausdorff complex manifold. No Kähler metric is required. The model space and the manifold are in
-`Type`. The target uses the universe-zero sheaf of holomorphic forms and module cohomology. -/
+Hausdorff complex manifold. No Kähler metric is required. It is built from
+`ANNSComparison.scalarDolbeaultEquiv`, which is by definition an instance of
+`ANNSComparison.encodedEquiv`. For that comparison, `ANNSComparison.FormSheaf.encodedEquiv_classOf`
+gives the sign `(-1)^(q(q+1)/2)` relative to the composite of `q` connecting maps, after the
+coefficients are identified with closed forms of type `(p, 0)`. See the section on cup products and
+Serre duality in `Conventions.md`. The model space and the manifold are in `Type`. The target uses
+the universe-zero sheaf of holomorphic forms and module cohomology. -/
 @[expose] def typedDolbeaultEquiv : typedDolbeaultCohomology E M p q ≃ₗ[ℂ]
     moduleCohomology (HolomorphicForm.moduleSheaf E M p) q :=
   NonnegativeCohomology.cohomologyEquiv (typedDelBar E M p)

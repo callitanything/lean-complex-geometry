@@ -26,7 +26,9 @@ variable {B : Type} {ι : Type*} [TopologicalSpace B] [ChartedSpace ℂ B]
   [IsManifold 𝓘(ℂ) ∞ B] [T2Space B] [CompactSpace B] [ConnectedSpace B]
   (L : LineCocycle ℂ B ι)
 
-/-- The first Chern lift evaluates to the negative degree on the complex fundamental class. -/
+/-- On a compact connected Hausdorff curve, the first Chern lift evaluates to the negative of the
+degree on the fundamental class of `complexHomologicalOrientation B`. This class is
+`TauCeti.complexFundamentalClass B`, the negative of `curveFundamentalClass B`. -/
 theorem eval_firstChernLift :
     ((complexHomologicalOrientation B).evalFundamentalClass Complex.finrank_real_complex
       integerCoefficients.{0} (ContinuousMap.id B) (integralEvaluationEquiv B 2 L.firstChernLift)).down = -L.degree := by

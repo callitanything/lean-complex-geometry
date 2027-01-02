@@ -41,7 +41,10 @@ theorem serreDualityOfIso_apply (D : Function.locallyFinsupp B ℤ) (e : (line D
 
 variable (L)
 
-/-- The dual of the first cohomology of a line, realized by maps to the canonical line. -/
+/-- Serre duality on a compact connected Hausdorff curve, from homomorphisms of `L` to the canonical
+line to the dual of `H^1(L)`. A homomorphism `a` sends a class to the residue trace of its image
+under `a`, by `serreDuality_apply`. The construction chooses a divisor presentation of `L`, and the
+result does not depend on it, by `serreDuality_eq_of_iso`. -/
 def serreDuality : L.Hom (canonicalLine ℂ B) ≃ₗ[ℂ] Module.Dual ℂ (L.cohomology 1) := by
   let D := L.exists_divisor.choose
   let e : (line D).Iso L := Classical.choice

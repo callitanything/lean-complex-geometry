@@ -38,8 +38,9 @@ theorem deRhamClass_eq_integral_smul {σ τ : closedForms 𝓘(ℝ,ℂ) B 2}
       integralTopForm (realOrientation B) σ.val.val • deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 τ :=
   topClass_eq_integral_smul _ h
 
-/-- **The orientation of the fundamental class.** The period of a closed two-form on the
-fundamental class is its integral for the complex orientation. -/
+/-- **The orientation of the fundamental class.** On a compact connected Hausdorff curve, the period
+of a closed real two-form on `curveFundamentalClass B` is its integral for the complex
+orientation. -/
 theorem deRhamPeriod_curveFundamentalClass (σ : closedForms 𝓘(ℝ,ℂ) B 2) :
     deRhamPeriodEquiv ℂ B 2 (realDeRhamClass ℂ B 2 σ) (curveFundamentalClass B) =
       integralTopForm (realOrientation B) σ.val.val := by

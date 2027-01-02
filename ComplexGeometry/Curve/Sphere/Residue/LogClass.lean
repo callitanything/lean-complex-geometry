@@ -83,7 +83,10 @@ theorem serreTrace_sphereLogClass : serreTrace RiemannSphere sphereLogClass = 1 
   rw [PrincipalParts.residuePairing_single]
   exact residuePairing_logPrincipalPart
 
-/-- Integration of the logarithmic density is `2πi` times the residue trace. -/
+/-- The integral of the logarithmic density with coefficient `a` is `2πi` times the residue trace of
+`a • sphereLogClass`, the class of the principal part `a dz/z`. This agrees with the factor `-2πi`
+in `SerreDuality.topTrace_eq_serreTrace`: by `topLogForm_class`, the Dolbeault class of the density
+with coefficient one maps to `-sphereLogClass`. -/
 theorem sphere_integral_eq_residue_trace (χ : ℝ → ℝ) (hs : ContDiff ℝ ∞ χ)
     (h₀ : ∀ᶠ t in 𝓝 (0 : ℝ), χ t = 1) (h₁ : ∀ t : ℝ, 1 ≤ t → χ t = 0) (a : ℂ) :
     (∫ z : ℂ, (-2 * Complex.I * a) * Complex.ofReal (deriv χ (‖z‖ ^ 2))) =

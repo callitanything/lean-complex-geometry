@@ -24,7 +24,8 @@ theorem integralEvaluationEquiv_pullback (f : C(Y, X)) (α : IntegralCohomology 
     integerCoefficients.{0} integerCoefficients.{0} ModuleCat.instLinear
     Linear.preadditiveIntLinear (Subsingleton.elim _ _) (TopCat.ofHom f) n α
 
-/-- The inverse change of integral linear structure commutes with pullback. -/
+/-- The composite of the inverse of `integralCohomologyEquiv` with `integralEvaluationEquiv`
+commutes with pullback. Only the first of these two maps is inverted. -/
 theorem integralEvaluationEquiv_symm_pullback (f : C(Y, X)) (α : SingularCohomology X ℤ n) :
     integralEvaluationEquiv Y n
       ((integralCohomologyEquiv Y n).symm (singularPullback ℤ f n α)) =

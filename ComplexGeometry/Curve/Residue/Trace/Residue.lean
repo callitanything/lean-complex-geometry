@@ -227,9 +227,9 @@ namespace ComplexGeometry.SerreDuality
 
 open ResidueTrace
 
-/-- On a compact connected curve the trace by integration is `-2πi e(1)` times the
-residue trace. The sign is that of `ANNSComparison.FormSheaf.encodedEquiv_classOf` in
-degree one. For the standard coordinate `e(1) = 1`. -/
+/-- On a compact connected Hausdorff curve the trace by integration is `-2πi e(1)` times the residue
+trace. The sign is that of `ANNSComparison.FormSheaf.encodedEquiv_classOf` in degree one. For the
+standard coordinate `e(1) = 1`. -/
 theorem canonicalTrace_eq_serreTrace {M : Type} [TopologicalSpace M] [ChartedSpace ℂ M]
     [IsManifold 𝓘(ℂ) ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     (e : ℂ ≃L[ℂ] (Fin 1 → ℂ)) :

@@ -23,7 +23,9 @@ theorem plane_evaluation : complexOrientationEvaluation planeGenerator = -1 := b
   rw [hn]
   exact liftedOrientation.kronecker_localCohomologyClass_zsmul dim_lift (-1)
 
-/-- The orientation comparison sign for the complex line is negative one. -/
+/-- The sign `lineSign` is `-1`. By `line_generator` it is the integer with
+`lineSign • planeGenerator = complexOrientationClass`, so the two generators of the cohomology of
+the plane relative to the punctured plane are negatives of each other. -/
 theorem line_sign_value : lineSign = -1 := by
   rcases Int.isUnit_iff.mp line_sign_unit with h | h
   · have hg := line_generator

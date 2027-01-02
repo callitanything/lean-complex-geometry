@@ -24,7 +24,9 @@ variable {F E X M ι κ : Type*}
   {i : X → M} {L : LineCocycle F X ι} {K : LineCocycle F X κ}
   (P : NormalProjection E i L) (Q : NormalProjection E i K)
 
-/-- Coordinate of the map induced by the identity of the tangent quotient. -/
+/-- The multiplier at `x` from the line of `P` to the line of `Q` induced by the identity of the
+tangent quotient. It satisfies `P.comparison Q x * P.project x v = Q.project x v`, by
+`comparison_apply`. -/
 def comparison (x : X) : ℂ := Q.quotientEquiv x ((P.quotientEquiv x).symm 1)
 
 theorem comparison_ne_zero (x : X) : P.comparison Q x ≠ 0 := by

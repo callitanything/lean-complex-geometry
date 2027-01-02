@@ -33,8 +33,9 @@ is in `Type` to match `LineCocycle.eulerClass` and the integral cohomology compa
 @[expose] def indexChern : singularCohomology ℤ X 2 :=
   AtiyahSinger.firstChernClass L.bundleCore.Fiber (line_rank L.bundleCore.Fiber)
 
-/-- The first Chern class is `lineSign` times the Euler class of the underlying oriented real
-plane bundle. The base is in `Type` as required by `LineCocycle.eulerClass`. -/
+/-- The first Chern class is `lineSign` times the Euler class of the underlying oriented real plane
+bundle. The sign is `-1` by `line_sign_value`, and `index_chern_euler` states the result with this
+value. The base is in `Type` as required by `LineCocycle.eulerClass`. -/
 theorem cocycle_euler : indexChern L = lineSign • L.eulerClass := by
   unfold indexChern
   rw [line_chern, absolute_forget]

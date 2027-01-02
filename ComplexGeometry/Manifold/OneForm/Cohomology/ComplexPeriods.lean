@@ -60,8 +60,9 @@ theorem complexPeriodAddEquiv_mk (k : ℕ) (φ : complexClosedForms E M k)
   rfl
 
 variable (E M) in
-/-- The periods of a complex de Rham class on integral homology, in every
-degree. The manifold need not be compact, connected or oriented. -/
+/-- The periods of a complex de Rham class on integral homology, in every degree, on a σ-compact
+Hausdorff smooth manifold with a finite-dimensional real model. The manifold need not be compact,
+connected or oriented. The model and the manifold lie in `Type`. -/
 def complexDeRhamPeriodEquiv (k : ℕ) :
     ComplexDeRham E M k ≃ₗ[ℂ] (IntegralHomology M k →+ ℂ) where
   __ := complexPeriodAddEquiv E M k
