@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometryHRR.SheafCharacteristicNumber
 
-@[expose] public section
+public section
 
 /-! Numerical HRR with a sheaf and its local rank as the only bundle data. -/
 
@@ -20,7 +20,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 /-- Integral of the top component of the Chern character of the bundle
 represented by the locally free sheaf times the Todd class of the holomorphic tangent bundle. The
 orientation uses real and imaginary parts in consecutive pairs. -/
-def chernCharacterToddNumber : ℚ :=
+@[expose] def chernCharacterToddNumber : ℚ :=
   IndexInterop.sheafCharacteristicNumber E X
     (ContinuousLinearEquiv.ofFinrankEq (by simp) : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ)) N hf
 
@@ -37,10 +37,13 @@ theorem hirzebruchRiemannRoch :
   IndexInterop.euler_eq_sheafCharacteristicNumber E X
     (ContinuousLinearEquiv.ofFinrankEq (by simp) : E ≃L[ℂ] (Fin (finrank ℂ E) → ℂ)) N hf
 
+/-- Isomorphic locally framed sheaves have the same characteristic number, even when the
+given frames have different ranks, on a compact Hausdorff finite-dimensional complex manifold. -/
 theorem chernCharacterToddNumber_eq_of_iso
     {P : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {s : ℕ}
-    (hp : HolomorphicModule.HasLocalFrames P s) (i : N ≅ P) :
+    (hp : HolomorphicModule.HasLocalFrames P s) (hi : Nonempty (N ≅ P)) :
     chernCharacterToddNumber N hf = chernCharacterToddNumber P hp := by
+  obtain ⟨i⟩ := hi
   rw [← hirzebruchRiemannRoch, ← hirzebruchRiemannRoch, moduleEulerChar_eq_of_iso i]
 
 /-- The same number with the full range of contributing cohomology groups explicit. -/

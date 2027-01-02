@@ -8,7 +8,7 @@ public import ComplexGeometry.LineBundle.Sheaf.Basic
 # The exterior differential with values in the canonical module
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -26,7 +26,8 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U V : Opens X} {x : X}
   [FiniteDimensional ℂ E] (e : Basis (Fin 2) ℂ E)
 
-def exteriorSection (s : sections E U) : (canonicalLine E X).sectionsOn U := by
+/-- On a surface, the exterior derivative of a covector section in the given basis. -/
+@[expose] def exteriorSection (s : sections E U) : (canonicalLine E X).sectionsOn U := by
   refine ⟨fun y ↦ differential e (representative s.val) y.val, ?_⟩
   apply ((canonicalLine E X).restrict U).mem_sections_iff_at_index.mpr
   intro y
@@ -58,7 +59,7 @@ variable (X)
 
 /-- Second differential of the holomorphic de Rham sequence, with
 coefficients measured in the canonical frames of the given basis. -/
-def d₁ : additiveSheaf (cotangent E X) ⟶ additiveSheaf (canonicalLine E X).moduleSheaf where
+@[expose] def d₁ : additiveSheaf (cotangent E X) ⟶ additiveSheaf (canonicalLine E X).moduleSheaf where
   hom := {
     app := fun U ↦ AddCommGrpCat.ofHom {
       toFun := fun s ↦ exteriorSection e (U := unop U) s

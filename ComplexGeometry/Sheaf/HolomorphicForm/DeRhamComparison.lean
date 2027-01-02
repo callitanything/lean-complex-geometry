@@ -17,7 +17,7 @@ line. Hence the earlier complex of a surface is a special case, with
 coefficient one.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -35,7 +35,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   {U : Opens X} {x : X}
 
-theorem differential_scalar {f : X → ℂ} (h : MDifferentiableAt 𝓘(ℂ,E) 𝓘(ℂ) f x) :
+private theorem differential_scalar {f : X → ℂ} (h : MDifferentiableAt 𝓘(ℂ,E) 𝓘(ℂ) f x) :
     differential (fun y ↦ scalarEquiv E (f y)) x = covectorEquiv E (mvfderiv 𝓘(ℂ,E) f x) := by
   have hc : inChart (fun y ↦ scalarEquiv E (f y)) x =
       fun y ↦ ContinuousAlternatingMap.constOfIsEmpty ℂ E (Fin 0) ((f ∘ (chartAt E x).symm) y) := by
@@ -49,6 +49,7 @@ theorem differential_scalar {f : X → ℂ} (h : MDifferentiableAt 𝓘(ℂ,E) �
   rw [differential,hc,extDeriv_constOfIsEmpty,hd]
   rfl
 
+/-- The derivative of a function, viewed as a zero-form, is its gradient as a one-form. -/
 theorem derivative_zeroSections (f : HolomorphicFunction E U) :
     derivative (zeroSectionsEquiv U f) = oneSectionsEquiv U (HolomorphicDeRham.gradient f) :=
   sections_ext fun y ↦ (derivative_eq_of_eventuallyEq _ y (representative_eventuallyEq
@@ -69,7 +70,7 @@ theorem extDeriv_covector {α : E → E →L[ℂ] ℂ} {x : E} (h : Differentiab
   rw [he]
   exact TauCeti.extDeriv_ofSubsingletonLIE_apply_pair h (e 0) (e 1)
 
-theorem topEquiv_differential {α : X → E →L[ℂ] ℂ} (h : HolomorphicDeRham.RegularAt α x) :
+private theorem topEquiv_differential {α : X → E →L[ℂ] ℂ} (h : HolomorphicDeRham.RegularAt α x) :
     topEquiv e (differential (fun y ↦ covectorEquiv E (α y)) x) =
       HolomorphicDeRham.differential e α x := by
   have hc : inChart (fun y ↦ covectorEquiv E (α y)) x =
@@ -78,6 +79,8 @@ theorem topEquiv_differential {α : X → E →L[ℂ] ℂ} (h : HolomorphicDeRha
   rw [topEquiv_apply,differential,hc]
   exact extDeriv_covector e ((h.inChart (mem_chart_source E x)).differentiableAt (by simp))
 
+/-- On a surface, the derivative of a covector section agrees with the exterior section
+evaluated in the given basis order. -/
 theorem derivative_oneSections [FiniteDimensional ℂ E] (s : HolomorphicDeRham.sections E U) :
     topSectionsEquiv e U (derivative (oneSectionsEquiv U s)) =
       HolomorphicDeRham.exteriorSection e s := by

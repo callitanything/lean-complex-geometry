@@ -12,7 +12,7 @@ Sections over an open set are holomorphic fields of alternating forms on
 the tangent spaces. Holomorphic functions act by pointwise multiplication.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology Classical
@@ -32,7 +32,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (E p U) in
 /-- Holomorphic forms of degree `p` over an open set. -/
-def sections : Submodule ℂ (U → E [⋀^Fin p]→L[ℂ] ℂ) where
+@[expose] def sections : Submodule ℂ (U → E [⋀^Fin p]→L[ℂ] ℂ) where
   carrier := {s | ∀ x ∈ U, RegularAt (representative s) x}
   zero_mem' := fun _ hx ↦ regularAt_zero.congr (representative_eventuallyEq (fun _ ↦ rfl) hx).symm
   add_mem' := by
@@ -53,13 +53,14 @@ theorem regular (s : sections E p U) (hx : x ∈ U) : RegularAt (representative 
   Subtype.ext (funext h)
 
 /-- Restriction keeps the value at each point. -/
-def restrict (h : U ≤ V) : sections E p V →ₗ[ℂ] sections E p U where
+@[expose] def restrict (h : U ≤ V) : sections E p V →ₗ[ℂ] sections E p U where
   toFun s := ⟨fun y ↦ s.val ⟨y.val,h y.property⟩,fun _ hx ↦
     (regular s (h hx)).congr (representative_eventuallyEq
       (fun y ↦ (representative_apply _ (h y.property)).symm) hx).symm⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+/-- Restriction preserves the value of a form at each point of the smaller open set. -/
 theorem restrict_apply (h : U ≤ V) (s : sections E p V) (y : U) :
     (restrict h s).val y = s.val ⟨y.val,h y.property⟩ := rfl
 
@@ -69,6 +70,7 @@ instance sectionSMul : SMul (HolomorphicFunction E U) (sections E p U) where
     refine (representative_eventuallyEq (fun y ↦ ?_) hx).symm
     rw [holomorphicGerms.extend_apply _ y.property,representative_apply _ y.property]⟩
 
+/-- Multiplication by a holomorphic function acts pointwise. -/
 theorem smul_apply (g : HolomorphicFunction E U) (s : sections E p U) (y : U) :
     (g • s).val y = g y • s.val y := rfl
 
@@ -81,7 +83,7 @@ instance sectionModule : Module (HolomorphicFunction E U) (sections E p U) := by
 
 variable (E X p)
 
-def predicate : TopCat.LocalPredicate (fun _ : TopCat.of X ↦ E [⋀^Fin p]→L[ℂ] ℂ) where
+@[expose] def predicate : TopCat.LocalPredicate (fun _ : TopCat.of X ↦ E [⋀^Fin p]→L[ℂ] ℂ) where
   pred {U} s := s ∈ sections E p U
   res {U V} i s hs := (restrict i.le (⟨s,hs⟩ : sections E p V)).property
   locality := by
@@ -90,7 +92,7 @@ def predicate : TopCat.LocalPredicate (fun _ : TopCat.of X ↦ E [⋀^Fin p]→L
     exact (regular (⟨_,hi⟩ : sections E p V) hv).congr (representative_eventuallyEq
       (fun y ↦ (representative_apply f (i.le y.property)).symm) hv)
 
-def presheaf : TopCat.Presheaf (ModuleCat.{0} ℂ) (TopCat.of X) where
+@[expose] def presheaf : TopCat.Presheaf (ModuleCat.{0} ℂ) (TopCat.of X) where
   obj U := ModuleCat.of ℂ (sections E p (unop U))
   map i := ModuleCat.ofHom (restrict i.unop.le)
   map_id _ := by ext; rfl
@@ -101,7 +103,7 @@ theorem isSheaf_presheaf : (presheaf E X p).IsSheaf := by
   exact TopCat.subpresheafToTypes.isSheaf (predicate E X p)
 
 /-- Holomorphic forms of degree `p` as a module over holomorphic functions. -/
-def moduleSheaf : SheafOfModules.{0} (holomorphicStructureSheaf E X) :=
+@[expose] def moduleSheaf : SheafOfModules.{0} (holomorphicStructureSheaf E X) :=
   modulesOfVectorSheaf _ ⟨presheaf E X p,isSheaf_presheaf E X p⟩
     (act := fun V ↦ sectionModule (E := E) (p := p) (U := unop V))
     (fun ⦃_ _⦄ _ _ _ ↦ rfl)

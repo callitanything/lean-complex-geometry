@@ -402,6 +402,10 @@ Hence the period is positive if $\sigma(v,iv)\geq 0$ for all tangent vectors $v$
 
 On a complex manifold, the exterior derivative gives the [holomorphic de Rham complex](ComplexGeometry/Sheaf/HolomorphicForm/Differential.lean) $\mathcal O_X\to\Omega_X^1\to\Omega_X^2\to\cdots$. On a surface, evaluating two-forms on a basis of the model space [identifies its maps](ComplexGeometry/Sheaf/HolomorphicForm/DeRhamComparison.lean) with those of the sequence used above for Euler numbers. Exactness of the complex in general degree is not included.
 
+### Holomorphic one-forms
+
+The [cotangent sheaf](ComplexGeometry/Sheaf/HolomorphicForm/DegreeOne.lean) is isomorphic to the sheaf of alternating holomorphic forms of degree one. On any open set this identification preserves evaluation on vectors. The [exterior derivative](ComplexGeometry/Sheaf/HolomorphicForm/DeRhamComparison.lean) agrees with the differential on functions and squares to zero. On a surface, evaluating the derivative of a one-form on an ordered basis gives the differential to the canonical line. See the [examples](FirstSteps.md#differentiate-a-holomorphic-one-form).
+
 ### Smooth forms of type (p,q)
 
 Let $X$ be a complex manifold with a finite-dimensional model space. No separation or compactness assumption is needed here. A smooth complex-valued $k$-form is the sum of its components of type $(p,q)$ with $p+q=k$ ([`sum_typeProjection`](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/TypeDecomposition.lean)). Write $\varphi^{p,q}$ for these components. Let $\partial\varphi$ be the sum over $p+q=k$ of the $(p+1,q)$-components of $d\varphi^{p,q}$, and $\bar\partial\varphi$ the sum of the $(p,q+1)$-components. Then [`mextDerivₗ_eq_del_add_delBar`](ComplexGeometry/Sheaf/Comparison/ANNS/SmoothForm/Differential.lean) proves

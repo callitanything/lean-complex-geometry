@@ -9,6 +9,38 @@ import ANNS.ChapterI.MonoUniversal
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
+section OneFormHRR
+
+open CategoryTheory Module ComplexGeometry
+open scoped ContDiff Manifold
+
+variable (E X : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X]
+
+example : HolomorphicModule.HasLocalFrames (HolomorphicForm.moduleSheaf E X 1) (finrank ℂ E) :=
+  HolomorphicForm.hasLocalFrames_one E X
+example : (moduleEulerChar (HolomorphicForm.moduleSheaf E X 1) : ℚ) =
+    chernCharacterToddNumber (HolomorphicForm.moduleSheaf E X 1) (HolomorphicForm.hasLocalFrames_one E X) :=
+  hirzebruchRiemannRoch _ _
+example : chernCharacterToddNumber (HolomorphicDeRham.cotangent E X)
+      (HolomorphicDeRham.hasLocalFrames E X) =
+    chernCharacterToddNumber (HolomorphicForm.moduleSheaf E X 1) (HolomorphicForm.hasLocalFrames_one E X) :=
+  chernCharacterToddNumber_eq_of_iso _ _ _ ⟨HolomorphicForm.oneIso E X⟩
+example (i : HolomorphicDeRham.cotangent E X ≅ HolomorphicForm.moduleSheaf E X 1) :
+    chernCharacterToddNumber (HolomorphicDeRham.cotangent E X)
+      (HolomorphicDeRham.hasLocalFrames E X) =
+    chernCharacterToddNumber (HolomorphicForm.moduleSheaf E X 1) (HolomorphicForm.hasLocalFrames_one E X) :=
+  chernCharacterToddNumber_eq_of_iso _ _ _ ⟨i⟩
+
+example (N P : SheafOfModules.{0} (holomorphicStructureSheaf E X)) {r s : ℕ}
+    (hf : HolomorphicModule.HasLocalFrames N r) (hp : HolomorphicModule.HasLocalFrames P s)
+    (h : Nonempty (N ≅ P)) :
+    chernCharacterToddNumber N hf = chernCharacterToddNumber P hp :=
+  chernCharacterToddNumber_eq_of_iso N hf hp h
+
+end OneFormHRR
+
 section LineComparisonAssumptions
 
 open Bundle ComplexGeometry ComplexGeometry.Singular IndexInterop AtiyahSinger

@@ -67,6 +67,31 @@ example :
 
 The characteristic number on the right uses the sheaf of sections. In degree zero, `BundleSections.cohomologyZero E F V` identifies the cohomology group on the left with the holomorphic sections of `V`.
 
+### The cotangent sheaf
+
+For holomorphic one-forms, the two [descriptions of the cotangent sheaf](../FirstSteps.md#differentiate-a-holomorphic-one-form) give the same characteristic number. Use the isomorphism `HolomorphicForm.oneIso E X` to pass from covectors to alternating forms. Neither the characteristic number nor the Euler characteristic requires a choice of basis.
+
+~~~lean
+module
+import ComplexGeometryHRR
+import ComplexGeometry.Sheaf.HolomorphicForm.LocalFrame
+
+open ComplexGeometry
+open scoped Manifold ContDiff
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X] [CompactSpace X] [T2Space X]
+
+example : chernCharacterToddNumber _ (HolomorphicDeRham.hasLocalFrames E X) =
+    chernCharacterToddNumber _ (HolomorphicForm.hasLocalFrames_one E X) :=
+  chernCharacterToddNumber_eq_of_iso _ (HolomorphicDeRham.hasLocalFrames E X)
+    (HolomorphicForm.hasLocalFrames_one E X) ⟨HolomorphicForm.oneIso E X⟩
+
+example : (moduleEulerChar (HolomorphicForm.moduleSheaf E X 1) : ℚ) =
+    chernCharacterToddNumber _ (HolomorphicForm.hasLocalFrames_one E X) :=
+  hirzebruchRiemannRoch _ (HolomorphicForm.hasLocalFrames_one E X)
+~~~
+
 ### Noether's formula on a surface
 
 For a compact Hausdorff complex surface `X`, let `d` witness that the complex dimension is two. The [topological Euler characteristic](../ComplexGeometry/Topology/Betti/Euler.lean) is the alternating sum of the Betti numbers. [Noether's formula](ComplexGeometryHRR/NoetherFormula.lean) expresses it in terms of the structure sheaf and the self-intersection of the canonical bundle.

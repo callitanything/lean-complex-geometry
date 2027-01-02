@@ -23,6 +23,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 
 | Topic | Module |
 |---|---|
+| Holomorphic one-forms and their exterior derivative | [ComplexGeometry.Sheaf.HolomorphicForm.DeRhamComparison](ComplexGeometry/Sheaf/HolomorphicForm/DeRhamComparison.lean) |
 | Scalar Dolbeault cohomology | [ComplexGeometry.Manifold.Hermitian.Dolbeault](ComplexGeometry/Manifold/Hermitian/Dolbeault.lean) |
 | Scalar harmonic representatives, Hodge pieces, and Hodge numbers | [ComplexGeometry.Manifold.Hermitian.Hodge](ComplexGeometry/Manifold/Hermitian/Hodge.lean) |
 | Choosing a metric on the trivial line | [ComplexGeometry.Manifold.Hermitian.ScalarHarmonic](ComplexGeometry/Manifold/Hermitian/ScalarHarmonic.lean) |
@@ -111,6 +112,51 @@ end
 For `A : SmallManifoldModel P Y F`, the space `A.carrier` belongs to `Type` and `A.equiv` maps it biholomorphically to `Y`. When `P` is already in `Type`, take `F` to be `P` and use `rfl` for `hd`. Use `A.compactSpace`, `A.t2Space` or `A.connectedSpace` to supply the corresponding hypothesis on the small copy.
 
 The two small copies have the same genus because each has first Betti number twice its genus. This argument allows disconnected curves. The last example uses the sphere criterion directly on `C`. It transfers the first Betti number and composes the biholomorphisms. Other quantities, such as the cohomology of a given sheaf, need their own comparison.
+
+## Differentiate a holomorphic one-form
+
+Use `HolomorphicForm.sections E 1 U` for the holomorphic one-forms on an open set $U$ and `HolomorphicForm.moduleSheaf E X 1` for the sheaf $\Omega_X^1$. If you have a section of `HolomorphicDeRham.cotangent E X` expressed as covectors, use `oneSectionsEquiv U`. Its inverse reads a one-form as a covector at each point.
+
+```lean
+section
+open HolomorphicForm TopologicalSpace
+
+variable {U V : Opens X} (s : HolomorphicDeRham.sections E U)
+
+example (x : U) (v : Fin 1 → E) :
+    (oneSectionsEquiv U s).val x v = s.val x (v 0) :=
+  oneSectionsEquiv_apply U s x v
+
+example (t : HolomorphicForm.sections E 1 U) (x : U) (v : E) :
+    ((oneSectionsEquiv U).symm t).val x v = t.val x (fun _ ↦ v) :=
+  oneSectionsEquiv_symm_apply U t x v
+
+example : (oneSectionsEquiv U).symm (oneSectionsEquiv U s) = s :=
+  (oneSectionsEquiv U).symm_apply_apply s
+
+example (a : HolomorphicFunction E U) :
+    oneSectionsEquiv U (a • s) = a • oneSectionsEquiv U s :=
+  map_smul (oneSectionsEquiv U) a s
+
+example (a : HolomorphicFunction E U) :
+    derivative (zeroSectionsEquiv U a) = oneSectionsEquiv U (HolomorphicDeRham.gradient a) :=
+  derivative_zeroSections a
+
+example (i : V ≤ U) (t : HolomorphicForm.sections E 1 U) :
+    derivative (HolomorphicForm.restrict i t) = HolomorphicForm.restrict i (derivative t) :=
+  derivative_restrict i t
+
+example (t : HolomorphicForm.sections E 1 U) : derivative (derivative t) = 0 :=
+  derivative_derivative t
+
+example (e : Module.Basis (Fin 2) ℂ E) :
+    topSectionsEquiv e U (derivative (oneSectionsEquiv U s)) =
+      HolomorphicDeRham.exteriorSection e s :=
+  derivative_oneSections e s
+end
+```
+
+The change of description respects multiplication by holomorphic functions. The exterior derivative is $\mathbb C$-linear and gives a map of additive sheaves. On a surface, the last example evaluates the resulting two-form on the ordered basis `e` for comparison with the canonical line. The derivative itself requires no basis, compactness or separation hypothesis.
 
 ## From a closed form to sheaf cohomology
 

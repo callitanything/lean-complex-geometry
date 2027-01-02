@@ -9,7 +9,7 @@ public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 # The holomorphic differential on functions as a map of additive sheaves
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -33,7 +33,8 @@ theorem gradient_congr {f g : X → ℂ} (he : f =ᶠ[𝓝 x] g) :
     mvfderiv 𝓘(ℂ,E) f x = mvfderiv 𝓘(ℂ,E) g x :=
   he.mfderiv_eq (I := 𝓘(ℂ,E)) (I' := 𝓘(ℂ))
 
-def gradient (f : HolomorphicFunction E U) : sections E U :=
+/-- The differential of a holomorphic function, as a holomorphic covector section on its domain. -/
+@[expose] def gradient (f : HolomorphicFunction E U) : sections E U :=
   ⟨fun y ↦ mvfderiv 𝓘(ℂ,E) (extend f) y.val,by
     intro x hx
     have h : RegularAt (mvfderiv 𝓘(ℂ,E) (extend f)) x :=
@@ -67,7 +68,7 @@ theorem gradient_smul (c : ℂ) (f : HolomorphicFunction E U) :
 variable (E X)
 
 /-- First differential of the holomorphic de Rham sequence. -/
-def d₀ : holomorphicAdditiveSheaf E X ⟶ additiveSheaf (cotangent E X) where
+@[expose] def d₀ : holomorphicAdditiveSheaf E X ⟶ additiveSheaf (cotangent E X) where
   hom := {
     app := fun U ↦ AddCommGrpCat.ofHom {
       toFun := fun f ↦ gradient (U := unop U) (E := E) f
