@@ -14,7 +14,7 @@ used for `canonicalPower`. On an open the ambient and inherited atlases
 have different index types. Their spaces of sections still agree.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Set TopologicalSpace
 open scoped Manifold ContDiff Topology
@@ -25,7 +25,7 @@ variable (E M : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensi
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
 /-- The canonical bundle presented by the determinant cocycle. -/
-def canonicalLine : LineCocycle E M M where
+@[expose] def canonicalLine : LineCocycle E M M where
   domain := chartOpen E
   indexAt := id
   mem_domain := mem_chartOpen_self E
@@ -34,6 +34,7 @@ def canonicalLine : LineCocycle E M M where
   self _ _ hx := transition_self hx
   comp _ _ _ _ hi hj hk := transition_comp hi hj hk
 
+/-- Global sections of each signed canonical power agree with the canonical power representation. -/
 theorem canonicalLine_sections (m : ℤ) :
     ((canonicalLine E M).power m).sections = canonicalPower E M m := by
   rfl
@@ -46,6 +47,7 @@ theorem canonicalLine_sectionsEquiv (m : ℤ) :
     ((canonicalLine E M).power m).sectionsEquiv = powerSectionsEquiv E M m := by
   rfl
 
+/-- Sections of each signed canonical power on an open set agree with the canonical power representation. -/
 theorem canonicalLine_sectionsOn (m : ℤ) (U : Opens M) :
     ((canonicalLine E M).power m).sectionsOn U = canonicalPower E U m := by
   ext f

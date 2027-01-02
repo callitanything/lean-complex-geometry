@@ -627,6 +627,8 @@ One can instead recover a bundle from the dual frames of $\mathcal F^\vee$. The 
 
 #### Comparison using the canonical line
 
+The [canonical line and its integer powers](FirstSteps.md#the-canonical-line-and-top-forms) are described by determinant transition functions. The [module isomorphism](ComplexGeometry/LineBundle/Sheaf/LocallyFree.lean) preserves the coefficients of sections in every signed degree. For a basis $b$ of $E$ with $n$ vectors, the [evaluation isomorphism](ComplexGeometry/Sheaf/HolomorphicForm/TopDegree.lean) $J_b:\Omega_X^n\to K_X$ sends a form $\omega$ to $\omega(b)$. Replacing $b$ by $b'$ multiplies $J_b$ by $\det_b(b')$.
+
 In the presentation by the canonical line, the duality isomorphism has the form
 
 $$

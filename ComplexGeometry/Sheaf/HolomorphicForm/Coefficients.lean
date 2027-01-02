@@ -11,7 +11,7 @@ module `N`. A local frame of `N` identifies its sections with tuples of
 holomorphic `p`-forms. In degree zero it is isomorphic to `N`.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open CategoryTheory TopologicalSpace IsManifold Opposite
 open scoped Manifold ContDiff
@@ -29,12 +29,12 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {N' N'' : SheafOfModules.{0} (holomorphicStructureSheaf E X)} {U V : Opens X}
 
 /-- Holomorphic `p`-forms with coefficients in `N`. -/
-def coefficientSheaf : SheafOfModules.{0} (holomorphicStructureSheaf E X) :=
+@[expose] def coefficientSheaf : SheafOfModules.{0} (holomorphicStructureSheaf E X) :=
   moduleTensor (moduleSheaf E X p) N
 
 variable {N} in
 /-- A map of the coefficients. -/
-def coefficientMap (f : N ⟶ N') : coefficientSheaf p N ⟶ coefficientSheaf p N' :=
+@[expose] def coefficientMap (f : N ⟶ N') : coefficientSheaf p N ⟶ coefficientSheaf p N' :=
   moduleTensorMap (𝟙 _) f
 
 theorem coefficientMap_id : coefficientMap p (𝟙 N) = 𝟙 _ := moduleTensorMap_id _ N
@@ -48,20 +48,23 @@ theorem coefficientMap_comp (f : N ⟶ N') (g : N' ⟶ N'') :
 
 variable {p N} in
 /-- The product of a form and a section. -/
-def formTensor (w : sections E p U) (b : onOpen N U) : onOpen (coefficientSheaf p N) U :=
+@[expose] def formTensor (w : sections E p U) (b : onOpen N U) : onOpen (coefficientSheaf p N) U :=
   sectionTensor (A := moduleSheaf E X p) w b
 
 variable {p N} in
+/-- Multiplication of the form factor multiplies the tensor section. -/
 theorem smul_formTensor (g : HolomorphicFunction E U) (w : sections E p U) (b : onOpen N U) :
     formTensor (g • w) b = g • formTensor w b :=
   smul_sectionTensor (A := moduleSheaf E X p) g w b
 
 variable {p N} in
+/-- Multiplication of the coefficient factor multiplies the tensor section. -/
 theorem formTensor_smul (g : HolomorphicFunction E U) (w : sections E p U) (b : onOpen N U) :
     formTensor w (g • b) = g • formTensor w b :=
   sectionTensor_smul (A := moduleSheaf E X p) g w b
 
 variable {p N} in
+/-- Restriction of a form tensor restricts each factor. -/
 theorem restrict_formTensor (h : V ≤ U) (w : sections E p U) (b : onOpen N U) :
     HolomorphicModule.restrict (coefficientSheaf p N) h (formTensor w b) =
       formTensor (HolomorphicForm.restrict h w) (HolomorphicModule.restrict N h b) :=
@@ -74,7 +77,7 @@ theorem coefficientMap_formTensor (f : N ⟶ N') (w : sections E p U) (b : onOpe
 
 variable {N} in
 /-- In a frame of the coefficients, forms are tuples of scalar forms. -/
-def coefficientFrameEquiv {I : Type} [Fintype I] {s : I → onOpen N U} (hs : IsFreeTuple s)
+@[expose] def coefficientFrameEquiv {I : Type} [Fintype I] {s : I → onOpen N U} (hs : IsFreeTuple s)
     (h : V ≤ U) :
     (I → sections E p V) ≃ₗ[HolomorphicFunction E V] onOpen (coefficientSheaf p N) V :=
   frameTensorEquiv (moduleSheaf E X p) hs h
@@ -86,7 +89,7 @@ theorem coefficientFrameEquiv_apply {I : Type} [Fintype I] {s : I → onOpen N U
   frameTensorEquiv_apply (A := moduleSheaf E X p) hs h w
 
 /-- Forms of degree zero with coefficients in `N` are sections of `N`. -/
-def coefficientZeroIso : coefficientSheaf 0 N ≅ N :=
+@[expose] def coefficientZeroIso : coefficientSheaf 0 N ≅ N :=
   moduleTensorIso (zeroIso E X).symm (Iso.refl N) ≪≫ unitModuleTensor N
 
 theorem coefficientZeroIso_formTensor (g : HolomorphicFunction E U) (b : onOpen N U) :

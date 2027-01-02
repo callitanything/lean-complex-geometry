@@ -12,7 +12,7 @@ including at ramification points. A local biholomorphism gives an
 isomorphism and therefore an action on each integral tensor power.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Set TopologicalSpace
 open scoped Manifold ContDiff Topology
@@ -37,7 +37,7 @@ private theorem jacobian_coeff_formula (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E)
   exact (div_eq_iff (transition_ne_zero (mem_chart_source E (f x)) hq)).2 h
 
 /-- The determinant of the differential, with values in the Hom line. -/
-def jacobianHom (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f) :
+@[expose] def jacobianHom (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f) :
     ((canonicalLine E Y).pullback hf).Hom (canonicalLine E X) :=
   ⟨fun x ↦ mapJacobian E f x (f x) x, by
     apply (((canonicalLine E Y).pullback hf).homLine (canonicalLine E X)).mem_sections_iff_at_index.mpr
@@ -50,6 +50,7 @@ def jacobianHom (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f) :
     exact jacobian_coeff_formula hf hy hfy
   ⟩
 
+/-- In source and target charts the Jacobian homomorphism has the corresponding Jacobian coefficient. -/
 theorem jacobianHom_coeff (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f) {x p : X} {q : Y}
     (hp : x ∈ (chartAt E p).source) (hq : f x ∈ (chartAt E q).source) :
     (((canonicalLine E Y).pullback hf).homLine (canonicalLine E X)).coeff
@@ -59,7 +60,7 @@ theorem jacobianHom_coeff (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f) {x p 
 variable (hf : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f)
 
 /-- Identification with the canonical line on the source of a local biholomorphism. -/
-def jacobianIso :
+@[expose] def jacobianIso :
     ((canonicalLine E Y).pullback hf.contMDiff).Iso (canonicalLine E X) where
   hom := jacobianHom hf.contMDiff
   ne_zero := by
@@ -67,10 +68,11 @@ def jacobianIso :
     exact mapJacobian_ne_zero (hf x) (mem_chart_source E x) (mem_chart_source E (f x))
 
 /-- The determinant isomorphism in any signed degree. -/
-def jacobianPowerIso (m : ℤ) :
+@[expose] def jacobianPowerIso (m : ℤ) :
     (((canonicalLine E Y).power m).pullback hf.contMDiff).Iso ((canonicalLine E X).power m) :=
   (jacobianIso hf).power m
 
+/-- The multiplier of the signed-power isomorphism is the corresponding integer power of the Jacobian. -/
 theorem jacobianPowerIso_apply (m : ℤ) (x : X) :
     (jacobianPowerIso hf m).hom.val x = mapJacobian E f x (f x) x ^ m := by
   rfl

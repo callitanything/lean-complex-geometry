@@ -11,7 +11,7 @@ Trivialize on each of the given opens and identify the module of the
 canonical cocycle with the original module of each signed power.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace
 open scoped Manifold ContDiff
@@ -24,7 +24,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {M : Type} [TopologicalSpace M] [ChartedSpace E M] (L : LineCocycle E M ι)
 
 /-- The local frame acts by multiplication on all smaller opens. -/
-def moduleOverIso (i : ι) :
+@[expose] def moduleOverIso (i : ι) :
     SheafOfModules.unit ((holomorphicStructureSheaf E M).over (L.domain i)) ≅
       L.moduleSheaf.over (L.domain i) :=
   (SheafOfModules.forget _).preimageIso
@@ -60,7 +60,7 @@ variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
 /-- The identity on scalar representatives, now linear over holomorphic functions. -/
-def canonicalLineEquivOn (m : ℤ) (U : Opens M) :
+@[expose] def canonicalLineEquivOn (m : ℤ) (U : Opens M) :
     ((canonicalLine E M).power m).sectionsOn U ≃ₗ[HolomorphicFunction E U]
       canonicalPower E U m where
   toFun s := ⟨s.val, (canonicalLine_sectionsOn E M m U) ▸ s.property⟩
@@ -79,7 +79,7 @@ def canonicalLineEquivOn (m : ℤ) (U : Opens M) :
     rfl
 
 /-- Comparison with the previously defined module in every signed degree. -/
-def canonicalLineModuleIso (m : ℤ) :
+@[expose] def canonicalLineModuleIso (m : ℤ) :
     ((canonicalLine E M).power m).moduleSheaf ≅ canonicalPowerModule E M m :=
   (SheafOfModules.forget _).preimageIso
     (PresheafOfModules.isoMk
@@ -89,10 +89,10 @@ def canonicalLineModuleIso (m : ℤ) :
         rfl
       ))
 
+/-- The comparison of canonical powers preserves the value of each section. -/
 theorem canonicalLineModuleIso_hom_app (m : ℤ) (U : Opens M)
     (s : ((canonicalLine E M).power m).sectionsOn U) (x : U) :
-    (show canonicalPower E U m from
-      (canonicalLineModuleIso E M m).hom.val.app (op U) s).val x = s.val x := by
+    ((canonicalLineModuleIso E M m).hom.val.app (op U) s : canonicalPower E U m).val x = s.val x := by
   change (show canonicalPower E U m from
     (((SheafOfModules.forget _).map (canonicalLineModuleIso E M m).hom).app (op U)) s).val x = _
   simp only [canonicalLineModuleIso, Functor.preimageIso_hom, Functor.map_preimage]

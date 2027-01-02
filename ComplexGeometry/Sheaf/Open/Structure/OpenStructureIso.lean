@@ -7,7 +7,7 @@ public import Oka.OpenDirect
 # Comparing the ambient and intrinsic structure sheaves on an open set
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -19,17 +19,34 @@ open Oka Oka.Transfer Oka.Stein.Open Oka.Grauert.Locality
 
 namespace HolomorphicOpen
 
-variable {X : Type} [TopologicalSpace X] (E : Type*) [NormedAddCommGroup E]
+/-- Regard an open subset of an open subset as an open subset of the ambient space. -/
+@[expose] def ambientOpen {X : Type*} [TopologicalSpace X] (U : Opens X) (V : Opens U) : Opens X :=
+  (Opens.isOpenEmbedding (X := TopCat.of X) U).functor.obj V
+
+/-- An ambient point belongs to the image precisely when it comes from the smaller open set. -/
+theorem ambientOpen_mem {X : Type*} [TopologicalSpace X] (U : Opens X) (V : Opens U) (x : X) :
+    x ∈ ambientOpen U V ↔ ∃ y : U, y ∈ V ∧ y.val = x := Iff.rfl
+
+section OpenEquiv
+
+variable {X : Type*} [TopologicalSpace X] (E : Type*) [NormedAddCommGroup E]
   [NormedSpace ℂ E] [ChartedSpace E X] (U : Opens X)
 
 /-- The two descriptions of a smaller open of an open submanifold. -/
-def upEquiv (V : Opens U) : V ≃ₘ^∞⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ up U V where
+@[expose] def upEquiv (V : Opens U) : V ≃ₘ^∞⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ ambientOpen U V where
   toFun x := ⟨x.val.val,⟨x.val,x.property,rfl⟩⟩
-  invFun x := ⟨⟨x.val,up_le U x.property⟩, (up_mem U _).mp x.property⟩
+  invFun x := by
+    have hx : x.val ∈ U := by
+      obtain ⟨y, _, he⟩ := (ambientOpen_mem U V x.val).mp x.property
+      exact he ▸ y.property
+    refine ⟨⟨x.val, hx⟩, ?_⟩
+    obtain ⟨y, hy, he⟩ := (ambientOpen_mem U V x.val).mp x.property
+    have h : (⟨x.val, hx⟩ : U) = y := Subtype.ext he.symm
+    simpa only [h] using hy
   left_inv _ := rfl
   right_inv _ := rfl
   contMDiff_toFun := by
-    apply (ContMDiff.subtypeVal_comp_iff (up U V) _).mp
+    apply (ContMDiff.subtypeVal_comp_iff (ambientOpen U V) _).mp
     change ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) ∞
       ((Subtype.val : U → X) ∘ (Subtype.val : V → U))
     exact contMDiff_subtypeVal.comp contMDiff_subtypeVal
@@ -38,9 +55,21 @@ def upEquiv (V : Opens U) : V ≃ₘ^∞⟮𝓘(ℂ,E),𝓘(ℂ,E)⟯ up U V whe
     apply (ContMDiff.subtypeVal_comp_iff U _).mp
     exact contMDiff_subtypeVal
 
+/-- The open-submanifold equivalence preserves the ambient point. -/
+theorem upEquiv_apply (V : Opens U) (x : V) : (upEquiv E U V x).val = x.val.val := rfl
+
+/-- The inverse open-submanifold equivalence preserves the ambient point. -/
+theorem upEquiv_symm_apply (V : Opens U) (x : ambientOpen U V) :
+    ((upEquiv E U V).symm x).val.val = x.val := rfl
+
+end OpenEquiv
+
+variable {X : Type} [TopologicalSpace X] (E : Type*) [NormedAddCommGroup E]
+  [NormedSpace ℂ E] [ChartedSpace E X] (U : Opens X)
+
 /-- The holomorphic structure sheaf on the open submanifold compared
 to the restriction of the ambient ring sheaf. -/
-def structureIso :
+@[expose] def structureIso :
     holomorphicStructureSheaf E U ≅ ring U (holomorphicStructureSheaf E X) where
   hom := ⟨{
     app := fun V ↦ RingCat.ofHom (holomorphicPullback (upEquiv E U V.unop).symm.contMDiff)

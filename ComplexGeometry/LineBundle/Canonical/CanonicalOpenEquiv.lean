@@ -7,7 +7,7 @@ public import ComplexGeometry.LineBundle.Sheaf.Module
 # The canonical line on an open subset in the inherited atlas
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -33,7 +33,7 @@ theorem canonicalLine_restrict_sections (E : Type*) [NormedAddCommGroup E] [Norm
     rw [transition_subtypeVal hy]
 
 /-- Both directions preserve the stored scalar coefficient. -/
-def canonicalOpenEquiv (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
+@[expose] def canonicalOpenEquiv (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℂ,E) ∞ M] (U : Opens M) :
     (canonicalLine E M).sectionsOn U ≃ₗ[ℂ] (canonicalLine E U).sections where
@@ -47,10 +47,12 @@ def canonicalOpenEquiv (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) ∞ M]
 
+/-- The comparison with the canonical line on an open submanifold preserves section values. -/
 @[simp]
 theorem canonicalOpenEquiv_apply (U : Opens M) (s : (canonicalLine E M).sectionsOn U) (x : U) :
     (canonicalOpenEquiv E U s).val x = s.val x := rfl
 
+/-- The inverse comparison preserves section values. -/
 @[simp]
 theorem canonicalOpenEquiv_symm_apply (U : Opens M) (s : (canonicalLine E U).sections) (x : U) :
     ((canonicalOpenEquiv E U).symm s).val x = s.val x := rfl
