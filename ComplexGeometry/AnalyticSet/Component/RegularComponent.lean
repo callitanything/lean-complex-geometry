@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Equation.ReducedSimpleEquation
+import ComplexGeometry.AnalyticSet.Equation.ReducedSimpleEquation
 public import Mathlib.Analysis.Convex.Topology
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.AnalyticSet.Arc.ArcCoordinates
 
 /-!
 # Small connected neighborhoods in the regular locus of a hypersurface

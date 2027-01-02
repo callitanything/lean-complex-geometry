@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
-public import ComplexGeometry.LineBundle.Sheaf.LocallyFree
+import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
+import ComplexGeometry.LineBundle.Sheaf.LocallyFree
 public import Oka.Coherent
 import ComplexGeometry.Sheaf.Module.Gluing.OpenTrivialization
 import ComplexGeometry.Manifold.Chart.ChartCovers
@@ -9,6 +9,8 @@ import Oka.OpenAtlas
 import Oka.AtlasCoherence
 import Oka.LocalGrauert
 import Oka.FiniteGrauert
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
 /-!
 # Coherence of the structure sheaf and of line bundles

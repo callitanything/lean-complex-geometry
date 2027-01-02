@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberEulerNumber
-public import ComplexGeometry.Fibration.SurfaceFiber.MinimalFiber
+import ComplexGeometry.Surface.Fibration.Divisor.FiberEulerNumber
+import ComplexGeometry.Fibration.SurfaceFiber.MinimalFiber
 public import ComplexGeometry.Topology.Betti.Euler
+public import ComplexGeometry.Fibration.Canonical.Restriction.RegularChern
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import TauCeti.Geometry.Manifold.IsManifold.Basic
+public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
+import ComplexGeometry.LineBundle.Euler.EulerVanishing
 
 /-!
 # Regular surface fibers when the total space has second Betti number zero

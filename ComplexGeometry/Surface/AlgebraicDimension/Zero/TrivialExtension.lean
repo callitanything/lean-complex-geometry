@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerZero
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.PeriodTorus
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareObstruction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerZero
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.PeriodTorus
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareObstruction
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
 
 /-!
 # The obstruction on a surface with trivial canonical bundle and zero Euler characteristic

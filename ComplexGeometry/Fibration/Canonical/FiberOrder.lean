@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.Restriction.RegularFiberComponent
-public import ComplexGeometry.Manifold.Canonical.Cover.ComponentSubmersion
+import ComplexGeometry.Fibration.Canonical.Restriction.RegularFiberComponent
+import ComplexGeometry.Manifold.Canonical.Cover.ComponentSubmersion
 public import Mathlib.Topology.LocallyConstant.Basic
 import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Constancy of the canonical order in a holomorphic family

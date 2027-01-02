@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+import ComplexGeometry.Manifold.Extension.DiscreteHartogs
+import ComplexGeometry.Manifold.Modification.Basic
 
 /-!
 # Canonical sections for a modification with finite center

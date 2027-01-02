@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.TransitiveFiberFlow
-public import ComplexGeometry.Topology.Lattice.CompactTranslationPeriods
+import ComplexGeometry.Manifold.Flow.Global.TransitiveFiberFlow
+import ComplexGeometry.Topology.Lattice.CompactTranslationPeriods
+public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
+public import ComplexGeometry.Manifold.Flow.Global.Basic
+public import ComplexGeometry.Topology.Lattice.TranslationPeriods
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
 
 /-!
 # The full lattice of return times on a compact connected fiber

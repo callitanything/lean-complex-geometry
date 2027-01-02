@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Hom.Maps
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 public import ANNS.ChapterII.InternalHomProjective
+public import ComplexGeometry.Sheaf.Module.Hom.Basic
 
 /-!
 # Homomorphisms and the change of the structure sheaf

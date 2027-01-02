@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Covering.Basic
 
 /-!
 # Pointed comparison of two simply connected manifold covers

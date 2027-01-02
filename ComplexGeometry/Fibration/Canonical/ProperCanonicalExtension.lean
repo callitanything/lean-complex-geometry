@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.RankOneExtension
+import ComplexGeometry.Fibration.DirectImage.RankOne.RankOneExtension
 public import ComplexGeometry.Fibration.Section.FiberDimension
-public import ComplexGeometry.Fibration.Canonical.FiberExtension
+import ComplexGeometry.Fibration.Canonical.FiberExtension
+public import ComplexGeometry.Fibration.Residue.FiberRestriction
+import ComplexGeometry.Fibration.Canonical.FiberOrder
 
 /-!
 # Extension of signed canonical powers over a curve

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantOverlap
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.PlaneProducts
-public import ComplexGeometry.Topology.Homology.MayerVietoris.CoverFunctionals
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantOverlap
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.PlaneProducts
+import ComplexGeometry.Topology.Homology.MayerVietoris.CoverFunctionals
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMonodromy
+public import ComplexGeometry.Topology.Plane.PlaneCover
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantLifts
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
 
 /-!
 # Extension of invariant periods from a fiber

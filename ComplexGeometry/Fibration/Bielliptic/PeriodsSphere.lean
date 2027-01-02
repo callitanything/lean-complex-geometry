@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.FrameCover
-public import ComplexGeometry.Fibration.Sphere.Period.PeriodFrame
-public import ComplexGeometry.Fibration.Sphere.Edge.FrameConsequences
+import ComplexGeometry.Fibration.Bielliptic.FrameCover
+import ComplexGeometry.Fibration.Sphere.Period.PeriodFrame
+import ComplexGeometry.Fibration.Sphere.Edge.FrameConsequences
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Chern
+public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
+import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
 
 /-!
 # Integral periods and the Chern kernel for bi-elliptic fibers over the sphere

@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Map.PeriodMapPullback
+import ComplexGeometry.Fibration.Period.Map.PeriodMapPullback
 public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
 public import ComplexGeometry.Fibration.IntegralFrame.Basic
-public import ComplexGeometry.Fibration.LocalProduct.RegularFiberHomology
-public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberHomology
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # A holomorphic map to one elliptic curve on an open tube

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Degree.CurveChernEuler
 public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
 public import ComplexGeometry.LineBundle.Chern.RationalChern
+public import ComplexGeometry.LineBundle.Chern.Periods
+public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
+public import ComplexGeometry.Topology.Orientation.Curve.CurveFundamentalClass
+import ComplexGeometry.Curve.Chern.PointChernEvaluation
+import ComplexGeometry.LineBundle.Chern.Comparison
 
 /-!
 # The image of a parametrized compact curve in integral homology

@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Map.Maps
 public import ComplexGeometry.Surface.Kodaira.Tower
+public import ComplexGeometry.Algebra.Affine.FiberMap
+public import ComplexGeometry.Surface.Kodaira.Presentation
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Surface.Kodaira.Map.Lift
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Covering.Homology.LiftPowers
 
 /-!
 # Affine lifts across arbitrary finite primary covers

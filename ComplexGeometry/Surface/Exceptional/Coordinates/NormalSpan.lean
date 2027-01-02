@@ -1,5 +1,16 @@
 module
 
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Data.EReal.Inv
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
 
 /-!

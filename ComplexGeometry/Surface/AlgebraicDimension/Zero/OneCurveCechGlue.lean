@@ -1,7 +1,8 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCech
-public import ComplexGeometry.Surface.Normalization.CompactNormalization
-public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Restricting local primitives to the normalization

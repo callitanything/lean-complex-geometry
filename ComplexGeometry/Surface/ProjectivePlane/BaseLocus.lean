@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.AffineRatios
-public import ComplexGeometry.LineBundle.Bundle
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Surface.ProjectivePlane.SectionBasis
+import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
 
 /-!
 # The base loci of a pencil and a net of square one

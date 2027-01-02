@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.Section.RegularSectionEquiv
-public import ComplexGeometry.Fibration.ComponentCount.SphereComponentCount
+import ComplexGeometry.Fibration.Section.RegularSectionEquiv
+import ComplexGeometry.Fibration.ComponentCount.SphereComponentCount
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Period.Rational.RationalSectionModule
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Fibration.Plane.PunctureChart
+import ComplexGeometry.Fibration.Plane.PunctureCover
+import ComplexGeometry.Topology.FiberBundle.Exact.LocalProductLoops
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Counting fiber components using the space of rational sections

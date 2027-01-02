@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.EulerMinimality
-public import ComplexGeometry.Surface.Classification.EnriquesKodaira
+import ComplexGeometry.Surface.Classification.Table.EulerMinimality
+import ComplexGeometry.Surface.Classification.EnriquesKodaira
 public import ComplexGeometry.Topology.Betti.Euler
+public import ComplexGeometry.LineBundle.Chern.RationalChern
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Kodaira.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.Classification.Table.ZeroEulerDimension
+import ComplexGeometry.Surface.Classification.Table.ZeroEulerRecognition
+import ComplexGeometry.Surface.MinimalModel.Existence
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Vanishing of the topological Euler characteristic in nonpositive Kodaira dimension

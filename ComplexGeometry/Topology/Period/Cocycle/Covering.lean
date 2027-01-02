@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Covering.Quotient.FlatPrincipal
-public import ComplexGeometry.Topology.Period.Character.CoverPeriod
-public import ComplexGeometry.Topology.Period.Path.LocalPeriod
+import ComplexGeometry.Topology.Period.Character.CoverPeriod
+public import ComplexGeometry.Topology.Period.Character.PeriodEvaluation
 
 /-!
 # A covering associated to a locally constant additive cocycle

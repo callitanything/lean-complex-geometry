@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedArms
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedArms
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Covering balanced graphs by descending arms -/
 

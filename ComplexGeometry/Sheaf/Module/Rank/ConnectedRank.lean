@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleRank
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleRank
 public import Mathlib.Topology.LocallyConstant.Basic
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # Rank of a holomorphic module over a connected base

@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
 public import ComplexGeometry.Divisor.Arc.ArcOrder
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
-public import ComplexGeometry.Analysis.ZeroSet.LineZeros
+import ComplexGeometry.Analysis.ZeroSet.LineZeros
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Detecting a nonzero section on a disc through any given point

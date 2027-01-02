@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.AdjointBound
+import ComplexGeometry.Surface.Classification.KodairaZero.AdjointBound
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Two effective coprime canonical degrees in Kodaira dimension zero

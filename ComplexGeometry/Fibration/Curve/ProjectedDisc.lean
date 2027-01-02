@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Arc.SectionFillingDisc
-public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+import ComplexGeometry.AnalyticSet.Arc.SectionFillingDisc
+import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # A disc meeting the central fiber of a surjection to a curve

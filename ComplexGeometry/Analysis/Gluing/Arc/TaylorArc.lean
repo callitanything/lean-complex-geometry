@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Majorant.RemainderBound
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import ComplexGeometry.Analysis.Gluing.Arc.ArcSubstitution
 
 /-!
 # Polynomial arcs detect finite orders of analytic compositions

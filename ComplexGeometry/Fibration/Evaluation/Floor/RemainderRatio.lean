@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
 import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 import Mathlib.Tactic.FieldSimp
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderPresentation
+import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedRatio
 
 /-!
 # Fiber ratios of the section left after removing full fibers

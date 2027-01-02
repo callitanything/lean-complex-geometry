@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.ZeroDivisor
 public import ComplexGeometry.Divisor.Structure.DivisorSum
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.LogPrimitive
+public import ComplexGeometry.LineBundle.Log.LogClass
 
 /-!
 # Vanishing of the holomorphic class of a logarithmic coboundary

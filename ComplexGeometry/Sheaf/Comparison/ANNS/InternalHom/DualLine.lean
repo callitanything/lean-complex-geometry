@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Evaluation
+public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Scalar
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The internal dual of a line bundle

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Residue.Trace.OpenResidueForm
-public import ComplexGeometry.Fibration.Residue.Trace.ResidueSwap
+import ComplexGeometry.Fibration.Residue.Trace.ResidueSwap
 
 /-!
 # Fiber residues of principal parts defined over a smaller open

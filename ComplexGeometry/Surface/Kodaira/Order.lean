@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.Order
-public import ComplexGeometry.Surface.Classification.CoverClasses
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.Classification.CoverClasses
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
 
 /-!
 # Pluricanonical systems of bi-elliptic and Kodaira surfaces

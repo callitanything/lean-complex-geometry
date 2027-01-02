@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
+import ComplexGeometry.Manifold.Canonical.Cover.Unramified
 import ComplexGeometry.Manifold.Canonical.Cover.MinimalCover
 import ComplexGeometry.Topology.Map.Components.ComponentPartition
 import Mathlib.Analysis.Complex.Polynomial.Basic
+public import ComplexGeometry.Manifold.Canonical.Cover.Root
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 
 /-!
 # Components of a canonical cover

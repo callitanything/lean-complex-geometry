@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.LatticePrimitive
 public import ComplexGeometry.Torus.TranslationProjection
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # Holomorphic primitives with lattice differences

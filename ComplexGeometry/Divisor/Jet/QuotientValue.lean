@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
 public import ComplexGeometry.Manifold.Meromorphic.Field
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
 
 /-!
 # Pointwise evaluation where the denominator is a unit

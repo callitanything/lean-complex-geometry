@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralValueLift
+import ComplexGeometry.Sheaf.Period.Integral.IntegralValueLift
 public import ComplexGeometry.Manifold.Function.Basic
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
 
 /-!
 # Evaluation of compatible holomorphic functions depends only on the fiber class

@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Equation.ReducedRegularPoint
-public import ComplexGeometry.LineBundle.Root.Presentation.Projection
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
-public import ComplexGeometry.AnalyticSet.Regular.RegularLocusPullback
-public import ComplexGeometry.Manifold.Extension.RootRegularity
+import ComplexGeometry.AnalyticSet.Equation.ReducedRegularPoint
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.AnalyticSet.Regular.RegularLocusPullback
+import ComplexGeometry.Manifold.Extension.RootRegularity
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 
 /-!
 # Submersivity of the parameter on a reduced root cover

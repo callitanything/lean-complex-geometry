@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Residue.ResiduePairingGluing
-public import ComplexGeometry.Surface.Elliptic.Residue.LocalPairing
+import ComplexGeometry.Surface.Elliptic.Residue.ResiduePairingGluing
+import ComplexGeometry.Surface.Elliptic.Residue.LocalPairing
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.Residue.LocalResiduePairing
 
 /-!
 # The residue isomorphism of the two image lines in genus one

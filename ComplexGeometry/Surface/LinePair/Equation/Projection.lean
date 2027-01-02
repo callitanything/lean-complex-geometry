@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.LocalDefect
+import ComplexGeometry.Surface.Period.Potential.LocalDefect
 public import ComplexGeometry.Surface.LinePair.Equation.Adjoint
-public import ComplexGeometry.Surface.LinePair.Equation.AntiInvariant
-public import ComplexGeometry.Surface.LinePair.Equation.CrossTerms
+public import ComplexGeometry.Surface.Period.Pointwise.Trace
+public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+import ComplexGeometry.Surface.Period.Potential.Linearity
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The real projection on a complex one-form

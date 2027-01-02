@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.LocalDelBar
-public import ComplexGeometry.Manifold.Hermitian.DelDelBar
-public import ComplexGeometry.Manifold.DifferentialForm.ExtendZero
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.LocalDelBar
+import ComplexGeometry.Manifold.Hermitian.DelDelBar
+import ComplexGeometry.Manifold.DifferentialForm.ExtendZero
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
+import ComplexGeometry.Manifold.Hermitian.Operators
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
 
 /-!
 # Functions that correct a one-form

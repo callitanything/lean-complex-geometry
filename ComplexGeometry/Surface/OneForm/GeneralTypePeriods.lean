@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.PeriodAlternative
+import ComplexGeometry.Surface.OneForm.PeriodAlternative
 public import ComplexGeometry.Surface.Classification.GeneralType
-public import ComplexGeometry.LineBundle.Picard.Order
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Manifold.OneForm.Holomorphic.PeriodIndependence
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.OneForm.Wedge
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Period alternatives in general type

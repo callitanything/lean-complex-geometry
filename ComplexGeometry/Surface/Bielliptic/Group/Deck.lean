@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
-public import ComplexGeometry.Algebra.Lattice.Complex.Overlattice
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
+import ComplexGeometry.Algebra.Lattice.Complex.Overlattice
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # The universal covering group of a bi-elliptic product quotient

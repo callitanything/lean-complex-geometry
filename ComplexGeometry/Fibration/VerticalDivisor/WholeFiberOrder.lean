@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
 public import Mathlib.Topology.LocallyFinsupp
+import ComplexGeometry.Divisor.Residual.ResidualRestriction
 
 /-!
 # Forming the divisor of whole-fiber orders

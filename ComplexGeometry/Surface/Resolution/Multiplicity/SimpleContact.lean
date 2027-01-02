@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownKernel
-public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownKernel
+public import ComplexGeometry.Surface.Blowup.Transform.TotalTransform
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+import ComplexGeometry.Divisor.Hypersurface.Adjunction
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Immersions and simple contacts with the exceptional curve

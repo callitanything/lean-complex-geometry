@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
+import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
 public import Mathlib.NumberTheory.Real.Irrational
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # Irrational multiples of rational degree-one classes

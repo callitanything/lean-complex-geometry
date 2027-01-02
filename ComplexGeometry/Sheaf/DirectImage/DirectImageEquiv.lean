@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Canonical.PowerModule
 public import ComplexGeometry.Manifold.Function.PowerDecomposition
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Decomposition linear over the holomorphic structure sheaf

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.EmbeddingSlice
+import ComplexGeometry.Manifold.Embedding.EmbeddingSlice
 public import ComplexGeometry.AnalyticSet.Equation.RegularEquation
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
 
 /-!
 # Closed smooth hypersurfaces and regular equations

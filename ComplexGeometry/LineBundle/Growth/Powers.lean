@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Growth.BallCover
-public import ComplexGeometry.LineBundle.Growth.JetDetection
-public import ComplexGeometry.Analysis.Jet.Dimension
+import ComplexGeometry.LineBundle.Growth.BallCover
+import ComplexGeometry.LineBundle.Growth.JetDetection
+import ComplexGeometry.Analysis.Jet.Dimension
+public import ComplexGeometry.Analysis.Jet.Selection
+public import ComplexGeometry.LineBundle.Growth.FramedBall
 
 /-!
 # Uniform polynomial bounds on powers of a holomorphic line bundle

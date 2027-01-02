@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Component.FiberLargeClassification
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
 public import ComplexGeometry.Surface.Elliptic.Component.FiberArmClassification
 public import ComplexGeometry.Surface.Elliptic.Component.FiberEqualBranch
 

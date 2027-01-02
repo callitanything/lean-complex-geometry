@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductCharts
-public import ComplexGeometry.Manifold.Quotient.PartialQuotient
+import ComplexGeometry.Manifold.Product.ProductCharts
+import ComplexGeometry.Manifold.Quotient.PartialQuotient
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Holomorphic fiber bundles from a presentation by local diffeomorphisms

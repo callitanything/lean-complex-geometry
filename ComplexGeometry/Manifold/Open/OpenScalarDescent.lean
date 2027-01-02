@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Chart.CurveHolomorphic
+import ComplexGeometry.Curve.Chart.CurveHolomorphic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # Testing a scalar transition on the open image of a holomorphic map

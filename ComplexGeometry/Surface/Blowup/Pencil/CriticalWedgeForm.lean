@@ -1,10 +1,17 @@
 module
 
-public import ComplexGeometry.Curve.Chart.CurveParameter
-public import ComplexGeometry.Surface.Blowup.Pencil.CriticalPoints
-public import ComplexGeometry.LineBundle.Section.Jacobian.SwapBasis
-public import ComplexGeometry.Surface.Anticanonical.CriticalWedges
-public import ComplexGeometry.Surface.Intersection.Equation.WedgePullback
+import ComplexGeometry.Surface.Blowup.Pencil.CriticalPoints
+import ComplexGeometry.LineBundle.Section.Jacobian.SwapBasis
+import ComplexGeometry.Surface.Anticanonical.CriticalWedges
+import ComplexGeometry.Surface.Intersection.Equation.WedgePullback
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Intersection.Equation.WedgeForm
+import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+import ComplexGeometry.Surface.Anticanonical.TransverseSection
+import ComplexGeometry.Surface.Blowup.Pencil.RatioCharts
 
 /-!
 # The local form of the pencil at every critical point

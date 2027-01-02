@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.Curve.CurveOpenMap
+import ComplexGeometry.Fibration.Curve.CurveOpenMap
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Nonconstant proper maps to a smooth curve

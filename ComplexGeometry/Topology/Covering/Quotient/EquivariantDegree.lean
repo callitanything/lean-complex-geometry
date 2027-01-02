@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Quotient.IntermediateQuotient
+import ComplexGeometry.Topology.Covering.Quotient.IntermediateQuotient
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # Counting the sheets of a map with an equivariant bijective lift

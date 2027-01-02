@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantChangeInjection
-public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantChangeInjection
+import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantFiber
 
 /-!
 # Torsion in degree one for constant coefficients

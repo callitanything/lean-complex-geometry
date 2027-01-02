@@ -4,6 +4,7 @@ public import ComplexGeometryHRR.IntegerRelative
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Local.Orientation
 public import AtiyahSinger.Topology.ComplexOrientationClass
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 @[expose] public section
 

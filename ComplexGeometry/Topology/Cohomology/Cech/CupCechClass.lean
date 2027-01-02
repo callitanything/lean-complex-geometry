@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CupCech
-public import ComplexGeometry.Topology.Cohomology.Cech.CupDifferences
+import ComplexGeometry.Topology.Cohomology.Cech.CupCech
+import ComplexGeometry.Topology.Cohomology.Cech.CupDifferences
+public import ANNS.ChapterII.SingularEdgeCover
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
+import ComplexGeometry.Topology.Cohomology.Cech.CupPrimitive
 
 /-!
 # A twisted lift from a vanishing product on singular cochains

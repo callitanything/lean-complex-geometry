@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Canonical.Section.Pullback
 
 /-!
 # Chartwise Jacobians of maps between manifolds with a common model

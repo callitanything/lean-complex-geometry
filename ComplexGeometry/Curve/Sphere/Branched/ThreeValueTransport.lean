@@ -1,6 +1,11 @@
 module
-public import ComplexGeometry.Curve.Map.MultiplicityComposition
-public import ComplexGeometry.Curve.Sphere.ThreePointNormalization
+import ComplexGeometry.Curve.Map.MultiplicityComposition
+import ComplexGeometry.Curve.Sphere.ThreePointNormalization
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Curve.Sphere.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! # Transporting three distinguished values to a genus-zero curve -/
 

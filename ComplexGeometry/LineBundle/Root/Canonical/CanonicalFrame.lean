@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Canonical.CanonicalComponent
-public import ComplexGeometry.LineBundle.Root.Component.Order
+public import ComplexGeometry.LineBundle.Root.Canonical.CanonicalRoot
+public import ComplexGeometry.LineBundle.Root.Component.Basic
+public import ComplexGeometry.LineBundle.Root.Equiv
+public import ComplexGeometry.LineBundle.Tensor.Iso
+public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Covering.CoverComponentEquiv
 
 /-!
 # Transporting a root space to a canonical cover

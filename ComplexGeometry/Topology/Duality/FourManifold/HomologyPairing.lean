@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.DualEvaluation
+import ComplexGeometry.Topology.Duality.FourManifold.DualEvaluation
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralProduct
 
 /-!
 # Integral intersection on the second homology of a closed oriented four-manifold

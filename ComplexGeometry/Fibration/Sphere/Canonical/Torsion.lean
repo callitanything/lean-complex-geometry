@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Canonical.Remainder
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Fibration.Sphere.Canonical.Remainder
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Torsion and the remaining section over the projective line

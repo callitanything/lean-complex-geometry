@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Immersion.SurjectiveGerms
-public import ComplexGeometry.LineBundle.Pullback.PullbackUnitStalk
+import ComplexGeometry.Manifold.Immersion.SurjectiveGerms
+import ComplexGeometry.LineBundle.Pullback.PullbackUnitStalk
+public import ComplexGeometry.Fibration.RegularFiber.FiberPullback
+public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+public import ComplexGeometry.Sheaf.Finite.DirectImage.FiniteStalk
 
 /-!
 # The stalk of a direct image in the pullback frames

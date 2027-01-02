@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
 public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Betti
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # Betti numbers of closed oriented manifolds in complementary degrees

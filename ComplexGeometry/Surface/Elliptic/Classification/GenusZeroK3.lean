@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroKodaira
-public import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroKodaira
+import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroVanishing
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.RationalCases
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
 
 /-!
 # The K3 branch over a rational base

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Jacobian.Ratio
+import ComplexGeometry.LineBundle.Section.Jacobian.Ratio
 public import ComplexGeometry.LineBundle.Section.Differential.Bracket
-public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
+import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
 
 /-!
 # The Jacobian on the base locus and on the third divisor

@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.LineBundle.Picard.TorsionLocalExtension
-public import ComplexGeometry.Surface.Normalization.Interpolation
+import ComplexGeometry.LineBundle.Picard.TorsionLocalExtension
+import ComplexGeometry.Surface.Normalization.Interpolation
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.LineBundle.Section.OnSubset.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import ComplexGeometry.Surface.Normalization.Euler
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Equal-value extension from vanishing for a torsion line on a reduced curve

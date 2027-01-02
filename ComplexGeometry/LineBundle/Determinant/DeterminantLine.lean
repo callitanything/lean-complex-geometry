@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Module.Coordinates.TupleCover
 public import ComplexGeometry.Sheaf.Module.Tuple.TupleDeterminant
 public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Sheaf.Module.Tuple.TupleMatrix
 
 /-!
 # The determinant line of a locally free holomorphic module

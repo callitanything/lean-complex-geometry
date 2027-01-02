@@ -1,10 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.ResolvingPencil
-public import ComplexGeometry.Surface.MinimalModel.Cohomology
+import ComplexGeometry.Surface.ProjectivePlane.ResolvingPencil
+import ComplexGeometry.Surface.MinimalModel.Cohomology
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
 public import ComplexGeometry.Surface.ProjectivePlane.Surface
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.ProjectivePlane.Atlas
+public import ComplexGeometry.Surface.ProjectivePlane.Compact
+public import ComplexGeometry.Surface.ProjectivePlane.Separation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
+import ComplexGeometry.Surface.Ruled.Numerical.CharacteristicNumbers
 
 /-!
 # Characteristic numbers of the complex projective plane via its ruling after one blowup

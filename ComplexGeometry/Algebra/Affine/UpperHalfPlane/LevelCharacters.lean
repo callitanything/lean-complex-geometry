@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.Character.FixedCharacters
+import ComplexGeometry.Algebra.Character.FixedCharacters
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
+public import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.Data.EReal.Operations
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Real characters on a level group

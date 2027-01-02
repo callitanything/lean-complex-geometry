@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
-public import ComplexGeometry.LineBundle.Sheaf.LocallyFree
 public import ANNS.ChapterIII.BundleRecovery
+public import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # Local coefficients in the transferred structure sheaf

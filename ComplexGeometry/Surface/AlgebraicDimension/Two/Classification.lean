@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.Negative
-public import ComplexGeometry.Surface.Classification.KodairaZero.Classes
-public import ComplexGeometry.Surface.Classification.PositiveDimension
+import ComplexGeometry.Surface.AlgebraicDimension.Two.Negative
+import ComplexGeometry.Surface.Classification.KodairaZero.Classes
+import ComplexGeometry.Surface.Classification.PositiveDimension
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
 
 /-!
 # The rows of the classification in algebraic dimension two

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Lift.GluingLifts
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
-public import ComplexGeometry.Manifold.Modification.ProperDominant
+import ComplexGeometry.Surface.Blowup.Lift.GluingLifts
+import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.Manifold.Modification.ProperDominant
 public import ComplexGeometry.Surface.Blowup.Transform.StrictTransformSupport
+import ComplexGeometry.Surface.Blowup.Transform.Arc
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Strict transforms of parametrized curves

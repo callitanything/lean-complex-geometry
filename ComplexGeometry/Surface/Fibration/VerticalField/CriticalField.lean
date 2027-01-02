@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.WeightedField
-public import ComplexGeometry.Manifold.VectorField.TransverseFiber
+import ComplexGeometry.Surface.Fibration.VerticalField.WeightedField
+import ComplexGeometry.Manifold.VectorField.TransverseFiber
+public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
+import ComplexGeometry.Manifold.VectorField.ContinuousVelocity
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # A global tangent field with the prescribed vertical germs

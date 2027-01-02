@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.AlgebraicDimension
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Curve.AlgebraicDimension
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Constancy of maps from a compact manifold of algebraic dimension zero to a curve

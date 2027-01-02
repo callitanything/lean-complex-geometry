@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldZero
 import Mathlib.Data.List.Sort
 import Mathlib.Tactic.IntervalCases
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldDegree
 
 /-! # Negative orbifold degree and spherical multiplicities -/
 

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Period.QuotientLift
-public import ComplexGeometry.Curve.Chart.CurveHolomorphic
+import ComplexGeometry.Manifold.OneForm.Period.QuotientLift
+import ComplexGeometry.Curve.Chart.CurveHolomorphic
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+import ComplexGeometry.Manifold.OneForm.Holomorphic.LatticePrimitive
+import ComplexGeometry.Manifold.OneForm.Period.LocalLift
 
 /-!
 # Descent of lattice primitives along an open map to a curve

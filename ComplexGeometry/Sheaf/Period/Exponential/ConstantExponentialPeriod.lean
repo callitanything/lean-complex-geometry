@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Exponential.PeriodExponentialLocal
-public import ComplexGeometry.Fibration.IntegralFrame.PrescribedIntegralFrame
-public import ComplexGeometry.Curve.Removable.BoundedCurveConstant
+import ComplexGeometry.Sheaf.Period.Exponential.PeriodExponentialLocal
+import ComplexGeometry.Fibration.IntegralFrame.PrescribedIntegralFrame
+import ComplexGeometry.Curve.Removable.BoundedCurveConstant
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+import ComplexGeometry.Sheaf.Period.Exponential.PositiveComplement
 
 /-!
 # Constancy of the exponential period on a compact curve

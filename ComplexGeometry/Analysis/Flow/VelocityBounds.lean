@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Analysis.Flow.ShortPeriod
 public import Mathlib.Analysis.ODE.Gronwall
 
 /-!

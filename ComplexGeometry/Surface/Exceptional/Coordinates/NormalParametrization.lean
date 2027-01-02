@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionRegular
+import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionRegular
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressions
+import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionChart
 
 /-!
 # A holomorphic map from the model tube to the given surface

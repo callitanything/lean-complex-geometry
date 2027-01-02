@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Detection.SmallTubeRestriction
-public import ComplexGeometry.Fibration.Tube.Detection.ConnectedTubeDetection
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantChangeInjection
+import ComplexGeometry.Fibration.Tube.Detection.SmallTubeRestriction
+import ComplexGeometry.Fibration.Tube.Detection.ConnectedTubeDetection
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantChangeInjection
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Detection at all values of a proper map to a curve

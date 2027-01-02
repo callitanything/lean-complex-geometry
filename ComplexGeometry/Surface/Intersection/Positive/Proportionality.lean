@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Positive.RationalApproximation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Proportionality and signs for exceptional vectors

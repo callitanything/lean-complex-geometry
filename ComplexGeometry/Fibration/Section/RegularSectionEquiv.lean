@@ -2,7 +2,8 @@ module
 
 public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
 public import ComplexGeometry.Sheaf.Period.Rational.RationalSectionModule
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelEvaluation
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelEvaluation
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
 
 /-!
 # The vector space of sections over regular values

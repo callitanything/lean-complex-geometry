@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.FiberCover.FiberComponent
+import ComplexGeometry.Fibration.FiberCover.FiberComponent
 public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Fibration.FiberCover.FiberRoot
+import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
 
 /-!
 # Canonical roots on an actual regular fiber in a tube

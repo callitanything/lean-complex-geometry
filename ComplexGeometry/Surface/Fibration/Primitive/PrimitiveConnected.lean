@@ -1,6 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveIntersections
+import ComplexGeometry.Divisor.Arc.ArcOrderMap
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+import ComplexGeometry.Surface.Divisor.Connected.WeightedConnectedness
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Component.ComponentDivisibility
 
 /-!
 # Numerical connectedness after division by the common multiplicity

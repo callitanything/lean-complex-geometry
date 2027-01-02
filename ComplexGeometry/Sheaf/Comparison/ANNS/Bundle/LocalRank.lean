@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Columns
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
+import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
 
 /-!
 # Local freeness after changing rings

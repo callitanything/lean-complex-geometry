@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Derived.Presentation.FirstPresentation
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstSyzygy
 
 /-!
 # Comparison from a short exact sequence to an injective resolution

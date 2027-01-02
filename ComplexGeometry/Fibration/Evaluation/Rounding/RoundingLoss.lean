@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDivisor
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # The effective divisor lost by taking integral parts

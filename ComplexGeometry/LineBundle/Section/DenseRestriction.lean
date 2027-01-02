@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Section.Restriction
 public import ComplexGeometry.Manifold.Function.Basic
 import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Injectivity of restriction to a dense open

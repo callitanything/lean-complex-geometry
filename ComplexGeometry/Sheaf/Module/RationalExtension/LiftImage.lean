@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.LiftClosed
+import ComplexGeometry.Sheaf.Module.RationalExtension.LiftClosed
 public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Arrows
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
 
 /-!
 # The lifted pair maps to the prescribed holomorphic class

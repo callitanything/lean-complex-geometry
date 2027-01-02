@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Sheaf.LocallyFree
+public import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+import ComplexGeometry.LineBundle.Section.Operations
+import ComplexGeometry.LineBundle.Sheaf.LocallyFree
 
 /-!
 # The trivial line and the unit of the category of modules

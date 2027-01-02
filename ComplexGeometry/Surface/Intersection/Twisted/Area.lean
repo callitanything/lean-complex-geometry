@@ -1,10 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Twisted.TangentCore
-public import ComplexGeometry.Surface.Intersection.Twisted.Cutoff
 public import ComplexGeometry.LineBundle.Morphism.Basic
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVectorChange
+import ComplexGeometry.Algebra.AlternatingForm.SurfaceVectorChange
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
 
 /-!
 # The determinant pairing for complementary tangent fields

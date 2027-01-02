@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Curve.Normalization.Basic
-public import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
-public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedLift
-public import ComplexGeometry.Curve.Removable.RemovableCurveMap
+import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
+import ComplexGeometry.Manifold.PuncturedSpace.PuncturedLift
+import ComplexGeometry.Curve.Removable.RemovableCurveMap
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Topology.Map.Finite.FiniteFiberLimit
 
 /-!
 # The lifting property of the normalization of a curve

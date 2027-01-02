@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberQuotientImage
-public import ComplexGeometry.Sheaf.DirectImage.Projection.FirstImageInjection
+import ComplexGeometry.Sheaf.DirectImage.Projection.FirstImageInjection
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
+import ComplexGeometry.Sheaf.Stalk.StalkExact
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
 
 /-!
 # The first direct image of the ideal of a complete fiber

@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericPowerImage
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericPowerImage
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
+import ComplexGeometry.Fibration.Evaluation.Ratio.RatioSupport
 
 /-!
 # Support over a specified exceptional set

@@ -1,6 +1,7 @@
 module
 public import ComplexGeometry.Curve.Sphere.Branched.DihedralMap
 public import TauCeti.Analysis.Complex.RiemannSurface.Degree
+public import ComplexGeometry.Curve.Sphere.Basic
 
 /-! # Finiteness of the dihedral sphere map -/
 

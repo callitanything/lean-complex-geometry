@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Rank.FiberRankLower
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstRank
-public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Sheaf.Fiber.Rank.FiberRankLower
+import ComplexGeometry.Fibration.Sphere.Rank.FirstRank
+import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Fibration.Sphere.Rank.FirstLocallyFree
 
 /-!
 # A smooth fiber gives a lower bound on the rank over the whole sphere

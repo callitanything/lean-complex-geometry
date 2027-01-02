@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.IntegralFrame.Basic
-public import ComplexGeometry.Sheaf.Period.Gluing.IntegralProductValue
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralProductValue
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!
 # Completing a primitive class on a neighborhood

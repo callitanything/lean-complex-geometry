@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Decomposition
 public import ANNS.ChapterIII.SmoothL2Definite
 public import ANNS.ChapterIII.FormalEnergy

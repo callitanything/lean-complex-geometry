@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Group.Powers
+public import ComplexGeometry.Surface.Inoue.Group.IntegralMatrixPower
+public import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # The matrix data of the covers given by powers of the expanding generator

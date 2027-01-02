@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralFiberEquiv
-public import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveIntegralSection
-public import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
+import ComplexGeometry.Sheaf.Period.Integral.IntegralFiberEquiv
+import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveIntegralSection
+import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!
 # A single fiber of rank two suffices to divide an integral section

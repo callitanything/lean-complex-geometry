@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Normal.NormalCoefficients
+import ComplexGeometry.Analysis.Gluing.Arc.AnalyticArc
+import ComplexGeometry.Analysis.Gluing.Arc.ConvergentArc
 
 /-!
 # Convergent coordinate arcs along the affine chart

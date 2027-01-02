@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicRestriction
+import ComplexGeometry.Sheaf.Function.HolomorphicRestriction
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
 
 /-!
 # Locally extendible functions on a compact connected hypersurface

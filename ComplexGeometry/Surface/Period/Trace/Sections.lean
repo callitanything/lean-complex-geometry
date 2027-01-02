@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.Commutator
+import ComplexGeometry.Surface.Period.Trace.Commutator
 public import TauCeti.Algebra.Module.LinearMap.Index
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Section
+public import ComplexGeometry.Surface.Period.Trace.Product
 
 /-!
 # Writing the trace operator on a trivial line bundle

@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Dolbeault.Bundle
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.BundleFunction
+import ComplexGeometry.Sheaf.Comparison.ANNS.Form.BundleFunction
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle
 
 /-!
 # Bundle-valued Dolbeault classes and sheaf cohomology

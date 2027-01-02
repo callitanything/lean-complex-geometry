@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalCover
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TrivialTriple
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TrivialExtension
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CompositeDegree
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TrivialTriple
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TrivialExtension
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.CompositeDegree
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # A cohomological obstruction on a cover of bounded degree

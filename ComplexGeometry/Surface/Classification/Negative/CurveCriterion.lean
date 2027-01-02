@@ -1,10 +1,21 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Negative.GeneratorAlternative
-public import ComplexGeometry.Surface.Intersection.Curvature.Periods
-public import ComplexGeometry.Surface.Classification.Canonical.Growth
-public import ComplexGeometry.Surface.MinimalModel.NefCriterion
-public import ComplexGeometry.Surface.ProjectivePlane.RuledOrPlane
+import ComplexGeometry.Surface.Intersection.Curvature.Periods
+import ComplexGeometry.Surface.MinimalModel.NefCriterion
+import ComplexGeometry.Surface.ProjectivePlane.RuledOrPlane
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.Period.Trace.Periods
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The curve criterion for the canonical line and the ruled or plane alternative

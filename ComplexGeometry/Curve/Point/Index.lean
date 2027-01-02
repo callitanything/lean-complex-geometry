@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Euler.Index01
-public import ComplexGeometry.Curve.Point.Sequence
-public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
-public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.Curve.Point.Sequence
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Curve.Point.Section
+public import ComplexGeometry.LineBundle.Cohomology.Basic
 
 /-!
 # Change of the two-term index under a point twist

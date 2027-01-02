@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstQuotient
 public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeValue
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
 
 /-!
 # Local representatives in the module resolution

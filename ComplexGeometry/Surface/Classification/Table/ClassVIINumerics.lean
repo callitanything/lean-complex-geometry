@@ -1,11 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Basic
-public import ComplexGeometry.Surface.Period.Trace.Periods
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
-public import ComplexGeometry.Sheaf.Duality.Dimensions
-public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
-public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Surface.Period.Trace.Periods
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Sheaf.Duality.Dimensions
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineCohomology
 
 /-! # Cohomological numbers of class VII surfaces -/
 

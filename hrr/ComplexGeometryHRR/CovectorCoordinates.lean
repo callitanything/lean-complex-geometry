@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.DisplayCovector
 public import ComplexGeometryHRR.ExteriorColumns
+public import ComplexGeometry.Analysis.Dolbeault.ExteriorComparison
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
+public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlong
+import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
 
 /-!
 # An equality in the first derived image holds on every map into a smaller tube

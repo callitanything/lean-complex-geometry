@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.PairedTransform
 public import ComplexGeometry.LineBundle.Tensor.Map
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A generating pair of multipliers after an equal twist

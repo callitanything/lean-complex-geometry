@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.RootCriterion
-public import ComplexGeometry.Curve.Divisor.DivisorClass
+import ComplexGeometry.Curve.Divisor.Section.RootCriterion
+public import ComplexGeometry.Curve.Divisor.DivisorLine
+public import ComplexGeometry.Curve.Divisor.ZeroDivisor
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Curve.Divisor.DivisorClass
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
 
 /-!
 # A section cutting out one reduced point on a smooth curve

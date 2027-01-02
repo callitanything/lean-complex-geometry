@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Evaluation.CochainNaturality
+import ComplexGeometry.Topology.Cohomology.Evaluation.CochainNaturality
 public import ComplexGeometry.Topology.Homology.DegreeOne.FirstCohomology
+public import ANNS.ChapterI.UCTNatural
+public import ComplexGeometry.Topology.Cohomology.Evaluation.CochainEvaluation
 
 /-!
 # Degree-one characters for the quotient of singular cocycles

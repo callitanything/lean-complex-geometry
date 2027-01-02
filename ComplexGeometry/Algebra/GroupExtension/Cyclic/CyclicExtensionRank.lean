@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.LevelCharacters
-public import ComplexGeometry.Algebra.GroupExtension.Central.ClassTwoCharacters
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicRank
+import ComplexGeometry.Algebra.Affine.UpperHalfPlane.LevelCharacters
+import ComplexGeometry.Algebra.GroupExtension.Central.ClassTwoCharacters
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicRank
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
+public import Mathlib.LinearAlgebra.Dimension.Basic
+public import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # The first rank of finite-index subgroups in a cyclic extension

@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Cover.RootBetti
-public import ComplexGeometry.Surface.Ruled.DoubleCover
+import ComplexGeometry.Surface.Cover.RootBetti
+import ComplexGeometry.Surface.Ruled.DoubleCover
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Root.RootCover
 
 /-!
 # Rulings on the minimal models of connected double root covers

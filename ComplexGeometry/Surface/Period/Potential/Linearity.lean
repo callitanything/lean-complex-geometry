@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.Splitting
+public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Real linearity of the defect

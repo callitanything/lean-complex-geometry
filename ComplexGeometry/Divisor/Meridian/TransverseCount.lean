@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 public import ComplexGeometry.Surface.Intersection.Cycle.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Intersection.Local.IsolatedLength
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import ComplexGeometry.Surface.Intersection.Local.TransverseLength
 
 /-!
 # Counting transverse intersections and detecting tangency

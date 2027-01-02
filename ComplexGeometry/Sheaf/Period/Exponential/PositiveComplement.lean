@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
-public import ComplexGeometry.Analysis.HalfPlane.ComplementaryPeriod
+import ComplexGeometry.Analysis.HalfPlane.ComplementaryPeriod
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
 
 /-!
 # The exponential period as a function on the base

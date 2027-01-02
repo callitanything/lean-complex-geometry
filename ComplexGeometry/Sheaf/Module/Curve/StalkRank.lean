@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.GermRelations
-public import ComplexGeometry.Curve.Germ.MatrixRank
+import ComplexGeometry.Sheaf.Module.Coordinates.GermRelations
+import ComplexGeometry.Curve.Germ.MatrixRank
 public import Mathlib.LinearAlgebra.Dimension.Localization
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
+public import Mathlib.LinearAlgebra.Matrix.Rank
+import ComplexGeometry.Curve.Germ.Principal
+import ComplexGeometry.Manifold.Germ.GermCoordinates
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleStalkBasis
 
 /-!
 # The rank over each local ring of a coherent module on a complex curve

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
 public import ANNS.ChapterII.CechBaseSingular
 public import ANNS.ChapterII.CechBaseFunctor
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductDeformation
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.NormalizedProduct
 
 /-!
 # Constant sheaf cohomology on a contractible product chart

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
-public import ComplexGeometry.Surface.Intersection.MemberEstimate
-public import ComplexGeometry.Divisor.Multiplicity.UniformDivision
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.Divisor.Multiplicity.UniformDivision
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # A cohomological test for a nonempty effective divisor of square zero

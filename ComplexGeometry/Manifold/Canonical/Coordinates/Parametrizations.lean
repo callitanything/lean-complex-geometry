@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Coordinates.OpenPower
+import ComplexGeometry.Manifold.Canonical.Coordinates.OpenPower
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
 
 /-!
 # Comparing scalar pluricanonical coefficients for two parametrizations

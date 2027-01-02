@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Group.Powers
-public import ComplexGeometry.Analysis.PlaneCurve.VerticalSlope
-public import ComplexGeometry.Analysis.Lattice.Affine.AffineIncrements
+import ComplexGeometry.Analysis.PlaneCurve.VerticalSlope
+import ComplexGeometry.Analysis.Lattice.Affine.AffineIncrements
 
 /-!
 # The base coordinate of a holomorphic lift from a primary Kodaira surface

@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 
 /-!
 # Equal component multiplicities from one regular fiber of genus one

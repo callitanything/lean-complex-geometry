@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Coordinate.RegularZeroSet
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
 /-!
 # Straightening a scalar analytic submersion near a point

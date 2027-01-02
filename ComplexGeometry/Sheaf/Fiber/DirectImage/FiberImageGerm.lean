@@ -2,8 +2,10 @@ module
 
 public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageSupport
 public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstEdge
-public import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
-public import ComplexGeometry.Sheaf.DirectImage.PushforwardSections
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import ComplexGeometry.Sheaf.DirectImage.PushforwardSections
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # The first direct image stalk of a module on a single fiber

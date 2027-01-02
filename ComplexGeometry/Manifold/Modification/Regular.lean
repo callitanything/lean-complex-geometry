@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Regular singleton fibers of a modification with finite center

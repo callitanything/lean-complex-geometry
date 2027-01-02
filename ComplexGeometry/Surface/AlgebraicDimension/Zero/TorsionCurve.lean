@@ -1,13 +1,23 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
-public import ComplexGeometry.Surface.Adjunction.DivisorClassEuler
-public import ComplexGeometry.Divisor.Structure.RestrictionBound
-public import ComplexGeometry.LineBundle.Cohomology.ChernEuler
-public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
-public import ComplexGeometry.LineBundle.Cohomology.SerreDuality
-public import ComplexGeometry.LineBundle.Meromorphic.TorsionDifference
+import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Adjunction.DivisorClassEuler
+import ComplexGeometry.Divisor.Structure.RestrictionBound
+import ComplexGeometry.LineBundle.Cohomology.ChernEuler
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.LineBundle.Cohomology.SerreDuality
+import ComplexGeometry.LineBundle.Meromorphic.TorsionDifference
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Torsion restrictions and effective divisors on a surface

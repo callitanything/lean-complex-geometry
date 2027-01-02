@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Triviality on a single regular fiber

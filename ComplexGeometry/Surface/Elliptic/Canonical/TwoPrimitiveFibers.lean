@@ -1,8 +1,11 @@
 module
-public import ComplexGeometry.Divisor.Weight.WeightedPicard
-public import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
-public import ComplexGeometry.Curve.RiemannRoch.SectionBounds
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Divisor.Weight.WeightedPicard
+import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
+import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberValues
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-! # Two primitive fibers in the canonical bundle formula -/
 

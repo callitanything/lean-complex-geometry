@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormHarmonic
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.SheafIso
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormDolbeault
 
 /-!
 # Dolbeault cohomology and holomorphic forms

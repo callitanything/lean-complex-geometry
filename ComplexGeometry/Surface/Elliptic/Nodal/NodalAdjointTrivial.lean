@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Nodal.NodalAdjointCohomology
-public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberOrder
+import ComplexGeometry.Surface.Elliptic.Nodal.NodalAdjointCohomology
+public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Surface.Divisor.Connected.NontrivialDivisorLine
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
 
 /-!
 # Triviality of the adjoint restriction on a compact curve of arithmetic genus one

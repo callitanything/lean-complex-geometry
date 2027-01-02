@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.HodgeIndex.Pointwise
-public import ComplexGeometry.Surface.Orientation.ProductPeriod
+import ComplexGeometry.Surface.Intersection.HodgeIndex.Pointwise
+import ComplexGeometry.Surface.Orientation.ProductPeriod
 public import ComplexGeometry.Manifold.Hermitian.RealHodge
 public import ComplexGeometry.Manifold.Hermitian.HardLefschetz
+public import ComplexGeometry.Surface.Intersection.Pairing.DeRham
+import ComplexGeometry.Manifold.OneForm.Cohomology.TopIntegral
+import ComplexGeometry.Surface.Period.Pointwise.Orientation
+import ComplexGeometry.Surface.Period.Pointwise.Vanishing
 
 /-!
 # The intersection form on real classes of type `(1, 1)`

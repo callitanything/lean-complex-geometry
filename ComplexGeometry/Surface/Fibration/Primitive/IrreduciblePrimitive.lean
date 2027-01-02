@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
-public import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
-public import ComplexGeometry.AnalyticSet.Regular.RegularCriterion
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Divisor.Weight.WeightedPower
 
 /-!
 # The primitive weight and differential on an irreducible support

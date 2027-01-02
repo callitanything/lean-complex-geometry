@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.EvaluationScalar
-public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedScalar
+import ComplexGeometry.Sheaf.Fiber.Evaluation.EvaluationScalar
+import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedScalar
+public import ComplexGeometry.Sheaf.Fiber.Reduced.LocalReducedValue
 
 /-!
 # Evaluation at a reduced fiber kills the maximal ideal

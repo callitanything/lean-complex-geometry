@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.MeanValue.MeanObstruction
+import ComplexGeometry.Analysis.MeanValue.DiscDerivative
+import ComplexGeometry.Analysis.MeanValue.DiscMaximum
 
 /-!
 # Local solutions of the Cauchy-Riemann equation modulo a single real-linear term

@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.GlobalFirst
 public import ComplexGeometryHRR.CocycleTwistCharacter
 public import ComplexGeometryHRR.DualLowChern
+public import ANNS.ChapterIII.DualBundle
 
 @[expose] public section
 

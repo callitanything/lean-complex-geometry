@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Topology.Winding.DiscWinding
 public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
 
 /-!
 # Homology classes of meridians

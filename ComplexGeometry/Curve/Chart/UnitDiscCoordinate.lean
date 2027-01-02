@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Chart.CurveParameterChart
-public import ComplexGeometry.Fibration.Curve.OpenCurveParameter
+import ComplexGeometry.Curve.Chart.CurveParameterChart
+import ComplexGeometry.Fibration.Curve.OpenCurveParameter
 public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Centered holomorphic coordinates onto the unit disc

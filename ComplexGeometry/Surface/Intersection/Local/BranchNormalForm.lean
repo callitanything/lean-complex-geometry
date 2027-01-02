@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.SliceExpansion
-public import ComplexGeometry.Manifold.Product.ProductDifferential
-public import ComplexGeometry.Manifold.Product.SumDifferential
+import ComplexGeometry.Surface.Intersection.Local.SliceExpansion
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Product.SumDifferential
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
 
 /-!
 # Coordinates for two or three local branches

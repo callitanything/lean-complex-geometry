@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.GermProducts
-public import ComplexGeometry.Divisor.Jet.QuotientValue
+import ComplexGeometry.LineBundle.Meromorphic.GermProducts
+import ComplexGeometry.Divisor.Jet.QuotientValue
 public import ComplexGeometry.Divisor.Equation.LocalPresentation
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
 
 /-!
 # Clearing the denominators of a finite family of meromorphic functions

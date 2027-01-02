@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafLift
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafLift
+public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafPeriods
 
 /-!
 # Recovering an integral pullback after clearing denominators

@@ -1,7 +1,12 @@
 module
-public import ComplexGeometry.Curve.Residue.TwoPointResidues
-public import ComplexGeometry.Curve.LinearSeries.PencilIsomorphism
-public import ComplexGeometry.Manifold.Derivative.BijectiveLocal
+import ComplexGeometry.Curve.Residue.TwoPointResidues
+import ComplexGeometry.Curve.LinearSeries.PencilIsomorphism
+import ComplexGeometry.Manifold.Derivative.BijectiveLocal
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! # Normalizing three points on a genus-zero curve -/
 

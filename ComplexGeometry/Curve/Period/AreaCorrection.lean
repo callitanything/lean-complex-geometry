@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Period.CorrectedSquare
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodDifference
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodDifference
+public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
 
 /-!
 # A primitive of the oriented areas corrects the squared norms

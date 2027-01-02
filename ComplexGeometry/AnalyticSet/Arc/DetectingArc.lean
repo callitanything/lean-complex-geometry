@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
 import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Detecting holomorphic germs on a single arc

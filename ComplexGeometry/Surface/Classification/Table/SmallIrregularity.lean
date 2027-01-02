@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.GeneralTypeBetti
+import ComplexGeometry.Surface.Classification.Table.GeneralTypeBetti
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Topology.Betti.BettiDuality
 
 /-!
 # Consequences of nonpositive topological Euler number in small irregularity

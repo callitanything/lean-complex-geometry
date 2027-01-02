@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
-public import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.GlobalCoordinates
+import ComplexGeometry.Topology.FiberBundle.Transport.ProductTransport
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.GlobalCoordinates
 public import Mathlib.Analysis.Complex.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
 
 /-!
 # Global fiber coordinates along a plane map

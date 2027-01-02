@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Residue.ScalarForm
-public import ComplexGeometry.Analysis.Residue.DifferenceResidue
-public import ComplexGeometry.Curve.Trace.RatioForm
+import ComplexGeometry.Analysis.Residue.DifferenceResidue
+public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Basic
 
 /-!
 # The residue of the difference in a curve chart

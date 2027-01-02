@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Hypersurface.Sequence
-public import ComplexGeometry.Fibration.DirectImage.TrivialPullbackUnit
+import ComplexGeometry.Divisor.Hypersurface.Sequence
+import ComplexGeometry.Fibration.DirectImage.TrivialPullbackUnit
 public import ComplexGeometry.Divisor.Restriction.DivisorQuotientMap
+public import ComplexGeometry.Divisor.DefiningSection.Basic
 
 /-!
 # The quotient by a defining section and the direct image of functions

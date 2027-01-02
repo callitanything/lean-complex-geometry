@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Analysis.Dolbeault.SectionOperator
 public import ComplexGeometry.Analysis.Dolbeault.FirstOrderBridge
+import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
 
 /-!
 # First-jet vanishing for the actual smooth-section operator

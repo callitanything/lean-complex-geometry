@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.PeriodHomothety
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothPrimitiveFromPeriods
-public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.LocalProduct.PeriodHomothety
+import ComplexGeometry.Surface.Elliptic.Equality.SmoothPrimitiveFromPeriods
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
 
 /-!
 # Transversality of the primitive fiber in the equality case

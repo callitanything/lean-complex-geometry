@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Product.OpenProjection
-public import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
+import ComplexGeometry.Manifold.Product.OpenProjection
+import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
 
 /-!
 # Coefficients of integer powers on open domains

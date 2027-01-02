@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.LocallyConstant
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.LatticePrimitive
+import ComplexGeometry.Manifold.OneForm.Holomorphic.LocallyConstant
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Differentiating finite linear combinations of local period coordinates

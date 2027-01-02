@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Betti
-public import ComplexGeometry.Surface.Kodaira.Group.Periods
-public import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCriterion
-public import ComplexGeometry.Surface.Kodaira.Shear.ShearedBundle
+import ComplexGeometry.Surface.Kodaira.Betti
+import ComplexGeometry.Surface.Kodaira.Group.Periods
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCriterion
+import ComplexGeometry.Surface.Kodaira.Shear.ShearedBundle
+public import ComplexGeometry.Surface.Kodaira.Group.Character
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Descent through an unramified primary Kodaira cover

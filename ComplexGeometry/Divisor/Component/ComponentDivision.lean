@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.SmoothSupportCurve
-public import ComplexGeometry.Divisor.Multiplicity.DecreasingDivision
-public import ComplexGeometry.Divisor.Equation.DivisorClosure
+import ComplexGeometry.Divisor.Reduced.SmoothSupportCurve
+import ComplexGeometry.Divisor.Multiplicity.DecreasingDivision
+import ComplexGeometry.Divisor.Equation.DivisorClosure
+public import ComplexGeometry.Divisor.Hypersurface.Cartier
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
 
 /-!
 # Removing one smooth component with all its multiplicity

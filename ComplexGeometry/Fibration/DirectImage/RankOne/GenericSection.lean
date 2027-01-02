@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
-public import ComplexGeometry.Fibration.DirectImage.RankOne.RankOneExtension
+import ComplexGeometry.Fibration.DirectImage.RankOne.RankOneExtension
 import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Local sections near an exceptional value

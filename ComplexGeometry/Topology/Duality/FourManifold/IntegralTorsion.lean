@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Integral.IntegralCohomology
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 
 /-!

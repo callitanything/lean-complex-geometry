@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Automorphism.Scale
+import ComplexGeometry.Curve.Sphere.Automorphism.Scale
+public import ComplexGeometry.Curve.Sphere.Automorphism.FractionalLinear
 
 /-!
 # A holomorphic scalar comparing two representatives

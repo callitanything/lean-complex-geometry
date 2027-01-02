@@ -1,11 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
-public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
-public import ComplexGeometry.Surface.Intersection.Local.TransverseLength
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.Intersection.Local.TransverseLength
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Transverse intersections of two independent sections of degree one

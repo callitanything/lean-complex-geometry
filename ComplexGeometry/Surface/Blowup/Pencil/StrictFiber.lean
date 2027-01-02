@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.Members
+import ComplexGeometry.Surface.Blowup.Pencil.Members
 public import ComplexGeometry.Surface.Blowup.Transform.StrictTransformSupport
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+import ComplexGeometry.Divisor.Equation.DivisorClosure
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Every fiber is the strict transform of a member

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
-public import ComplexGeometry.Manifold.Covering.Basic
+import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
+import ComplexGeometry.Manifold.Covering.Basic
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ClosedOneForm
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPeriod
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
 
 /-!
 # Every real character is a period

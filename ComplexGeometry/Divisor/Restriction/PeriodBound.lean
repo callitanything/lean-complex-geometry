@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Divisor.Restriction.CoefficientKernel
-public import ComplexGeometry.Sheaf.Constant.Restriction.IntegralVanishing
-public import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
-public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Divisor.Restriction.CoefficientKernel
+import ComplexGeometry.Sheaf.Constant.Restriction.IntegralVanishing
+import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Finding an integral period near the support of a divisor

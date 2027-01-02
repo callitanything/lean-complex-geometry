@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.SymmetricGerms
+import ComplexGeometry.Manifold.Meromorphic.SymmetricGerms
 public import ComplexGeometry.Manifold.Meromorphic.Pullback
+public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+public import ComplexGeometry.Manifold.Meromorphic.SheetGerm
+import ComplexGeometry.Manifold.Meromorphic.Field
 
 /-!
 # A monic polynomial for the germs above a finite cover

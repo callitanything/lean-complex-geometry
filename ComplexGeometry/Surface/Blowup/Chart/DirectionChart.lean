@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Chart.AdaptedBlowup
+import ComplexGeometry.Surface.Blowup.Chart.AdaptedBlowup
+public import ComplexGeometry.Surface.Blowup.PointBlowupCharts
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Surface.Resolution.Equation.PlaneInverse
 
 /-!
 # Surface coordinates with prescribed vertical direction

@@ -1,5 +1,27 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveRestriction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveRestriction
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Cohomology.SerreDuality
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Adjunction.DivisorClassEuler
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.DivisorVanishing
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Surface.Divisor.Component.IrreducibleDegreeOne
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedReducedDivisor
+import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
 
 /-!
 # The adjoint of two disjoint curves on a class VII surface

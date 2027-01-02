@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.SphereBundle
-public import ComplexGeometry.Surface.ProjectivePlane.CanonicalVanishing
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.Negative
-public import ComplexGeometry.Surface.MinimalModel.Meromorphic
+import ComplexGeometry.Surface.AlgebraicDimension.Two.SphereBundle
+import ComplexGeometry.Surface.ProjectivePlane.CanonicalVanishing
+import ComplexGeometry.Surface.AlgebraicDimension.Two.Negative
+import ComplexGeometry.Surface.MinimalModel.Meromorphic
 public import ComplexGeometry.Surface.MinimalModel.Invariants
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
 
 /-!
 # Recognizing the negative row of the classification

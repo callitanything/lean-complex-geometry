@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault
 public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ANNS.ChapterIII.DolbeaultCohomology
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 
 /-!
 # Euler characteristic through Dolbeault cohomology

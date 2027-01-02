@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Nodal.NodalAdjunction
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
+import ComplexGeometry.Surface.Normalization.Euler
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Cancellation across the two branches over each node

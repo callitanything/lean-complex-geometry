@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.DoubleObstruction
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerZero
+import ComplexGeometry.Surface.Intersection.RankOne.DoubleObstruction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerZero
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Cover.RootBetti
+import ComplexGeometry.Surface.Intersection.RankOne.Homology
+import ComplexGeometry.Surface.Intersection.RankOne.Structure
 
 /-!
 # The numerical invariants in the negative rank one case

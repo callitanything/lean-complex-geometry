@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.EvaluationRemainder
-import ComplexGeometry.LineBundle.Presentation
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
+import ComplexGeometry.Curve.Divisor.DivisorClass
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
 
 /-!
 # Identifying the remaining line with the line of evaluation multipliers

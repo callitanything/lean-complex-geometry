@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Sections
+public import ComplexGeometry.Sheaf.Canonical.PowerModule
+import ComplexGeometry.Manifold.Germ.ScalarGerm
 
 /-!
 # The sheaf of holomorphic one-forms as a module over holomorphic functions

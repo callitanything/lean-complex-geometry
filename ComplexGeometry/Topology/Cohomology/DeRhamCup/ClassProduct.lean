@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.Topology.Cohomology.DeRhamCup.Complex
 public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPullback
 public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv
+public import TauCeti.Geometry.Manifold.DeRham.Wedge
+import ComplexGeometry.Topology.Cohomology.DeRhamCup.Comparison
 
 /-!
 # Products of de Rham classes

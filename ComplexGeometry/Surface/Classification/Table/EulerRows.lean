@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.Euler
-public import ComplexGeometry.Surface.TorusCover.Euler
-public import ComplexGeometry.Surface.Classification.Table.EulerBetti
+import ComplexGeometry.Surface.EllipticBundle.Euler
+import ComplexGeometry.Surface.TorusCover.Euler
 public import ComplexGeometry.Surface.Classification.Table.Membership
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
+import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # Euler numbers in the torus, bi-elliptic and Kodaira rows

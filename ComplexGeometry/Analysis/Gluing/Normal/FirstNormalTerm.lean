@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Normal.NormalSplitting
+public import ComplexGeometry.Analysis.Gluing.Charts.LinearDifferences
+import ComplexGeometry.Analysis.Gluing.Normal.TangentSplitting
 
 /-!
 # A holomorphic first normal term with prescribed quotient

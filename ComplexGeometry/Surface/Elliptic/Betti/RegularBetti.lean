@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Basic
-public import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Curve.Topology.CurveBetti
 
 /-!
 # First Betti number of a regular elliptic fiber

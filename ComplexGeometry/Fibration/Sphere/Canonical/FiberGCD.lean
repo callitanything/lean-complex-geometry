@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Curve.Sphere.LineBundle.Point
-public import ComplexGeometry.Divisor.Factorization.ComponentGCD
+import ComplexGeometry.Divisor.Factorization.ComponentGCD
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # Coprime multiplicities of two distinct fibers over the projective line

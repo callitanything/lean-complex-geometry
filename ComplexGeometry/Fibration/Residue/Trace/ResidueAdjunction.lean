@@ -2,7 +2,6 @@ module
 
 public import ComplexGeometry.Fibration.Adjunction.FiberAdjunction
 public import ComplexGeometry.LineBundle.Section.Differential.Normal
-public import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
 
 /-!
 # Adjunction for the fiber and the horizontal divisor

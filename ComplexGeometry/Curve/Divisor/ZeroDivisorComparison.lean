@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.LocalDivisibility
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
-public import ComplexGeometry.Curve.Germ.CurveFactor
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
+import ComplexGeometry.Curve.Germ.CurveFactor
 import ComplexGeometry.LineBundle.Section.AssociatedIso
+public import ComplexGeometry.Curve.Divisor.ZeroDivisor
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Curve.Germ.VanishingOrderMap
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Divisor comparisons on curves and maps of lines

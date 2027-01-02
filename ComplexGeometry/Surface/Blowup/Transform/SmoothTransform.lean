@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Lift.LiftImmersion
-public import ComplexGeometry.Surface.Blowup.Numerical.LiftDegrees
+import ComplexGeometry.Surface.Blowup.Lift.LiftImmersion
+import ComplexGeometry.Surface.Blowup.Numerical.LiftDegrees
+public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
 
 /-!
 # The strict transform of an embedded compact curve and its square

@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.PartialFiberConstants
+import ComplexGeometry.Surface.Fibration.Divisor.PartialFiberConstants
+public import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.Structure.ThickeningConstants
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # Global functions on a possibly nonreduced fiber of a surface

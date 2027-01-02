@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Manifold.Open.OpenRestriction
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Holomorphic maps over an open subset of the base

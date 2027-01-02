@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Regular.RegularAlternative
-public import ComplexGeometry.AnalyticSet.Component.RegularComponentCover
+import ComplexGeometry.AnalyticSet.Regular.RegularAlternative
+import ComplexGeometry.AnalyticSet.Component.RegularComponentCover
 public import ComplexGeometry.AnalyticSet.AnalyticComponents
-public import ComplexGeometry.Topology.Connectedness.LocalAlternative
+import ComplexGeometry.Topology.Connectedness.LocalAlternative
+public import ComplexGeometry.AnalyticSet.Component.RegularComponents
+import ComplexGeometry.AnalyticSet.Component.RegularComponent
+import ComplexGeometry.AnalyticSet.Equation.ReducedSimpleEquation
 
 /-!
 # Analytic irreducibility of the closure of a regular component

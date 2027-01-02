@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Section.Chart.FiberReading
-public import ComplexGeometry.LineBundle.Frame.GlueCoefficients
+import ComplexGeometry.Fibration.Section.Chart.FiberReading
+import ComplexGeometry.LineBundle.Frame.GlueCoefficients
+public import ComplexGeometry.Fibration.Section.Chart.FiberTransitions
+public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!
 # From solutions of the chart equations to a section

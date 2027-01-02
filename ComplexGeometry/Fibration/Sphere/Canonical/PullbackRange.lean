@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
 public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Curve.Sphere.Charts
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Counting the classes pulled back from the Riemann sphere

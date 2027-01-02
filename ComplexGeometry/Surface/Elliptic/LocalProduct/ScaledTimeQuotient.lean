@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Period.ScaledTimeChart
+import ComplexGeometry.Manifold.Flow.Period.ScaledTimeChart
 public import ComplexGeometry.Torus.TranslationProjection
+import ComplexGeometry.Manifold.Product.ProductCharts
 
 /-!
 # The scaled projection to a fixed translation quotient

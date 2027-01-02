@@ -2,13 +2,17 @@ module
 
 public import ComplexGeometry.Curve.Orientation.LogDifferential
 public import ComplexGeometry.Curve.Orientation.RealOrientation
-public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamConnecting
+import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamConnecting
 public import TauCeti.Geometry.Manifold.Complex.Integration
 public import TauCeti.Geometry.Manifold.ContMDiff.ChartCutoff
 public import TauCeti.Topology.OpenPartialHomeomorph.Support
 -- The contribution of one singularity to the residue theorem is not exported, so the proof
 -- reads the vendored module.
 import all TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Theorem
+public import ComplexGeometry.Curve.Residue.Trace.Disc
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Topology.Sheaves.Presheaf
+public import TauCeti.Geometry.Manifold.DeRham.Basic
 
 /-!
 # A form concentrated near a point

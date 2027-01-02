@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.ScalarCancellation
+import ComplexGeometry.LineBundle.Section.ScalarCancellation
 public import ComplexGeometry.Divisor.Residual.ResidualSection
 public import ComplexGeometry.Curve.Chart.SingleParameter
+import ComplexGeometry.Curve.Germ.CurveFactor
 
 /-!
 # A residual section generates after descent

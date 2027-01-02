@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
-public import ComplexGeometry.Sheaf.Coherent.Basic
 
 /-!
 # From a tuple of local generators to a morphism of module sheaves

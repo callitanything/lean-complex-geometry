@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Propagation of single-fiber detection across a dense set

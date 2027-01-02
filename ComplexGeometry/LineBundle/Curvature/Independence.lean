@@ -1,11 +1,20 @@
 module
 
 public import ComplexGeometry.LineBundle.Curvature.Nonvanishing
-public import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
-public import ComplexGeometry.Surface.Blowup.Numerical.LiftDegrees
 public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
-public import ComplexGeometry.LineBundle.Pullback.Basic
 public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.LineBundle.Curvature.Closedness
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.LineBundle.Pullback.Basic
+public import ComplexGeometry.Surface.Blowup.Numerical.LiftDegrees
+public import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
+import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
 # Detecting independent classes by restriction to curves

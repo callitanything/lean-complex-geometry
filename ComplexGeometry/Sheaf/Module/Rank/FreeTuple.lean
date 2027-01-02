@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Local.GeneratorRelations
-public import ComplexGeometry.Sheaf.Module.Rank.LocalUnit
 
 /-!
 # A finite frame described by local generation and absence of relations

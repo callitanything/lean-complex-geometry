@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Frame.TotalSpace
+import ComplexGeometry.Surface.LinePair.Frame.TotalSpace
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.LinePair.Frame.Columns
+import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
 
 /-!
 # A smooth trivialization of the line pair

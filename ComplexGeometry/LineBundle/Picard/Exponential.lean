@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Exponential.Class
 public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Log.LogPullback
 
 /-!
 # Functoriality of the holomorphic exponential

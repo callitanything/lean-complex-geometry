@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.SignedTensor
+import ComplexGeometry.Surface.Blowup.Numerical.SignedTensor
+public import ComplexGeometry.Surface.Blowup.Numerical.SignedTransform
+import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
 
 /-!
 # The second difference of holomorphic Euler characteristics under a blowup

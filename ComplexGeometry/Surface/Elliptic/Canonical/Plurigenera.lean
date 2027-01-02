@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.FiberRatio
-public import ComplexGeometry.Surface.Elliptic.Canonical.Evaluation
+import ComplexGeometry.Surface.Elliptic.Canonical.Evaluation
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberRatio
+import ComplexGeometry.Surface.Elliptic.Canonical.FiberCoefficient
 
 /-!
 # The direct images and plurigenera of a relatively minimal elliptic surface

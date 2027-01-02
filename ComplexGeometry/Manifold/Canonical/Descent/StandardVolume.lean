@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Quotient.DeckDescent
+import ComplexGeometry.Manifold.Quotient.DeckDescent
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Canonical powers on quotients of complex vector spaces

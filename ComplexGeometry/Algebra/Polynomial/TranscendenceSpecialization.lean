@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Polynomial.Transcendence
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-!
 # Specialization at a zero in transcendence degree at most one

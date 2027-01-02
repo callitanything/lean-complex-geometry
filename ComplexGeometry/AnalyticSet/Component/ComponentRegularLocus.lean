@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Component.RegularComponents
+import ComplexGeometry.AnalyticSet.Component.HypersurfacePieces
+import ComplexGeometry.AnalyticSet.Component.RegularComponent
 
 /-!
 # The regular part of each component is connected and dense

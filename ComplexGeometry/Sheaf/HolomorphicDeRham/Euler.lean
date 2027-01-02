@@ -1,14 +1,18 @@
 module
 
 public import ComplexGeometry.Topology.Betti.Euler
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Top
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Constants
-public import ComplexGeometry.Sheaf.Cohomology.Scalar.FourTerms
-public import ComplexGeometry.Sheaf.Cohomology.Scalar.ConstantBetti
+import ComplexGeometry.Sheaf.HolomorphicDeRham.Top
+import ComplexGeometry.Sheaf.HolomorphicDeRham.Constants
+import ComplexGeometry.Sheaf.Cohomology.Scalar.FourTerms
+import ComplexGeometry.Sheaf.Cohomology.Scalar.ConstantBetti
 public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 public import TauCeti.Geometry.Manifold.Complex.Orientation
 public import TauCeti.Geometry.Manifold.Morse.CWModel
+public import ComplexGeometry.Sheaf.Cohomology.Scalar.OfModule
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Cotangent
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Sheaf.HolomorphicDeRham.Middle
 
 /-!
 # The topological Euler characteristic from the holomorphic de Rham sequence

@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
-public import ComplexGeometry.Surface.Fibration.Intersection.ComponentNode
+import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentNode
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # Local configurations of elliptic fibers with two or three components

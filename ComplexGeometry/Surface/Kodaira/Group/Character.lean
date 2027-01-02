@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Group.Fiber
+import ComplexGeometry.Surface.Kodaira.Group.Fiber
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Algebra.Character.CharacterOrder
+import ComplexGeometry.Analysis.Lattice.Affine.PlaneAffine
+import ComplexGeometry.Manifold.Canonical.Descent.CoverVolume
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.Kodaira.Base
+import ComplexGeometry.Surface.Kodaira.Shear.ShearedDeck
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # The canonical character of a quotient of a primary Kodaira surface

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.DirectImage.Edge.ImageCycleClass
 public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstEdge
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstBoundaryRows
 
 /-!
 # The first edge map on global cycles

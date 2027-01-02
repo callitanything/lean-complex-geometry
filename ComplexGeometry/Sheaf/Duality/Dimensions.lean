@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Duality.Groups.Dimensions
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.LocalRank
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
+import ComplexGeometry.Sheaf.Duality.Groups.Equivalence
+import ComplexGeometry.Sheaf.Duality.Groups.Excess
+import ComplexGeometry.Sheaf.Duality.Groups.Sections
 
 /-!
 # Numerical Serre duality and vanishing above the dimension

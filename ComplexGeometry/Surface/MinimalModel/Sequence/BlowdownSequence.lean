@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
+import ComplexGeometry.Manifold.Modification.Comparison
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A finite sequence of point blow-downs

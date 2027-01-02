@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Rational.PencilFactor
-public import ComplexGeometry.Surface.Intersection.Adjoint.Anticanonical
+import ComplexGeometry.Surface.Fibration.Rational.PencilFactor
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Intersection.Adjoint.CurveAlternative
 
 /-!
 # Rational fibers from the failure of the canonical curve test

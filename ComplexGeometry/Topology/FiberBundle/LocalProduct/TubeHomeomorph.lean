@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Fibers of a product over an open set

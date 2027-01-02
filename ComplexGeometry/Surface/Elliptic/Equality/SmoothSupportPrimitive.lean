@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Equality.PrimitiveRegularSupport
+import ComplexGeometry.Surface.Elliptic.Equality.PrimitiveRegularSupport
 public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.AnalyticSet.Regular.RegularCriterion
 
 /-!
 # A smooth connected support has a simple primitive equation

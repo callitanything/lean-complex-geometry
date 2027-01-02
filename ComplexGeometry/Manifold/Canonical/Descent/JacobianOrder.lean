@@ -1,9 +1,15 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
-public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Analysis.Complex.Liouville
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Quotient.DeckDescent
+public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
 
 /-!
 # Canonical order from unimodular transformations of a vector space

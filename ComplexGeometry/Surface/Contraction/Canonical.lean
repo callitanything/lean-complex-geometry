@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Outside
-public import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
+import ComplexGeometry.Surface.Contraction.Outside
+import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
+public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Contraction.Manifold
+import ComplexGeometry.Surface.Blowup.Canonical.Exceptional
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Contraction and blow-up as modifications with finite center

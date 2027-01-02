@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.RiemannRoch.DivisorIndex
+import ComplexGeometry.Curve.RiemannRoch.DivisorIndex
 import ComplexGeometry.Curve.Divisor.Section.RootCriterion
+public import ComplexGeometry.Curve.Divisor.DivisorClass
+public import ComplexGeometry.Curve.Divisor.DivisorDegree
+public import ComplexGeometry.Curve.Point.Index
 
 /-!
 # Divisor presentations of all holomorphic lines on a compact connected curve

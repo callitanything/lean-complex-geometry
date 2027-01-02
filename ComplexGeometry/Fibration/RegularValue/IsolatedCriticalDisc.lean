@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Plane.PlaneNeighborhood
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Fibration.Plane.PlaneNeighborhood
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Small topological discs containing no further critical values

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFiber.Basic
-public import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Manifold.Topology.CompactHomology
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Finite generation of integral homology of compact regular fibers

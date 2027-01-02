@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.Negative
-public import ComplexGeometry.Manifold.Modification.FiniteCenterHomology
-public import ComplexGeometry.Surface.ProjectivePlane.FirstHomology
+import ComplexGeometry.Manifold.Modification.FiniteCenterHomology
+import ComplexGeometry.Surface.ProjectivePlane.FirstHomology
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Separating the negative rows by their first Betti numbers

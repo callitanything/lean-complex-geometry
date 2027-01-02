@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.PGerm
+import ComplexGeometry.Analysis.Lattice.Weierstrass.PGerm
 public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
+import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
 
 /-!
 # Two inverse power sums determine the full lattice

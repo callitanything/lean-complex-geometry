@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.PullbackQuotient
+import ComplexGeometry.LineBundle.Meromorphic.PullbackQuotient
+public import ComplexGeometry.Manifold.Meromorphic.Pullback
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
 
 /-!
 # Identity and composition for meromorphic pullback

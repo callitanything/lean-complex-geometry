@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Euler.EulerBoundary
+import ComplexGeometry.Sheaf.Cohomology.Euler.EulerBoundary
+public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Euler.Index01
+import Mathlib.LinearAlgebra.Dimension.Localization
 
 /-!
 # The first three cohomology dimensions in a short exact sequence

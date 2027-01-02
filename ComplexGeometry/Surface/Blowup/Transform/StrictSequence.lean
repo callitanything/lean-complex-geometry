@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
-public import ComplexGeometry.Surface.Blowup.Transform.StrictTransformSupport
-public import ComplexGeometry.Surface.Blowup.Transform.StrictGenus
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import ComplexGeometry.Surface.Blowup.Transform.StrictTransformSupport
+import ComplexGeometry.Surface.Blowup.Transform.StrictGenus
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The actual sections and multiplicities in a sequence of point blow-ups

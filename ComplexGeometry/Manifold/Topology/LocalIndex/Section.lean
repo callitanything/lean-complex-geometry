@@ -5,8 +5,8 @@ public import ComplexGeometry.Manifold.Topology.ComplexDuality
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Degree
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-public import ComplexGeometry.Manifold.Topology.LocalIndex.ChartOrientation
-public import ComplexGeometry.Manifold.Topology.LocalIndex.VariableFrame
+import ComplexGeometry.Manifold.Topology.LocalIndex.ChartOrientation
+import ComplexGeometry.Manifold.Topology.LocalIndex.VariableFrame
 
 /-!
 # Local multiplicities of a continuous tangent field

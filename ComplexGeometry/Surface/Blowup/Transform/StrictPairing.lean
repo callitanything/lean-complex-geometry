@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.StrictCycle
+public import ComplexGeometry.Surface.Blowup.Transform.StrictSequence
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Blowup.Numerical.AdjunctionTransform
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The projection formula for the class of a strict transform

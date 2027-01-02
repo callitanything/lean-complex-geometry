@@ -1,11 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.ProjectionRegular
-public import ComplexGeometry.Surface.ProjectivePlane.EmbeddedLines
-public import ComplexGeometry.Surface.Blowup.Pencil.RationalMember
-public import ComplexGeometry.Surface.Blowup.Pencil.OffCenter
-public import ComplexGeometry.Surface.ProjectivePlane.PencilMembership
-public import ComplexGeometry.Surface.Ruled.Bundle
+import ComplexGeometry.Surface.ProjectivePlane.ProjectionRegular
+import ComplexGeometry.Surface.ProjectivePlane.EmbeddedLines
+import ComplexGeometry.Surface.Blowup.Pencil.RationalMember
+import ComplexGeometry.Surface.Blowup.Pencil.OffCenter
+import ComplexGeometry.Surface.ProjectivePlane.PencilMembership
+import ComplexGeometry.Surface.Ruled.Bundle
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.ProjectivePlane.CoordinatePair
 
 /-!
 # The ruling of the blowup of the plane at the coordinate point

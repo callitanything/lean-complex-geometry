@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Real.RealChain
+import ComplexGeometry.Topology.Cohomology.Real.RealChain
 public import ComplexGeometry.Topology.Cohomology.Real.Coefficients
-public import ComplexGeometry.Topology.Cohomology.Real.DivisibleDetection
-public import ComplexGeometry.Topology.Cohomology.CechDeRham.Periods
+import ComplexGeometry.Topology.Cohomology.Real.DivisibleDetection
+public import ComplexGeometry.Topology.Cohomology.Real.IntegralValues
+public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
 
 /-!
 # Restriction of real classes to integral chains

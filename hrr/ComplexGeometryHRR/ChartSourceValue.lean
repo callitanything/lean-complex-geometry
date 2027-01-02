@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometryHRR.SurfaceLocalMaps
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Tactic.Positivity.Finset
+public import AtiyahSinger.Topology.LocalHomologyChart
+public import TauCeti.Topology.OpenPartialHomeomorph.Basic
 
 @[expose] public section
 

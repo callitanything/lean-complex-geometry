@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.RationalRuling
+import ComplexGeometry.Surface.Ruled.Rational.RationalRuling
 public import ComplexGeometry.Surface.Classification.Table.Membership
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.MinimalModels
+import ComplexGeometry.Surface.AlgebraicDimension.Two.MinimalModels
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # Table membership in algebraic dimension two

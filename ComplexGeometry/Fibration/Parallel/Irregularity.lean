@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveBaseEdge
-public import ComplexGeometry.Sheaf.Coefficient.Map.InjectiveCoefficientSections
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveBaseEdge
+import ComplexGeometry.Sheaf.Coefficient.Map.InjectiveCoefficientSections
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # Growth of irregularity from a global section of the first direct image

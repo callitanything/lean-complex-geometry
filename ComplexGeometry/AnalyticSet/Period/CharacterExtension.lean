@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Basic
-public import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.Manifold.Covering.Basic
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+public import ComplexGeometry.AnalyticSet.Basic
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
+public import ComplexGeometry.AnalyticSet.Period.DiscPeriodTest
+import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
 
 /-!
 # A disc test for characters on analytic complements

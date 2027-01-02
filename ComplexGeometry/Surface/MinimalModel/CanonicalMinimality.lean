@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.CanonicalNegative
-public import ComplexGeometry.Surface.Exceptional.ExceptionalDisjoint
-public import ComplexGeometry.Curve.Topology.CurveBetti
-public import ComplexGeometry.Curve.Degree.DegreeReparametrization
+import ComplexGeometry.Surface.MinimalModel.CanonicalNegative
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Curve.Degree.DegreeReparametrization
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Surface.Exceptional.ExceptionalIntersection
+import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Divisor.Component.NegativeRestriction
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # A test for minimality using canonical degree on smooth curves

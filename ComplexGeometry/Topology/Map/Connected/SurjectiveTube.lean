@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # Surjectivity on every fiber from a dense set of fibers

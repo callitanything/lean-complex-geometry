@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
+import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
 public import ComplexGeometry.Manifold.Extension.Hartogs
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Hartogs extension for canonical powers

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Continuous.ContinuousRefinement
+import ComplexGeometry.LineBundle.Continuous.ContinuousRefinement
 public import Mathlib.Topology.Algebra.Group.Units
 public import ANNS.ChapterI.FlatSimplyConnectedGauge
+public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
 
 /-!
 # Flat continuous presentations on simply connected spaces

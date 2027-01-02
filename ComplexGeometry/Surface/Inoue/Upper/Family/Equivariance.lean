@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Action.Diagonal
-public import ComplexGeometry.Surface.Inoue.Upper.Horizontal
-public import ComplexGeometry.Manifold.Translation.TranslationCover
-public import ComplexGeometry.Topology.Covering.Homology.LiftPowers
+import ComplexGeometry.Surface.Inoue.Action.Diagonal
+import ComplexGeometry.Surface.Inoue.Upper.Horizontal
+import ComplexGeometry.Manifold.Translation.TranslationCover
+import ComplexGeometry.Topology.Covering.Homology.LiftPowers
+public import ComplexGeometry.Surface.Inoue.Basic
 
 /-!
 # Holomorphic lifts intertwining two Inoue actions

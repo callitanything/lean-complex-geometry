@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricCenterParity
+public import AtiyahSinger.Topology.HermitianFixedRankModel
 
 @[expose] public section
 

@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Central.CentralRank
-public import ComplexGeometry.Surface.EllipticBundle.Group
-public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+import ComplexGeometry.Algebra.GroupExtension.Central.CentralRank
+import ComplexGeometry.Surface.EllipticBundle.Group
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Character
+public import Mathlib.GroupTheory.Nilpotent
+import ComplexGeometry.Algebra.GroupExtension.Central.ExtensionRank
+import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # First Betti number of an elliptic bundle over an elliptic curve

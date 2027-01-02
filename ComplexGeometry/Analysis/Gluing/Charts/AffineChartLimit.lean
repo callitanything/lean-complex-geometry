@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Charts.ChartEstimate
+import ComplexGeometry.Analysis.Gluing.Charts.ChartEstimate
+public import ComplexGeometry.Analysis.Gluing.Charts.ChartLimit
+import ComplexGeometry.Analysis.Gluing.Charts.ChartEquations
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Limits of inhomogeneous gluing equations with trivial kernel

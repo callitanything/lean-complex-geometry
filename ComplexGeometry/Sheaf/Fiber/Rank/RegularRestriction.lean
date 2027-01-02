@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.RationalRestriction
-public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Sheaf.Period.Rational.RationalRestriction
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # The comparison on a regular fiber transfers bijective restriction in any degree

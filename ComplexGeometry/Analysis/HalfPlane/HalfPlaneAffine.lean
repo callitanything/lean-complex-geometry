@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.HalfPlane.HalfPlanePeriod
+import ComplexGeometry.Analysis.HalfPlane.HalfPlanePeriod
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # The first coordinate of an equivariant map of upper half-planes

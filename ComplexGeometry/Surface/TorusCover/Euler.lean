@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Torus.SubmersionEuler
-public import ComplexGeometry.Manifold.Covering.EulerVanishing
+import ComplexGeometry.Torus.SubmersionEuler
+import ComplexGeometry.Manifold.Covering.EulerVanishing
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Torus.TranslationProjection
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Topological Euler characteristic of a surface covered by a torus

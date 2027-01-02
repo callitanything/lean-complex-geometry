@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.ComponentCount.Basic
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+public import ComplexGeometry.Topology.Plane.PlaneCover
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceBasis
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Finiteness of the spaces in the component count

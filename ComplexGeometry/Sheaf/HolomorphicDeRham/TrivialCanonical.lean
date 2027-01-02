@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.HolomorphicDeRham.Euler
-public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.Sheaf.HolomorphicDeRham.Euler
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Cotangent
+public import ComplexGeometry.Topology.Betti.Euler
 
 /-!
 # Euler comparison for surfaces with trivial canonical line

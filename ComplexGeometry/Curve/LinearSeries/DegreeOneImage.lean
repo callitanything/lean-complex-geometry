@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Point.RestrictionImmersion
-public import ComplexGeometry.Curve.Degree.DegreeOneGenus
+import ComplexGeometry.Curve.Point.RestrictionImmersion
+import ComplexGeometry.Curve.Degree.DegreeOneGenus
 public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorCurveDegree
+import ComplexGeometry.Curve.Degree.DegreeOneZero
+import ComplexGeometry.Curve.Point.Evaluation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Two independent restrictions in degree one give a smooth rational image

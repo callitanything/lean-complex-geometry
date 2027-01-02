@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Exponential.PositiveComplement
+import ComplexGeometry.Sheaf.Period.Exponential.PositiveComplement
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
+import ComplexGeometry.Analysis.HalfPlane.ComplementaryPeriod
 
 /-!
 # Fiberwise uniqueness of the complementary generator with a prescribed period

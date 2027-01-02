@@ -10,6 +10,8 @@ public import ComplexGeometry.Surface.Intersection.Index.PositiveOrthogonal
 public import ComplexGeometry.Surface.Intersection.Index.PositiveSide
 public import ComplexGeometry.Surface.Intersection.Index.Proportionality
 public import ComplexGeometry.Surface.Intersection.Index.Radical
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import ComplexGeometry.Sheaf.Module.Rank.GlobalFrameDimension
 
 /-!
 # The index inequality and its equality case in algebraic dimension two

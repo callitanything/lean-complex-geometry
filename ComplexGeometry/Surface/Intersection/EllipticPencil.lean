@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.IsotropicPencil
-public import ComplexGeometry.Surface.Intersection.PencilFactor
+import ComplexGeometry.Surface.Intersection.IsotropicPencil
+import ComplexGeometry.Surface.Intersection.PencilFactor
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Intersection.ZeroMovingSquare
 
 /-!
 # Elliptic fibrations from systems of square and canonical degree zero

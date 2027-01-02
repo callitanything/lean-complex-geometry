@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # The affine blow-up charts as local biholomorphisms

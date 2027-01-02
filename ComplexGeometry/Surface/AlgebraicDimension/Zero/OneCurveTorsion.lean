@@ -1,7 +1,17 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.NormalRestriction
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveEffective
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.NormalRestriction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveEffective
+import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Tensor.Local
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Normal torsion for a unique smooth curve

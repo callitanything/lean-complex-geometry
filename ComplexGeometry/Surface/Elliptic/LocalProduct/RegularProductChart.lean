@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.OrbitProductNeighborhood
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.PeriodHomothety
+import ComplexGeometry.Surface.Elliptic.LocalProduct.OrbitProductNeighborhood
+import ComplexGeometry.Surface.Elliptic.LocalProduct.PeriodHomothety
+public import ComplexGeometry.Surface.Elliptic.Period.PeriodData
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # One typical torus over all regular values in the equality case

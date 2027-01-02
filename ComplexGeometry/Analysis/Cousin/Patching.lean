@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Cousin.CutoffDerivative
+public import ComplexGeometry.Analysis.Cousin.AffinePartition
 
 /-!
 # A smooth splitting of additive holomorphic transition data

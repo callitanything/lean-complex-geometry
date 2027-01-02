@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Jet.Initial
+import ComplexGeometry.Analysis.Jet.Initial
 public import Mathlib.Analysis.Complex.AbsMax
+public import ComplexGeometry.Analysis.Jet.Homogeneous
 
 /-!
 # A Schwarz estimate from the first homogeneous terms

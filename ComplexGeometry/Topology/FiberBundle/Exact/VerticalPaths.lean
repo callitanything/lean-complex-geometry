@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 /-!
 # Projected and vertical loops at a point of a fiber

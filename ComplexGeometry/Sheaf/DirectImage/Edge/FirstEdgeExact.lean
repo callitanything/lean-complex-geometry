@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Edge.BaseEdge
-public import ComplexGeometry.Sheaf.DirectImage.Edge.EdgeCycleClass
+import ComplexGeometry.Sheaf.DirectImage.Edge.EdgeCycleClass
+public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstEdge
+import ComplexGeometry.Sheaf.Derived.Presentation.FirstRowCycle
 
 /-!
 # The degree one Leray exact sequence

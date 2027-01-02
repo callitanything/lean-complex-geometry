@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.AnalyticSet.Basic
 import Mathlib.Analysis.Analytic.Constructions
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Finite systems of local equations and operations on analytic subsets

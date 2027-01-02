@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.IntersectionSquares
+import ComplexGeometry.Algebra.IntersectionMatrix.IntersectionSquares
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
 /-!
 # The null space for a connected family of curves

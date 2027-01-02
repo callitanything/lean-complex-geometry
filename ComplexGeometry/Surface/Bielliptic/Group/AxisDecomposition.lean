@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Group.Data
+public import ComplexGeometry.Surface.Bielliptic.Group.AxisLattice
+public import ComplexGeometry.Surface.Bielliptic.Group.Type
+import ComplexGeometry.Algebra.Lattice.Rotation.RotationSum
 
 /-!
 # Splitting the lattice into its axes and one mixed period

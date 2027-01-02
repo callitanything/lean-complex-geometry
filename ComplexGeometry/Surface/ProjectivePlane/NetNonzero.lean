@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.FinitePencil
-public import ComplexGeometry.Surface.ProjectivePlane.NetEquations
+import ComplexGeometry.Surface.ProjectivePlane.NetEquations
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
 # Nontriviality of the equations of a generated net of nonzero square

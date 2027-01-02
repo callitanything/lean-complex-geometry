@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Local.ProductTimeCoordinate
-public import ComplexGeometry.Manifold.VectorField.VelocityCoordinates
-public import ComplexGeometry.Manifold.Submersion.SubmersionChart
+import ComplexGeometry.Manifold.Flow.Local.ProductTimeCoordinate
+import ComplexGeometry.Manifold.VectorField.VelocityCoordinates
+import ComplexGeometry.Manifold.Submersion.SubmersionChart
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
 
 /-!
 # Time coordinates adapted to a holomorphic submersion

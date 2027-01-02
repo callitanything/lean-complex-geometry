@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.LocalFrames
+import ComplexGeometry.Sheaf.Comparison.ANNS.LocalFrames
+public import ANNS.ChapterIII.BundleRecovery
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+import ComplexGeometry.LineBundle.Sheaf.LocallyFree
+import ComplexGeometry.Sheaf.Module.Rank.LocalUnit
 
 /-!
 # A holomorphic line bundle in the transferred atlas

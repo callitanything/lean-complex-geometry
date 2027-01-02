@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.Surjectivity
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwistedBasis
+import ComplexGeometry.Sheaf.Module.RationalExtension.Surjectivity
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TwistedBasis
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Arrows
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
 
 /-!
 # A nonsplit extension with surjective first cohomology from a vanishing cup product

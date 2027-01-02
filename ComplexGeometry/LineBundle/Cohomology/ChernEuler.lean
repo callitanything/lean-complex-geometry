@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.ScalingEndpoints
-public import ComplexGeometry.LineBundle.Cohomology.ProductEuler
-public import ComplexGeometry.LineBundle.Log.LogChern
-public import ComplexGeometry.LineBundle.Picard.Chern
-public import ComplexGeometry.LineBundle.Tensor.Evaluation
+import ComplexGeometry.LineBundle.Log.ScalingEndpoints
+import ComplexGeometry.LineBundle.Cohomology.ProductEuler
+import ComplexGeometry.LineBundle.Log.LogChern
+import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Tensor.Evaluation
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.LineBundle.Log.Basic
+import ComplexGeometry.LineBundle.Chern.Operations
 
 /-!
 # Equality of the Euler characteristics of two lines with the same integral Chern class

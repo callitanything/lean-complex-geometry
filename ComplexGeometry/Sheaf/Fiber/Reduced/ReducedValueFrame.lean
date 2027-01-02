@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.FrameNonvanishing
-public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedValueZero
+import ComplexGeometry.Sheaf.Module.Frame.FrameNonvanishing
+import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedValueZero
+public import ComplexGeometry.Sheaf.Fiber.Reduced.LocalReducedValue
 
 /-!
 # A frame from nonvanishing on the reduced fibers

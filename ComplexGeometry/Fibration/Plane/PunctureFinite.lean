@@ -2,6 +2,14 @@ module
 
 public import ComplexGeometry.Fibration.Plane.PuncturedPlane
 public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Divisor.Meridian.PrincipalMeridians
+public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
 
 /-!
 # Finite generation for a punctured topological disc

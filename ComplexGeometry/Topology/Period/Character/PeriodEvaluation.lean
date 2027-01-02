@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Homology.HomologyCover
+public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # Evaluation and pullback of characters given by endpoint differences

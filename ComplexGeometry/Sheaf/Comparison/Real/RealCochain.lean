@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
+import ComplexGeometry.AnalyticSet.Extremum.HolomorphicMinimum
 
 /-!
 # Real holomorphic cochains as locally constant cochains

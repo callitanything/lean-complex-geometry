@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageDuality
-public import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageLine
+import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageDuality
+import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageLine
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageCriterion
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
 
 /-!
 # Comparing the two image lines of a genus one fibration

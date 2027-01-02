@@ -2,6 +2,16 @@ module
 
 public import ComplexGeometry.Fibration.Plane.PuncturedPlane
 public import ComplexGeometry.Fibration.Plane.PunctureChart
+public import ComplexGeometry.Curve.Sphere.Inversion
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Divisor.Meridian.PrincipalMeridians
+public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+public import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 # Betti number and integral first homology of a punctured sphere

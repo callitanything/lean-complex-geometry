@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveRootOrder
-public import ComplexGeometry.LineBundle.Section.OnSubset.Open
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveRootOrder
+import ComplexGeometry.LineBundle.Section.OnSubset.Open
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Curve.Chart.SingleParameter
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Residue.Evaluation.TubeComponents
 
 /-!
 # Order of the primitive line on a neighborhood of the full fiber

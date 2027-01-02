@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Duality.Evaluation
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Canonical
+import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Canonical
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.OneVariable
+import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Evaluation
 
 /-!
 # Canonical sections on a curve as forms

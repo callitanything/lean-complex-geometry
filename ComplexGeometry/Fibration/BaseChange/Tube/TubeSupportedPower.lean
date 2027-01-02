@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Tube.RootSupportedPower
-public import ComplexGeometry.Fibration.BaseChange.Tube.TubeRoot
+import ComplexGeometry.Fibration.BaseChange.Tube.RootSupportedPower
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Fibration.Tube.Filling.IrreducibleTubeFiber
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # Canonical powers on the root cover of a tube

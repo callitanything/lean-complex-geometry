@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.FiberProportionality
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.AlgebraicDimension.FiberProportionality
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.LinearSeries.SeparatingPair
 
 /-!
 # Maps to compact curves are constant on connected fibers in algebraic dimension one

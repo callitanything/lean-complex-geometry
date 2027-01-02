@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
 
 /-!
 # The fundamental class of a complex surface

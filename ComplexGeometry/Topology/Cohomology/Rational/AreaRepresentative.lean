@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.CupWitness
-public import ComplexGeometry.Topology.Cohomology.Rational.ComplexCombination
+import ComplexGeometry.Topology.Cohomology.Rational.CupWitness
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+public import ComplexGeometry.Topology.Cohomology.Rational.OrdinaryCocycles
+import ComplexGeometry.Topology.Cohomology.Rational.RestrictedClasses
 
 /-!
 # A common representative for degree two products

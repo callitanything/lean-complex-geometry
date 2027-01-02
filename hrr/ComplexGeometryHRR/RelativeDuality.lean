@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometryHRR.IntegerRelative
 public import ComplexGeometryHRR.KroneckerPair
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import AtiyahSinger.Topology.SingularHomologyEvaluation
+public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 
 @[expose] public section
 

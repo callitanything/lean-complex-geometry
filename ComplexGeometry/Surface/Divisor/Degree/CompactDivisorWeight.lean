@@ -1,6 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.Residue.Evaluation.TransverseComponentOrder
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+public import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+public import ComplexGeometry.Divisor.Arc.ArcOrderMap
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Positive multiplicities of components of a compact effective divisor

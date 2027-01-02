@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Arc.DetectingArc
-public import ComplexGeometry.AnalyticSet.Arc.ArcDilation
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.AnalyticSet.Arc.DetectingArc
+import ComplexGeometry.AnalyticSet.Arc.ArcDilation
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # A holomorphic disc through a point avoiding an analytic equation off the center

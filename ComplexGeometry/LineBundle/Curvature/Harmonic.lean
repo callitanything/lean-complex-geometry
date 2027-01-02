@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.ExceptionalPairings
 public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+public import ComplexGeometry.Surface.Period.Pointwise.ExceptionalPairings
 
 /-!
 # Harmonic weights and local holomorphic factors

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Complement
-public import ComplexGeometry.Surface.Intersection.Index.EffectiveOrthogonal
+import ComplexGeometry.Surface.Intersection.RankOne.Complement
+import ComplexGeometry.Surface.Intersection.Index.EffectiveOrthogonal
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Surface.AlgebraicDimension.EffectiveCriterion
 
 /-!
 # Excluding nonempty effective orthogonal divisors

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Growth.GrowthCriterion
+import ComplexGeometry.Manifold.Canonical.Growth.GrowthCriterion
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 
 /-!
 # Strict real bounds for plurigenera and uniqueness of the exponent

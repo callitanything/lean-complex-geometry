@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.ComponentBoxes
-public import ComplexGeometry.AnalyticSet.Component.ComponentsOnOpen
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalUnion
+import ComplexGeometry.Surface.Residue.Horizontal.ComponentBoxes
+import ComplexGeometry.AnalyticSet.Component.ComponentsOnOpen
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalUnion
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalCurve
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTubeDisc
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Horizontal curves with arbitrarily many points on every component

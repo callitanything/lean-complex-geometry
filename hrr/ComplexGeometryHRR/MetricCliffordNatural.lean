@@ -9,6 +9,9 @@ Apache 2.0. The present statements isolate the purely algebraic naturality. -/
 module
 
 public import ComplexGeometryHRR.MetricNormalParity
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import AtiyahSinger.Algebra.ExteriorParity
 
 @[expose] public section
 

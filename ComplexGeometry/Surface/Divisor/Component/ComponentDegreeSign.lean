@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.DegreeOneDivisor
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorAmbientPullback
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Normalization.Euler
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Effective restrictions, component degrees, and intersection with the support

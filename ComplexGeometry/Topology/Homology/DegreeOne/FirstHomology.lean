@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.HomologyEmbedding
+import ComplexGeometry.Algebra.LinearMap.HomologyEmbedding
 public import ComplexGeometry.Topology.Homology.Singular.SingularPresentation
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
 
 /-!
 # The first integral singular homology group

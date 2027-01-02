@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.Homotopy.PatchRetraction
+import ComplexGeometry.Topology.Homotopy.PatchRetraction
 public import ComplexGeometry.Topology.Cohomology.Linear.RetractClass
-public import ComplexGeometry.Curve.Germ.CurveRetraction
+import ComplexGeometry.Curve.Germ.CurveRetraction
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Curve.Germ.CommonCurveCoordinate
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # A neighborhood retraction with a holomorphic germ at a chosen point

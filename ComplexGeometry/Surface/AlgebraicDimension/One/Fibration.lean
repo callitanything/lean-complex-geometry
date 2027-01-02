@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Pencil
+import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
+import ComplexGeometry.Surface.AlgebraicDimension.One.Pencil
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.LineBundle.Meromorphic.PencilMember
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Every compact complex surface of algebraic dimension one is elliptic

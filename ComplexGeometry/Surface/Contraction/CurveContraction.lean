@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.Excision.ProperCollapse
-public import ComplexGeometry.Surface.Exceptional.ExceptionalNeighborhood
+import ComplexGeometry.Surface.Exceptional.ExceptionalNeighborhood
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import ComplexGeometry.Surface.Exceptional.Basic
 
 /-!
 # The underlying space of a contraction

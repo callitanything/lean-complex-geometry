@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Euler
-public import ComplexGeometry.Surface.Normalization.Local.ReducedBranches
-public import ComplexGeometry.Surface.Adjunction.SequenceGenus
-public import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Surface.Normalization.Local.ReducedBranches
+import ComplexGeometry.Surface.Adjunction.SequenceGenus
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Normalization.TotalDelta
+public import ComplexGeometry.Surface.Resolution.ResolutionCurve
 
 /-!
 # The delta sum and the multiplicities at the successive centers

@@ -1,13 +1,20 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.CechDeRham.Correction
-public import ComplexGeometry.Topology.Cohomology.CechDeRham.Primitive
+import ComplexGeometry.Topology.Cohomology.CechDeRham.Correction
+import ComplexGeometry.Topology.Cohomology.CechDeRham.Primitive
 public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
 public import ComplexGeometry.Manifold.OneForm.Cohomology.ComplexPeriods
-public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
+import ComplexGeometry.Topology.Homology.Singular.SingularPairing
 public import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 public import TauCeti.Topology.Algebra.Module.ComplexSmulI
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The image of an integral class in the cohomology of holomorphic functions

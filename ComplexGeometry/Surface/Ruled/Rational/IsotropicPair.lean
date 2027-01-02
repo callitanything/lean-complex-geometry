@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.MovingPair
+import ComplexGeometry.Surface.Ruled.Rational.MovingPair
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Ruled.Rational.SectionJump
+import ComplexGeometry.Surface.Ruled.Rational.SeparateValues
 
 /-!
 # Twisted pencils of fiber degree one

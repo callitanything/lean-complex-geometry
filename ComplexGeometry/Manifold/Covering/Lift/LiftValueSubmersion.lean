@@ -1,6 +1,8 @@
 module
-public import ComplexGeometry.Manifold.Covering.Lift.LiftValueHolomorphic
-public import ComplexGeometry.Manifold.Open.OpenDifferential
+import ComplexGeometry.Manifold.Open.OpenDifferential
+public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
+public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+import ComplexGeometry.Manifold.Open.OpenExtension
 
 /-! # Submersive evaluation of holomorphic lift germs -/
 

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.ParameterPresentation
-public import ComplexGeometry.Curve.Germ.Principal
+import ComplexGeometry.Algebra.LocalRing.ParameterPresentation
+import ComplexGeometry.Curve.Germ.Principal
 public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
-public import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
+import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
+public import ComplexGeometry.Algebra.LocalRing.ParameterAction
+import ComplexGeometry.Manifold.Germ.GermCoordinates
 
 /-!
 # Multiplication by a local parameter on a coherent stalk

@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Picard.CountableVertical
-public import ComplexGeometry.LineBundle.Log.LogScalarRange
-public import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
-public import ComplexGeometry.LineBundle.Log.LogTrivial
-public import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.LineBundle.Picard.CountableVertical
+import ComplexGeometry.LineBundle.Log.LogScalarRange
+import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
+import ComplexGeometry.LineBundle.Log.LogTrivial
+import ComplexGeometry.Manifold.Topology.CompactHomology
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # Detecting first holomorphic cohomology on the general fibers

@@ -1,11 +1,13 @@
 module
 
-public import ComplexGeometry.AnalyticSet.AnalyticOpen
-public import ComplexGeometry.AnalyticSet.AnalyticOperations
+import ComplexGeometry.AnalyticSet.AnalyticOpen
+import ComplexGeometry.AnalyticSet.AnalyticOperations
 public import Mathlib.Topology.Maps.Proper.Basic
 import ComplexGeometry.Manifold.Open.ProperRestriction
 import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
 import Oka.RemmertSupport
+public import ComplexGeometry.AnalyticSet.Basic
+import ComplexGeometry.Manifold.Chart.ChartCovers
 
 /-!
 # Remmert's proper mapping theorem for analytic subsets of complex manifolds

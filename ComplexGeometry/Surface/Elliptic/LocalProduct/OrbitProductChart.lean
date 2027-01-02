@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.TimeQuotientChart
-public import ComplexGeometry.Manifold.Flow.Global.OrbitCoordinate
-public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Surface.Elliptic.LocalProduct.TimeQuotientChart
+import ComplexGeometry.Manifold.Flow.Global.OrbitCoordinate
+import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+import ComplexGeometry.Manifold.Flow.Global.TransitiveFiberFlow
 
 /-!
 # A product chart over an open set carrying a section and a period scale

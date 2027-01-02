@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
-public import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
 
 /-!
 # Genus of a connected fiber for a surface of finite canonical order

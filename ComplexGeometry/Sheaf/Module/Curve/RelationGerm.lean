@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Curve.RelationDivision
+import ComplexGeometry.Sheaf.Module.Curve.RelationDivision
+public import ComplexGeometry.Sheaf.Module.Local.GeneratorRelations
+public import ComplexGeometry.Sheaf.Support.PointSupport
 
 /-!
 # Relations among minimal generators vanish as germs

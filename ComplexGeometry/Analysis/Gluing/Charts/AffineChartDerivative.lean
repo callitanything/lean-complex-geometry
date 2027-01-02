@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Charts.AffineChartLimit
-public import ComplexGeometry.Analysis.Cauchy.ParameterDerivative
+import ComplexGeometry.Analysis.Cauchy.ParameterDerivative
+public import ComplexGeometry.Analysis.Gluing.Charts.ChartEquations
+import ComplexGeometry.Analysis.Cauchy.ParameterDivision
 
 /-!
 # Difference quotients for affine gluing

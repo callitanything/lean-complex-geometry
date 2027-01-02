@@ -5,6 +5,9 @@ public import ComplexGeometry.Manifold.Embedding.SliceAtlas
 public import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
 public import ComplexGeometry.Divisor.Hypersurface.Cartier
 public import ComplexGeometry.Surface.Residue.Evaluation.FiberPrincipalParts
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Boundary
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
 
 /-!
 # The principal parts boundary for a smooth horizontal curve in its embedded atlas

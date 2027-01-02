@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.ProperPencil
-public import ComplexGeometry.LineBundle.Meromorphic.CommonDenominator
-public import ComplexGeometry.Divisor.Equation.CoprimeDivisors
+import ComplexGeometry.Surface.AlgebraicDimension.ProperPencil
+import ComplexGeometry.LineBundle.Meromorphic.CommonDenominator
+import ComplexGeometry.Divisor.Equation.CoprimeDivisors
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Clearing a finite family by a denominator in a moving system

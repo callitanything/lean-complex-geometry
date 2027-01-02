@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Period.Projection
+public import ComplexGeometry.Algebra.Period.Area
+public import ComplexGeometry.Algebra.Period.Transverse
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+import ComplexGeometry.Algebra.Period.AreaSign
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Local linear equations of a family of relations

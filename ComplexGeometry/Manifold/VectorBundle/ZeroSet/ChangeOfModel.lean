@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChartDegree
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChartDegree
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+public import TauCeti.Topology.VectorBundle.Orientation.EulerClass
 
 /-!
 # Changing the vector spaces used to compute a local degree

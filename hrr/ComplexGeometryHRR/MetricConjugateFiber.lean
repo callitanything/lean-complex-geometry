@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometryHRR.CotangentHRR
 public import ComplexGeometryHRR.ConjugateBundle
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
 

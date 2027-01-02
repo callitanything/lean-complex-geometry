@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.CriticalParameters
-public import ComplexGeometry.Surface.Intersection.Local.SliceExpansion
+import ComplexGeometry.Surface.Anticanonical.CriticalParameters
+import ComplexGeometry.Surface.Intersection.Local.SliceExpansion
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.DefiningSection.Transport
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+import ComplexGeometry.Surface.Anticanonical.CriticalSet
+import ComplexGeometry.Surface.Anticanonical.TransverseSection
 
 /-!
 # Expansion of the quartic in the square and cubic ratios

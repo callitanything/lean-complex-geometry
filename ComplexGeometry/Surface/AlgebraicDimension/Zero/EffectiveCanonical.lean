@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionObstruction
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.GenusOnePart
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionObstruction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.GenusOnePart
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # A nonempty canonical divisor forces a higher cohomology obstruction

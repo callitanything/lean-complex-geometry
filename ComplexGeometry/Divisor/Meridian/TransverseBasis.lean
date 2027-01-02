@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.TransverseSpan
-public import ComplexGeometry.Divisor.Meridian.IndependentMeridians
+import ComplexGeometry.Divisor.Meridian.TransverseSpan
+import ComplexGeometry.Divisor.Meridian.IndependentMeridians
+public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # Meridian bases in the complement of an effective divisor

@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.Intersection.NegativePower
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.MemberEstimate
 
 /-!
 # A section test on the positive side of a curve inequality

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.RootCover
-public import ComplexGeometry.Manifold.Open.OpenRestriction
-public import ComplexGeometry.Topology.Covering.Homology.ComponentHomology
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Topology.Covering.Homology.ComponentHomology
+public import ComplexGeometry.LineBundle.Root.Action
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Topology.Covering.Components.CoveringComponent
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
 
 /-!
 # A component of the space of roots of a line bundle

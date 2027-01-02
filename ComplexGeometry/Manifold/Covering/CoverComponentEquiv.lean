@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
-public import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Open.OpenRestriction
 public import ComplexGeometry.Topology.Covering.Components.CoveringComponent
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Comparing components across two coverings

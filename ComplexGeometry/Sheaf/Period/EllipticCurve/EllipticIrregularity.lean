@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Topology.CurveBetti
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
-public import ComplexGeometry.Torus.EllipticCurve.Cohomology
 public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Torus.FirstBetti
 
 /-!
 # Irregularity of an elliptic curve presented as a lattice quotient

@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.RegularProductChart
-public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
-public import ComplexGeometry.Manifold.FiberBundle.Basic
+import ComplexGeometry.Surface.Elliptic.LocalProduct.RegularProductChart
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
+import ComplexGeometry.Surface.Elliptic.LocalProduct.PeriodHomothety
 
 /-!
 # Holomorphic products on the regular locus with one fixed elliptic curve

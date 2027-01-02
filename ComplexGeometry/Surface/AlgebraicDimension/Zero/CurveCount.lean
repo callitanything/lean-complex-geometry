@@ -1,6 +1,16 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.ThreeCurves
-public import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurvePairSection
+import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Curves and the anticanonical line on class VII surfaces

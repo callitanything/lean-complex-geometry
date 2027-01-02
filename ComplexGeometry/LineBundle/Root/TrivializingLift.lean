@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Lift
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Root.Lift
+import ComplexGeometry.LineBundle.Section.Compact
 import ComplexGeometry.Manifold.Extension.RootRegularity
 import Mathlib.Analysis.Complex.Polynomial.Basic
+public import ComplexGeometry.LineBundle.Root.Basic
+public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Lifts of holomorphic maps from compact connected manifolds

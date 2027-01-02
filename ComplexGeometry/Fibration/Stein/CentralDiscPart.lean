@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Curve.Chart.UnitDiscCoordinate
-public import ComplexGeometry.Fibration.Stein.ConnectedDiscRoot
-public import ComplexGeometry.Manifold.Open.OpenRestriction
-public import ComplexGeometry.Topology.Map.Components.ConnectedClopenPart
-public import ComplexGeometry.Topology.Map.Compact.ProperImage
+import ComplexGeometry.Fibration.Stein.ConnectedDiscRoot
+import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Topology.Map.Components.ConnectedClopenPart
+import ComplexGeometry.Topology.Map.Compact.ProperImage
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Topology.Map.Components.ClopenTube
 
 /-!
 # Taking a root of a local parameter on an isolated part of a proper tube

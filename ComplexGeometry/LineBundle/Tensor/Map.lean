@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Tensor.Iso
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
 public import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!

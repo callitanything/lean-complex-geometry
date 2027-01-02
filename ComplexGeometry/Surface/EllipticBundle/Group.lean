@@ -1,11 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Character
-public import ComplexGeometry.Torus.Fundamental
-public import ComplexGeometry.Algebra.Character.CharacterOrder
-public import ComplexGeometry.Algebra.GroupExtension.Central.VirtualNilpotence
-public import ComplexGeometry.Algebra.Lattice.Complex.NoncyclicLattice
+import ComplexGeometry.Algebra.Character.CharacterOrder
+import ComplexGeometry.Algebra.GroupExtension.Central.VirtualNilpotence
+import ComplexGeometry.Algebra.Lattice.Complex.NoncyclicLattice
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import ComplexGeometry.Surface.EllipticBundle.Basic
+public import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
 
 /-!
 # Fundamental groups of elliptic bundles over elliptic curves

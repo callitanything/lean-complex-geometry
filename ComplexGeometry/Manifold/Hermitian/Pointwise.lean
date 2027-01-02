@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.InnerProduct
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Lefschetz.Frame
 public import ANNS.ChapterIII.MetricEvaluation
 public import ANNS.ChapterIII.HermitianVolumeRegularity
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Fiber
 
 /-!
 # The pointwise inner product of forms

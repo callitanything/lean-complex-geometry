@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
 
 /-!
 # Vanishing along a subdivisor and division up to the residual ideal

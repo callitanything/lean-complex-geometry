@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
-public import ComplexGeometry.Surface.Elliptic.Canonical.BundleFormula
-public import ComplexGeometry.Fibration.Evaluation.Power.IntrinsicPowerOrder
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
+import ComplexGeometry.Surface.Elliptic.Canonical.BundleFormula
+import ComplexGeometry.Fibration.Evaluation.Power.IntrinsicPowerOrder
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberCorrection
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
 
 /-!
 # Evaluating pluricanonical systems of a relatively minimal genus one fibration

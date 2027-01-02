@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.LineBundle.Chern.Basic
-public import ComplexGeometry.LineBundle.Continuous.FlatPullback
+import ComplexGeometry.LineBundle.Continuous.FlatPullback
 public import ANNS.ChapterII.FlatChernTorsion
-public import ComplexGeometry.Topology.Betti.BettiCharacter
+import ComplexGeometry.Topology.Betti.BettiCharacter
+public import ComplexGeometry.LineBundle.Continuous.FlatFrame
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Chern periods and continuous flatness

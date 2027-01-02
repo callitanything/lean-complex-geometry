@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Curvature.UnitLocus
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
+public import ComplexGeometry.LineBundle.Curvature.Closedness
+public import ComplexGeometry.LineBundle.Section.Operations
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Curvature under tensor products and integral powers

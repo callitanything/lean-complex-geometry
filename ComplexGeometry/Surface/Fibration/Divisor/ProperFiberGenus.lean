@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageRank
+import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
 
 /-!
 # Arithmetic genus of every fiber of a proper surface fibration

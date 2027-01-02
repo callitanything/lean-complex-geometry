@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSupport
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSupport
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # A prime analytic germ cannot split into two analytic parts

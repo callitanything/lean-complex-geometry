@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CurveAtlasOrder
+import ComplexGeometry.Curve.Germ.CurveAtlasOrder
 public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
 
 /-!

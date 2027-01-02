@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Lifting a collection of uniquely prescribed cohomology classes on the fibers

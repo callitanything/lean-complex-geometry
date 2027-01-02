@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Twisted.Cutoff
+public import ComplexGeometry.LineBundle.Bundle
 
 /-!
 # A continuous line section nonzero on a prescribed finite set

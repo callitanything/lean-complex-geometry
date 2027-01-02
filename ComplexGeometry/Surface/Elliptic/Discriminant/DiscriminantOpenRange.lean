@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantLift
-public import ComplexGeometry.Manifold.Open.OpenDifferential
+import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantLift
+import ComplexGeometry.Manifold.Open.OpenDifferential
+public import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
 
 /-!
 # A lifted parameter proper over its open image

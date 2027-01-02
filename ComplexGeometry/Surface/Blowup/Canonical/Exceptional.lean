@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 public import ComplexGeometry.Surface.Exceptional.Basic
-public import ComplexGeometry.Divisor.Hypersurface.Cartier
+import ComplexGeometry.Divisor.Hypersurface.Cartier
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
 
 /-!
 # The exceptional divisor as a smooth rational curve

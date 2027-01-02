@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
-public import ComplexGeometry.Curve.Sphere.LineBundle.Point
+import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+import ComplexGeometry.Curve.Sphere.LineBundle.Point
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Curve.Divisor.DivisorDegree
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Dimension for twists by points and canonical powers on the projective line

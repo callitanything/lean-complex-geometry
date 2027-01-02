@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
 public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
 import Mathlib.Analysis.Complex.Polynomial.Basic
+public import ComplexGeometry.Manifold.Canonical.Cover.Root
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 
 /-!
 # Lifts to the canonical cover

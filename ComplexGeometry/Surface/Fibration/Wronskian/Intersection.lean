@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Wronskian.Coordinates
-public import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Curve.RiemannRoch.Basic
 
 /-!
 # Intersection with the line of relative Wronskians

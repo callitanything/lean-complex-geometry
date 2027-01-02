@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.FiberPullback
-public import ComplexGeometry.Surface.Ruled.Numerical.StructureEuler
-public import ComplexGeometry.Surface.AlgebraicDimension.RiemannRoch
+import ComplexGeometry.Surface.Ruled.Numerical.FiberPullback
+import ComplexGeometry.Surface.Ruled.Numerical.StructureEuler
+import ComplexGeometry.Surface.AlgebraicDimension.RiemannRoch
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+import ComplexGeometry.Surface.Classification.Table.RulingDimension
+import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # The square of the canonical line on a ruling

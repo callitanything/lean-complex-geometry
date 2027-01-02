@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
-public import ComplexGeometry.LineBundle.Section.Operations
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Genus under a surjection of compact curves

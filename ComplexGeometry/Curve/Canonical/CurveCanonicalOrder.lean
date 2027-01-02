@@ -2,6 +2,19 @@ module
 
 public import ComplexGeometry.Curve.Canonical.CurvePlurigenus
 public import ComplexGeometry.Curve.Picard.CurveTorsion
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.LineBundle.Picard.Order
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
+import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
 
 /-!
 # Canonical order over a compact curve

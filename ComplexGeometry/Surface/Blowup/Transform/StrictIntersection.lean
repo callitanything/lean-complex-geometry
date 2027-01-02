@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Cycle.Basic
-public import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
-public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import ComplexGeometry.Surface.Intersection.Local.IntersectionPullback
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Proper intersections in a point blow-up

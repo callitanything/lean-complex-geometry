@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometry.Analysis.Hypersurface.Branches.BranchWindow
 public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSupport
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
+import Mathlib.Tactic.Positivity.Finset
+import SeveralComplexVariables.AnalyticGerm.CoordinateChange
 
 /-!
 # A local alternative on a prime hypersurface

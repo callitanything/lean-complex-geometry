@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.FiberVanishing
-public import ComplexGeometry.Sheaf.DirectImage.Vanishing.ZeroImage
-public import ComplexGeometry.Surface.Fibration.DirectImage.SurfaceLineImage
+import ComplexGeometry.Surface.Ruled.Numerical.FiberVanishing
+import ComplexGeometry.Sheaf.DirectImage.Vanishing.ZeroImage
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Sheaf.DirectImage.Vanishing.AcyclicDirectImage
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineKernel
+public import ComplexGeometry.LineBundle.Picard.TorsionLocalExtension
+public import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Direct images on a ruling in fiber degrees at least minus one

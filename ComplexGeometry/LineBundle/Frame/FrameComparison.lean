@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.ScalarSection
-public import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
+import ComplexGeometry.LineBundle.Section.ScalarSection
+import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
 
 /-!
 # Detecting a line map by the image of a frame

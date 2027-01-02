@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
+import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
 public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # The Wronskian of two sections of a line bundle on a complex curve

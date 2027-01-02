@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Full periods from the comparison on a positive class

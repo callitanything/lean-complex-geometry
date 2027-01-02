@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Divisor.DivisorMeromorphic
 public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Curve.Divisor.WeilComparison
 
 /-!
 # The vector sheaf of a divisor line

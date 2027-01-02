@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
-public import ComplexGeometry.Surface.Exceptional.ExceptionalIntersection
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Surface.Exceptional.ExceptionalIntersection
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
 
 /-!
 # The curve test for the canonical line excludes exceptional curves

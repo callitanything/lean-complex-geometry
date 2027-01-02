@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.LocalReducedValue
+public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
+public import ComplexGeometry.Sheaf.InverseImage.Germ.SubsetRestriction
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
 
 /-!
 # A function from the base vanishing at the fiber

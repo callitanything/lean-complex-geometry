@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Divisor.Meridian.TransverseMeridian
-public import ComplexGeometry.LineBundle.Log.Section.SectionLogOrder
-public import ComplexGeometry.LineBundle.Log.LogChern
+import ComplexGeometry.LineBundle.Log.Section.SectionLogOrder
+import ComplexGeometry.LineBundle.Log.LogChern
+public import ComplexGeometry.LineBundle.Log.Section.SectionLogWinding
 
 /-!
 # Integral classes with prescribed diagonal periods

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Arc.ArcCoefficient
+import ComplexGeometry.Curve.Germ.CurveDivisibility
 
 /-!
 # Minimal finite order along an arc

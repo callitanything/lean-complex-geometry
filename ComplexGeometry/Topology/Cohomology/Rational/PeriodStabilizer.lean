@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.AreaPullback
-public import ComplexGeometry.Algebra.Period.FiniteMatrices
+import ComplexGeometry.Topology.Cohomology.Rational.AreaPullback
+import ComplexGeometry.Algebra.Period.FiniteMatrices
+public import ComplexGeometry.Algebra.Period.BasisAction
+public import ComplexGeometry.Algebra.Period.LocalEquations
+public import ComplexGeometry.Topology.Cohomology.Rational.PeriodCup
 
 /-!
 # Finitely many pullbacks preserving a definite space of relations

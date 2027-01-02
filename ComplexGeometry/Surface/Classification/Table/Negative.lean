@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.NegativeRecognition
-public import ComplexGeometry.Surface.Ruled.BaseBetti
+import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
+import ComplexGeometry.Surface.Ruled.BaseBetti
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Surface.AlgebraicDimension.Two.SphereBundle
+import ComplexGeometry.Surface.ProjectivePlane.CanonicalVanishing
 
 /-!
 # Rational surfaces and holomorphically ruled surfaces

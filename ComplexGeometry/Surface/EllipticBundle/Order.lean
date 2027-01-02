@@ -1,9 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Adapted
-public import ComplexGeometry.Surface.EllipticBundle.Betti
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverVolume
-public import ComplexGeometry.Analysis.Jacobian.ConjugateJacobian
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Manifold.Canonical.Descent.CoverVolume
+import ComplexGeometry.Analysis.Jacobian.ConjugateJacobian
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Character
+import ComplexGeometry.Surface.EllipticBundle.Group
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # The canonical character of an elliptic bundle over an elliptic curve

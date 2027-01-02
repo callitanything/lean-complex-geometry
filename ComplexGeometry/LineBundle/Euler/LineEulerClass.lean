@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Bundle
-public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
+public import ComplexGeometry.Topology.Homology.Singular.SimplicialChains
 
 /-!
 # The Euler class of the real plane bundle of a line cocycle

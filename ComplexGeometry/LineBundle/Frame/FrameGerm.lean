@@ -1,9 +1,12 @@
 module
 
+public import ComplexGeometry.Manifold.Germ.AnalyticChart
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import ComplexGeometry.LineBundle.Sheaf.HomSheaf
 public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
 public import ComplexGeometry.Sheaf.Stalk.StalkExact
-public import ComplexGeometry.LineBundle.Sheaf.HomSheaf
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # Representing germs of sections in a fixed frame

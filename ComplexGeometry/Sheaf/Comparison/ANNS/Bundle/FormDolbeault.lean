@@ -1,11 +1,12 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.CanonicalLine
 public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Twist
 public import ComplexGeometry.LineBundle.Cohomology.Basic
 public import ANNS.ChapterIII.OmegaDolbeault
 public import ANNS.ChapterIII.SerreSheafCoefficients
+public import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
+import ANNS.ChapterIII.ExcessDolbeault
 
 /-!
 # Dolbeault cohomology in every bidegree and module cohomology

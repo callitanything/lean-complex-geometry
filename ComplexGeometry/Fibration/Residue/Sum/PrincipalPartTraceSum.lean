@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Jet.DivisorLiftSum
-public import ComplexGeometry.Fibration.Residue.Trace.OpenResidueSwap
+import ComplexGeometry.Divisor.Jet.DivisorLiftSum
+import ComplexGeometry.Fibration.Residue.Trace.OpenResidueSwap
 public import ComplexGeometry.Fibration.Residue.PrincipalParts.Trace
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Sequence
+public import ComplexGeometry.Fibration.Residue.Sum.StructureResidueSum
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
+import ComplexGeometry.Fibration.Residue.Trace.ResidueSwap
 
 /-!
 # Reading a horizontal trace as a sum of simple residues

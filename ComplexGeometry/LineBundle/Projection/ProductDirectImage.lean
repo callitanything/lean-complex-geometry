@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.LineBundle.Canonical.CanonicalProduct
-public import ComplexGeometry.Fibration.DirectImage.CurveDirectImage
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Canonical.CanonicalProduct
+import ComplexGeometry.Fibration.DirectImage.CurveDirectImage
+import ComplexGeometry.LineBundle.Picard.Pullback
 import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Direct image of a canonical power on a product over a curve

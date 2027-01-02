@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
-public import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The regular genus from one connected fiber

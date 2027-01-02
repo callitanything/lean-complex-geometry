@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianAnalyticOrder
+import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianAnalyticOrder
 public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
-public import ComplexGeometry.LineBundle.Root.Presentation.Multiplicity
+import ComplexGeometry.LineBundle.Root.Presentation.Multiplicity
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.Winding.Period
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # The positive meridian of a reduced root presentation winds with its multiplicity

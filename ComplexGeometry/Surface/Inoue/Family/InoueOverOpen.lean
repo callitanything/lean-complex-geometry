@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.Submersion
-public import ComplexGeometry.Surface.Inoue.Family.GermPeriod
+import ComplexGeometry.Surface.Inoue.Period.Submersion
+import ComplexGeometry.Surface.Inoue.Family.GermPeriod
+public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlasPeriod
+public import ComplexGeometry.Surface.Inoue.Family.OpenBranch
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
+import ComplexGeometry.Surface.Inoue.Map.Equivalence
 
 /-!
 # The affine atlas on the inverse image of a regular open set

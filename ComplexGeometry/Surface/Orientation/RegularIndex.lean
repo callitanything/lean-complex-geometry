@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.RegularOrientation
-public import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Manifold.Topology.RegularOrientation
+import ComplexGeometry.Manifold.Open.OpenRestriction
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Local index at a regular point of a map between complex surfaces

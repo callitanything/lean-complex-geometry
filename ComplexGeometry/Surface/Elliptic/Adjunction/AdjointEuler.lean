@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothAdjointDimension
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
-public import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothAdjointDimension
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
+import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
 
 /-!
 # The adjoint line on a numerically connected divisor of arithmetic genus one

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.Divisor.Saturation
+import ComplexGeometry.Surface.OneForm.Divisor.Saturation
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.OneForm.Wedge
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The intersection term for the saturated kernel of a holomorphic one-form

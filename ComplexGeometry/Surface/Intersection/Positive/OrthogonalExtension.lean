@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Positive.Orientation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Extending an orthogonal family by one vector

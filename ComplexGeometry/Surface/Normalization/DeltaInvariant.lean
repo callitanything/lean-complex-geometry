@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Curve.Normalization.LocalDefect
-public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
-public import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedFiberQuotient
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedFiberQuotient
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.Surface.Normalization.Local.PuncturedSupport
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The delta invariant is finite and detects the singular locus

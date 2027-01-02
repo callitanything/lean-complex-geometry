@@ -1,11 +1,24 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Irregularity
-public import ComplexGeometry.Surface.Cover.Betti
-public import ComplexGeometry.LineBundle.Root.Cover.BettiCover
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
-public import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Irregularity
+import ComplexGeometry.Surface.Cover.Betti
+import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
+import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.LineBundle.Exponential.TorsionBetti
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Root.Component.Degree
+import ComplexGeometry.LineBundle.Root.Cover.Euler
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineCohomology
+import ComplexGeometry.Sheaf.Duality.Dimensions
+import ComplexGeometry.Topology.Betti.BettiDuality
 
 /-!
 # Numerical invariants of a finite cover of a class VII surface

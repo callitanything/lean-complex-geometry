@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Hypersurface.Chern
+import ComplexGeometry.Divisor.Hypersurface.Chern
 public import ComplexGeometry.Surface.Exceptional.RationalIntersection
+public import ComplexGeometry.LineBundle.Chern.RationalChern
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.LineBundle.Log.Period.RationalPullback
+import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.MinimalModel.MinimalSurface
 
 /-!
 # Embedded curves and the vanishing of the ambient canonical class

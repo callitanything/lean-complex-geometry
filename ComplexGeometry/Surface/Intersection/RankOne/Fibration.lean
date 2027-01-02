@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
-public import ComplexGeometry.Surface.Fibration.Rational.FiberCriterion
-public import ComplexGeometry.Surface.Fibration.Wronskian.CohomologyGrowth
+import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
+import ComplexGeometry.Surface.Fibration.Rational.FiberCriterion
+import ComplexGeometry.Surface.Fibration.Wronskian.CohomologyGrowth
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Intersection.RankOne.Alternative
 
 /-!
 # Separating a rational fibration from numerical rank one

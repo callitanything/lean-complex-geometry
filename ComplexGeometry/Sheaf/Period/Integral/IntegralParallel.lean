@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralLocalClass
+import ComplexGeometry.Sheaf.Period.Integral.IntegralLocalClass
 public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafPeriods
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
-public import ComplexGeometry.Topology.FiberBundle.Parallel.LocalParallel
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Topology.FiberBundle.Parallel.LocalParallel
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
 
 /-!
 # Integral sections give parallel families of rational cohomology classes

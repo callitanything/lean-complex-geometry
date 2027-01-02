@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.HorizontalDegree
-public import ComplexGeometry.Surface.Intersection.GenusOneComponent
-public import ComplexGeometry.Curve.Map.Genus
+import ComplexGeometry.Surface.Fibration.Intersection.HorizontalDegree
+import ComplexGeometry.Surface.Intersection.GenusOneComponent
+import ComplexGeometry.Curve.Map.Genus
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+import ComplexGeometry.Surface.Fibration.Intersection.HorizontalComponent
 
 /-!
 # A horizontal elliptic component and its multiplicity

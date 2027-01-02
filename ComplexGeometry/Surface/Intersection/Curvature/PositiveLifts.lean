@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Curvature.Blowup
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Surface.Intersection.Curvature.Blowup
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+public import ComplexGeometry.Surface.Intersection.Pairing.ChernPairing
+import ComplexGeometry.Surface.Intersection.Curvature.Pairing
+import ComplexGeometry.Surface.Intersection.Positive.IntegralExpansion
+import ComplexGeometry.Surface.Period.Pointwise.ExceptionalPairings
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Positive square from lifted representatives

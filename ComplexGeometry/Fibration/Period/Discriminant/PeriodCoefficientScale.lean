@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Discriminant.PeriodCrossValues
-public import ComplexGeometry.Manifold.Flow.Period.LocalPeriodWeights
+import ComplexGeometry.Fibration.Period.Discriminant.PeriodCrossValues
+import ComplexGeometry.Manifold.Flow.Period.LocalPeriodWeights
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.Period.Discriminant.Polynomial
 
 /-!
 # A common local change of scale for sections in weights four and six

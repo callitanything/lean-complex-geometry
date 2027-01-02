@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.RealSpanBound
+public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.EReal.Inv
 
 /-!
 # Relations from a real basis of a complex vector space

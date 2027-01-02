@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Local.StalkNakayama
+import ComplexGeometry.Sheaf.Module.Local.StalkNakayama
 public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveSecondImage
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageScalar
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageScalar
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageParameter
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
 
 /-!
 # Vanishing of the second direct image of the structure sheaf

@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Residual.ResidualInclusion
+import ComplexGeometry.Divisor.Residual.ResidualInclusion
 public import ComplexGeometry.Curve.Chart.SingleParameter
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
-public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+public import ComplexGeometry.Divisor.Residual.ResidualSection
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Multiplicity along a whole fiber

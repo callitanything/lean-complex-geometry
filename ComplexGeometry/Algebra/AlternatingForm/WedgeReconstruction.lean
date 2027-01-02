@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
+public import Mathlib.Algebra.Module.Defs
 public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedge
+public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
 
 /-!
 # Recover a covector and its associated vector from two minors

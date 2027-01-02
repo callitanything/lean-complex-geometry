@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.RealEmbedding
+import ComplexGeometry.Manifold.Topology.RealEmbedding
 public import ComplexGeometry.Topology.Cohomology.Linear.RetractClass
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 public import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # A neighborhood of a complex submanifold retracting to its parametrization

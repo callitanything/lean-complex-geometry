@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Meromorphic.Pullback
+import ComplexGeometry.Manifold.Germ.GermPersistence
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
 
 /-!
 # Local fractions and the pullback of global quotients

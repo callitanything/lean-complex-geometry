@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Weight.WeightedPower
-public import ComplexGeometry.Divisor.Factorization.CommonRoots
+import ComplexGeometry.Divisor.Weight.WeightedPower
+import ComplexGeometry.Divisor.Factorization.CommonRoots
+public import ComplexGeometry.Curve.Germ.VanishingOrder
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # Coprimality for two pullbacks presented by components

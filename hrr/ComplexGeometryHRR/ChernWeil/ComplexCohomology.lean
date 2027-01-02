@@ -4,6 +4,7 @@ public import ComplexGeometryHRR.CohomologyPairingComparison
 public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ClassProduct
 public import AtiyahSinger.Topology.SingularCohomologyChangeCoefficients
 public import AtiyahSinger.Topology.SingularCohomologyLerayHirsch
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Complex de Rham classes in singular cohomology with complex coefficients

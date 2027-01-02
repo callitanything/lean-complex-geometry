@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.TubeFirstFrame
-public import ComplexGeometry.Surface.Elliptic.Residue.LocalHorizontalResidue
-public import ComplexGeometry.Surface.Residue.Evaluation.EvaluationTraceSurjection
-public import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
+import ComplexGeometry.Surface.Fibration.DirectImage.TubeFirstFrame
+import ComplexGeometry.Surface.Elliptic.Residue.LocalHorizontalResidue
+import ComplexGeometry.Surface.Residue.Evaluation.EvaluationTraceSurjection
+import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Fibration.DirectImage.App
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
 
 /-!
 # Local comparison for a genus one fibration at an arbitrary value

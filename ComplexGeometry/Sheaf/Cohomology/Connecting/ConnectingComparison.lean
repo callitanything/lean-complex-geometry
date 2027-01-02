@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlong
 public import ComplexGeometry.Sheaf.Open.Restriction.OpenConnecting
 
 /-!

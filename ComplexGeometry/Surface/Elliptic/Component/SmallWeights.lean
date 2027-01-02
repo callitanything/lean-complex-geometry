@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFiber
-public import ComplexGeometry.Surface.Fibration.Primitive.IrreduciblePrimitive
-public import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFiber
+import ComplexGeometry.Surface.Fibration.Primitive.IrreduciblePrimitive
+import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-! # Multiplicities for small elliptic fibers -/
 

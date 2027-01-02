@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneForms
-public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneForms
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
 
 /-!
 # Bounds for the holomorphic Euler characteristic from cohomology dimensions

@@ -5,6 +5,7 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 public import TauCeti.Geometry.Manifold.DifferentialForm.Poincare
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPoincare
 
 /-!
 # Closed covector fields and closed alternating forms in degree one

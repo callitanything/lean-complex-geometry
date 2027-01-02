@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
-public import ComplexGeometry.Analysis.PuncturedSpace.Punctured
-public import ComplexGeometry.Manifold.Canonical.Descent.QuotientOrder
+import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+import ComplexGeometry.Analysis.PuncturedSpace.Punctured
+import ComplexGeometry.Manifold.Canonical.Descent.QuotientOrder
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Covering.Deck
+public import Mathlib.Topology.GDelta.MetrizableSpace
+public import TauCeti.Geometry.Manifold.Instances.NonzeroVectors
 
 /-!
 # Extending automorphisms of the punctured model

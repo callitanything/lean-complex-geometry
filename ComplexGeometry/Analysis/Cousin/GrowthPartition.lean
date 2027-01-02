@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Cousin.CauchyGrowth
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import ComplexGeometry.Analysis.Cousin.CauchyGrowth
 
 /-!
 # A smooth splitting for polynomial growth on the affine line

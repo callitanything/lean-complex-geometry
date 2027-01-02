@@ -2,6 +2,14 @@ module
 
 public import ComplexGeometry.Surface.LinePair.Equation.Primitive
 public import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
+public import ComplexGeometry.Surface.LinePair.Equation.Parallel
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
+import Mathlib.Analysis.Distribution.TemperateGrowth
 
 /-!
 # Vanishing of the energy and separation of the equations

@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
-public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
+import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveIntersections
+import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentKernel
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-! # The balanced graph equation for a reducible elliptic fiber -/
 

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Positive.OrthogonalExtension
-public import ComplexGeometry.Surface.Intersection.Positive.Strictness
+public import ComplexGeometry.Surface.Intersection.Positive.Proportionality
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import ComplexGeometry.Surface.Intersection.Positive.Orientation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Restricting matched pairings along two orthogonal vectors

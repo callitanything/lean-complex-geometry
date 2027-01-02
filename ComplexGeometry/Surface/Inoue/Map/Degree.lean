@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Map.Maps
-public import ComplexGeometry.Topology.Covering.Quotient.EquivariantDegree
+import ComplexGeometry.Topology.Covering.Quotient.EquivariantDegree
 
 /-!
 # Degree and conjugation for maps of triangular quotients

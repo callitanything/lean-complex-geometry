@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Hypersurface.Graph.GraphBranches
-public import ComplexGeometry.Algebra.LocalRing.BranchFractionRing
-public import ComplexGeometry.Algebra.LocalRing.BranchIntegralClosure
+import ComplexGeometry.Algebra.LocalRing.BranchFractionRing
+import ComplexGeometry.Algebra.LocalRing.BranchIntegralClosure
 public import SeveralComplexVariables.AnalyticGerm.Factorization
 public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 

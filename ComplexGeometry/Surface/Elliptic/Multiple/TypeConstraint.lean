@@ -1,8 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Component.SmallFiberType
-public import ComplexGeometry.Surface.Elliptic.Component.FiberLargeClassification
-public import ComplexGeometry.Surface.Elliptic.Multiple.IrreducibleNode
+import ComplexGeometry.Curve.Branch.LocalModelIncompatibility
+import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
+import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+import ComplexGeometry.Surface.Elliptic.Multiple.ReducibleLocalModels
+import ComplexGeometry.Surface.Elliptic.Nodal.MultipleFiberNodes
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Normalization.Branch.CuspUniqueness
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
 
 /-! # Types of multiple elliptic fibers -/
 

@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Rank.FrameCoverRank
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstLocallyFree
-public import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
-public import ComplexGeometry.Sheaf.Fiber.Reduced.LocalReducedValue
+import ComplexGeometry.Sheaf.Module.Rank.FrameCoverRank
+import ComplexGeometry.Fibration.Sphere.Rank.FirstLocallyFree
+import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
+import ComplexGeometry.Sheaf.Fiber.Reduced.LocalReducedValue
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Module.Rank.ConnectedRank
 
 /-!
 # Rank of the first higher direct image over the sphere

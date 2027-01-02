@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Preparation.CauchyRemainder
+public import ComplexGeometry.Analysis.Preparation.DiscCauchy
 
 /-!
 # A boundary formula for division by a polynomial

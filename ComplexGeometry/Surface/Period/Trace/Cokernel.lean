@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Period.Trace.Operator
-public import ComplexGeometry.Manifold.DifferentialOperator.Index.Cokernel
+import ComplexGeometry.Manifold.DifferentialOperator.Index.Cokernel
 public import Mathlib.Geometry.Manifold.Complex
+public import ComplexGeometry.Surface.Period.Trace.Comparison
+import ComplexGeometry.Surface.Period.Potential.RealDC
 
 /-!
 # Solving trace equations using the cokernel

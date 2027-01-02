@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Pullback
-public import ComplexGeometry.Surface.Ruled.Congruence
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
-public import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+import ComplexGeometry.Surface.Intersection.RankOne.Pullback
+import ComplexGeometry.Surface.Ruled.Congruence
+import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
+import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Intersection.RankOne.Congruence
+import ComplexGeometry.Surface.Intersection.RankOne.Structure
 
 /-!
 # Small second Betti number and rulings on unramified double covers

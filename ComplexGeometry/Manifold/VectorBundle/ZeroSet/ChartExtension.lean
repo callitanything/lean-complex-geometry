@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.ChartDegree
+public import TauCeti.Topology.VectorBundle.Thom.Class
 
 /-!
 # Extending a replacement section from a coordinate chart

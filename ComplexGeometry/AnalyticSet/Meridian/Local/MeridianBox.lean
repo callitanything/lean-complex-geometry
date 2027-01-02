@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianDeformation
-public import ComplexGeometry.Topology.Period.Cocycle.ProductPeriod
+import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianDeformation
+import ComplexGeometry.Topology.Period.Cocycle.ProductPeriod
+public import ComplexGeometry.AnalyticSet.Meridian.Local.Basic
+public import ComplexGeometry.Topology.Period.Path.LocalPeriodTest
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A single transverse slice tests all local periods in a product

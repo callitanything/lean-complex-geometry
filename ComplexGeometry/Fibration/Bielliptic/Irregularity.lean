@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.Reduction
-public import ComplexGeometry.Fibration.Sphere.Rank.RankBound
+import ComplexGeometry.Fibration.Bielliptic.Reduction
+import ComplexGeometry.Fibration.Sphere.Rank.RankBound
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.BaseChange.Root.PowerNormalization
+public import ComplexGeometry.Fibration.Bielliptic.Fiber.Pair
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
 
 /-!
 # Bi-elliptic reduction from a bound on the irregularity of one regular fiber

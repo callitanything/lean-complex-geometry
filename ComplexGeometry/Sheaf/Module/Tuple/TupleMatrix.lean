@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleValueChange
-public import ComplexGeometry.Manifold.Derivative.MatrixDeterminant
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleValueChange
+import ComplexGeometry.Manifold.Derivative.MatrixDeterminant
+public import ComplexGeometry.Sheaf.Module.Coordinates.TupleValue
 
 /-!
 # The transition matrix of two finite frames

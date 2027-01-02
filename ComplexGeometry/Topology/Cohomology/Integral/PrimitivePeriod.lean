@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.PrimitiveInteger
+import ComplexGeometry.Algebra.AbelianGroup.PrimitiveInteger
 public import ComplexGeometry.Topology.Period.Character.CochainCharacters
 public import ComplexGeometry.Topology.Betti.Basic
 

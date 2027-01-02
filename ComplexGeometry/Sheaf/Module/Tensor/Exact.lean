@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
 public import ComplexGeometry.Sheaf.Module.Tensor.Maps
 public import ANNS.ChapterII.InternalHomCover

@@ -1,7 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalCoordinateBounds
+public import ComplexGeometry.Analysis.Gluing.Normal.NormalCoefficients
+public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalCoordinateChange
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalFrameAnalytic
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalFrameBounds
 public import ComplexGeometry.Analysis.Gluing.Arc.InverseArc
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Solving the analytic coordinate equations of a curve of the first kind

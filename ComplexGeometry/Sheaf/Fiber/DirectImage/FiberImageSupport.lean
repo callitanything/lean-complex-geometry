@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
 public import ComplexGeometry.Sheaf.Coherent.Grauert
 public import Oka.SupportDirect
+public import ComplexGeometry.Sheaf.Support.DiscreteStalks
 
 /-!
 # Direct images of a module supported on a single fiber

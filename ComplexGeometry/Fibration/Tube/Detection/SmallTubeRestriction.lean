@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.RegularValue.IsolatedCriticalDisc
-public import ComplexGeometry.Fibration.Tube.Integral.TubeAnyRestriction
+import ComplexGeometry.Fibration.RegularValue.IsolatedCriticalDisc
+import ComplexGeometry.Fibration.Tube.Integral.TubeAnyRestriction
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Small tubes detected on any fiber

@@ -1,10 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberProduct
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberProduct
 public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberCorrection
-public import ComplexGeometry.LineBundle.Tensor.TensorFromHom
-public import ComplexGeometry.Surface.Fibration.Divisor.RegularGenus
-public import ComplexGeometry.Surface.Elliptic.Canonical.Plurigenera
+import ComplexGeometry.LineBundle.Tensor.TensorFromHom
+import ComplexGeometry.Surface.Fibration.Divisor.RegularGenus
+import ComplexGeometry.Surface.Elliptic.Canonical.Plurigenera
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Surface.Elliptic.Fibers
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
 # The canonical line of a relatively minimal elliptic surface

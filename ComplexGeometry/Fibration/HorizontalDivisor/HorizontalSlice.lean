@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBoundary
+public import ComplexGeometry.AnalyticSet.Equation.RegularEquation
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
 
 /-!
 # Regular local equations of the horizontal discs in the tube

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Period.LocalEquations
+import ComplexGeometry.Algebra.Period.LocalEquations
+public import ComplexGeometry.Algebra.Period.Area
+public import ComplexGeometry.Algebra.Period.Transverse
+import ComplexGeometry.Algebra.Period.AreaSign
+import ComplexGeometry.Algebra.Period.Projection
 
 /-!
 # A direct sum of a definite kernel and its conjugate

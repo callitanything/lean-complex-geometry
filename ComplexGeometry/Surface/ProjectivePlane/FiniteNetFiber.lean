@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.NetNonzero
-public import ComplexGeometry.Surface.ProjectivePlane.SectionMap
+import ComplexGeometry.Surface.ProjectivePlane.NetNonzero
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.ProjectivePlane.ThreeSections
+import ComplexGeometry.LineBundle.Section.Differential.CenteredRatio
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
+import ComplexGeometry.Surface.ProjectivePlane.FinitePencil
+import ComplexGeometry.Surface.ProjectivePlane.NetEquations
+import ComplexGeometry.Curve.Branch.BranchPair
 
 /-!
 # A finite fiber of a generated net of square one is a regular singleton

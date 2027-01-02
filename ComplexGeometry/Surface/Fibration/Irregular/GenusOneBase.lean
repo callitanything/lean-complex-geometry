@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Irregular.PositiveGenus
-public import ComplexGeometry.Surface.Fibration.Irregular.ImageNumbers
+import ComplexGeometry.Surface.Fibration.Irregular.PositiveGenus
+import ComplexGeometry.Surface.Fibration.Irregular.ImageNumbers
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Fibration.Divisor.NefCanonicalGenus
 
 /-!
 # The genus-one base and the remaining higher-genus fibration

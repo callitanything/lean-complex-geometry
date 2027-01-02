@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Generator
+import ComplexGeometry.Surface.Intersection.RankOne.Generator
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.RankOne.Structure
 
 /-!
 # An odd canonical coefficient on a surface with numerical rank one

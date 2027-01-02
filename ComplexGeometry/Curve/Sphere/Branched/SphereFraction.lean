@@ -1,6 +1,9 @@
 module
-public import ComplexGeometry.Curve.Sphere.Basic
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import ComplexGeometry.Curve.Sphere.Charts
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-! # Sphere-valued quotients and the chart at infinity -/
 

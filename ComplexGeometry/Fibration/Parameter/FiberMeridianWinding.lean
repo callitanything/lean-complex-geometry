@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Presentation.Winding
-public import ComplexGeometry.Fibration.Tube.Filling.FiberMeridian
+import ComplexGeometry.LineBundle.Root.Presentation.Winding
+public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Topology.Winding.Period
 
 /-!
 # Winding of a projected fiber meridian in a parameter vanishing only at the center

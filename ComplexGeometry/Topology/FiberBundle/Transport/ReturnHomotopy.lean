@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Transport.ContinuousMarking
+import ComplexGeometry.Topology.FiberBundle.Transport.ContinuousMarking
 public import ComplexGeometry.Topology.Lattice.TranslationPeriods
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
+public import ComplexGeometry.Topology.FiberBundle.Transport.ChangeMarking
 
 /-!
 # Homotopies comparing fiber coordinates after a period

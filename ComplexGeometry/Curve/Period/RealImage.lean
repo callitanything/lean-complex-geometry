@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Topology.CurveBetti
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # Real cohomology maps onto the first cohomology of the structure sheaf of a curve

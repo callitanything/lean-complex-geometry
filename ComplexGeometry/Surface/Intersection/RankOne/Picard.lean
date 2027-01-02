@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.SectionBound
-public import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Intersection.RankOne.SectionBound
+import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Intersection.RankOne.Generator
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The full Picard group in the negative rank one case

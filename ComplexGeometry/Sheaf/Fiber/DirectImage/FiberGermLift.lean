@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantFiber
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConstant
-public import ComplexGeometry.Fibration.Curve.PulledParameter
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConstant
+import ComplexGeometry.Fibration.Curve.PulledParameter
 
 /-!
 # Lifting a class on a compact fiber to a tubular neighborhood

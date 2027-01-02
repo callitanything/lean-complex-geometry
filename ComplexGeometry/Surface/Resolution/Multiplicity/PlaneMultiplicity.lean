@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Divisor.DefiningSection.DefiningPlaneEquation
-public import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
+import ComplexGeometry.Divisor.DefiningSection.DefiningPlaneEquation
+import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
+public import ComplexGeometry.Analysis.PlaneCurve.VerticalOrder
+public import ComplexGeometry.Divisor.Equation.PlaneEquation
+public import ComplexGeometry.Surface.Blowup.Transform.TotalTransform
+import ComplexGeometry.Divisor.Arc.PlaneArcOrder
+import ComplexGeometry.Surface.Blowup.Chart.DirectionChart
+import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Testing multiplicity in a vertical direction

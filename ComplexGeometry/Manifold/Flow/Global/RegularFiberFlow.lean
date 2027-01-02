@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
-public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Manifold.Flow.Global.Basic
+import ComplexGeometry.Manifold.Flow.Local.FiberTimeCoordinate
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # Flows of nonvanishing vertical fields on the regular locus

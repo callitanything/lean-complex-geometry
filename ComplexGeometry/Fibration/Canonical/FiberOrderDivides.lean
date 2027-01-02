@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
 public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
 import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Divisibility forced by regular fibers

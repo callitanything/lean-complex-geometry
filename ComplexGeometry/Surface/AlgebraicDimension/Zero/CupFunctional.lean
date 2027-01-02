@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CupDimension
-public import ComplexGeometry.Sheaf.Module.RationalExtension.DualMaps
-public import ComplexGeometry.Sheaf.Module.RationalExtension.LocalBasis
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CupDimension
+import ComplexGeometry.Sheaf.Module.RationalExtension.DualMaps
+import ComplexGeometry.Sheaf.Module.RationalExtension.LocalBasis
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
 
 /-!
 # A rank two obstruction to a vanishing rational product

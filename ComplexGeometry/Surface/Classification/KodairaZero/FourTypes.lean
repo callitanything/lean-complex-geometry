@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.Order
-public import ComplexGeometry.Surface.Classification.KodairaZero.Characterization
-public import ComplexGeometry.Surface.Classification.KodairaZero.HodgeRecognition
+import ComplexGeometry.Surface.Classification.KodairaZero.Order
+import ComplexGeometry.Surface.Classification.KodairaZero.Characterization
+import ComplexGeometry.Surface.Classification.KodairaZero.HodgeRecognition
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.Classification.KodairaZero.Recognition
+import ComplexGeometry.Surface.Intersection.Curvature.Periods
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The four types in algebraic dimension two and Kodaira dimension zero

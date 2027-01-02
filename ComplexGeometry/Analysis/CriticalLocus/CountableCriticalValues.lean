@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.CriticalLocus.RegularEquation
-public import ComplexGeometry.Analysis.Coordinate.RegularZeroSet
-public import ComplexGeometry.Topology.Map.Compact.CountableImage
+import ComplexGeometry.Analysis.CriticalLocus.RegularEquation
+import ComplexGeometry.Analysis.Coordinate.RegularZeroSet
+import ComplexGeometry.Topology.Map.Compact.CountableImage
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Countably many critical values of an analytic scalar function

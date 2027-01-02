@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Algebra.Lattice.Shear.ShearGenerators
-public import ComplexGeometry.Surface.Inoue.Group.IntegralPeriods
+import ComplexGeometry.Surface.Inoue.Group.IntegralPeriods
 
 /-!
 # Generating a shear lattice after an integral change of basis

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.DivisorSections
-import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+import ComplexGeometry.Curve.Divisor.Section.DivisorSections
 import ComplexGeometry.Fibration.Tube.Section.TubeGerm
+public import ComplexGeometry.Curve.Divisor.DivisorLine
+public import ComplexGeometry.Curve.Germ.CurvePole
+public import ComplexGeometry.LineBundle.Section.Restriction
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Meromorphic representatives over any open set

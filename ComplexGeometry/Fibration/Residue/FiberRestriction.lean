@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 
 /-!
 # Evaluation of a local family of pluricanonical sections

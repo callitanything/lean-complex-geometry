@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.Weight
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
 public import TauCeti.Analysis.Calculus.CoordinateDeriv
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import TauCeti.Geometry.Manifold.Complex.Orientation
+public import ComplexGeometry.Surface.Period.Trace.Weight
 
 /-!
 # Changing to real charts

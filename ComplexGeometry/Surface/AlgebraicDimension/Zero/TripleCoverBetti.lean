@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.IrregularityBound
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TripleCover
+import ComplexGeometry.Manifold.OneForm.Holomorphic.IrregularityBound
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TripleCover
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneForms
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # The real period bound in the cyclic triple cover test

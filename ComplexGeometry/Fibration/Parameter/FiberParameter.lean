@@ -1,7 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import ComplexGeometry.Curve.Point.Divisor
 
 /-!
 # Local parameters for a point on a complex curve

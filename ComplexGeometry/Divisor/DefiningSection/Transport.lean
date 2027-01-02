@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Divisor.DefiningSection.Basic
-public import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
-public import ComplexGeometry.LineBundle.Morphism.Iso
+import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
+import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
 
 /-!
 # Defining sections under a change of line bundle

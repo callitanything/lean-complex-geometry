@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
+import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
 public import ComplexGeometry.Sheaf.Period.Rational.PeriodCoordinateClass
+public import ANNS.ChapterII.TransitionEdges
 
 /-!
 # Simultaneous local primitives for the coordinates of a period class

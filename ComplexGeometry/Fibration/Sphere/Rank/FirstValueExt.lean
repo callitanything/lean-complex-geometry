@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Rank.FiberDetection
-public import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
+import ComplexGeometry.Sheaf.Fiber.Rank.FiberDetection
+import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
 
 /-!
 # First higher direct image sections are detected outside a finite subset

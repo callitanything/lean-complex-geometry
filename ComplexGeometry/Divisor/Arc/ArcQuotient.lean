@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Divisor.Multiplicity.MinimalCoefficient
 public import ComplexGeometry.Manifold.Function.Basic
 import ComplexGeometry.AnalyticSet.Arc.ArcExtension
+import ComplexGeometry.Curve.Germ.CurveDivisibility
 
 /-!
 # Extending a coefficient on the punctured base

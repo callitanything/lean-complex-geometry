@@ -1,6 +1,10 @@
 module
 
+public import Mathlib.CategoryTheory.Abelian.Basic
 public import ComplexGeometry.Topology.Orientation.Curve.CircleOrientation
+public import ComplexGeometry.Topology.Orientation.Curve.CircleCoordinate
+public import Mathlib.LinearAlgebra.Complex.Orientation
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Chart
 
 /-!
 # Local orientations on curves and counterclockwise circles

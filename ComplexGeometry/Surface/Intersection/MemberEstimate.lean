@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Length.RestrictionBound
-public import ComplexGeometry.Divisor.Structure.RestrictionBound
-public import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+import ComplexGeometry.Surface.Intersection.Length.RestrictionBound
+import ComplexGeometry.Divisor.Structure.RestrictionBound
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Divisor.Structure.SectionIncrement
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.ProperPencil
 
 /-!
 # An upper estimate by the degree against a moving divisor

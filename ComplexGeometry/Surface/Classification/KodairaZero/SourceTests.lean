@@ -1,6 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.MinimalModels
+import ComplexGeometry.Surface.Classification.KodairaZero.MinimalModels
+public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
+import ComplexGeometry.Surface.Classification.ClassDimensions
+import ComplexGeometry.Surface.Kodaira.Order
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Source invariants recognizing the four targets without a Kodaira dimension assumption

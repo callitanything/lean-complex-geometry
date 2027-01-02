@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductKernel
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductKernel
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import ComplexGeometry.Topology.Plane.PlaneCover
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
 
 /-!
 # Fiber surjectivity after filling a class projecting nontrivially to a rank-one base

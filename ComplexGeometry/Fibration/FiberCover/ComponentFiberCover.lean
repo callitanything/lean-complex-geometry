@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.FiberCover.ComponentFiberDegree
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.Fibration.FiberCover.ComponentFiberDegree
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+public import ComplexGeometry.Fibration.FiberCover.ComponentFiberEquiv
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # Local biholomorphy of the restriction on the entire fiber

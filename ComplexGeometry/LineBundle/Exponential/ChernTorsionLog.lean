@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Picard.Chern
-public import ComplexGeometry.LineBundle.Exponential.Range
+import ComplexGeometry.LineBundle.Exponential.Range
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Exponential.Class
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Logarithms of powers of a non-torsion class with torsion Chern class

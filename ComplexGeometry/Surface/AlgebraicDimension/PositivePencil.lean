@@ -1,9 +1,19 @@
 module
 
-public import ComplexGeometry.LineBundle.Growth.PencilBound
-public import ComplexGeometry.Surface.AlgebraicDimension.CommonPencil
-public import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
-public import ComplexGeometry.Surface.AlgebraicDimension.PencilBasePoints
+import ComplexGeometry.LineBundle.Growth.PencilBound
+import ComplexGeometry.Surface.AlgebraicDimension.CommonPencil
+import ComplexGeometry.Surface.AlgebraicDimension.PencilBasePoints
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Algebra.Polynomial.IndependentGenerators
+import ComplexGeometry.LineBundle.Growth.MeromorphicBound
+import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
+import ComplexGeometry.Manifold.Meromorphic.Field
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Divisor.Jet.QuotientValue
+import ComplexGeometry.LineBundle.Growth.Characterization
 
 /-!
 # Detecting algebraic dimension two by finite nonempty base loci

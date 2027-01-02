@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Gluing.PeriodValueLift
+import ComplexGeometry.Sheaf.Period.Gluing.PeriodValueLift
 public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
 
 /-!

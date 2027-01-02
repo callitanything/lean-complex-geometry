@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Family.InoueOverOpen
-public import ComplexGeometry.Fibration.Tube.Disc.OpenTubeHomology
-public import ComplexGeometry.Fibration.Connected.FiberTrace
-public import ComplexGeometry.Topology.Betti.VerticalCharacter
+import ComplexGeometry.Fibration.Connected.FiberTrace
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
+import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
+import ComplexGeometry.Topology.Betti.BettiCharacter
 
 /-!
 # Periods across the exceptional fibers of an Inoue fibration

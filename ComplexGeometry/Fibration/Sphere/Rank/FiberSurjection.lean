@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermSurjection
-public import ComplexGeometry.Fibration.Sphere.Rank.RankLower
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermSurjection
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Fibration.Sphere.Rank.FirstLocallyFree
 
 /-!
 # Lifting a class on a regular fiber to a neighborhood in the base

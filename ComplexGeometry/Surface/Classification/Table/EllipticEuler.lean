@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Vertical.VerticalEulerTest
-public import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
-public import ComplexGeometry.Surface.Classification.Table.EllipticNumbers
+import ComplexGeometry.Surface.Elliptic.Vertical.VerticalEulerTest
+import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Classification.Table.Membership
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
+import ComplexGeometry.Surface.MinimalModel.Cohomology
 
 /-!
 # The topological Euler characteristic of an elliptic surface

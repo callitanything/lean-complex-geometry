@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Alternative
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
 
 /-!
 # Positive self-intersection of every nonempty effective divisor in the rank one case

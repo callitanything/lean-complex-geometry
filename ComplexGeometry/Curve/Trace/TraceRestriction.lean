@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Trace.OpenDifferentialTrace
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Restriction of the differential trace to smaller opens

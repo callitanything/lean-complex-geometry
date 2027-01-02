@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroVanishing
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.RationalCases
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.PositiveDegree
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.RationalCases
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.PositiveDegree
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.GenusZero
+import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
 
 /-!
 # The two ends of the Kodaira dimension calculation over genus zero

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Map.FiberPowerCharts
 public import ComplexGeometry.Curve.Germ.CurveOrder
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import TauCeti.Geometry.Manifold.Complex.Chart
 
 /-!
 # Orders of germs in arbitrary compatible curve charts

@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Pairing.SurfacePairing
-public import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
+import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionEuler
 
 /-!
 # Pairing the integral classes of compact curves

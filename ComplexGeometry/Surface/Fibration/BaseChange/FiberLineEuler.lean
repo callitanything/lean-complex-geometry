@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineDimensions
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineDegreeZero
-public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineDimensions
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineDegreeZero
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Module.Curve.StalkParameter
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineKernel
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Cancellation of the parameter kernels in the Euler characteristic of a fiber

@@ -1,6 +1,6 @@
 module
-public import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 public import Mathlib.Topology.Homotopy.Lifting
 
 /-! # Compactness of a covering with a finite fiber -/

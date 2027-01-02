@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalEstimate
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Tensor.Iso
+import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
 
 /-!
 # The top two comparison numbers from the zeroth and first canonical twists

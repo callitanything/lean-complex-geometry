@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Charts.ParametricCharts
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import ComplexGeometry.Analysis.Gluing.Normal.NormalLimit
 
 /-!
 # Passing to the limit on overlapping charts

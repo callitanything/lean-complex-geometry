@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Interpolation
+import ComplexGeometry.Surface.Normalization.Interpolation
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Prescribing differences of values on pairs of branches

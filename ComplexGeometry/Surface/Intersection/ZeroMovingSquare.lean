@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.MovingSquare
+import ComplexGeometry.Surface.Intersection.MovingSquare
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Divisor.Multiplicity.MaximalVanishing
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Divisors of a pencil of square zero

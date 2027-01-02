@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Local.MinimalGenerators
-public import ComplexGeometry.Sheaf.Module.Curve.RelationGerm
-public import ComplexGeometry.Sheaf.Module.Rank.IndependentNear
+import ComplexGeometry.Sheaf.Module.Local.MinimalGenerators
+import ComplexGeometry.Sheaf.Module.Curve.RelationGerm
+import ComplexGeometry.Sheaf.Module.Rank.IndependentNear
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Sheaf.Support.PointSupport
 
 /-!
 # Finite frames of coherent modules on a smooth curve

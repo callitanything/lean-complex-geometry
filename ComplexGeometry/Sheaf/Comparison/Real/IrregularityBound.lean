@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.RealSpanBound
-public import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
-public import ComplexGeometry.Manifold.Topology.CompactHomology
-public import ComplexGeometry.Sheaf.Coherent.CartanSerre
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Algebra.LinearMap.RealSpanBound
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
+import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # The first Betti number and the irregularity of a compact complex manifold

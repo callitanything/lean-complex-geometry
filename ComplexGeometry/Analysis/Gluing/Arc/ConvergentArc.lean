@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Arc.ArcCompatibility
-public import ComplexGeometry.Analysis.Gluing.Normal.NormalSeries
+public import ComplexGeometry.Analysis.Gluing.Arc.ArcSubstitution
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Analysis.Gluing.Arc.TaylorArc
 
 /-!
 # Convergence and the first jet of a bounded power series

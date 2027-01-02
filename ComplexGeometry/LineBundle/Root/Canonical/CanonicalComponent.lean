@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Canonical.CanonicalRoot
-public import ComplexGeometry.LineBundle.Root.Component.ComponentEquiv
+import ComplexGeometry.LineBundle.Root.Component.ComponentEquiv
 public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
+public import ComplexGeometry.LineBundle.Root.Component.Basic
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Covering.CoverComponentEquiv
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Comparing components of canonical covers

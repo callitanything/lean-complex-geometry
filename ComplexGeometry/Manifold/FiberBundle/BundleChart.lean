@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.RegularFiber.FiberCoordinate
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.GlobalCoordinates
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.GlobalCoordinates
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberTransport
 
 /-!
 # Coordinates for the pullback of a holomorphic bundle to a vector space

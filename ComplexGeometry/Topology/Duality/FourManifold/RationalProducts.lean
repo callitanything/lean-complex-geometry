@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.CupDimension
-public import ComplexGeometry.Topology.Betti.BettiDuality
+import ComplexGeometry.Topology.Cohomology.Rational.CupDimension
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
+import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Coefficients
 
 /-!
 # Rational products on oriented compact four-manifolds of small second Betti number

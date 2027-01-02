@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.LocalDefect
+import ComplexGeometry.Surface.Period.Potential.LocalDefect
+public import ComplexGeometry.Surface.Period.Potential.LocalPotential
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+import ComplexGeometry.Surface.Period.Potential.SmoothExtension
 
 /-!
 # Differentiating a smooth splitting on overlaps

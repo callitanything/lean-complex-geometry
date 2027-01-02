@@ -4,6 +4,11 @@ public import ComplexGeometryHRR.StructureTodd
 public import ComplexGeometryHRR.ThreefoldTodd
 public import ComplexGeometryHRR.ToddFirstClass
 public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
+import AtiyahSinger.Geometry.CotangentSupport
+public import ANNS.ChapterIII.SerreMetricExistence
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 public section
 

@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
+import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
+public import ANNS.ChapterII.TransitionEdges
 
 /-!
 # The triangular transition attached to a rational Čech cocycle

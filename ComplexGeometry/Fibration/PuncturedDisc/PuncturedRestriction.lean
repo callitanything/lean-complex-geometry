@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCharacter
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.GDelta.MetrizableSpace
+public import TauCeti.Geometry.Manifold.Instances.NonzeroVectors
 
 /-!
 # Restricting a biholomorphism to the punctured model

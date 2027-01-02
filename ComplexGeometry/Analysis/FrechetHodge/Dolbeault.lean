@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.FrechetHodge.Index
+import ComplexGeometry.Analysis.FrechetHodge.Index
 public import ANNS.ChapterIII.CompactDolbeaultHodge
 public import ANNS.ChapterIII.ExcessDolbeault
+public import ComplexGeometry.Analysis.FrechetHodge.EvenOdd
+public import Mathlib.Algebra.Module.LinearMap.Index
 
 /-!
 # Index of the Dolbeault operator on a compact complex manifold

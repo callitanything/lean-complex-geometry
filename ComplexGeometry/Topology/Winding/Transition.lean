@@ -1,11 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CechDegreeOne
-public import ComplexGeometry.Topology.Cohomology.Cech.CechPullback
-public import ComplexGeometry.Topology.Cohomology.Evaluation.ChainEvaluation
+import ComplexGeometry.Topology.Cohomology.Cech.CechPullback
 public import ComplexGeometry.Topology.Winding.Period
-public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
+import ComplexGeometry.Topology.Homology.Singular.SingularPairing
 public import ANNS.ChapterII.SingularEdgeNatural
+public import ANNS.ChapterI.UCTNatural
 
 /-!
 # Local logarithms and integral periods

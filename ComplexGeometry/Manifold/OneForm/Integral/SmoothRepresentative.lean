@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.SmoothlyJoined
-public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
-public import ComplexGeometry.Manifold.Covering.Basic
+import ComplexGeometry.Manifold.Topology.SmoothlyJoined
+import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+import ComplexGeometry.Manifold.Covering.Basic
+public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Smooth representatives of path classes

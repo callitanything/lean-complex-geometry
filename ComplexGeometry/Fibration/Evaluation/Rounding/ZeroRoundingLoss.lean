@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
-public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
-public import ComplexGeometry.LineBundle.Picard.TorsionProduct
+import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+import ComplexGeometry.LineBundle.Picard.TorsionProduct
 
 /-!
 # A section cannot compensate for a nonzero rounding loss

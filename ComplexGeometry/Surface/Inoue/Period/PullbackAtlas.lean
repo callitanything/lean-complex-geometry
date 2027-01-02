@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.RegularFiber
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Surface.Inoue.Family.Models
+import ComplexGeometry.Surface.Inoue.Family.ModelFiber
+import ComplexGeometry.Surface.Inoue.Upper.Family.PatchFiber
 
 /-!
 # The intrinsic complex surface of every fiber after holomorphic base change

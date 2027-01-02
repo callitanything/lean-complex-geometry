@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Vertical.SaturatedField
-public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
+public import ComplexGeometry.Surface.Elliptic.Period.PeriodData
+public import ComplexGeometry.Surface.Elliptic.Vertical.VerticalPairing
+import ComplexGeometry.Surface.Elliptic.Vertical.VerticalPairingSign
 
 /-!
 # Testing vanishing against the saturated vertical field

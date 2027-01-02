@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
+public import ComplexGeometry.LineBundle.Morphism.HomAction
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # Differentiating the coefficients of composed and pulled-back line maps

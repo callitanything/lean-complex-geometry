@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
 public import TauCeti.LinearAlgebra.Exact
+public import ComplexGeometry.Sheaf.Cohomology.Basic
 
 /-!
 # Finiteness and vanishing from exact cohomology segments

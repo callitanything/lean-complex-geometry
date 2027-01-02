@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Analysis.Lattice.Sum.SquareLatticeSum
+public import Mathlib.Algebra.Module.Submodule.Defs
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # An injective grid index for a separated period group

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.DirectImage.Bidiscs
-public import ComplexGeometry.Analysis.Cousin.ReciprocalCousin
+public import ComplexGeometry.Sheaf.Stein.CoordinateBidisc
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+import ComplexGeometry.Sheaf.Open.Restriction.OpenPresentation
+import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+import ComplexGeometry.Surface.Blowup.Chart.Overlap
 
 /-!
 # A common annulus for the two affine blow-up charts

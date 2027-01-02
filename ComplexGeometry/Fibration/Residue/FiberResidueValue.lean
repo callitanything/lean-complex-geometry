@@ -3,7 +3,6 @@ module
 public import ComplexGeometry.Fibration.Residue.Sum.StructureResidueSum
 public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
 public import ComplexGeometry.Fibration.RegularFiber.Basic
-public import ComplexGeometry.Fibration.Adjunction.FiberJacobian
 
 /-!
 # A regular fiber residue in the preferred base frames

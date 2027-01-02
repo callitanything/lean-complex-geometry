@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import CompactSections
 public import ComplexGeometry.Manifold.Canonical.Ring.Compact
 
 /-!

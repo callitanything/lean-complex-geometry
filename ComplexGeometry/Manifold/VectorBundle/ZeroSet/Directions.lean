@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SphereExtension
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SphereExtension
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.DirectionDegree
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.TopHomology
 public import TauCeti.Geometry.Sphere.Connected

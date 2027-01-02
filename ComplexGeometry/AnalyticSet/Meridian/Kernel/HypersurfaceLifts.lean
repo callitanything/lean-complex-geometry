@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceKernel
-public import ComplexGeometry.Divisor.Meridian.MeridianLifts
-public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceKernel
+import ComplexGeometry.Divisor.Meridian.MeridianLifts
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.EMetricSpace.Paracompact
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Divisor.Component.ComponentLocus
 
 /-!
 # A simultaneous holomorphic lift of rational classes on a complement

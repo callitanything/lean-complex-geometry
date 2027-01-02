@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Local.FiberTimeCoordinate
-public import ComplexGeometry.Manifold.Flow.Local.TrajectoryUniqueness
+import ComplexGeometry.Manifold.Flow.Local.TrajectoryUniqueness
+public import ComplexGeometry.Manifold.Flow.Local.TrajectoryAt
 
 /-!
 # Holomorphic dependence on the initial point in a fiber

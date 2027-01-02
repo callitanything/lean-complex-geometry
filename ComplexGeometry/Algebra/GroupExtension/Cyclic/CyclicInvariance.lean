@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Algebra.Character.InvariantCharacters
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Testing invariance on a single lift of a cyclic generator

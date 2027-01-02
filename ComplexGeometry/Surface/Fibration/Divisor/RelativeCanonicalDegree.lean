@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # The canonical degree on every component of a relatively minimal fiber

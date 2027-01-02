@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.RestrictedFrame
-public import ComplexGeometry.Divisor.Equation.LocalContraction
-public import ComplexGeometry.Fibration.Parameter.PullFiberParameter
+import ComplexGeometry.Sheaf.Module.Frame.RestrictedFrame
+import ComplexGeometry.Divisor.Equation.LocalContraction
+import ComplexGeometry.Fibration.Parameter.PullFiberParameter
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberIdealFirstMap
+public import ComplexGeometry.Fibration.Parameter.FiberParameter
+public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarStalk
 
 /-!
 # The local equation of the ideal inclusion over a tube

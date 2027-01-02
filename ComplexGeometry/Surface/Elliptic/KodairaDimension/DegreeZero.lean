@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.EllipticOrbifoldDegree
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldZero
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.EllipticOrbifoldDegree
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldZero
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
 
 /-!
 # The six degree zero cases and the sign test in degree twelve

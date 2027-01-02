@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.Period.ContinuousSlope
-public import ComplexGeometry.Torus.EllipticCurve.Lift
+import ComplexGeometry.Surface.EllipticBundle.Period.ContinuousSlope
+import ComplexGeometry.Torus.EllipticCurve.Lift
+public import ComplexGeometry.Manifold.FiberBundle.BundleChart
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # Comparing lifted fiber coordinates with local bundle charts

@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.IsotropicPower
-public import ComplexGeometry.Surface.Intersection.Index.Proportionality
-public import ComplexGeometry.Surface.Intersection.NonnegativeSquare
+import ComplexGeometry.Surface.Intersection.Adjoint.IsotropicPower
+import ComplexGeometry.Surface.Intersection.Index.Proportionality
+import ComplexGeometry.Surface.Intersection.NonnegativeSquare
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Intersection.Adjoint.FreePencil
+import ComplexGeometry.Surface.Intersection.Index.Determinant
 
 /-!
 # The numerical alternative to a free negative pencil

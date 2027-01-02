@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Upper.Branch
-public import ComplexGeometry.Surface.Inoue.Upper.LogPeriod
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlasPeriod
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyPeriod
+import ComplexGeometry.Surface.Inoue.Upper.Family.PatchGerm
+import ComplexGeometry.Surface.Inoue.Upper.Family.PatchRestriction
+import ComplexGeometry.Surface.Inoue.Upper.Height
 
 /-!
 # The log-height period of a locally covered family

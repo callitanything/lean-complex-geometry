@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CommonCurveCoordinate
 public import ComplexGeometry.AnalyticSet.Equation.RegularEquation
-public import ComplexGeometry.Curve.Map.CurveRamification
+import ComplexGeometry.Curve.Map.CurveRamification
+public import ComplexGeometry.Curve.Germ.CurveOrder
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Geometry.Manifold.Algebra.LieGroup
 
 /-!
 # Comparing two local equations at a point of intersection

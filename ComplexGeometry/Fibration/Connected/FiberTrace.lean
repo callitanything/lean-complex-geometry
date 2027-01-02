@@ -2,11 +2,12 @@ module
 
 public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
-public import ComplexGeometry.Curve.Chart.CurveCharts
+import ComplexGeometry.Curve.Chart.CurveCharts
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Topology.DiscreteSubset
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Topology.Connected.TotallyDisconnected
+import ComplexGeometry.Topology.Connectedness.TraceConnected
 
 /-!
 # Removing a closed discrete set of fibers of a holomorphic map

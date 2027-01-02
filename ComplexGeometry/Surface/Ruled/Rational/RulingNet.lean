@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.ResolvePair
-public import ComplexGeometry.Surface.Ruled.Rational.RulingPair
-public import ComplexGeometry.LineBundle.Tensor.Adjoint
+import ComplexGeometry.Surface.Ruled.Rational.ResolvePair
+import ComplexGeometry.Surface.Ruled.Rational.RulingPair
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # A generated net of square one above a ruling of genus zero

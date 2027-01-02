@@ -1,10 +1,11 @@
 module
 
 public import ComplexGeometry.Curve.Divisor.DivisorLine
-public import ComplexGeometry.LineBundle.Section.DenseExtension
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
+import ComplexGeometry.LineBundle.Section.DenseExtension
+import ComplexGeometry.LineBundle.Frame.LocalFrame
 public import ComplexGeometry.Curve.Germ.CurvePole
-public import ComplexGeometry.Curve.Germ.CurveFactor
+import ComplexGeometry.Curve.Germ.CurveFactor
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Meromorphic description of sections of a divisor line

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # A differential criterion for local biholomorphisms

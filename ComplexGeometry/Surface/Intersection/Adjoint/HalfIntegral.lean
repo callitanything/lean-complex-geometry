@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.Isotropic
-public import ComplexGeometry.Surface.Intersection.Adjoint.Threshold
+import ComplexGeometry.Surface.Intersection.Adjoint.Isotropic
+import ComplexGeometry.Surface.Intersection.Adjoint.Threshold
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Intersection.Adjoint.RationalComponent
+import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # A half-integral threshold from the strict determinant inequality

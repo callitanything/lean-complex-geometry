@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
-public import ComplexGeometry.Manifold.Embedding.SliceAtlas
-public import ComplexGeometry.AnalyticSet.Smooth.SmoothDisjointUnion
-public import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
+import ComplexGeometry.AnalyticSet.Smooth.SmoothDisjointUnion
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Infinitely many smooth points of the support on each component

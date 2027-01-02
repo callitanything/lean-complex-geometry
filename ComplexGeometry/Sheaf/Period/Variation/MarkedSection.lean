@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Variation.TubeSection
-public import ComplexGeometry.Topology.FiberBundle.Transport.MarkedTubes
+import ComplexGeometry.Sheaf.Period.Variation.TubeSection
+import ComplexGeometry.Topology.FiberBundle.Transport.MarkedTubes
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # One section realizing a marked class throughout a parameter neighborhood

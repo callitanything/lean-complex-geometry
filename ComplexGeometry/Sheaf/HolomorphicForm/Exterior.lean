@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.HolomorphicForm.Regular
 public import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
+import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Canonical
 
 /-!
 # The exterior derivative of holomorphic forms

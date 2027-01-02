@@ -1,11 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.Section
+import ComplexGeometry.LineBundle.Chern.Section
 public import TauCeti.Topology.VectorBundle.EulerClass
 public import TauCeti.Topology.VectorBundle.RestrictScalars
 public import TauCeti.Topology.FiberBundle.Countable
 public import TauCeti.Topology.FiberBundle.Separation
 public import TauCeti.Topology.FiberBundle.LocallyCompact
+public import ComplexGeometry.LineBundle.Bundle
+public import ComplexGeometry.LineBundle.Chern.Basic
 
 /-!
 # The exponential first Chern class on the punctured bundle

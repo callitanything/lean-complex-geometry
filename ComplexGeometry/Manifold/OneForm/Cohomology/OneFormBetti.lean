@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Integral.OneFormNaturality
-public import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRham
-public import ComplexGeometry.Topology.Betti.BettiCharacter
+import ComplexGeometry.Manifold.OneForm.Integral.OneFormNaturality
+import ComplexGeometry.Topology.Betti.BettiCharacter
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ClosedOneForm
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormRealization
+import ComplexGeometry.Topology.Betti.VerticalCharacter
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Closed forms when the first Betti number is zero or one

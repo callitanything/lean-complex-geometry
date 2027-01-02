@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.FiberwiseInoue
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Surface.Inoue.Map.Equivalence
 
 /-!
 # Fiberwise Inoue coordinates and restriction to an open set of the base

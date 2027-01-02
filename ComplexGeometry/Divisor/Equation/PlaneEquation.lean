@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Divisor.Multiplicity.SmoothSupportAt
-public import ComplexGeometry.LineBundle.Section.AssociatedSections
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
-public import ComplexGeometry.Analysis.PlaneCurve.VerticalOrder
+import ComplexGeometry.LineBundle.Section.AssociatedSections
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
 
 /-!
 # Local equations of a section in a plane parametrization

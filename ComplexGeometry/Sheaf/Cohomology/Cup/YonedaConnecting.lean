@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Cup.Yoneda
-public import ComplexGeometry.Algebra.Homological.Boundary.NineDiagram
+import ComplexGeometry.Algebra.Homological.Boundary.NineDiagram
 
 /-!
 # The connecting map of the first factor

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.GermPersistence
+import ComplexGeometry.Manifold.Germ.GermPersistence
 public import ComplexGeometry.Manifold.Germ.ScalarGerm
 
 /-!

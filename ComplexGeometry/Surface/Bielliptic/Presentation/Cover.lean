@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Ascent
-public import ComplexGeometry.Algebra.GroupExtension.Central.SplitLattices
+import ComplexGeometry.Algebra.GroupExtension.Central.SplitLattices
+public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.EllipticBundle.Tower
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryDescent
 
 /-!
 # Finite covers of a bi-elliptic surface

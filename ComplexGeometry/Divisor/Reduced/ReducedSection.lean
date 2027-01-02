@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedCartier
-public import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
+import ComplexGeometry.Divisor.Reduced.ReducedCartier
+import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
 public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
 
 /-!
 # The canonical section for the reduced support

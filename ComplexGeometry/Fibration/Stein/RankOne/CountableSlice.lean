@@ -2,8 +2,12 @@ module
 
 import Mathlib.Topology.Separation.CompletelyRegular
 
-public import ComplexGeometry.Fibration.Stein.RankOne.ScalarFactor
-public import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+import ComplexGeometry.Fibration.Stein.RankOne.ScalarFactor
+import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Topology.Map.Compact.CountableImage
+import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!
 # Images of scalar fibers in rank one

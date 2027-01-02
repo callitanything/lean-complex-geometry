@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
 public import ComplexGeometry.Topology.Winding.Period
+import ComplexGeometry.Manifold.OneForm.Integral.SmoothRepresentative
 
 /-!
 # Periods of the logarithmic form of a nonvanishing function

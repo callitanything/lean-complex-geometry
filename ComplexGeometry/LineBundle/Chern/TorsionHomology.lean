@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Component.Order
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.LineBundle.Root.Component.Order
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Torsion line bundles detected by integral first homology

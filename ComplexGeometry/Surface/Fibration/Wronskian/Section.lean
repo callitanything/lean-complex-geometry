@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Wronskian.Coordinates
-public import ComplexGeometry.LineBundle.Section.Differential.BracketLinear
+import ComplexGeometry.LineBundle.Section.Differential.BracketLinear
 
 /-!
 # The relative Wronskian of two sections on a surface

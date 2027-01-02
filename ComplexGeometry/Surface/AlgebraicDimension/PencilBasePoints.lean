@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.PencilSpecialization
-public import ComplexGeometry.Divisor.Equation.CoprimeDivisors
-public import ComplexGeometry.Surface.AlgebraicDimension.PencilIntersection
+import ComplexGeometry.LineBundle.Meromorphic.PencilSpecialization
+import ComplexGeometry.Divisor.Equation.CoprimeDivisors
+import ComplexGeometry.Surface.AlgebraicDimension.PencilIntersection
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
 # Elimination of pencil base points in algebraic dimension at most one

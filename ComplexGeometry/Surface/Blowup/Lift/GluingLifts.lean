@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.Arc
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 
 /-!
 # Gluing local lifts by uniqueness away from the center

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberSupportGenus
-public import ComplexGeometry.Surface.Divisor.Component.ReducedCriterion
+import ComplexGeometry.Surface.Fibration.Divisor.FiberSupportGenus
+import ComplexGeometry.Surface.Divisor.Component.ReducedCriterion
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # The primitive divisor of a multiple elliptic fiber is reduced

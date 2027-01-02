@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Connected.ConnectedDivisorSections
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedDivisorSections
+public import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
 
 /-!
 # All functions on a numerically connected curve are constant

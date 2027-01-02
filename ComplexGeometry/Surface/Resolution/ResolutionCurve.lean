@@ -2,7 +2,15 @@ module
 
 public import ComplexGeometry.Surface.Resolution.CurveResolution
 public import ComplexGeometry.Curve.Normalization.Basic
-public import ComplexGeometry.Divisor.Reduced.SmoothSupportLength
+import ComplexGeometry.Divisor.Reduced.SmoothSupportLength
+public import ComplexGeometry.Manifold.Embedding.SliceAtlas
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
+import ComplexGeometry.Surface.Blowup.Transform.StrictCycle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # The normalization map from the final smooth curve

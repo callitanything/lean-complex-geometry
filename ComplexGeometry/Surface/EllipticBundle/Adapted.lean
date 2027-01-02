@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.Local
+import ComplexGeometry.Surface.EllipticBundle.Local
 public import ComplexGeometry.Manifold.Canonical.Descent.CoverCoordinate
-public import ComplexGeometry.Manifold.Product.ProductCharts
+import ComplexGeometry.Manifold.Product.ProductCharts
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Local volume coordinates on the universal cover of an elliptic bundle

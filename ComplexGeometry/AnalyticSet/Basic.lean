@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.CoordinateSections
+import ComplexGeometry.Manifold.Chart.CoordinateSections
+public import ComplexGeometry.Manifold.Function.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Closed analytic subsets of complex manifolds

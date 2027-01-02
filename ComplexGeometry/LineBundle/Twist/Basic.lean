@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.LineBundle.Tensor.Local
-public import ComplexGeometry.Manifold.Canonical.Section.PowerModule
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Manifold.Canonical.Section.PowerModule
 
 /-!
 # Writing sections in the frames of the twisting line bundle

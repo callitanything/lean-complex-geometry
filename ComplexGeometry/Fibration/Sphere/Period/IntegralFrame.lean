@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedValueFrame
-public import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
+import ComplexGeometry.Sheaf.Fiber.Reduced.ReducedValueFrame
+import ComplexGeometry.Fibration.Sphere.Period.IntegralImage
 public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicReducedValue
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # An integral frame when the first direct image is a line

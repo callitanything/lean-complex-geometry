@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Open.OpenDifferential
+import ComplexGeometry.Manifold.Open.OpenDifferential
 public import ComplexGeometry.Fibration.Adjunction.FiberJacobian
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 
 /-!
 # Fiber adjunction inside an open tube

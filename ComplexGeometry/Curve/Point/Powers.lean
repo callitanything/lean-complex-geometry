@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Point.Evaluation
-public import ComplexGeometry.Curve.Degree.NegativePower
+import ComplexGeometry.Curve.Point.Evaluation
+import ComplexGeometry.Curve.Degree.NegativePower
+public import ComplexGeometry.Curve.Point.Section
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # Powers of a point line with a section avoiding that point

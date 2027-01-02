@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.Gluing
+import ComplexGeometry.Surface.Period.Potential.Gluing
+public import ComplexGeometry.Surface.Period.Potential.LinearCombination
 
 /-!
 # The global potential criterion

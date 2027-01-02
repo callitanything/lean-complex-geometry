@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.GlobalShear
-public import ComplexGeometry.Surface.EllipticBundle.Period.SkewPeriods
+import ComplexGeometry.Surface.EllipticBundle.GlobalShear
+import ComplexGeometry.Surface.EllipticBundle.Period.SkewPeriods
+public import ComplexGeometry.Surface.EllipticBundle.FiberOrigin
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
 
 /-!
 # The complex torus underlying a topologically split elliptic bundle

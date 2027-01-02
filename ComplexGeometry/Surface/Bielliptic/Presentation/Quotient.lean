@@ -1,9 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Presentation.Product
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Torus
-public import ComplexGeometry.Manifold.Quotient.FreePair
-public import ComplexGeometry.Manifold.Product.ProductCharts
+import ComplexGeometry.Manifold.Quotient.FreePair
+import ComplexGeometry.Manifold.Product.ProductCharts
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Surface.Classification.CoverClasses
+import ComplexGeometry.Torus.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The holomorphic quotient associated with bi-elliptic data

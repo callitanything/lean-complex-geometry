@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
 public import ANNS.ChapterI.LineExponential
+public import ComplexGeometry.Topology.Homology.Singular.SingularTriangle
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
 
 /-!
 # Integer increments of normalized logarithms on singular edges

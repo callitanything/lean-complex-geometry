@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
-public import ComplexGeometry.Surface.EllipticBundle.Tower
-public import ComplexGeometry.Algebra.GroupExtension.Central.NonabelianExtension
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Surface.EllipticBundle.Tower
+import ComplexGeometry.Algebra.GroupExtension.Central.NonabelianExtension
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.Inoue.Upper.VerticalCommutator
+import ComplexGeometry.Surface.Kodaira.Order
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryCriterion
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
 
 /-!
 # Ascending the Kodaira classes through finite covers

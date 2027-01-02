@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometryHRR.DolbeaultDifferential
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Index
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Euler
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 
 @[expose] public section
 

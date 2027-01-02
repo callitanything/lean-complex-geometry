@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalInfinity
 public import ComplexGeometry.Surface.Exceptional.Normal.NormalModel
+public import ComplexGeometry.Analysis.Gluing.Normal.InverseCoefficients
+public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalDiscs
 
 /-!
 # Local expressions in the two charts of the blow-up

@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.Membership
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.Kodaira.Order
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
+import ComplexGeometry.Surface.MinimalModel.Reduction
 
 /-!
 # The two kinds of Kodaira surfaces within the sixth class

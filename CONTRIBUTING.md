@@ -32,6 +32,12 @@ lake build +ComplexGeometry.Curve.LinearSeries.Interpolation
 - For a new public theorem in the core library, give a use case in [Examples](Tests/Examples.lean) or [SurfaceExamples](Tests/SurfaceExamples.lean) and add a `#print axioms` entry to [Axioms](Tests/Axioms.lean). The optional package has its own [HRR tests](hrr/Tests/HRR.lean).
 - The checker permits only `propext`, `Classical.choice` and `Quot.sound` as axioms. It rejects proof placeholders, new axioms and `native_decide`, including the corresponding keywords in Lean comments.
 
+## Keep rebuilds small
+
+Lake rebuilds the modules that read the public part of a changed module, directly or through a chain of `public import`. A change to a comment or to the proof of a theorem does not change the public part, so it usually rebuilds one module. Modules that use `import all` also read the proofs. In a new module, write `public import` only for modules whose names occur in public statements or in the bodies of exposed definitions, including their proof fields. Use `import` for modules that only proofs need. `lake shake` reports imports that are unused or need not be public. It can miss a name used in a proof field of an exposed definition, so build after changing imports. An import reported as unused may also fix the order in which instances are tried, or provide a derived lemma.
+
+[scripts/imports.py](scripts/imports.py) computes from the import lines how many core modules a public change rebuilds on average, and [check.py](check.py) fails above the [limit](Tests/imports.json). Pass module names to see the count for each of them. Lower the limit when an improvement is meant to last.
+
 ## Check changes to the public interface
 
 The [core list](Tests/interface.txt) and the [optional list](hrr/Tests/interface.txt) contain fully qualified names, sorted with no duplicates. Choose the list by the module defining the declaration. For example, `ComplexGeometry.noether_formula` is in the optional package. Include the main results and the lemmas that describe the operations users need. The checker recursively adds project definitions and inductive types used in these statements. It excludes instance declarations from this traversal. It also tracks the core definitions needed by the optional package. An ordinary core check reads those names from the optional snapshot and needs no optional build.

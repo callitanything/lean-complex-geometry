@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.TorusCover.TorusTower
+import ComplexGeometry.Surface.TorusCover.TorusTower
+import ComplexGeometry.Manifold.Covering.FiniteCover
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Torus.FirstBetti
 public import ComplexGeometry.Torus.Betti
-public import ComplexGeometry.Manifold.Covering.FiniteCover
 
 /-!
 # First Betti obstructions for compact unramified covers

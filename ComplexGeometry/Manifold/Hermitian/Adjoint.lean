@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
-public import ComplexGeometry.Manifold.Hermitian.Operators
+import ComplexGeometry.Manifold.Hermitian.Operators
 public import ANNS.ChapterIII.LefschetzBidegrees
+public import ComplexGeometry.Manifold.Hermitian.TotalForm
+import ComplexGeometry.Manifold.Hermitian.Pointwise
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Wedge
 
 /-!
 # Adjoints on forms of fixed degree

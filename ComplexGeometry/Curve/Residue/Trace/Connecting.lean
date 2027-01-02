@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Curve.Residue.Trace.Cutoff
-public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.ClassOfLifts
+import ComplexGeometry.Curve.Residue.Trace.Cutoff
+import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.ClassOfLifts
+public import ComplexGeometry.Curve.Residue.Trace.Disc
+public import ComplexGeometry.Curve.Residue.Trace.Value
+public import ComplexGeometry.Sheaf.Duality.Trace
+public import TauCeti.Analysis.Contour.Residue.Basic
+import ComplexGeometry.Curve.Residue.Trace.Integral
+import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Cutoff
 
 /-!
 # The trace of a class given by a singularity

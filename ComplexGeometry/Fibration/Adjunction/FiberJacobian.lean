@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.NormalChange
-public import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
-public import ComplexGeometry.Manifold.Derivative.NormalDeterminant
+import ComplexGeometry.Algebra.AlternatingForm.NormalChange
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
+import ComplexGeometry.Manifold.Derivative.NormalDeterminant
+public import ComplexGeometry.Algebra.AlternatingForm.NormalDeterminant
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # The Jacobian of a parametrized smooth fiber

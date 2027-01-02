@@ -1,7 +1,18 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.DivisorWedge
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveSmooth
-public import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.DivisorWedge
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveSmooth
+import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Power.FlatJacobian
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-! # The differential wedge for two class VII curves -/
 

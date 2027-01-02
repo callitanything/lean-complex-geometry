@@ -1,9 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Duality.Groups.Basic
 public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Cohomology
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.DualBound
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 public import ANNS.ChapterIII.SerreSheafGroup
 
 /-!

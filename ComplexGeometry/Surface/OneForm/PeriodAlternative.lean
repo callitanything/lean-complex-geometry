@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.ZeroCombination
-public import ComplexGeometry.Surface.OneForm.PeriodWedgeCurve
-public import ComplexGeometry.Curve.Topology.GenusBound
+import ComplexGeometry.Surface.OneForm.ZeroCombination
+import ComplexGeometry.Surface.OneForm.PeriodWedgeCurve
+import ComplexGeometry.Curve.Topology.GenusBound
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.OneForm.Wedge
 
 /-!
 # A period curve or a period combination vanishing at a point

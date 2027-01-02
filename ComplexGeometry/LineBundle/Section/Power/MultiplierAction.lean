@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.MultiplierDegree
-public import ComplexGeometry.Topology.GroupAction.Proper.FiniteDisplacement
+import ComplexGeometry.LineBundle.Section.Power.MultiplierDegree
+import ComplexGeometry.Topology.GroupAction.Proper.FiniteDisplacement
 public import ComplexGeometry.Topology.PuncturedSpace.WeightedHeight
+public import ComplexGeometry.LineBundle.Section.Power.PairMultiplierCover
 
 /-! # Proper discontinuity of the diagonal multiplier action -/
 

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.IdentifiedModels
+import ComplexGeometry.Manifold.Chart.IdentifiedModels
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
-public import ComplexGeometry.Manifold.Product.ComplexProductModel
+import ComplexGeometry.Manifold.Product.ComplexProductModel
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Injectivity from a base projection and an immersed fiber parameter

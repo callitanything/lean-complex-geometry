@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Period.RegularFlowDiscriminant
-public import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
-public import ComplexGeometry.Manifold.VectorField.RelatedVelocity
+import ComplexGeometry.Manifold.Flow.Period.RegularFlowDiscriminant
+import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
+import ComplexGeometry.Manifold.VectorField.RelatedVelocity
+public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
 
 /-!
 # Equality of return lattices along a map injective on the source fiber

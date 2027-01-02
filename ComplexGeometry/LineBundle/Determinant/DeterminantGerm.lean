@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleGermValue
-public import ComplexGeometry.LineBundle.Determinant.DeterminantSection
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleGermValue
+public import ComplexGeometry.LineBundle.Determinant.DeterminantLine
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermEvaluation
 
 /-!
 # Detecting the exterior product by evaluating germs

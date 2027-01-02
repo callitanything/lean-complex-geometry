@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Lift.OpenCoveringLift
+import ComplexGeometry.Topology.Covering.Lift.OpenCoveringLift
 public import ComplexGeometry.Topology.Winding.DiscWinding
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
 
 /-!
 # Finite index of a proper open map to a punctured disc

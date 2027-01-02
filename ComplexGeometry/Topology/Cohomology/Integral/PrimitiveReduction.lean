@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.PrimitiveContent
+import ComplexGeometry.Algebra.AbelianGroup.PrimitiveContent
 public import ComplexGeometry.Topology.Period.Character.CochainCharacters
 
 /-!

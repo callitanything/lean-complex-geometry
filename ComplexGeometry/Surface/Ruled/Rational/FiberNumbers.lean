@@ -1,12 +1,24 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.IsotropicPair
-public import ComplexGeometry.Surface.Ruled.BundleCriterion
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.SphereBundle
-public import ComplexGeometry.Surface.Intersection.PencilFiber
-public import ComplexGeometry.Surface.Divisor.Component.ReducedMultiplicityOne
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleImage
+import ComplexGeometry.Surface.Ruled.BundleCriterion
+import ComplexGeometry.Surface.Divisor.Component.ReducedMultiplicityOne
+import ComplexGeometry.AnalyticSet.Component.IrreducibleImage
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.Manifold.FiberBundle.BundleFiberAtlas
+import ComplexGeometry.Manifold.FiberBundle.BundleSection
+import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 
 /-!
 # An irreducible fiber of a ruling and its canonical degree

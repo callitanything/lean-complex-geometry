@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Identity
-public import ComplexGeometry.Fibration.Curve.CurveOpenMap
-public import ComplexGeometry.Manifold.Open.OpenDifferential
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Identity
+import ComplexGeometry.Fibration.Curve.CurveOpenMap
+import ComplexGeometry.Manifold.Open.OpenDifferential
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Scalar primitives of a nonzero holomorphic form on an open subset

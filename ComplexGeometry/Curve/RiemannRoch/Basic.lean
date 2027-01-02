@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Degree.Basic
 import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Curve.RiemannRoch.DivisorIndex
 
 /-!
 # Riemann–Roch for a holomorphic line on a compact connected smooth curve

@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.CurveImage
-public import ComplexGeometry.Surface.Divisor.Component.OrthogonalSupport
-public import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Divisor.Component.OrthogonalSupport
+import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Component.IsotropicPart
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # A genus-one part of a pluricanonical divisor in Kodaira dimension zero

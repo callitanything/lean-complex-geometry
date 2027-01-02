@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.LineBundle.Morphism.GlobalSectionMap
+public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.Sheaf.Stalk.StalkExact
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # Sections of an invertible module on an effective divisor

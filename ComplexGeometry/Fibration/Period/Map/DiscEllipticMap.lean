@@ -1,8 +1,19 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Map.TubeMapPullback
-public import ComplexGeometry.Fibration.Period.Map.TubePeriodMap
-public import ComplexGeometry.Fibration.Curve.SurjectiveFibers
+import ComplexGeometry.Fibration.Period.Map.TubeMapPullback
+import ComplexGeometry.Fibration.Period.Map.TubePeriodMap
+import ComplexGeometry.Fibration.Curve.SurjectiveFibers
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Torus.EllipticCurve.Cohomology
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import TauCeti.Geometry.Manifold.Algebra.SMul
 
 /-!
 # From period classes to a holomorphic surjection on every fiber of a disc tube

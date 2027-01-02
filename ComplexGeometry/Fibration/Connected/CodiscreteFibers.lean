@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Map.Connected.DenseFibers
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Topology.Map.Connected.DenseFibers
 public import Mathlib.Topology.DiscreteSubset
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ChartedSpace
+import ComplexGeometry.Curve.Chart.CurveParameter
 
 /-!
 # Passing from connected fibers off a discrete set to every fiber

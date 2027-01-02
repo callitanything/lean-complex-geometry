@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Support.ParameterPointSupport
-public import ComplexGeometry.Sheaf.Module.Curve.CurveLocallyFree
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageSpecialization
+import ComplexGeometry.Sheaf.Support.ParameterPointSupport
+import ComplexGeometry.Sheaf.Module.Curve.CurveLocallyFree
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageSpecialization
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Sheaf.Support.PointSupport
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Sheaf.Module.Curve.CurveFreeTuple
 
 /-!
 # Local freeness of the first direct image for surface fibrations

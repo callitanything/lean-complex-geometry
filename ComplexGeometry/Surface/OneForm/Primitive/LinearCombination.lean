@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.Primitive.CriticalLocus
 public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
-public import ComplexGeometry.Manifold.Germ.ScalarGerm
 public import ComplexGeometry.Manifold.Germ.GermPersistence
+public import ComplexGeometry.Manifold.Germ.ScalarGerm
+public import ComplexGeometry.Surface.OneForm.Primitive.CriticalLocus
 
 /-!
 # Local primitives of period forms and their linear combinations

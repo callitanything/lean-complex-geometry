@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Cohomology.EquivPullback
+import ComplexGeometry.LineBundle.Cohomology.EquivPullback
 public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
 # Transport of Euler characteristics and orders across model spaces

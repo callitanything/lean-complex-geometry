@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Structure.DivisorAdditionSequence
-public import ComplexGeometry.LineBundle.Tensor.Evaluation
+public import ComplexGeometry.Divisor.Structure.DivisorModuleIso
 
 /-!
 # Restriction from a divisor to a residual divisor

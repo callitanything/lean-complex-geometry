@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.TransverseJacobian
+import ComplexGeometry.Surface.Intersection.Equation.TransverseJacobian
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+import ComplexGeometry.Surface.Intersection.Equation.RankTwoQuotient
 
 /-!
 # Regularity of the Jacobian divisor

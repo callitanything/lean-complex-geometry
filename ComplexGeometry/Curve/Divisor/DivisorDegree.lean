@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.DivisorClass
+import ComplexGeometry.Curve.Divisor.DivisorClass
 public import Mathlib.Algebra.BigOperators.Finprod
+public import ComplexGeometry.Curve.Divisor.DivisorLine
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Degree of a divisor on a compact curve

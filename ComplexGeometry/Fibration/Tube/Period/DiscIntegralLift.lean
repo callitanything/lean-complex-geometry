@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Period.DiscRationalLift
-public import ComplexGeometry.Fibration.Tube.Disc.FiniteDiscHomology
-public import ComplexGeometry.Fibration.Tube.Period.TubeClassMultiple
+import ComplexGeometry.Fibration.Tube.Period.DiscRationalLift
+import ComplexGeometry.Fibration.Tube.Disc.FiniteDiscHomology
+import ComplexGeometry.Fibration.Tube.Period.TubeClassMultiple
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Simultaneous integral realizations on a disc with irreducible central fiber

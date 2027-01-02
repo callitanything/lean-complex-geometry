@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Poincare.ComplexPrimitive
-public import ComplexGeometry.Surface.OneForm.DeRham.AxisPrimitive
+import ComplexGeometry.Analysis.Poincare.ComplexPrimitive
+import ComplexGeometry.Surface.OneForm.DeRham.AxisPrimitive
 public import ComplexGeometry.Surface.OneForm.DeRham.Exterior
 
 /-!

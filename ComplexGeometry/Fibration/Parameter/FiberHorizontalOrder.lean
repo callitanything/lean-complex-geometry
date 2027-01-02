@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.CurveMultiplicity
-public import ComplexGeometry.Fibration.Parameter.ParameterMultiplicity
+import ComplexGeometry.Fibration.Parameter.ParameterMultiplicity
 public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Divisor.Multiplicity.OrderPullback
 
 /-!
 # The full fiber order on a curve in an open tube

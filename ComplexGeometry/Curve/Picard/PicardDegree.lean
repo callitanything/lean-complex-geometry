@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Divisor.DivisorPresentation
+public import ComplexGeometry.Curve.Point.Divisor
+import ComplexGeometry.Curve.RiemannRoch.DivisorIndex
 
 /-!
 # The degree homomorphism on the Picard group of a compact connected curve

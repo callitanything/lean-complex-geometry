@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Classification.Irregularity
-public import ComplexGeometry.Fibration.Sphere.Rank.RankBound
-public import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Surface.Bielliptic.Classification.Irregularity
+import ComplexGeometry.Fibration.Sphere.Rank.RankBound
+import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Classification.Basic
 
 /-!
 # The first higher direct image for bi-elliptic fibers over the sphere

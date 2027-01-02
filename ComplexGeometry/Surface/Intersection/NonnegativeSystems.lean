@@ -1,7 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.NefOnCurves
-public import ComplexGeometry.Surface.AlgebraicDimension.ProperPencil
+import ComplexGeometry.Surface.AlgebraicDimension.ProperPencil
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Reduced.ReducedUnion
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.Normalization.Euler
 
 /-!
 # Two sources of nonnegativity on all curves

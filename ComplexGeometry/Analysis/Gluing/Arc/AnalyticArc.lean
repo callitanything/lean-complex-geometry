@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Arc.ConvergentArc
-public import ComplexGeometry.Analysis.Gluing.Arc.ArcParameters
+import ComplexGeometry.Analysis.Gluing.Arc.ConvergentArc
+public import ComplexGeometry.Analysis.Gluing.Arc.ArcSubstitution
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Analysis.Gluing.Arc.TaylorArc
+import ComplexGeometry.Analysis.Gluing.Normal.NormalSeries
 
 /-!
 # Analytic dependence of convergent arcs and identity of germs

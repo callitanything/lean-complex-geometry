@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.StructureResolution.FirstLineCommonLift
+import ComplexGeometry.Sheaf.StructureResolution.FirstLineCommonLift
 public import ComplexGeometry.Surface.Elliptic.Residue.LocalResiduePairing
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
+import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
 
 /-!
 # A principal part representing a local frame and a fixed ambient lift

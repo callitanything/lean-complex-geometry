@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
 import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 import ComplexGeometry.Manifold.Submersion.Kernel
-public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Fibration.RegularFiber.Basic
 import Mathlib.Geometry.Manifold.Complex
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # Holomorphic functions on tubes of compact connected fibers

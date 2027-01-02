@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Twisted.Hermitian
-public import ComplexGeometry.Surface.Intersection.Twisted.ChangeModel
-public import ComplexGeometry.Surface.Intersection.Twisted.ChangePair
+import ComplexGeometry.Surface.Intersection.Twisted.Hermitian
+import ComplexGeometry.Surface.Intersection.Twisted.ChangeModel
+import ComplexGeometry.Surface.Intersection.Twisted.ChangePair
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # The Euler bound for a line mapping into a tangent bundle

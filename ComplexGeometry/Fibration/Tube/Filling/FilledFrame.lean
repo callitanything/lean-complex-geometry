@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Filling.Injectivity
-public import ComplexGeometry.Fibration.IntegralFrame.DiscIntegralFrame
+import ComplexGeometry.Fibration.Tube.Filling.Injectivity
+import ComplexGeometry.Fibration.IntegralFrame.DiscIntegralFrame
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.Plane.PlaneTube
+import ComplexGeometry.Topology.Cohomology.Rational.RationalDualMap
 
 /-!
 # Rational cohomology of a disc tube with irreducible central fiber

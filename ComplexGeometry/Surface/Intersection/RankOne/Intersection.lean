@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
 # Any two nonempty analytic hypersurfaces meet in the negative rank one case

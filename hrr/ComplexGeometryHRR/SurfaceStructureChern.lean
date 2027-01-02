@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometryHRR.StructureTodd
+import AtiyahSinger.Geometry.CotangentSupport
+public import ANNS.ChapterIII.SerreMetricExistence
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 @[expose] public section
 

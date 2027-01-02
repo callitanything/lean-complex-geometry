@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.OneForm.Divisor.Divisibility
-public import ComplexGeometry.Surface.Divisor.Component.WeightIncrease
-public import ComplexGeometry.Divisor.Structure.DivisorSum
+import ComplexGeometry.Surface.Divisor.Component.WeightIncrease
+import ComplexGeometry.Divisor.Structure.DivisorSum
+public import ComplexGeometry.Surface.Divisor.Component.WeightedComponents
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
 
 /-!
 # A maximal divisor of a one-form bounded by a nonzero exterior product

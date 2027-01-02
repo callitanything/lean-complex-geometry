@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Topology.Betti.Basic
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.AbelianKernel
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.AbelianKernel
 public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Vanishing and cyclic quotients in first homology

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.RegularFiber.Basic
-public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
 
 /-!
 # Dimensions of sections of a restricted line bundle

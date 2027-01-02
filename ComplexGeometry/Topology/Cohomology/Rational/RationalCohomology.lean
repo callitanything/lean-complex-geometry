@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Betti.BettiCharacter
+import ComplexGeometry.Topology.Betti.BettiCharacter
 public import ANNS.ChapterI.UCTNatural
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Rational singular cohomology and vanishing Betti numbers

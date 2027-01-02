@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
+import ComplexGeometry.Topology.Cohomology.Rational.RationalKernel
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # Betti numbers of a surjection with a finite family of kernel generators

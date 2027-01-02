@@ -2,7 +2,15 @@ module
 
 public import ComplexGeometry.Surface.Ruled.Numerical.AcyclicLine
 public import ComplexGeometry.Fibration.DirectImage.CurveDirectImage
+public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Curve.Degree.CurveEulerChar
+public import ComplexGeometry.Manifold.FiberBundle.BundleSection
+public import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
+public import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
 public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Combinatorics.SimpleGraph.Init
 
 /-!
 # Cohomology of pullbacks along holomorphic projective line bundles

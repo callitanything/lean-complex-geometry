@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
-public import ComplexGeometry.Manifold.Hermitian.InnerProduct
+public import ComplexGeometry.Manifold.Hermitian.Decomposition
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Wedge
 
 /-!
 # The operator `∂` in coordinate displays

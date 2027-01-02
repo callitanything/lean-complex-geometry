@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Resolution.ExactCokernelRow
+import ComplexGeometry.Algebra.Homological.Resolution.ExactCokernelRow
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
 /-!
 # Simultaneous injective embeddings and the rows of syzygies

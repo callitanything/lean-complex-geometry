@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Bundle
-public import ComplexGeometry.LineBundle.Projection.FiniteCover
+import ComplexGeometry.LineBundle.Projection.FiniteCover
+public import ComplexGeometry.LineBundle.Canonical.Basic
 
 /-!
 # Dimension of sections of a pulled-back line bundle

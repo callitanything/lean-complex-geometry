@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.HalfPlane.HalfPlaneTranslation
-public import ComplexGeometry.Surface.Inoue.Upper.Height
+import ComplexGeometry.Analysis.HalfPlane.HalfPlaneTranslation
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Surface.Inoue.Upper.Transition
+import ComplexGeometry.Surface.Kodaira.Shear.ShearLevel
 
 /-!
 # A lifted unit translation has zero log-height increment

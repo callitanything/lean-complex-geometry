@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Picard.Basic
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Classes of line bundles with an effective divisor supported on a set

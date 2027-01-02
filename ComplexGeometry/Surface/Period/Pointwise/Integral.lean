@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.Vanishing
+import ComplexGeometry.Surface.Period.Pointwise.Vanishing
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
 
 /-!
 # The integrated pairing of real two-forms

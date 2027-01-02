@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Algebra.AlternatingForm.NormalCovector
+import ComplexGeometry.Algebra.AlternatingForm.NormalChange
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Complex.Order
 
 /-!
 # Transformation laws for normal coordinates

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
-public import ComplexGeometry.AnalyticSet.Regular.DiscreteAnalyticCurve
+import ComplexGeometry.AnalyticSet.Regular.DiscreteAnalyticCurve
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.Manifold.Modification.ProperDominant
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Analytic subsets supported on a compact divisor of a surface

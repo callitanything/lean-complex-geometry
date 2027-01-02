@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Prime.PrimeAlternative
-public import ComplexGeometry.AnalyticSet.Equation.ReducedSimpleEquation
+import ComplexGeometry.Analysis.Hypersurface.Prime.PrimeAlternative
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSupport
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquationCriterion
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Analytic continuation at regular points of a hypersurface

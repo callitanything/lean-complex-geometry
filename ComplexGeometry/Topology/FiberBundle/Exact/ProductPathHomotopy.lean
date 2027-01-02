@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Lift.CompactHomotopyLift
+import ComplexGeometry.Topology.Covering.Lift.CompactHomotopyLift
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import Mathlib.Topology.Homotopy.Path
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.Metrizable.Uniformity
 
 /-!
 # Lifting a homotopy of paths relative to their endpoints

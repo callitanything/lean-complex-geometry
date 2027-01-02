@@ -2,6 +2,10 @@ module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveMinimalPower
 public import ANNS.ChapterII.CechLerayComparison
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
 
 /-!
 # Čech primitives of section multiples of an integral class

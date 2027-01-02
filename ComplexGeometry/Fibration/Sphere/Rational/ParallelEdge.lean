@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.ParallelEdge
-public import ComplexGeometry.Fibration.Plane.PunctureCover
+import ComplexGeometry.Sheaf.Period.Rational.ParallelEdge
+import ComplexGeometry.Fibration.Plane.PunctureCover
 public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+import ComplexGeometry.Fibration.Plane.PunctureChart
 
 /-!
 # Realization on all fibers over a finitely punctured sphere

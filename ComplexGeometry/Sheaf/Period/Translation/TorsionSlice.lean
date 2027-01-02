@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Finite.Cover.SelfCoverPullback
-public import ComplexGeometry.Manifold.Product.ComplexProductMap
-public import ComplexGeometry.Torus.EllipticCurve.Multiplication
+import ComplexGeometry.Sheaf.Finite.Cover.SelfCoverPullback
+import ComplexGeometry.Manifold.Product.ComplexProductMap
+import ComplexGeometry.Torus.EllipticCurve.Multiplication
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Torus.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Restriction to slices translated by a torsion point

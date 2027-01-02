@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Duality.FourManifold.IntegralProduct
+public import TauCeti.AlgebraicTopology.Cohomology.Cap.Basic
+import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 
 /-!
 # Comparing integral cap and cup products with arbitrary coefficient groups

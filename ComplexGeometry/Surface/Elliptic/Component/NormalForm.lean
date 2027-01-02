@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.BranchNormalForm
-public import ComplexGeometry.Surface.Intersection.Equation.CommonTangent
-public import ComplexGeometry.Surface.Elliptic.Component.LocalConfiguration
-public import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import ComplexGeometry.Surface.Intersection.Local.BranchNormalForm
+import ComplexGeometry.Surface.Intersection.Equation.CommonTangent
+import ComplexGeometry.Surface.Elliptic.Component.LocalConfiguration
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentLocal
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-! # A triple point of an elliptic fiber in local coordinates -/
 

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.DivisorPushStructure
-public import ComplexGeometry.Sheaf.InverseImage.Germ.TraceCounit
-public import ComplexGeometry.Divisor.Restriction.DivisorTraceSequence
+import ComplexGeometry.Divisor.Structure.DivisorPushStructure
+import ComplexGeometry.Sheaf.InverseImage.Germ.TraceCounit
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Structure.DivisorFunctions
 
 /-!
 # Functions on a smooth divisor and intrinsic holomorphic functions

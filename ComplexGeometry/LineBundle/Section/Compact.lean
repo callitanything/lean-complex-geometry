@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Trivial
-public import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 import Mathlib.Geometry.Manifold.Complex
 
 /-!

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSupport
-public import ComplexGeometry.AnalyticSet.Equation.ReducedPair
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSupport
+public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import SeveralComplexVariables.AnalyticGerm
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+import SeveralComplexVariables.AnalyticGerm.Fiber
 
 /-!
 # Local generators of the ideal of an analytic hypersurface

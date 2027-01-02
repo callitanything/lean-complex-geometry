@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
 public import ComplexGeometry.Topology.Covering.Lift.ParameterRestriction
 public import ComplexGeometry.Manifold.Open.OpenInclusion
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
 public import ComplexGeometry.Surface.Inoue.Upper.Height
 
 /-!

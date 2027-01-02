@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotient
-public import ComplexGeometry.Sheaf.Cohomology.FlasqueComparison
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
+import ComplexGeometry.Sheaf.Cohomology.FlasqueComparison
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
+import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
+public import ANNS.ChapterII.CechBaseSections
 
 /-!
 # Injectivity of the first quotient comparison on the kernel of a connecting map

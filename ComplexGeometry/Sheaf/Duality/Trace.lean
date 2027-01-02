@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Sheaf.Duality.Pairing
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Wedge
 public import ANNS.ChapterIII.ExcessDolbeault
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
 
 /-!
 # The trace by integration

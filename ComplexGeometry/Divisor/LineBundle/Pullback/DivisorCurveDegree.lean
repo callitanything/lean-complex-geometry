@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorAmbientPullback
-public import ComplexGeometry.Curve.Degree.DegreeReparametrization
-public import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorAmbientPullback
+import ComplexGeometry.Curve.Degree.DegreeReparametrization
+import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
+public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullback
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackMap
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
 
 /-!
 # Degree of a line on a divisor tested by maps of smooth curves

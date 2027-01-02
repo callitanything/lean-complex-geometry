@@ -6,6 +6,8 @@ public import ComplexGeometry.LineBundle.Tensor.Adjoint
 public import ComplexGeometry.LineBundle.Tensor.Evaluation
 import ComplexGeometry.Divisor.Multiplicity.OrderPullback
 import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # The kernel of evaluation at a reduced point

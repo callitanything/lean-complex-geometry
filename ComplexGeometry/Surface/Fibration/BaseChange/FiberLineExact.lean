@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineSpecialization
-public import ComplexGeometry.Algebra.LinearMap.ExactKernelChange
+import ComplexGeometry.Algebra.LinearMap.ExactKernelChange
+public import ComplexGeometry.Sheaf.Module.Curve.StalkParameter
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineParameter
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The exact sequence for base change at one Cartier fiber

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrderZero
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalWeights
+import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrderZero
+import ComplexGeometry.Fibration.VerticalDivisor.VerticalWeights
+public import ComplexGeometry.Fibration.VerticalDivisor.VerticalOrder
 
 /-!
 # A ratio from local component data

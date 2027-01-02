@@ -1,10 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Irregular.EllipticComponent
-public import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
-public import ComplexGeometry.Surface.Intersection.PencilFiber
-public import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusSubmersion
-public import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Surface.Fibration.Irregular.EllipticComponent
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusSubmersion
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Map.Genus
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # Curve images of a minimal surface of Kodaira dimension zero

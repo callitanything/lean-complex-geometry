@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.ModelAlternatives
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineCohomology
+import ComplexGeometry.Sheaf.Duality.Dimensions
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.ComparisonCases
+import ComplexGeometry.Surface.Period.Trace.Periods
 
 /-!
 # Reduction in algebraic dimension zero to the case of vanishing cohomology

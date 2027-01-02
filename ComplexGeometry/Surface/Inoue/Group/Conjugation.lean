@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Group.NMatrix
-public import ComplexGeometry.Algebra.Lattice.Shear.ShearGeneration
+import ComplexGeometry.Algebra.Lattice.Shear.ShearGeneration
+public import ComplexGeometry.Algebra.Lattice.Shear.ShearGenerators
 
 /-!
 # Conjugation by the expanding generator in the two shear families

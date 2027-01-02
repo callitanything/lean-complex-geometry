@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactFlasqueConnecting
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermLift
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactFlasqueConnecting
 public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
+public import Mathlib.Topology.Sheaves.Flasque
+import ComplexGeometry.Fibration.Curve.PulledParameter
 
 /-!
 # Representing an inverse image class over a tube

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
-public import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
+import ComplexGeometry.Algebra.Character.CharacterOrder
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Canonical.Section.PowerModule
+import ComplexGeometry.Manifold.Quotient.DeckDescent
 
 /-!
 # Which powers of the tautological frame descend?

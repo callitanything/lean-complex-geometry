@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalDirectImage
+import ComplexGeometry.Curve.LinearSeries.Pullback
+import ComplexGeometry.Fibration.Tube.Section.VerticalTubeMap
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
 
 /-!
 # Global sections of a vertical line bundle

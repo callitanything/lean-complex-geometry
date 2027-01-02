@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
+import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineBounds
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Elliptic.Canonical.BundleFormula
+import ComplexGeometry.Surface.Elliptic.Canonical.GeometricOrder
 
 /-!
 # Plurigenus bounds and genus zero bases

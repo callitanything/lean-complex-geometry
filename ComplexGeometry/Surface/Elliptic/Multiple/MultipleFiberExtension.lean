@@ -1,7 +1,18 @@
 module
 
-public import ComplexGeometry.Curve.Normalization.Defect.TorsionEqualValues
-public import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+import ComplexGeometry.Curve.Normalization.Defect.TorsionEqualValues
+import ComplexGeometry.Surface.Elliptic.Multiple.ReducedMultipleFiber
+public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Elliptic.Equality.PrimitiveFiberGenus
+import ComplexGeometry.Surface.Fibration.Divisor.FiberNormalOrder
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
 
 /-!
 # Extension of equal branch values on the support of a multiple elliptic fiber

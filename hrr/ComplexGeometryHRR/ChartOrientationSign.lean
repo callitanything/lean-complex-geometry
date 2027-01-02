@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.ChartSourceValue
 public import ComplexGeometryHRR.OrientationSign
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 @[expose] public section
 

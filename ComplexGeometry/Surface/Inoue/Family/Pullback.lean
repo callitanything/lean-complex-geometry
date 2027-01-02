@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Action.BaseAction
-public import ComplexGeometry.Surface.Inoue.Family.FamilySubmersion
+public import ComplexGeometry.Surface.Inoue.Family.Quotient
+public import Mathlib.Geometry.Manifold.Submersion
+import ComplexGeometry.Manifold.Product.ProductSubmersion
+import ComplexGeometry.Manifold.Quotient.QuotientModels
 
 /-!
 # The quotient over a complex curve realizes the pullback of the positive family

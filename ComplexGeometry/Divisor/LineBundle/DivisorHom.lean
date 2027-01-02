@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Divisor.Section.DivisorSections
 public import ComplexGeometry.LineBundle.Morphism.Basic
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Maps from a divisor line to a holomorphic line

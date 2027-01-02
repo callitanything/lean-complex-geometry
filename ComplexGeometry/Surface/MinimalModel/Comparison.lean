@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Factorization
+import ComplexGeometry.Surface.MinimalModel.Factorization
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The map between two minimal targets of the same surface

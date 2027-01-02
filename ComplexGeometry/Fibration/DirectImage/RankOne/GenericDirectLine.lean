@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedDirectFrame
-public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedDirectFrame
+import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # Rank-one direct images including all singular fibers

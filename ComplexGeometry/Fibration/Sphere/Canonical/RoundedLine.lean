@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLinePeriod
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
 
 /-!
 # The complete degree formula on the sphere without a chosen exponent

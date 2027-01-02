@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Composition and stopping of sequences of blow-downs

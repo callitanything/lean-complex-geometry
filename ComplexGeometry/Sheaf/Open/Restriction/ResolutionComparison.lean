@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Derived.Presentation.FirstPresentation
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstSyzygy
 
 /-!
 # The morphism of first syzygy rows induced by comparison of injective resolutions

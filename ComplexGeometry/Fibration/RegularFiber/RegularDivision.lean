@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.ScalarSection
-public import ComplexGeometry.Fibration.RegularFiber.RegularVanishing
+import ComplexGeometry.Fibration.RegularFiber.RegularVanishing
+public import ComplexGeometry.Curve.Chart.SingleParameter
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
 
 /-!
 # The ideal of a regular fiber

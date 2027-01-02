@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.LineBundle.Sheaf.Basic
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.Sheaf.Module.Rank.LocalUnit
+import ComplexGeometry.Sheaf.Module.Rank.LocalUnit
+public import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 
 /-!
 # The locally free module of a line bundle

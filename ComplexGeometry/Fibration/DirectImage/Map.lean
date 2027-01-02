@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Projection.PushforwardComparison
 public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
-public import ComplexGeometry.LineBundle.Sheaf.FullFaithful
+public import ComplexGeometry.LineBundle.Morphism.HomAction
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # From a homomorphism on a pulled back line to a direct image map

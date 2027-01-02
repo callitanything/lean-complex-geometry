@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Euler.EulerBoundary
+import ComplexGeometry.Sheaf.Cohomology.Euler.EulerBoundary
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.CohomologyBound
 
 /-!
 # Additivity of the Euler characteristic for coherent analytic modules

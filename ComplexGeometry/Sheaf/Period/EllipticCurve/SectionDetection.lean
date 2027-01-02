@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Triviality
-public import ComplexGeometry.Sheaf.Fiber.Rank.FiberDetection
+import ComplexGeometry.LineBundle.Section.Triviality
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
+import ComplexGeometry.LineBundle.Log.LogScalarRange
+import ComplexGeometry.LineBundle.Log.LogTrivial
+import ComplexGeometry.Manifold.Topology.CompactHomology
 
 /-!
 # Detecting first holomorphic cohomology on a section and on the fibers

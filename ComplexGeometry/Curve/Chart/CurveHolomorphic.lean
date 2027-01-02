@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
-public import ComplexGeometry.Curve.Removable.Countable
 import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
 import ComplexGeometry.Curve.Removable.RemovableCurveMap
 import ComplexGeometry.Manifold.Submersion.Kernel
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
 
 /-!
 # Testing holomorphic functions by composition with a surjection

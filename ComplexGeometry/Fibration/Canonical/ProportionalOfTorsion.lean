@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.TrivialCanonicalImage
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Fibration.Canonical.TrivialCanonicalImage
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderCriterion
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedRatio
 
 /-!
 # Torsion of the canonical line forces proportional fiber data

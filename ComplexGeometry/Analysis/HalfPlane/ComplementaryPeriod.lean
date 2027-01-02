@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.PositivePeriod
-public import ComplexGeometry.Analysis.HalfPlane.PeriodExponential
+import ComplexGeometry.Algebra.Lattice.Complex.PositivePeriod
+import ComplexGeometry.Analysis.HalfPlane.PeriodExponential
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+import ComplexGeometry.Algebra.AbelianGroup.SecondGenerator
 
 /-!
 # Recovering a complementary generator from a period ratio

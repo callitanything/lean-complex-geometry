@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelExtension
-public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceLifts
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceLifts
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 
 /-!
 # Realizing a parallel family in holomorphic cohomology

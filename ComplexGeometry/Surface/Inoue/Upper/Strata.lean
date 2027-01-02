@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Period.PeriodExtension
+import ComplexGeometry.Surface.Inoue.Upper.Period.PeriodExtension
+public import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfacePeriod
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+import ComplexGeometry.Topology.Betti.BettiCharacter
+import ComplexGeometry.Topology.Connectedness.TraceConnected
 
 /-!
 # Log-height periods across a hypersurface and two higher codimension strata

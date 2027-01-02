@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Curve.Degree.Basic
-public import ComplexGeometry.Curve.Sphere.LineBundle.Dimension
+import ComplexGeometry.Curve.Sphere.LineBundle.Dimension
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+import ComplexGeometry.Curve.Sphere.LineBundle.Point
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # The degree isomorphism for the projective line

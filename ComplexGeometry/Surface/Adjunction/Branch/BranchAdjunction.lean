@@ -1,6 +1,16 @@
 module
 
 public import ComplexGeometry.Manifold.Chart.ChartArea
+public import ComplexGeometry.Algebra.AlternatingForm.PlaneArea
+public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.Divisor.NormalBundle.NormalChart
+public import ComplexGeometry.LineBundle.Section.Differential.Normal
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # Adjunction along the normalization of an immersed curve

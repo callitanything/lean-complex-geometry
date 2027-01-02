@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Flow.Estimate.VelocityChartBall
-public import ComplexGeometry.Analysis.Flow.VelocityBounds
+import ComplexGeometry.Topology.Homotopy.ReturnInterval
+import Mathlib.Analysis.Complex.Trigonometric
 
 /-!
 # First exit in chart coordinates for complex trajectories

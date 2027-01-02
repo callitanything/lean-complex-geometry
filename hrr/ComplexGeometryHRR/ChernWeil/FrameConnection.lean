@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometryHRR.ChernWeil.AmbientConnection
 public import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The connection matrix in a frame

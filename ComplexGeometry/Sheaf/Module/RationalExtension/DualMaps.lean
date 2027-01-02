@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.Splitting
-public import ComplexGeometry.Sheaf.Module.RationalExtension.UnitEnd
+import ComplexGeometry.Sheaf.Module.RationalExtension.Splitting
+import ComplexGeometry.Sheaf.Module.RationalExtension.UnitEnd
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Arrows
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+import ComplexGeometry.Sheaf.Module.RationalExtension.Exact
 
 /-!
 # Every functional of a nonsplit extension factors through its quotient

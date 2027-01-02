@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.LocalPeriods
+import ComplexGeometry.Sheaf.Period.Rational.LocalPeriods
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
 
 /-!
 # Full systems of local holomorphic period lifts

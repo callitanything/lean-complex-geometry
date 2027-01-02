@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.AnalyticSet.AnalyticUnion
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleClosure
+import ComplexGeometry.AnalyticSet.AnalyticUnion
+import ComplexGeometry.AnalyticSet.Component.IrreducibleClosure
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Component.RegularComponents
+import ComplexGeometry.AnalyticSet.Component.HypersurfacePieces
+import ComplexGeometry.AnalyticSet.Component.RegularComponent
+import ComplexGeometry.AnalyticSet.Component.RegularComponentCover
 
 /-!
 # The analytic components of a hypersurface

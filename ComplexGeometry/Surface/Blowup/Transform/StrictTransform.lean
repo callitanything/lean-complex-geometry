@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The strict transform of a divisor presented by a section

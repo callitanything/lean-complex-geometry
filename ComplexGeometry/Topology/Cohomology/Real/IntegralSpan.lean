@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Real.Coefficients
-public import ComplexGeometry.Topology.Cohomology.Real.DivisibleDetection
-public import ComplexGeometry.Topology.Duality.FourManifold.DualEvaluation
-public import ComplexGeometry.Algebra.AbelianGroup.IntegralCharacterSystem
+import ComplexGeometry.Topology.Cohomology.Real.DivisibleDetection
+import ComplexGeometry.Topology.Duality.FourManifold.DualEvaluation
+import ComplexGeometry.Algebra.AbelianGroup.IntegralCharacterSystem
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # Spanning real-valued singular cohomology by integral classes

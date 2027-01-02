@@ -1,6 +1,11 @@
 module
 
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import ComplexGeometry.Manifold.Submersion.SubmersionChart
 
 /-!

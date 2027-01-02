@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Stein.SteinChart
-public import ComplexGeometry.Sheaf.Stein.TwoOpenVanishing
-public import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Sheaf.Stein.SteinChart
+import ComplexGeometry.Sheaf.Stein.TwoOpenVanishing
+import ComplexGeometry.Curve.Sphere.Basic
 public import ComplexGeometry.Sheaf.Coherent.Basic
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.Canonical.Coordinates.ChartFrame
+import Oka.SteinIntersections
 
 /-!
 # Vanishing above degree one on the Riemann sphere

@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedRestrictionExact
+import ComplexGeometry.Divisor.Reduced.ReducedRestrictionExact
 public import ComplexGeometry.Divisor.Structure.DivisorEuler
-public import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedFiberQuotient
+public import ComplexGeometry.Curve.Normalization.Defect.FiberQuotient
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.LineBundle.Cohomology.CoherentPullbackQuotient
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
+import ComplexGeometry.Sheaf.Coherent.Grauert
+import ComplexGeometry.Sheaf.Cohomology.Euler.EulerExact
+import ComplexGeometry.Sheaf.Support.FiniteSupport
 
 /-!
 # Euler characteristic of a reduced divisor from a finite parametrization

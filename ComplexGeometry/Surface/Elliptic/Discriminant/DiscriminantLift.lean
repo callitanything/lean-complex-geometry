@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Period.PeriodLift
-public import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
+import ComplexGeometry.Manifold.Flow.Period.PeriodLift
+public import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
+import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
+import ComplexGeometry.Manifold.Flow.Period.RegularFlowDiscriminant
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
 
 /-!
 # Testing a discriminant on a regular family mapping to the surface

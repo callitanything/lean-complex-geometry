@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.IntegralFrame.RegularIntegralFrame
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantBound
+import ComplexGeometry.Fibration.IntegralFrame.RegularIntegralFrame
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
 
 /-!
 # An integral frame makes all rational first cohomology classes invariant

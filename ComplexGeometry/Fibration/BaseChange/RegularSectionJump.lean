@@ -1,13 +1,22 @@
 module
 
-public import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
 public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
-public import ComplexGeometry.Sheaf.Module.Curve.GenericParameterKernel
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineDegreeZero
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineDimensions
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.Sheaf.Module.Curve.GenericParameterKernel
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineDegreeZero
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineDimensions
 import ComplexGeometry.Sheaf.DirectImage.Vanishing.ZeroImage
 import ComplexGeometry.Manifold.Submersion.Kernel
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Module.Curve.StalkParameter
+import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
+import ComplexGeometry.Sheaf.Module.Curve.StalkIndex
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Jumps of the section dimension on regular fibers over a curve

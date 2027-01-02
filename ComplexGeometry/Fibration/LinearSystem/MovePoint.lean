@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.FiberMember
+import ComplexGeometry.Fibration.LinearSystem.FiberMember
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.Equation.SumCancellation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Moving the extra fiber to another point

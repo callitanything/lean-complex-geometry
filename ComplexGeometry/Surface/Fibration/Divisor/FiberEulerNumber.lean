@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
-public import ComplexGeometry.LineBundle.Euler.EulerVanishing
+import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
+import ComplexGeometry.LineBundle.Euler.EulerVanishing
+public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
+public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+public import TauCeti.Geometry.Manifold.Complex.FiniteCWType
 
 /-!
 # Euler characteristic of regular fibers over a curve

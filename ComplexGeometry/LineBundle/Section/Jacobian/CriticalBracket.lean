@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Jacobian.Ratio
+import ComplexGeometry.LineBundle.Section.Jacobian.Ratio
+public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+import ComplexGeometry.LineBundle.Section.Differential.BracketRatio
 
 /-!
 # The bracket detects critical points in either affine chart

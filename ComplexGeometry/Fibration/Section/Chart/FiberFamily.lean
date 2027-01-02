@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Charts.ChartParameter
-public import ComplexGeometry.Fibration.Section.Chart.FiberSolutions
+import ComplexGeometry.Analysis.Gluing.Charts.ChartParameter
+import ComplexGeometry.Fibration.Section.Chart.FiberSolutions
+public import ComplexGeometry.Fibration.Section.Chart.FiberTransitions
+public import ComplexGeometry.Fibration.Section.Chart.FiniteFiberCover
+public import ComplexGeometry.LineBundle.Pullback.Basic
+public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
+import ComplexGeometry.Fibration.Section.Chart.PatchSection
 
 /-!
 # A holomorphic family of normalized coefficients for a line

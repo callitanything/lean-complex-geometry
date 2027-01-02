@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
-public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # The map from locally constant to holomorphic functions

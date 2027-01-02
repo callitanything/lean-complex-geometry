@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.LiftImage
+import ComplexGeometry.Sheaf.Module.RationalExtension.LiftImage
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Arrows
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
 
 /-!
 # Surjectivity in degree one from two lifted classes

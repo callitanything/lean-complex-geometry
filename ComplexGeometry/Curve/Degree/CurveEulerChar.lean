@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Curve.CurveHigherVanishing
+import ComplexGeometry.Sheaf.Module.Curve.CurveHigherVanishing
 public import ComplexGeometry.Curve.RiemannRoch.Basic
-public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import ComplexGeometry.Curve.Sphere.Basic
 
 /-!
 # Euler characteristics on compact curves

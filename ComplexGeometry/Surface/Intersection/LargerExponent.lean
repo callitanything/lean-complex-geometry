@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RestrictResidual
-public import ComplexGeometry.Surface.Normalization.EllipticAdjunction
+import ComplexGeometry.Surface.Intersection.RestrictResidual
+import ComplexGeometry.Surface.Normalization.EllipticAdjunction
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # A positive normal power after a canonical shift forces a larger original exponent

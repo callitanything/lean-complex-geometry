@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Residue.ResidueQuotient
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Calculus.DSlope
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Clearing a possible simple pole of an analytic quotient

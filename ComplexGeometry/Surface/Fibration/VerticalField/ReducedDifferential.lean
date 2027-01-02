@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
 
 /-!
 # A product differential with the repeated factors removed

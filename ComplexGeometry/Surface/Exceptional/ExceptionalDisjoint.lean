@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.ExceptionalIntersection
-public import ComplexGeometry.Surface.Intersection.Curve.DegreeOnPair
-public import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Surface.Exceptional.ExceptionalIntersection
+import ComplexGeometry.Surface.Intersection.Curve.DegreeOnPair
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Exceptional.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Disjointness of distinct exceptional curves in nonnegative Kodaira dimension

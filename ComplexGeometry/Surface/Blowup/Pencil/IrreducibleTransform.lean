@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Lift.ParametrizedLift
-public import ComplexGeometry.Surface.Normalization.IrreducibleGenus
+import ComplexGeometry.Surface.Blowup.Lift.ParametrizedLift
+import ComplexGeometry.Surface.Normalization.IrreducibleGenus
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransformSupport
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.AnalyticSet.Component.IrreducibleImage
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Irreducibility of the strict transform by lifting the normalization

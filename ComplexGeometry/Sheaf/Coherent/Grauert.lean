@@ -6,6 +6,7 @@ import Oka.OpenDirect
 import Oka.OpenAtlas
 public import Oka.GrauertTheorem
 public import Oka.GrauertDegreeZero
+public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
 
 /-!
 # Higher direct images of coherent modules on complex manifolds

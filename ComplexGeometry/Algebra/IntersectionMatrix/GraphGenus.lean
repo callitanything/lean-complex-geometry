@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.GraphWeight
+import ComplexGeometry.Algebra.IntersectionMatrix.GraphWeight
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 /-!
 # The genus-zero criterion for a connected graph with positive integral weights

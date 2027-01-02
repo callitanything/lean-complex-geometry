@@ -7,6 +7,9 @@ import ComplexGeometry.Manifold.Covering.Lift.SimplyConnectedLift
 import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 import ComplexGeometry.Topology.Covering.Homology.PeriodicLifts
 import Mathlib.Analysis.Convex.Contractible
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Covering.FiniteCover
+public import ComplexGeometry.Torus.Basic
 
 /-!
 # Affine lifts of self-maps of manifolds covered by a torus

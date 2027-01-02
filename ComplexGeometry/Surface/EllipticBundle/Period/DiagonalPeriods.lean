@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
-public import ComplexGeometry.Surface.EllipticBundle.Diagonal.DiagonalAction
-public import ComplexGeometry.Algebra.Lattice.Rotation.RotationSum
+import ComplexGeometry.Surface.EllipticBundle.Diagonal.DiagonalAction
+import ComplexGeometry.Algebra.Lattice.Rotation.RotationSum
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
 # The horizontal periods of a diagonal torus quotient

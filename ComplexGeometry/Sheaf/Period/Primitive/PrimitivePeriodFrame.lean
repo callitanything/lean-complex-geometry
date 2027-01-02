@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Frame.NormalizedRegularPeriods
-public import ComplexGeometry.Fibration.Period.Frame.ConstantPeriodFrame
-public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+import ComplexGeometry.Fibration.Period.Frame.NormalizedRegularPeriods
+import ComplexGeometry.Fibration.Period.Frame.ConstantPeriodFrame
+import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # A complementary integral section with a constant period ratio on a compact base

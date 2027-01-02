@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Period.Ratio
-public import ComplexGeometry.Surface.Inoue.Upper.Family.Equivariance
-public import ComplexGeometry.Surface.Inoue.Upper.VerticalDerivative
+import ComplexGeometry.Surface.Inoue.Upper.Period.Ratio
+import ComplexGeometry.Surface.Inoue.Upper.VerticalDerivative
+public import ComplexGeometry.Surface.Inoue.Basic
+import ComplexGeometry.Analysis.HalfPlane.HalfPlaneJet
+import ComplexGeometry.Surface.Inoue.Action.Diagonal
 
 /-!
 # Rigidity of the vertical coordinate of a holomorphic lift

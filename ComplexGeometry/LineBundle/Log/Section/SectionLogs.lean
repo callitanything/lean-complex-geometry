@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Log.Basic
+import ComplexGeometry.Manifold.Function.HolomorphicLog
 
 /-!
 # Integral differences of logarithms on the nonzero locus of a section

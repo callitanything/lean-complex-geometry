@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.IrreducibleOpen
+import ComplexGeometry.AnalyticSet.Component.IrreducibleOpen
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
 
 /-!
 # Irreducibility of a fiber in the open tube

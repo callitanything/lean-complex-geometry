@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Open.Restriction.OpenConnecting
 public import ANNS.ChapterII.CompactTraceTop
+public import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingAlong
+import ANNS.ChapterII.CompactTraceNaturality
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import ComplexGeometry.Sheaf.Open.Restriction.OpenConnecting
 
 /-!
 # Vanishing of a connecting class along a compact subset

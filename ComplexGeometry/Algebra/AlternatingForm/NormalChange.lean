@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Algebra.AlternatingForm.NormalDeterminant
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Complex.Order
 
 /-!
 # Change of coordinates for the determinant of an exact sequence

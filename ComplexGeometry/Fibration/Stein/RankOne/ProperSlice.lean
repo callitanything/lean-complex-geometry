@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.RankOne.CompactSlice
-public import ComplexGeometry.Topology.Map.Compact.TubeOnRange
+import ComplexGeometry.Fibration.Stein.RankOne.CompactSlice
+public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
 # Restriction to a proper scalar map on a saturated open

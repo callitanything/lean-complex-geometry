@@ -1,7 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.EnriquesNumbers
-public import ComplexGeometry.Surface.Classification.EnriquesKodaira
+import ComplexGeometry.Surface.Classification.Table.EnriquesNumbers
+import ComplexGeometry.Surface.Classification.EnriquesKodaira
+public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.EnriquesCover
+import ComplexGeometry.Surface.Classification.Table.EulerRecognition
+import ComplexGeometry.Surface.Cover.EnriquesEuler
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The unramified K3 double cover of an Enriques surface

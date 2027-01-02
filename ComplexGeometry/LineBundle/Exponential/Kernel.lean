@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.IntegralLogarithm
-public import ComplexGeometry.LineBundle.Log.PeriodLogAtlas
+import ComplexGeometry.LineBundle.Log.IntegralLogarithm
+import ComplexGeometry.LineBundle.Log.PeriodLogAtlas
 public import ComplexGeometry.LineBundle.Picard.Exponential
+public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
 
 /-!
 # The kernel of the holomorphic exponential

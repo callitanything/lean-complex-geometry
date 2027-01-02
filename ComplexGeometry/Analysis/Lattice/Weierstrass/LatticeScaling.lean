@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.ScaledPeriodPair
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeInvariants
+import ComplexGeometry.Algebra.Lattice.Complex.ScaledPeriodPair
+import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeInvariants
+public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
 
 /-!
 # Recover a prescribed change of scale from the fourth and sixth sums

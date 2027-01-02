@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductPathHomotopy
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductPathHomotopy
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Paths in a fiber from the image of the fundamental group

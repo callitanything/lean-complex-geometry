@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Continuity
+import ComplexGeometry.LineBundle.Tensor.Continuity
 public import ComplexGeometry.LineBundle.Euler.LineEulerClass
+public import ComplexGeometry.LineBundle.Section.Operations
 
 /-!
 # Euler class of the tensor product bundle of two line cocycles

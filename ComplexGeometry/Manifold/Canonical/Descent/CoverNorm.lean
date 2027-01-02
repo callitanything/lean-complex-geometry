@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.FiniteCover
-public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
-public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
 public import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.RingTheory.Polynomial.Vieta
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
 
 /-!
 # The norm of a pluricanonical section under a finite unramified cover

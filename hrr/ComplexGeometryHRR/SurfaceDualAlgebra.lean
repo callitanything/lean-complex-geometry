@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometryHRR.SurfaceCupComponents
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Ring.Defs
 
 @[expose] public section
 

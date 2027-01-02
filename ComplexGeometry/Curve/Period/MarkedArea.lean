@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Period.AreaCriterion
+import ComplexGeometry.Curve.Period.AreaCriterion
 public import ComplexGeometry.Topology.Cohomology.Rational.PeriodCup
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
+import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
+public import ComplexGeometry.Algebra.Period.Area
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
 
 /-!
 # A single area form for curves with a fixed topological model

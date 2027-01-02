@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.PuncturedSpace.HopfVanishing
 import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
+import TauCeti.Analysis.Complex.Hartogs
 
 /-!
 # Vanishing for invariant pluricanonical coefficients on punctured space

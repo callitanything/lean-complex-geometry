@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.RationalParallel
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
+import ComplexGeometry.Sheaf.Period.Rational.RationalParallel
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+public import ComplexGeometry.Sheaf.Period.Rational.RationalValue
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Local realization of a parallel family in the derived direct image

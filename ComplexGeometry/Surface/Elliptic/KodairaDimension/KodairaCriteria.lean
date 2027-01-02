@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.SectionPeriod
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.SectionPeriod
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
 
 /-!
 # The zero and positive cases for a relatively minimal elliptic fibration

@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Vertical.PrimitiveExcess
-public import ComplexGeometry.AnalyticSet.Equation.ReducedRegularPoint
+import ComplexGeometry.AnalyticSet.Equation.ReducedRegularPoint
+import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
 
 /-!
 # Primitive and excess equations in the same component frames

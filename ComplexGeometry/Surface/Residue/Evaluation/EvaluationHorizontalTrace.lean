@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.EvaluationNondivision
-public import ComplexGeometry.LineBundle.Canonical.CanonicalFrameEvaluation
-public import ComplexGeometry.Surface.Residue.Horizontal.GeneratingHorizontalTrace
+import ComplexGeometry.Fibration.Evaluation.EvaluationNondivision
+import ComplexGeometry.LineBundle.Canonical.CanonicalFrameEvaluation
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Fibration.DirectImage.App
+public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Surface.Residue.Horizontal.GeneratingHorizontalOrder
 
 /-!
 # The same generating curve works for every local direct image frame

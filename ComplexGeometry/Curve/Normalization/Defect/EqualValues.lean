@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Normalization.Defect.BranchValues
+import ComplexGeometry.Manifold.Immersion.SurjectiveGerms
 
 /-!
 # Equality in the lower bound from independent branch values

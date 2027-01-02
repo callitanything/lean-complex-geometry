@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Normal.NormalRecursion
+import ComplexGeometry.Analysis.Gluing.Normal.NormalRecursion
+public import ComplexGeometry.Analysis.Gluing.Normal.NormalTransitions
+import ComplexGeometry.Analysis.Gluing.Majorant.GeometricMajorant
+import ComplexGeometry.Analysis.Gluing.Majorant.RecursiveCoefficients
+import ComplexGeometry.Analysis.Gluing.Normal.FirstNormalTerm
+import ComplexGeometry.Analysis.Gluing.Normal.NormalSplitting
 
 /-!
 # A geometrically bounded solution of all coefficient equations

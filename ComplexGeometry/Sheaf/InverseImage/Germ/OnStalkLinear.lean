@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Germ.RestrictedStalk
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+import ComplexGeometry.Sheaf.InverseImage.Germ.RestrictedLinear
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # Linearity on the ambient stalks of a morphism of restricted sheaves

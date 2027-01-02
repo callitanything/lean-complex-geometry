@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Period.Trace.Fields
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+import ComplexGeometry.Surface.Period.Potential.RealDC
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # The scalar trace operator on smooth real functions

@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedEquations
 public import ComplexGeometry.Analysis.Hypersurface.Reduced.MarkedEquation
+public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
+import ComplexGeometry.Algebra.Polynomial.MarkedFactors
 
 /-!
 # Independence of the equations indexed by multiplicities

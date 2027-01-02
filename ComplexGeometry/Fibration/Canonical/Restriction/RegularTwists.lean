@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.Period.IrrationalTwist
-public import ComplexGeometry.Fibration.Sphere.Rational.RationalLift
-public import ComplexGeometry.Fibration.Sphere.Rank.FiberInjection
+import ComplexGeometry.LineBundle.Log.Period.IrrationalTwist
+import ComplexGeometry.Fibration.Sphere.Rational.RationalLift
+import ComplexGeometry.Fibration.Sphere.Rank.FiberInjection
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Sheaf.Period.Rational.RationalSectionModule
+import ComplexGeometry.LineBundle.Picard.Exponential
+import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import ComplexGeometry.Fibration.Sphere.Rational.RationalLinear
+import ComplexGeometry.Sheaf.Comparison.Real.IrrationalPeriods
 
 /-!
 # Uniform irrational twists over the regular values

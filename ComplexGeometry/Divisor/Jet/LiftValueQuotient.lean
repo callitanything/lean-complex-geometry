@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.StructureResolution.StructureLiftValue
 public import ComplexGeometry.Fibration.Residue.PrincipalParts.Sequence
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Evaluation of a numerator off its divisor

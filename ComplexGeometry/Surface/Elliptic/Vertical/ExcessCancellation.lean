@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.ReducedSurfaceVector
-public import ComplexGeometry.Surface.Elliptic.Vertical.ComponentEquations
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Surface.Fibration.VerticalField.ReducedSurfaceVector
+import ComplexGeometry.Surface.Elliptic.Vertical.ComponentEquations
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+public import ComplexGeometry.Surface.Elliptic.Vertical.PrimitiveExcess
+public import ComplexGeometry.Surface.Fibration.VerticalField.DividedSurfaceVector
 
 /-!
 # Canceling the excess section at every point of the fiber

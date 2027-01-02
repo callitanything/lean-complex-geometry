@@ -4,6 +4,14 @@ public import ComplexGeometryHRR.SurfaceDualWeight
 public import ComplexGeometryHRR.CotangentHRR
 public import ComplexGeometryHRR.StructureTodd
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.SerreEuler
+import AtiyahSinger.Geometry.CotangentSupport
+public import ANNS.ChapterIII.SerreMetricExistence
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Cotangent
+public import Mathlib.RingTheory.PicardGroup
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 @[expose] public section
 

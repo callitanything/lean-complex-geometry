@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
 public import Mathlib.Topology.Covering.Quotient
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # Winding number on the punctured unit disc

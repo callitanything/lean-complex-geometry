@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Germ.ProductOrders
-public import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
-public import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
+import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
+import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A disc simultaneously realizing two multiplicities on a surface

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 /-!
 # The open set of regular values of a proper holomorphic map

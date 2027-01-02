@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormConstants
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormConstants
 public import ComplexGeometry.Topology.Period.Character.PeriodEvaluation
+public import ComplexGeometry.Manifold.OneForm.Integral.RealOneForm
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Topology.LocallyConstant.Basic
 
 /-!
 # Integrating a closed real one-form along continuous loops

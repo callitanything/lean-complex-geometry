@@ -1,12 +1,12 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.Map
-public import ComplexGeometry.LineBundle.Cohomology.Basic
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
-public import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
+import ComplexGeometry.LineBundle.Cohomology.Basic
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
 public import Oka.FiniteCohomology
 import Oka.LocalImage
+public import ComplexGeometry.Sheaf.Cohomology.Basic
 
 /-!
 # The fiber of a line as a sheaf supported at one point

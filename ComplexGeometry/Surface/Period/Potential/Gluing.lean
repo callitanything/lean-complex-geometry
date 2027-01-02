@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Period.Potential.LinearCombination
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
 
 /-!
 # Gluing potentials from local imaginary parts

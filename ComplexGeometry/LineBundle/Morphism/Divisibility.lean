@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Ratio
+public import ComplexGeometry.LineBundle.Morphism.Iso
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Divisibility of sections of possibly different lines

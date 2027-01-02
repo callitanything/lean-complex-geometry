@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.DirectSectionGerm
-public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.LiftDiscreteQuotient
+import ComplexGeometry.Fibration.DirectImage.Frame.DirectSectionGerm
+import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.Sheaf.Constant.Holomorphic.LiftDiscreteQuotient
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Interpolation of section germs along a divisor of finite support

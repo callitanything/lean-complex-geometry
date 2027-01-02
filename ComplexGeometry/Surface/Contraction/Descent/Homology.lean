@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Contraction.Descent.Relative
-public import ComplexGeometry.Topology.PointReplacement.IntegralCollapse
-public import ComplexGeometry.Curve.Sphere.SimplyConnected
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Topology.PointReplacement.IntegralCollapse
+import ComplexGeometry.Curve.Sphere.SimplyConnected
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.DegreeOne.IntegralRelative
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The homology map of contraction in degrees one and two

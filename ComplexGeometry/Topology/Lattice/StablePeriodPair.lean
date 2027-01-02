@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Period.Path.PeriodSquareTube
+import ComplexGeometry.Topology.Period.Path.PeriodSquareTube
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Algebra.Lattice.Complex.CenteredPeriodSquare
 
 /-!
 # Generation by a continued pair of periods

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.SingularSuccessor
+public import ComplexGeometry.Divisor.Multiplicity.SmoothSupportAt
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Resolving the support over a prescribed subset by finitely many point blow-ups

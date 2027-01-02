@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
+public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+public import ANNS.ChapterII.CechBaseSingular
 
 /-!
 # From singular cohomology to the structure sheaf

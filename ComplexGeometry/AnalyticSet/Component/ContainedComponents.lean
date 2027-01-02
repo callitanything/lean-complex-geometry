@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
-public import ComplexGeometry.AnalyticSet.Arc.ComponentArc
-public import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
+import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
+import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
 
 /-!
 # Components and transverse arcs of two nested hypersurfaces

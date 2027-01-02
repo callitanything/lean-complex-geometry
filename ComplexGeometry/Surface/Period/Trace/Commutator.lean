@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Surface.Period.Trace.Product
 public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Section
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Iterated commutators and differential order

@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Equation.Wedge
+import ComplexGeometry.Surface.LinePair.Equation.Wedge
+public import ComplexGeometry.Surface.LinePair.Equation.Projection
+import ComplexGeometry.Surface.LinePair.Equation.Product
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import ComplexGeometry.Surface.LinePair.Equation.Scalars
 
 /-!
 # Finite sums and locality of the projection

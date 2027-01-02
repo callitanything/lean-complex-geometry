@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Curve.Normalization.Lift
+import ComplexGeometry.Curve.Normalization.Lift
+public import ComplexGeometry.Curve.Normalization.Basic
 
 /-!
 # Uniqueness of the normalization over a curve with isolated singularities

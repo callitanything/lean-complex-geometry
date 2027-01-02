@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Residue.SectionResidueSum
-public import ComplexGeometry.Fibration.Residue.Trace.ResidueSwap
+import ComplexGeometry.Curve.Residue.SectionResidueSum
+import ComplexGeometry.Fibration.Residue.Trace.ResidueSwap
+public import ComplexGeometry.Fibration.Residue.Trace.ResidueAdjunction
 
 /-!
 # The obstruction to lifting a numerator from the horizontal divisor

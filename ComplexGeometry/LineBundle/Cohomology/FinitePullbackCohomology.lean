@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
-public import ComplexGeometry.Sheaf.Coherent.FiniteCohomologyZero
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomologyZero
 public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
 
 /-!
 # Pullback of line bundle cohomology along finite closed maps

@@ -2,7 +2,12 @@ module
 
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Positivity.Finset
 public import ComplexGeometry.LineBundle.Bundle
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Compact
 
 /-!
 # Cutting off continuous sections in preferred coordinates

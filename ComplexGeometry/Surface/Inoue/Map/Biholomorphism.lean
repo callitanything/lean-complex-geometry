@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Map.Degree
+import ComplexGeometry.Surface.Inoue.Map.Degree
+public import ComplexGeometry.Surface.Inoue.Map.Maps
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Finite unramified maps and the biholomorphism criterion for Inoue surfaces

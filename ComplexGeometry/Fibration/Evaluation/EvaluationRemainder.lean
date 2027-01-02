@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
-public import ComplexGeometry.Fibration.Evaluation.Power.DirectImage
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
 public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Tensor.Evaluation
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.LineBundle.Tensor.Power
+import ComplexGeometry.Curve.Divisor.DivisorClass
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
 
 /-!
 # The remaining line for any line with a line as direct image

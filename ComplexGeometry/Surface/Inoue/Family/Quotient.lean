@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Map.Straighten
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The quotient family over the complex parameter line

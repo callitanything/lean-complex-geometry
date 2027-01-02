@@ -1,8 +1,12 @@
 module
-public import ComplexGeometry.Curve.Sphere.Branched.DihedralRoots
+import ComplexGeometry.Curve.Sphere.Branched.DihedralRoots
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+public import ComplexGeometry.Curve.Sphere.Branched.DihedralMap
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Curve.Sphere.Branched.DihedralOrigin
+import ComplexGeometry.Curve.Sphere.LocalMultiplicity
 
 /-! # Ramification of the dihedral sphere map -/
 

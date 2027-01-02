@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Canonical.Plurigenus
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
+import ComplexGeometry.Fibration.Sphere.Canonical.Plurigenus
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 
 /-!
 # Vanishing and periods for a fibration over the projective line

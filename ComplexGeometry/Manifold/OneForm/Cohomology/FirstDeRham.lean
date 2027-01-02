@@ -4,6 +4,11 @@ public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormSubmodule
 public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormRealization
 public import ComplexGeometry.Topology.Betti.VerticalCharacter
 public import Mathlib.LinearAlgebra.Isomorphisms
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPeriod
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormCocycle
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The real de Rham isomorphism in degree one

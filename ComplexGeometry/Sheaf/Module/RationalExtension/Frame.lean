@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.PairFormulas
-public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+import ComplexGeometry.Sheaf.Module.RationalExtension.PairFormulas
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Sheaf.Module.RationalExtension.LocalPair
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Sheaf
 
 /-!
 # Expansion in a local frame of the triangular extension

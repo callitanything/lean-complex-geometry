@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Product.InclusionDifferential
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
-public import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.Manifold.Product.InclusionDifferential
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
 
 /-!
 # The Cartier divisor of a product slice

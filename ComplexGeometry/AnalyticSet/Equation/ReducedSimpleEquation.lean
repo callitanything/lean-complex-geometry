@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquationCriterion
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquationCriterion
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSupport
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # A simple local equation generates the vanishing ideal

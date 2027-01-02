@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.IntegralParallel
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralPeriodMultiple
+import ComplexGeometry.Sheaf.Period.Integral.IntegralParallel
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralPeriodMultiple
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
 
 /-!
 # Rational parallel classes from integral sections generating one fiber

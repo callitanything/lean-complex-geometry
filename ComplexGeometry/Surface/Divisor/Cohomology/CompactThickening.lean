@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
-public import ComplexGeometry.Divisor.Restriction.DivisorThickening
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
+import ComplexGeometry.Divisor.Restriction.DivisorThickening
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Sheaf.Coherent.CompactCohomologyBounds
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactEulerStep
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
 
 /-!
 # Euler characteristic of a multiple of a compact divisor

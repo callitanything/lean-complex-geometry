@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.IrreducibleGenus
+import ComplexGeometry.Surface.Normalization.IrreducibleGenus
 public import ComplexGeometry.Surface.Exceptional.RationalIntersection
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Normalization.ConnectedNormalization
+import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Surface.Normalization.SmoothNormalization
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Relative minimality and the canonical degree of a component of negative square

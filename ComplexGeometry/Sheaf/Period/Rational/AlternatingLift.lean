@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.RefinedPeriod
-public import ComplexGeometry.Algebra.AlternatingForm.PeriodAreaProjection
-public import ComplexGeometry.Sheaf.Period.Rational.ThreePeriods
-public import ComplexGeometry.Sheaf.Period.Rational.RationalAxes
-public import ComplexGeometry.Sheaf.Period.Rational.PeriodCharacters
+import ComplexGeometry.Sheaf.Comparison.Real.RefinedPeriod
+import ComplexGeometry.Algebra.AlternatingForm.PeriodAreaProjection
+import ComplexGeometry.Sheaf.Period.Rational.ThreePeriods
+import ComplexGeometry.Sheaf.Period.Rational.RationalAxes
+import ComplexGeometry.Sheaf.Period.Rational.PeriodCharacters
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
 
 /-!
 # A rational triangular lift from a comparison of imaginary parts

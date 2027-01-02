@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Disc.Root.DiscStability
 public import Mathlib.RingTheory.Polynomial.Vieta
+public import ComplexGeometry.Analysis.Disc.Trace.ArgumentPrinciple
 
 /-!
 # The monic polynomial of the zeros inside a disc

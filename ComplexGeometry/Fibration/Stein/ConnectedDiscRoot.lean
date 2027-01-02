@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.DiscRootFibers
-public import ComplexGeometry.Fibration.PuncturedDisc.RegularPuncturedRoot
-public import ComplexGeometry.Manifold.Extension.HolomorphicRootExtension
+import ComplexGeometry.Fibration.Stein.DiscRootFibers
+import ComplexGeometry.Fibration.PuncturedDisc.RegularPuncturedRoot
+import ComplexGeometry.Manifold.Extension.HolomorphicRootExtension
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTube
 
 /-!
 # A local connected factor over a disc with at most one critical value

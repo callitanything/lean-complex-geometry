@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometryHRR.MetricKZeroInverse
 public import ComplexGeometryHRR.TangentThomFormula
+public import AtiyahSinger.Topology.ChernCharacterKZero
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
 
 @[expose] public section
 

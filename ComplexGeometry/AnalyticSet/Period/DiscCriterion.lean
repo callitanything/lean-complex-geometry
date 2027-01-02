@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Period.DiscFilling
-public import ComplexGeometry.Manifold.Covering.Basic
-public import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.Manifold.Covering.Basic
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+public import ComplexGeometry.AnalyticSet.Basic
+import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
 
 /-!
 # Extension of periods by tests on filling discs

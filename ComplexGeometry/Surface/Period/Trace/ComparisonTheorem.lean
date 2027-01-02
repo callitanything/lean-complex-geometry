@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.RealOperator
-public import ComplexGeometry.Manifold.DifferentialOperator.Index.RealWeight
+import ComplexGeometry.Surface.Period.Trace.RealOperator
+import ComplexGeometry.Manifold.DifferentialOperator.Index.RealWeight
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
 public import TauCeti.Analysis.Calculus.CoordinateDeriv
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Surface.Period.Trace.Operator
+public import Mathlib.Algebra.Module.LinearMap.Index
+import ComplexGeometry.Surface.Period.Trace.IndexCriterion
 
 /-!
 # Index zero and the two comparison theorems for imaginary parts

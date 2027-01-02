@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.FrameLift
-public import ComplexGeometry.LineBundle.Stalk.LineStalkSurjection
-public import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
+import ComplexGeometry.Sheaf.Module.Frame.FrameLift
+import ComplexGeometry.LineBundle.Stalk.LineStalkSurjection
+import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # A simultaneous local generator for two quotient lines

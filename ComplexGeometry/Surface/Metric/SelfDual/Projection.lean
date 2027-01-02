@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Metric.SelfDual.Orientation
-public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Potential
+import ComplexGeometry.Surface.Metric.SelfDual.Orientation
+import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Potential
 public import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
+public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+public import TauCeti.Geometry.Manifold.Riemannian.AlmostComplex
+import ComplexGeometry.Surface.Metric.SelfDual.Invariant
 
 /-!
 # Nonexactness of the projected form

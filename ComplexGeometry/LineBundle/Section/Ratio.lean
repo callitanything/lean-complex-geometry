@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Tensor.Iso
-public import ComplexGeometry.LineBundle.Section.Identity
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Ratios of two sections of a line

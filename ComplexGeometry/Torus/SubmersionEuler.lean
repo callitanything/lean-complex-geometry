@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Torus.Basic
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
-public import ComplexGeometry.Manifold.VectorField.EulerVanishing
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.VectorField.EulerVanishing
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # Submersions onto translation quotients and the Euler characteristic

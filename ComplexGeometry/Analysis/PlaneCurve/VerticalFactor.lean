@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.PlaneCurve.VerticalOrder
+import ComplexGeometry.Analysis.Cauchy.ParameterDivision
 
 /-!
 # Vanishing on the horizontal axis with multiplicity

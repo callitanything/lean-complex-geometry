@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
-public import ComplexGeometry.Surface.AlgebraicDimension.BoundedDivisorIntersection
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
+import ComplexGeometry.Surface.AlgebraicDimension.BoundedDivisorIntersection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Nonnegative effective divisors in algebraic dimension zero

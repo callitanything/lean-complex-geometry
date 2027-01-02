@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionStalk
-public import ComplexGeometry.Surface.Intersection.Equation.IsolatedDivision
+import ComplexGeometry.Surface.Intersection.Equation.IsolatedDivision
+public import ComplexGeometry.Divisor.Structure.DivisorStalk
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # The short exact sequence for a proper intersection

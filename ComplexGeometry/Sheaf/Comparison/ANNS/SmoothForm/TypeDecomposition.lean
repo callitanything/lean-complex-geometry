@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Global
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Global
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Fiber
 
 /-!
 # The type decomposition of forms on a complex manifold

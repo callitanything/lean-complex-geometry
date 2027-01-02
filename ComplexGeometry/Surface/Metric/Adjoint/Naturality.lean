@@ -1,12 +1,15 @@
 module
 
 public import ComplexGeometry.Surface.Metric.Adjoint.Pullback
-public import ComplexGeometry.Surface.Metric.SelfDual.Transfer
-public import ComplexGeometry.Surface.Period.Trace.Charts
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Hodge.Basic
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 
 /-!
 # Compatibility of pullback with the adjoint and scalar multiplication

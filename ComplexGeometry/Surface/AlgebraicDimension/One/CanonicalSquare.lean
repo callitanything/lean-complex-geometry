@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.Square
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Descent
-public import ComplexGeometry.Surface.MinimalModel.Square
+import ComplexGeometry.Surface.Elliptic.Canonical.Square
+import ComplexGeometry.Surface.AlgebraicDimension.One.Descent
+import ComplexGeometry.Surface.MinimalModel.Square
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
 
 /-!
 # Canonical square and Euler characteristic in algebraic dimension one

@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.RiemannRoch
+import ComplexGeometry.Surface.Blowup.Numerical.RiemannRoch
+public import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
+import ComplexGeometry.Surface.Exceptional.ExceptionalEuler
 
 /-!
 # Riemann–Roch differences for strict transforms and their duals

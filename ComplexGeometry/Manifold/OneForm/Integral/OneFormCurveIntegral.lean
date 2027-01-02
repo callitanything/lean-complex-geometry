@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Integral.Path
+public import ComplexGeometry.Manifold.OneForm.Integral.OneFormPullback
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 
 /-!
 # Curve integrals in a parameter domain

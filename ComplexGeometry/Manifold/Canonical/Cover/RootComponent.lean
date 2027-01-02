@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
-public import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Open.OpenRestriction
 public import ComplexGeometry.Topology.Covering.Components.CoveringComponent
+public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
+public import ComplexGeometry.Topology.Covering.Deck.DeckAction
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # A chosen component of a canonical root cover

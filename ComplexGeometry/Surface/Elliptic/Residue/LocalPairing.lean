@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Residue.LocalResiduePairing
+public import ComplexGeometry.Surface.Elliptic.Fibers
+import ComplexGeometry.Fibration.Residue.Pairing.PairingUnique
+import ComplexGeometry.Surface.Elliptic.Residue.LocalResidue
 
 /-!
 # Local pairings at every value of a genus one fibration

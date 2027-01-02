@@ -1,11 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootCoordinate
-public import ComplexGeometry.Fibration.Curve.OpenCurveParameter
-public import ComplexGeometry.Fibration.Tube.Filling.IrreducibleTubeFiber
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootCoordinate
+import ComplexGeometry.Fibration.Curve.OpenCurveParameter
+import ComplexGeometry.Fibration.Tube.Filling.IrreducibleTubeFiber
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Root cover of the inverse image of a coordinate neighborhood

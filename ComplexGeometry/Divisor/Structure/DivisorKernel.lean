@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.DefiningSection.DefiningRestriction
-public import ComplexGeometry.Divisor.Structure.DivisorModule
-public import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Divisor.DefiningSection.DefiningRestriction
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+public import ComplexGeometry.Curve.Point.Kernel
+public import ComplexGeometry.Divisor.DefiningSection.Basic
 
 /-!
 # Multiplication by a transverse section on arbitrary open sets

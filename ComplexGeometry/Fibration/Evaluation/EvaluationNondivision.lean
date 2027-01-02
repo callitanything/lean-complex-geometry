@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.EvaluationFrameIso
-public import ComplexGeometry.Fibration.DirectImage.Frame.DirectGenerator
-public import ComplexGeometry.Fibration.Parameter.FiberParameterIso
-public import ComplexGeometry.Curve.Chart.SingleParameter
+import ComplexGeometry.Fibration.Evaluation.EvaluationFrameIso
+import ComplexGeometry.Fibration.DirectImage.Frame.DirectGenerator
+import ComplexGeometry.Fibration.Parameter.FiberParameterIso
+import ComplexGeometry.Curve.Chart.SingleParameter
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
 
 /-!
 # A line direct image excludes division by the whole Cartier fiber

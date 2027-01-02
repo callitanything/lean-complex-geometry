@@ -1,7 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.ModelRecognition
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.MinimalModels
+import ComplexGeometry.Surface.AlgebraicDimension.Two.MinimalModels
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Surface.AlgebraicDimension.Two.Classification
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.Intersection.Curvature.Periods
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Classification in algebraic dimension two by Kodaira dimension

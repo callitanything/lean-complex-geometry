@@ -1,11 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.NonNef
-public import ComplexGeometry.Surface.Intersection.RankOne.Congruence
-public import ComplexGeometry.Surface.MinimalModel.Reduction
-public import ComplexGeometry.Surface.MinimalModel.Square
-public import ComplexGeometry.Surface.MinimalModel.Meromorphic
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
+import ComplexGeometry.Surface.Ruled.NonNef
+import ComplexGeometry.Surface.Intersection.RankOne.Congruence
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.MinimalModel.Square
+import ComplexGeometry.Surface.MinimalModel.Meromorphic
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # A numerical obstruction to the rank one case on a minimal model

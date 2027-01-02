@@ -1,7 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.AdjointPart
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SuccessorTwist
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.AdjointPart
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SuccessorTwist
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalSquare
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.GenusOnePart
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.NumericalTwist
+import ComplexGeometry.Surface.Divisor.Cohomology.AdjointRestriction
 
 /-!
 # The successor power of an adjoint line in algebraic dimension zero

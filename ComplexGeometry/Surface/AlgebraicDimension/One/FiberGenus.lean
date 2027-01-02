@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.FiberProportionality
-public import ComplexGeometry.Surface.AlgebraicDimension.PencilIntersection
-public import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Surface.AlgebraicDimension.FiberProportionality
+import ComplexGeometry.Surface.AlgebraicDimension.PencilIntersection
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # Genus of the fibers on a surface of algebraic dimension at most one

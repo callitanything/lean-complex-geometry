@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import ComplexGeometry.Sheaf.Cohomology.Basic
 
 /-!
 # Short exactness on cohomology after a surjective quotient map

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.RationalProducts
-public import ComplexGeometry.Manifold.Topology.ComplexDuality
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CupFunctional
+import ComplexGeometry.Topology.Duality.FourManifold.RationalProducts
+import ComplexGeometry.Manifold.Topology.ComplexDuality
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CupFunctional
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Small second Betti number forces the rank two obstruction

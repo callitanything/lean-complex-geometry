@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
-public import ComplexGeometry.Divisor.Multiplicity.OrderPullback
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Divisor.Multiplicity.OrderPullback
+import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Degree under a change of parameter

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Period.LocalLift
+public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Local representatives for maps to a translation quotient

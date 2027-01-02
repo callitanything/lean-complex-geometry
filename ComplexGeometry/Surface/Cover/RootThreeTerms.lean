@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.Torsion
-public import ComplexGeometry.LineBundle.Root.Cover.Cohomology
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Surface.Intersection.Pairing.Torsion
+import ComplexGeometry.LineBundle.Root.Cover.Cohomology
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # The first three cohomology dimensions under a connected root cover

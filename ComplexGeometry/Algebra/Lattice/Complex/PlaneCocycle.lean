@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.AreaPairing
-public import ComplexGeometry.Algebra.GroupExtension.Central.SymmetricCocycle
+import ComplexGeometry.Algebra.Lattice.Complex.AreaPairing
+import ComplexGeometry.Algebra.GroupExtension.Central.SymmetricCocycle
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Affine representatives of two-cocycles on a plane lattice

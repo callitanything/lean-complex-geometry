@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometryHRR.RelativeClass
 public import ComplexGeometry.Topology.Cohomology.Linear.CohomologyLinearMap
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import TauCeti.CategoryTheory.Linear.Int
 
 @[expose] public section
 

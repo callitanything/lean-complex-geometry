@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.HorizontalCurve
-public import ComplexGeometry.Surface.AlgebraicDimension.VerticalHypersurface
+import ComplexGeometry.Surface.Bielliptic.Presentation.HorizontalCurve
+import ComplexGeometry.Surface.AlgebraicDimension.VerticalHypersurface
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.Bielliptic.Albanese.Projection
+import ComplexGeometry.Surface.Bielliptic.Group.Deck
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Excluding bi-elliptic surfaces in algebraic dimension at most one

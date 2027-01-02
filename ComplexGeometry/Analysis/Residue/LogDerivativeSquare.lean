@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Residue.OrderLimit
+import ComplexGeometry.Analysis.Residue.OrderLimit
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # A finite zero is incompatible with a regular squared logarithmic derivative

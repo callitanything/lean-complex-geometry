@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Criterion
+import ComplexGeometry.Fibration.DirectImage.Criterion
 public import ComplexGeometry.LineBundle.Tensor.Evaluation
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalPlurigenus
+import ComplexGeometry.Fibration.VerticalDivisor.VerticalPlurigenus
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalCanonicalImage
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
 
 /-!
 # From an identification of the canonical direct image to all powers

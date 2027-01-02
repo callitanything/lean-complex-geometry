@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.PairLength
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # A principal quotient of a product of algebras

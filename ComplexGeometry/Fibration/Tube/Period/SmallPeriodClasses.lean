@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Period.DiscPeriodClasses
-public import ComplexGeometry.Fibration.Tube.Detection.SmallIrreducibleTube
+import ComplexGeometry.Fibration.Tube.Period.DiscPeriodClasses
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+import ComplexGeometry.Curve.Topology.CurveHomology
+import ComplexGeometry.Fibration.RegularValue.IsolatedCriticalDisc
 
 /-!
 # Integral period classes near an irreducible fiber of a proper map to a curve

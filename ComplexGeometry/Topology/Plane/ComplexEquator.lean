@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Topology.Orientation.Curve.CircleSplitting
-public import ComplexGeometry.Topology.Orientation.Product.SphereSuspension
 
 /-!
 # The equator for the basis one, i

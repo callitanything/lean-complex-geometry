@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
-public import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
 
 /-!
 # The character of a group acting on a holomorphic volume form

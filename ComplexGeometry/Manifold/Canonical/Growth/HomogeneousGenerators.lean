@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Polynomial.MonomialTest
-public import ComplexGeometry.Algebra.Polynomial.IndependentGenerators
+import ComplexGeometry.Algebra.Polynomial.MonomialTest
+import ComplexGeometry.Algebra.Polynomial.IndependentGenerators
 public import ComplexGeometry.Manifold.Canonical.Ring.Basic
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Independent pluricanonical sections in one positive degree

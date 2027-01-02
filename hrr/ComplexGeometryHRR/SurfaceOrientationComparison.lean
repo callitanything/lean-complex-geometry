@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometryHRR.SurfaceCalibration
+import Mathlib.Data.Nat.Choose.Multinomial
+public import AtiyahSinger.Topology.EvenCohomologyPolynomials
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 @[expose] public section
 

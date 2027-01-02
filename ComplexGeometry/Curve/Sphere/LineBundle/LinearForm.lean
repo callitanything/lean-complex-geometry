@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Sphere.Basic
-public import ComplexGeometry.Curve.Point.Section
-public import ComplexGeometry.Curve.Divisor.Section.DivisorSections
+public import ComplexGeometry.Curve.Divisor.DivisorLine
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Linear forms on the Riemann sphere

@@ -4,6 +4,13 @@ public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.SheafIso
 public import ComplexGeometry.Sheaf.HolomorphicForm.DegreeOne
 public import ComplexGeometryHRR.ActualBundleHRR
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.LocalFrame
+import AtiyahSinger.Geometry.CotangentSupport
+import AtiyahSinger.Topology.FiberBundleTopology
+import AtiyahSinger.Topology.FiniteBundleTopology
+public import ANNS.ChapterIII.SerreMetricExistence
+public import AtiyahSinger.Topology.ChernCharacterKZero
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
 
 @[expose] public section
 

@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.LineBundle.Continuous
-public import ComplexGeometry.Curve.Sphere.SimplyConnected
+import ComplexGeometry.Curve.Sphere.LineBundle.Continuous
+import ComplexGeometry.Curve.Sphere.SimplyConnected
 public import ComplexGeometry.LineBundle.Chern.RationalChern
-public import ComplexGeometry.LineBundle.Picard.Chern
-public import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Chern.Operations
+import ComplexGeometry.LineBundle.Continuous.FlatPullback
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Pullback to the projective line when the second Betti number vanishes

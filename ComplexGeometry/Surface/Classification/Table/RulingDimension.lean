@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.NegativeBetti
-public import ComplexGeometry.Surface.AlgebraicDimension.One.ModelClassification
-public import ComplexGeometry.Surface.MinimalModel.Existence
-public import ComplexGeometry.Curve.NoMaps
+import ComplexGeometry.Surface.AlgebraicDimension.One.ModelClassification
+import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Curve.NoMaps
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Table.Negative
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.MinimalModel.Reduction
 
 /-!
 # The algebraic dimension of a holomorphic sphere bundle

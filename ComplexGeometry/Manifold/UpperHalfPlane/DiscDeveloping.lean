@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
-public import ComplexGeometry.Analysis.HalfPlane.HalfPlaneTranslation
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
+import ComplexGeometry.Analysis.HalfPlane.HalfPlaneTranslation
 public import Mathlib.Topology.Covering.Quotient
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # A developing map on a discrete cover has no dilation on punctured discs

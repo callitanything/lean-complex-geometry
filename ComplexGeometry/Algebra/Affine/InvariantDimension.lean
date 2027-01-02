@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.FixedPoint
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Determinant
 
 /-!
 # Invariant real linear functionals of a free affine transformation

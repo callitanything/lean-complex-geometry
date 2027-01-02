@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Gluing.IntegralProductValue
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralProductValue
 public import Mathlib.Topology.LocallyConstant.Basic
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantFiber
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!
 # The first integral cohomology groups of the fibers have constant isomorphism type

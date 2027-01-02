@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Euler.ThreeTerms
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
-public import ComplexGeometry.LineBundle.Tensor.Adjoint
+import ComplexGeometry.Sheaf.Cohomology.Euler.ThreeTerms
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
 
 /-!
 # Comparing the first three dimensions after twisting by an effective divisor

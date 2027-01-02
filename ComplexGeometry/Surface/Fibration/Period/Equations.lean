@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Variation.EquationMatrix
+import ComplexGeometry.Sheaf.Period.Variation.EquationMatrix
 public import ComplexGeometry.Sheaf.Period.Variation.FiberRelations
-public import ComplexGeometry.Sheaf.Period.Variation.MarkedSection
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLocallyFree
-public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+import ComplexGeometry.Sheaf.Period.Variation.MarkedSection
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLocallyFree
+import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+public import ComplexGeometry.Algebra.Period.LocalEquations
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
+import ComplexGeometry.Sheaf.Period.Variation.FrameBound
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Local equations for the period relations of a smooth family of curves

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedUnit
-public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
+import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
 
 /-!
 # Transversality of a reduced equation on the smooth locus

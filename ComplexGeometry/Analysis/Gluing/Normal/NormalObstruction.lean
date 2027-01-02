@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Normal.NormalTransitions
+import ComplexGeometry.Analysis.Gluing.Arc.ArcObstruction
+import ComplexGeometry.Analysis.Gluing.Arc.ArcParameters
+import ComplexGeometry.Analysis.Gluing.Majorant.RemainderBound
 
 /-!
 # The first unresolved coefficient is an additive cocycle

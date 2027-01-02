@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderFiber
-public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedRatio
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderFiber
+import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedRatio
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
 
 /-!
 # All fibers after clearing the denominators

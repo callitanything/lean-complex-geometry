@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.PeriodWedgeCurve
-public import ComplexGeometry.Surface.Fibration.Ramification.GeneralType
+import ComplexGeometry.Surface.OneForm.PeriodWedgeCurve
+import ComplexGeometry.Surface.Fibration.Ramification.GeneralType
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.OneForm.Wedge
 
 /-!
 # The tangent intersection bound for dependent period differentials

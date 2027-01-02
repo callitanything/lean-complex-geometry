@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Quotient.QuotientMarking
-public import ComplexGeometry.Surface.Inoue.Period.UpperSection
+import ComplexGeometry.Topology.Covering.Quotient.QuotientMarking
+import ComplexGeometry.Surface.Inoue.Period.UpperSection
 public import ComplexGeometry.Surface.Inoue.Group.Marking
-public import ComplexGeometry.Manifold.Covering.UniversalComparison
+import ComplexGeometry.Manifold.Covering.UniversalComparison
+public import ComplexGeometry.Manifold.UpperHalfPlane.AffineSection
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Surface.Inoue.Period.Weight
 
 /-!
 # The real affine action on any universal cover of an Inoue surface

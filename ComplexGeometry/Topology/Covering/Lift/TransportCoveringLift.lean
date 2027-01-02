@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Lift.LiftPathHomotopy
+import ComplexGeometry.Topology.Covering.Lift.LiftPathHomotopy
 public import Mathlib.Topology.Covering.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+public import Mathlib.Topology.Connected.PathConnected
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Transport of a connected fiber in a lift through a covering

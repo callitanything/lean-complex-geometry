@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.LocalDivisorSequence
-public import ComplexGeometry.Fibration.Parameter.PullFiberParameter
+import ComplexGeometry.Divisor.Structure.LocalDivisorSequence
+import ComplexGeometry.Fibration.Parameter.PullFiberParameter
 public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberScalar
+public import ComplexGeometry.Divisor.Structure.DivisorFunctions
+public import ComplexGeometry.Fibration.Parameter.FiberParameter
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
 
 /-!
 # The exact local parameter sequence on a fiber with multiplicities

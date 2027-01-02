@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ComponentSum
-public import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Surface.Divisor.Component.ComponentSum
+import ComplexGeometry.Surface.Normalization.Genus
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Euler.EulerOperations
 
 /-!
 # Agreement of the degree on a compact divisor with the cohomological intersection

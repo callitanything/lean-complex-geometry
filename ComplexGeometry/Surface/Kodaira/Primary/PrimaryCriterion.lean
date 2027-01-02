@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.EllipticBundle.Order
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Surface.EllipticBundle.Betti
 
 /-!
 # Recognizing a primary Kodaira surface from an elliptic bundle

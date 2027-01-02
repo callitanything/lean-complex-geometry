@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Disc.Root.DiscStability
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 public import ComplexGeometry.Analysis.Disc.Trace.DiscMoments
-public import ComplexGeometry.Topology.Map.Finite.FiniteSelection
+import ComplexGeometry.Topology.Map.Finite.FiniteSelection
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Continuous choice of roots and preservation of vanishing conditions

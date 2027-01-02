@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalParallel
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!

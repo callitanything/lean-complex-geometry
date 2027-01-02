@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
-public import ComplexGeometry.Surface.Intersection.Adjoint.Sections
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Surface.Intersection.Adjoint.Sections
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Surface.Intersection.NegativePower
 
 /-!
 # Top cohomology of the structure sheaf in the negative rank one case

@@ -2,7 +2,9 @@ module
 
 public import ComplexGeometry.Surface.Kodaira.Group.Character
 public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
-public import ComplexGeometry.Algebra.Lattice.Complex.Overlattice
+import ComplexGeometry.Algebra.Lattice.Complex.Overlattice
+import ComplexGeometry.Surface.Kodaira.Group.Fiber
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 
 /-!
 # The translation case of a primary Kodaira cover

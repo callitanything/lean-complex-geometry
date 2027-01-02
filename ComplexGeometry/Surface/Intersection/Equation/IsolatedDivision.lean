@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
-public import ComplexGeometry.Manifold.Extension.DiscreteHartogs
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Extension.DiscreteHartogs
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Cancellation modulo a local equation at an isolated intersection

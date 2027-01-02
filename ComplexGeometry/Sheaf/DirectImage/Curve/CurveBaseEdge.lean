@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveFirstImage
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveUnitImage
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveFirstImage
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveUnitImage
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
 public import ComplexGeometry.Curve.RiemannRoch.Basic
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdgeKernel
 
 /-!
 # The base contribution to irregularity

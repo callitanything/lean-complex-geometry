@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.AlternatingLift
-public import ComplexGeometry.Sheaf.Period.Rational.CechIndependence
+import ComplexGeometry.Sheaf.Period.Rational.AlternatingLift
+import ComplexGeometry.Sheaf.Period.Rational.CechIndependence
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # A basis with triangular lifts from the square comparison

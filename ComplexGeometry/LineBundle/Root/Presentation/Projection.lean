@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import Mathlib.Topology.Covering.Basic
+import ComplexGeometry.LineBundle.Root.RootCover
 
 /-!
 # The unramified cover attached to a root presentation

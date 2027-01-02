@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Cauchy.AnnulusCauchy
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import ComplexGeometry.Analysis.Preparation.DiscCauchy
 
 /-!
 # The exterior Cauchy integral in reciprocal coordinates

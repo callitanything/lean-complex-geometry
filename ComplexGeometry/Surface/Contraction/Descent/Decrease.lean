@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Descent.Betti
-public import ComplexGeometry.Topology.Betti.BettiDuality
+import ComplexGeometry.Surface.Contraction.Descent.Betti
+import ComplexGeometry.Topology.Betti.BettiDuality
 public import TauCeti.Geometry.Manifold.Complex.FiniteCWType
+public import ComplexGeometry.Surface.Contraction.CurveContraction
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Contraction.Descent.Homology
+import ComplexGeometry.Surface.Contraction.Manifold
 
 /-!
 # An integer measure for termination on compact surfaces

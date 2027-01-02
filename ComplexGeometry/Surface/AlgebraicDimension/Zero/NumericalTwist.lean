@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.TwistCohomology
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.GenusOnePart
+import ComplexGeometry.Surface.Divisor.Cohomology.TwistCohomology
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.GenusOnePart
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
 
 /-!
 # The first three dimensions after a numerically trivial twist

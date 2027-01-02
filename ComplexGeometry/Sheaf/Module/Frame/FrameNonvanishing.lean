@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.LocalFrameCriterion
-public import ComplexGeometry.Sheaf.Module.Frame.FrameUnit
+import ComplexGeometry.Sheaf.Module.Frame.LocalFrameCriterion
+import ComplexGeometry.Sheaf.Module.Frame.FrameUnit
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # A section generating the free module at every point

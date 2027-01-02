@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.Sheaf.Support.FiniteSupport
 public import Oka.GrauertSupport
 import Oka.CartanSerre
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Finiteness of cohomology for coherent modules with compact support

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodCriterion
+public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
+import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
+import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryCoboundary
 
 /-!
 # A nonreal class obstructs imaginary primitives on refinements

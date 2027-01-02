@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.MeanValue.LatticeCorrection
+import ComplexGeometry.Analysis.MeanValue.LatticeCorrection
 public import ComplexGeometry.Surface.EllipticBundle.FiberOrigin
-public import ComplexGeometry.Manifold.Translation.FiberShift
+import ComplexGeometry.Manifold.Translation.FiberShift
 
 /-!
 # Global holomorphic coordinates from local fiber origins

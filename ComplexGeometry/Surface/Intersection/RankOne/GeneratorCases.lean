@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Invariants
-public import ComplexGeometry.Surface.Intersection.RankOne.GeneratorDimension
+import ComplexGeometry.Surface.Intersection.RankOne.Invariants
+import ComplexGeometry.Surface.Intersection.RankOne.GeneratorDimension
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Intersection.RankOne.Generator
+import ComplexGeometry.Surface.Intersection.RankOne.Picard
 
 /-!
 # The two possible systems on a positive generator

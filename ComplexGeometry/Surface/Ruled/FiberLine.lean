@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.EmbeddingLift
+import ComplexGeometry.Manifold.Embedding.EmbeddingLift
 public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
 public import ComplexGeometry.Surface.Exceptional.Basic
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
-public import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.LineBundle.Tensor.Local
+public import ComplexGeometry.Curve.Degree.Basic
 
 /-!
 # Comparing lines on a parametrized rational fiber

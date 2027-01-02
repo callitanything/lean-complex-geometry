@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
 public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Algebra.AlternatingForm.SurfaceVectorChange
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceParameterChange
 
 /-!
 # Local expression of the relative differential in the tangent bundle

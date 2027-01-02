@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Open.OpenDifferential
-public import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
+import ComplexGeometry.Manifold.Open.OpenDifferential
+import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.LineBundle.Section.Restriction
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Restriction of a transverse horizontal divisor to a tube

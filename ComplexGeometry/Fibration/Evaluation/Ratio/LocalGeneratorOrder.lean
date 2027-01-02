@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
-public import ComplexGeometry.LineBundle.Frame.FrameIso
-public import ComplexGeometry.Fibration.VerticalDivisor.UniqueWeights
+import ComplexGeometry.LineBundle.Frame.FrameIso
+import ComplexGeometry.Fibration.VerticalDivisor.UniqueWeights
+public import ComplexGeometry.Divisor.Weight.WeightedOrder
+import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
 
 /-!
 # Multiplicities of the image of a local frame

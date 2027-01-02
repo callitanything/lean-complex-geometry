@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceParameterChange
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceParameterChange
 public import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.LineBundle.Morphism.Basic
-public import ComplexGeometry.LineBundle.Pullback.Basic
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Algebra.AlternatingForm.SurfaceVectorChange
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Vertical vectors from a relative canonical form in a chosen base frame

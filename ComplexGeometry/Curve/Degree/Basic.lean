@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Picard.PicardDegree
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Picard.Order
 import ComplexGeometry.Curve.Divisor.Section.RootCriterion
 
 /-!

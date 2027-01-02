@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Disc.Root.DiscProjection
-public import ComplexGeometry.Analysis.ZeroSet.LineZeros
+import ComplexGeometry.Analysis.ZeroSet.LineZeros
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # Local paths through a point of a complex hypersurface

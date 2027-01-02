@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.OnSubset.Association
+import ComplexGeometry.LineBundle.Section.OnSubset.Association
+public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.Divisor.Equation.LocalPresentation
+import ComplexGeometry.LineBundle.Section.AssociatedSections
 
 /-!
 # Combining factorizations with disjoint support

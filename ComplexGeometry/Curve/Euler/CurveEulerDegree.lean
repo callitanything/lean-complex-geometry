@@ -1,10 +1,9 @@
 module
 
 public import ComplexGeometry.Curve.RiemannRoch.EffectiveEulerNumber
-public import ComplexGeometry.LineBundle.Euler.TensorAdditivity
-public import ComplexGeometry.Curve.Point.Twist
-public import ComplexGeometry.Topology.Cohomology.Support.TopEvaluation
-public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+import ComplexGeometry.LineBundle.Euler.TensorAdditivity
+import ComplexGeometry.Curve.Point.Twist
+import ComplexGeometry.Topology.Cohomology.Support.TopEvaluation
 
 /-!
 # Analytic degree equals the Euler number on a compact Riemann surface

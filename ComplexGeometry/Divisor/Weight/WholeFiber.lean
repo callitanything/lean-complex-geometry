@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Weight.WeightedPower
+import ComplexGeometry.Divisor.Weight.WeightedPower
 public import ComplexGeometry.Divisor.Weight.WeightedOrder
-public import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+import ComplexGeometry.Divisor.Weight.WeightedDivisibility
 public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberFloor
 
 /-!

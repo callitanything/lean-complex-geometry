@@ -3,6 +3,17 @@ module
 public import ComplexGeometry.Manifold.Topology.LocalIndex.EulerSum
 public import ComplexGeometry.Manifold.Topology.LocalIndex.Transport
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import ComplexGeometry.Manifold.Topology.LocalIndex.SurfaceZero
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
+public import ComplexGeometry.Manifold.Topology.LocalIndex.ChangeModel
+public import ComplexGeometry.Manifold.Topology.LocalIndex.Section
+public import Mathlib.Analysis.Analytic.Linear
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
 /-!
 # The sum formula for an arbitrary norm on the model

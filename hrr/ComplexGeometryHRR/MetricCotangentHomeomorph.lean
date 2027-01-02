@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.MetricBoundarySquare
 public import ComplexGeometryHRR.RightThom
+import AtiyahSinger.Geometry.CotangentSupport
 
 @[expose] public section
 

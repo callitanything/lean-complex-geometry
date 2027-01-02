@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.GeneralTypeZero
-public import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
-public import ComplexGeometry.Surface.MinimalModel.Cohomology
-public import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Surface.Classification.Table.GeneralTypeZero
+import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
+import ComplexGeometry.Surface.MinimalModel.Cohomology
+import ComplexGeometry.Surface.MinimalModel.Existence
 public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # Euler number and contractions for general type in small irregularity

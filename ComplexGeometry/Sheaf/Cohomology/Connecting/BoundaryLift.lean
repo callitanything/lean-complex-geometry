@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Boundary.BoundaryNaturality
+import ComplexGeometry.Algebra.Homological.Boundary.BoundaryNaturality
 public import Oka.GrauertClasses
+public import ComplexGeometry.Algebra.Homological.Boundary.DerivedBoundary
 
 /-!
 # Local lifting after comparison of connecting morphisms

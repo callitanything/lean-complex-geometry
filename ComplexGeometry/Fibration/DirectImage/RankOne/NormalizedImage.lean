@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Criterion
+import ComplexGeometry.Fibration.DirectImage.Criterion
 public import ComplexGeometry.LineBundle.Tensor.Adjoint
-public import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+public import ComplexGeometry.Fibration.DirectImage.Map
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
 
 /-!
 # Which tensor decompositions give the direct image?

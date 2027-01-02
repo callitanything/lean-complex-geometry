@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
-public import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
+import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
 
 /-!
 # Surjectivity on first homology from an open part of the base

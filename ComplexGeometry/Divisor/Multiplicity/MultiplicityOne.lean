@@ -1,9 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
-public import ComplexGeometry.Manifold.Germ.RegularGerm
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+import ComplexGeometry.Manifold.Germ.RegularGerm
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
 public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
 
 /-!

@@ -1,5 +1,10 @@
 module
 
+public import ComplexGeometry.Curve.Point.Kernel
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import ComplexGeometry.Curve.Point.Sequence
 
 /-!

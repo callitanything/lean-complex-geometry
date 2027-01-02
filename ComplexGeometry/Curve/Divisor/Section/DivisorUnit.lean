@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Divisor.LineBundle.DivisorSectionMap
+import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 
 /-!
 # The unit section of an effective divisor

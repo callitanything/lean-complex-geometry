@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.OnSubset.Basic
-public import ComplexGeometry.AnalyticSet.Extremum.ConstantOnHypersurface
+import ComplexGeometry.AnalyticSet.Extremum.ConstantOnHypersurface
 public import ComplexGeometry.LineBundle.Root.Local
-public import ComplexGeometry.LineBundle.Root.Action
+import ComplexGeometry.LineBundle.Root.Action
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import ComplexGeometry.LineBundle.Section.Ratio
 
 /-!
 # Divisibility detected by the root cover over a compact hypersurface

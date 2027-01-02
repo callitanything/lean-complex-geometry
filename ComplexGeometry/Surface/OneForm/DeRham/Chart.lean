@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
 
 /-!
 # Holomorphic covectors in a neighborhood of a point

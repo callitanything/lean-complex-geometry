@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.BlowdownPullback
-public import ComplexGeometry.Surface.Classification.CanonicalPencil
-public import ComplexGeometry.Surface.MinimalModel.Reduction
-public import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Surface.Elliptic.BlowdownPullback
+import ComplexGeometry.Surface.Classification.CanonicalPencil
+import ComplexGeometry.Surface.MinimalModel.Existence
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.MinimalModel.Basic
+import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # Proper ellipticity on an arbitrary compact complex surface

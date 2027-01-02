@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.ComplexDuality
-public import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
+import ComplexGeometry.Manifold.Topology.ComplexDuality
+import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
 public import TauCeti.Geometry.Manifold.Complex.FiniteCWType
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Covering
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # The first two Betti numbers under finite coverings of complex surfaces

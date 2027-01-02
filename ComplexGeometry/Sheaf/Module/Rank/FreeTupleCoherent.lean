@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
+import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
 public import ANNS.ChapterIII.LocallyFreeCoherence
+public import ComplexGeometry.Sheaf.Coherent.Basic
 
 /-!
 # Coherence from finite frames of varying rank

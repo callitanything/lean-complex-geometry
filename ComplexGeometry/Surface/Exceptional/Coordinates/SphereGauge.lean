@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Basic
-public import ComplexGeometry.Curve.Sphere.Transition
-public import ComplexGeometry.Analysis.Removable.RemovableBound
+import ComplexGeometry.Curve.Sphere.Transition
+import ComplexGeometry.Analysis.Removable.RemovableBound
+public import ComplexGeometry.Analysis.Cousin.GrowthPartition
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.LineBundle.Section.Operations
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # The two affine factors of the tangent and normal coordinates

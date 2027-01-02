@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientSection
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFiberValue
+import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientValue
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermLift
 
 /-!
 # Realization of locally constant cohomology classes by germs

@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.SingleRegularFiber
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
-public import ComplexGeometry.AnalyticSet.Period.CharacterExtension
-public import ComplexGeometry.Topology.Betti.VerticalCharacter
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
+import ComplexGeometry.AnalyticSet.Period.CharacterExtension
+import ComplexGeometry.Topology.Betti.VerticalCharacter
+public import ComplexGeometry.AnalyticSet.Meridian.Kernel.MeridianClasses
+public import ComplexGeometry.AnalyticSet.Regular.RegularDensity
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.Fibration.RegularValue.RegularTrace
 
 /-!
 # Extending a period across singular fibers in arbitrary dimensions

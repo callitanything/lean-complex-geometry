@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.FiberDegree
-public import ComplexGeometry.Fibration.DirectImage.SmoothTrivialPullback
+import ComplexGeometry.Surface.Ruled.Numerical.FiberDegree
+import ComplexGeometry.Fibration.DirectImage.SmoothTrivialPullback
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Manifold.FiberBundle.BundleSection
+import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
 
 /-!
 # Descent of any line bundle of fiber degree zero along a ruling

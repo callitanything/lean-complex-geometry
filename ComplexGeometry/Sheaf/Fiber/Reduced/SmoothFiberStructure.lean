@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
-public import ComplexGeometry.Divisor.Restriction.DivisorTraceIso
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.LocalFiberValue
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.Divisor.Restriction.DivisorTraceIso
+public import ComplexGeometry.Sheaf.Fiber.Structure.Additive
 
 /-!
 # The structure sheaf of a regular fiber

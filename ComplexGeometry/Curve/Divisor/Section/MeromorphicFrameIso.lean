@@ -4,6 +4,7 @@ public import ComplexGeometry.Curve.Divisor.Section.MeromorphicFrame
 import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 import ComplexGeometry.Curve.Germ.CurveFactor
 public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.Curve.Germ.CurveMeromorphicOrder
 
 /-!
 # Recovering the line from the orders of a meromorphic section

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.LineBundle.Log.Basic
-public import ComplexGeometry.LineBundle.Chern.Exponent
+import ComplexGeometry.LineBundle.Chern.Exponent
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Chern.Operations
 
 /-!
 # Vanishing of the integral class and holomorphic logarithms of transitions

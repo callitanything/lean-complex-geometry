@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Divisor.Arc.ArcOrder
-public import ComplexGeometry.LineBundle.Section.AssociatedSections
 
 /-!
 # The order of a line morphism on an arc

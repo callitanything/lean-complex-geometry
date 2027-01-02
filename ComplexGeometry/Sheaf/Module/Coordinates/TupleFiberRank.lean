@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleFiberBasis
-public import ComplexGeometry.Sheaf.Module.Rank.FrameCoverRank
+import ComplexGeometry.Sheaf.Module.Tuple.TupleFiberBasis
+import ComplexGeometry.Sheaf.Module.Rank.FrameCoverRank
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # Rank measured by specialization of a finite frame

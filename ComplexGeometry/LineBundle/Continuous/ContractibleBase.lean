@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.Exponent
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalBetti
+import ComplexGeometry.LineBundle.Chern.Exponent
+import ComplexGeometry.Topology.Cohomology.Rational.RationalBetti
 public import TauCeti.AlgebraicTopology.Singular.Contractible
+public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Topology.Compactness.Paracompact
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Continuous triviality on a contractible manifold

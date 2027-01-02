@@ -5,6 +5,8 @@ public import ComplexGeometry.Surface.Fibration.Wronskian.GenusObstruction
 public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalEstimate
 public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
 public import ComplexGeometry.Surface.AlgebraicDimension.PlurigenusEstimate
+public import ComplexGeometry.Sheaf.Module.Rank.GlobalFrameDimension
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # The genus of a curve image in negative Kodaira dimension

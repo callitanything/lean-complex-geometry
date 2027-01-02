@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Local biholomorphisms given by a shift on each vertical line

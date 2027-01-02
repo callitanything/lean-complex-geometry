@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.FiniteDegree
-public import ComplexGeometry.LineBundle.Canonical.JacobianModels
+import ComplexGeometry.Surface.Intersection.Pairing.FiniteDegree
+import ComplexGeometry.LineBundle.Canonical.JacobianModels
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!

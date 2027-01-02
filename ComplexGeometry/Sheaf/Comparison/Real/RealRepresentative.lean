@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryCorrection
-public import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
+import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryCorrection
+import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
 public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
+public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
 
 /-!
 # Real periods represented by imaginary coboundaries on refinements

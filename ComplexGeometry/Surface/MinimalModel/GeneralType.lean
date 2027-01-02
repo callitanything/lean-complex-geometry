@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
-public import ComplexGeometry.Surface.Intersection.MovingSquare
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Surface.Intersection.MovingSquare
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Manifold.Canonical.Growth.Comparison
+import ComplexGeometry.Manifold.Canonical.Growth.TaylorBound
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalGrowth
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # Positive canonical square on a minimal surface of nonnegative Kodaira dimension

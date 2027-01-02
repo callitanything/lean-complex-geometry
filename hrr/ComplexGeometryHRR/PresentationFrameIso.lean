@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometryHRR.SurfaceDetFrames
+import Mathlib.RingTheory.PicardGroup
+public import ANNS.ChapterIII.BundlePresentation
+public import AtiyahSinger.Topology.ModelBundleTopology
+public import TauCeti.Topology.VectorBundle.Pullback
 
 @[expose] public section
 

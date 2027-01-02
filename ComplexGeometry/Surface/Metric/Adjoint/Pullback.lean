@@ -1,12 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Metric.Adjoint.Forms
 public import ComplexGeometry.Surface.Metric.SelfDual.Transfer
-public import ComplexGeometry.Surface.Period.Trace.Charts
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Basic
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+public import ComplexGeometry.Surface.Metric.Adjoint.Forms
+public import ComplexGeometry.Surface.Period.Trace.Charts
 
 /-!
 # Transport of the adjoint and its dual

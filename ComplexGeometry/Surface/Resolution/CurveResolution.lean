@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.DivisorResolution
-public import ComplexGeometry.Surface.Blowup.Transform.StrictPairing
-public import ComplexGeometry.AnalyticSet.Smooth.SmoothComponents
+import ComplexGeometry.Surface.Resolution.DivisorResolution
+import ComplexGeometry.Surface.Blowup.Transform.StrictPairing
+public import ComplexGeometry.Divisor.Multiplicity.SmoothSupportAt
+public import ComplexGeometry.Surface.Blowup.Transform.StrictSequence
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
 
 /-!
 # Resolving the support of a curve with finitely many singular points

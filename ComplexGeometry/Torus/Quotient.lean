@@ -1,8 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
-public import ComplexGeometry.Manifold.Canonical.Descent.CyclicQuotient
+import ComplexGeometry.Manifold.Canonical.Descent.CyclicQuotient
 import ComplexGeometry.Manifold.Quotient.CommonQuotient
+public import ComplexGeometry.Torus.TranslationProjection
+import ComplexGeometry.Manifold.Canonical.Descent.VolumeCharacter
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Torus.Lift
 
 /-!
 # Free cyclic quotients of complex tori

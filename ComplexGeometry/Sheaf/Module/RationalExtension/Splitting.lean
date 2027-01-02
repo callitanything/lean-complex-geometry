@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.Trivialization
+import ComplexGeometry.Sheaf.Module.RationalExtension.Trivialization
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Arrows
+public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+import ComplexGeometry.Sheaf.Module.RationalExtension.Exact
 
 /-!
 # A nonzero holomorphic class obstructs a splitting

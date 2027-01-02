@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.LogClass
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # Local functions of an additive holomorphic Čech cocycle

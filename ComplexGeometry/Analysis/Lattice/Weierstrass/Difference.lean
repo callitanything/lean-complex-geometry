@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-public import ComplexGeometry.Analysis.Residue.OrderLimit
 
 /-!
 # The differential equation for a difference with common invariants

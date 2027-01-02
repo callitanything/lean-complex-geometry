@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
 public import ComplexGeometry.Sheaf.Period.Rational.LatticeClass
+public import ComplexGeometry.Algebra.Lattice.Complex.PeriodBasis
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Vanishing and separation of the components of a period class

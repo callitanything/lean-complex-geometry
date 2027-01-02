@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Negative.RankAlternative
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.VanishingPair
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.VanishingPair
 public import ComplexGeometry.Surface.Metric.Adjoint.Perturbation
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.LinePair.Modification.Frame
+public import ComplexGeometry.Surface.LinePair.Modification.Transform
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Reduction to the perturbed adjoint equation

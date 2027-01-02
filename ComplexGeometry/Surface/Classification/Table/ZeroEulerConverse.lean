@@ -1,7 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.ZeroEulerCases
-public import ComplexGeometry.Surface.Classification.Table.OrderColumn
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Chern.RationalChern
+public import ComplexGeometry.Surface.Kodaira.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.ClassDimensions
+import ComplexGeometry.Surface.Classification.Table.EulerBetti
+import ComplexGeometry.Surface.EllipticBundle.Euler
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.Kodaira.Order
+import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Surface.TorusCover.Euler
 
 /-!
 # The Euler and canonical vanishing tests on the four remaining types

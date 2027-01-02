@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Disc.Trace.DiscTraceBound
-public import ComplexGeometry.Analysis.Hypersurface.Path.HypersurfacePaths
+import ComplexGeometry.Analysis.Disc.Trace.DiscTraceBound
 public import Mathlib.Analysis.Complex.AbsMax
+public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # A local maximum on a hypersurface with an isolated vertical slice

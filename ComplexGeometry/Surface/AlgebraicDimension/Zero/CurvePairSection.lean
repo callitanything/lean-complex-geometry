@@ -1,6 +1,15 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurvePairCohomology
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CurveRestriction
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Adjoint sections for disjoint curves

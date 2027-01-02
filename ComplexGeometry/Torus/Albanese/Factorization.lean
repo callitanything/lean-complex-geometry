@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Albanese.Surjection
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Torus.Albanese.Basic
+public import ComplexGeometry.Torus.EllipticCurve.Isogeny
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.Bielliptic.Albanese.Isogeny
 
 /-!
 # Factorization through an elliptic Albanese map

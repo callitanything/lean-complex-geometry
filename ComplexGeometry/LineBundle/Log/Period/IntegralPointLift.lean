@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Exponential.Power
-public import ComplexGeometry.Curve.Divisor.Section.EffectivePullback
-public import ComplexGeometry.LineBundle.Log.Period.IntegralTubes
+import ComplexGeometry.LineBundle.Exponential.Power
+import ComplexGeometry.Curve.Divisor.Section.EffectivePullback
+import ComplexGeometry.LineBundle.Log.Period.IntegralTubes
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientLift
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # A nonzero locally integral class from the pullback of a point

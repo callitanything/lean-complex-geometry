@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Vertical.ExcessCancellation
+import ComplexGeometry.Surface.Elliptic.Vertical.ExcessCancellation
 public import ComplexGeometry.Surface.Elliptic.Vertical.FiberExcess
 public import ComplexGeometry.Surface.Elliptic.Flow.VerticalField
+import ComplexGeometry.LineBundle.Section.Power.PowerSectionCoeff
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberEquation
+import ComplexGeometry.Manifold.VectorField.GluingVelocity
 
 /-!
 # Local extension of the field divided by a fiber excess

@@ -3,6 +3,9 @@ module
 public import ComplexGeometryHRR.MetricConjugateKClass
 public import ComplexGeometryHRR.SurfaceTodd
 public import ComplexGeometryHRR.FlagReverse
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Tactic.ReduceModChar
+public import AtiyahSinger.Topology.CharacteristicSeries
 
 @[expose] public section
 

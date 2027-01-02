@@ -2,7 +2,8 @@ module
 
 public import ComplexGeometry.Curve.Degree.Basic
 public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDegree
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDegree
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Actual degrees of rounded tensor powers and their common multiple

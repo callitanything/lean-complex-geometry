@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.PeriodPairClass
+import ComplexGeometry.Sheaf.Period.EllipticCurve.PeriodPairClass
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
 
 /-!
 # The real period subspace of holomorphic cohomology

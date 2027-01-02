@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Cover.GeneralType
-public import ComplexGeometry.Surface.Cover.EulerSign
-public import ComplexGeometry.Surface.MinimalModel.GeneralTypeAlternative
-public import ComplexGeometry.Manifold.Covering.HolomorphicUniversalCover
+import ComplexGeometry.Surface.Cover.GeneralType
+import ComplexGeometry.Surface.Cover.EulerSign
+import ComplexGeometry.Surface.MinimalModel.GeneralTypeAlternative
+public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Manifold.Covering.FiniteCover
 
 /-!
 # Testing general type by connected finite topological covers

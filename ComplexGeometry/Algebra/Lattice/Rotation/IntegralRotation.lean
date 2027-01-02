@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Rotation.EllipticRotation
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import ComplexGeometry.Algebra.Lattice.Rotation.EllipticRotation
 
 /-!
 # Gaussian and Eisenstein lattices for cyclic rotations

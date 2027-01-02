@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.NonnegativeSystems
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalGrowth
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalGrowth
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
 
 /-!
 # Canonical degrees of arbitrary effective divisors and exceptional components

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Section.RegularSectionEquiv
-public import ComplexGeometry.Fibration.Plane.PuncturePaths
-public import ComplexGeometry.Fibration.Sphere.Rational.RationalSection
+import ComplexGeometry.Fibration.Plane.PuncturePaths
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Detection of a rational section on any single regular fiber

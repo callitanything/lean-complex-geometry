@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.GermNormalization
-public import ComplexGeometry.Surface.Normalization.Length
+import ComplexGeometry.Surface.Normalization.GermNormalization
+import ComplexGeometry.Surface.Normalization.Length
+public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
+public import ComplexGeometry.Curve.Normalization.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.AnalyticSet.Equation.ReducedEquationComap
+import ComplexGeometry.Manifold.Germ.GermPullback
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Intersection lengths for germs in a complex surface

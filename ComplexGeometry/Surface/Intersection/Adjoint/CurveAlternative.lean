@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.ProportionalCase
-public import ComplexGeometry.Surface.MinimalModel.CurveCriterion
+import ComplexGeometry.Surface.Intersection.Adjoint.ProportionalCase
+import ComplexGeometry.Surface.MinimalModel.CurveCriterion
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Intersection.Adjoint.Effective
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The first alternatives when the canonical curve test fails

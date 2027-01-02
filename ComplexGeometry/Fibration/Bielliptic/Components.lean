@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.PeriodsSphere
-public import ComplexGeometry.Fibration.IntegralFrame.CofiniteIntegralFrame
+import ComplexGeometry.Fibration.Bielliptic.PeriodsSphere
+import ComplexGeometry.Fibration.IntegralFrame.CofiniteIntegralFrame
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Fibration.Bielliptic.Fiber.FiberPower
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 
 /-!
 # A single reducible fiber in a bi-elliptic fibration with two vanishing Betti numbers

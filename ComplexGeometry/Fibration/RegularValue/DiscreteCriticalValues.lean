@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.CriticalLocus.LocalCriticalValues
-public import ComplexGeometry.Topology.Map.Compact.DiscreteImage
-public import ComplexGeometry.Curve.Chart.CurveCharts
+import ComplexGeometry.Analysis.CriticalLocus.LocalCriticalValues
+import ComplexGeometry.Topology.Map.Compact.DiscreteImage
+import ComplexGeometry.Curve.Chart.CurveCharts
 public import ComplexGeometry.Fibration.RegularValue.RegularValues
 import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Discrete critical values for closed holomorphic maps to curves

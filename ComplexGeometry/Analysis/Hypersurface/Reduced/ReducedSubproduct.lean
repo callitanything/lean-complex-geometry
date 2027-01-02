@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedEquations
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
 
 /-!
 # Reduced equations for subfamilies of analytic branches

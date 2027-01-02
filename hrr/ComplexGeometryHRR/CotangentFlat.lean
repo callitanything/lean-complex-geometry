@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.InterleavedMetric
 public import ComplexGeometryHRR.CovectorMetric
 public import ComplexGeometryHRR.AntiOverlap
+import ComplexGeometry.Analysis.Dolbeault.MetricSymbol
 
 @[expose] public section
 

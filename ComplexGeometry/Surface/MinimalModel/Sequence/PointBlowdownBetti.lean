@@ -1,7 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
-public import ComplexGeometry.Surface.Contraction.Descent.Decrease
+import ComplexGeometry.Surface.Contraction.Descent.Decrease
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+import ComplexGeometry.Topology.PointReplacement.IntegralCollapse
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Betti numbers for arbitrary point blow-downs

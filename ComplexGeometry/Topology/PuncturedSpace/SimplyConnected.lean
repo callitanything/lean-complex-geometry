@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Plane.SlitCover
-public import ComplexGeometry.Topology.Homotopy.SimplyConnectedUnion
+import ComplexGeometry.Topology.Plane.SlitCover
+import ComplexGeometry.Topology.Homotopy.SimplyConnectedUnion
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Simple connectivity of punctured vector space

@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.LocalIndex.CompactPerturbation
-public import ComplexGeometry.Manifold.Topology.LocalIndex.RegularDegree
+import ComplexGeometry.Manifold.Topology.LocalIndex.CompactPerturbation
+import ComplexGeometry.Manifold.Topology.LocalIndex.RegularDegree
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
 
 /-!
 # A linear perturbation removes a critical point without changing degree

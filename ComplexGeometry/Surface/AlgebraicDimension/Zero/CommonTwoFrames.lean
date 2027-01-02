@@ -1,6 +1,9 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonFlatFrames
 public import ComplexGeometry.LineBundle.Section.Power.IntegralFlatFrames
+public import ComplexGeometry.Surface.Classification.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Common flat frames for two line bundles

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RepeatedClass
-public import ComplexGeometry.Algebra.AlternatingForm.IsotropicProducts
-public import ComplexGeometry.Topology.Cohomology.Rational.CupKernel
+import ComplexGeometry.Topology.Cohomology.Rational.RepeatedClass
+import ComplexGeometry.Algebra.AlternatingForm.IsotropicProducts
+import ComplexGeometry.Topology.Cohomology.Rational.CupKernel
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
 
 /-!
 # The cup relations forced by a small nondegenerate middle pairing

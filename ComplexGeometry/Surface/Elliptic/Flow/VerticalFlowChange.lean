@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFlow
-public import ComplexGeometry.Manifold.Flow.Period.ScaledTrajectory
+import ComplexGeometry.Manifold.Flow.Period.ScaledTrajectory
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
 
 /-!
 # Change of the period lattice under a change of the base frame

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Germ.VanishingOrder
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Orders, ratios and morphisms of lines

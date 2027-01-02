@@ -4,7 +4,7 @@ public import ComplexGeometry.LineBundle.Cohomology.LineCech
 public import ComplexGeometry.Curve.Divisor.Section.DivisorSheafEquiv
 public import ComplexGeometry.Curve.RiemannRoch.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.RiemannRoch
-import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 
 /-!
 # Cohomology of a line represented by a divisor

@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
-public import ComplexGeometry.Divisor.Structure.DivisorModuleIso
-public import ComplexGeometry.Divisor.Structure.SectionIncrement
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Divisor.Structure.DivisorModuleIso
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionStalk
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Sheaf.Support.DiscreteStalks
+import ComplexGeometry.Surface.Intersection.Length.Euler
+import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
 
 /-!
 # Controlling the dimension of a restriction by a proper intersection

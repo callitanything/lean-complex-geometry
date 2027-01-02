@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Adjoint
 public import ANNS.ChapterIII.FourKahlerIdentities
+import ComplexGeometry.Manifold.Hermitian.Del
+import ComplexGeometry.Manifold.Hermitian.Operators
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
 
 /-!
 # The Kähler identities

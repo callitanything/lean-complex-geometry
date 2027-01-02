@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralMultiplicity
-public import ComplexGeometry.Sheaf.Period.Gluing.IntegralGluing
+import ComplexGeometry.Fibration.IntegralFrame.IntegralMultiplicity
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralGluing
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+import ComplexGeometry.Algebra.IntersectionMatrix.PositiveMultiple
+import ComplexGeometry.Sheaf.Period.Primitive.LocalPrimitiveSection
+import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveValue
 
 /-!
 # Dividing a nowhere vanishing integral section by its constant multiplicity

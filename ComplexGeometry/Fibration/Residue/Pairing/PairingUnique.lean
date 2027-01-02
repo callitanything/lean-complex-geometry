@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Fibration.Residue.Pairing.PairingLifts
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
 
 /-!
 # Local determination of the pairing by an epimorphism

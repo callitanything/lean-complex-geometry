@@ -1,8 +1,13 @@
 module
 
 public import ComplexGeometry.Divisor.Meridian.TransverseMeridian
-public import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseLocalMeridian
-public import ComplexGeometry.LineBundle.Section.AssociatedSections
+import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseLocalMeridian
+import ComplexGeometry.LineBundle.Section.AssociatedSections
+public import ComplexGeometry.AnalyticSet.Meridian.Local.LocalMeridian
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Transverse points of a family of effective divisors

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Branches.GenericRoots
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Products of selected holomorphic branches

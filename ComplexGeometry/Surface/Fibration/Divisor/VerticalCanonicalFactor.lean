@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberDegreeEvaluation
-public import ComplexGeometry.Surface.Fibration.Primitive.SeparatedPower
+import ComplexGeometry.Surface.Fibration.Divisor.FiberDegreeEvaluation
+import ComplexGeometry.Surface.Fibration.Primitive.SeparatedPower
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # The vertical part of the canonical evaluation on a relatively minimal surface

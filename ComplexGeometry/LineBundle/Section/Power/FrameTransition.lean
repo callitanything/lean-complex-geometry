@@ -1,5 +1,9 @@
 module
+public import ComplexGeometry.LineBundle.Morphism.Iso
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.Sheaves.Presheaf
 public import ComplexGeometry.LineBundle.Section.Power.CompatibleFrameCover
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Transitions between power-compatible local frames

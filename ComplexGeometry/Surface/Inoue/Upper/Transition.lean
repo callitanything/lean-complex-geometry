@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Family.Constancy
+import ComplexGeometry.Surface.Inoue.Upper.Family.Constancy
 public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
-public import ComplexGeometry.Manifold.Covering.UniversalComparison
+import ComplexGeometry.Manifold.Covering.UniversalComparison
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Topology.Homotopy.SimplyConnectedProduct
+import ComplexGeometry.Surface.Kodaira.Shear.ShearLevel
 
 /-!
 # Transitions between two covering presentations over a curve

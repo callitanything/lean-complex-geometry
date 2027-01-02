@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.AntiOverlap
 public import ANNS.ChapterIII.VelocityCharts
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
 
 @[expose] public section
 

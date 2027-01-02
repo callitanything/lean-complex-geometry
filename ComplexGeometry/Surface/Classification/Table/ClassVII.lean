@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.Membership
-public import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
-public import ComplexGeometry.Surface.MinimalModel.ComparisonDimension
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.Surface.Classification.Table.NegativeBetti
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Reduction
 
 /-!
 # Class VII and algebraic dimension

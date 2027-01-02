@@ -1,10 +1,13 @@
 module
 
 public import ComplexGeometry.Manifold.OneForm.Cohomology.RealDeRhamClass
-public import ComplexGeometry.Curve.Chern.PointChernEvaluation
-public import ComplexGeometry.Curve.Orientation.PointPeriod
-public import ComplexGeometry.Manifold.OneForm.Cohomology.TopIntegral
+import ComplexGeometry.Curve.Chern.PointChernEvaluation
+import ComplexGeometry.Curve.Orientation.PointPeriod
+import ComplexGeometry.Manifold.OneForm.Cohomology.TopIntegral
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Positivity
+public import ComplexGeometry.Curve.Orientation.RealOrientation
+public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+public import ComplexGeometry.Topology.Orientation.Curve.CurveFundamentalClass
 
 /-!
 # The orientation of the fundamental class of a curve

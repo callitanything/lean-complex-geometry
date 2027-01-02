@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberDivision
+import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberDivision
+public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberScalar
 
 /-!
 # Local divisibility via the cohomology of a fiber

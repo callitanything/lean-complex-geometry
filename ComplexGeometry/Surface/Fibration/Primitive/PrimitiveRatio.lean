@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Evaluation.TubeComponents
+import ComplexGeometry.Surface.Residue.Evaluation.TubeComponents
 public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Divisor.Factorization.OpenPresentation
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # The coefficient of the primitive fiber and the direct image ratio

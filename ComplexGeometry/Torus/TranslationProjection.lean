@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Geometry.Manifold.Algebra.SMul
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
 
 /-!

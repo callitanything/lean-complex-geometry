@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.HodgeIndex.Form
-public import ComplexGeometry.Algebra.QuadraticForm.Signature
+import ComplexGeometry.Surface.Intersection.HodgeIndex.Form
+import ComplexGeometry.Algebra.QuadraticForm.Signature
+public import ComplexGeometry.Manifold.Hermitian.RealHodge
+public import ComplexGeometry.Surface.Intersection.Pairing.DeRham
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 
 /-!
 # The Hodge index theorem

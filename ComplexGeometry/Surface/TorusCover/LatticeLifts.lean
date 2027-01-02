@@ -2,6 +2,12 @@ module
 
 public import ComplexGeometry.Surface.TorusCover.TorusTower
 public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import ComplexGeometry.Surface.TorusCover.TorusCoverOrder
+public import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Torus.Deck
+public import ComplexGeometry.Torus.Lift
+public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Recognizing a compact torus from local lattice lifts

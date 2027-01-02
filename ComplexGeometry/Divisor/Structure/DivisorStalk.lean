@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Stalk.LineStalk
 public import ComplexGeometry.Divisor.Structure.DivisorModule
 public import ComplexGeometry.LineBundle.Tensor.Map
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Multiplication by a second equation on a divisor

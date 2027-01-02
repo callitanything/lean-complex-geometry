@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Germ.CurvePole
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # Signed orders in a local parameter on a smooth curve

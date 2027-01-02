@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.DivisorStalk
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
 
 /-!
 # Local intersection algebras and the common zero set

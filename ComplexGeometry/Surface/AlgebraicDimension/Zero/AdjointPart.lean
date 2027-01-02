@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.NumericalTwist
-public import ComplexGeometry.Surface.Divisor.Cohomology.AdjointRestriction
-public import ComplexGeometry.Divisor.LineBundle.PowerTrivialization
+import ComplexGeometry.Surface.Divisor.Cohomology.AdjointRestriction
+import ComplexGeometry.Divisor.LineBundle.PowerTrivialization
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalSquare
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.GenusOnePart
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # The restriction of adjoint powers to a numerically connected part

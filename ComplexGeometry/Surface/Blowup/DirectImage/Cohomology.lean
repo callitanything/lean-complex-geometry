@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Blowup.DirectImage.Acyclic
 public import ComplexGeometry.Surface.Blowup.DirectImage.Pullback
+public import ComplexGeometry.LineBundle.Cohomology.AcyclicPullback
 
 /-!
 # Line bundle cohomology is preserved by a point blow-up

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Betti.BettiDuality
+import ComplexGeometry.Topology.Betti.BettiDuality
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Noncompact
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 
 /-! # Euler characteristic from Betti numbers -/
 

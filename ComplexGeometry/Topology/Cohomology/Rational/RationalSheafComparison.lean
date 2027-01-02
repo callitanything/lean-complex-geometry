@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import ANNS.ChapterII.CechBaseSingular
+import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
 
 /-!
 # The constant sheaf and singular cohomology with rational coefficients

@@ -1,6 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Coefficient.Evaluation
+import ComplexGeometry.Surface.LinePair.Coefficient.Evaluation
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
+import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
+import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 
 /-!
 # Closedness and the Cauchy–Riemann equations

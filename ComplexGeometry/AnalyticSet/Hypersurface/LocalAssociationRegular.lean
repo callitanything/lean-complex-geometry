@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # Regularity of local multipliers

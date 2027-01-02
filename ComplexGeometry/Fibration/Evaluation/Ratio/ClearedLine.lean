@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
 public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundingLoss
+import ComplexGeometry.Curve.Divisor.DivisorClass
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Class of a power after clearing denominators

@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.GroupAction.ExpandingAction
+import ComplexGeometry.Algebra.GroupAction.ExpandingAction
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.UpperDiagonal
 public import ComplexGeometry.Surface.Inoue.Plane
+public import Mathlib.GroupTheory.Nilpotent
+import ComplexGeometry.Algebra.GroupExtension.Central.VirtualNilpotence
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Subgroups containing a horizontal dilation and a translation

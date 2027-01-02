@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Curve.SerreDuality.Basic
-public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 import ComplexGeometry.Curve.Divisor.DivisorMultiplier
 import ComplexGeometry.Curve.Divisor.DivisorCechMultiplier
 import ComplexGeometry.Curve.Divisor.Dual.DivisorDualMultiplier

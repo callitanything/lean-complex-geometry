@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.Polynomial.FiniteSpecialization
-public import ComplexGeometry.LineBundle.Section.Proportionality
-public import ComplexGeometry.Divisor.Jet.QuotientValue
+import ComplexGeometry.Algebra.Polynomial.FiniteSpecialization
+import ComplexGeometry.LineBundle.Section.Proportionality
+import ComplexGeometry.Divisor.Jet.QuotientValue
 public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Basic
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Specialization of meromorphic ratios in algebraic dimension at most one

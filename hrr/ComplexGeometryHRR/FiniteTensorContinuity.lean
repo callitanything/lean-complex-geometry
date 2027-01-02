@@ -10,6 +10,9 @@ module
 
 public import ComplexGeometryHRR.MetricDolbeaultIso
 public import AtiyahSinger.Topology.BundleTensor
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

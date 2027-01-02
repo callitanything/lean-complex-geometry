@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.PowerRatio
+import ComplexGeometry.LineBundle.Section.Power.PowerRatio
 public import ComplexGeometry.LineBundle.Section.Power.Root
-public import ComplexGeometry.Curve.Germ.VanishingOrderMap
-public import ComplexGeometry.Fibration.Curve.CurvePower
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Curve.Germ.VanishingOrderMap
+import ComplexGeometry.Fibration.Curve.CurvePower
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.Curve.Germ.VanishingOrder
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Common factors in the multiplicities of two pulled-back sections

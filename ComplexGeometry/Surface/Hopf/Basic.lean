@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Descent.ContractingCover
+import ComplexGeometry.Manifold.Canonical.Descent.ContractingCover
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
 public import TauCeti.Geometry.Manifold.Instances.HopfManifold
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 
 /-!
 # Plurigenera of scalar Hopf manifolds

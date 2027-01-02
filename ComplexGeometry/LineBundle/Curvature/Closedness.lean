@@ -1,7 +1,12 @@
 module
 
 public import ComplexGeometry.LineBundle.Curvature.Form
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
+public import ComplexGeometry.Surface.Period.Pointwise.Trace
+public import TauCeti.Geometry.Manifold.DeRham.Basic
+import ComplexGeometry.Surface.Period.Potential.SmoothExtension
+import ComplexGeometry.Surface.Period.Trace.Criterion
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Closedness and invariance of the curvature form

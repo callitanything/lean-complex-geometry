@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometryHRR.MetricSupportedClass
 public import ComplexGeometryHRR.IntegratedThom
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import AtiyahSinger.Topology.CompactSupportFunctoriality
 
 @[expose] public section
 

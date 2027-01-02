@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Inoue.Family.FamilyAction
 public import ComplexGeometry.Topology.GroupAction.Orbit.ProductOrbit
+import ComplexGeometry.Surface.Inoue.Upper.Period.PowerSubgroup
 
 /-!
 # Removing the parameter topologically by logarithmic height

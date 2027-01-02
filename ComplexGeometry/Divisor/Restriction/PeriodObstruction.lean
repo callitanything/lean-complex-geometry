@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Restriction.TorsionLine
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
-public import ComplexGeometry.Surface.Divisor.Cohomology.AdjointRestriction
+import ComplexGeometry.Divisor.Restriction.TorsionLine
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
+import ComplexGeometry.Surface.Divisor.Cohomology.AdjointRestriction
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # A cohomological bound from a torsion line trivial near a divisor

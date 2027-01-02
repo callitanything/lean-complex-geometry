@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Period.TubePeriod
+import ComplexGeometry.Surface.Inoue.Period.TubePeriod
+public import ComplexGeometry.Surface.Inoue.Family.InoueOverOpen
+import ComplexGeometry.Fibration.Connected.FiberTrace
+import ComplexGeometry.Fibration.Tube.Disc.OpenTubeHomology
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.Topology.Betti.VerticalCharacter
 
 /-!
 # The first Betti number for Inoue fibers off a closed discrete subset

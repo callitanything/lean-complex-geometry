@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Sheaf.DirectImage.Determinant.GlobalTupleIndependence
 public import ComplexGeometry.Sheaf.DirectImage.Determinant.GlobalTupleSpan
+public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # Global frames on compact connected bases give bases of global sections

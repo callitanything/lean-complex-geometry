@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterFibers
-public import ComplexGeometry.Curve.Chart.OpenParameterChart
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Curve.Chart.OpenParameterChart
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.AnalyticSet.Regular.RegularLocusPullback
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterRegular
+import ComplexGeometry.Manifold.Open.OpenRestriction
 
 /-!
 # A smooth support gives a submersion on the root cover

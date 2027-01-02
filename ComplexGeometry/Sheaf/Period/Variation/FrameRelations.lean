@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # Linear equations for relations among evaluations of direct image sections

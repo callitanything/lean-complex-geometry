@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantRootTube
-public import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
-public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantRootTube
+import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
+import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+public import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
+import ComplexGeometry.Fibration.BaseChange.Tube.TubeRoot
+import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
 
 /-!
 # A smooth fiber support prevents a discriminant zero

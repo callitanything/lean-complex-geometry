@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.CurveChart
-public import ComplexGeometry.Analysis.Residue.ResidueQuotient
+import ComplexGeometry.Analysis.Residue.ResidueQuotient
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Basic
+public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
 
 /-!
 # The differential obtained by multiplying a form by a ratio of sections

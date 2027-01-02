@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.TransverseCoordinates
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.ProjectivePlane.TransverseCoordinates
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.ProjectivePlane.CoordinatePair
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Intersection.Local.TransverseLength
 
 /-!
 # Self-intersection of the plane hyperplane and resolution at one point

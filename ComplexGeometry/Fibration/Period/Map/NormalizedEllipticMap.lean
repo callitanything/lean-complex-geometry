@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rank.RankBound
-public import ComplexGeometry.Fibration.Sphere.Period.EllipticRoot
+import ComplexGeometry.Fibration.Sphere.Rank.RankBound
+import ComplexGeometry.Fibration.Sphere.Period.EllipticRoot
 public import ComplexGeometry.Fibration.BaseChange.Root.PowerNormalization
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # Elliptic maps and normalized root covers from the irregularity of one fiber

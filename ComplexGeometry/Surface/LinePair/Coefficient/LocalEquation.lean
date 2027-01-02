@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Coefficient.Components
-public import ComplexGeometry.Surface.Period.Potential.SmoothExtension
+import ComplexGeometry.Surface.Period.Potential.SmoothExtension
+public import ComplexGeometry.Surface.LinePair.Coefficient.CovariantDerivative
+public import ComplexGeometry.Surface.LinePair.Equation.Projection
+import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Pullback
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The equation at a point in local coordinates

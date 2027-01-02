@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Ratio
-public import ComplexGeometry.LineBundle.Morphism.Iso
+public import ComplexGeometry.LineBundle.Morphism.Basic
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Testing a multiplier on sections generating at each point

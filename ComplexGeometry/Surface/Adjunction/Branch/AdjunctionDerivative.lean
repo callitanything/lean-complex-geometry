@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Adjunction.Branch.AdjunctionEquation
+import ComplexGeometry.Surface.Adjunction.Branch.AdjunctionEquation
 public import ComplexGeometry.Curve.Branch.BranchPair
+public import ComplexGeometry.Surface.Adjunction.Branch.BranchAdjunction
+import ComplexGeometry.Curve.Branch.BranchCoordinate
+import ComplexGeometry.Manifold.Chart.ChartArea
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Derivative of the adjunction multiplier at a double point

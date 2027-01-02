@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricDisplayBundleIso
+import AtiyahSinger.Topology.BundleTensor
 
 @[expose] public section
 

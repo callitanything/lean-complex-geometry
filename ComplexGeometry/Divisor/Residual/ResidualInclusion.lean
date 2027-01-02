@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Divisor.Residual.ResidualRestriction
-public import ComplexGeometry.Manifold.Open.OpenRestriction
+import ComplexGeometry.Divisor.Residual.ResidualRestriction
+public import ComplexGeometry.Divisor.Residual.ResidualSection
 
 /-!
 # Restriction of residual sections between two ambient opens

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.FiberLine
-public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
-public import ComplexGeometry.LineBundle.Picard.Pullback
-public import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+import ComplexGeometry.LineBundle.Meromorphic.PencilLine
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
 
 /-!
 # The canonical line of a resolved anticanonical pencil

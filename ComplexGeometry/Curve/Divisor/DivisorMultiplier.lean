@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.DivisorHom
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
+public import ComplexGeometry.Curve.Divisor.DivisorLine
+public import ComplexGeometry.Curve.Germ.CurvePole
+public import ComplexGeometry.LineBundle.Morphism.Basic
 
 /-!
 # Meromorphic multipliers of maps of divisor lines

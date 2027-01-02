@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.AnalyticSet.AnalyticOperations
+import ComplexGeometry.AnalyticSet.AnalyticOperations
 public import Mathlib.Topology.LocallyFinite
+public import ComplexGeometry.AnalyticSet.Basic
 
 /-!
 # Irreducible analytic subsets and components

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Map.Components.ClopenTube
-public import ComplexGeometry.Topology.Map.Connected.OneConnectedFiber
+import ComplexGeometry.Topology.Map.Components.ClopenTube
+import ComplexGeometry.Topology.Map.Connected.OneConnectedFiber
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # The connected part of a tube over a connected neighborhood

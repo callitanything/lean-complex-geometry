@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareExtension
-public import ComplexGeometry.Sheaf.Module.RationalExtension.SecondDimension
-public import ComplexGeometry.Sheaf.Module.RationalExtension.DualMaps
-public import ComplexGeometry.Sheaf.Module.RationalExtension.LocalBasis
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SquareExtension
+import ComplexGeometry.Sheaf.Module.RationalExtension.SecondDimension
+import ComplexGeometry.Sheaf.Module.RationalExtension.DualMaps
+import ComplexGeometry.Sheaf.Module.RationalExtension.LocalBasis
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # A rank two obstruction from the square comparison

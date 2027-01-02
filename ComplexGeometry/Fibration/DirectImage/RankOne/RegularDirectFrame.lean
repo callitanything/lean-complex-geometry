@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrame
-public import ComplexGeometry.Fibration.Section.FiberCoefficient
+import ComplexGeometry.Fibration.Section.FiberCoefficient
 public import ComplexGeometry.Fibration.Section.FiberDimension
-public import ComplexGeometry.Fibration.DirectImage.Frame.RegularEvaluation
+import ComplexGeometry.Fibration.DirectImage.Frame.RegularEvaluation
+public import ComplexGeometry.Fibration.Canonical.Restriction.RegularLineRestriction
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
 
 /-!
 # Generation on the regular locus

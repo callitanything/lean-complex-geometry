@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SmallChart
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SmallChart
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import TauCeti.Topology.VectorBundle.Orientation.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Perfect
 
 /-!
 # An infinite coordinate patch with compatible orientations

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.Operations
-public import ComplexGeometry.LineBundle.Continuous.FlatPullback
+import ComplexGeometry.LineBundle.Chern.Operations
+import ComplexGeometry.LineBundle.Continuous.FlatPullback
 public import ComplexGeometry.LineBundle.Bundle
+public import ComplexGeometry.LineBundle.Chern.Basic
 
 /-!
 # The first Chern class vanishes along a continuous lift to nonzero vectors

@@ -9,6 +9,13 @@ public import ComplexGeometry.Curve.Degree.SimpleZerosDegree
 public import ComplexGeometry.Manifold.Product.InclusionDifferential
 public import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
 public import Mathlib.MeasureTheory.Integral.Prod
+public import ComplexGeometry.Manifold.OneForm.Cohomology.RealDeRhamClass
+public import ComplexGeometry.Surface.Period.Pointwise.Integral
+import ComplexGeometry.Curve.Orientation.PointPeriod
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Surface.Period.Pointwise.Orientation
+import TauCeti.Geometry.Manifold.DeRham.Integration.Surjective
+public import ComplexGeometry.Topology.Cohomology.Real.ScalarCup
 
 /-!
 # Periods of four-forms on the fundamental class

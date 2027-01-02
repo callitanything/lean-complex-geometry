@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Jacobian.RatioChart
+import ComplexGeometry.LineBundle.Section.Jacobian.RatioChart
 public import ComplexGeometry.LineBundle.Morphism.Iso
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # The cubic ratio differs from the coordinate Jacobian by a unit

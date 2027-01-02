@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Frame.ConstantPropagation
-public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
-public import ComplexGeometry.Fibration.Plane.PuncturePaths
-public import ComplexGeometry.Fibration.Sphere.Rational.RationalSection
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Fibration.Period.Frame.ConstantPropagation
+import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+import ComplexGeometry.Fibration.Plane.PuncturePaths
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Propagation across the critical values on the sphere

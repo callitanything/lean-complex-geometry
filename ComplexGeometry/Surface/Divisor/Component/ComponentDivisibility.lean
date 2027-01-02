@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.Residual.CancelSourceHom
-public import ComplexGeometry.Surface.Divisor.Connected.ConnectedReducedDivisor
+import ComplexGeometry.Divisor.Residual.CancelSourceHom
+public import ComplexGeometry.Surface.Divisor.Component.SupportedWeights
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
 
 /-!
 # Comparing divisors supported on the same compact hypersurface

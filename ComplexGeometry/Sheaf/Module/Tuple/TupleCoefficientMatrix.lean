@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Tuple.TupleMatrix
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
 
 /-!
 # Coefficient matrices of ordered families before evaluation

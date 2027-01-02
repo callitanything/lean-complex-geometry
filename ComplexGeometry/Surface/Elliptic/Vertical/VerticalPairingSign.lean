@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Vertical.VerticalPairing
+import ComplexGeometry.LineBundle.Euler.EulerOperations
 
 /-!
 # Sign and equality in the vertical intersection term

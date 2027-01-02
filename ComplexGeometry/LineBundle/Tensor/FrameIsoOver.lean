@@ -4,6 +4,7 @@ public import ComplexGeometry.LineBundle.Tensor.FrameSections
 public import ComplexGeometry.Sheaf.InverseImage.Germ.IsoOver
 public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarStalk
 public import ComplexGeometry.LineBundle.Sheaf.Basic
+import ComplexGeometry.Sheaf.Module.Scalar.LocalMapExt
 
 /-!
 # The local tensor isomorphism and its transition on overlaps

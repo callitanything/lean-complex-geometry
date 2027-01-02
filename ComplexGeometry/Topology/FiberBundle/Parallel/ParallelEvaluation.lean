@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantTransport
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantTransport
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+import ComplexGeometry.Topology.FiberBundle.Transport.TransportPullback
 
 /-!
 # Evaluation of parallel families at a point

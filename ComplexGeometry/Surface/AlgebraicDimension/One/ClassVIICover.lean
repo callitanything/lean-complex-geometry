@@ -1,9 +1,14 @@
 module
-public import ComplexGeometry.Surface.Classification.Table.RulingDimension
-public import ComplexGeometry.Surface.Cover.Betti
-public import ComplexGeometry.Manifold.Meromorphic.CoverDimension
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
-public import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Surface.Classification.Table.RulingDimension
+import ComplexGeometry.Surface.Cover.Betti
+import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
+import ComplexGeometry.Manifold.Covering.FiniteCover
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Topology.Betti.BettiDuality
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-! # Class VII under finite covers in algebraic dimension one -/
 

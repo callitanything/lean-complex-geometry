@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.CanonicalCurveDimension
-public import ComplexGeometry.Fibration.Canonical.FiberOrderDivides
-public import ComplexGeometry.Manifold.Canonical.Ring.FullPeriod
+import ComplexGeometry.Fibration.Canonical.CanonicalCurveDimension
+import ComplexGeometry.Fibration.Canonical.FiberOrderDivides
+import ComplexGeometry.Manifold.Canonical.Ring.FullPeriod
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # All plurigenera when the general fiber has fixed finite canonical order

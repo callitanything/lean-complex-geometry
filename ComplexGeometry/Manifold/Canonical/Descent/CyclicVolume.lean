@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
-public import ComplexGeometry.Manifold.Canonical.Descent.CyclicQuotient
-public import ComplexGeometry.Manifold.Quotient.CommonQuotient
+import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
+import ComplexGeometry.Manifold.Canonical.Descent.CyclicQuotient
+import ComplexGeometry.Manifold.Quotient.CommonQuotient
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Covering.Deck
 
 /-!
 # Free cyclic actions on a compact quotient with a standard volume form

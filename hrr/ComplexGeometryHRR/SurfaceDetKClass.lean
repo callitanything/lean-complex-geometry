@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometryHRR.SurfaceDetGlobalIso
 public import AtiyahSinger.Topology.BundleTensorKZero
+public import ANNS.ChapterIII.TangentBundleObject
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 @[expose] public section
 

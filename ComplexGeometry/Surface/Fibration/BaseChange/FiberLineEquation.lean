@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Iso
-public import ComplexGeometry.Fibration.Parameter.PullFiberParameter
-public import ComplexGeometry.Sheaf.DirectImage.Local.LocalDerivedMap
+import ComplexGeometry.Surface.Contraction.Iso
+import ComplexGeometry.Fibration.Parameter.PullFiberParameter
+import ComplexGeometry.Sheaf.DirectImage.Local.LocalDerivedMap
 public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
+public import ComplexGeometry.Curve.Point.Kernel
+public import ComplexGeometry.Fibration.Parameter.FiberParameter
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarStalk
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Multiplication by a parameter on direct images with line bundle coefficients

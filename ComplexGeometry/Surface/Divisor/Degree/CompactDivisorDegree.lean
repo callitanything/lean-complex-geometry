@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorWeight
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # Degrees on compact divisors via normalizations and component multiplicities

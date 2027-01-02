@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalMovingGrowth
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalMovingGrowth
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.LineBundle.Meromorphic.CommonDenominator
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.FixedFactor
 
 /-!
 # Common pluricanonical denominators on a surface of general type

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Upper.Family.Expansion
-public import ComplexGeometry.Analysis.HalfPlane.HalfPlanePeriod
+import ComplexGeometry.Analysis.HalfPlane.HalfPlanePeriod
 public import Mathlib.Analysis.Complex.Liouville
 
 /-!

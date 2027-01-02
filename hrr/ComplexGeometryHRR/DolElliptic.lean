@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.DolbeaultSymbolEvaluation
 public import ComplexGeometry.Analysis.Dolbeault.SectionSymbolEquiv
+public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
 
 @[expose] public section
 

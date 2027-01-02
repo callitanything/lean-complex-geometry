@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineEquation
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineEquation
 public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageCohomology
-public import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+import ComplexGeometry.Divisor.LineBundle.InvertibleDivisorModule
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.Parameter.FiberParameter
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Restriction of a higher image stalk to a full Cartier fiber

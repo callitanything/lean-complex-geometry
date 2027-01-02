@@ -2,7 +2,6 @@ module
 
 public import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.LineBundle.Tensor.Iso
-public import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
 
 /-!
 # The determinant map on the canonical line

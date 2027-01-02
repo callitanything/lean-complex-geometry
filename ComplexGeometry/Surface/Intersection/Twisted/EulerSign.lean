@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Twisted.Index
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import ComplexGeometry.Surface.Intersection.Twisted.TangentCore
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
 
 /-!

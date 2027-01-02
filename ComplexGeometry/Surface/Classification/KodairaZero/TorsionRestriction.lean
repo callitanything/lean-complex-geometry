@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.TorsionMaps
-public import ComplexGeometry.Divisor.Restriction.PeriodObstruction
-public import ComplexGeometry.Surface.Intersection.Pairing.Torsion
-public import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.Classification.KodairaZero.TorsionMaps
+import ComplexGeometry.Divisor.Restriction.PeriodObstruction
+import ComplexGeometry.Surface.Intersection.Pairing.Torsion
+import ComplexGeometry.Surface.Intersection.NegativePower
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # Restriction to a divisor of irregularity one in Kodaira dimension zero

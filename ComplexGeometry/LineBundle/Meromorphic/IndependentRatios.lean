@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.NormalizedProducts
-public import ComplexGeometry.Algebra.Polynomial.MonomialTest
-public import ComplexGeometry.Algebra.Polynomial.HomogeneousBox
-public import ComplexGeometry.LineBundle.Bundle
+import ComplexGeometry.LineBundle.Meromorphic.NormalizedProducts
+import ComplexGeometry.Algebra.Polynomial.MonomialTest
+import ComplexGeometry.Algebra.Polynomial.HomogeneousBox
+import ComplexGeometry.LineBundle.Bundle
+public import ComplexGeometry.LineBundle.Meromorphic.CommonDenominator
+public import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.Algebra.Polynomial.IndependentMonomials
+import ComplexGeometry.Divisor.Jet.QuotientValue
 
 /-!
 # Algebraically independent ratios and linear systems

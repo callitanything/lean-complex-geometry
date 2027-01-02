@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Descent.Splitting
-public import ComplexGeometry.Algebra.AbelianGroup.RankProductInteger
+import ComplexGeometry.Surface.Contraction.Descent.Splitting
+import ComplexGeometry.Algebra.AbelianGroup.RankProductInteger
+public import ComplexGeometry.Surface.Contraction.CurveContraction
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Topology.Compactness.Paracompact
 
 /-!
 # Change of the second Betti number under contraction

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Equality.SimplePrimitiveEquality
-public import ComplexGeometry.Surface.Elliptic.Equality.PrimitiveEllipticGenus
-public import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+import ComplexGeometry.Surface.Elliptic.Equality.SimplePrimitiveEquality
+import ComplexGeometry.Surface.Elliptic.Equality.PrimitiveEllipticGenus
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
 
 /-!
 # Smooth elliptic fiber supports when the holomorphic Euler characteristic vanishes

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.TimeDiscAddition
+import ComplexGeometry.Manifold.Flow.Global.TimeDiscAddition
+public import ComplexGeometry.Manifold.Flow.Local.FiberFlowAt
 
 /-!
 # Doubling the time disc of a fiberwise flow

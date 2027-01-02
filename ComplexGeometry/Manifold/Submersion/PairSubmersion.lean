@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Submersion.FiberPairDifferential
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 /-!
 # Regularity of a parameter in a submersive pair

@@ -3,6 +3,15 @@ module
 public import ComplexGeometry.Surface.Intersection.Positive.RationalApproximation
 public import ComplexGeometry.Surface.LinePair.Modification.Obstruction
 public import ComplexGeometry.LineBundle.Picard.ChernLifting
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.LinePair.Modification.Frame
+public import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import ComplexGeometry.Surface.LinePair.Modification.LargeSquare
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
+public import ComplexGeometry.Surface.Blowup.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # A line bundle of positive square from integral cohomology

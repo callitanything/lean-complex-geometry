@@ -1,7 +1,11 @@
 module
-public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
+import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.Manifold.Open.OpenDifferential
+import ComplexGeometry.Manifold.Open.OpenDifferential
+public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedge
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.Function.Basic
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-! # The wedge of two holomorphic differentials as a canonical section -/
 

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Restriction.RestrictionSmooth
-public import ComplexGeometry.Fibration.Sphere.Rank.PointSupport
+import ComplexGeometry.Sheaf.InverseImage.Restriction.RestrictionSmooth
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.InverseImage.Germ.SubsetRestriction
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Sheaf.Fiber.Rank.FiberDetection
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Detection of first holomorphic cohomology on a reduced regular fiber

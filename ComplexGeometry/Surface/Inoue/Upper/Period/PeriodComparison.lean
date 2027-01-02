@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Period.RestrictionPeriod
-public import ComplexGeometry.Topology.Betti.BettiCharacter
+import ComplexGeometry.Surface.Inoue.Upper.Period.RestrictionPeriod
+import ComplexGeometry.Topology.Betti.BettiCharacter
+public import ComplexGeometry.Surface.Inoue.Period.LocalUpperPeriod
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyOpen
+public import ComplexGeometry.Surface.Inoue.Upper.LogPeriod
 
 /-!
 # Comparison with a global presentation and positivity of the first Betti number

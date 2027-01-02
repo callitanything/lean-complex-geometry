@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.TwistedField
-public import ComplexGeometry.LineBundle.Pullback.Basic
-public import ComplexGeometry.Manifold.VectorField.RelatedVelocity
+import ComplexGeometry.LineBundle.Section.TwistedField
+import ComplexGeometry.Manifold.VectorField.RelatedVelocity
+public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Untwisting local velocities on a local biholomorphism

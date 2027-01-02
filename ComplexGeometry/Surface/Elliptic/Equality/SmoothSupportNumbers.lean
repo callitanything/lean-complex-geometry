@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Equality.TopologicalEuler
-public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
-public import ComplexGeometry.Surface.Elliptic.Canonical.Square
+import ComplexGeometry.Surface.Elliptic.Equality.TopologicalEuler
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerSmoothSupport
+import ComplexGeometry.Surface.Elliptic.Canonical.Square
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # Numerical consequences of smooth elliptic fiber supports

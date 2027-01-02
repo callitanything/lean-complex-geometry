@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
-public import ComplexGeometry.Divisor.Multiplicity.CurveMultiplicity
-public import ComplexGeometry.Divisor.Component.NegativeRestriction
+import ComplexGeometry.Divisor.Multiplicity.CurveMultiplicity
+import ComplexGeometry.Divisor.Component.NegativeRestriction
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The tangent divisor of a section on the exceptional projective line

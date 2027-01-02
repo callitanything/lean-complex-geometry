@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.IndependentMeridians
-public import ComplexGeometry.Algebra.AbelianGroup.CommonMultiple
+import ComplexGeometry.Algebra.AbelianGroup.CommonMultiple
+public import ComplexGeometry.Divisor.Meridian.TransverseMeridian
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Log.Section.SectionLogs
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+import ComplexGeometry.Divisor.Meridian.TransversePeriods
+import ComplexGeometry.LineBundle.Log.LogChern
+import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.Topology.Cohomology.Integral.RationalPeriods
 
 /-!
 # Independent meridians for finitely many lines with torsion Chern classes

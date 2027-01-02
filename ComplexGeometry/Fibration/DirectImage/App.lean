@@ -1,8 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Projection.PushforwardComparison
-public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
-public import ComplexGeometry.LineBundle.Sheaf.FullFaithful
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # Evaluating a module map into a direct image

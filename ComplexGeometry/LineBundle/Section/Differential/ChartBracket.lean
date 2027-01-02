@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # The alternating differential in fixed coordinates

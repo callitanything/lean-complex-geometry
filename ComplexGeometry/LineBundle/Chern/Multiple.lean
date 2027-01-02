@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Linear.CohomologyLinearMap
-public import ComplexGeometry.Fibration.Canonical.Restriction.PuncturedChern
-public import ComplexGeometry.LineBundle.Euler.LineEulerKernel
+import ComplexGeometry.Topology.Cohomology.Linear.CohomologyLinearMap
+import ComplexGeometry.Fibration.Canonical.Restriction.PuncturedChern
+import ComplexGeometry.LineBundle.Euler.LineEulerKernel
 public import ComplexGeometry.LineBundle.Chern.Comparison
+public import ComplexGeometry.LineBundle.Euler.LineEulerClass
+public import ComplexGeometry.Topology.Cohomology.Linear.AbelianGroups
 
 /-!
 # The exponential Chern class is a multiple of the Euler class

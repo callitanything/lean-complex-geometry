@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
-public import ComplexGeometry.Fibration.Curve.CurveDescent
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Curve.Chart.CurveHolomorphic
+import ComplexGeometry.Fibration.Connected.CurveFiberConstant
+import ComplexGeometry.LineBundle.Section.Operations
 
 /-!
 # Sections of lines pulled back from a curve

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafFamily
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafFamily
 public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafPeriods
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Compatibility of integral and rational period classes

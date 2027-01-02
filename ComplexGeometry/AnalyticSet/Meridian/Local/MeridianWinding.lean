@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.AnalyticSet.Meridian.Local.Basic
 public import ComplexGeometry.Topology.Winding.Order
+public import ComplexGeometry.Topology.Winding.Period
+import ComplexGeometry.Topology.Winding.Exponential
 
 /-!
 # The counterclockwise class of a punctured disk

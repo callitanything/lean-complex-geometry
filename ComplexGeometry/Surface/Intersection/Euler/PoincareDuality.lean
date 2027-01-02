@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.DualEvaluation
-public import ComplexGeometry.LineBundle.Chern.Intersection
+import ComplexGeometry.Topology.Duality.FourManifold.DualEvaluation
 public import ComplexGeometry.Curve.Degree.CurveChernPeriod
+public import ComplexGeometry.LineBundle.Chern.Comparison
+public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionCup
+public import ComplexGeometry.Topology.Cohomology.Linear.AbelianGroups
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
+import ComplexGeometry.LineBundle.Euler.UniversalChernSign
+import ComplexGeometry.Surface.Intersection.Euler.EulerCup
 
 /-!
 # The integral dual of a smooth divisor on a compact complex surface

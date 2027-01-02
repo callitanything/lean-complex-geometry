@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Torus.TranslationProjection
 public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
 
 /-!
 # Elliptic bundles over elliptic curves

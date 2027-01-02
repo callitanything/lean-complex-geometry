@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Canonical.HolomorphicOpenCanonical
 public import ComplexGeometry.Sheaf.Open.Restriction.RestrictedSections
+public import ComplexGeometry.LineBundle.Section.HolomorphicOpenLine
+public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 
 /-!
 # The local scalar of an isomorphism of restricted module sheaves

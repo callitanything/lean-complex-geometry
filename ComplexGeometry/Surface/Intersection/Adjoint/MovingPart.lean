@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.Orthogonal
-public import ComplexGeometry.Surface.Intersection.IsotropicPencil
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Surface.Intersection.Adjoint.Orthogonal
+import ComplexGeometry.Surface.Intersection.IsotropicPencil
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+import ComplexGeometry.Surface.Intersection.ZeroMovingSquare
 
 /-!
 # Canonical degree after removing the common factor

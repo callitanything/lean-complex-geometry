@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Normal.NormalLimit
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Holomorphic gluing equations depending on one parameter

@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.CriticalValues
-public import ComplexGeometry.Surface.Fibration.Ramification.Division
+import ComplexGeometry.Surface.Fibration.Ramification.CriticalValues
+import ComplexGeometry.Surface.Fibration.Ramification.Division
 public import ComplexGeometry.Surface.Fibration.Ramification.RelativeTangent
-public import ComplexGeometry.Divisor.Equation.LocalPresentation
+import ComplexGeometry.Divisor.Equation.LocalPresentation
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+import ComplexGeometry.LineBundle.Section.Tangent.Extension
+import ComplexGeometry.Surface.Fibration.Ramification.Chart
 
 /-!
 # The relative tangent line as a holomorphic map to the tangent bundle

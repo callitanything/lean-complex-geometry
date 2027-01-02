@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Periods across a set whose local complement is simply connected

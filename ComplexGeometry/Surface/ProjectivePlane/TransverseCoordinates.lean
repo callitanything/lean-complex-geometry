@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.CoordinatePair
-public import ComplexGeometry.Surface.Intersection.Local.TransverseLength
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
 
 /-!
 # A simple base point for the pencil of coordinate lines

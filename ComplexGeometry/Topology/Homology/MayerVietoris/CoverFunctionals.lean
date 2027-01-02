@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Homology.MayerVietoris.CoverExact
-public import ComplexGeometry.Topology.Cohomology.Linear.CompatibleFunctionals
+import ComplexGeometry.Topology.Homology.MayerVietoris.CoverExact
+import ComplexGeometry.Topology.Cohomology.Linear.CompatibleFunctionals
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # Gluing rational periods along an open cover

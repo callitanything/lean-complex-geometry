@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Function.CompactSquare
-public import ComplexGeometry.Curve.Period.RealImage
-public import ComplexGeometry.Sheaf.Comparison.Real.RealRepresentative
-public import ComplexGeometry.Sheaf.Comparison.Real.SquaredNorm
+import ComplexGeometry.Manifold.Function.CompactSquare
+import ComplexGeometry.Curve.Period.RealImage
+import ComplexGeometry.Sheaf.Comparison.Real.RealRepresentative
+public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
 
 /-!
 # Constancy of local primitives on a compact curve

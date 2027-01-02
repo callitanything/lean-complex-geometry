@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Pullback.Descent
-public import ComplexGeometry.LineBundle.Tensor.Local
-public import ComplexGeometry.Manifold.SectionWeight.WeightExpansion
+import ComplexGeometry.LineBundle.Tensor.Local
+public import ComplexGeometry.LineBundle.Pullback.Basic
+public import ComplexGeometry.LineBundle.Section.Operations
+public import ComplexGeometry.Manifold.SectionWeight.WeightDescent
 
 /-!
 # From powers of a line to functions of a specified weight

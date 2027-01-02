@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Iso
+import ComplexGeometry.LineBundle.Tensor.Iso
 public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.LineBundle.Presentation
 
 /-!
 # Isomorphism classes of holomorphic line bundles

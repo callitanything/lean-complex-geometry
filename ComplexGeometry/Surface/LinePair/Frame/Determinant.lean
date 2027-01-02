@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Frame.SmoothBundle
-public import ComplexGeometry.Surface.LinePair.Frame.Euler
 public import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.Whitney
+public import ComplexGeometry.LineBundle.Bundle
+public import ComplexGeometry.LineBundle.Section.Operations
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.LinePair.Frame.Euler
+public import ComplexGeometry.Surface.LinePair.Frame.SmoothBundle
 
 /-!
 # The smooth determinant in line bundle coordinates

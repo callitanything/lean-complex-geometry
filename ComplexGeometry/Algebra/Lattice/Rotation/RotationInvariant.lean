@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
+import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Vanishing of a character invariant under a rotation on a sublattice

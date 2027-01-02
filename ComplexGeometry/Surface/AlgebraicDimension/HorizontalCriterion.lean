@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.HorizontalComponent
-public import ComplexGeometry.Surface.Intersection.PositiveTest
-public import ComplexGeometry.Surface.AlgebraicDimension.VerticalHypersurface
+import ComplexGeometry.Surface.Fibration.Intersection.HorizontalComponent
+import ComplexGeometry.Surface.Intersection.PositiveTest
+import ComplexGeometry.Surface.AlgebraicDimension.VerticalHypersurface
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+import ComplexGeometry.LineBundle.Growth.Characterization
 
 /-!
 # Algebraic dimension two detected by a horizontal curve

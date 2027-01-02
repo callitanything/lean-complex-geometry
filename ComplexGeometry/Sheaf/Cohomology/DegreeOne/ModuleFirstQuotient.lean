@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotient
-public import ComplexGeometry.Sheaf.Derived.Presentation.FirstBoundaryRows
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
+import ComplexGeometry.Sheaf.Derived.Presentation.FirstBoundaryRows
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
 public import Oka.ModuleFlasque
+public import ANNS.ChapterII.CechBaseSections
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstBoundaryQuotient
 
 /-!
 # The first cohomology of the pushed module resolution as an abelian quotient

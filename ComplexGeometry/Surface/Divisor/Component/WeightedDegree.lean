@@ -1,6 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Component.WeightedComponents
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Divisor.Weight.WeightedValues
+import ComplexGeometry.Surface.Divisor.Component.ReducedComponentSplit
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # Intersection with arbitrary effective combinations of the components

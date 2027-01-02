@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.ZeroSet.DiscAvoidance
+import ComplexGeometry.Analysis.ZeroSet.DiscAvoidance
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Parallel displacement of a disk with isolated central intersection

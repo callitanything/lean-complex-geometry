@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.CriticalChart
-public import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+import ComplexGeometry.Surface.Blowup.Pencil.CriticalChart
+import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+import ComplexGeometry.Surface.Blowup.Pencil.RatioCharts
 
 /-!
 # The blowdown bijects the critical sets

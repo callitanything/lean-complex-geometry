@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.Pairing.PairingUnique
-public import ComplexGeometry.Surface.Elliptic.Residue.LocalResidue
+public import ComplexGeometry.Fibration.DirectImage.App
+public import ComplexGeometry.Fibration.Residue.Pairing.PairingLifts
+public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
 
 /-!
 # The local pairing on the two image lines

@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.Bielliptic.Fiber.TubePair
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootPair
-public import ComplexGeometry.Curve.Chart.OpenParameterChart
+import ComplexGeometry.Fibration.Bielliptic.Fiber.TubePair
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootPair
+import ComplexGeometry.Curve.Chart.OpenParameterChart
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
 
 /-!
 # Joint submersion for the elliptic map and the new root parameter

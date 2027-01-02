@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongIso
+public import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import Oka.ModuleFlasque
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
 public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
-public import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
 
 /-!
 # Trivialization of the inverse image along a local frame

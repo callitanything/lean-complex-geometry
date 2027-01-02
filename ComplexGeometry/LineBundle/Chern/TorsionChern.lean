@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Chern.RationalChern
-public import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Picard.Chern
 
 /-!
 # Vanishing of rational Chern classes for torsion lines

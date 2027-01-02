@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Topology.CurveBetti
-public import ComplexGeometry.Curve.Topology.CurveHomology
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Curve.Topology.CurveHomology
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The genus of a curve dominated with connected regular fibers

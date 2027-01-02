@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
-public import ComplexGeometry.Sheaf.StructureResolution.StructureStalkValue
+import ComplexGeometry.Sheaf.StructureResolution.StructureStalkValue
 
 /-!
 # Injectivity on the stalks of the zeroth higher direct image

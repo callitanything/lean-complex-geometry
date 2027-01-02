@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Curve.Sphere.LineBundle.Canonical
 public import ComplexGeometry.Curve.SerreDuality.PrincipalParts
-public import ComplexGeometry.Curve.Sphere.Residue.Cutoff
+import ComplexGeometry.Curve.Sphere.Residue.Cutoff
 
 /-!
 # The residue trace on the Riemann sphere and integration

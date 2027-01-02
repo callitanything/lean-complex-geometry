@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.FiniteZeros
-public import ComplexGeometry.Surface.Fibration.Ramification.PairingBound
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Surface.Fibration.Ramification.FiniteZeros
+import ComplexGeometry.Surface.Fibration.Ramification.PairingBound
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
 
 /-!
 # The relative tangent map and the Euler estimate

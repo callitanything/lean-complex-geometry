@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeDiffeomorph
-public import ComplexGeometry.Surface.Bielliptic.Classification.Equivalence
+import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeDiffeomorph
+import ComplexGeometry.Surface.Bielliptic.Classification.Equivalence
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # The nonzero fibers of a root parameter remain bi-elliptic

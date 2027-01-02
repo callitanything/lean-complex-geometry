@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Period.VerticalForm
-public import ComplexGeometry.Surface.Elliptic.Discriminant.VerticalDiscriminant
+import ComplexGeometry.Surface.Elliptic.Period.VerticalForm
+import ComplexGeometry.Surface.Elliptic.Discriminant.VerticalDiscriminant
+public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFlow
 
 /-!
 # Period data on a compact elliptic surface

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.RechartEquiv
-public import ComplexGeometry.Surface.ProjectivePlane.NetModification
+import ComplexGeometry.Manifold.Chart.RechartEquiv
+import ComplexGeometry.Surface.ProjectivePlane.NetModification
 public import ComplexGeometry.Surface.Classification.Table.Negative
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
+import ComplexGeometry.Surface.ProjectivePlane.Compact
+import ComplexGeometry.Surface.ProjectivePlane.Separation
 
 /-!
 # A generated net of square one on a modification proves rationality

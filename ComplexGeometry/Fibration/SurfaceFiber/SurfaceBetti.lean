@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberEulerNumber
+import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
+import ComplexGeometry.Surface.Fibration.Divisor.FiberEulerNumber
 public import ComplexGeometry.Topology.Betti.Euler
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Manifold.Topology.ComplexDuality
 
 /-!
 # Second Betti numbers of connected smooth surface fibers

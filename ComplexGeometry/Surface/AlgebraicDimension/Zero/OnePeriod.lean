@@ -1,6 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OrderObstruction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OrderObstruction
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CoverObstruction
 
 /-!
 # A test for class VII using a finite cover and the adjoint bundle

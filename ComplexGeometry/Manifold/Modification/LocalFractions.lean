@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.DirectSupport
-public import ComplexGeometry.Manifold.Modification.ScalarTube
-public import ComplexGeometry.LineBundle.Section.Identity
-public import ComplexGeometry.Manifold.Meromorphic.Germs
+import ComplexGeometry.Manifold.Modification.DirectSupport
+import ComplexGeometry.Manifold.Modification.ScalarTube
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # Local fractions on the base of a modification

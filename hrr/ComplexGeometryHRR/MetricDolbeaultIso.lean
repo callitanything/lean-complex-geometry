@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometryHRR.MetricCoefficientIso
+public import AtiyahSinger.Topology.ModelBundleTopology
+public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
 
 @[expose] public section
 

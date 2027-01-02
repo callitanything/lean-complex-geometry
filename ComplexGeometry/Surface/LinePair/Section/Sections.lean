@@ -1,6 +1,17 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Section.Bundle
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.Surface.LinePair.Coefficient.ChartCoefficient
+import ComplexGeometry.Surface.LinePair.Coefficient.Holomorphicity
+import ComplexGeometry.Surface.LinePair.Coefficient.Transition
+import ComplexGeometry.Surface.LinePair.Section.Parallelism
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Parallel coefficients and sections of the dual

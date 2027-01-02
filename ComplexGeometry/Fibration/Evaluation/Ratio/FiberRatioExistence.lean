@@ -1,11 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
-public import ComplexGeometry.Fibration.VerticalDivisor.FiberFactorCover
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.VerticalDivisor.FiberFactorCover
 import ComplexGeometry.Divisor.Factorization.FactorProducts
 import ComplexGeometry.Divisor.Arc.FactorArcs
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+import ComplexGeometry.Fibration.Curve.PulledParameter
 
 /-!
 # Fiber ratios for a section supported over isolated values

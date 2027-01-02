@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Topology.Cohomology.Cech.RationalCharacter
 public import ComplexGeometry.Sheaf.Period.Rational.LatticeClass
 public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
+import ComplexGeometry.Sheaf.Period.EllipticCurve.PeriodPairClass
 
 /-!
 # The holomorphic class of a rational character of an integral tuple

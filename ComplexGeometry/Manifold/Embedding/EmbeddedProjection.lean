@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
-public import ComplexGeometry.LineBundle.Root.Lift
+import ComplexGeometry.LineBundle.Root.Lift
 
 /-!
 # Embedded complex submanifolds identified by a local biholomorphism

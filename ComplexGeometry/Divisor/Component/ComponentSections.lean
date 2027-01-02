@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
 
 /-!
 # Reduced sections for all analytic components of a hypersurface

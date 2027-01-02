@@ -2,6 +2,11 @@ module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedge
 public import ComplexGeometry.LineBundle.Section.Power.FlatCurve
 public import ComplexGeometry.LineBundle.Section.Power.FlatPeriod
+import ComplexGeometry.LineBundle.Section.Power.IntegralFlatNorm
+import ComplexGeometry.Manifold.OneForm.Holomorphic.WedgeCurve
+import ComplexGeometry.Sheaf.Period.Exponential.NormPrimitive
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-! # The Čech differential wedge on a transverse curve -/
 

@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Manifold.Germ.GermPersistence
 public import Mathlib.RingTheory.Localization.FractionRing
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Fractions of holomorphic germs and their local representatives

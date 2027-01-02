@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.ConjugateLowChern
+public import ANNS.ChapterIII.DualBundle
 
 @[expose] public section
 

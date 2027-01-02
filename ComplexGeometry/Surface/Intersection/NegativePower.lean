@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.OrthogonalDivisor
-public import ComplexGeometry.Surface.Intersection.OrthogonalTest
-public import ComplexGeometry.Surface.Intersection.NonnegativeSystems
-public import ComplexGeometry.LineBundle.Tensor.Evaluation
+import ComplexGeometry.Surface.Intersection.OrthogonalDivisor
+import ComplexGeometry.Surface.Intersection.OrthogonalTest
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
 
 /-!
 # Negative powers of a line of nonnegative degree on every curve

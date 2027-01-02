@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Analysis.Cauchy.DiscPrimitive
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import ComplexGeometry.Analysis.Cauchy.HolomorphicIntegral
 
 /-!
 # A local primitive in the first variable with joint holomorphic dependence

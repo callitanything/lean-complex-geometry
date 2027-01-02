@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.OrderPullback
-public import ComplexGeometry.Curve.Germ.CurveFactor
+import ComplexGeometry.Divisor.Multiplicity.OrderPullback
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Manifold.Function.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # A holomorphic parameter with exactly one simple zero

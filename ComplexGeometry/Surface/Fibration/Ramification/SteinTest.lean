@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.GenusOneRegular
-public import ComplexGeometry.Fibration.Stein.Factorization
-public import ComplexGeometry.Curve.Map.Genus
-public import ComplexGeometry.Surface.Fibration.Ramification.GeneralType
+import ComplexGeometry.Fibration.Stein.GenusOneRegular
+import ComplexGeometry.Fibration.Stein.Factorization
+import ComplexGeometry.Curve.Map.Genus
+import ComplexGeometry.Surface.Fibration.Ramification.GeneralType
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # The tangent test for possibly disconnected fibers

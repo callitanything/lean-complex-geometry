@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.TwistCohomology
-public import ComplexGeometry.Surface.Divisor.Connected.NontrivialDivisorLine
-public import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
+import ComplexGeometry.Surface.Divisor.Connected.NontrivialDivisorLine
+import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Cohomology.Euler.ThreeTerms
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
 
 /-!
 # Restriction of a line bundle to a numerically connected divisor of arithmetic genus one

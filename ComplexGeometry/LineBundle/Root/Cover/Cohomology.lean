@@ -2,9 +2,13 @@ module
 
 public import ComplexGeometry.LineBundle.Root.Cover.FrameImage
 public import ComplexGeometry.Sheaf.Cohomology.CohomologySum
-public import ComplexGeometry.Sheaf.DirectImage.DirectImageModule
 public import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
 public import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.LineBundle.Root.RootCover
+public import ComplexGeometry.Sheaf.DirectImage.DirectImageModule
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Cohomology of all sheets of a root covering

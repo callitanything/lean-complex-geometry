@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.LineBundle.Section.Trace
+import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.LineBundle.Section.Trace
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import ComplexGeometry.Topology.Connectedness.ConnectedTrace
+import ComplexGeometry.Topology.Connectedness.TraceConnected
 
 /-!
 # Path connectivity of the nonvanishing locus of a canonical power

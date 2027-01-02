@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Transition
+import ComplexGeometry.Surface.Inoue.Upper.Transition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # The local differential and the height shifts of the upper half-plane

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Rank.ConnectedRank
+import ComplexGeometry.Sheaf.Module.Rank.ConnectedRank
 public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleRank
+import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
 
 /-!
 # Propagation of rank one to the entire base

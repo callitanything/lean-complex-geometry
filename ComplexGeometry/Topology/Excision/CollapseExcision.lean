@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.PointReplacement.RelativeComparison
+import ComplexGeometry.Topology.PointReplacement.RelativeComparison
 public import Mathlib.Topology.Homotopy.Contractible
+public import ComplexGeometry.Topology.Orientation.Product.RelativeTransport
 
 /-!
 # Relative homology of collapsing a closed subset to one point

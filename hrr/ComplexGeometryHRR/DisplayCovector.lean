@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometryHRR.NormalAction
+public import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
+public import ComplexGeometry.Analysis.Dolbeault.FixedDisplay
 
 @[expose] public section
 

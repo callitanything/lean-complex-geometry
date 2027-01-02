@@ -1,11 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Lefschetz
 public import ComplexGeometry.Manifold.Hermitian.Hodge
-public import ComplexGeometry.Manifold.Topology.ComplexDuality
-public import ComplexGeometry.Topology.Betti.BettiDuality
+import ComplexGeometry.Manifold.Topology.ComplexDuality
+import ComplexGeometry.Topology.Betti.BettiDuality
 public import ComplexGeometry.Algebra.LinearMap.LefschetzOperator
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ClassProduct
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Wedge
 
 /-!
 # The hard Lefschetz theorem

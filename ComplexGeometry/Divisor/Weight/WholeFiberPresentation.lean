@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Weight.WeightedFrame
-public import ComplexGeometry.Divisor.Weight.WeightedValues
-public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+import ComplexGeometry.Divisor.Weight.WeightedFrame
+import ComplexGeometry.Divisor.Weight.WeightedValues
+public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorDivisor
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
 
 /-!
 # Component presentation of the whole-fiber part

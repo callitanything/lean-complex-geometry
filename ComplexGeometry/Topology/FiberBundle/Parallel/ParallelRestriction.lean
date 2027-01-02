@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelEvaluation
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelEvaluation
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
 
 /-!
 # Restricting and extending parallel families

@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Family.ProductBranch
+import ComplexGeometry.Surface.Inoue.Family.ProductBranch
 public import ComplexGeometry.Surface.Inoue.Family.OpenBranch
-public import ComplexGeometry.Topology.Map.Connected.CompactConnectedFibers
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
-public import ComplexGeometry.Fibration.LocalProduct.Ehresmann
+import ComplexGeometry.Topology.Map.Connected.CompactConnectedFibers
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.Fibration.LocalProduct.Ehresmann
 import ComplexGeometry.Manifold.Chart.ChartCovers
 import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
-public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # The difference between the two sides of the surface Riemann–Roch formula

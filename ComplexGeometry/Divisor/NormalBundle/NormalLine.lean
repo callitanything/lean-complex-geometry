@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Hypersurface.ImmersionAdjunction
-public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Algebra.AlternatingForm.NormalCovector
+public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
+import ComplexGeometry.Divisor.NormalBundle.NormalChart
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
+import ComplexGeometry.Manifold.Derivative.LinearDeterminant
 
 /-!
 # Construction of the normal quotient line

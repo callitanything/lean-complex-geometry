@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.RankOnePairing
+import ComplexGeometry.Algebra.LinearMap.RankOnePairing
 public import ComplexGeometry.Surface.Intersection.Pairing.ChernPairing
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.LineBundle.Chern.Lifting
+import ComplexGeometry.LineBundle.Chern.Lifting
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
 
 /-!
 # Detecting the integral second Betti number and a class of square one

@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.Plurigenera
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Classification
-public import ComplexGeometry.Surface.Classification.KodairaZero.Order
+import ComplexGeometry.Surface.Classification.Table.Plurigenera
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Classification
+import ComplexGeometry.Surface.Classification.KodairaZero.Order
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Table.Columns
+public import ComplexGeometry.Surface.Classification.Table.Membership
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Algebraic dimension, Betti number and order in the ten classes

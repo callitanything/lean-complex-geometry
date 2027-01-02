@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedPullback
-public import ComplexGeometry.LineBundle.Chern.TorsionHomology
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedPullback
+import ComplexGeometry.LineBundle.Chern.TorsionHomology
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # A vanishing first plurigenus forces nonproportionality

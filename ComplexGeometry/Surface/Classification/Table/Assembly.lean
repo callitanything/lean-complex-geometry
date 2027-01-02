@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.Cases
-public import ComplexGeometry.Surface.Classification.Table.CommonClass
-public import ComplexGeometry.Surface.Classification.Table.ModelComparison
+import ComplexGeometry.Surface.Classification.Table.Cases
+import ComplexGeometry.Surface.Classification.Table.CommonClass
+import ComplexGeometry.Surface.Classification.Table.ModelComparison
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Table.Membership
 
 /-!
 # The ten classes and the comparison of minimal models

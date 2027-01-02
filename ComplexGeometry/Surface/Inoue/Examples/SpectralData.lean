@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Basic
 public import ComplexGeometry.Surface.Inoue.Action.Cubic
+public import ComplexGeometry.Surface.Inoue.Group.ComplexEigenbasis
+public import ComplexGeometry.Surface.Inoue.Group.NMatrix
+import ComplexGeometry.Surface.Inoue.Group.CubicPeriods
 
 /-!
 # Explicit spectral data for the three constructions

@@ -1,15 +1,31 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.RootNeighbor
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCover
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCurve
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
-public import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
-public import ComplexGeometry.Curve.Sphere.SimplyConnected
-public import ComplexGeometry.Curve.Topology.CurveBetti
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
-public import ComplexGeometry.Surface.Resolution.SingularCurvePoints
-public import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiModels
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.RootNeighbor
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TorsionCurve
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
+import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
+import ComplexGeometry.Curve.Sphere.SimplyConnected
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiModels
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Smooth curves on class VII surfaces with vanishing second Betti number

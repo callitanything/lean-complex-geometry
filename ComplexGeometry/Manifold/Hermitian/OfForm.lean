@@ -5,6 +5,8 @@ public import ComplexGeometry.Manifold.Hermitian.TwoForm
 public import ComplexGeometry.LineBundle.Curvature.Closedness
 public import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 public import TauCeti.Geometry.Manifold.Riemannian.Section
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Hermitian metrics from positive forms

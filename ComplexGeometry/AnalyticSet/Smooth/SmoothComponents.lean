@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.SliceAtlas
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
 public import Mathlib.Topology.Connected.LocallyConnected
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
 
 /-!
 # Connected components of a smooth hypersurface

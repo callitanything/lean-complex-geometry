@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Changing the model space of a torus covering

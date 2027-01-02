@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Betti.SphereEulerBetti
-public import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
-public import ComplexGeometry.Surface.AlgebraicDimension.One.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Betti.SphereEulerBetti
+import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
+import ComplexGeometry.Surface.AlgebraicDimension.One.RelativeMinimality
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
 
 /-!
 # First Betti number when the base has genus zero and the Euler characteristic vanishes

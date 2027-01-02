@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Removable.CountableRemovable
+import ComplexGeometry.Analysis.Removable.CountableRemovable
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Removal of a countable exceptional set for continuous maps of complex manifolds

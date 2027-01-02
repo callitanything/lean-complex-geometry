@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Branch.GenusOneModels
-public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFiber
+import ComplexGeometry.Surface.Normalization.Branch.GenusOneModels
+import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFiber
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Normalization.Branch.OrdinaryCusp
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-! # Local models of irreducible elliptic fibers -/
 

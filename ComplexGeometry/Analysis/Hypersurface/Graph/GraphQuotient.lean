@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Graph.GraphVanishing
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSupport
+import ComplexGeometry.Analysis.Hypersurface.Graph.GraphVanishing
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSupport
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import ComplexGeometry.Analysis.Hypersurface.Graph.GraphBranches
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # The local ring cut out by a reduced equation in a union of graphs

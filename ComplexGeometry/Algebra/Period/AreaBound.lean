@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Period.LocalEquations
 public import Mathlib.Analysis.Real.Sqrt
+public import ComplexGeometry.Algebra.Period.Area
+import ComplexGeometry.Algebra.Period.AreaSign
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Bounding period coefficients of a fixed absolute area

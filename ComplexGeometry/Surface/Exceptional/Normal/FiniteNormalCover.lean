@@ -1,8 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Normal.NormalFrameAnalytic
-public import ComplexGeometry.Surface.Exceptional.Normal.NormalFrameBounds
 public import ComplexGeometry.Analysis.Cousin.AffinePartition
+public import ComplexGeometry.Surface.Exceptional.Normal.RegularNormalFrame
 
 /-!
 # A finite cover of the rational curve by controlled surface charts

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.QuotientSnake
+import ComplexGeometry.Algebra.LinearMap.QuotientSnake
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!

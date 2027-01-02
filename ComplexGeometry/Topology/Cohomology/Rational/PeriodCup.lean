@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.CoordinatePullback
+import ComplexGeometry.Topology.Cohomology.Rational.CoordinatePullback
 public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+public import ComplexGeometry.Topology.Cohomology.Rational.CochainRestriction
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
 # Cup products in period coordinates

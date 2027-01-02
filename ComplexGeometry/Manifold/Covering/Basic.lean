@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Topology.Period.Character.CharacterPotential
-public import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
+import ComplexGeometry.Topology.Period.Character.CharacterPotential
+import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.Topology.Covering.Deck.UniversalCover
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Universal coverings and characters on manifolds

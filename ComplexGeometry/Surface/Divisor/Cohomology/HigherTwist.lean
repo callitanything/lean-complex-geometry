@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.TwistCohomology
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.SurjectiveQuotient
+import ComplexGeometry.Sheaf.Cohomology.Connecting.SurjectiveQuotient
+public import ComplexGeometry.Curve.Point.Kernel
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # An effective twist preserves higher cohomology above the surface dimension

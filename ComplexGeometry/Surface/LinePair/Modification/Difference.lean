@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.TransformDifference
-public import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.Surface.Blowup.Transform.TransformDifference
+public import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # The Riemann–Roch difference of the transformed line and its inverse

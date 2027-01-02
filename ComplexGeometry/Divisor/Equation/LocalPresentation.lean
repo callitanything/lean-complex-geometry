@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.AssociatedSections
+import ComplexGeometry.LineBundle.Section.AssociatedSections
 public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Testing a weighted presentation in local frames

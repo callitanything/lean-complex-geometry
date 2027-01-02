@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Period.LocalPeriodPair
-public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFlowChange
+import ComplexGeometry.Manifold.Flow.Period.LocalPeriodPair
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFlow
+import ComplexGeometry.Manifold.Flow.Period.PeriodGraph
 
 /-!
 # Holomorphic period pairs in each base frame

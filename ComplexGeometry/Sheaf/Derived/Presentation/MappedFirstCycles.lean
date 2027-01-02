@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Open.Restriction.ResolutionComparison
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstPresentation
 
 /-!
 # Writing the first projection via the cycles of the mapped complex

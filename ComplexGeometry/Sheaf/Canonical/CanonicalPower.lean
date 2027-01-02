@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
+import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
 public import Mathlib.Topology.Sheaves.LocalPredicate
 public import Mathlib.Algebra.Category.ModuleCat.Limits
+public import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Canonical powers as sheaves of complex vector spaces

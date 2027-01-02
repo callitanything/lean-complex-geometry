@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Curve.CurveOpenMap
+import ComplexGeometry.Fibration.Curve.CurveOpenMap
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Detecting openness to a curve by postcomposition

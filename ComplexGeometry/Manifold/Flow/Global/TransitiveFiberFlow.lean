@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Flow.Global.FiberOrbit
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
 
 /-!
 # Transitivity on a connected fiber

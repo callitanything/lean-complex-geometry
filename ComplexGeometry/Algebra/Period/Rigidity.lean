@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.Period.Lift
-public import ComplexGeometry.Algebra.Period.Orientation
+import ComplexGeometry.Algebra.Period.Lift
+import ComplexGeometry.Algebra.Period.Orientation
+public import ComplexGeometry.Algebra.Period.LocalEquations
+import ComplexGeometry.Algebra.Period.AreaSign
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Rigidity of the period relations over the complex plane

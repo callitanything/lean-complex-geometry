@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientLift
-public import ComplexGeometry.Curve.Topology.CurveHomology
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Curve.Topology.CurveHomology
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
 
 /-!
 # Coefficient sections for maps onto curves with connected regular fibers

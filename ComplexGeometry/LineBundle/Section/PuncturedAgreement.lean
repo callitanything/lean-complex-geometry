@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Section.TubeGerm
+import ComplexGeometry.Fibration.Tube.Section.TubeGerm
+public import ComplexGeometry.LineBundle.Section.Restriction
 
 /-!
 # Agreement of sections at a non-isolated point

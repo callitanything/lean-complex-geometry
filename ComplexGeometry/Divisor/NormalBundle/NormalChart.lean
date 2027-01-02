@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
+import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
 public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
-public import ComplexGeometry.Manifold.Derivative.NormalDeterminant
+import ComplexGeometry.Manifold.Derivative.NormalDeterminant
+public import ComplexGeometry.Algebra.AlternatingForm.NormalDeterminant
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # The normal projection and the Jacobian in local coordinates

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.GroupAction.CyclicIteration
+public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Data.ZMod.Defs
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # Free actions of a product of two cyclic groups

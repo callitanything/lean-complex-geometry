@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Twisted.Area
-public import ComplexGeometry.Surface.Intersection.Pairing.CanonicalDegree
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Canonical.JacobianModels
+import ComplexGeometry.Surface.Intersection.Pairing.FiniteDegree
+import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # The complementary intersection number under biholomorphisms

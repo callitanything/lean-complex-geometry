@@ -1,11 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Open.Restriction.ZeroOn
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageSupport
-public import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Sheaf.Open.Restriction.ZeroOn
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageSupport
+import ComplexGeometry.Manifold.Chart.ChartCovers
 public import Oka.OpenDirect
 public import Oka.OpenAtlas
 public import Oka.GrauertVanishing
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
 
 /-!
 # A common upper bound for higher direct images near a point

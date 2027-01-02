@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
-public import ComplexGeometry.Fibration.Connected.FiberTrace
-public import ComplexGeometry.LineBundle.Section.Trace
+import ComplexGeometry.Fibration.Connected.FiberTrace
+import ComplexGeometry.LineBundle.Section.Trace
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Reduced supports of fibers and zero sets of sections

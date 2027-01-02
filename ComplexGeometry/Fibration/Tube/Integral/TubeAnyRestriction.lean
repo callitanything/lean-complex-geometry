@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeRegularRestriction
-public import ComplexGeometry.Fibration.Tube.Detection.TubeDetectionDense
+import ComplexGeometry.Fibration.Tube.Comparison.TubeRegularRestriction
+import ComplexGeometry.Fibration.Tube.Detection.TubeDetectionDense
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Fibration.RegularValue.CurveCriticalValues
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Even a singular fiber detects rational constant-sheaf cohomology on a small tube

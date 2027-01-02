@@ -1,10 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlas
-public import ComplexGeometry.Manifold.UpperHalfPlane.DiscDeveloping
 public import ComplexGeometry.Topology.Covering.Quotient.FlatPrincipal
-public import ComplexGeometry.Topology.Period.Path.LocalPeriod
-public import ComplexGeometry.Topology.Period.Character.CoverPeriod
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # A developing map and the global log-height character

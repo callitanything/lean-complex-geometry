@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.RankTwoQuotient
-public import ComplexGeometry.Surface.Intersection.Equation.WedgeDirection
-public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
+import ComplexGeometry.Surface.Intersection.Equation.RankTwoQuotient
+import ComplexGeometry.Surface.Intersection.Equation.WedgeDirection
+import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
+public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
 
 /-!
 # A double point of a finite map has a transverse Jacobian

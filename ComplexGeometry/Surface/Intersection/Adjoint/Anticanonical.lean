@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.CurveAlternative
+import ComplexGeometry.Surface.Intersection.Adjoint.CurveAlternative
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
 # The remaining anticanonical sign

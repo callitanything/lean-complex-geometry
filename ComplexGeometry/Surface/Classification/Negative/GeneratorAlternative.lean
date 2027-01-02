@@ -1,11 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Negative.BundleAlternative
-public import ComplexGeometry.Surface.Intersection.RankOne.GeneratorCases
-public import ComplexGeometry.Surface.Intersection.RankOne.Invariants
-public import ComplexGeometry.Surface.Ruled.NonNef
-public import ComplexGeometry.Surface.Intersection.RankOne.Fibration
-public import ComplexGeometry.Surface.Intersection.Adjoint.HalfIntegral
+import ComplexGeometry.Surface.Intersection.RankOne.GeneratorCases
+import ComplexGeometry.Surface.Ruled.NonNef
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.MinimalModel.CurveCriterion
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.Period.Trace.Periods
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The generator in the case of numerical rank one

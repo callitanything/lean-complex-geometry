@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Gluing.IntegralGluingAt
-public import ComplexGeometry.Fibration.Period.Frame.LocalPeriodRatio
-public import ComplexGeometry.Fibration.Period.Frame.UniqueComplement
-public import ComplexGeometry.Fibration.IntegralFrame.PrescribedIntegralFrame
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralGluingAt
+import ComplexGeometry.Fibration.Period.Frame.LocalPeriodRatio
+import ComplexGeometry.Fibration.Period.Frame.UniqueComplement
+import ComplexGeometry.Fibration.IntegralFrame.PrescribedIntegralFrame
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!
 # Gluing a second generator with a fixed upper half plane period

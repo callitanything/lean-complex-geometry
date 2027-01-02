@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.BettiBound
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerBounds
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Irregularity
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Irregularity
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
 
 /-!
 # The two numerical alternatives at zero holomorphic Euler characteristic

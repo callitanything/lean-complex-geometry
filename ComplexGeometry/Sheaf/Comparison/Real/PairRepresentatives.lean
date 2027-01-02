@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
+import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
+public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
 
 /-!
 # Representing a pair on the same point-indexed cover

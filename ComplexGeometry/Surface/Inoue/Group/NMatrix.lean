@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Group.RealEigenpair
-public import ComplexGeometry.Algebra.Lattice.Shear.ShearGenerators
+import ComplexGeometry.Surface.Inoue.Group.RealEigenpair
+public import ComplexGeometry.Algebra.Lattice.Shear.ShearLattice
 
 /-!
 # Integral and spectral data of the two shear families of Inoue surfaces

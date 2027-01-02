@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
-public import ComplexGeometry.Divisor.Reduced.ReducedUnit
-public import ComplexGeometry.Surface.Intersection.RankOne.Residual
+import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
+import ComplexGeometry.Divisor.Reduced.ReducedUnit
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.LineBundle.Euler.EulerOperations
 
 /-!
 # Reduced irreducible divisors of degree one for a line bundle positive on every curve

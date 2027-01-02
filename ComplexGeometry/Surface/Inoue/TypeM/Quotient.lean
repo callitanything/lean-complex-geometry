@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.TypeM.Data
-public import ComplexGeometry.Surface.Inoue.LevelCompact
+import ComplexGeometry.Surface.Inoue.LevelCompact
+public import ComplexGeometry.Surface.Inoue.Upper.Quotient
+import ComplexGeometry.Topology.Lattice.LatticeCoordinates
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Compact quotients for the translation family of Inoue surfaces

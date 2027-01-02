@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Trace.PowerChartSum
+import ComplexGeometry.Curve.Trace.PowerChartSum
 public import ComplexGeometry.Curve.Trace.OpenDifferentialTrace
 public import ComplexGeometry.Fibration.Tube.Section.TubeGerm
+public import ComplexGeometry.Curve.Trace.LocalFormCoefficient
+import ComplexGeometry.Analysis.PowerResidue.PowerResidueIntegral
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Trace at a branch value for differentials on an open tube

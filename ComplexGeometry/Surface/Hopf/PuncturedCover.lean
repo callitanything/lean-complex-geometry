@@ -5,6 +5,8 @@ public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 import ComplexGeometry.Analysis.PuncturedSpace.PuncturedCover
 import ComplexGeometry.Analysis.PuncturedSpace.SmallLifts
 import TauCeti.Analysis.Normed.Module.Connected
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+import ComplexGeometry.Manifold.Canonical.Section.Pullback
 
 /-!
 # Plurigenera of Hopf manifolds

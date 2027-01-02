@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Normalization.TotalDelta
-public import ComplexGeometry.Curve.Normalization.EulerParametrization
+import ComplexGeometry.Curve.Normalization.EulerParametrization
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Euler characteristics of a reduced curve and its normalization

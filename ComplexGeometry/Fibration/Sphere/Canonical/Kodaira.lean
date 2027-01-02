@@ -2,6 +2,19 @@ module
 
 public import ComplexGeometry.Fibration.Sphere.Canonical.Period
 public import ComplexGeometry.Manifold.Canonical.Ring.Growth
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Fibration.Sphere.Canonical.Plurigenus
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
 
 /-!
 # Kodaira dimension in the positive-degree case

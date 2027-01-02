@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Morphism.Generated
+import ComplexGeometry.LineBundle.Morphism.Generated
+public import ComplexGeometry.LineBundle.Morphism.Iso
 
 /-!
 # Recovering an isomorphism from two generating sections

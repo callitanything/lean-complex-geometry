@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Curve.Trace.FiniteTraceSection
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.LineBundle.Sheaf.Module
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Trace of holomorphic differentials for a finite closed map of curves

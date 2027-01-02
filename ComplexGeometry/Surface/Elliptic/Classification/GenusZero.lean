@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroAlternatives
-public import ComplexGeometry.Surface.Kodaira.Secondary.Elliptic
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroAlternatives
+import ComplexGeometry.Surface.Kodaira.Secondary.Elliptic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
 
 /-!
 # The four cases over a rational curve in algebraic dimension one

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.Atlas
-public import ComplexGeometry.Manifold.Canonical.Coordinates.OpenPower
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
 public import Mathlib.Analysis.Complex.Liouville
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
 
 /-!
 # The inverse pivot change at infinity

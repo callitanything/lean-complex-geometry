@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TripleCoverBetti
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerZero
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TripleCoverBetti
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerZero
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.LineBundle.Meromorphic.AlgebraicDimensionZero
 
 /-!
 # Betti numbers and geometric genus in algebraic dimension zero

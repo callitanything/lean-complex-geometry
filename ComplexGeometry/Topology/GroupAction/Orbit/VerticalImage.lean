@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Topology.Covering.Quotient
+import Mathlib.Algebra.Order.Algebra
 
 /-!
 # A vertical line cannot cover a quotient respecting the projection

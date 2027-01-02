@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.ProperDominant
-public import ComplexGeometry.AnalyticSet.AnalyticLoci
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Manifold.Modification.ProperDominant
+import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+public import ComplexGeometry.AnalyticSet.Basic
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Analytic subsets with empty interior on a smooth curve

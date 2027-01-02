@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Module
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Resolution.ModuleIterate
+import ComplexGeometry.Sheaf.Comparison.ANNS.Resolution.ClassOfCycle
 
 /-!
 # The class of a closed form by connecting maps

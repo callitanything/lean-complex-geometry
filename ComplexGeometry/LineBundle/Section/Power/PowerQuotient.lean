@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.Iso
-public import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.LineBundle.Section.Ratio
 
 /-!
 # Successive division by powers of a section

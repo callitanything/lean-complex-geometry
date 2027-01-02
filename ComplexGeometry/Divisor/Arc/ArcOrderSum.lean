@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
-public import ComplexGeometry.Divisor.Arc.FiniteArc
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+public import ComplexGeometry.Divisor.Arc.ArcOrder
 
 /-!
 # Orders on finitely many arcs as a measure for successive divisions

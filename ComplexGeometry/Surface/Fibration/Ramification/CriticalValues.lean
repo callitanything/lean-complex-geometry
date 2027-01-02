@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.Cancellation
-public import ComplexGeometry.Surface.Fibration.Ramification.Chart
+import ComplexGeometry.Surface.Fibration.Ramification.Cancellation
+import ComplexGeometry.Surface.Fibration.Ramification.Chart
 public import ComplexGeometry.Surface.Fibration.Ramification.Divisor
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Cancellation over the critical values of a map to a curve

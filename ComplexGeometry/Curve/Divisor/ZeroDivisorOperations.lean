@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Divisor.ZeroDivisor
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Products and isomorphisms of zero divisors

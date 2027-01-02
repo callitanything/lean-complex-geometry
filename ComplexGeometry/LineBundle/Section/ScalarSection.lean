@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.LocalDivisibility
 public import ComplexGeometry.LineBundle.Section.Trivial
-public import ComplexGeometry.LineBundle.Sheaf.Module
 public import ComplexGeometry.LineBundle.Section.Ratio
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Dividing a line bundle section by a scalar function

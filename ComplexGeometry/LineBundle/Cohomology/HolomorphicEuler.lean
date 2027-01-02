@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Euler.EulerExact
-public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+import ComplexGeometry.Sheaf.Cohomology.CohomologyBound
 
 /-!
 # Holomorphic Euler characteristics of lines and of the structure sheaf

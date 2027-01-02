@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Torus.SubmersionEuler
-public import ComplexGeometry.Manifold.Covering.EulerVanishing
+import ComplexGeometry.Torus.SubmersionEuler
+import ComplexGeometry.Manifold.Covering.EulerVanishing
 public import ComplexGeometry.Surface.Kodaira.Basic
-public import ComplexGeometry.Surface.EllipticBundle.Basic
-public import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Euler vanishing for elliptic bundles and their unramified quotients

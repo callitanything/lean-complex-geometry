@@ -1,11 +1,12 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Hom.Maps
-public import ComplexGeometry.Sheaf.Module.Tensor.Frame
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
+import ComplexGeometry.Sheaf.Module.Tensor.Frame
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
 public import ComplexGeometry.Sheaf.DirectImage.Local.LocalComparison
+public import ComplexGeometry.Sheaf.Module.Coordinates.TupleCoordinates
 
 /-!
 # Homomorphisms and the dual in a local frame

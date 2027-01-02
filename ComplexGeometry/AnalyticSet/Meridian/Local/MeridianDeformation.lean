@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Transport.HomologyFamilies
+import ComplexGeometry.Topology.FiberBundle.Transport.HomologyFamilies
 public import ComplexGeometry.Topology.Period.Path.LocalPeriodTest
-public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
+import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianWinding
+public import ComplexGeometry.AnalyticSet.Meridian.Local.Basic
 
 /-!
 # Deforming meridians and shrinking to the center

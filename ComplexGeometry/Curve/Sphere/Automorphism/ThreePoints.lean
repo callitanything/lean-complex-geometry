@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Automorphism.Pullback
+import ComplexGeometry.Curve.Sphere.Automorphism.Pullback
+public import ComplexGeometry.Curve.Sphere.Automorphism.Coordinates
+public import ComplexGeometry.Curve.Sphere.Automorphism.FractionalLinear
 
 /-!
 # A projective linear representative from three images

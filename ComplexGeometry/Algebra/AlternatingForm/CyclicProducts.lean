@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.ThreeSpace
+import ComplexGeometry.Algebra.AlternatingForm.ThreeSpace
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 
 /-!
 # Testing dependence on the three cyclic products

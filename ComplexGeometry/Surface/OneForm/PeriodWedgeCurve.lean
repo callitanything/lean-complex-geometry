@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.PeriodCurve
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+public import ComplexGeometry.Surface.OneForm.Wedge
+import ComplexGeometry.Curve.Canonical.OneFormSection
+import ComplexGeometry.Manifold.OneForm.Period.CurvePullback
+import ComplexGeometry.Manifold.OneForm.Period.Descent
+import ComplexGeometry.Manifold.OneForm.Period.PeriodCurve
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Factoring the periods when one row of exterior products vanishes

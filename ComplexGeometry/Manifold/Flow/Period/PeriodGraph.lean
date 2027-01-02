@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Section.LocalSectionParameter
+import ComplexGeometry.Fibration.Section.LocalSectionParameter
+public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Manifold.Flow.Global.OrbitCoordinate
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
 
 /-!
 # Local holomorphic continuation and isolation of a period

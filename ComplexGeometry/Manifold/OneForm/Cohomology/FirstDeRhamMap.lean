@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRham
-public import ComplexGeometry.Manifold.OneForm.Integral.OneFormNaturality
+import ComplexGeometry.Manifold.OneForm.Integral.OneFormNaturality
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormPoincare
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
 
 /-!
 # Contravariance in degree one

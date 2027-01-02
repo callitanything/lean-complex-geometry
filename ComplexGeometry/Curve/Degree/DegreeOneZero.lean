@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorCurveDegree
-public import ComplexGeometry.Curve.Point.Powers
+public import ComplexGeometry.Curve.Degree.Basic
+import ComplexGeometry.Curve.Point.Evaluation
+import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
 
 /-!
 # A section of a degree-one line on a compact connected curve

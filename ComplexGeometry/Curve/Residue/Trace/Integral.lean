@@ -2,8 +2,9 @@ module
 
 public import ComplexGeometry.Curve.Residue.Trace.Disc
 public import ComplexGeometry.Curve.Residue.Trace.Value
-public import ComplexGeometry.Curve.Residue.PlaneIntegral
+import ComplexGeometry.Curve.Residue.PlaneIntegral
 public import ComplexGeometry.Sheaf.Duality.Trace
+public import TauCeti.Analysis.Contour.Residue.Basic
 
 /-!
 # The trace of a form supported in a disc

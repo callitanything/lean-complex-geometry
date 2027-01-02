@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.Patch
+public import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # The three normalized affine charts of the complex projective plane

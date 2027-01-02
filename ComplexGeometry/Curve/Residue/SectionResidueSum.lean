@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Trace.RatioForm
+import ComplexGeometry.Curve.Trace.RatioForm
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Theorem
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
 
 /-!
 # The simple residue relation for a line bundle on a compact curve

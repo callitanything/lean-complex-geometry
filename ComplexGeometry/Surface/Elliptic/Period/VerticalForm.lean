@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.EvaluationCorrection
+import ComplexGeometry.Surface.Elliptic.Canonical.EvaluationCorrection
 public import ComplexGeometry.Surface.Elliptic.Basic
-public import ComplexGeometry.Surface.Elliptic.DirectImage.ImageDuality
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
+import ComplexGeometry.Surface.Elliptic.DirectImage.ImageDuality
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveCorrection
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
 
 /-!
 # A normalized relative form on a relatively minimal elliptic surface

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Cover.Betti
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Surface.Cover.Betti
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Topology.CompactHomology
 
 /-!
 # Topological bounds from irregularity under a double cover

@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Algebra.Character.CharacterExpansion
 public import ComplexGeometry.Manifold.SectionWeight.WeightDescent
+import ComplexGeometry.Manifold.Canonical.Section.PowerModule
+import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
 
 /-!
 # Decomposition of holomorphic functions into character spaces

@@ -1,10 +1,20 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.ComparisonCases
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.MinimalModels
-public import ComplexGeometry.Surface.MinimalModel.Reduction
-public import ComplexGeometry.Surface.MinimalModel.Cohomology
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.ComparisonCases
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.MinimalModels
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.MinimalModel.Cohomology
+import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Torus.FirstBetti
+import ComplexGeometry.Manifold.Canonical.Ring.Truncation
 
 /-!
 # The tests on an arbitrary minimal model in algebraic dimension zero

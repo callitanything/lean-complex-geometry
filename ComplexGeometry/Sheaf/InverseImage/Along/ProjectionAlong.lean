@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlong
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
+import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalExact
 
 /-!
 # First cohomology on the fiber only depends on the projected section

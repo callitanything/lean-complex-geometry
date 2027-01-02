@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
-public import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Topology.Covering.Homology.HomologyCover
 
 /-!
 # Canonical order detected by integral singular homology

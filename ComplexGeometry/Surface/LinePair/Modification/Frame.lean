@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Modification.Square
-public import ComplexGeometry.Surface.LinePair.Frame.Trivialization
+import ComplexGeometry.Surface.LinePair.Modification.Square
+import ComplexGeometry.Surface.LinePair.Frame.Trivialization
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.LinePair.Frame.Determinant
+import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
 
 /-!
 # A modification carrying a smooth frame of the line pair

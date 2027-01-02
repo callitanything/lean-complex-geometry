@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Projection.FrameDescent
+public import ComplexGeometry.Manifold.SectionWeight.WeightExpansion
+import ComplexGeometry.Manifold.Canonical.Section.PowerModule
 
 /-!
 # Character expansion in a frame of a pulled-back line

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Bundle
 public import ComplexGeometry.Manifold.Open.NestedOpen
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyOpen
+import ComplexGeometry.Surface.Inoue.Upper.Family.PatchRestriction
+import ComplexGeometry.Surface.Inoue.Upper.Height
 
 /-!
 # Restricting local upper half-plane presentations to a tube

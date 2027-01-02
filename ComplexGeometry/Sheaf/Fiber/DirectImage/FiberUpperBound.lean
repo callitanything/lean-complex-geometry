@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Vanishing.ProperBound
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageCohomology
+import ComplexGeometry.Sheaf.DirectImage.Vanishing.ProperBound
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageCohomology
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
 
 /-!
 # Cohomology of a coherent module supported on one proper fiber

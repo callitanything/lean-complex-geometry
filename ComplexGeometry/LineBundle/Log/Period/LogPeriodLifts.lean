@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.Section.SectionLogComparison
+import ComplexGeometry.LineBundle.Log.Section.SectionLogComparison
 public import ComplexGeometry.LineBundle.Log.Section.SectionLogWinding
 public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.LineBundle.Log.LogClass
 
 /-!
 # Holomorphic extensions of rational combinations of logarithm classes

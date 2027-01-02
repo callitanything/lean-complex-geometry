@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Extension.DiscreteHartogs
-public import ComplexGeometry.Manifold.Modification.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Modifications with a finite center

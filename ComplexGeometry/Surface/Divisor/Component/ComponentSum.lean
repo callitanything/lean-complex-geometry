@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorWeight
 
 /-!
 # Component formula for additive invariants of an ambient line

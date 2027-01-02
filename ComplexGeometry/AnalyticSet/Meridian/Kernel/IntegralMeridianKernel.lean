@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.IrreducibleMeridian
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
+public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.HypersurfaceKernel
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Integral meridians of a compact irreducible hypersurface

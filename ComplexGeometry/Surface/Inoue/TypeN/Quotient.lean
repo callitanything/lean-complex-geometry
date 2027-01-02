@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Group.Action
-public import ComplexGeometry.Surface.Kodaira.Shear.ShearCompact
-public import ComplexGeometry.Surface.Inoue.Upper.Betti
+import ComplexGeometry.Surface.Inoue.Group.Action
+import ComplexGeometry.Surface.Kodaira.Shear.ShearCompact
+import ComplexGeometry.Surface.Inoue.Upper.Betti
+public import ComplexGeometry.Surface.Inoue.Group.Conjugation
+public import ComplexGeometry.Surface.Inoue.Upper.Quotient
 
 /-!
 # Compact Inoue surfaces with positive and negative determinant

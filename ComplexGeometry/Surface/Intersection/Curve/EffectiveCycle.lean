@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Divisor.Component.FixedComponents
+import ComplexGeometry.Divisor.Component.FixedComponents
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
 
 /-!
 # An effective line has nonnegative degree on a nef cycle of smooth curves

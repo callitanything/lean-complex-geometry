@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Coefficient
-public import ComplexGeometry.Topology.Betti.Basic
-public import ComplexGeometry.Manifold.Function.RealMaximum
+import ComplexGeometry.Surface.Inoue.Upper.Coefficient
+import ComplexGeometry.Manifold.Function.RealMaximum
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # A holomorphic function with translation monodromy over a compact base

@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Normal.UniformNormalTube
+public import ComplexGeometry.Analysis.Gluing.Arc.NormalArc
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # An analytic disc of common weighted radius in every chart

@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Equality.PrimitiveFiberGenus
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
+import ComplexGeometry.Surface.Elliptic.Equality.PrimitiveFiberGenus
+import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveConnected
 
 /-!
 # Divisibility by the fiber multiplicity and genus zero

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.TransverseKernel
-public import ComplexGeometry.Algebra.LinearMap.DiagonalGenerators
-public import ComplexGeometry.Divisor.Meridian.TransversePeriods
+import ComplexGeometry.Divisor.Meridian.TransverseKernel
+import ComplexGeometry.Algebra.LinearMap.DiagonalGenerators
+import ComplexGeometry.Divisor.Meridian.TransversePeriods
+public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.Filling
 
 /-!
 # Positive transverse meridians on a single component are homologous

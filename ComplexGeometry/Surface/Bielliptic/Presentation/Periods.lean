@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Group.AxisDecomposition
-public import ComplexGeometry.Surface.EllipticBundle.Diagonal.DiagonalAction
+import ComplexGeometry.Surface.Bielliptic.Group.AxisDecomposition
+import ComplexGeometry.Surface.EllipticBundle.Diagonal.DiagonalAction
+public import ComplexGeometry.Surface.Bielliptic.Group.Data
+public import ComplexGeometry.Surface.Bielliptic.Group.Type
+public import Mathlib.Topology.Covering.Quotient
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicRelations
 
 /-!
 # The product presentation of a diagonal torus quotient

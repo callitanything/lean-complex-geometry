@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Component.WeightedDegree
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+import ComplexGeometry.Divisor.Weight.WeightedPower
+import ComplexGeometry.Surface.Divisor.Component.ReducedComponentSplit
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
 
 /-!
 # A finite multiplicity test for numerical connectedness

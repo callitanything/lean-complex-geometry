@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Uniqueness
-public import ComplexGeometry.Manifold.Modification.Cancellation
+import ComplexGeometry.Manifold.Modification.Cancellation
+public import ComplexGeometry.Surface.MinimalModel.Basic
+import ComplexGeometry.Surface.MinimalModel.Comparison
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Biholomorphisms descend faithfully to the minimal models

@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Curve.Chart.SingleParameter
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
 import ComplexGeometry.Analysis.Cauchy.ParameterDivision
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Curve.Germ.CurveFactor
 
 /-!
 # Division by the parameter at a regular point

@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Adjunction.Branch.BranchAdjunction
-public import ComplexGeometry.Manifold.Product.ProductDifferential
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import ComplexGeometry.Curve.Chart.CurveParameter
+import ComplexGeometry.Divisor.NormalBundle.NormalChart
+import ComplexGeometry.LineBundle.Section.Differential.Normal
 
 /-!
 # The adjunction multiplier in a product equation along one branch

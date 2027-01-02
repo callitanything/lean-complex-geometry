@@ -3,6 +3,10 @@ module
 public import ComplexGeometryHRR.ChernWeil.SmoothEmbedding
 public import ComplexGeometryHRR.ChernWeil.VectorFrame
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
 /-!
 # Connection forms of a complex linear connection

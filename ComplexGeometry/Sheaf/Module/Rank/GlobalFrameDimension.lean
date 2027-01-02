@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
+import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
 public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
 public import Mathlib.Geometry.Manifold.Complex
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # A global frame on a compact connected base

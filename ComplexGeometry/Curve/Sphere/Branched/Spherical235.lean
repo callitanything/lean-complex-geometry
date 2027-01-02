@@ -1,10 +1,14 @@
 module
-public import ComplexGeometry.Curve.Sphere.Branched.SphericalInfinity
+import ComplexGeometry.Curve.Sphere.Branched.SphericalInfinity
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.FieldSimp
 import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+public import ComplexGeometry.Curve.Sphere.Charts
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Curve.Sphere.Branched.SphericalLocalModel
 
 /-! # The spherical map of type (2,3,5) -/
 

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Period.Equations
-public import ComplexGeometry.Curve.Period.MarkedRigidity
+import ComplexGeometry.Surface.Fibration.Period.Equations
+import ComplexGeometry.Curve.Period.MarkedRigidity
+public import ComplexGeometry.Sheaf.Period.Variation.FiberRelations
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Constancy of marked period relations under holomorphic base change from the plane

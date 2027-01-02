@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.EmbeddingSlice
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
 import TauCeti.Geometry.Manifold.Immersion.Differential
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
 
 /-!
 # Holomorphic parametrizations of embedded submanifolds

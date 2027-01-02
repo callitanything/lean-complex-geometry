@@ -1,11 +1,19 @@
 module
-public import ComplexGeometry.Surface.Elliptic.Canonical.TwoPrimitiveFibers
-public import ComplexGeometry.Fibration.Curve.TwoFiberCover
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTwoFrames
-public import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVII
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
-public import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
-public import ComplexGeometry.Divisor.DefiningSection.Transport
+import ComplexGeometry.Surface.Elliptic.Canonical.TwoPrimitiveFibers
+import ComplexGeometry.Fibration.Curve.TwoFiberCover
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTwoFrames
+import ComplexGeometry.Surface.AlgebraicDimension.One.ClassVII
+import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+import ComplexGeometry.Divisor.DefiningSection.Transport
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
 
 /-! # A punctured covering for at most two multiple fibers -/
 

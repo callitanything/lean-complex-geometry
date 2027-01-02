@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
-public import ComplexGeometry.Surface.Divisor.Component.ComponentGenusSum
-public import ComplexGeometry.Algebra.IntersectionMatrix.GraphGenus
+import ComplexGeometry.Surface.Divisor.Component.ComponentGenusSum
+import ComplexGeometry.Algebra.IntersectionMatrix.GraphGenus
 
 /-!
 # Arithmetic genus zero for connected reduced curves

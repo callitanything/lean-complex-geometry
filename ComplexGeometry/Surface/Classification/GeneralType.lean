@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Basic
-public import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Invariants
+public import ComplexGeometry.Surface.MinimalModel.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # General type and passage to a minimal model

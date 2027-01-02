@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Curve.LinearSeries.Pullback
 public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
 
 /-!
 # Direct image of lines from the base curve

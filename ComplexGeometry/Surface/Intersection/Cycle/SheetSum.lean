@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!

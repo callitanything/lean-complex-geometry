@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometryHRR.CompactIntegration
+import Mathlib.Tactic.Positivity.Finset
+public import AtiyahSinger.Topology.CompactManifoldPairing
 
 @[expose] public section
 

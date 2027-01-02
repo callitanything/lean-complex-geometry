@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.FixedFactor
-public import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
-public import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+import ComplexGeometry.Surface.AlgebraicDimension.FixedFactor
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Divisor.Equation.CoprimeDivisors
+import ComplexGeometry.Divisor.Equation.PowerDivisibility
+import ComplexGeometry.LineBundle.Meromorphic.CommonDenominator
+import ComplexGeometry.LineBundle.Meromorphic.GermProducts
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
+import ComplexGeometry.Surface.AlgebraicDimension.CommonPencil
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
 
 /-!
 # A positive moving divisor inside twice the original linear system

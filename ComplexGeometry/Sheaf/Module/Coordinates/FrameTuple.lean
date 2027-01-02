@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleRank
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # A generator as a frame with one element

@@ -3,6 +3,11 @@ module
 public import ComplexGeometryHRR.SurfaceIntegration
 public import ComplexGeometryHRR.LineConvention
 public import ComplexGeometry.Curve.Euler.CurveEulerDegree
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 
 @[expose] public section
 

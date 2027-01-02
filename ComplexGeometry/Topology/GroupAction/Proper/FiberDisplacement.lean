@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Lattice.LatticeCoordinates
+public import Mathlib.Algebra.Module.Submodule.Defs
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Topology.Algebra.ConstMulAction
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Proper discontinuity for triangular displacement maps

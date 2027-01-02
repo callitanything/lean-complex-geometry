@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometryHRR.MetricCotangentTwistedRead
+import AtiyahSinger.Algebra.ExteriorTopology
+import AtiyahSinger.Geometry.CotangentSupport
+import AtiyahSinger.Topology.BundleTensor
+import AtiyahSinger.Topology.ExteriorBundle
 
 @[expose] public section
 

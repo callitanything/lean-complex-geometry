@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantInclusion
 public import Mathlib.Topology.Sheaves.Stalks
+public import ANNS.ChapterII.CechBaseDerived
+import ANNS.ChapterII.CompactTraceNaturality
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantInclusion
 
 /-!
 # Inverse image of a direct image along the inclusion of a subspace

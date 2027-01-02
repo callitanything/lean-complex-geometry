@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Complement.ComplementFinite
-public import ComplexGeometry.Fibration.Connected.FiberTrace
+import ComplexGeometry.AnalyticSet.Complement.ComplementFinite
+import ComplexGeometry.Fibration.Connected.FiberTrace
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Finite generation after restoring a discrete set of fibers

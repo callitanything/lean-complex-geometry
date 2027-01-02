@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Regular.RegularDensity
-public import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
-public import ComplexGeometry.AnalyticSet.Remmert
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
+import ComplexGeometry.AnalyticSet.Remmert
+public import ComplexGeometry.AnalyticSet.Basic
+public import ComplexGeometry.Topology.Connectedness.ConnectedTrace
+import ComplexGeometry.AnalyticSet.AnalyticRank
 
 /-!
 # The regular locus as an analytic complement

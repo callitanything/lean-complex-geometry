@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Map.Finite.FiniteFiberLimit
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
-public import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
+import ComplexGeometry.Topology.Map.Finite.FiniteFiberLimit
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ChartedSpace
+import ComplexGeometry.Curve.Chart.CurveParameter
 
 /-!
 # Limits on punctured neighborhoods in a complex curve

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Charts.ParametricCharts
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Scaling on a finite system of compact patches

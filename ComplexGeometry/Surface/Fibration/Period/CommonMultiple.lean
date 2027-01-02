@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Period.EulerNumber
-public import ComplexGeometry.Torus.EllipticCurve.Multiplication
-public import ComplexGeometry.Curve.Uniformization.GenusOneUniformization
+import ComplexGeometry.Surface.Fibration.Period.EulerNumber
+import ComplexGeometry.Torus.EllipticCurve.Multiplication
+import ComplexGeometry.Curve.Uniformization.GenusOneUniformization
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Torus.EllipticCurve.Nontrivial
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # A common multiple of the return times on a genus one base

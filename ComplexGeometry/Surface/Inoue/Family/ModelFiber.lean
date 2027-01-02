@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Family.Models
-public import ComplexGeometry.Manifold.Embedding.EmbeddedIdentification
-public import ComplexGeometry.Surface.Inoue.Map.Equivalence
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
+import ComplexGeometry.Manifold.Embedding.EmbeddedIdentification
+import ComplexGeometry.Surface.Inoue.Map.Equivalence
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberOpen
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Surface.Inoue.Period.PullbackFiber
 
 /-!
 # The fibers of the two analytic models with their intrinsic complex structure

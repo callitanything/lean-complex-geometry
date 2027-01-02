@@ -1,6 +1,9 @@
 module
 public import ComplexGeometry.LineBundle.Section.Power.ShearAction
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveWedgeDivisor
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveLocalPair
+import ComplexGeometry.LineBundle.Section.Power.IntegralFlatNorm
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-! # The shear transitions of the Čech coordinate pair -/
 

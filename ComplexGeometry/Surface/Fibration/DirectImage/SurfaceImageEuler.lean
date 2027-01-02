@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.HigherSurfaceImage
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveImageEuler
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveUnitImage
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Surface.Fibration.DirectImage.HigherSurfaceImage
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveImageEuler
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveUnitImage
 public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # The holomorphic Euler characteristic of a surface over a curve

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedPullback
-public import ComplexGeometry.Fibration.Canonical.ProportionalOfTorsion
+import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedPullback
+import ComplexGeometry.Fibration.Canonical.ProportionalOfTorsion
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.Fibration.Canonical.TrivialCanonicalImage
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Torsion criterion for a vertical canonical presentation

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Covering.Quotient
+import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # The monodromy quotient of a connected regular covering

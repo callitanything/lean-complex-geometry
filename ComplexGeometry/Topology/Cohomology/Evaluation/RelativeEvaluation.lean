@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Evaluation.BoundaryEvaluation
+import ComplexGeometry.Topology.Cohomology.Evaluation.BoundaryEvaluation
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+public import ComplexGeometry.Topology.Cohomology.Evaluation.ChainEvaluation
 
 /-!
 # Local evaluation on a map of simplicial pairs

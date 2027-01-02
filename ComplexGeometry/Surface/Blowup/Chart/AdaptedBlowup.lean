@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.Equation.PlaneBlowupChange
-public import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+import ComplexGeometry.Surface.Resolution.Equation.PlaneBlowupChange
+import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Surface.Resolution.Equation.PlaneInverse
 
 /-!
 # Point blow-up charts adapted to arbitrary local coordinates

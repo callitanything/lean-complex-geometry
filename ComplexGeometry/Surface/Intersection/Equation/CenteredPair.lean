@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.IdealDifferential
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Surface.Blowup.Chart.AdaptedBlowup
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
 
 /-!
 # Two centered scalar parameters on a surface

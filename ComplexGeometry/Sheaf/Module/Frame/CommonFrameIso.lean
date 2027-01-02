@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Frame.MatchFrames
-public import ComplexGeometry.Sheaf.Stalk.StalkExact
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Comparing two morphisms with a common lift of frames

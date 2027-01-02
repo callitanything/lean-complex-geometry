@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.PencilIndexSum
-public import ComplexGeometry.Surface.Fibration.VerticalField.SphereField
-public import ComplexGeometry.Surface.Blowup.Pencil.PencilCanonical
-public import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
+import ComplexGeometry.Surface.Blowup.Pencil.PencilIndexSum
+import ComplexGeometry.Surface.Fibration.VerticalField.SphereField
+import ComplexGeometry.Surface.Blowup.Pencil.PencilCanonical
+import ComplexGeometry.Surface.Blowup.Pencil.IntegralFibers
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # Sum the indices on the resolved anticanonical pencil

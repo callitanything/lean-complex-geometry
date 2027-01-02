@@ -1,9 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.LocalIndex.FixedFrame
+import ComplexGeometry.Manifold.Topology.LocalIndex.FixedFrame
 public import Mathlib.Analysis.Complex.Tietze
 public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Analytic.Linear
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
+import ComplexGeometry.Manifold.Topology.LocalIndex.DiscCount
+import ComplexGeometry.Manifold.Topology.LocalIndex.FrameEstimate
 
 /-!
 # The local index is the order along the transverse slice

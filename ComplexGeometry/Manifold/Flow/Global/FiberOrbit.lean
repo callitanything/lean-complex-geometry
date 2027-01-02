@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
-public import ComplexGeometry.Fibration.RegularFiber.Basic
 public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
+public import ComplexGeometry.Manifold.Flow.Global.Basic
+public import ComplexGeometry.Topology.Lattice.TranslationPeriods
+public import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.Flow.Global.RegularFiberFlow
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The orbit of a regular point in a one-dimensional fiber

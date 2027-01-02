@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.EulerBetti
-public import ComplexGeometry.Surface.Classification.Table.VanishingIntersection
 public import ComplexGeometry.Surface.MinimalModel.GeneralType
 public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+import ComplexGeometry.Topology.Betti.BettiDuality
+public import ComplexGeometry.Surface.Classification.Table.EulerBetti
+public import ComplexGeometry.Surface.Classification.Table.VanishingIntersection
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 
 /-!
 # Small first Betti numbers in general type

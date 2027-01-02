@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Equation.SelfDual
+public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Hodge.Basic
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 
 /-!
 # Splitting the adjoint with respect to the complex structure

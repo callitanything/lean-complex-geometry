@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.ResolvingPencil
-public import ComplexGeometry.Surface.Classification.Table.RulingDimension
-public import ComplexGeometry.Surface.MinimalModel.Meromorphic
-public import ComplexGeometry.Manifold.Modification.MeromorphicDescent
+import ComplexGeometry.Surface.ProjectivePlane.ResolvingPencil
+import ComplexGeometry.Surface.Classification.Table.RulingDimension
+import ComplexGeometry.Surface.MinimalModel.Meromorphic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Table.Negative
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Algebraic dimension of a rational surface via the plane pencil

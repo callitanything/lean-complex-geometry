@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
 public import ComplexGeometry.LineBundle.Section.Restriction
 
 /-!

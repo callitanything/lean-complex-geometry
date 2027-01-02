@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Hopf.Fundamental
+import ComplexGeometry.Surface.Hopf.Fundamental
 public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCharacter
-public import ComplexGeometry.Topology.PuncturedSpace.PuncturedAction
-public import ComplexGeometry.Topology.GroupAction.Proper.ProperQuotient
+import ComplexGeometry.Topology.PuncturedSpace.PuncturedAction
+import ComplexGeometry.Topology.GroupAction.Proper.ProperQuotient
 public import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Topology.GroupAction.Proper.CompactRepresentatives
+import ComplexGeometry.Topology.PuncturedSpace.PuncturedShell
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
 
 /-!
 # The deck group of a Hopf manifold

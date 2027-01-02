@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.BoundaryLiftMaps
+import ComplexGeometry.Sheaf.Cohomology.Connecting.BoundaryLiftMaps
 public import ComplexGeometry.Sheaf.StructureResolution.Basic
+public import ComplexGeometry.Sheaf.Open.Structure.OpenStructureBoundary
 
 /-!
 # Comparing an exact sequence on a tube with the ambient resolution

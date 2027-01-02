@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
-public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+public import ComplexGeometry.LineBundle.Log.LogClass
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
+import ComplexGeometry.LineBundle.Exponential.AnalyticLogCochain
 
 /-!
 # Integral cocycles as logarithms of the trivial line

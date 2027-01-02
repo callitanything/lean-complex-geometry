@@ -1,6 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
+import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
+import ComplexGeometry.Divisor.Multiplicity.CurveMultiplicity
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityPullback
+import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The contact formula on all branches of a parametrized curve

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Group.Extension
-public import ComplexGeometry.Surface.Bielliptic.Classification.ProductQuotient
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Recognizing the canonical order from the fundamental group

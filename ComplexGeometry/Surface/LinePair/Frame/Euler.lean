@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SmoothSection
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.Whitney
 public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 

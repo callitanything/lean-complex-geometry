@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Integral.IrreducibleTube
-public import ComplexGeometry.Topology.Cohomology.Rational.CancelRationalPullback
-public import ComplexGeometry.Fibration.PuncturedDisc.RegularDiscCover
+import ComplexGeometry.Fibration.Tube.Integral.IrreducibleTube
+import ComplexGeometry.Topology.Cohomology.Rational.CancelRationalPullback
+import ComplexGeometry.Fibration.PuncturedDisc.RegularDiscCover
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Detecting the pullback of a map on a disc tube by a regular fiber

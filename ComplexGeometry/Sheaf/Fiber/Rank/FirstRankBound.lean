@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Rank.FiberIndependent
+import ComplexGeometry.Sheaf.Fiber.Rank.FiberIndependent
 public import ComplexGeometry.Fibration.RegularFiber.Basic
-public import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # Bounding a local rank by the irregularity of a regular fiber

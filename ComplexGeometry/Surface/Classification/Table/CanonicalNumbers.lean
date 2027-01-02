@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.GeneralType
-public import ComplexGeometry.Surface.MinimalModel.Square
+import ComplexGeometry.Surface.MinimalModel.GeneralType
+import ComplexGeometry.Surface.MinimalModel.Square
 public import ComplexGeometry.Surface.MinimalModel.Invariants
 public import ComplexGeometry.Surface.Classification.Table.Membership
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
 
 /-!
 # Canonical square before and after contraction

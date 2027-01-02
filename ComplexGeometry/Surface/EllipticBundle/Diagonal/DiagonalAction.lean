@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicRelations
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicRelations
 public import ComplexGeometry.Surface.Bielliptic.Group.AxisLattice
 public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
 # The orbits of a cyclic affine action in diagonal coordinates

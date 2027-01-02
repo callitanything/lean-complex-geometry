@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPullback
 public import ComplexGeometry.Topology.Homology.MayerVietoris.Evaluation
 public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.MayerVietoris
+public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
 
 /-!
 # Periods of a form with primitives on two open sets

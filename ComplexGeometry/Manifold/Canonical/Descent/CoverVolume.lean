@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Descent.CoverCoordinate
-public import ComplexGeometry.Manifold.Canonical.Descent.RootCharacter
+import ComplexGeometry.Manifold.Canonical.Descent.RootCharacter
 public import Mathlib.Topology.Covering.Quotient
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
 
 /-!
 # The canonical order from local volume coordinates on a covering

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
-public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlongSquare
+import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlongSquare
 
 /-!
 # Comparing the fiber classes of two local representatives

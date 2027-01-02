@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.Rank
-public import ComplexGeometry.Divisor.DefiningSection.TensorRestriction
-public import ComplexGeometry.Fibration.RegularFiber.Basic
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
-public import ComplexGeometry.LineBundle.Bundle
+import ComplexGeometry.Surface.Fibration.Wronskian.Rank
+import ComplexGeometry.Divisor.DefiningSection.TensorRestriction
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.Surface.Fibration.Wronskian.Coordinates
 
 /-!
 # A dimension bound after twisting by one regular fiber

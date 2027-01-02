@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberSupportGenus
+import ComplexGeometry.Surface.Fibration.Divisor.FiberSupportGenus
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # Degrees of a line with a vertical factorization along the fiber

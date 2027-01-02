@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.RegularRestriction
-public import ComplexGeometry.Surface.Intersection.RankOne.SectionBound
+import ComplexGeometry.Surface.Blowup.Pencil.RegularRestriction
+import ComplexGeometry.Surface.Intersection.RankOne.SectionBound
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
 # Removing the base point with the second power

@@ -3,6 +3,9 @@ module
 public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
 public import ComplexGeometry.Divisor.NormalBundle.NormalLineIso
 public import ComplexGeometry.LineBundle.Tensor.Local
+public import ComplexGeometry.Divisor.Hypersurface.ImmersionAdjunction
+public import ComplexGeometry.Divisor.NormalBundle.NormalLine
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 
 /-!
 # The normal line of a transverse section

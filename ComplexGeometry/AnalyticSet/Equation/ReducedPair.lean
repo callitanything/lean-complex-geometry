@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ChangeOfEquations
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ChangeOfEquations
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedEquations
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Reduced factorizations on complex manifolds

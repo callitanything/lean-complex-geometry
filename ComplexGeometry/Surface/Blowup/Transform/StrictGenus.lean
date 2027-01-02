@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.TransformDifference
-public import ComplexGeometry.Surface.Blowup.Numerical.AdjunctionTransform
+import ComplexGeometry.Surface.Blowup.Transform.TransformDifference
+import ComplexGeometry.Surface.Blowup.Numerical.AdjunctionTransform
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Blowup.Numerical.RiemannRoch
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
 
 /-!
 # Euler characteristic of a divisor under strict transform

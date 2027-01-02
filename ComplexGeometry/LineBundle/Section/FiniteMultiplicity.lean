@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
-public import ComplexGeometry.LineBundle.Section.Restriction
 public import Mathlib.Topology.Connected.LocallyConnected
+import ComplexGeometry.Divisor.Arc.FiniteArc
 
 /-!
 # Finite multiplicity and the absence of open zero sets

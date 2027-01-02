@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
-public import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
+import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 import ComplexGeometry.Algebra.LinearMap.SectionProduct
+public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 
 /-!
 # Plurigenera and multiples of a fixed degree

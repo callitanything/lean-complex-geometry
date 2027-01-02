@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Family.ModelFiber
-public import ComplexGeometry.Surface.Inoue.Upper.Family.PatchFiber
+import ComplexGeometry.Surface.Inoue.Family.ModelFiber
+import ComplexGeometry.Surface.Inoue.Upper.Family.PatchFiber
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Surface.Inoue.Family.Models
+import ComplexGeometry.Manifold.FiberBundle.BundleTrivialization
 
 /-!
 # Recognizing a regular Inoue fiber from a local analytic model

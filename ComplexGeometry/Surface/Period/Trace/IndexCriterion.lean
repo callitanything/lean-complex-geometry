@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.Kernel
+import ComplexGeometry.Surface.Period.Trace.Kernel
+public import ComplexGeometry.Surface.Period.Trace.Comparison
+public import ComplexGeometry.Surface.Period.Trace.Operator
+public import Mathlib.Algebra.Module.LinearMap.Index
+import ComplexGeometry.Manifold.DifferentialOperator.Index.Cokernel
+import ComplexGeometry.Surface.Period.Trace.Cokernel
 
 /-!
 # The trace criterion from an index computation

@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Algebra.AlternatingForm.NormalDeterminant
-public import ComplexGeometry.Manifold.Derivative.LinearDeterminant
+import ComplexGeometry.Manifold.Derivative.LinearDeterminant
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Holomorphicity of the normal determinant

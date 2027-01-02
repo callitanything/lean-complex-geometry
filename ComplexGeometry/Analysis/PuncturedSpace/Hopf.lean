@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Analysis.PuncturedSpace.Punctured
+import ComplexGeometry.Analysis.PuncturedSpace.Punctured
 public import Mathlib.Analysis.Complex.Schwarz
 public import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Analysis.Calculus.FDeriv.Comp

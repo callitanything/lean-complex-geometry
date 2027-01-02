@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Support.IsolatedStalk
-public import ComplexGeometry.LineBundle.Cohomology.CoherentPullbackQuotient
+import ComplexGeometry.Sheaf.Support.IsolatedStalk
+import ComplexGeometry.LineBundle.Cohomology.CoherentPullbackQuotient
+public import ComplexGeometry.Curve.Normalization.Defect.FiberQuotient
 
 /-!
 # Local finiteness for the obstruction to extending germs from a fiber

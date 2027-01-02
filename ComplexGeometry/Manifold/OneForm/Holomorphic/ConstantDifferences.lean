@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
+public import ComplexGeometry.Manifold.OneForm.Holomorphic.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # Differentials of primitives with locally constant differences

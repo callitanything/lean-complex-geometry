@@ -1,11 +1,13 @@
 module
 
 public import ComplexGeometry.Surface.Metric.SelfDual.SolutionTransfer
-public import ComplexGeometry.Surface.Period.Trace.Charts
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # A metric for the solvability criterion

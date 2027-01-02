@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Classification.AnalyticClasses
-public import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Surface predicates attached to an elliptic fibration

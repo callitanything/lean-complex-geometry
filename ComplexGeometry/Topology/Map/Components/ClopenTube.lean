@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Map.Components.SeparateFiberComponent
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Topology.Map.Components.SeparateFiberComponent
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # A clopen part of a restricted tube isolating one central component

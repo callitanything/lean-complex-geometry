@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Curve.Divisor.Dual.DivisorDualEquiv
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.MeromorphicMul
 import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Precomposition on maps to the canonical line

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Index.Isotropic
-public import ComplexGeometry.Surface.Intersection.Index.EffectiveOrthogonal
+import ComplexGeometry.Surface.Intersection.Index.Isotropic
+import ComplexGeometry.Surface.Intersection.Index.EffectiveOrthogonal
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The sign on a nonempty orthogonal isotropic divisor

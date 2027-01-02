@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.PeriodBasis
-public import ComplexGeometry.Sheaf.Period.Rational.IntegralComparison
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Algebra.Lattice.Complex.PeriodBasis
+import ComplexGeometry.Sheaf.Period.Rational.IntegralComparison
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
 
 /-!
 # Integral periods in maximal first Betti number

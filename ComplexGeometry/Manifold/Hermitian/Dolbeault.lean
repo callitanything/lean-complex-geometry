@@ -1,10 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.HarmonicForms
-public import ComplexGeometry.Manifold.Hermitian.Bundle
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Dolbeault
-import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Independence
 
 /-! # Dolbeault cohomology of typed forms
 

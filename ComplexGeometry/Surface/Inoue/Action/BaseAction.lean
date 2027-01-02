@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Family.Quotient
+public import ComplexGeometry.Surface.Inoue.Map.Straighten
+import ComplexGeometry.Topology.GroupAction.Orbit.ProductOrbit
 
 /-!
 # Pulling back the positive Inoue action along a holomorphic parameter

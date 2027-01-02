@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
-public import ComplexGeometry.Fibration.Evaluation.Rounding.SectionPeriod
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedImage
+import ComplexGeometry.Fibration.Evaluation.Rounding.SectionPeriod
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RatioDivisor
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
 
 /-!
 # Exact plurigenera over a compact curve when the cleared line is torsion

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorWeight
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
 
 /-!
 # Local intersection as the weighted sum over the irreducible components

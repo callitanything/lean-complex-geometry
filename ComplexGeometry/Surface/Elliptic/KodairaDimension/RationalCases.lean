@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.DenominatorCases
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.GenusZero
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.DenominatorCases
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.GenusZero
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.OrbifoldDegree
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.EllipticOrbifoldDegree
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.Plurigenera
 
 /-!
 # Multiplicity lists and exact canonical orders over a rational base

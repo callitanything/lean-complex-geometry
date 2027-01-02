@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.CanonicalTest
-public import ComplexGeometry.Surface.Intersection.EllipticPencil
+import ComplexGeometry.Surface.Elliptic.Classification.CanonicalTest
+import ComplexGeometry.Surface.Intersection.EllipticPencil
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The canonical curve test in the presence of an isotropic system

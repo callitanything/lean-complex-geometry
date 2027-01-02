@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.ComponentCount.ReducibleFibers
-public import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantBound
-public import ComplexGeometry.Fibration.ComponentCount.SphereComponentCount
+import ComplexGeometry.Fibration.ComponentCount.ReducibleFibers
+import ComplexGeometry.Topology.FiberBundle.Invariant.InvariantBound
+import ComplexGeometry.Fibration.ComponentCount.SphereComponentCount
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Fibration.ComponentCount.FiberComponentExcess
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # Low ranks and reducible fibers over the Riemann sphere

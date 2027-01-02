@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Flow.VerticalField
-public import ComplexGeometry.Manifold.VectorField.VelocityDifferential
+import ComplexGeometry.Manifold.VectorField.VelocityDifferential
+import ComplexGeometry.Manifold.VectorField.GluingVelocity
 
 /-!
 # Tangency and transition of the normalized field, including at multiple fibers

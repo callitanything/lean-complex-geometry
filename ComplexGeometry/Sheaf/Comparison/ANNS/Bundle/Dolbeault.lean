@@ -5,7 +5,8 @@ import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Sheaf.Dolbeault.Presentation
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Presentation
 public import ComplexGeometry.Sheaf.Duality.Groups.Basic
-public import ComplexGeometry.Sheaf.Duality.Groups.Excess
+import ComplexGeometry.Sheaf.Duality.Groups.Excess
+public import ANNS.ChapterIII.SerreSheafCoefficients
 
 /-!
 # Dolbeault cohomology of a locally framed module

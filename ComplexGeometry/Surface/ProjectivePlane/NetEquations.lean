@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.ThreeSections
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Equations of a point fiber in the plane

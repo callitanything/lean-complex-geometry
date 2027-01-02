@@ -1,8 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.HolomorphicPrimitive
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import ANNS.ChapterII.TransitionEdges
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
 
 /-!
 # Holomorphic coboundaries of locally constant cocycles

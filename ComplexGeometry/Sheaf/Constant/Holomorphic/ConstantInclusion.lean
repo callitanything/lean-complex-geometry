@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantOpen
 public import ANNS.ChapterII.CompactTraceSections
+public import ANNS.ChapterII.CechBaseConstant
+public import ANNS.ChapterII.CechBaseDerived
 
 /-!
 # Inverse image of locally constant functions on a subspace

@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
-public import ComplexGeometry.Topology.Homotopy.ReturnInterval
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Local Lipschitz bounds for the velocity on a chart ball

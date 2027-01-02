@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Path.ZeroSetPaths
-public import ComplexGeometry.Fibration.Connected.FiberTrace
+import ComplexGeometry.Analysis.Hypersurface.Path.ZeroSetPaths
+import ComplexGeometry.Fibration.Connected.FiberTrace
 public import ComplexGeometry.AnalyticSet.Basic
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
 
 /-!
 # Local path connectivity of analytic sets, including singular fibers

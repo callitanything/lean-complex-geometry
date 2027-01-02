@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Branch.BranchConductor
-public import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import ComplexGeometry.Curve.Branch.BranchConductor
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-! # Lifting curve parameters at a defect-one point -/
 

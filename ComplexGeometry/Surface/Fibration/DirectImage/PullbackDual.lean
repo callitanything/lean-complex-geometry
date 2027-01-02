@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Surface.Fibration.DirectImage.PullbackLeray
 public import ComplexGeometry.Divisor.Residual.ResidualTensor
 public import ComplexGeometry.Curve.SerreDuality.Basic
+public import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Duals of second cohomology of pullbacks from a curve

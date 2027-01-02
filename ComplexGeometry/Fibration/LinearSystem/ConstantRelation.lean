@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.LinearSystem.Relation
-public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.LineBundle.Section.Trivial
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-!

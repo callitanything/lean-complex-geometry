@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.FiberAdjointFactor
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberFactorDegree
+import ComplexGeometry.Fibration.VerticalDivisor.FiberAdjointFactor
+import ComplexGeometry.Surface.Fibration.Divisor.FiberFactorDegree
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.LineBundle.Section.OnSubset.Basic
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorFrameAlong
+import ComplexGeometry.Surface.Divisor.Connected.NontrivialDivisorLine
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveRootOrder
 
 /-!
 # The normal order detected by an adjoint section

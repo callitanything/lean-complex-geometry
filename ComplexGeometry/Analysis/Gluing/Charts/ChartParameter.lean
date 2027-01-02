@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Charts.ChartEstimate
-public import ComplexGeometry.Analysis.Cauchy.ParameterDerivative
+import ComplexGeometry.Analysis.Gluing.Charts.ChartEstimate
+import ComplexGeometry.Analysis.Cauchy.ParameterDerivative
+public import ComplexGeometry.Analysis.Gluing.Charts.ChartEquations
+public import ComplexGeometry.Analysis.Gluing.Charts.ChartLimit
+import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 
 /-!
 # Holomorphic dependence of a normalized family

@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.RationalComponent
-public import ComplexGeometry.Surface.Elliptic.Component.GenusOneComponents
+import ComplexGeometry.Surface.Intersection.Adjoint.RationalComponent
+import ComplexGeometry.Surface.Elliptic.Component.GenusOneComponents
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
+import ComplexGeometry.Surface.Intersection.Adjoint.Component
 
 /-!
 # A relatively minimal connected fiber of negative canonical degree

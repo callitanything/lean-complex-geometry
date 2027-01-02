@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.EulerProduct
+import ComplexGeometry.Surface.Blowup.Numerical.EulerProduct
+public import ComplexGeometry.Surface.Blowup.Numerical.SignedTransform
 
 /-!
 # Reduction of the Euler product formula to a single orthogonal pair

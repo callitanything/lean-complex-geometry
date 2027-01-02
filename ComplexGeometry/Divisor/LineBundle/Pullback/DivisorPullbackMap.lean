@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullback
+public import ComplexGeometry.Divisor.LineBundle.DivisorTrivialization
+public import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+public import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Maps and changes of frames on pullbacks of divisor lines

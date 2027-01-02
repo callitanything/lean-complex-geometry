@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverInvariance
 public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
+import ComplexGeometry.Manifold.Covering.FiniteCover
 
 /-!
 # Nonvanishing and periods under finite unramified covers

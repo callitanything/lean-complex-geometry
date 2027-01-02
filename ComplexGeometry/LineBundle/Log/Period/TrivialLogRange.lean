@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.Period.LogPeriodLifts
-public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
-public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.LineBundle.Log.Period.LogPeriodLifts
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+public import ComplexGeometry.LineBundle.Log.LogClass
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # The class of logarithms on a trivial line is a rational period

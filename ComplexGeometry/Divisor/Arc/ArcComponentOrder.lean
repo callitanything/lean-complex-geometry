@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+import ComplexGeometry.AnalyticSet.Arc.TransverseOrder
 
 /-!
 # Orders of reduced components on transverse arcs

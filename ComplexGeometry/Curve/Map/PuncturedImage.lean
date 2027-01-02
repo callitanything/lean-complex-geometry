@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Curve.Germ.CurveDivisibility
 import Mathlib.Analysis.Complex.OpenMapping
+public import ComplexGeometry.Curve.Chart.CurveParameter
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
 /-!
 # The punctured image of a nonconstant holomorphic arc in a curve

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.CechCodimension
-public import ComplexGeometry.Algebra.LinearMap.QuotientPair
-public import ComplexGeometry.Sheaf.Comparison.Real.PairCriterion
+import ComplexGeometry.Sheaf.Comparison.Real.CechCodimension
+import ComplexGeometry.Algebra.LinearMap.QuotientPair
+import ComplexGeometry.Sheaf.Comparison.Real.PairCriterion
+public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
 
 /-!
 # A Čech criterion for the first Betti number bound

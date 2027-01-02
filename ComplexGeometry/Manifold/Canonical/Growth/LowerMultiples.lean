@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Growth.HomogeneousGenerators
-public import ComplexGeometry.Manifold.Canonical.Growth.Products
-public import ComplexGeometry.Algebra.Polynomial.HomogeneousBox
-public import ComplexGeometry.Manifold.Canonical.Growth.DimensionShift
+import ComplexGeometry.Manifold.Canonical.Growth.HomogeneousGenerators
+import ComplexGeometry.Manifold.Canonical.Growth.Products
+import ComplexGeometry.Algebra.Polynomial.HomogeneousBox
+import ComplexGeometry.Manifold.Canonical.Growth.DimensionShift
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Algebra.Polynomial.MonomialTest
 
 /-!
 # A lower estimate for the plurigenera on one progression

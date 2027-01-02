@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Tactic.Bound.Init
 
 /-! # Proper local homeomorphisms are coverings -/
 

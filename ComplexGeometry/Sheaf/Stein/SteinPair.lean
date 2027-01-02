@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Stein.AcyclicPair
-public import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Manifold.Chart.ChartCovers
 public import Oka.SteinIntersections
 
 /-!

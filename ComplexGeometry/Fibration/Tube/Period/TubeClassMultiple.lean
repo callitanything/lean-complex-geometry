@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafFamily
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralValueMultiple
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafFamily
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralValueMultiple
 public import ComplexGeometry.Fibration.Tube.Integral.IntegralTubeEdge
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralParallel
 

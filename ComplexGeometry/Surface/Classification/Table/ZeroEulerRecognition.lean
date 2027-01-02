@@ -1,6 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.ZeroEulerConverse
+import ComplexGeometry.Surface.Classification.Table.ZeroEulerConverse
+public import ComplexGeometry.LineBundle.Chern.RationalChern
+public import ComplexGeometry.Surface.Classification.Table.Membership
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.EulerBetti
+import ComplexGeometry.Surface.Classification.Table.EulerRows
+import ComplexGeometry.Surface.Classification.Table.OrderColumn
+import ComplexGeometry.Surface.Classification.Table.ZeroEulerCases
+import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
+import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # Recognition by the Euler number, rational canonical class and Kodaira dimension

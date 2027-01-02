@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.RootCover
-public import ComplexGeometry.LineBundle.Root.Lift
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.LineBundle.Root.Lift
 public import Mathlib.Topology.Homotopy.Lifting
+public import ComplexGeometry.LineBundle.Root.Basic
 
 /-!
 # Roots from a deformation into a subset

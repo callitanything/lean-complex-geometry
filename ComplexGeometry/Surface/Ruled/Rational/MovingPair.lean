@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.SeparateValues
-public import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
-public import ComplexGeometry.Divisor.Structure.DivisorSum
+import ComplexGeometry.Surface.AlgebraicDimension.MovingDenominator
+import ComplexGeometry.Divisor.Structure.DivisorSum
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
 # Removing fixed components without losing fiber degree

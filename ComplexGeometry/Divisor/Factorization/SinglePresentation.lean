@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Weight.WeightedFrame
 public import ComplexGeometry.Divisor.Weight.WeightedOrder
 import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Section.ScalarSection
 
 /-!
 # A presentation with one factor

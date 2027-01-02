@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormBetti
-public import ComplexGeometry.Surface.Inoue.Period.SmoothPeriods
-public import ComplexGeometry.Surface.Inoue.Period.RegularPeriod
+import ComplexGeometry.Manifold.OneForm.Cohomology.OneFormBetti
+import ComplexGeometry.Surface.Inoue.Period.SmoothPeriods
+import ComplexGeometry.Surface.Inoue.Period.RegularPeriod
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ClosedOneForm
+public import ComplexGeometry.Surface.Inoue.Basic
+import ComplexGeometry.Manifold.OneForm.Cohomology.FirstDeRhamMap
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
 
 /-!
 # A simultaneous generator on the regular fibers

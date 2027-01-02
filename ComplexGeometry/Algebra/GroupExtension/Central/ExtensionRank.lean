@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterExtension
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
+import ComplexGeometry.Algebra.Character.CharacterExtension
+import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.LinearAlgebra.Dimension.Localization
 
 /-!
 # Real character rank of an extension of two plane lattices

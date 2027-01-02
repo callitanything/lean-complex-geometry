@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.PrincipalParts.Germ
 public import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidue
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Residue germs depend only on the represented class

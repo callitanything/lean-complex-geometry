@@ -1,6 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+public import ComplexGeometry.Divisor.Multiplicity.MaximalVanishing
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+public import ComplexGeometry.Divisor.Residual.ResidualComponent
+public import ComplexGeometry.Divisor.Residual.ResidualDegree
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
 
 /-!
 # Intersection bound for a maximal vanishing subdivisor

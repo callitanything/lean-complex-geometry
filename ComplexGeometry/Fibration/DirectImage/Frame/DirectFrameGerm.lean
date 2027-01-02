@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.PuncturedFrame
+import ComplexGeometry.Fibration.DirectImage.RankOne.PuncturedFrame
 import ComplexGeometry.Fibration.DirectImage.ExtendDirectFrame
+public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrame
+public import ComplexGeometry.Fibration.DirectImage.Frame.RegularFiberDimension
 
 /-!
 # A direct frame from a single nonzero germ

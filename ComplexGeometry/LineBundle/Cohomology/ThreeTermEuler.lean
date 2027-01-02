@@ -1,9 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # The three terms of the Euler characteristic under higher vanishing

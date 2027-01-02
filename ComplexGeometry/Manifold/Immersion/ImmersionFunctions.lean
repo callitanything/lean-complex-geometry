@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
+import ComplexGeometry.Manifold.Chart.ChartFunctions
+public import ComplexGeometry.Manifold.Function.Basic
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # Local extension of functions along a holomorphic embedding

@@ -4,6 +4,9 @@ public import ComplexGeometryHRR.HermitianCoreMetric
 public import ComplexGeometryHRR.TangentTotal
 public import ComplexGeometryHRR.CotangentFlat
 public import AtiyahSinger.Topology.ScalarSupportHomotopy
+public import ANNS.ChapterIII.GlobalFundamental
+public import AtiyahSinger.Topology.ContinuousHermitianMetric
+public import AtiyahSinger.Topology.ModelBundleTopology
 
 @[expose] public section
 

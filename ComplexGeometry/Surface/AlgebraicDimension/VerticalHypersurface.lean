@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.RelativeMinimality
-public import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
-public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Surface.AlgebraicDimension.One.RelativeMinimality
+import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Finiteness of the image of any hypersurface in low algebraic dimension

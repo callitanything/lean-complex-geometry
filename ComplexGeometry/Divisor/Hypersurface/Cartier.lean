@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Divisor.DefiningSection.Basic
 public import ComplexGeometry.Divisor.Equation.CartierEquations
 public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfaceEquation
 
 /-!
 # The line bundle of a closed smooth hypersurface

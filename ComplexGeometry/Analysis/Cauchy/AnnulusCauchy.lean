@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Cauchy.AnnulusSlope
+import ComplexGeometry.Analysis.Cauchy.AnnulusSlope
+public import ComplexGeometry.Analysis.Preparation.DiscCauchy
 
 /-!
 # Cauchy's formula with two boundary circles

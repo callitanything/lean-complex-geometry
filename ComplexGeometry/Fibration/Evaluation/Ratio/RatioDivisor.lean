@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Floor.FloorDivisor
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 
 /-!
 # A locally finite rational divisor from fiber ratios

@@ -1,14 +1,15 @@
 module
 
 public import ComplexGeometry.Surface.Period.Pointwise.Representatives
-public import ComplexGeometry.Surface.Period.Trace.ComparisonTheorem
-public import ComplexGeometry.Surface.Period.Pointwise.Nonpositive
-public import ComplexGeometry.Surface.Period.Pointwise.Orthogonality
-public import ComplexGeometry.Surface.Intersection.Positive.Orientation
+import ComplexGeometry.Surface.Period.Trace.ComparisonTheorem
+import ComplexGeometry.Surface.Period.Pointwise.Nonpositive
+import ComplexGeometry.Surface.Intersection.Positive.Orientation
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+import ComplexGeometry.Surface.Period.Trace.IndexCriterion
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # A positive square and the trace

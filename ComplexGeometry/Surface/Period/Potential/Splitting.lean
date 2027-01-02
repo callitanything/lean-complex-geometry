@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
-public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+public import ComplexGeometry.Surface.Period.Potential.LocalSplitting
+import ComplexGeometry.Surface.Period.Potential.LocalPrimitives
 
 /-!
 # A global defect from local smooth functions

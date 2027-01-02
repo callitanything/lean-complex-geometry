@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.VerticalField.LocalCoefficient
-public import ComplexGeometry.Manifold.VectorField.ContinuousVelocity
+import ComplexGeometry.Surface.Fibration.VerticalField.LocalCoefficient
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import ComplexGeometry.Surface.Fibration.VerticalField.VerticalVector
+import ComplexGeometry.Surface.Fibration.VerticalField.SurfaceChartVector
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Glue the vertical vectors using a continuous section of the base line

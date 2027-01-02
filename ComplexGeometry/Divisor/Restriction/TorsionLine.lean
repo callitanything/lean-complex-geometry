@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Exponential.LocalTorsion
-public import ComplexGeometry.Divisor.Restriction.PeriodBound
+import ComplexGeometry.LineBundle.Exponential.LocalTorsion
+import ComplexGeometry.Divisor.Restriction.PeriodBound
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Torsion lines trivial near the whole divisor

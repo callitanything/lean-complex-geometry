@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Quotient.FreeQuotient
-public import ComplexGeometry.Manifold.Canonical.Descent.QuotientOrder
-public import ComplexGeometry.Algebra.GroupAction.CyclicIteration
+import ComplexGeometry.Manifold.Quotient.FreeQuotient
+import ComplexGeometry.Manifold.Canonical.Descent.QuotientOrder
+import ComplexGeometry.Algebra.GroupAction.CyclicIteration
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Manifold.Canonical.Ring.PowerTransfer
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Topology.Covering.Deck
 
 /-!
 # Free cyclic quotients and the canonical bundle

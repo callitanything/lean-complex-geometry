@@ -4,6 +4,8 @@ public import ComplexGeometryHRR.TangentPullback
 public import ComplexGeometryHRR.TangentIntegral
 public import ComplexGeometryHRR.ThomProduct
 public import ComplexGeometryHRR.EvenReindex
+public import AtiyahSinger.Geometry.TangentCharacteristicClasses
+public import AtiyahSinger.Geometry.TangentFiberIntegration
 
 @[expose] public section
 

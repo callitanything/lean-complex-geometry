@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.EvaluationDivision
+import ComplexGeometry.Sheaf.Fiber.Evaluation.EvaluationDivision
 public import ComplexGeometry.Sheaf.Fiber.Evaluation.LocalFiberValue
-public import ComplexGeometry.Sheaf.Fiber.Structure.FiberTraceSequence
+import ComplexGeometry.Sheaf.Fiber.Structure.FiberTraceSequence
+public import ComplexGeometry.Fibration.Parameter.FiberParameter
 
 /-!
 # A local parameter divides a section with zero fiber value

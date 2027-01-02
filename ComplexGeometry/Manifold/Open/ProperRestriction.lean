@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Manifold.Chart.ChartCovers
 public import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Geometry.Manifold.HasGroupoid
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # Restriction near a set on which a map is proper

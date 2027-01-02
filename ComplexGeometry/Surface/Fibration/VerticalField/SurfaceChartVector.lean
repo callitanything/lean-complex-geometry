@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVectorChange
-public import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
+import ComplexGeometry.Algebra.AlternatingForm.SurfaceVectorChange
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # A tangent vector from a scalar function in holomorphic surface coordinates

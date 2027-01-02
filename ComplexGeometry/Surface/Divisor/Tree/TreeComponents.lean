@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Divisor.Tree.RationalTree
+public import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Divisor.Meridian.TransverseCount
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
 
 /-!
 # Intersections in a tree of rational curves

@@ -1,7 +1,16 @@
 module
 
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+public import ComplexGeometry.LineBundle.Root.Presentation.Projection
+public import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import ComplexGeometry.Fibration.BaseChange.Root.RootBranches
 public import ComplexGeometry.Manifold.Germ.AnalyticChart
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Local root functions indexed by the points of the cover

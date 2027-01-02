@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Function.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Restricting a germ to an open target

@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Residue.DiscLogDeriv
+import ComplexGeometry.Analysis.Residue.DiscLogDeriv
 public import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import ComplexGeometry.Analysis.Disc.Trace.DiscZeros
 
 /-!
 # A weighted argument principle with holomorphic parameters

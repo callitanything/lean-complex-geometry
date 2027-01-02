@@ -2,8 +2,10 @@ module
 
 public import ComplexGeometry.Surface.OneForm.Wedge
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
 public import ComplexGeometry.LineBundle.Section.ScalarSection
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
 
 /-!
 # Divisors of a holomorphic one-form and of its exterior products

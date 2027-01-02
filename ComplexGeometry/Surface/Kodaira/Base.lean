@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.VerticalCommutator
+import ComplexGeometry.Surface.Inoue.Upper.VerticalCommutator
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Analysis.Lattice.Affine.PlaneAffine
+import ComplexGeometry.Surface.Kodaira.Shear.ShearedDeck
 
 /-!
 # Preservation of the lifted fibration under every deck transformation

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.SliceCoordinates
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.LineBundle.Basic
 
 /-!
 # Smooth points of the support of an effective divisor

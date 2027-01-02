@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Coherent.CartanSerre
 import Oka.CartanSerre
 import Oka.GrauertVanishing
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
 
 /-!
 # A uniform bound for cohomology of coherent modules on a compact complex manifold

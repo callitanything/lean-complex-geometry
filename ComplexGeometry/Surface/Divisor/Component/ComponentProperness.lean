@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Degree.CompactTransverseCount
-public import ComplexGeometry.Surface.Divisor.Component.ComponentDegreeSign
+import ComplexGeometry.Surface.Divisor.Component.ComponentDegreeSign
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Proper intersection is equivalent to not containing any whole component

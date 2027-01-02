@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Frame.FrameValue
-public import ComplexGeometry.LineBundle.Sheaf.Basic
-public import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+import ComplexGeometry.LineBundle.Pullback.PullbackOpen
+public import ComplexGeometry.LineBundle.Section.Restriction
+public import ComplexGeometry.LineBundle.Sheaf.Module
+import ComplexGeometry.LineBundle.Frame.LocalFrame
 
 /-!
 # The line cocycle of a sheaf with specified local frames

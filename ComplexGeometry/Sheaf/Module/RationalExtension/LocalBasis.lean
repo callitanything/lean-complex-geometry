@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.RationalExtension.Frame
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+import ComplexGeometry.Sheaf.Module.RationalExtension.PairFormulas
 
 /-!
 # Local freeness of rank two of the triangular extension

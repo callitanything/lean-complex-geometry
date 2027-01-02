@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.Equivalence
+public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+public import ComplexGeometry.Surface.Period.Potential.Linearity
+public import ComplexGeometry.Surface.Period.Potential.Splitting
 
 /-!
 # Imaginary parts of local potentials

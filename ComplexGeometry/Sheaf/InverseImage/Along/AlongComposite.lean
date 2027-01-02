@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingAlong
 public import ANNS.ChapterII.CechBaseFunctor
+public import ComplexGeometry.Sheaf.InverseImage.Along.SectionAlong
 
 /-!
 # Restriction to a composite map via successive inverse images

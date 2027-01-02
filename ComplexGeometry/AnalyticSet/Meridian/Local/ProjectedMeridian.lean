@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Curve.ProjectedDisc
-public import ComplexGeometry.Topology.FiberBundle.Restriction.MeridianProjection
-public import ComplexGeometry.LineBundle.Continuous.ContractibleBase
-public import ComplexGeometry.AnalyticSet.Meridian.Local.DetectingMeridian
+import ComplexGeometry.Fibration.Curve.ProjectedDisc
+import ComplexGeometry.Topology.FiberBundle.Restriction.MeridianProjection
+import ComplexGeometry.LineBundle.Continuous.ContractibleBase
+import ComplexGeometry.AnalyticSet.Meridian.Local.DetectingMeridian
 public import ComplexGeometry.AnalyticSet.Meridian.Kernel.MeridianClasses
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Curve.Point.Divisor
 
 /-!
 # A filling meridian that has nonzero image in the punctured base

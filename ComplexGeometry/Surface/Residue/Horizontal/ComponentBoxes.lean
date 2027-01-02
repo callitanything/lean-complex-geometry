@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Horizontal.ComponentCenters
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBoxExistence
+import ComplexGeometry.Surface.Residue.Horizontal.ComponentCenters
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBoxExistence
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBox
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Surface.Divisor.Component.RegularComponentPoints
+import ComplexGeometry.Surface.Resolution.SingularCurvePoints
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Pairwise disjoint boxes assigned to the components of a fiber

@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.NefOnCurves
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Removing a component of positive intersection with a nef test line

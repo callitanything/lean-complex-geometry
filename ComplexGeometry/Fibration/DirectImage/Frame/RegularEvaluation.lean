@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.DirectGenerator
+import ComplexGeometry.Fibration.DirectImage.Frame.DirectGenerator
 public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
-public import ComplexGeometry.Fibration.RegularFiber.RegularDivision
+import ComplexGeometry.Fibration.RegularFiber.RegularDivision
 
 /-!
 # Evaluating a direct image line on a regular fiber

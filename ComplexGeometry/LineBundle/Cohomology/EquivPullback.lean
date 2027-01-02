@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Modification.HartogsUnit
-public import ComplexGeometry.Sheaf.Coherent.FiniteCohomologyZero
+import ComplexGeometry.LineBundle.Modification.HartogsUnit
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomologyZero
 public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
+import ComplexGeometry.LineBundle.Modification.HartogsPullback
 
 /-!
 # Cohomology of a line bundle under a biholomorphism

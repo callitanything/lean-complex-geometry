@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.VectorField.ChartVelocity
 public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # Holomorphicity of a velocity multiplied by a function or mapped by a differential

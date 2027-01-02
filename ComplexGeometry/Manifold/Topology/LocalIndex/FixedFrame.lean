@@ -1,11 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.LocalIndex.DiscCount
-public import ComplexGeometry.Manifold.Topology.LocalIndex.FrameEstimate
-public import ComplexGeometry.Manifold.Topology.LocalIndex.Slice
+import ComplexGeometry.Manifold.Topology.LocalIndex.DiscCount
+import ComplexGeometry.Manifold.Topology.LocalIndex.FrameEstimate
+import ComplexGeometry.Manifold.Topology.LocalIndex.Slice
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Holomorphic
 public import TauCeti.Analysis.Complex.IsolatedZero
+public import Mathlib.Analysis.Analytic.Order
 
 /-!
 # The local index with a fixed frame

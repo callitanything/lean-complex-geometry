@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
 
 /-!
 # Gluing integral sections on an arbitrary open by a condition on each fiber

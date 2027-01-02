@@ -1,8 +1,16 @@
 module
 
 public import ComplexGeometry.Surface.Normalization.Branch.BranchJetDivisor
-public import ComplexGeometry.Curve.LinearSeries.GermInterpolation
-public import ComplexGeometry.Curve.Normalization.Defect.DirectDefectGerm
+import ComplexGeometry.Curve.LinearSeries.GermInterpolation
+import ComplexGeometry.Curve.Normalization.Defect.DirectDefectGerm
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Normalization.Euler
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Divisor.Reduced.ReducedRestrictionExact
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Removing the normalization defect in high degree

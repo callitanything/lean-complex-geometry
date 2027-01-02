@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.ConnectingComparison
+import ComplexGeometry.Sheaf.Cohomology.Connecting.ConnectingComparison
+public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlong
 
 /-!
 # Naturality on a fiber with a change of coefficients

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.DisjointComplementBetti
+import ComplexGeometry.Divisor.Meridian.DisjointComplementBetti
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Fiber complements computed from reduced equations

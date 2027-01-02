@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.ThickeningConstants
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberNormalSections
+import ComplexGeometry.Divisor.Structure.ThickeningConstants
+import ComplexGeometry.Surface.Fibration.Divisor.FiberNormalSections
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.Divisor.Structure.DivisorModuleIso
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedDivisorSections
+import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # Functions on the successive multiples up to the full fiber

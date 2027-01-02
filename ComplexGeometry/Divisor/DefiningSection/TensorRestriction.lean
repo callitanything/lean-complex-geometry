@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
-public import ComplexGeometry.LineBundle.Tensor.Adjoint
-public import ComplexGeometry.LineBundle.Pullback.Basic
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.LineBundle.Tensor.Adjoint
+public import ComplexGeometry.Divisor.DefiningSection.Basic
 
 /-!
 # Injectivity of restriction after adding one smooth divisor

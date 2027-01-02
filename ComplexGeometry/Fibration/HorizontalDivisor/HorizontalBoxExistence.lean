@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBox
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
 
 /-!
 # A family of transverse discs inside a prescribed neighborhood

@@ -3,6 +3,9 @@ module
 public import ComplexGeometry.Topology.Cohomology.Cech.EdgeConstancy
 public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
 public import ComplexGeometry.Topology.Cohomology.Cech.CechDegreeOne
+public import ANNS.ChapterII.SingularEdgeCover
+public import ANNS.ChapterII.TransitionEdges
+public import ComplexGeometry.Topology.Cohomology.Cech.EdgePrimitive
 
 /-!
 # The Čech class of differences of singular primitives

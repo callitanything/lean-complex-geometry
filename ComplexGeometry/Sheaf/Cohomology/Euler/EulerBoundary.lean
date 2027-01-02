@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Euler.ModuleEulerChar
+public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import Mathlib.LinearAlgebra.Dimension.Localization
 
 /-!
 # Boundary terms in the alternating cohomology sum of a short exact sequence

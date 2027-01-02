@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.StructureResolution.Basic
-public import ComplexGeometry.Fibration.Residue.Sum.PrincipalPartResidueSum
+import ComplexGeometry.Fibration.Residue.Sum.PrincipalPartResidueSum
+public import ComplexGeometry.Fibration.Residue.Sum.PrincipalPartDifferential
 
 /-!
 # A residue value for an ambient first-image representative

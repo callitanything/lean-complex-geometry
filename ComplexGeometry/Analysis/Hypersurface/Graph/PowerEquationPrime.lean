@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Analysis.Hypersurface.Graph.PowerEquation
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSupport
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedSupport
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSupport
 
 /-!
 # The vertical coordinate and the power equation have no common local factor

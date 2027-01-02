@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometryHRR.SurfaceCalibration
 public import ComplexGeometry.Topology.Betti.Euler
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 public section
 

@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Curve.Sphere.Residue.TopLogForm
-public import ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass
 import ComplexGeometry.Curve.Sphere.Residue.TopLogFormValue
+public import ComplexGeometry.Curve.Residue.Trace.Value
+public import ComplexGeometry.Curve.Sphere.Residue.DolbeaultClass
 
 /-!
 # Coordinate displays of the logarithmic density

@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Coordinates
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Torus.Basic
 
 /-!
 # Embedded elliptic curves

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.FiberBundle.BundleChart
+import ComplexGeometry.Manifold.FiberBundle.BundleChart
+public import ComplexGeometry.Manifold.FiberBundle.Basic
 
 /-!
 # Local sections through prescribed points of a holomorphic fiber bundle

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.FiberCoefficients
+import ComplexGeometry.Fibration.LinearSystem.FiberCoefficients
 public import ComplexGeometry.Fibration.LinearSystem.Relation
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Specializing a relation at a zero of its last coefficient

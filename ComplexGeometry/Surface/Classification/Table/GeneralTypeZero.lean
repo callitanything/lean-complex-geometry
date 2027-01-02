@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Irregular.GeneralType
-public import ComplexGeometry.Surface.Classification.Table.SmallIrregularity
-public import ComplexGeometry.Surface.Fibration.Intersection.GeneralTypeRank
+import ComplexGeometry.Surface.Fibration.Irregular.GeneralType
+import ComplexGeometry.Surface.Classification.Table.SmallIrregularity
+import ComplexGeometry.Surface.Fibration.Intersection.GeneralTypeRank
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.GeneralTypeBetti
 
 /-!
 # The only possible Euler number at most zero in small irregularity

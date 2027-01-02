@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Fibration.Period.Frame.RegularPeriodFrame
-public import ComplexGeometry.Fibration.Sphere.Edge.EdgeFrame
+import ComplexGeometry.Fibration.Period.Frame.RegularPeriodFrame
+import ComplexGeometry.Fibration.Sphere.Edge.EdgeFrame
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # The integral and holomorphic frames over the sphere

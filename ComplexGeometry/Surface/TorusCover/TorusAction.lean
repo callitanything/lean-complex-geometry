@@ -3,6 +3,10 @@ module
 public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
 public import ComplexGeometry.Torus.Lift
 public import Mathlib.Analysis.Convex.Contractible
+public import ComplexGeometry.Torus.TranslationProjection
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+public import ComplexGeometry.Torus.Basic
 
 /-!
 # An affine generator on the universal cover of a torus quotient

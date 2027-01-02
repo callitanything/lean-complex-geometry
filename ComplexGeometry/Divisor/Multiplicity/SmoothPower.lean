@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.SmoothOrder
-public import ComplexGeometry.AnalyticSet.Smooth.SmoothPieces
+import ComplexGeometry.Divisor.Multiplicity.SmoothOrder
+import ComplexGeometry.AnalyticSet.Smooth.SmoothPieces
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import ComplexGeometry.Divisor.Multiplicity.SmoothResidual
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityProduct
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # A divisor supported on a smooth hypersurface is locally a power

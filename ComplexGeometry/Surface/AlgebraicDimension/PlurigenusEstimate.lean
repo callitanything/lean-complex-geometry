@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.PluricanonicalExcess
+import ComplexGeometry.Surface.AlgebraicDimension.PluricanonicalExcess
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
 
 /-!
 # The lower estimate with the Euler characteristic of the structure sheaf

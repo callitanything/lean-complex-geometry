@@ -2,7 +2,7 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.AlmostComplex
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic
-public import ComplexGeometry.Manifold.Hermitian.Existence
+import ComplexGeometry.Manifold.Hermitian.Existence
 
 /-!
 # Hermitian metrics and Kähler metrics on complex manifolds

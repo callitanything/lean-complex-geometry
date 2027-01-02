@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.FiberPullback
-public import ComplexGeometry.Algebra.LinearMap.IsotropicPairingRank
-public import ComplexGeometry.Surface.Ruled.Numerical.StructureEuler
-public import ComplexGeometry.Surface.Intersection.RankOne.Homology
+import ComplexGeometry.Surface.Ruled.Numerical.FiberPullback
+import ComplexGeometry.Algebra.LinearMap.IsotropicPairingRank
+import ComplexGeometry.Surface.Ruled.Numerical.StructureEuler
+import ComplexGeometry.Surface.Intersection.RankOne.Homology
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Ruled.Numerical.PullbackCohomology
+import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
 
 /-!
 # The second Betti number of a holomorphic projective line bundle

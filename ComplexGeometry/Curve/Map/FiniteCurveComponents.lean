@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Map.FiniteCurveMap
+import ComplexGeometry.Curve.Map.FiniteCurveMap
+public import ComplexGeometry.Curve.Sphere.Charts
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # A simultaneous finite map on the connected components of a compact curve

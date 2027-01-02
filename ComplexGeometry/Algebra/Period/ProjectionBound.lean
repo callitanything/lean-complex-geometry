@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Period.LocalEquations
 public import Mathlib.Analysis.Complex.Liouville
+public import ComplexGeometry.Algebra.Period.Area
+import ComplexGeometry.Algebra.Period.AreaSign
 
 /-!
 # Uniform control of a nonnegative vector by its projection

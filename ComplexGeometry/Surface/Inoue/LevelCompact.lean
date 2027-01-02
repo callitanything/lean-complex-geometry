@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Upper.Quotient
-public import ComplexGeometry.Topology.Lattice.LatticeCoordinates
 
 /-!
 # Compact representatives in real coordinates on each height level

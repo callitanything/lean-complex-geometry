@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.IrreducibleMeridian
-public import ComplexGeometry.Algebra.AbelianGroup.ProjectionOnKernel
-public import ComplexGeometry.Fibration.Tube.Filling.FilledProjection
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.IrreducibleMeridian
+import ComplexGeometry.Algebra.AbelianGroup.ProjectionOnKernel
+import ComplexGeometry.Fibration.Tube.Filling.FilledProjection
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # A meridian generating the kernel of filling an irreducible fiber

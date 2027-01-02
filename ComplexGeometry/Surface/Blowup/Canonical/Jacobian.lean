@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
 public import ComplexGeometry.Surface.Blowup.Canonical.Determinant
 public import ComplexGeometry.LineBundle.Canonical.Jacobian
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 
 /-!
 # The Jacobian in the preferred charts over the center

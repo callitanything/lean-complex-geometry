@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Cover.Cohomology
-public import ComplexGeometry.LineBundle.Picard.Order
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
-public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.LineBundle.Root.Cover.Cohomology
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+public import ComplexGeometry.LineBundle.Root.Local
 
 /-!
 # Cohomology of each power as a summand of the structure sheaf on a root cover

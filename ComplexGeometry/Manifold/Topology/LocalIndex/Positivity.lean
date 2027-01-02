@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.Topology.LocalIndex.LinearPerturbation
+import ComplexGeometry.Manifold.Topology.LocalIndex.LinearPerturbation
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.ProperExtension
 public import TauCeti.Analysis.Complex.IsolatedZero
 

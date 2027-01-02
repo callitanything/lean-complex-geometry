@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.PowerDivisibility
-public import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
-public import ComplexGeometry.LineBundle.Meromorphic.CommonDenominator
+import ComplexGeometry.Divisor.Equation.PowerDivisibility
+import ComplexGeometry.LineBundle.Meromorphic.CommonDenominator
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The common factor removed from a pencil of sections

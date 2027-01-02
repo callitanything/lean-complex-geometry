@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.PlaneCocycle
-public import ComplexGeometry.Topology.Lattice.LatticeCocycle
+import ComplexGeometry.Algebra.Lattice.Complex.PlaneCocycle
+import ComplexGeometry.Topology.Lattice.LatticeCocycle
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Straightening a continuous lattice cocycle modulo a discrete subgroup

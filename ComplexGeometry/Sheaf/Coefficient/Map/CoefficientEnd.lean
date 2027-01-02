@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Projection.ModuleProjectionEnd
+import ComplexGeometry.Sheaf.DirectImage.Projection.ModuleProjectionEnd
+public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientSections
 
 /-!
 # Changing coefficients by an endomorphism of the module resolution

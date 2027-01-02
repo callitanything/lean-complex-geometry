@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Residue.PairingFiberResidue
-public import ComplexGeometry.LineBundle.Section.PuncturedAgreement
-public import ComplexGeometry.Sheaf.StructureResolution.StructureFrameLift
+import ComplexGeometry.Surface.Elliptic.Residue.PairingFiberResidue
+import ComplexGeometry.LineBundle.Section.PuncturedAgreement
+import ComplexGeometry.Sheaf.StructureResolution.StructureFrameLift
+public import ComplexGeometry.Surface.Elliptic.Residue.LocalResiduePairing
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Agreement of local residue pairings over all base values

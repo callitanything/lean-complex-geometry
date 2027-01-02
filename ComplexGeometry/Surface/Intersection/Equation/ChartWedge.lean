@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedge
-public import ComplexGeometry.Manifold.Chart.ChartArea
-public import ComplexGeometry.Manifold.Product.SumDifferential
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Chart.ChartArea
+import ComplexGeometry.Manifold.Product.SumDifferential
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.Product.ProductDifferential
 
 /-!
 # The two-function Jacobian in a fixed chart

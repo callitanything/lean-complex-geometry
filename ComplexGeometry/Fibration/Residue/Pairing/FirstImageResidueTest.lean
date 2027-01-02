@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidue
-public import ComplexGeometry.LineBundle.Morphism.LineImageTest
+import ComplexGeometry.LineBundle.Morphism.LineImageTest
 
 /-!
 # Testing the descended residue on local principal parts

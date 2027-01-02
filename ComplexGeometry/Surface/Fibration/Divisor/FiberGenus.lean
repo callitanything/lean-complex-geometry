@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
 public import ComplexGeometry.Surface.Elliptic.Fibers
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
-public import ComplexGeometry.Divisor.Hypersurface.Cohomology
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberDivisor
+import ComplexGeometry.Divisor.Hypersurface.Cohomology
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Comparison with the genus of a single regular fiber

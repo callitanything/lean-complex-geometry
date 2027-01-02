@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineBoundary
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberLineKernel
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The injective map from the specialization of a higher direct image

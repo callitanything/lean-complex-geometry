@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.SmoothPower
-public import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Divisor.Multiplicity.SmoothPower
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
 public import Mathlib.Topology.LocallyConstant.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+public import ComplexGeometry.Manifold.Embedding.SliceAtlas
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Divisor.Hypersurface.Cartier
+import ComplexGeometry.Divisor.Multiplicity.BranchMultiplicity
+import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Smooth support, locally constant multiplicity and intersection on the intrinsic curve

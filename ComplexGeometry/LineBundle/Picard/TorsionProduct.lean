@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
-public import ComplexGeometry.LineBundle.Section.Compact
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.LineBundle.Section.Trivial
 
 /-!
 # Nonzero factors of a section of a torsion line

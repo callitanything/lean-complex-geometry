@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotient
-public import ComplexGeometry.Sheaf.Cohomology.FlasqueComparison
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
+import ComplexGeometry.Sheaf.Cohomology.FlasqueComparison
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
+public import ANNS.ChapterII.CechBaseSections
+public import Mathlib.Topology.Sheaves.Flasque
 
 /-!
 # Surjectivity of the first quotient comparison for a flasque middle term

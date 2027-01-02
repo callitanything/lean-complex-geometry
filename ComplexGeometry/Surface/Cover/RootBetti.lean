@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Cover.RootIrregularity
-public import ComplexGeometry.Surface.Cover.IrregularityBound
-public import ComplexGeometry.Surface.Intersection.RankOne.Congruence
-public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Surface.Cover.RootIrregularity
+import ComplexGeometry.Surface.Cover.IrregularityBound
+import ComplexGeometry.Surface.Intersection.RankOne.Congruence
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Root.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.Surface.Intersection.RankOne.Structure
 
 /-!
 # A small second Betti number on a connected double root cover

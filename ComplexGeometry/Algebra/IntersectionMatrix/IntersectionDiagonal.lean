@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveIntersections
+import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveIntersections
+public import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveWeights
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+import ComplexGeometry.Algebra.IntersectionMatrix.IntegralIntersection
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # The diagonal and the integral kernel of a connected intersection matrix

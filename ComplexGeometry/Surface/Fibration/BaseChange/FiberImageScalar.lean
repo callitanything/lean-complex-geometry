@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageParameter
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberSecondQuotient
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberSecondQuotient
 
 /-!
 # Local multiplication on the first and second direct images

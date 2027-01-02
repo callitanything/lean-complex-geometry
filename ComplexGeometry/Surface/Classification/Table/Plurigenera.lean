@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.ModelColumns
-public import ComplexGeometry.Surface.Classification.Table.OrderColumn
+import ComplexGeometry.Surface.Classification.Table.ModelColumns
+import ComplexGeometry.Surface.Classification.Table.OrderColumn
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Table.Columns
+public import ComplexGeometry.Surface.Classification.Table.Membership
+import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
 
 /-!
 # Three columns of Table 10 and the period of the plurigenera

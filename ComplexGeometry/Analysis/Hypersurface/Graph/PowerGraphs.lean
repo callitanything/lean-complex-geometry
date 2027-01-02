@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Hypersurface.Graph.GraphBranches
-public import ComplexGeometry.Topology.Map.Finite.GraphsAt
+import ComplexGeometry.Topology.Map.Finite.GraphsAt
 
 /-!
 # Graph germs of a family of roots with distinct values on a set accumulating at the center

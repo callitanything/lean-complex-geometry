@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Basic
-public import ComplexGeometry.Manifold.Canonical.Ring.Compact
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import CompactSections
 
 /-!
 # The holomorphic bundle of a line cocycle

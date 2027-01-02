@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.LiftEdges
+import ComplexGeometry.Sheaf.Module.RationalExtension.LiftEdges
+public import ComplexGeometry.Sheaf.Module.RationalExtension.LiftCochain
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
 
 /-!
 # Closedness of the lifted Čech pair on triple intersections

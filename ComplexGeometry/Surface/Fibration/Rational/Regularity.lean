@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Rational.FiberDegree
-public import ComplexGeometry.Surface.Fibration.Rational.Support
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberDifferential
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
+import ComplexGeometry.Surface.Fibration.Rational.FiberDegree
+import ComplexGeometry.Surface.Fibration.Rational.Support
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveFiberDifferential
+import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
 
 /-!
 # Regularity at every fiber of negative canonical degree

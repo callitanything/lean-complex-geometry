@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.PlaneCurve.VerticalTransform
+public import ComplexGeometry.Analysis.PlaneCurve.VerticalCenter
 
 /-!
 # The unique direction of persistent multiplicity and the drop in contact

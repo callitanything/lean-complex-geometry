@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.TransformMultipliers
-public import ComplexGeometry.Surface.Ruled.Rational.GeneratingTriple
-public import ComplexGeometry.Surface.Contraction.Canonical
+import ComplexGeometry.Surface.Blowup.Transform.TransformMultipliers
+import ComplexGeometry.Surface.Ruled.Rational.GeneratingTriple
+import ComplexGeometry.Surface.Contraction.Canonical
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Blowup.Transform.PairedTransform
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
 # Resolving two sections with a common exceptional multiplicity

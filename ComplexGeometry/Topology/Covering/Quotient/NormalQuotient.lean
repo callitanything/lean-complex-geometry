@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Quotient.IntermediateQuotient
 public import Mathlib.Topology.Covering.Deck
+public import ComplexGeometry.Manifold.Quotient.FreeQuotient
 
 /-!
 # Regularity of intermediate covers for normal subgroups

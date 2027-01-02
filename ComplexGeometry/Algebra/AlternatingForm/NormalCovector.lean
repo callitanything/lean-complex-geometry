@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.NormalChange
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import ComplexGeometry.Algebra.AlternatingForm.NormalDeterminant
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Complex.Order
 
 /-!
 # The determinant covector of a hyperplane

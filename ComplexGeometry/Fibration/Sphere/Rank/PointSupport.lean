@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstValueExt
+import ComplexGeometry.Fibration.Sphere.Rank.FirstValueExt
 public import ComplexGeometry.Sheaf.Support.PointSupport
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
 
 /-!
 # The first holomorphic higher direct image has no sections supported at one point

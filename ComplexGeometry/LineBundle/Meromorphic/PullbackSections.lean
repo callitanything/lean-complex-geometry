@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.Meromorphic.PullbackRelation
-public import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
-public import ComplexGeometry.LineBundle.Pullback.Basic
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Pulling back a quotient of two global sections

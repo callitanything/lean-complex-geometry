@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleClassValue
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleValueChange
+import ComplexGeometry.Sheaf.Module.Tuple.TupleClassValue
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleValueChange
+public import ComplexGeometry.Sheaf.Cohomology.CohomologyZero
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # Linear independence over the constants of a global frame

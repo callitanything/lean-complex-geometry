@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomology
-public import ComplexGeometry.LineBundle.Chern.Operations
-public import ComplexGeometry.LineBundle.Chern.Periods
+import ComplexGeometry.LineBundle.Chern.Operations
+import ComplexGeometry.LineBundle.Chern.Periods
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Continuous.FlatFrame
 
 /-!
 # Rational Chern classes and the period criterion

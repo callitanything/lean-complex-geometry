@@ -4,7 +4,7 @@ public import ComplexGeometry.Sheaf.Duality.Trace
 import ComplexGeometry.Sheaf.Duality.Evaluation
 import ComplexGeometry.Sheaf.Duality.IntegralIndependence
 import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Canonical
-import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Independence
+import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Evaluation
 
 /-!
 # Coordinate change for the canonical-line trace

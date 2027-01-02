@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Gluing.IntegralGluing
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralGluing
+public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
 
 /-!
 # Gluing an integral section specified by a local condition near each point

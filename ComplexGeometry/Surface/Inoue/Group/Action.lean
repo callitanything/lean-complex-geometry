@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Group.Conjugation
-public import ComplexGeometry.Surface.Bielliptic.Group.DiagonalLattice
 
 /-!
 # The action on horizontal periods has no nonzero periodic point

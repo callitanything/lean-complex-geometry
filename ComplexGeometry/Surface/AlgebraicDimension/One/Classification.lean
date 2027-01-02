@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZero
-public import ComplexGeometry.Surface.AlgebraicDimension.One.PositiveBaseGenus
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZero
+import ComplexGeometry.Surface.AlgebraicDimension.One.PositiveBaseGenus
+import ComplexGeometry.Surface.AlgebraicDimension.One.Fibration
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
 
 /-!
 # Minimal surfaces of algebraic dimension one

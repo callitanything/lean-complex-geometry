@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalEstimate
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
-public import ComplexGeometry.Surface.AlgebraicDimension.PlurigenusEstimate
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalEstimate
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
+import ComplexGeometry.Surface.AlgebraicDimension.PlurigenusEstimate
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineCohomology
+import ComplexGeometry.Sheaf.Duality.Dimensions
 
 /-!
 # Canonical growth from the intersection form

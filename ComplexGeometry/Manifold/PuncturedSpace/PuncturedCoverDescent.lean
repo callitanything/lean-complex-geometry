@@ -1,7 +1,7 @@
 module
 public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
-public import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 
 /-! # Descent of punctured universal covers -/
 

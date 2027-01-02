@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Divisor.Meridian.TransverseLocus
-public import ComplexGeometry.AnalyticSet.Meridian.Kernel.ComponentMeridians
-public import ComplexGeometry.LineBundle.Section.Trace
+import ComplexGeometry.AnalyticSet.Meridian.Kernel.ComponentMeridians
+import ComplexGeometry.LineBundle.Section.Trace
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Meridians generating the integral kernel for a divisor complement

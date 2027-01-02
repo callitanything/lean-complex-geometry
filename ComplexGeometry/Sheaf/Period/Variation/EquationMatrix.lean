@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Germ.ScalarGerm
-public import ComplexGeometry.Algebra.Period.LocalEquations
+import ComplexGeometry.Manifold.Germ.ScalarGerm
+public import ComplexGeometry.Manifold.Function.Basic
 
 /-!
 # Linear equations obtained by pulling back holomorphic coefficients

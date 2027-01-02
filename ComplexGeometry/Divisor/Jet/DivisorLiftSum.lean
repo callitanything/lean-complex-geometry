@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Jet.DivisorLiftNumerator
+import ComplexGeometry.Divisor.Jet.DivisorLiftNumerator
 public import ComplexGeometry.Fibration.Residue.Sum.StructureResidueSum
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Sequence
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
 
 /-!
 # Indexing the residue sum by the points of a divisor

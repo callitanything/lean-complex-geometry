@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ReducedComponentSplit
+import ComplexGeometry.Surface.Divisor.Component.ReducedComponentSplit
+public import ComplexGeometry.Divisor.LineBundle.DivisorSectionBound
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Divisor.Multiplicity.MaximalVanishingExistence
+import ComplexGeometry.Divisor.Residual.ResidualComponent
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
 
 /-!
 # Restriction to the only component allowed positive degree

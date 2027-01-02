@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductCharts
 public import Mathlib.Geometry.Manifold.Submersion
 import all Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # A projection in a product covering gives a submersion

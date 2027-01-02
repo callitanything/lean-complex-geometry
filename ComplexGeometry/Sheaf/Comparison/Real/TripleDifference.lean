@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.SquareComparison
+import ComplexGeometry.Sheaf.Comparison.Real.SquareComparison
+public import ANNS.ChapterII.TransitionEdges
+public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
 
 /-!
 # Real locally constant cochains with a prescribed triple difference

@@ -1,7 +1,6 @@
 module
 public import ComplexGeometry.Sheaf.Bundle.Sections
 public import ComplexGeometry.LineBundle.Section.OfBundle
-public import ComplexGeometry.LineBundle.Bundle
 public import ComplexGeometry.LineBundle.Cohomology.Basic
 import ComplexGeometry.Sheaf.DirectImage.Local.LocalComparison
 

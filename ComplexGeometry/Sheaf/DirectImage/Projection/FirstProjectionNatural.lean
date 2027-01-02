@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Derived.Presentation.MappedFirstCycles
+import ComplexGeometry.Sheaf.Derived.Presentation.MappedFirstCycles
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotient
+public import ComplexGeometry.Sheaf.Open.Restriction.ResolutionComparison
 
 /-!
 # Naturality of the degree-one projection to a derived functor

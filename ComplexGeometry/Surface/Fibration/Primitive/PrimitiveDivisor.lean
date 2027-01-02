@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.ComponentMatrix
+public import ComplexGeometry.Algebra.IntersectionMatrix.PrimitiveWeights
+public import ComplexGeometry.Surface.Divisor.Component.WeightedComponents
+import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+import ComplexGeometry.Divisor.Weight.WeightedPower
+import ComplexGeometry.Surface.Divisor.Component.WeightedDegree
 
 /-!
 # The primitive effective divisor and the multiplicity of a compact divisor

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Cohomology.ComposeComparison
-public import ComplexGeometry.LineBundle.Cohomology.EquivPullback
-public import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
+import ComplexGeometry.LineBundle.Cohomology.ComposeComparison
+import ComplexGeometry.LineBundle.Cohomology.EquivPullback
+import ComplexGeometry.Surface.Blowup.DirectImage.Cohomology
 public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Comparison for a sequence of point blowdowns

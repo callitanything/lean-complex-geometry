@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.LineBundle.DegreeOneMap
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
-public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import ComplexGeometry.Curve.Degree.DegreeOneZero
 
 /-!
 # The two coordinates of a hyperplane section and the determinant criterion

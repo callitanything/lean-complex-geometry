@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Arc.DetectingDisc
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.AnalyticSet.Arc.DetectingDisc
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.LineBundle.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # A filling disc through a zero of a holomorphic section

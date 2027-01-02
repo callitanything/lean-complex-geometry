@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.DualLowChern
 public import ComplexGeometryHRR.GlobalCharacterTwo
 public import ComplexGeometryHRR.GlobalFirst
+public import ANNS.ChapterIII.DualBundle
 
 @[expose] public section
 

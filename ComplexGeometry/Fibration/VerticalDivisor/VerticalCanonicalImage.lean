@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalPlurigenus
 public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
 public import ComplexGeometry.LineBundle.Tensor.Power
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorDivisor
+public import ComplexGeometry.Fibration.VerticalDivisor.VerticalTwistSections
+public import ComplexGeometry.LineBundle.Canonical.Basic
 
 /-!
 # Direct image of a power of the canonical line

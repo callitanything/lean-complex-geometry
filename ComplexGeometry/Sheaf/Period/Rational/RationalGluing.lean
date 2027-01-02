@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalLocalSection
 public import ComplexGeometry.Sheaf.Period.Rational.RationalSeparated
+public import ComplexGeometry.Sheaf.Period.Rational.RationalParallel
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!
 # Sections of the rational higher direct image and parallel families

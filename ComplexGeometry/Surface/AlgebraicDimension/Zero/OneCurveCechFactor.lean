@@ -1,6 +1,9 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCechGlue
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveSuccMap
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveSuccMap
+public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveCech
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.CategoryTheory.Monoidal.Mon
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Factoring a power of a section at the sheaf level

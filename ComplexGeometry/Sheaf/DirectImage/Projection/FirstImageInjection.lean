@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
+import ComplexGeometry.Algebra.Homological.Boundary.DerivedExact
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
 
 /-!
 # Injectivity in degree one from surjectivity of the direct image map

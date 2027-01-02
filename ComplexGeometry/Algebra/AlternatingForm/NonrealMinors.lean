@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.ThreeMinors
-public import ComplexGeometry.Algebra.LinearMap.ConjugateRelation
+import ComplexGeometry.Algebra.AlternatingForm.ThreeMinors
+import ComplexGeometry.Algebra.LinearMap.ConjugateRelation
+public import Mathlib.LinearAlgebra.Complex.Module
 
 /-!
 # A nonzero signed area between two coefficients of a relation

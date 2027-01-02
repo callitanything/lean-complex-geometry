@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveIntegralLift
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralRegularFiber
-public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameLift
+import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveIntegralLift
+import ComplexGeometry.Fibration.IntegralFrame.IntegralRegularFiber
+import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Primitive division on a connected open set of regular values

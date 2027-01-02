@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!

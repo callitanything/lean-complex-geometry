@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.Nonpositive
 public import ComplexGeometry.Surface.Period.Trace.Comparison
-public import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+public import ComplexGeometry.Surface.Period.Pointwise.Integral
+import ComplexGeometry.Surface.Period.Pointwise.Support
+import ComplexGeometry.Surface.Period.Pointwise.Vanishing
+import ComplexGeometry.Surface.Period.Potential.RealDC
 
 /-!
 # Strict negativity at trace zero

@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
 public import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import SeveralComplexVariables.AnalyticGerm.RelativePrimality
+import Mathlib.Algebra.Ring.Hom.InjSurj
 
 /-!
 # Holomorphic local rings in arbitrary complex coordinates

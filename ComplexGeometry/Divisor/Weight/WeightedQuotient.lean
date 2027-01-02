@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Weight.WeightedPower
-public import ComplexGeometry.Divisor.Weight.WholeFiber
-public import ComplexGeometry.LineBundle.Tensor.Iso
+import ComplexGeometry.LineBundle.Tensor.Iso
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import ComplexGeometry.LineBundle.Presentation
+import ComplexGeometry.LineBundle.Morphism.Divisibility
 
 /-!
 # Canceling component weights

@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
-public import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstantSurjection
+import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstantSurjection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # A local integral section is determined freely by one value in a product chart

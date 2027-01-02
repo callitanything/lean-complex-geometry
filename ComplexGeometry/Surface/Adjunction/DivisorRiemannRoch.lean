@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
-public import ComplexGeometry.Divisor.Structure.DivisorSum
+import ComplexGeometry.Divisor.Structure.DivisorSum
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.LineBundle.Euler.EulerOperations
 
 /-!
 # Adjunction and the addition formula for the arithmetic genus

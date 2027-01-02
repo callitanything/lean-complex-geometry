@@ -1,8 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Root.Presentation.Projection
-public import ComplexGeometry.LineBundle.Tensor.Local
-public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Trivializing powers of the defining line on a root cover

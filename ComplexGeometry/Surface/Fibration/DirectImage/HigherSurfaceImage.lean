@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberHigherQuotient
-public import ComplexGeometry.Sheaf.Module.Local.StalkNakayama
-public import ComplexGeometry.LineBundle.Projection.PullbackFrameImage
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberHigherQuotient
+import ComplexGeometry.Sheaf.Module.Local.StalkNakayama
+import ComplexGeometry.LineBundle.Projection.PullbackFrameImage
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageParameter
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
 
 /-!
 # Vanishing above the fiber dimension for pullbacks from a curve

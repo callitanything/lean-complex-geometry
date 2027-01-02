@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Exponential.PrimitiveTorsion
-public import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.LineBundle.Exponential.PrimitiveTorsion
+import ComplexGeometry.Manifold.Topology.CompactHomology
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Exponential.Range
+import ComplexGeometry.Topology.Cohomology.Integral.PrimitivePeriod
 
 /-!
 # Lines of prescribed order and zero integral first Chern class

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 
 /-!
 # Determinants of changes of coordinates

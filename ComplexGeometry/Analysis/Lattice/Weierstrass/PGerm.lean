@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.Difference
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.Leading
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.Poles
+import ComplexGeometry.Analysis.Lattice.Weierstrass.Difference
+import ComplexGeometry.Analysis.Lattice.Weierstrass.Leading
+import ComplexGeometry.Analysis.Lattice.Weierstrass.Poles
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import ComplexGeometry.Analysis.Residue.OrderLimit
 
 /-!
 # Uniqueness of the Weierstrass germ with given invariants

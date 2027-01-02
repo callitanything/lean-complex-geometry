@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.IrreducibleGenus
-public import ComplexGeometry.Surface.Normalization.Branch.GenusOneModels
-public import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+import ComplexGeometry.Surface.Normalization.IrreducibleGenus
+import ComplexGeometry.Surface.Normalization.Branch.GenusOneModels
+import ComplexGeometry.Surface.Intersection.Curve.ZeroBettiSingular
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Normalization.Branch.OrdinaryCusp
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-! # Local models of curves when the second Betti number vanishes -/
 

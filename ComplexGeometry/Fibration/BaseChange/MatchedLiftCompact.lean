@@ -1,6 +1,10 @@
 module
-public import ComplexGeometry.Fibration.BaseChange.LiftFiniteFibers
-public import ComplexGeometry.Topology.Covering.Components.FiniteCoverCompact
+import ComplexGeometry.Fibration.BaseChange.LiftFiniteFibers
+import ComplexGeometry.Topology.Covering.Components.FiniteCoverCompact
+public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLiftGerms
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
 
 /-! # Compactness of the matched lift covering -/
 

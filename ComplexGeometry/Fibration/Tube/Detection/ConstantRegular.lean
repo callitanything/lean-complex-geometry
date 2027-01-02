@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantGluing
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+public import ComplexGeometry.Fibration.Tube.Comparison.ProperFiber
 
 /-!
 # Single-fiber detection over a connected regular open set

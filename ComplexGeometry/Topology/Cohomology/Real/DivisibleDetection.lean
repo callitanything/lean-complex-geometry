@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Evaluation.CochainEvaluation
+import ComplexGeometry.Topology.Cohomology.Evaluation.CochainEvaluation
 public import TauCeti.CategoryTheory.Linear.Int
+public import ComplexGeometry.Topology.Homology.Singular.SimplicialChains
+public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 
 /-!
 # Detecting a cohomology class with divisible values on integral cycles

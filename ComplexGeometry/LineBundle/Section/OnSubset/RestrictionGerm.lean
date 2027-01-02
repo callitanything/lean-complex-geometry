@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Algebra.LocalRing.QuotientRestriction
-public import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionPullback
-public import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
+import ComplexGeometry.Manifold.Immersion.ImmersionRetraction
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Manifold.Germ.GermPullback
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
 
 /-!
 # The local intersection algebra along a smooth hypersurface

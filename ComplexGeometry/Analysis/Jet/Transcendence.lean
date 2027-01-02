@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Jet.AlgebraicIndependence
-public import ComplexGeometry.Analysis.Jet.Dimension
+import ComplexGeometry.Analysis.Jet.AlgebraicIndependence
+public import ComplexGeometry.Analysis.Jet.Selection
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 
 /-!
 # The transcendence degree bounds the number of attained exponents

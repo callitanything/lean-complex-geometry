@@ -5,6 +5,8 @@ public import ComplexGeometry.LineBundle.Cohomology.Basic
 import Oka.CartanSerre
 public import Oka.CohomologyScalars
 public import Oka.GlobalConstants
+public import ComplexGeometry.Sheaf.Function.HolomorphicFunctions
+import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
 
 /-!
 # Cartan–Serre finiteness for cohomology with its complex scalar action

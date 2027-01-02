@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.FiberKernel
+import ComplexGeometry.Surface.Fibration.Wronskian.FiberKernel
+public import ComplexGeometry.Surface.Fibration.Wronskian.Section
 
 /-!
 # The rank of the Wronskian when restriction to one fiber is injective

@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Classification.LowGenusFibers
-public import ComplexGeometry.Manifold.FiberBundle.BundleFiberAtlas
-public import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
-public import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Surface.Classification.LowGenusFibers
+import ComplexGeometry.Manifold.FiberBundle.BundleFiberAtlas
+import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+import ComplexGeometry.Curve.Topology.CurveBetti
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.FiberBundle.BundleSection
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Kodaira dimension of a holomorphic projective line bundle

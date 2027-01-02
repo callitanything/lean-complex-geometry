@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.CodimensionOne
 public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.Dimension.Finite
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Realizing pair relations in a subspace of codimension at most one

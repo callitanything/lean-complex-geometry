@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.DifferentialOperator.Index.Composition
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import TauCeti.Analysis.Calculus.CoordinateDeriv
+public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
+public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
+public import TauCeti.RingTheory.Derivation.DifferentialOperator
+public import TauCeti.Topology.Algebra.Module.Complexification
+import ComplexGeometry.Manifold.DifferentialOperator.Index.Laplace
+import TauCeti.Geometry.Manifold.VectorBundle.Section.Prod
 
 /-!
 # The Fredholm alternative for pairs of sections

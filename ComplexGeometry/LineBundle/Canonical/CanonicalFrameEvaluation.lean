@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.EvaluationFrameIso
-public import ComplexGeometry.LineBundle.Canonical.CanonicalOpenJacobian
+import ComplexGeometry.LineBundle.Canonical.CanonicalOpenJacobian
+public import ComplexGeometry.LineBundle.Canonical.CanonicalOpenEquiv
+public import ComplexGeometry.LineBundle.Canonical.Jacobian
 
 /-!
 # Evaluation in the inherited canonical coordinates on a tube

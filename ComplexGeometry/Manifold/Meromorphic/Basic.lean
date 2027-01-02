@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Meromorphic.Germs
+public import ComplexGeometry.Manifold.Germ.GermCoordinates
+import ComplexGeometry.Manifold.Germ.GermPersistence
 
 /-!
 # The algebra of locally representable meromorphic functions

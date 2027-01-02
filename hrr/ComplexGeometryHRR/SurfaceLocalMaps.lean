@@ -3,6 +3,7 @@ module
 public import ComplexGeometryHRR.RelativeClass
 public import ComplexGeometry.Surface.Orientation.Coordinates
 public import AtiyahSinger.Topology.LocalHomologyChart
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 @[expose] public section
 

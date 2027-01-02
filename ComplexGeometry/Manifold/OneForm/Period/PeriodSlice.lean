@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Period.OpenPrimitive
-public import ComplexGeometry.Manifold.OneForm.Period.QuotientLift
-public import ComplexGeometry.Fibration.Stein.RankOne.CountableSlice
+import ComplexGeometry.Manifold.OneForm.Period.OpenPrimitive
+import ComplexGeometry.Manifold.OneForm.Period.QuotientLift
+import ComplexGeometry.Fibration.Stein.RankOne.CountableSlice
 public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+import ComplexGeometry.Manifold.OneForm.Period.LocalLift
 
 /-!
 # Scalar slices for the period map in rank one

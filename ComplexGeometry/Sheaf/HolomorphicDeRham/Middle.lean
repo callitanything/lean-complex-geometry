@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalCriterion
+import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalCriterion
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Exterior
-public import ComplexGeometry.Surface.OneForm.DeRham.LocalPrimitive
+import ComplexGeometry.Surface.OneForm.DeRham.LocalPrimitive
+public import ComplexGeometry.Sheaf.HolomorphicDeRham.Gradient
+import ComplexGeometry.Surface.OneForm.DeRham.Gradient
 
 /-!
 # Exactness of the holomorphic de Rham sequence at the cotangent sheaf

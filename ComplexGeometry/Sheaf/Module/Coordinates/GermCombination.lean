@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleStalkBasis
+public import ComplexGeometry.Sheaf.Module.Local.GeneratorRelations
+public import ComplexGeometry.Sheaf.Open.Restriction.OpenModuleGerm
+import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleStalkBasis
+import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
 
 /-!
 # Linear combinations on a stalk and relations on smaller open sets

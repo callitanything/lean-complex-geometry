@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.SmoothTransform
+import ComplexGeometry.Surface.Blowup.Transform.SmoothTransform
 public import ComplexGeometry.Surface.Blowup.Transform.TransformRegularity
+public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Surface.Blowup.Numerical.LiftDegrees
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ReduceModChar
+import ComplexGeometry.Divisor.Component.NegativeRestriction
+import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
 
 /-!
 # The intersection formula for a smooth divisor and a parametrized curve

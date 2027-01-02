@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.SecondGenerator
+import ComplexGeometry.Algebra.AbelianGroup.SecondGenerator
 public import Mathlib.Analysis.Complex.Basic
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
 
 /-!
 # Changing a complementary integral generator with positive imaginary period

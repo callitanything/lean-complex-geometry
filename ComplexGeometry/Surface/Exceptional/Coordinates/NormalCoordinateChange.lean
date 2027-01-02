@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalCoordinates
+public import ComplexGeometry.Surface.Exceptional.Normal.AffineNormalFrame
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Surface.Exceptional.Normal.NormalFrameAnalytic
 
 /-!
 # Linearizations and analytic changes on overlaps

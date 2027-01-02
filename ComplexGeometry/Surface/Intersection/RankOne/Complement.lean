@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Residual
-public import ComplexGeometry.Surface.AlgebraicDimension.EffectiveDifference
+import ComplexGeometry.Surface.Intersection.RankOne.Residual
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
 
 /-!
 # An effective complement on the orthogonal lines

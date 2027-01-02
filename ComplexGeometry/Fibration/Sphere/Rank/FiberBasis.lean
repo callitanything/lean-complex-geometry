@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rank.RankEquality
-public import ComplexGeometry.Fibration.Sphere.Rank.FiberSurjection
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermSurjection
+import ComplexGeometry.Sheaf.Fiber.Rank.FirstRankBound
 
 /-!
 # Base change in degree one at fibers of maximal first Betti number

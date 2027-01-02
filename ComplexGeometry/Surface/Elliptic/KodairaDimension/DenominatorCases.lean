@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberList
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
 
 /-!
 # Denominators in the six cases of degree zero

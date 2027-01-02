@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.BettiObstruction
-public import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.BettiObstruction
+import ComplexGeometry.Topology.Duality.FourManifold.FourEuler
 public import TauCeti.Geometry.Manifold.Complex.FiniteCWType
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Topology.ComplexDuality
+import ComplexGeometry.Topology.Betti.BettiDuality
 
 /-!
 # The topological Euler bound for the rank two obstruction

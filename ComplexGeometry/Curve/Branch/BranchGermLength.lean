@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.FiniteDefectLength
-public import ComplexGeometry.Algebra.LocalRing.PrincipalQuotientPi
+import ComplexGeometry.Algebra.LocalRing.FiniteDefectLength
+import ComplexGeometry.Algebra.LocalRing.PrincipalQuotientPi
 public import ComplexGeometry.Curve.Germ.CurveGermOrder
 
 /-!

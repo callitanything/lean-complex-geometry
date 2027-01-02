@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
 
 /-!
 # Holomorphic coordinates on a single fiber

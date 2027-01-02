@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.VectorBundle.ZeroSet.SmoothSection
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+public import TauCeti.Topology.VectorBundle.Orientation.EulerClass
+import ComplexGeometry.Manifold.VectorBundle.ZeroSet.Elimination
+import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
+import TauCeti.Geometry.Manifold.VectorBundle.Section.Nonvanishing
 
 /-!
 # Finite zero sets and smooth nonvanishing sections

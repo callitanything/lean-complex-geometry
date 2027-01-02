@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Cousin.Correction
+import ComplexGeometry.Analysis.Cousin.Correction
 public import Mathlib.Analysis.Complex.CauchyIntegral
+public import ComplexGeometry.Analysis.Cousin.GrowthPartition
+public import ComplexGeometry.Analysis.Cousin.Patching
+import ComplexGeometry.Analysis.Cousin.GrowthTransform
 
 /-!
 # Uniform additive Cousin splitting in nonnegative degrees

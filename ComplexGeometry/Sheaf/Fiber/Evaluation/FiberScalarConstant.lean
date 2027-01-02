@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberScalar
+public import ComplexGeometry.Sheaf.Cohomology.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
+import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
 public import ComplexGeometry.Sheaf.Fiber.Evaluation.LocalFiberValue
 
 /-!

@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
-public import ComplexGeometry.Surface.MinimalModel.Uniqueness
-public import ComplexGeometry.Surface.MinimalModel.Square
-public import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Surface.MinimalModel.Uniqueness
+import ComplexGeometry.Surface.MinimalModel.Square
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # Canonical orders of minimal targets and the number of point blowups

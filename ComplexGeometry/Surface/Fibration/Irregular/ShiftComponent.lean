@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Irregular.EllipticComponent
-public import ComplexGeometry.Surface.Intersection.EllipticNormalPower
-public import ComplexGeometry.Surface.Intersection.LargerExponent
+import ComplexGeometry.Surface.Fibration.Irregular.EllipticComponent
+import ComplexGeometry.Surface.Intersection.EllipticNormalPower
+import ComplexGeometry.Surface.Intersection.LargerExponent
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
 
 /-!
 # A new horizontal component increases the bounded exponent

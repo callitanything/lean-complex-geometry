@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.PrimitiveGenerator
-public import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameLift
+import ComplexGeometry.Algebra.AbelianGroup.PrimitiveGenerator
+import ComplexGeometry.Fibration.IntegralFrame.IntegralFrameLift
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
+import ComplexGeometry.Sheaf.Period.Gluing.IntegralProductValue
 
 /-!
 # The local primitive part of a nowhere vanishing integral section

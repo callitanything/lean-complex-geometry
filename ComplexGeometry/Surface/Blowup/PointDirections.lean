@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # The two directions of a point blow-up

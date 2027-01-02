@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Rational.ComplexCombination
-public import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
+import ComplexGeometry.Sheaf.Comparison.Real.RealIndependence
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
 
 /-!
 # Images of weighted periods with arbitrary additive coefficients

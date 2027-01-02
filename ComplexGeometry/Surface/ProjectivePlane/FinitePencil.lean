@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.Intersection.Local.TransverseLength
 
 /-!
 # The intersection of two sections of mixed degree one

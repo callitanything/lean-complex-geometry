@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.Sum.HorizontalResidueSum
+import ComplexGeometry.Fibration.Residue.Sum.HorizontalResidueSum
 public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Fibration.Residue.Trace.ResidueAdjunction
 
 /-!
 # The horizontal residue identity on an actual compact regular fiber

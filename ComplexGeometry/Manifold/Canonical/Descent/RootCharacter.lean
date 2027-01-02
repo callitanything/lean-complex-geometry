@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.Components
-public import ComplexGeometry.Algebra.Character.CharacterOrder
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Algebra.Character.CharacterOrder
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
 
 /-!
 # Detecting the canonical order by a continuous family of roots

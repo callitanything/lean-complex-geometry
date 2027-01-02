@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Contraction.Blowup
-public import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+import ComplexGeometry.Surface.Contraction.Blowup
+import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+public import ComplexGeometry.Surface.Contraction.CurveContraction
+import ComplexGeometry.Surface.Contraction.Manifold
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The neighborhood model characterizes exceptional curves

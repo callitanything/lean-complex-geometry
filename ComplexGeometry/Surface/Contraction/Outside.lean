@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.Surface.Contraction.Manifold
 public import ComplexGeometry.Surface.Blowup.Canonical.Modification
 public import ComplexGeometry.Surface.Exceptional.RationalIntersection
+public import ComplexGeometry.Surface.Contraction.Atlas
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The biholomorphic complement of the exceptional curve

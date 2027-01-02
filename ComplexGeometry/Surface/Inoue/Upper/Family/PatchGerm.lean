@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Family.PatchRestriction
-public import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
+import ComplexGeometry.Surface.Inoue.Upper.Family.PatchRestriction
+import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealUpperAffine
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+import ComplexGeometry.Surface.Inoue.Upper.Transition
 
 /-!
 # Local comparisons on arbitrary intersections of parameter patches

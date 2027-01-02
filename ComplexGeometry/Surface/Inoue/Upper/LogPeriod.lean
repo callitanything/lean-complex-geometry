@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyPeriod
-public import ComplexGeometry.Topology.Period.Character.CoverPeriod
+import ComplexGeometry.Topology.Period.Character.CoverPeriod
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Topology.Homotopy.SimplyConnectedProduct
 
 /-!
 # The intrinsic real character of the first homology of a covered family

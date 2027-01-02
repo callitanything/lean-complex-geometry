@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
 
 /-!
 # From integral cohomology of the tube to a section over the base

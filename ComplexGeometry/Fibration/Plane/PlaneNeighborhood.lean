@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.Algebra.Order.Algebra
 
 /-!
 # A basis of topological disc neighborhoods in a complex curve

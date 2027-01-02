@@ -1,11 +1,12 @@
 module
 
 public import ComplexGeometry.Manifold.Hermitian.Dolbeault
-import ComplexGeometry.Manifold.Hermitian.DolbeaultCoordinates
-public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
-public import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+import ComplexGeometry.Manifold.Topology.CompactHomology
 public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
-public import ComplexGeometry.Sheaf.HolomorphicForm.DegreeZero
+import ComplexGeometry.Sheaf.HolomorphicForm.DegreeZero
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Hermitian.Bundle
 
 /-! # Hodge decomposition and Hodge numbers
 

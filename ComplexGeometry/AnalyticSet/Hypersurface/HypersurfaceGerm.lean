@@ -1,9 +1,8 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
-public import ComplexGeometry.LineBundle.Section.Identity
-public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Representing a hypersurface germ on a Hausdorff neighborhood

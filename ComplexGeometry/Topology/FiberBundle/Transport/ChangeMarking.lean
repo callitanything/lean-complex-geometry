@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
+import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
 public import Mathlib.Topology.Homeomorph.Lemmas
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
 # Comparing two markings with equal base values

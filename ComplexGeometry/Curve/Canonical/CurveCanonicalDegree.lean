@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.SerreDuality.Basic
+import ComplexGeometry.Curve.SerreDuality.Basic
 import ComplexGeometry.Curve.Degree.NonpositiveDegree
 import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # Canonical degree and vanishing on compact connected curves

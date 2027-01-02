@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Extension.LocalPowerRoot
-public import ComplexGeometry.Algebra.Lattice.Complex.PeriodWeights
+import ComplexGeometry.Manifold.Extension.LocalPowerRoot
+import ComplexGeometry.Algebra.Lattice.Complex.PeriodWeights
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # A holomorphic local scale for two compatible weighted functions

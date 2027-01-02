@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Frame.Determinant
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Convex combinations of complementary vectors with determinant one

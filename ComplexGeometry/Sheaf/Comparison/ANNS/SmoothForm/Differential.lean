@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
 public import ANNS.ChapterIII.FrameDerivative
 public import ANNS.ChapterIII.BundleDolbeault
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Global
 
 /-!
 # The operators `∂` and `∂̄` on smooth forms

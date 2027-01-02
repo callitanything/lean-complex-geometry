@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionDifferential
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionDifferential
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalParametrization
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 
 /-!
 # The map of the tube is locally biholomorphic along its zero section

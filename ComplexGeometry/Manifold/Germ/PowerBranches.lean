@@ -1,6 +1,9 @@
 module
-public import ComplexGeometry.Manifold.Germ.FiniteAnalyticChoice
+import ComplexGeometry.Manifold.Germ.FiniteAnalyticChoice
 public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-! # Branches of a holomorphic power germ -/
 

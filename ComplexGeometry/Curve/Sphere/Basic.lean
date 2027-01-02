@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Sphere.Charts
-public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Curve.Germ.CurveOrder
 
 /-!
 # The Riemann sphere as a complex curve

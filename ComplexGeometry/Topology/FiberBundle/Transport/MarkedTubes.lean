@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductCohomology
 public import Mathlib.Topology.Connected.LocallyPathConnected
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Transporting cohomology from one fiber of a continuous marking

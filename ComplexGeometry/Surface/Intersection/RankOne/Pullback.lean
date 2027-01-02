@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.Projection
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperPullback
-public import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
-public import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
-public import ComplexGeometry.LineBundle.Canonical.Jacobian
+import ComplexGeometry.Surface.Intersection.Pairing.Projection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperPullback
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
+import ComplexGeometry.LineBundle.Canonical.Jacobian
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
 
 /-!
 # Canonical self-intersection on a finite unramified cover of a numerical rank one surface

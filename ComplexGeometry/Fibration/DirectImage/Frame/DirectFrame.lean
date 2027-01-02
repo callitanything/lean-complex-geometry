@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Sheaf.FrameCoverIso
+import ComplexGeometry.LineBundle.Sheaf.FrameCoverIso
 public import ComplexGeometry.Fibration.DirectImage.App
 public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # A local basis criterion for direct image lines

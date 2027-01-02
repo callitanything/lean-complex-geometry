@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Divisor.Residual.VanishingCriterion
+public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorCurveDegree
+public import ComplexGeometry.Divisor.Residual.ResidualHom
 
 /-!
 # A degree bound from the nonzero divided section on a smooth curve

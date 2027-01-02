@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.Complex.Norm
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
 
 /-!

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricSelfCoordinates
+public import ComplexGeometry.Analysis.Dolbeault.FixedDisplay
 
 @[expose] public section
 

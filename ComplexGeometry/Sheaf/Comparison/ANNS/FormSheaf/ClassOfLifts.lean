@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalLifts
+import ComplexGeometry.Sheaf.Cohomology.Connecting.LocalLifts
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Coefficients
 
 /-!

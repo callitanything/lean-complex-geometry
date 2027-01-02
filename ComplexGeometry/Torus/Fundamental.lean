@@ -1,10 +1,16 @@
 module
 
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
-public import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
+import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
+import ComplexGeometry.Torus.Basic
 
 /-!
 # Fundamental groups of tori and their unramified quotients

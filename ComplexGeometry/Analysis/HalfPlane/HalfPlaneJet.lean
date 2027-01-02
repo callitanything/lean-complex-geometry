@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.HalfPlane.HalfPlanePeriod
+import ComplexGeometry.Analysis.HalfPlane.HalfPlanePeriod
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Affine functions from a real period and a dilation modulo linear terms

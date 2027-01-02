@@ -1,11 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Orientation.CollapseForm
+import ComplexGeometry.Surface.Orientation.CollapseForm
 public import ComplexGeometry.Surface.Orientation.FundamentalClass
-public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPullback
-public import ComplexGeometry.Manifold.OneForm.Cohomology.TopIntegral
+import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPullback
+import ComplexGeometry.Manifold.OneForm.Cohomology.TopIntegral
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.TopHomology
 public import TauCeti.Geometry.Sphere.Connected
+public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Integrals of four-forms and periods on the fundamental class

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Structure.DivisorAdditionSequence
-public import ComplexGeometry.LineBundle.Section.Ratio
+public import ComplexGeometry.Divisor.Structure.DivisorModuleIso
 
 /-!
 # Successive multiples of an effective divisor

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Spanning paths in finite graphs of degree at most two -/
 

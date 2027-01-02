@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.SmoothSupportDiscriminant
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothFiberEquality
+import ComplexGeometry.Surface.Elliptic.Discriminant.SmoothSupportDiscriminant
+import ComplexGeometry.Surface.Elliptic.Equality.SmoothFiberEquality
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.Equality.SimplePrimitiveEquality
 
 /-!
 # The equality case of the holomorphic Euler characteristic bound

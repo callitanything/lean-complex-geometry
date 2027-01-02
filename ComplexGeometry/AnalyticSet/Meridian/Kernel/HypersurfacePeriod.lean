@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Complement.ComplexComplement
-public import ComplexGeometry.AnalyticSet.Meridian.Local.PuncturedChart
+import ComplexGeometry.AnalyticSet.Meridian.Local.PuncturedChart
 public import ComplexGeometry.AnalyticSet.Period.DiscPeriodTest
 import Mathlib.Analysis.Convex.Contractible
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
+import ComplexGeometry.Topology.Period.Cocycle.PeriodBoundary
 
 /-!
 # Extension of periods across a smooth complex hypersurface

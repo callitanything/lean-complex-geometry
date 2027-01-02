@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Basic
-public import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
 public import Mathlib.LinearAlgebra.Isomorphisms
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # A line presented as a quotient of the ambient tangent spaces

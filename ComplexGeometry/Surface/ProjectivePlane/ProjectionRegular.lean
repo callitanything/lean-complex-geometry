@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.TransverseCoordinates
-public import ComplexGeometry.Surface.Blowup.Pencil.CriticalPoints
+import ComplexGeometry.Surface.ProjectivePlane.TransverseCoordinates
+import ComplexGeometry.Surface.Blowup.Pencil.CriticalPoints
+public import ComplexGeometry.LineBundle.Section.Differential.Bracket
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.ProjectivePlane.CoordinatePair
+import ComplexGeometry.LineBundle.Section.Jacobian.CriticalBracket
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Regularity of the projection from the blown-up plane

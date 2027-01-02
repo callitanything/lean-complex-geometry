@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Evaluation.CochainEvaluation
-public import ComplexGeometry.Topology.Cohomology.Evaluation.ChainEvaluation
+public import ANNS.ChapterII.SingularEdgeCover
 
 /-!
 # Values on singular simplices of a cocycle on integral chains

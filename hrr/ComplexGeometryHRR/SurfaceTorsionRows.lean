@@ -3,6 +3,10 @@ module
 public import ComplexGeometryHRR.NoetherFormula
 public import ComplexGeometryHRR.TorsionSurfaceNumbers
 public import ComplexGeometry.Surface.Classification.Table.BettiEuler
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Topology.Betti.Euler
 
 public section
 

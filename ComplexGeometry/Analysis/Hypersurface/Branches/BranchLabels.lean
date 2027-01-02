@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Prime.PrimeLabel
-public import ComplexGeometry.Topology.Connectedness.LabelClosure
+import ComplexGeometry.Analysis.Hypersurface.Prime.PrimeLabel
+import ComplexGeometry.Topology.Connectedness.LabelClosure
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
+import ComplexGeometry.Analysis.Hypersurface.Branches.BranchWindow
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Local equations of closures of labeled regular points

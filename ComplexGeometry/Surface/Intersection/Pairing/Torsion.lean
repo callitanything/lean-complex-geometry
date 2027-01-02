@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
-public import ComplexGeometry.Surface.Intersection.Adjoint.Sections
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.Adjoint.Sections
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Surface.Intersection.NegativePower
 
 /-!
 # Numerical properties of twists by a torsion line bundle

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.CanonicalTest
-public import ComplexGeometry.Surface.Intersection.PencilFiber
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.Divisor.ProperFiberGenus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
+import ComplexGeometry.Surface.Elliptic.BlowdownPullback
 
 /-!
 # The elliptic test at an arbitrary value of a connected surface fibration

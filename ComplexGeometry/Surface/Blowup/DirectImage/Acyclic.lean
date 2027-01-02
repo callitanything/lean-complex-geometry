@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.DirectImage.Cousin
+import ComplexGeometry.Surface.Blowup.DirectImage.Cousin
 public import ComplexGeometry.Sheaf.Stein.SteinPairBasis
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+import ComplexGeometry.Surface.Blowup.DirectImage.Bidiscs
 
 /-!
 # Vanishing of the positive higher direct images of a pulled back line bundle

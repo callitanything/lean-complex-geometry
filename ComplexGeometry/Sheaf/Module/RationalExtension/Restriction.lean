@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.Action
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Sections
 
 /-!
 # Restriction and locality of triangular sections

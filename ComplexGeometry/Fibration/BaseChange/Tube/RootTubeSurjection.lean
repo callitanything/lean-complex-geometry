@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeHomeomorph
+import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeHomeomorph
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 
 /-!
 # Surjectivity of a lifted map on a nonzero fiber

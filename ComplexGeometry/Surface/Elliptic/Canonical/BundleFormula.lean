@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.ChangeOfPresentation
-public import ComplexGeometry.Surface.Elliptic.DirectImage.ImageDuality
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
+import ComplexGeometry.Surface.Elliptic.Canonical.ChangeOfPresentation
+import ComplexGeometry.Surface.Elliptic.DirectImage.ImageDuality
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageDegree
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberCorrection
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
 
 /-!
 # Canonical bundle formula in terms of the first higher direct image

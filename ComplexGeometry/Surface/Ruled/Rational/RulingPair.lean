@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
-public import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
+import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+import ComplexGeometry.Surface.Ruled.Rational.IsotropicPair
 
 /-!
 # A twisted pair and a free pencil for a ruling of genus zero

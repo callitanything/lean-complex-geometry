@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Algebra.Homological.Boundary.BoundarySequenceIso
+import ComplexGeometry.Algebra.Homological.Boundary.BoundaryNaturality
+import ComplexGeometry.Algebra.Homological.Resolution.InjectiveSequence
 
 /-!
 # Characterizing the comparison on arbitrary short exact sequences

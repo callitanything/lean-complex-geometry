@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.LiftDifference
+import ComplexGeometry.Sheaf.Cohomology.Connecting.LiftDifference
+public import ComplexGeometry.Sheaf.Stalk.StalkEvaluationExtension
+public import ComplexGeometry.Sheaf.Stalk.StalkSection
 
 /-!
 # Comparing principal parts through a common extension of the structure sheaf

@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.Comparison
-public import ComplexGeometry.Manifold.Topology.CompactHomology
-public import ComplexGeometry.LineBundle.Picard.Chern
+import ComplexGeometry.LineBundle.Chern.Comparison
+import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.LineBundle.Picard.Chern
+public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Topology.Compactness.Paracompact
+import ComplexGeometry.LineBundle.Chern.Operations
+import ComplexGeometry.Topology.Duality.FourManifold.IntegralTorsion
 
 /-!
 # A uniform topological exponent for line bundles when the second Betti number vanishes

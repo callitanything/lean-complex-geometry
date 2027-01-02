@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.Period.Discriminant.Polynomial
-public import ComplexGeometry.Surface.Elliptic.Discriminant.PeriodSumSection
+import ComplexGeometry.Surface.Elliptic.Discriminant.PeriodSumSection
+public import ComplexGeometry.Surface.Elliptic.Flow.VerticalFlow
 
 /-!
 # The discriminant section with its value on every regular fiber

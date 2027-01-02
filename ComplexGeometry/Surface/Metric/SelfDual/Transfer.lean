@@ -1,11 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Metric.SelfDual.Hermitian
-public import ComplexGeometry.Surface.Period.Trace.Charts
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+public import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Transferring the Hodge star between metrics

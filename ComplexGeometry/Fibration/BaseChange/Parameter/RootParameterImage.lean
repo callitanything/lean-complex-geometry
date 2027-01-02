@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
-public import ComplexGeometry.LineBundle.Root.Presentation.Projection
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 
 /-!
 # The image of the root coordinate

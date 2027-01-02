@@ -5,6 +5,8 @@ public import ComplexGeometry.LineBundle.Section.Operations
 public import ComplexGeometry.LineBundle.Section.Restriction
 public import ComplexGeometry.Manifold.Canonical.Coordinates.ChartFrame
 public import ComplexGeometry.Manifold.Canonical.Coordinates.PowerBundle
+public import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
+import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
 
 /-!
 # The canonical bundle as a line cocycle

@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.LineBundle.Section.HolomorphicOpenLine
 public import ComplexGeometry.LineBundle.Presentation
 public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+public import ComplexGeometry.LineBundle.Canonical.Basic
+import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
 public import ComplexGeometry.LineBundle.Canonical.CanonicalOpenEquiv
 
 /-!

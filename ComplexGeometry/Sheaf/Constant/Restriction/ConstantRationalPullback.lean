@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
+import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
 # Transferring injectivity to rational constant-sheaf cohomology

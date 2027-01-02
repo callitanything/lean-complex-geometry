@@ -1,10 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.Lift
-public import ComplexGeometry.Manifold.Canonical.Cover.Components
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Canonical.Cover.Lift
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import ComplexGeometry.Manifold.Canonical.Descent.VolumeCharacter
 public import ComplexGeometry.Topology.Covering.Deck.DeckAction
+public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Covering.FiniteCover
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # The connected cyclic cover of a torsion canonical bundle

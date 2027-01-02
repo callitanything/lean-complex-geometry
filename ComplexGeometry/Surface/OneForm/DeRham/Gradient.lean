@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.OneForm.DeRham.ChartChange
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.LocallyConstant
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+import ComplexGeometry.Surface.OneForm.DeRham.Change
 
 /-!
 # The differential of a function in any chart

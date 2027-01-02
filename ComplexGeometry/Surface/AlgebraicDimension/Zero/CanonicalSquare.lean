@@ -1,10 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalDegree
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.MinimalModels
-public import ComplexGeometry.Surface.MinimalModel.Square
-public import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalDegree
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.MinimalModels
+import ComplexGeometry.Surface.MinimalModel.Square
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Numerical triviality of an effective canonical power on a minimal surface

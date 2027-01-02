@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Connected.SingleComponentRestriction
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The unique positive component of a line of degree one

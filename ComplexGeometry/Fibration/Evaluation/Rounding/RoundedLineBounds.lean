@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
-public import ComplexGeometry.Curve.RiemannRoch.SectionBounds
-public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
+import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDimension
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
 
 /-!
 # Dimensions of rounded linear systems on an arbitrary compact connected curve

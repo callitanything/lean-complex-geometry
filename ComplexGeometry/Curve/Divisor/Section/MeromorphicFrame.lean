@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CurveMeromorphicOrder
+import ComplexGeometry.Curve.Germ.CurveMeromorphicOrder
 public import ComplexGeometry.Curve.Divisor.DivisorLine
 public import ComplexGeometry.LineBundle.Morphism.Iso
+public import ComplexGeometry.Curve.Germ.CurvePole
 
 /-!
 # A meromorphic frame of a line on a curve

@@ -1,7 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Quotient.QuotientPullback
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!

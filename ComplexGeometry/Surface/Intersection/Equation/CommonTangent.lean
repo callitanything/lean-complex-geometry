@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
+import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-! # A coordinate detecting the tangent line of a smooth plane branch -/
 

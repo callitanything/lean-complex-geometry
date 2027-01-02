@@ -1,8 +1,6 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.CechDeRham.LocalData
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothEdge
-public import ComplexGeometry.Manifold.OneForm.Cohomology.SmoothFormComparison
 
 /-!
 # Primitives given by integrals along smooth paths

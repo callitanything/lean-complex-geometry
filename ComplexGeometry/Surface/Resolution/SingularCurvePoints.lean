@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Local.PuncturedSupport
-public import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Manifold.Immersion.ImmersionSlice
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Surface.Resolution.SingularSupport
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The nonsmooth points of a reduced curve on a complex surface

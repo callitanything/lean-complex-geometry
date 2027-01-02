@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+public import ComplexGeometry.Manifold.Germ.GermPullback
+import ComplexGeometry.LineBundle.Section.OnSubset.RestrictionGerm
 
 /-!
 # Restriction of surface germs along a local parametrization

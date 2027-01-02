@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberEvaluation
-public import ComplexGeometry.Fibration.Tube.Comparison.ProperConnectingLift
+import ComplexGeometry.Fibration.Tube.Comparison.ProperConnectingLift
 
 /-!
 # Representing classes of the inverse image on a compact fiber

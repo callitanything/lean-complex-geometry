@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Curve.Degree.CurveChernPeriod
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Adjunction and vanishing intersections on complex surfaces

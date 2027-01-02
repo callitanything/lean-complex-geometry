@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.FiberBundle.BundleTrivialization
-public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyOpen
+import ComplexGeometry.Manifold.FiberBundle.BundleTrivialization
+import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyOpen
 public import ComplexGeometry.Surface.Inoue.Basic
+public import ComplexGeometry.Manifold.FiberBundle.BundleChart
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyCover
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Surface.Inoue.Upper.Height
 
 /-!
 # Local upper half-plane presentations of holomorphic fiber bundles

@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Curve.CurveLocallyFree
-public import ComplexGeometry.Fibration.Sphere.Rank.PointSupport
-public import ComplexGeometry.Sheaf.Coherent.Grauert
+import ComplexGeometry.Sheaf.Module.Curve.CurveLocallyFree
+import ComplexGeometry.Fibration.Sphere.Rank.PointSupport
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Sheaf.Module.Curve.CurveFreeTuple
 
 /-!
 # Local freeness of the first direct image of the structure sheaf over the sphere

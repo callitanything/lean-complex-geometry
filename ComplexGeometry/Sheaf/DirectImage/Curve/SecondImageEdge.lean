@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Edge.ImageSyzygy
+public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstPushforwardComparison
+public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstEdge
+import ComplexGeometry.Sheaf.DirectImage.DirectImageResolution
 
 /-!
 # The second Leray edge map and the comparison in degree two

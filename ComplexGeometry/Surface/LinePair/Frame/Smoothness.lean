@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Frame.Columns
+import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
 
 /-!
 # Smooth coordinates of the frame and its inverse

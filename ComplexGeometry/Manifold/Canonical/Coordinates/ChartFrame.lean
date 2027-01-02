@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
-public import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
+import ComplexGeometry.Manifold.Canonical.Section.PowerLocal
+import ComplexGeometry.Manifold.Canonical.Coordinates.Transition
+public import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Local frames of each integral canonical power

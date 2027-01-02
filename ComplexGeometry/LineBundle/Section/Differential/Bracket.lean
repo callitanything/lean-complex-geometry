@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Manifold.Product.ProductDifferential
 public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # The first alternating differential of two line bundle sections

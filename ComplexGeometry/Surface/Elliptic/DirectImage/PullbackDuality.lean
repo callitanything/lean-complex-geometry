@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.DirectImage.ImageDuality
-public import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageCriterion
+import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageCriterion
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.Surface.Elliptic.Residue.ResidueIso
+import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageLine
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
 
 /-!
 # Top-degree duality for pullbacks under a genus one fibration

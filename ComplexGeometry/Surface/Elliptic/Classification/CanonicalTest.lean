@@ -1,9 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.PullbackDegreeTest
-public import ComplexGeometry.Surface.MinimalModel.CanonicalTest
-public import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusCases
-public import ComplexGeometry.Surface.Elliptic.Canonical.PowerPullback
+import ComplexGeometry.Surface.Fibration.Intersection.PullbackDegreeTest
+import ComplexGeometry.Surface.MinimalModel.CanonicalTest
+import ComplexGeometry.Surface.Elliptic.Classification.PositiveGenusCases
+import ComplexGeometry.Surface.Elliptic.Canonical.PowerPullback
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Curve.RiemannRoch.SectionBounds
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Projection.ProjectionDimension
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
 
 /-!
 # The converse canonical curve test for elliptic surfaces of algebraic dimension two

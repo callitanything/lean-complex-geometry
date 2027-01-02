@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Adjunction
+public import ComplexGeometry.Fibration.DirectImage.Map
 
 /-!
 # The canonical map of a line to the direct image of its pullback

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
-public import ComplexGeometry.Surface.Intersection.Local.TransverseLength
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+import ComplexGeometry.Surface.Intersection.Local.TransverseLength
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Repeated components and the finiteness of transverse intersections

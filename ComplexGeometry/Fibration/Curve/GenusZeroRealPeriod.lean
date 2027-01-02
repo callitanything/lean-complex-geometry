@@ -1,6 +1,8 @@
 module
-public import ComplexGeometry.Fibration.Sphere.Period.RealRestriction
-public import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Fibration.Sphere.Period.RealRestriction
+import ComplexGeometry.Curve.Topology.CurveBetti
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
 
 /-! # Real periods on fibers over a genus-zero curve -/
 

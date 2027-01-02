@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Bundle
-public import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+import ComplexGeometry.Surface.Ruled.Bundle
+import ComplexGeometry.Manifold.FiberBundle.BundleSubmersion
+public import ComplexGeometry.Fibration.RegularFiber.FiberCoordinate
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Manifold.FiberBundle.BundleChart
+import ComplexGeometry.Manifold.Immersion.EquationRetraction
 
 /-!
 # Recognizing holomorphic bundles with fiber the projective line

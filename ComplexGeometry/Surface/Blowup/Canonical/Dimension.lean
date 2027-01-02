@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.DirectImage.Bidiscs
-public import ComplexGeometry.Sheaf.Stein.PairDimension
+import ComplexGeometry.Surface.Blowup.DirectImage.Bidiscs
+import ComplexGeometry.Sheaf.Stein.PairDimension
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
 
 /-!
 # A point blow-up has cohomological dimension at most one

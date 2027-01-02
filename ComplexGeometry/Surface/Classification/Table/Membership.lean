@@ -1,12 +1,21 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.Numbers
-public import ComplexGeometry.Surface.Classification.Table.NegativeBetti
-public import ComplexGeometry.Surface.Classification.ClassDimensions
+import ComplexGeometry.Surface.Classification.Table.NegativeBetti
+import ComplexGeometry.Surface.Classification.ClassDimensions
 public import ComplexGeometry.Surface.Classification.GeneralType
-public import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
-public import ComplexGeometry.Surface.MinimalModel.Reduction
-public import ComplexGeometry.Torus.FirstBetti
+import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Torus.FirstBetti
+public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Classification.Table.Negative
+public import ComplexGeometry.Surface.Kodaira.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
+import ComplexGeometry.Surface.Kodaira.Order
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # Geometric membership and disjointness for every choice of minimal model

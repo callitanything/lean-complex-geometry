@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Section.Nonzero
+public import ComplexGeometry.LineBundle.Section.Operations
+public import ComplexGeometry.Surface.LinePair.Section.Bundle
+import ComplexGeometry.Surface.Period.Potential.SmoothExtension
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Smoothness of the rows of a pair

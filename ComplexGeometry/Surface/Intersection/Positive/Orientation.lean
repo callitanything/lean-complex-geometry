@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Positive.Proportionality
+public import ComplexGeometry.Surface.Intersection.Positive.RationalApproximation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The sign of a positive cup product

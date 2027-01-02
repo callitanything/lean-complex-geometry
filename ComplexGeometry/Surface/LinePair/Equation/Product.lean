@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Equation.Projection
+public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # The product rule for the projected operator

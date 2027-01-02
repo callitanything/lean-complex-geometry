@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Dolbeault.ParitySymbol
+import ComplexGeometry.Analysis.Dolbeault.ParitySymbol
+public import ComplexGeometry.Analysis.Dolbeault.FirstJet
+public import ComplexGeometry.Analysis.Dolbeault.ParityCoordinates
+import ComplexGeometry.Analysis.Dolbeault.FirstOrderSymbol
+import ComplexGeometry.Analysis.Dolbeault.LocalSymbol
 
 /-! # Invertibility of the actual Dolbeault section commutator -/
 

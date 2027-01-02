@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Canonical.Exceptional
+import ComplexGeometry.Surface.Blowup.Canonical.Exceptional
 import ComplexGeometry.Surface.Blowup.Chart.AdaptedBlowup
 import ComplexGeometry.Surface.Blowup.Lift.GluingLifts
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import Mathlib.Geometry.Manifold.Diffeomorph
+import ComplexGeometry.Surface.Blowup.Chart.LocalCoordinates
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 
 /-!
 # Comparison of point blow-ups in different model coordinates

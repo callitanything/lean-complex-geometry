@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Connected.WeightedConnectedness
+import ComplexGeometry.Surface.Divisor.Connected.WeightedConnectedness
 public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Surface.Divisor.Connected.ConnectedReducedDivisor
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
 
 /-!
 # Connectedness of the support and of the intersection graph

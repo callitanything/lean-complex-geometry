@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Hopf.Contraction
-public import ComplexGeometry.Algebra.Character.CharacterSign
-public import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicCharacter
+import ComplexGeometry.Surface.Hopf.Contraction
+import ComplexGeometry.Algebra.Character.CharacterSign
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicCharacter
+public import ComplexGeometry.Analysis.Contraction.CompactContraction
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedCharacter
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import ComplexGeometry.Surface.Hopf.Deck
+import ComplexGeometry.Surface.Hopf.Fundamental
 
 /-!
 # The logarithmic character of the Hopf covering group

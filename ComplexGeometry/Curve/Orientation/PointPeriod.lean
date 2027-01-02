@@ -1,12 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.Chern.PointLogSingular
+import ComplexGeometry.Curve.Chern.PointLogSingular
 public import ComplexGeometry.Curve.Orientation.PointForm
 public import ComplexGeometry.LineBundle.Chern.Periods
 public import ComplexGeometry.Manifold.OneForm.Cohomology.LogPeriods
-public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
 public import TauCeti.Analysis.Normed.Module.Connected
 public import TauCeti.Geometry.Manifold.Metrizable
+public import ComplexGeometry.Curve.Point.Divisor
+import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamConnecting
 
 /-!
 # Periods of the form concentrated near a point

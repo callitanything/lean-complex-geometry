@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
+import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # Checking a frame on an open cover

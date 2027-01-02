@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.FrameIsoOver
+public import ComplexGeometry.Curve.Point.Kernel
+public import ComplexGeometry.LineBundle.Tensor.FrameSections
 public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.LineBundle.Tensor.FrameIsoOver
 
 /-!
 # A local frame of the source of a contraction with arbitrary coefficients

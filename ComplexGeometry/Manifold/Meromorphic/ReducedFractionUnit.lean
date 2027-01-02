@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Meromorphic.ReducedFraction
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
 
 /-!
 # One change of frame for both terms of a reduced quotient

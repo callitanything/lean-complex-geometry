@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Open.Restriction.ResolutionRestriction
-public import ComplexGeometry.LineBundle.Frame.LocalFrame
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.LineBundle.Frame.LocalFrame
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!

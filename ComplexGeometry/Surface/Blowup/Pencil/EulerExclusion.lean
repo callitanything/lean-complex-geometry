@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.PencilEuler
-public import ComplexGeometry.Surface.Blowup.Pencil.EulerFour
-public import ComplexGeometry.Surface.Anticanonical.Cubic
+import ComplexGeometry.Surface.Blowup.Pencil.PencilEuler
+import ComplexGeometry.Surface.Blowup.Pencil.EulerFour
+import ComplexGeometry.Surface.Anticanonical.Cubic
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # Compare the Euler characteristic of the pencil with its Betti numbers

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
-public import ComplexGeometry.Curve.Chart.CurveCharts
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Order of a scalar holomorphic germ on a curve

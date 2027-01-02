@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Evaluation.CochainNaturality
+import ComplexGeometry.Topology.Cohomology.Evaluation.CochainNaturality
 public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import ANNS.ChapterI.UCTNatural
 
 /-!
 # Evaluation of singular cohomology after a map of spaces or coefficients

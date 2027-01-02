@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
 import Mathlib.Algebra.Exact.Sequence
+public import ComplexGeometry.Sheaf.Cohomology.Basic
 
 /-!
 # Additivity of the difference of the first two cohomology dimensions

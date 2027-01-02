@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
-public import ComplexGeometry.Topology.Cohomology.Linear.HomologyPoints
+import ComplexGeometry.Topology.Cohomology.Linear.HomologyPoints
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # Restriction to the components of a product chart

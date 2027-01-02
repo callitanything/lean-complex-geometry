@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
 
 /-!
 # Numerical nonnegativity tested on irreducible curves

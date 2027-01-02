@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Period.Extension.SimpleTrace
-public import ComplexGeometry.Topology.Period.Cocycle.ProductPeriod
+import ComplexGeometry.Topology.Period.Cocycle.ProductPeriod
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlasPeriod
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
 
 /-!
 # A local extension test by punctured discs

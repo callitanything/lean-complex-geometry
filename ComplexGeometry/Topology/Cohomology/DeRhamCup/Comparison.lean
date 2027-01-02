@@ -5,6 +5,7 @@ public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ProductCochain
 public import TauCeti.Geometry.Manifold.DeRham.Wedge
 public import TauCeti.Geometry.Manifold.SmoothSingular.SingularCohomology
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
+public import ComplexGeometry.Topology.Cohomology.DeRhamCup.ChainFunctional
 
 /-!
 # The de Rham homomorphism is multiplicative

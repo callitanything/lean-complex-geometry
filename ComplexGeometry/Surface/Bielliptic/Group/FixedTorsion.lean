@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Bielliptic.Group.Type
-public import ComplexGeometry.Algebra.Lattice.Rotation.EllipticRotation
+import ComplexGeometry.Algebra.Lattice.Rotation.EllipticRotation
 import ComplexGeometry.Surface.Bielliptic.Group.SquarePeriods
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Fixed torsion points for the seven bi-elliptic actions

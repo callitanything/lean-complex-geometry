@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
+import ComplexGeometry.Surface.Blowup.Canonical.ExceptionalCurve
+import ComplexGeometry.Surface.Contraction.Exceptional
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # A point blow-down contracts a genuine exceptional curve

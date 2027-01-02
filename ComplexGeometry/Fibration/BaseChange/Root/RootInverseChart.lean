@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.BaseChange.Root.RootSheetGerm
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # The power map in the actual lifted charts of the root cover

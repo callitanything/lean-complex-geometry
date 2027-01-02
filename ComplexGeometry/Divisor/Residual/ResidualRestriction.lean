@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
+import ComplexGeometry.LineBundle.Morphism.DivisibilityOn
 public import ComplexGeometry.Divisor.Residual.ResidualSection
 
 /-!

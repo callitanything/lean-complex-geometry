@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.CommutingContractions
-public import ComplexGeometry.Surface.Exceptional.ExceptionalDisjoint
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import ComplexGeometry.Surface.MinimalModel.Sequence.CommutingContractions
+import ComplexGeometry.Surface.Exceptional.ExceptionalDisjoint
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+public import ComplexGeometry.Surface.Contraction.Manifold
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Exchanging the first two point blow-downs

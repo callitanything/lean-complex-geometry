@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Curve.Trace.TraceRestriction
-public import ComplexGeometry.LineBundle.Projection.PushforwardComparison
+import ComplexGeometry.Curve.Trace.TraceRestriction
+public import ComplexGeometry.Curve.Trace.OpenDifferentialTrace
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # The trace as a morphism of modules over the structure sheaf

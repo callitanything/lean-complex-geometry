@@ -5,6 +5,18 @@ public import ComplexGeometry.Surface.OneForm.Divisor.EulerBound
 public import ComplexGeometry.Surface.Intersection.Pairing.Torsion
 public import ComplexGeometry.Surface.Classification.PositiveDimension
 public import ComplexGeometry.Surface.MinimalModel.GeneralType
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.OneForm.Primitive.LinearCombination
+public import ComplexGeometry.Surface.OneForm.Wedge
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Divisor.Positive.Powers
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Intersection.Twisted.ChangePair
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 
 /-!
 # Strict positivity from a form with a zero and a nonzero exterior product

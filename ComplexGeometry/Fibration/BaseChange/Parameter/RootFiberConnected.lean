@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterProper
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootFiberHomeomorph
-public import ComplexGeometry.Topology.Map.Connected.ConnectedCentralFiber
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterProper
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootFiberHomeomorph
+import ComplexGeometry.Topology.Map.Connected.ConnectedCentralFiber
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
 
 /-!
 # Connectedness of all fibers of the root parameter

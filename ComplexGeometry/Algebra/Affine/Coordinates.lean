@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.FixedPoint
+import ComplexGeometry.Algebra.Affine.FixedPoint
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.Determinant
 
 /-!
 # Coordinates for a free affine transformation in complex dimension two

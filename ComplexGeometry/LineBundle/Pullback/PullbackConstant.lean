@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Trivial
-public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!
 # Triviality of a constant pullback of a line bundle

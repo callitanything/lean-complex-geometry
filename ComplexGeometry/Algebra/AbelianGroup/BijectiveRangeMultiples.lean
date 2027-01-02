@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.IndependentRationalPair
-public import ComplexGeometry.Algebra.AbelianGroup.RangeMultiples
+import ComplexGeometry.Algebra.AbelianGroup.IndependentRationalPair
+import ComplexGeometry.Algebra.AbelianGroup.RangeMultiples
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
 
 /-!
 # A dimension bound turning the two integral lifts into an isomorphism

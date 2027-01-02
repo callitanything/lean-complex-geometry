@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Change
-public import ComplexGeometry.Surface.Elliptic.Canonical.DirectImageFormula
-public import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+import ComplexGeometry.Fibration.DirectImage.Change
+import ComplexGeometry.Surface.Elliptic.Canonical.DirectImageFormula
+import ComplexGeometry.Fibration.Evaluation.Ratio.TransportRatio
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberCorrection
+import ComplexGeometry.LineBundle.Tensor.EvaluationChange
 
 /-!
 # The elliptic formula for every presentation of the canonical image

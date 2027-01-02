@@ -4,6 +4,9 @@ public import ComplexGeometry.Analysis.Hypersurface.Path.VanishingPaths
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Complex.Basic
+import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
 
 /-!
 # A direction with isolated intersection and paths avoiding a hypersurface

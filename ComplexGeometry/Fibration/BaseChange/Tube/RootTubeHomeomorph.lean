@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootFiberHomeomorph
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
-public import ComplexGeometry.Fibration.Curve.OpenCurveParameter
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootFiberHomeomorph
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.TubeHomeomorph
+import ComplexGeometry.Fibration.Curve.OpenCurveParameter
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # The original fiber over a nonzero value of a root parameter

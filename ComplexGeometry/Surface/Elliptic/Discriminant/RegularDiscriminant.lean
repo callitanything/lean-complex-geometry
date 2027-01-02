@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Period.PeriodData
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeDiscriminant
+import ComplexGeometry.Analysis.Lattice.Weierstrass.LatticeDiscriminant
+public import ComplexGeometry.Fibration.Period.Discriminant.Polynomial
 
 /-!
 # Nonvanishing of the extended discriminant on every regular fiber

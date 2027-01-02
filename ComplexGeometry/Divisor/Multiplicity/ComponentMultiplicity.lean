@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Arc.ArcComponentOrder
-public import ComplexGeometry.AnalyticSet.Arc.ComponentArc
-public import ComplexGeometry.Divisor.Arc.ArcOrderMap
+import ComplexGeometry.Divisor.Arc.ArcComponentOrder
+import ComplexGeometry.AnalyticSet.Arc.ComponentArc
+import ComplexGeometry.Divisor.Arc.ArcOrderMap
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
 
 /-!
 # Multiplicities in the removal of a reduced component

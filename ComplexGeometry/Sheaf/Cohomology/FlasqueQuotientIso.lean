@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Sheaf.Derived.Presentation.FirstComparison
-public import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotientEpi
-public import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotientMono
+import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotientEpi
+import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotientMono
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstQuotient
+public import Mathlib.Topology.Sheaves.Flasque
 
 /-!
 # The first derived direct image via any flasque presentation

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
-public import ComplexGeometry.Manifold.Embedding.EmbeddingLift
+import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
+import ComplexGeometry.Manifold.Embedding.EmbeddingLift
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Topology.Compactness.Paracompact
 
 /-!
 # Smooth compact curves on a surface with vanishing second Betti number

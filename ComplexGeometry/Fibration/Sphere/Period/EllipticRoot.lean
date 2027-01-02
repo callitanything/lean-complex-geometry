@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Period.EllipticMap
-public import ComplexGeometry.Fibration.BaseChange.Parameter.RootSurjectivity
-public import ComplexGeometry.Fibration.Connected.ProperFiberPaths
+import ComplexGeometry.Fibration.Sphere.Period.EllipticMap
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootSurjectivity
+import ComplexGeometry.Fibration.Connected.ProperFiberPaths
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # One elliptic target with surjective restrictions to all components on the root covers

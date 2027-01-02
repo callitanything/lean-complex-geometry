@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.IntersectionTransform
-public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
+import ComplexGeometry.Surface.Blowup.Numerical.IntersectionTransform
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionDivisor
+public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
+import ComplexGeometry.Surface.Blowup.Transform.SmoothTransform
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Separation of two curves by a single point blow-up

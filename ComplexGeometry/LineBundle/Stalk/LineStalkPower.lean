@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.LineBundle.Stalk.LineStalk
-public import ComplexGeometry.LineBundle.Section.Ratio
 
 /-!
 # Natural powers of a local section in the stalk frame

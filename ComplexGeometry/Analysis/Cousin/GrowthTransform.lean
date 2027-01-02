@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Cousin.GrowthPartition
+public import ComplexGeometry.Analysis.Cousin.CauchyGrowth
 
 /-!
 # A solution of the inhomogeneous Cauchy–Riemann equation with polynomial growth

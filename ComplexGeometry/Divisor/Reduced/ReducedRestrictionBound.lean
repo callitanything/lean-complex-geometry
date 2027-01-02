@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.Curve.Point.Kernel
-public import ComplexGeometry.LineBundle.Bundle
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Curve.Point.Kernel
+import ComplexGeometry.LineBundle.Bundle
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import Mathlib.LinearAlgebra.Dimension.Localization
 
 /-!
 # Loss of sections along a reduced hypersurface

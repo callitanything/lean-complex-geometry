@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Canonical.Basic
 public import ComplexGeometry.LineBundle.Picard.Basic
 public import ComplexGeometry.Manifold.Canonical.Ring.Order
+import ComplexGeometry.LineBundle.Tensor.Iso
 
 /-!
 # Orders of holomorphic lines and the canonical order

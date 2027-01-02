@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Adjunction.SmoothCurveEuler
+import ComplexGeometry.Surface.Adjunction.SmoothCurveEuler
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
 
 /-!
 # Surface Riemann–Roch for integral combinations of smooth curves

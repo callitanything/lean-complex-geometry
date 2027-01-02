@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Inoue.TypeM.Data
 public import ComplexGeometry.Surface.Inoue.Group.IntegralPeriods
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Passing from integral eigenvector coordinates to the translation lattice

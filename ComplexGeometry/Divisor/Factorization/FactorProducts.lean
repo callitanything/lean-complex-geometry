@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Divisor.Factorization.FactorCover
-public import ComplexGeometry.Divisor.Equation.LocalPresentation
+import ComplexGeometry.Divisor.Equation.LocalPresentation
 public import ComplexGeometry.LineBundle.Section.ScalarSection
-public import ComplexGeometry.LineBundle.Section.Restriction
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
+import ComplexGeometry.AnalyticSet.Equation.MarkedPair
 
 /-!
 # Two sections expressed by the same finite family of lines

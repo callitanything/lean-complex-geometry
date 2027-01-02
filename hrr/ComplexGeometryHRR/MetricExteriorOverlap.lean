@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.Analysis.Dolbeault.ColumnTransition
 public import ANNS.ChapterIII.UnitaryNormalForm
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ANNS.ChapterIII.BigradedWords
 
 @[expose] public section
 

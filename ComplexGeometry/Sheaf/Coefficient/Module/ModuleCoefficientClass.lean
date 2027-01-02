@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientSections
-public import ComplexGeometry.Sheaf.DirectImage.Projection.ProjectionComparison
+import ComplexGeometry.Sheaf.DirectImage.Projection.ProjectionComparison
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantAlong
+public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
 
 /-!
 # Evaluation of coefficient sections represented over the same tube

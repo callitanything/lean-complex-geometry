@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.GeneralTypePeriods
-public import ComplexGeometry.Surface.OneForm.PeriodTangent
-public import ComplexGeometry.Surface.Fibration.Ramification.EulerBound
+import ComplexGeometry.Surface.OneForm.GeneralTypePeriods
+import ComplexGeometry.Surface.OneForm.PeriodTangent
+import ComplexGeometry.Surface.Fibration.Ramification.EulerBound
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.OneForm.Wedge
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
 
 /-!
 # The Euler inequality from period coordinates

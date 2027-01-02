@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Evaluation.TransverseNondivision
+import ComplexGeometry.Surface.Residue.Evaluation.TransverseNondivision
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Testing divisibility of sections on a single arc at each smooth point

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
-public import ComplexGeometry.Topology.FiberBundle.Transport.Monodromy
+import ComplexGeometry.Topology.FiberBundle.Transport.Monodromy
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Topology.Covering.Quotient
+import ComplexGeometry.Topology.Covering.Components.FundamentalIndex
 
 /-!
 # The image on first homology of a connected covering space

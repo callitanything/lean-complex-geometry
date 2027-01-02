@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.TransversePencil
-public import ComplexGeometry.LineBundle.Section.Ratio
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
 
 /-!
 # Proper intersections over a pencil and its square

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.SquarePullback
-public import ComplexGeometry.Surface.Period.Pointwise.RankOne
+import ComplexGeometry.Surface.Period.Potential.SquarePullback
+import ComplexGeometry.Surface.Period.Pointwise.RankOne
+public import ComplexGeometry.Surface.Period.Pointwise.Volume
+public import ComplexGeometry.Surface.Period.Potential.SquaredNorm
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
 
 /-!
 # The global two-form of local squared norms

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Edge.ImageSyzygy
+public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstEdge
 
 /-!
 # Leray when every direct image is acyclic on the base

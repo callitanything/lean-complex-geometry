@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Map.Equations
-public import ComplexGeometry.Surface.Inoue.Family.LocalChoice
+import ComplexGeometry.Surface.Inoue.Family.LocalChoice
+import ComplexGeometry.Surface.Inoue.Period.Slice
 
 /-!
 # A common horizontal action near an Inoue fiber

@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.IntegralIntersection
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # The radical of a nonpositive integral form

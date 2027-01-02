@@ -5,6 +5,13 @@ import Oka.AnalyticFrames
 import Mathlib.LinearAlgebra.Dimension.Finite
 import ComplexGeometry.Sheaf.Module.Coordinates.TupleFiberRank
 import ComplexGeometry.Sheaf.Module.Rank.FreeTupleCoherent
+public import ComplexGeometry.Sheaf.Coherent.Basic
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+import ComplexGeometry.Sheaf.Module.Local.FiniteModuleStalk
+public import ComplexGeometry.Sheaf.Module.Tuple.TupleFiberBasis
+import ComplexGeometry.Sheaf.Module.Tuple.TupleProjection
 
 /-!
 # Fixed-rank local frames and locally free data

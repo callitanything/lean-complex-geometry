@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.IntegralBoundary
+import ComplexGeometry.Algebra.IntersectionMatrix.IntegralBoundary
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Adjoint classes beyond or on the isotropic ray

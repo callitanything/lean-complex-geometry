@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.ChartFunctions
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 public import Mathlib.Analysis.Complex.RemovableSingularity
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # A removable singularity for maps from a smooth complex curve

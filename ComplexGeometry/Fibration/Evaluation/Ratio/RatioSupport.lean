@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioExistence
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioExistence
 import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFiberOrder
 import ComplexGeometry.Fibration.VerticalDivisor.WholeFiberOrder
 import ComplexGeometry.Divisor.Weight.WeightedValues
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatioUnique
 
 /-!
 # The support and positivity of a fiber ratio

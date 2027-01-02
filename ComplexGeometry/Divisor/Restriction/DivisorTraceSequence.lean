@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Structure.DivisorFunctions
-public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstComparison
+import Oka.ModuleFlasque
 
 /-!
 # The divisor sequence on the inverse image

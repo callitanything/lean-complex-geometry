@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Exponential.Range
-public import ComplexGeometry.LineBundle.Chern.Exponent
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Exponential.Range
+import ComplexGeometry.LineBundle.Chern.Exponent
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.LineBundle.Chern.Operations
 
 /-!
 # Exponential lifts of positive powers when the second Betti number vanishes

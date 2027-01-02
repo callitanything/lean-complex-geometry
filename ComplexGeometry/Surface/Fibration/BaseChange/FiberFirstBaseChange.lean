@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberBoundaryVanishing
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberIdealIndex
+public import ComplexGeometry.Fibration.Parameter.FiberParameter
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageParameter
 
 /-!
 # Base change for the first cohomology of a full surface fiber

@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
-public import ComplexGeometry.Surface.Elliptic.Component.GenusOneComponents
+import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveGenus
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
+import ComplexGeometry.Surface.Fibration.Divisor.RelativeCanonicalDegree
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # The total canonical degree from a single nonvanishing evaluation

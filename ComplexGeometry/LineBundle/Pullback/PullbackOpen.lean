@@ -2,6 +2,14 @@ module
 
 public import ComplexGeometry.LineBundle.Section.Restriction
 public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Tactic.TypeStar
+public import ComplexGeometry.LineBundle.Pullback.Basic
+public import ComplexGeometry.Manifold.Open.OpenRestriction
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Analysis.Complex.Basic
+public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import ComplexGeometry.Topology.Covering.Homology.CoveringRetraction
 
 /-!
 # Pullback of sections over opens

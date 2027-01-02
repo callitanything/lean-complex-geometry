@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.LineBundle.DivisorFrames
+import ComplexGeometry.Divisor.LineBundle.DivisorTrivialization
 
 /-!
 # An injective evaluation from global generation by each nonzero section

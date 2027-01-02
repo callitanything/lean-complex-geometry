@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExtension
-public import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExtension
+import ComplexGeometry.Sheaf.InverseImage.Along.LocalAlongExt
+public import ANNS.ChapterII.CechBaseSections
+import ANNS.ChapterII.CechBaseExt
 
 /-!
 # A local isomorphism on a neighborhood induces one on the inverse image

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Coefficient
+import ComplexGeometry.Surface.Inoue.Upper.Coefficient
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Expansion
 
 /-!
 # Holomorphic functions of bounded height weight are constant on vertical lines

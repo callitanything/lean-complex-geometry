@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.HyperplaneSquare
-public import ComplexGeometry.Surface.ProjectivePlane.PencilRuling
-public import ComplexGeometry.Surface.Ruled.Numerical.CharacteristicNumbers
+import ComplexGeometry.Surface.ProjectivePlane.HyperplaneSquare
+import ComplexGeometry.Surface.ProjectivePlane.PencilRuling
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import ComplexGeometry.Surface.Classification.Table.Negative
+public import ComplexGeometry.Surface.ProjectivePlane.CoordinatePair
+import ComplexGeometry.Curve.Topology.CurveBetti
 
 /-!
 # A ruling with rational base on the blowup of a copy of the plane

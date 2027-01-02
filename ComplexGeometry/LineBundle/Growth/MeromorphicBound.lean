@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
-public import ComplexGeometry.LineBundle.Growth.Powers
-public import ComplexGeometry.Algebra.Polynomial.GrowthOnSupport
+import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
+import ComplexGeometry.LineBundle.Growth.Powers
+import ComplexGeometry.Algebra.Polynomial.GrowthOnSupport
 public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
-public import ComplexGeometry.Algebra.Polynomial.TranscendenceBound
+import ComplexGeometry.Algebra.Polynomial.TranscendenceBound
+public import ComplexGeometry.LineBundle.Section.Operations
+import ComplexGeometry.Divisor.Jet.QuotientValue
 
 /-!
 # Bounding the algebraic dimension by the complex dimension

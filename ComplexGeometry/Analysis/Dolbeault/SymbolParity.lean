@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Dolbeault.SymbolExact
+import ComplexGeometry.Analysis.Dolbeault.SymbolExact
+public import ANNS.ChapterIII.MixedWedgeSymbol
 
 /-!
 # Parity of the Dolbeault symbol

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.EvaluatedRelation
+import ComplexGeometry.Algebra.AlternatingForm.EvaluatedRelation
 public import ComplexGeometry.Topology.Cohomology.Rational.Cup
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+import ComplexGeometry.Algebra.AlternatingForm.CyclicProducts
 
 /-!
 # A rational pair with zero cup product in first Betti number three

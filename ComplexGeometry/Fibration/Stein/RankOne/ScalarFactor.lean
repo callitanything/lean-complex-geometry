@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.RankOne.VerticalConstant
-public import ComplexGeometry.Manifold.VectorField.VelocityCoordinates
+import ComplexGeometry.Fibration.Stein.RankOne.VerticalConstant
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Manifold.Submersion.SubmersionChart
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # A scalar factor through a submersion in rank one

@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Topology.Map.Components.FiberComponentSpace
-public import ComplexGeometry.Topology.Map.Components.ClopenTube
-public import ComplexGeometry.Topology.Excision.ProperCollapse
+import ComplexGeometry.Topology.Map.Components.ClopenTube
+import ComplexGeometry.Topology.Excision.ProperCollapse
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Topology.Maps.Proper.Basic
+import ComplexGeometry.Topology.Map.Components.SeparateFiberComponent
 
 /-!
 # Properness and separation for the space of fiber components

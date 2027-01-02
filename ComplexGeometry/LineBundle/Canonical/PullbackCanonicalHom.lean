@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
+import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
 public import ComplexGeometry.LineBundle.Canonical.Jacobian
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
 
 /-!
 # Derivatives at the zeros of a map from the canonical line under reparametrization

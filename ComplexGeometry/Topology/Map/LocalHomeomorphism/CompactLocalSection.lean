@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CompactInjectivity
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.CompactInjectivity
 public import Mathlib.Topology.Sets.Opens
+public import Mathlib.Topology.IsLocalHomeomorph
 
 /-!
 # Extending a section of a local homeomorphism across a compact set

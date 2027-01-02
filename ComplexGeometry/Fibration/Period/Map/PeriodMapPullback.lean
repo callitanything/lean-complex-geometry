@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticPeriods
-public import ComplexGeometry.Torus.EllipticCurve.BasisPullback
+import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticPeriods
+import ComplexGeometry.Torus.EllipticCurve.BasisPullback
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-!
 # A single holomorphic map realizing rational isomorphisms on all restrictions carrying a basis

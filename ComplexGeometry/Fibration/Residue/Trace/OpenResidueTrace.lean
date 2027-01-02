@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Trace.TraceRestriction
 public import ComplexGeometry.Fibration.Residue.Trace.OpenResidueForm
 public import ComplexGeometry.Fibration.Residue.Trace.Pairing
+public import ComplexGeometry.Curve.Trace.OpenDifferentialTrace
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTube
+public import ComplexGeometry.Topology.Map.Finite.FiniteTube
 
 /-!
 # The residue pairing over open subsets of the base

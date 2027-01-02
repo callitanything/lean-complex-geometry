@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Group.FixedTorsion
+import ComplexGeometry.Surface.Bielliptic.Group.FixedTorsion
 public import ComplexGeometry.Surface.Bielliptic.Group.Data
+public import ComplexGeometry.Surface.Bielliptic.Group.Type
+import ComplexGeometry.Algebra.Lattice.Complex.ProductLattice
 
 /-!
 # Realization of the seven generator pairs

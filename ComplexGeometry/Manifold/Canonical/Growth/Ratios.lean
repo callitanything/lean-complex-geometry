@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
-public import ComplexGeometry.Manifold.Canonical.Growth.Products
+import ComplexGeometry.LineBundle.Meromorphic.IndependentRatios
+import ComplexGeometry.Manifold.Canonical.Growth.Products
 public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
+public import ComplexGeometry.Manifold.Canonical.Ring.Basic
+import ComplexGeometry.Algebra.Polynomial.MonomialTest
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Independent meromorphic ratios of pluricanonical sections

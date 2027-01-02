@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Transport.FiberTransport
-public import ComplexGeometry.Topology.Map.Compact.CompatibleFamilies
+import ComplexGeometry.Topology.Map.Compact.CompatibleFamilies
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!

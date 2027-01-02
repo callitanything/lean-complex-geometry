@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.CechDeRham.HolomorphicImage
-public import ComplexGeometry.LineBundle.Chern.Lifting
+import ComplexGeometry.Topology.Cohomology.CechDeRham.HolomorphicImage
+import ComplexGeometry.LineBundle.Chern.Lifting
 public import ComplexGeometry.LineBundle.Chern.Comparison
 public import ComplexGeometry.Topology.Cohomology.Linear.AbelianGroups
 public import ComplexGeometry.Manifold.Hermitian.Hodge
+public import ComplexGeometry.Manifold.OneForm.Cohomology.ComplexPeriods
 
 /-!
 # Integral classes of type `(1, 1)`

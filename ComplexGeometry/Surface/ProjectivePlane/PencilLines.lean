@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.ParametrizedChart
 public import ComplexGeometry.Surface.ProjectivePlane.CoordinatePair
+public import ComplexGeometry.Curve.Sphere.Inversion
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Surface.ProjectivePlane.Atlas
 
 /-!
 # Lines through the first coordinate point, including the point at infinity

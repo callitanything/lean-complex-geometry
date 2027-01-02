@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rational.RationalSection
+import ComplexGeometry.Fibration.Sphere.Rational.RationalSection
 public import ComplexGeometry.Sheaf.Period.Rational.RationalSectionModule
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # Linear realization of rational sections by global holomorphic sections

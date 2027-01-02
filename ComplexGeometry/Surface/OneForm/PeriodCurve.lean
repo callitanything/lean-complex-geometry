@@ -1,10 +1,17 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Period.PeriodCurve
-public import ComplexGeometry.Curve.Canonical.OneFormSection
-public import ComplexGeometry.Manifold.OneForm.Period.Descent
-public import ComplexGeometry.Manifold.OneForm.Period.CurvePullback
-public import ComplexGeometry.Surface.OneForm.Wedge
+import ComplexGeometry.Manifold.OneForm.Period.PeriodCurve
+import ComplexGeometry.Curve.Canonical.OneFormSection
+import ComplexGeometry.Manifold.OneForm.Period.Descent
+import ComplexGeometry.Manifold.OneForm.Period.CurvePullback
+import ComplexGeometry.Surface.OneForm.Wedge
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Manifold.OneForm.Period.LatticePrimitives
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # The genus bound for independent periods on a surface

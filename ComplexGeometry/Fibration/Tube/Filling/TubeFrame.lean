@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 public import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Extending nonvanishing from one compact fiber

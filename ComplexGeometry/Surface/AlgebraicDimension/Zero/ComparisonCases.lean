@@ -1,8 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.BettiCases
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OnePeriod
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.ThreePeriods
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.BettiCases
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OnePeriod
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.ThreePeriods
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.OrderObstruction
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # Comparisons needed in algebraic dimension zero

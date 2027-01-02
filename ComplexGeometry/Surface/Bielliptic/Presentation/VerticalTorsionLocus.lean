@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Torus.TranslationProjection
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Torus.TranslationProjection
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # The vertical torsion locus as the fiber of a torus-valued map

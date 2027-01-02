@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Multiplicity.ComponentMultiplicity
-public import ComplexGeometry.Divisor.Component.ComponentWeights
-public import ComplexGeometry.Divisor.Component.SupportDivision
+import ComplexGeometry.Divisor.Multiplicity.ComponentMultiplicity
+import ComplexGeometry.Divisor.Component.ComponentWeights
+import ComplexGeometry.Divisor.Component.SupportDivision
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.LineBundle.Picard.Basic
 
 /-!
 # The Picard class of a section supported on a finite union of components

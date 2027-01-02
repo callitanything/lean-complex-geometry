@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.RegularEvaluation
-public import ComplexGeometry.Fibration.Canonical.FiberExtension
+import ComplexGeometry.Fibration.DirectImage.Frame.RegularEvaluation
+import ComplexGeometry.Fibration.Canonical.FiberExtension
 public import ComplexGeometry.Fibration.Section.FiberDimension
 public import ComplexGeometry.LineBundle.Sheaf.LocallyFree
+public import ComplexGeometry.Fibration.DirectImage.App
+public import ComplexGeometry.Fibration.Residue.FiberRestriction
 
 /-!
 # Extension of canonical powers from a direct image line

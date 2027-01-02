@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
-public import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
+import ComplexGeometry.Surface.Intersection.Pairing.RationalVanishing
+import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
 public import ComplexGeometry.Surface.Classification.Table.Negative
+public import ComplexGeometry.LineBundle.Chern.RationalChern
 
 /-!
 # A rational first Chern obstruction to a ruling

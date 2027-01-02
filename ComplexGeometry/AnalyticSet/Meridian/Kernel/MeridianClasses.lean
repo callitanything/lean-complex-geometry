@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Meridian.Local.Basic
-public import ComplexGeometry.AnalyticSet.Period.DiscCriterion
+import ComplexGeometry.AnalyticSet.Period.DiscCriterion
+public import ComplexGeometry.AnalyticSet.Basic
+public import ComplexGeometry.AnalyticSet.Period.DiscFilling
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
 
 /-!
 # Meridian classes that test extension

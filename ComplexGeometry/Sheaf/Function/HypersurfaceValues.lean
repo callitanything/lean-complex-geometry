@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Function.HolomorphicRestriction
-public import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
+import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
+public import ComplexGeometry.Sheaf.Function.ComplexValues
 
 /-!
 # Injection of real cohomology for compact analytic hypersurfaces

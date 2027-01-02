@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Curve.Degree.DegreeTwoVanishing
-public import ComplexGeometry.Divisor.Reduced.ReducedRestrictionBound
-public import ComplexGeometry.LineBundle.Tensor.Local
+import ComplexGeometry.Curve.Degree.DegreeTwoVanishing
+import ComplexGeometry.Divisor.Reduced.ReducedRestrictionBound
+import ComplexGeometry.LineBundle.Tensor.Local
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.LineBundle.Picard.Order
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.Curve.Point.Powers
 
 /-!
 # Restriction of a square to a reduced member

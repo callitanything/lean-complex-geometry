@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
+import ComplexGeometry.Sheaf.Coherent.FiniteCohomology
 public import ComplexGeometry.Sheaf.DirectImage.Projection.ModuleProjection
 public import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
+public import ComplexGeometry.Sheaf.Module.Scalar.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Constant scalars on the short exact rows of a module resolution

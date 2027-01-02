@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Support.SupportedTop
-public import ComplexGeometry.Topology.Cohomology.Support.LocalizeCup
+import ComplexGeometry.Topology.Cohomology.Support.SupportedTop
+import ComplexGeometry.Topology.Cohomology.Support.LocalizeCup
+public import ComplexGeometry.Topology.Cohomology.Support.ExtendSupport
+public import ComplexGeometry.Topology.Cohomology.Support.SupportedCup
+public import ComplexGeometry.Topology.Cohomology.Support.SupportedPoint
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
 
 /-!
 # Evaluation of a product localized at one point

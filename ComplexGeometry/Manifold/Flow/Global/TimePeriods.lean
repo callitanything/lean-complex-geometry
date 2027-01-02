@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Global.OrbitLattice
+import ComplexGeometry.Manifold.Flow.Global.OrbitLattice
+public import ComplexGeometry.Manifold.Embedding.EmbeddedAtlas
+public import ComplexGeometry.Manifold.Flow.Global.Basic
+public import ComplexGeometry.Topology.Lattice.TranslationPeriods
+import ComplexGeometry.Manifold.Flow.Global.FiberFlowAction
+import ComplexGeometry.Manifold.Flow.Global.TransitiveFiberFlow
 
 /-!
 # The common periods of a flow on a connected fiber

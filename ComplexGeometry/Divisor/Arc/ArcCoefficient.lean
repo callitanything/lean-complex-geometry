@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.Tube.Section.TubeGerm
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
 import ComplexGeometry.AnalyticSet.Arc.DetectingArc
 import ComplexGeometry.Curve.Map.PuncturedImage
+public import ComplexGeometry.Curve.Germ.CurveOrder
+import ComplexGeometry.Fibration.Curve.PulledParameter
 
 /-!
 # Reading a section on shrinking tubes along an arc

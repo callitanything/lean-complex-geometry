@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+import ComplexGeometry.Sheaf.Comparison.Real.IrregularityBound
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # Spanning by rational classes for maximal first Betti number

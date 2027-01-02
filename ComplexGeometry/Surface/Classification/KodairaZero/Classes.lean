@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.RegularSurface
-public import ComplexGeometry.Surface.Classification.KodairaZero.Bielliptic
-public import ComplexGeometry.Surface.Classification.KodairaZero.CanonicalOrder
+import ComplexGeometry.Surface.Classification.KodairaZero.RegularSurface
+import ComplexGeometry.Surface.Classification.KodairaZero.Bielliptic
+import ComplexGeometry.Surface.Classification.KodairaZero.CanonicalOrder
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Surface.Classification.KodairaZero.BettiEquality
+import ComplexGeometry.Surface.Classification.KodairaZero.FullPeriodTorus
+import ComplexGeometry.Surface.Classification.KodairaZero.Irregularity
 
 /-!
 # The four classes in algebraic dimension two and Kodaira dimension zero

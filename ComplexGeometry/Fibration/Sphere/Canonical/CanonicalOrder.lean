@@ -1,8 +1,21 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.CanonicalOrderFormula
-public import ComplexGeometry.Fibration.DirectImage.TrivialEvaluation
-public import ComplexGeometry.Fibration.Sphere.Canonical.RoundedLine
+import ComplexGeometry.Fibration.Canonical.CanonicalOrderFormula
+import ComplexGeometry.Fibration.DirectImage.TrivialEvaluation
+import ComplexGeometry.Fibration.Sphere.Canonical.RoundedLine
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
+import ComplexGeometry.Fibration.Evaluation.Ratio.RatioSupport
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
+import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerTest
 
 /-!
 # The canonical formula over the Riemann sphere

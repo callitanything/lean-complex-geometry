@@ -1,6 +1,6 @@
 module
-public import ComplexGeometry.Curve.Sphere.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+public import ComplexGeometry.Curve.Sphere.Charts
 
 /-! # Local multiplicities in the two sphere charts -/
 

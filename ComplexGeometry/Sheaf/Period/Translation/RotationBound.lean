@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Translation.RotatingFiber
+import ComplexGeometry.Sheaf.Period.Translation.RotatingFiber
+public import ComplexGeometry.Manifold.Product.ComplexProductModel
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Fibration.Tube.Comparison.ProductDetection
+import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticIrregularity
+import ComplexGeometry.Torus.Basic
+import ComplexGeometry.Torus.EllipticCurve.Nontrivial
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Bounding irregularity by the horizontal elliptic curve

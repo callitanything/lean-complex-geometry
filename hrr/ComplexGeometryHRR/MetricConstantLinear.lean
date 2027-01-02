@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.ConstantTensorIso
+import AtiyahSinger.Algebra.ExteriorTopology
 
 @[expose] public section
 

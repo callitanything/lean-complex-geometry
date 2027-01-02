@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Thom.ThomGenerator
+import ComplexGeometry.Topology.Thom.ThomGenerator
 public import TauCeti.Topology.VectorBundle.Orientation.EulerClass
-public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import ComplexGeometry.Topology.Homology.Singular.SimplicialChains
 
 /-!
 # Kernel of restriction to the complement of the zero section

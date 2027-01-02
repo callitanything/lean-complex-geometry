@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Disc.Trace.DiscImplicit
-public import ComplexGeometry.Analysis.PlaneCurve.VerticalFactor
+import ComplexGeometry.Analysis.Disc.Trace.DiscImplicit
+import ComplexGeometry.Analysis.PlaneCurve.VerticalFactor
+public import ComplexGeometry.Analysis.PlaneCurve.VerticalOrder
 
 /-!
 # A distinguished axis for a plane equation of positive vertical order

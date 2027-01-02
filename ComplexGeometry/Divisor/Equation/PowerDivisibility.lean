@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.CoprimeDivisors
-public import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
-public import ComplexGeometry.Manifold.Germ.GermCoordinates
+import ComplexGeometry.Divisor.Equation.CoprimeDivisors
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import ComplexGeometry.Manifold.Germ.GermCoordinates
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Divisibility of sections can be tested after a common positive power

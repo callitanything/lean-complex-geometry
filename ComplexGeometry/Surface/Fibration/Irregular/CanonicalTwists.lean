@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.CohomologyGrowth
-public import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
-public import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.Surface.Intersection.NegativePower
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Fibration.Divisor.NefCanonicalGenus
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
+import ComplexGeometry.LineBundle.Picard.TorsionLocalExtension
 
 /-!
 # Twists of pluricanonical bundles over a curve

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
 public import ComplexGeometry.Manifold.Product.ComplexProductModel
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Product
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
 
 /-!
 # Fiber-first coordinates on the product cover of a bi-elliptic surface

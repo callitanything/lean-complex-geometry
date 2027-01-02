@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.PowerDivisibility
-public import ComplexGeometry.Divisor.Weight.WeightedDivisibility
+import ComplexGeometry.Divisor.Equation.PowerDivisibility
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+import ComplexGeometry.Divisor.Equation.CoprimeDivisors
+import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Divisibility of sums and cancellation away from a divisor

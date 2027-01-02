@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Divisor.Arc.ArcOrder
 public import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociation
 import ComplexGeometry.AnalyticSet.Hypersurface.LocalAssociationRegular
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
 
 /-!
 # Comparing sections by their local equations

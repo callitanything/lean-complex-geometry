@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Cohomology.SerreDuality
+import ComplexGeometry.LineBundle.Cohomology.SerreDuality
 public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
 public import Mathlib.Algebra.BigOperators.Intervals
+import ComplexGeometry.Sheaf.Duality.Dimensions
 
 /-!
 # Euler characteristics and Serre duality

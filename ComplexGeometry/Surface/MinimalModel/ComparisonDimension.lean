@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.FactorDimension
-public import ComplexGeometry.Surface.MinimalModel.Uniqueness
+import ComplexGeometry.Surface.MinimalModel.FactorDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.MinimalModel.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The unique comparison in algebraic dimension at most one

@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Morphism.HomAction
-public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # Checking a direct image comparison on a basis

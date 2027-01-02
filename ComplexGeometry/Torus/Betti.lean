@@ -3,6 +3,17 @@ module
 public import ComplexGeometry.Torus.Characters
 public import ComplexGeometry.Torus.FirstBetti
 public import ComplexGeometry.Algebra.Affine.InvariantDimension
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Algebra.GroupExtension.Cyclic.CyclicRelations
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Canonical.Cover.Monodromy
+public import ComplexGeometry.Surface.TorusCover.TorusAction
+public import ComplexGeometry.Surface.TorusCover.TorusCoverOrder
+public import ComplexGeometry.Torus.Basic
+public import ComplexGeometry.Torus.Deck
+public import ComplexGeometry.Torus.Lift
+public import ComplexGeometry.Torus.TranslationProjection
 
 /-!
 # Betti numbers of surfaces covered by tori

@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Metric.Adjoint.Sections
+import ComplexGeometry.Surface.Metric.Adjoint.Sections
+public import TauCeti.Analysis.Calculus.CoordinateDeriv
+public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Hodge.Basic
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The kernel on one-forms

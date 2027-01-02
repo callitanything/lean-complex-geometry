@@ -1,8 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Embedding.SliceCoordinates
-public import ComplexGeometry.Curve.Chart.CurveParameter
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Closed transverse discs at smooth points of a fiber support

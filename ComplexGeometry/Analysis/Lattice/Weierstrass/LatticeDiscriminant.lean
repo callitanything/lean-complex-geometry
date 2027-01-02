@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.Range
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.Poles
-public import ComplexGeometry.Analysis.Lattice.Weierstrass.Cubic
-public import ComplexGeometry.Analysis.Residue.LogDerivativeSquare
+import ComplexGeometry.Analysis.Lattice.Weierstrass.Range
+import ComplexGeometry.Analysis.Lattice.Weierstrass.Poles
+import ComplexGeometry.Analysis.Lattice.Weierstrass.Cubic
+import ComplexGeometry.Analysis.Residue.LogDerivativeSquare
 public import ComplexGeometry.Fibration.Period.Discriminant.Polynomial
+import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
 
 /-!
 # Nonvanishing of the discriminant of a complex lattice

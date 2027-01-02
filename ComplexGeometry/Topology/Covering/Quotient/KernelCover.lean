@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Topology.Covering.Deck
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # A quotient of a covering group as the deck group of an intermediate map

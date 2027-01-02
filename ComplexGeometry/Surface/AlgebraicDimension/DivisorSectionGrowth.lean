@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
-public import ComplexGeometry.Sheaf.Cohomology.Euler.EulerBoundary
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactRiemannRoch
+import ComplexGeometry.Sheaf.Cohomology.Euler.EulerBoundary
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # Growth of holomorphic sections across an effective divisor

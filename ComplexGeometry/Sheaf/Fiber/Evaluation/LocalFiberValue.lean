@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberFirstValue
-public import ComplexGeometry.Sheaf.Fiber.Reduced.LocalReducedValue
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
 
 /-!
 # Evaluating a local section on a fiber with multiplicities

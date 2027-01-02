@@ -3,6 +3,7 @@ module
 public import ComplexGeometry.Curve.Chart.CurveParameter
 public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
 public import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # A uniformizing parameter in the ring of holomorphic curve germs

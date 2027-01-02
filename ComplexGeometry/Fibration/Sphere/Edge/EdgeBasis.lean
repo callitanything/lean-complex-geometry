@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Determinant.GlobalTupleBasis
-public import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
+import ComplexGeometry.Sheaf.DirectImage.Determinant.GlobalTupleBasis
+import ComplexGeometry.Fibration.Sphere.Edge.FirstEdge
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+import ComplexGeometry.Curve.Sphere.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Recovering the first cohomology of the total space from a global frame

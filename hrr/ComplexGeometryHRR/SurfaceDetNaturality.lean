@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometryHRR.SurfaceDetFiber
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ANNS.ChapterIII.ComplexTangent
 
 @[expose] public section
 

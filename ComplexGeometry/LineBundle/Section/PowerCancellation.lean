@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.TorsionHomology
+import ComplexGeometry.LineBundle.Chern.TorsionHomology
+public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Canceling a common power of line bundles

@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.SectionMap
-public import ComplexGeometry.LineBundle.Bundle
 
 /-!
 # Recognition of the projective plane by a net of square one

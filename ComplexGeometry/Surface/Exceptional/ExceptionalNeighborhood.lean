@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalLocalInverse
-public import ComplexGeometry.Manifold.Covering.Lift.CompactLocalInverse
+import ComplexGeometry.Surface.Exceptional.Coordinates.NormalLocalInverse
+import ComplexGeometry.Manifold.Covering.Lift.CompactLocalInverse
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import ComplexGeometry.Surface.Exceptional.Basic
 
 /-!
 # The neighborhood of a rational curve with normal line of degree minus one

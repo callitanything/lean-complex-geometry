@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.Root
 import Mathlib.Geometry.Manifold.Algebra.Monoid
+public import ComplexGeometry.LineBundle.Morphism.Iso
 
 /-!
 # Weighted tensor products indexed by a finite type

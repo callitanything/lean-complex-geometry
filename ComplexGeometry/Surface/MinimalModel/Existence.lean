@@ -1,6 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.MinimalModel.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Contraction.Descent.Decrease
+import ComplexGeometry.Surface.Contraction.Exceptional
+import ComplexGeometry.Surface.Contraction.Manifold
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Every compact complex surface admits a minimal model

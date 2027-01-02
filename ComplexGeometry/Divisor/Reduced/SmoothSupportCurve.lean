@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Smooth.SmoothComponents
-public import ComplexGeometry.Surface.Adjunction.SmoothCurveEuler
-public import ComplexGeometry.Curve.Divisor.ZeroDivisor
+import ComplexGeometry.Surface.Adjunction.SmoothCurveEuler
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
+import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
 
 /-!
 # Riemann–Roch and zero sets on the intrinsic curve of a smooth component

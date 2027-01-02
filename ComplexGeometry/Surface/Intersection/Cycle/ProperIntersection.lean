@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Length.Euler
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Intersection.Length.Euler
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # The local length formula for intersection with a compact divisor

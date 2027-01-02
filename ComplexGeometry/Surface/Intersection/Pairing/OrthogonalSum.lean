@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.WeightedTensor
+import ComplexGeometry.Surface.Intersection.Pairing.WeightedTensor
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Self-intersection of a sum of pairwise orthogonal divisors

@@ -3,6 +3,10 @@ public import ComplexGeometry.Fibration.BaseChange.LiftFiberHomeomorph
 public import ComplexGeometry.Fibration.BaseChange.MatchedLiftSubmersion
 public import ComplexGeometry.Fibration.Connected.SingleRegularFiber
 public import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
+public import ComplexGeometry.Fibration.BaseChange.MatchedFiberCover
+import ComplexGeometry.Fibration.BaseChange.MatchedLiftCompact
+import ComplexGeometry.Manifold.Covering.Lift.LiftValueHolomorphic
+import ComplexGeometry.Topology.Map.Connected.ProperTrace
 
 /-! # Connected fibers of the matched lift map -/
 

@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Curve.Sphere.Basic
 public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
-public import ComplexGeometry.LineBundle.Section.Ratio
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.Curve.Sphere.Charts
 
 /-!
 # The map to the Riemann sphere of a pencil without base points

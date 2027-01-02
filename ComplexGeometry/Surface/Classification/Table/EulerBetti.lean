@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
-public import ComplexGeometry.Topology.Betti.BettiDuality
+import ComplexGeometry.Surface.Classification.Table.EulerCharacteristic
+import ComplexGeometry.Topology.Betti.BettiDuality
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Topology.Betti.Euler
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Reduction
 
 /-!
 # Low first Betti numbers and Euler vanishing

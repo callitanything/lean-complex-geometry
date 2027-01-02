@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.MinimalModels
-public import ComplexGeometry.Surface.MinimalModel.OrderComparison
+import ComplexGeometry.Surface.Classification.KodairaZero.MinimalModels
+public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.Classification.KodairaZero.Recognition
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.MinimalModel.CanonicalOrder
 
 /-!
 # The first effective degree and the twelfth plurigenus

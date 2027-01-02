@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Divisor.DivisorLine
-public import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Addition of divisors and tensor product

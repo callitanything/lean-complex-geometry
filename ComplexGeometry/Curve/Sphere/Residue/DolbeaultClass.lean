@@ -1,6 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.Residue.LogSection
+import ComplexGeometry.Curve.Sphere.Residue.LogSection
+public import ComplexGeometry.Curve.Residue.Trace.Value
+public import ComplexGeometry.Curve.Sphere.Residue.LogClass
+public import ComplexGeometry.Sheaf.Duality.Trace
+import ComplexGeometry.Curve.Residue.PlaneIntegral
+import ComplexGeometry.Curve.Residue.Trace.Connecting
+import ComplexGeometry.Curve.Residue.Trace.Residue
 
 /-!
 # The logarithmic density in Dolbeault cohomology

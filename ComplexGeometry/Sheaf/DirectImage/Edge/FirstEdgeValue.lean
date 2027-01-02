@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.DirectImage.Local.SyzygyEvaluation
+public import ComplexGeometry.Sheaf.DirectImage.Edge.FirstEdge
 
 /-!
 # Values of the first higher direct image along maps into fibers

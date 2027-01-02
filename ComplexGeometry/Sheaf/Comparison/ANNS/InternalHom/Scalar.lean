@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.CanonicalLine
-public import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
 public import ANNS.ChapterII.InternalHomTensorIso
-public import ComplexGeometry.LineBundle.Sheaf.FullFaithful
-public import ComplexGeometry.LineBundle.Morphism.HomOnOfFrame
+import ComplexGeometry.LineBundle.Morphism.HomOnOfFrame
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Local scalar maps on a free module of rank one

@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Manifold.FiberBundle.BundleChart
-public import ComplexGeometry.Surface.EllipticBundle.Basic
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Manifold.FiberBundle.BundleChart
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.CoverPullback
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 public import Mathlib.Analysis.Convex.Contractible
+public import ComplexGeometry.Fibration.RegularFiber.FiberCoordinate
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Torus.TranslationProjection
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.Torus.Basic
 
 /-!
 # A universal covering for an elliptic bundle over an elliptic curve

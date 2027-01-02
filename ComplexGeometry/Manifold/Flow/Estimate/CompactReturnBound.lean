@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Estimate.VelocityPeriodBound
+import ComplexGeometry.Manifold.Flow.Estimate.VelocityPeriodBound
 public import Mathlib.Topology.Maps.Proper.Basic
+public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
+import Mathlib.Analysis.Complex.Trigonometric
 
 /-!
 # Uniform control of nonzero return times near a compact set

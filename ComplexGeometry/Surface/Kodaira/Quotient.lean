@@ -1,10 +1,17 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Rotation.IntegralRotation
-public import ComplexGeometry.Algebra.Lattice.Shear.ShearPeriod
-public import ComplexGeometry.Manifold.Canonical.Descent.CyclicVolume
+import ComplexGeometry.Algebra.Lattice.Rotation.IntegralRotation
+import ComplexGeometry.Algebra.Lattice.Shear.ShearPeriod
+import ComplexGeometry.Manifold.Canonical.Descent.CyclicVolume
 public import ComplexGeometry.Surface.Kodaira.Shear.ShearQuotient
-public import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.Kodaira.Tower
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryDescent
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Secondary Kodaira surfaces of every possible canonical order

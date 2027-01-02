@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.VerticalDivisor.VerticalDirectImage
 public import ComplexGeometry.Fibration.Evaluation.Floor.FloorDivisor
+import ComplexGeometry.Divisor.Residual.ResidualRestriction
 
 /-!
 # The vertical section remaining after removing whole fibers

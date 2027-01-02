@@ -2,8 +2,6 @@ module
 
 public import ComplexGeometry.LineBundle.Canonical.CanonicalOpenEquiv
 public import ComplexGeometry.LineBundle.Canonical.Jacobian
-public import ComplexGeometry.Manifold.Open.OpenRestriction
-public import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # Restriction of a canonical section agrees with the Jacobian isomorphism

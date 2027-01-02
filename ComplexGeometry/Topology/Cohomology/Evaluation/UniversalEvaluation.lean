@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Integral.IntegralCohomology
-public import ComplexGeometry.Topology.Period.Character.CochainCharacters
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Noetherian.Basic
 

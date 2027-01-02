@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Rational.FiberDegreeOne
+import ComplexGeometry.Surface.Ruled.Rational.FiberDegreeOne
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Intersection.Adjoint.Sections
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Two independent sections modulo a fiber

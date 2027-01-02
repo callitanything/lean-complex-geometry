@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.TripleCoverBetti
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
-public import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.TripleCoverBetti
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Surface.MinimalModel.Torsion
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # The triple cover test with trivial canonical bundle

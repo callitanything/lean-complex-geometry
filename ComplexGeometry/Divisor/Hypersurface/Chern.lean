@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Hypersurface.Adjunction
+import ComplexGeometry.Divisor.Hypersurface.Adjunction
 public import ComplexGeometry.LineBundle.Chern.RationalChern
+public import ComplexGeometry.Divisor.Hypersurface.Cartier
+public import ComplexGeometry.Divisor.NormalBundle.NormalLine
+import ComplexGeometry.LineBundle.Chern.Operations
 
 /-!
 # The canonical class of a smooth hypersurface

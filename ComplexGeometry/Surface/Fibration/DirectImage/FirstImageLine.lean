@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageRank
-public import ComplexGeometry.Fibration.Connected.SingleRegularFiber
-public import ComplexGeometry.LineBundle.Sheaf.FrameCoverIso
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageRank
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.LineBundle.Sheaf.FrameCoverIso
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleFiberRank
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLocallyFree
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageSpecialization
+import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
 
 /-!
 # The first image line of a genus one fibration

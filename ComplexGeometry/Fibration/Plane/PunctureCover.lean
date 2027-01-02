@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Plane.AxisSlitCover
-public import ComplexGeometry.Topology.Plane.FiniteAxis
-public import ComplexGeometry.Fibration.Plane.PunctureChart
+import ComplexGeometry.Topology.Plane.AxisSlitCover
+import ComplexGeometry.Topology.Plane.FiniteAxis
+import ComplexGeometry.Fibration.Plane.PunctureChart
 public import Mathlib.Analysis.Complex.Basic
+public import ComplexGeometry.Curve.Sphere.Inversion
+public import ComplexGeometry.Topology.Plane.PlaneCover
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Two planes through a prescribed point of a punctured sphere

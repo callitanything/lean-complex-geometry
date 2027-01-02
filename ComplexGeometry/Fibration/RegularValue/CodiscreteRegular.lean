@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
 public import Mathlib.Topology.DiscreteSubset
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Regular values near any point of a curve

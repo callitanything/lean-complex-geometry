@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.FiberBundle.Transition
-public import ComplexGeometry.Curve.Sphere.Automorphism.Family
+import ComplexGeometry.Curve.Sphere.Automorphism.Family
+public import ComplexGeometry.Curve.Sphere.Automorphism.FractionalLinear
 
 /-!
 # Holomorphic projective linear transitions of sphere bundles

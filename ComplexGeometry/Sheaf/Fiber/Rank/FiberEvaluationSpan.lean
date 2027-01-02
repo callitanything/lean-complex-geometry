@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
-public import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
+import ComplexGeometry.Sheaf.Fiber.Reduced.SmoothFiberScalar
+import ComplexGeometry.Sheaf.Module.Tuple.TupleExpansion
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # The values of a local basis span every image of evaluation at the point

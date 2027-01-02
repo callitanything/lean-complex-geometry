@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Prime.PrimeDisc
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.LocalGermEquiv
-public import ComplexGeometry.Analysis.Coordinate.RegularAxis
+import ComplexGeometry.Analysis.Hypersurface.Prime.PrimeDisc
+import ComplexGeometry.Analysis.Hypersurface.Reduced.LocalGermEquiv
+import ComplexGeometry.Analysis.Coordinate.RegularAxis
+public import ComplexGeometry.Analysis.Hypersurface.Prime.PrimePartition
 
 /-!
 # Locally constant selections on a prime hypersurface germ

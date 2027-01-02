@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.Algebraic
-public import ComplexGeometry.Surface.AlgebraicDimension.One.ModelClassification
-public import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.Classification.Table.Algebraic
+import ComplexGeometry.Surface.AlgebraicDimension.One.ModelClassification
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Table.Membership
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.MinimalModels
 
 /-!
 # Combining the geometric alternatives in the three algebraic dimensions

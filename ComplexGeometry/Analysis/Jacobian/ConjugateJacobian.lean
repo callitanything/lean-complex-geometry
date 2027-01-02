@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
+import ComplexGeometry.Analysis.Jacobian.TriangularJacobian
+public import ComplexGeometry.Analysis.PuncturedSpace.Hopf
 
 /-!
 # The Jacobian in triangular coordinates

@@ -1,9 +1,24 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Modification.HighPower
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.LinePairAlternative
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
-public import ComplexGeometry.Surface.Intersection.Curvature.Blowup
+import ComplexGeometry.Surface.LinePair.Modification.HighPower
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.LinePairAlternative
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.LinePair.Modification.Frame
+public import ComplexGeometry.Surface.LinePair.Modification.Transform
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.ResidualCase
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
+import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
+import ComplexGeometry.Surface.LinePair.Frame.Trivialization
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownLength
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The reduction to four vanishing section spaces

@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.VelocityDifferential
+import ComplexGeometry.Manifold.VectorField.VelocityDifferential
 public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 

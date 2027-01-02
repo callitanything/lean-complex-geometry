@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometry.Surface.Classification.Table.OrderColumn
 public import ComplexGeometry.Surface.Classification.Table.EulerRows
+public import ComplexGeometry.Surface.Classification.Table.Membership
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.EulerBetti
+import ComplexGeometry.Surface.MinimalModel.Invariants
 
 /-!
 # Recognizing K3 and Enriques models by the canonical order and the Euler number

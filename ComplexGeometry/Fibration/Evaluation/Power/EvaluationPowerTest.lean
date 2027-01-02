@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.EvaluationFactors
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderTorsion
+import ComplexGeometry.Fibration.Evaluation.EvaluationFactors
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderTorsion
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Exactly which positive powers are trivial

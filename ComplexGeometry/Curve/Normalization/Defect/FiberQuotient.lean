@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Fibration.DirectImage.Frame.DirectStalkCoefficients
+import ComplexGeometry.Manifold.Immersion.SurjectiveGerms
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # The vector space of branch germs modulo ambient functions

@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.Isotropic
-public import ComplexGeometry.Surface.Intersection.Adjoint.MovingPart
+import ComplexGeometry.Surface.Intersection.Adjoint.Isotropic
+import ComplexGeometry.Surface.Intersection.Adjoint.MovingPart
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Intersection.IsotropicPencil
 
 /-!
 # Free pencils in the strict index case

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.IntegralLattice
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Rat.Floor
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # A vector of pairing one with a fiber class

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.TypeM.Characters
-public import ComplexGeometry.Surface.Inoue.Group.NCharacters
-public import ComplexGeometry.Surface.Inoue.Action.Diagonal
+import ComplexGeometry.Surface.Inoue.TypeM.Characters
+import ComplexGeometry.Surface.Inoue.Group.NCharacters
+public import ComplexGeometry.Surface.Inoue.Basic
+import ComplexGeometry.Algebra.Affine.UpperHalfPlane.LevelCharacters
 
 /-!
 # The expanding eigenline of an Inoue group

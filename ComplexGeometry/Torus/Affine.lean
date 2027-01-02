@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Torus.Hom
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Torus.Hom
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import ComplexGeometry.Torus.TranslationProjection
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Translations and affine maps on translation quotients

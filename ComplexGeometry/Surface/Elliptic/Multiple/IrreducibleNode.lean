@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFiber
-public import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberExtension
+import ComplexGeometry.Surface.Elliptic.Component.IrreducibleFiber
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberExtension
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Component.GenusOneMultiplicity
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import ComplexGeometry.Surface.Normalization.TotalDelta
 
 /-! # Singular irreducible multiple fibers -/
 

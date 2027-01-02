@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Resolution.ExactQuotientIso
-public import ComplexGeometry.Algebra.Homological.Resolution.InjectiveSequence
+import ComplexGeometry.Algebra.Homological.Resolution.ExactQuotientIso
+public import ComplexGeometry.Algebra.Homological.Boundary.DerivedBoundary
 
 /-!
 # Transporting the first derived object through an exact square

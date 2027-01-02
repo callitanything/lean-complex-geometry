@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.SupportedWeights
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Divisor.Residual.ResidualValue
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Divisor.Component.ReducedComponentSplit
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
 
 /-!
 # Numerical connectedness of a connected reduced compact curve

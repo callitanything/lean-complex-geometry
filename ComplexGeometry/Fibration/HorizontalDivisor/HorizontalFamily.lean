@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalTubeDisc
 public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalCurve
+import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
+import Mathlib.Topology.Algebra.Module.PerfectSpace
 
 /-!
 # Arbitrarily many transverse discs on a fixed tube

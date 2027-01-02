@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Normal.NormalRayDerivative
-public import ComplexGeometry.Surface.Exceptional.Coordinates.NormalSpan
+import ComplexGeometry.Surface.Exceptional.Normal.NormalRayDerivative
+import ComplexGeometry.Surface.Exceptional.Coordinates.NormalSpan
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressions
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionRegular
 
 /-!
 # The differential covers both the tangent line and the normal quotient

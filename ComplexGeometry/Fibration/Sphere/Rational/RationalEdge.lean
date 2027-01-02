@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Fibration.Parallel.RationalFirstEdge
-public import ComplexGeometry.Fibration.Plane.PunctureCover
-public import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Fibration.Plane.PunctureCover
+import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+import ComplexGeometry.Fibration.Plane.PunctureChart
+import Mathlib.Algebra.CharZero.Infinite
 
 /-!
 # Surjectivity of the rational edge map over a punctured sphere

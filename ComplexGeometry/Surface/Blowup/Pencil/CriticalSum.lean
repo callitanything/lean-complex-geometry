@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Pencil.CriticalPoints
-public import ComplexGeometry.Surface.Anticanonical.CriticalLength
+import ComplexGeometry.Surface.Blowup.Pencil.CriticalPoints
+import ComplexGeometry.Surface.Anticanonical.CriticalLength
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.LineBundle.Section.Jacobian.Section
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
 
 /-!
 # The sum of the pulled critical lengths on the blowup

@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.EqualBackbone
+import ComplexGeometry.Algebra.IntersectionMatrix.EqualBackbone
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Counting vertices of an equal-weight branch graph -/
 

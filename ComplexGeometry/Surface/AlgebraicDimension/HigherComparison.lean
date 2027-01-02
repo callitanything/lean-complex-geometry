@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.RiemannRoch
-public import ComplexGeometry.Surface.Divisor.Cohomology.HigherTwist
-public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.Surface.Divisor.Cohomology.HigherTwist
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
 
 /-!
 # Higher cohomology of any line in algebraic dimension two

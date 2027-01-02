@@ -2,8 +2,10 @@ module
 
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Constants
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.LinearEquiv
-public import ComplexGeometry.Topology.Homology.Singular.SingularPairing
+import ComplexGeometry.Topology.Homology.Singular.SingularPairing
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
+public import ANNS.ChapterII.SingularEdgeSpaces
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
 
 /-!
 # Evaluating the cohomology of the complex constant sheaf on integral homology

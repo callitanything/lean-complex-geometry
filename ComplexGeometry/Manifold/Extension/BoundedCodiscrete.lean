@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Curve.Removable.BoundedPuncture
+import ComplexGeometry.Curve.Removable.BoundedPuncture
 public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Geometry.Manifold.Complex
+import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
 /-!
 # Bounded holomorphic functions off a closed discrete set on a curve

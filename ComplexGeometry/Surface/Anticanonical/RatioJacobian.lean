@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Anticanonical.RatioLength
-public import ComplexGeometry.Surface.Intersection.Equation.CenteredJacobian
+import ComplexGeometry.Surface.Anticanonical.RatioLength
+import ComplexGeometry.Surface.Intersection.Equation.CenteredJacobian
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Intersection.Equation.ChartWedge
 
 /-!
 # The Jacobian of the pair of ratios

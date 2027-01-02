@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Intersection.ComponentIntersection
+import ComplexGeometry.Surface.Divisor.Tree.ReducedUnionGenus
 
 /-!
 # Arithmetic genus in terms of the irreducible components and their pairwise intersections

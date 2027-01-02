@@ -4,6 +4,7 @@ public import ComplexGeometry.Algebra.Homological.Boundary.DerivedBoundary
 public import ComplexGeometry.Fibration.Residue.PrincipalParts.Sequence
 public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Classes in the first higher direct image carried by principal parts

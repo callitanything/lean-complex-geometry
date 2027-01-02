@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeHomeomorph
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameter
+import ComplexGeometry.Fibration.Curve.OpenCurveParameter
 
 /-!
 # The unique base value determined by a nonzero root parameter

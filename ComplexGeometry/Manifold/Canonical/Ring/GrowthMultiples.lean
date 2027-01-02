@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Ring.Growth
+import ComplexGeometry.Manifold.Canonical.Ring.Growth
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 
 /-!
 # Recovering the Kodaira dimension from a progression of plurigenera

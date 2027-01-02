@@ -1,6 +1,11 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTransitionRoots
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTransitionRoots
 public import ComplexGeometry.LineBundle.Section.Power.IntegralFrameTransition
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Power.CompatibleFrameCover
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Flat frames with a common integral transition cocycle

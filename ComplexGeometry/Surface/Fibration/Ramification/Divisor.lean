@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Ramification.Fiber
-public import ComplexGeometry.Divisor.Weight.OtherFactors
+import ComplexGeometry.Divisor.Weight.OtherFactors
 
 /-!
 # The repeated components over a finite set of fibers

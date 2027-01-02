@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Charts.ParametricCharts
-public import ComplexGeometry.Analysis.Cauchy.ParameterDivision
+import ComplexGeometry.Analysis.Cauchy.ParameterDivision
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Equations for differences of sections on nearby fibers

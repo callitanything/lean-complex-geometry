@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.Coordinate.RegularCoordinates
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
-public import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Analysis.Coordinate.RegularCoordinates
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Analytic.Linear
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Straightening an equation detected by a transverse arc

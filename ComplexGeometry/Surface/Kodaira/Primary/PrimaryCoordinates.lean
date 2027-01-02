@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Presentation
-public import ComplexGeometry.Surface.EllipticBundle.Period.AffinePeriods
+import ComplexGeometry.Surface.EllipticBundle.Period.AffinePeriods
+public import ComplexGeometry.Surface.EllipticBundle.Character
+public import ComplexGeometry.Surface.EllipticBundle.FiberOrigin
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Holomorphic affine coordinates for primary Kodaira surfaces

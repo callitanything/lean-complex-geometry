@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+import ComplexGeometry.LineBundle.Section.Compact
 
 /-!
 # Exact section period of a rational twist over a compact connected curve

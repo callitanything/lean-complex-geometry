@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.Function.ComplexValues
+public import ANNS.ChapterII.TopologicalComparisonCochains
 
 /-!
 # A primitive of a Čech cocycle with locally constant coefficients

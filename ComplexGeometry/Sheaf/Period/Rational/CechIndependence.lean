@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
-public import ComplexGeometry.Sheaf.Period.Rational.PairIndependence
+import ComplexGeometry.Sheaf.Period.Rational.PairIndependence
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # Independence of rational Čech pairs in algebraic dimension zero

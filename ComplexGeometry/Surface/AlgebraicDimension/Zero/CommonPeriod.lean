@@ -1,8 +1,13 @@
 module
-public import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
-public import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
-public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
-public import ComplexGeometry.LineBundle.Exponential.Power
+import ComplexGeometry.Surface.Classification.Table.ClassVIINumerics
+import ComplexGeometry.Sheaf.Period.Rational.FullPeriods
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
+import ComplexGeometry.LineBundle.Exponential.Power
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+public import ComplexGeometry.Surface.Classification.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # A common integral period for the line bundles of a class VII surface

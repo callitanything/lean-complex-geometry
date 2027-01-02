@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Stein.CousinRestriction
-public import ComplexGeometry.Sheaf.DirectImage.Vanishing.FiberExactness
+import ComplexGeometry.Sheaf.Stein.CousinRestriction
+import ComplexGeometry.Sheaf.DirectImage.Vanishing.FiberExactness
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Open.Restriction.ResolutionRestriction
 
 /-!
 # Fiber neighborhoods covered by two acyclic opens

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
-public import ComplexGeometry.Curve.Divisor.Section.RatioFunction
+import ComplexGeometry.Fibration.DirectImage.RankOne.GenericTriviality
+import ComplexGeometry.Curve.Divisor.Section.RatioFunction
+public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+public import Mathlib.Topology.LocallyFinsupp
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.DirectImage.RankOne.IsolatedDirectFrame
+import ComplexGeometry.Fibration.DirectImage.RankOne.ProperDirectGerm
 
 /-!
 # The evaluation divisor of a line trivial on general fibers

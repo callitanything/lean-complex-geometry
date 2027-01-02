@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.GeneralType
-public import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
+import ComplexGeometry.Surface.Fibration.Ramification.GeneralType
+import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Fibration.Ramification.EulerTest
 
 /-!
 # Euler characteristics of compact surfaces mapping onto a curve

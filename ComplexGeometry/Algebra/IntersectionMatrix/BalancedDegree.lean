@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-! # Degree bounds for positive balanced graphs -/
 

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.RationalExtension.PairFormulas
+public import ComplexGeometry.Sheaf.Module.RationalExtension.Sheaf
 
 /-!
 # The two arrows of the triangular extension

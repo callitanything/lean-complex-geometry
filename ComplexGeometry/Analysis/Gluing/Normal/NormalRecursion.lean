@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Normal.NormalObstruction
+import ComplexGeometry.Analysis.Gluing.Normal.NormalObstruction
+public import ComplexGeometry.Analysis.Gluing.Majorant.MajorantSequence
+public import ComplexGeometry.Analysis.Gluing.Normal.NormalTransitions
+import ComplexGeometry.Analysis.Gluing.Arc.ArcCompatibility
 
 /-!
 # Successive solutions of the coordinate equations

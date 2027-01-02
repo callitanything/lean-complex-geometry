@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Derivative.LinearDeterminant
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Holomorphic dependence of a determinant on the entries

@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Regular.RegularLocusPullback
-public import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfacePullback
-public import ComplexGeometry.Topology.Map.Connected.ClosedImageDense
-public import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.AnalyticSet.Regular.RegularLocusPullback
+import ComplexGeometry.AnalyticSet.Hypersurface.HypersurfacePullback
+import ComplexGeometry.Topology.Map.Connected.ClosedImageDense
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.AnalyticSet.Component.RegularComponentCover
 
 /-!
 # Every component above an irreducible hypersurface maps onto it

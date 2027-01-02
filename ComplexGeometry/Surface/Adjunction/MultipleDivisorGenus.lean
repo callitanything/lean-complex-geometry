@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Adjunction.DivisorRiemannRoch
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Adjunction.DivisorRiemannRoch
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
 
 /-!
 # Arithmetic genera of nonreduced multiples of a divisor

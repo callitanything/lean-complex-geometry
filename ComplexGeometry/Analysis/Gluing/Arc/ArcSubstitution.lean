@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Majorant.GeometricMajorant
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import ComplexGeometry.Analysis.Gluing.Majorant.NonlinearBlocks
 
 /-!
 # Substitution of a formal arc in a multilinear series

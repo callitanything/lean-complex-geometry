@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Immersion.UniqueImmersion
+import ComplexGeometry.Manifold.Immersion.UniqueImmersion
 public import ComplexGeometry.Curve.Normalization.Basic
 public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+import ComplexGeometry.Manifold.Immersion.SurjectiveGerms
 
 /-!
 # Local defects of a curve normalization

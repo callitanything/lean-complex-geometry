@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.Characterization
-public import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Surface.EllipticBundle.Order
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+import ComplexGeometry.Surface.Classification.KodairaZero.Recognition
+import ComplexGeometry.Torus.FirstBetti
 
 /-!
 # The four pairs of irregularity and geometric genus

@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Path.AnalyticTrace
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Topology.Path
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Complex.Order
+import Mathlib.Data.EReal.Inv
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Paths preserving a finite list of vanishing conditions

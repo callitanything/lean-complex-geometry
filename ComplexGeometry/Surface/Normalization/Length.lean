@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Local.IsolatedBranchOrder
-public import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import ComplexGeometry.Surface.Normalization.Local.IsolatedBranchOrder
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.Basic
+import ComplexGeometry.Curve.Branch.BranchGermLength
+import ComplexGeometry.Manifold.Modification.FiberVanishing
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Local intersection length of a reduced equation

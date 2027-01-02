@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Transform.CenterDivisor
+import ComplexGeometry.Divisor.Component.NegativeRestriction
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.Surface.Blowup.Transform.TangentDivisor
 
 /-!
 # Degrees along a curve lifted to a point blow-up

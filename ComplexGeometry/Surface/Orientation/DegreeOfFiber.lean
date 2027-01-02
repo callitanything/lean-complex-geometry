@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Orientation.FiniteFiberDegree
+import ComplexGeometry.Surface.Orientation.FiniteFiberDegree
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # An integral pushforward formula from one finite regular fiber

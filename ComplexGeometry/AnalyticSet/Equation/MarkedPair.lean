@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Equation.ReducedPair
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.MarkedEquationsAt
+import ComplexGeometry.Analysis.Hypersurface.Reduced.MarkedEquationsAt
+public import ComplexGeometry.Analysis.Hypersurface.Reduced.MarkedEquation
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Local equations with a given pair of multiplicities

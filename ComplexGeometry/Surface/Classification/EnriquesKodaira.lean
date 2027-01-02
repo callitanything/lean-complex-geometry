@@ -1,10 +1,23 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.Assembly
-public import ComplexGeometry.Surface.Classification.Table.KodairaSurfaces
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Classification
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.KodairaDimension
-public import ComplexGeometry.LineBundle.Cohomology.SerreDuality
+import ComplexGeometry.Surface.Classification.Table.Assembly
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Classification
+import ComplexGeometry.Surface.AlgebraicDimension.Two.KodairaDimension
+public import ComplexGeometry.Surface.Classification.Table.Membership
+import ComplexGeometry.Surface.Classification.Table.CommonClass
+import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Curve.Topology.CurveBetti
+public import ComplexGeometry.Surface.Adjunction.AdjunctionGenus
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
+public import ComplexGeometry.Surface.Ruled.Rational.RationalRuling
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import ComplexGeometry.Surface.Classification.Table.NegativeBetti
 
 /-!
 # The Enriques–Kodaira classification of compact complex surfaces

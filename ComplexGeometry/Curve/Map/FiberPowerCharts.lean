@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Chart.CurveParameter
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 public import TauCeti.Analysis.Complex.RiemannSurface.LocalNormalForm
 
 /-!

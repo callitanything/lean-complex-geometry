@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Fibration.Parallel.RationalPunctures
-public import ComplexGeometry.Fibration.Sphere.Rational.ParallelUnique
+import ComplexGeometry.Fibration.Sphere.Rational.ParallelUnique
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # Unique holomorphic realization of rational higher direct image sections

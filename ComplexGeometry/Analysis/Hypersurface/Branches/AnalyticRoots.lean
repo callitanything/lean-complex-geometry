@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Disc.Trace.DiscRootBranch
-public import ComplexGeometry.Topology.Map.Finite.SeparatedRoots
+import ComplexGeometry.Analysis.Disc.Trace.DiscRootBranch
+import ComplexGeometry.Topology.Map.Finite.SeparatedRoots
+public import ComplexGeometry.Analysis.Hypersurface.Branches.GenericRoots
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # Holomorphic branches among the roots avoiding a second equation

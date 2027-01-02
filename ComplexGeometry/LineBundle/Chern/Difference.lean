@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.LineBundle.Chern.Multiple
-public import ComplexGeometry.LineBundle.Euler.LineEulerPullback
-public import ComplexGeometry.LineBundle.Euler.TensorAdditivity
+import ComplexGeometry.LineBundle.Euler.LineEulerPullback
+import ComplexGeometry.LineBundle.Euler.TensorAdditivity
 public import TauCeti.AlgebraicTopology.Cohomology.Point
+public import ComplexGeometry.LineBundle.Chern.Comparison
+public import ComplexGeometry.LineBundle.Euler.LineEulerClass
+public import ComplexGeometry.Topology.Cohomology.Linear.AbelianGroups
+import ComplexGeometry.Topology.Cohomology.Linear.CohomologyLinearMap
 
 /-!
 # Comparison of integral line classes with an undetermined integer coefficient

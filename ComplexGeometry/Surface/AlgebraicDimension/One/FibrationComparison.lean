@@ -3,6 +3,33 @@ module
 public import ComplexGeometry.Surface.AlgebraicDimension.One.Verticality
 public import ComplexGeometry.Fibration.Curve.CurveMapDescent
 public import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Combinatorics.SimpleGraph.Init
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Topology.Sheaves.Init
+public import ComplexGeometry.Analysis.PuncturedSpace.Punctured
+public import ComplexGeometry.Curve.Chern.PointChernEvaluation
+public import ComplexGeometry.Curve.Euler.CurveSectionIndex
+public import ComplexGeometry.Curve.SerreDuality.Basic
+public import ComplexGeometry.LineBundle.Chern.Operations
+public import ComplexGeometry.LineBundle.Euler.TensorAdditivity
+public import ComplexGeometry.Manifold.Topology.RealEmbedding
+public import ComplexGeometry.Manifold.Topology.SmoothRetraction
+public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactSupportCohomology
+public import ComplexGeometry.Sheaf.Open.Restriction.OpenCohomologyGerm
+public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionDifferential
+public import ComplexGeometry.Surface.Intersection.Euler.LocalProduct
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalBetti
+public import ComplexGeometry.Topology.Duality.FourManifold.IntegralDuality
+public import PaperLib.Analysis.SeveralComplexVariables.HartogsExtension.Figure
+public import TauCeti.Analysis.Normed.Module.Connected
 
 /-!
 # Uniqueness of a connected fibration on a surface of algebraic dimension one

@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Divisor.Reduced.ReducedSection
-public import ComplexGeometry.Divisor.Equation.LocalDivisibility
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 
 /-!
 # Dividing by a section of the reduced support

@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Fibration.BaseChange.Root.RootSheetGerm
-public import ComplexGeometry.Manifold.Covering.Lift.InverseSheets
+import ComplexGeometry.Manifold.Covering.Lift.InverseSheets
+import ComplexGeometry.Fibration.BaseChange.Root.RootBaseChange
+import ComplexGeometry.Fibration.BaseChange.Root.RootBranches
+import ComplexGeometry.LineBundle.Root.Presentation.Projection
 
 /-!
 # Pointwise roots and separation of sheets over a chart

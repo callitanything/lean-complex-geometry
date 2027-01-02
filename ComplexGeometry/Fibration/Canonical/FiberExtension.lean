@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.Canonical.FiberOrder
+import ComplexGeometry.Fibration.Canonical.FiberOrder
 public import ComplexGeometry.Fibration.Residue.FiberRestriction
 
 /-!

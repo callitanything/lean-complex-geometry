@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.Primitive.EulerNumber
-public import ComplexGeometry.Surface.OneForm.PeriodEuler
-public import ComplexGeometry.Surface.Classification.KodairaZero.Order
+import ComplexGeometry.Surface.OneForm.Primitive.EulerNumber
+import ComplexGeometry.Surface.OneForm.PeriodEuler
+import ComplexGeometry.Surface.Classification.KodairaZero.Order
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.PositiveDimension
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The Euler number of a minimal surface of general type with irregularity at least two

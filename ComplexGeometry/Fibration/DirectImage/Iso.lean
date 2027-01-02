@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Fibration.DirectImage.Map
 public import ComplexGeometry.Fibration.DirectImage.CurveDirectImage
+public import ComplexGeometry.LineBundle.Projection.PushforwardComparison
 
 /-!
 # An isomorphism from a multiplier bijective on tubes

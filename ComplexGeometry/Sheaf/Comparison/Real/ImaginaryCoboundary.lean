@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.RealCocycle
+import ComplexGeometry.Sheaf.Comparison.Real.RealCocycle
+public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
 
 /-!
 # Recognizing a real period after a holomorphic change of primitives

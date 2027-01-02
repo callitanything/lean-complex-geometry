@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Analysis.Gluing.Normal.InverseCoefficients
+import ComplexGeometry.Analysis.Gluing.Arc.AnalyticArc
+import ComplexGeometry.Analysis.Gluing.Arc.ConvergentArc
 
 /-!
 # Joint analyticity and normal derivative at infinity

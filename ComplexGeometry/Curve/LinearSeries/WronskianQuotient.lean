@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.LinearSeries.Wronskian
-public import ComplexGeometry.Curve.Degree.SimpleZerosDegree
-public import ComplexGeometry.Curve.Point.TensorDivision
+import ComplexGeometry.Curve.LinearSeries.Wronskian
+import ComplexGeometry.Curve.Degree.SimpleZerosDegree
+import ComplexGeometry.Curve.Point.TensorDivision
+public import ComplexGeometry.Curve.Point.Section
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
 
 /-!
 # Evaluation of the Wronskian quotient at the two points

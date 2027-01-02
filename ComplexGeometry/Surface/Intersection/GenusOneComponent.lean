@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RestrictResidual
+import ComplexGeometry.Surface.Intersection.RestrictResidual
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Intersection.StripComponent
+import ComplexGeometry.Surface.Normalization.Genus
 
 /-!
 # Horizontal components of zero canonical degree and zero total intersection

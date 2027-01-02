@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.OneForm.Wedge
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Identity
-public import ComplexGeometry.Manifold.Canonical.Section.PowerHartogs
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Identity
+import ComplexGeometry.Manifold.Canonical.Section.PowerHartogs
 
 /-!
 # Separating holomorphic forms by a pair with nonzero wedge

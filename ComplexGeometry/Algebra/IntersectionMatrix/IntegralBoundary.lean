@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.UpperApproximation
-public import ComplexGeometry.Algebra.IntersectionMatrix.BoundaryEstimate
+import ComplexGeometry.Algebra.IntersectionMatrix.UpperApproximation
+import ComplexGeometry.Algebra.IntersectionMatrix.BoundaryEstimate
+public import Mathlib.Basic.Real.Basic
+import ComplexGeometry.Algebra.IntersectionMatrix.BoundarySlope
 
 /-!
 # Integral pairs with nonpositive square and large Riemann–Roch term

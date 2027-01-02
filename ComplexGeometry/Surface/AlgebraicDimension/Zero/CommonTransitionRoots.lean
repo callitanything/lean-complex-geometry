@@ -1,5 +1,9 @@
 module
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CommonTransitionModels
+public import ComplexGeometry.LineBundle.Exponential.IntegralTransitions
+public import ComplexGeometry.Surface.Classification.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Roots of common integral transitions

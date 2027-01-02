@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
-public import ComplexGeometry.Surface.Divisor.Component.WeightDecrease
-public import ComplexGeometry.Surface.Divisor.Component.WeightedComponents
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+import ComplexGeometry.Surface.Divisor.Component.WeightDecrease
+import ComplexGeometry.Surface.Divisor.Component.WeightedComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # A numerically connected part of an effective divisor of square zero

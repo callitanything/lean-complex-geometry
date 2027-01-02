@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
-public import ComplexGeometry.Manifold.VectorField.VelocityCoordinates
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # The trajectory equation in local holomorphic coordinates

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.FiniteContractions
-public import ComplexGeometry.LineBundle.Canonical.JacobianRegular
-public import ComplexGeometry.Manifold.Modification.SingletonCriterion
+import ComplexGeometry.Surface.Divisor.Component.FiniteContractions
+import ComplexGeometry.LineBundle.Canonical.JacobianRegular
+import ComplexGeometry.Manifold.Modification.SingletonCriterion
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A modification criterion using two equations for each fiber

@@ -1,5 +1,10 @@
 module
 
+public import ComplexGeometry.Surface.LinePair.Equation.Connection
+public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 public import ComplexGeometry.Surface.LinePair.Coefficient.Holomorphicity
 
 /-!

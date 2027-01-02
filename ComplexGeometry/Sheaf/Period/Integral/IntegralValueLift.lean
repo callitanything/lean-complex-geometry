@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermLift
 
 /-!
 # Representatives of integral classes over a neighborhood of a given fiber

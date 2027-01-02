@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Analysis.Jet.Selection
-public import ComplexGeometry.Algebra.Polynomial.ExponentBox
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Bounding the dimension of a linear system by its attained exponents

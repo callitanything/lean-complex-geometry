@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Kodaira.Shear.ShearLevel
+public import ComplexGeometry.Surface.Inoue.Upper.Quotient
+import ComplexGeometry.Surface.Inoue.LevelCompact
 
 /-!
 # A compact set of representatives for an expanding extension of a shear lattice

@@ -1,6 +1,6 @@
 module
+public import ANNS.ChapterII.CechBaseSingular
 public import ComplexGeometry.Sheaf.Period.Exponential.NormPrimitive
-public import ComplexGeometry.Sheaf.Period.Exponential.TransitionValue
 
 /-! # Vanishing of a real period by locally constant norm transitions -/
 

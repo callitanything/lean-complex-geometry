@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Canonical.Jacobian
-public import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
-public import ComplexGeometry.AnalyticSet.Regular.RegularDensity
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
+import ComplexGeometry.AnalyticSet.Regular.RegularDensity
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # The determinant section and the locus of local biholomorphisms

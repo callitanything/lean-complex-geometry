@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackMap
+public import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullback
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+import ComplexGeometry.LineBundle.Stalk.LineStalkScalars
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
 
 /-!
 # Compatibility with restriction from the ambient manifold

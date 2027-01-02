@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.Rationalization
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomology
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalComparison
 
 /-!
 # Rational periods of integral classes

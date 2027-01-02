@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.ModuleExt
-public import ComplexGeometry.Sheaf.Module.Scalar.Function
+import ComplexGeometry.Sheaf.Module.Scalar.Function
 public import ComplexGeometry.Sheaf.Module.Tensor.Exact
 
 /-!

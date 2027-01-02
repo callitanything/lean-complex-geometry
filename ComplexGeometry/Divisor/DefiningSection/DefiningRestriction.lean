@@ -1,8 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.DefiningSection.Basic
-public import ComplexGeometry.Manifold.Open.OpenRestriction
-public import ComplexGeometry.LineBundle.Section.Restriction
+import ComplexGeometry.Manifold.Open.OpenRestriction
 
 /-!
 # A transverse defining section restricts to each open

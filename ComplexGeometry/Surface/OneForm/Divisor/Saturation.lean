@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.Divisor.Enlargement
-public import ComplexGeometry.LineBundle.Section.Tangent.ZeroSet
-public import ComplexGeometry.Surface.Divisor.Component.AnalyticSubset
-public import ComplexGeometry.Surface.OneForm.Divisor.Maximal
+import ComplexGeometry.Surface.OneForm.Divisor.Enlargement
+import ComplexGeometry.LineBundle.Section.Tangent.ZeroSet
+import ComplexGeometry.Surface.Divisor.Component.AnalyticSubset
+import ComplexGeometry.Surface.OneForm.Divisor.Maximal
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.OneForm.Divisor.Divisibility
+import ComplexGeometry.Surface.OneForm.Divisor.TangentMap
 
 /-!
 # The tangent map of a one-form with the divisorial zeros removed

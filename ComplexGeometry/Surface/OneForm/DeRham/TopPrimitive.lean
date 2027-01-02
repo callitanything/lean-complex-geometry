@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.DeRham.LocalPrimitive
+public import ComplexGeometry.Surface.OneForm.DeRham.ChartChange
+import ComplexGeometry.Surface.OneForm.DeRham.Change
+import ComplexGeometry.Surface.OneForm.DeRham.Primitive
 
 /-!
 # Local holomorphic primitives of sections of the canonical bundle

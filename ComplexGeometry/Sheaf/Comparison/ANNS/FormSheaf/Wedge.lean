@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Action
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseFormIntegral
+public import ANNS.ChapterI.NonnegativeCohomologyAdapter
+public import ANNS.ChapterIII.SerreContraction
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.BaseForm
 
 /-!
 # Products of forms on an open set

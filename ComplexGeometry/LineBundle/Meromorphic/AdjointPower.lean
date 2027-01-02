@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Meromorphic.EffectivePower
+import ComplexGeometry.LineBundle.Meromorphic.EffectivePower
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.LineBundle.Picard.Order
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Recovering a section from an effective power and a twisted successor

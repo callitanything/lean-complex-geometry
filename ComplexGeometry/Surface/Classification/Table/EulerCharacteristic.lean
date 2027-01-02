@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
-public import ComplexGeometry.Surface.MinimalModel.Reduction
-public import ComplexGeometry.Surface.MinimalModel.Square
+import ComplexGeometry.Fibration.SurfaceFiber.SurfaceBetti
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.MinimalModel.Square
 public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Topology.Betti.Euler
 
 /-!
 # Topological Euler characteristic and point contractions

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientScalar
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
 
 /-!
 # Complex scalars on the map from locally constant to holomorphic cohomology

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometryHRR.TriangleClass
 public import ComplexGeometry.Curve.Chern.PointChernEvaluation
+public import ComplexGeometry.Topology.Winding.Period
 
 @[expose] public section
 

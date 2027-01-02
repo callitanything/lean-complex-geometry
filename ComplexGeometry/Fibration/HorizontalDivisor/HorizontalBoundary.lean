@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalDisc
+public import ComplexGeometry.Fibration.HorizontalDivisor.HorizontalBox
 
 /-!
 # Removing all disc boundaries over a single open set

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
-public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+public import ComplexGeometry.LineBundle.Sheaf.FullFaithful
 
 /-!
 # Testing a line isomorphism after an epimorphism

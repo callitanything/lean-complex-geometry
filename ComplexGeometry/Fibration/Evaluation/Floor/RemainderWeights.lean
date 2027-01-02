@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberFloor
 import Mathlib.Tactic.FieldSimp
+public import Mathlib.Algebra.Order.Ring.Unbundled.Rat
+public import Mathlib.Data.Finset.BooleanAlgebra
+public import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Data.Rat.Floor
 
 /-!
 # Remaining multiplicities of a vertical divisor

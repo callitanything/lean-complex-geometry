@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Restriction.RingSheafEquivalence
+import ComplexGeometry.Sheaf.InverseImage.Restriction.RingSheafEquivalence
 public import ComplexGeometry.Sheaf.Open.Structure.OpenStructureIso
 
 /-!

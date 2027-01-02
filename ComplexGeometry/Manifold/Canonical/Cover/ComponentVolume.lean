@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
-public import ComplexGeometry.Manifold.Canonical.Descent.QuotientOrder
+import ComplexGeometry.Manifold.Canonical.Descent.QuotientOrder
 public import ComplexGeometry.Manifold.SectionWeight.WeightDescent
 public import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
+public import ComplexGeometry.Manifold.Canonical.Descent.VolumeCharacter
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 
 /-!
 # The tautological volume form on a connected component of a root cover

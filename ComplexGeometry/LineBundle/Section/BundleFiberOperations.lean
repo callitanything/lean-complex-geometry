@@ -1,9 +1,10 @@
 module
-public import ComplexGeometry.LineBundle.Section.TotalSpaceComparison
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.LineBundle.Bundle
+public import ComplexGeometry.LineBundle.Section.OfBundle
 
 /-!
 # Fiber operations and preferred coordinates

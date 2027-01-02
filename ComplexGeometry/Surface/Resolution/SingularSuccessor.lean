@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Resolution.MaximalMultiplicity
-public import ComplexGeometry.Surface.Resolution.Equation.ContactDrop
-public import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
+import ComplexGeometry.Surface.Resolution.Equation.ContactDrop
+import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityBound
+public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import ComplexGeometry.Surface.Blowup.Transform.TransformOrder
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Points of maximal multiplicity after a single blow-up

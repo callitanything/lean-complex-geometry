@@ -1,10 +1,19 @@
 module
 
-public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTube
-public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTransport
-public import ComplexGeometry.Fibration.LocalProduct.RegularProducts
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTube
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscTransport
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import ComplexGeometry.Analysis.HalfPlane.PuncturedDiscPower
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Topology.Map.Compact.TubeOnRange
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # A root of the projection over the regular punctured disc

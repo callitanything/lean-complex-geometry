@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Residue.Sum.StructureLiftQuotient
+import ComplexGeometry.Fibration.Residue.Sum.StructureLiftQuotient
 public import ComplexGeometry.Fibration.Residue.Sum.PrincipalPartDifferential
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Sequence
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
 
 /-!
 # Restriction of a prescribed ambient lift to a holomorphic curve

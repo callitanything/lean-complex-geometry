@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineCharacter
-public import ComplexGeometry.Surface.Inoue.Action.Diagonal
+import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineCharacter
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealUpperAffine
+public import ComplexGeometry.Surface.Inoue.Basic
 
 /-!
 # The two orientations of the cyclic quotient

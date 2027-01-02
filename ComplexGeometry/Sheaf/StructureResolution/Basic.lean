@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Open.Structure.OpenStructureBoundary
+public import ComplexGeometry.Algebra.Homological.Boundary.DerivedBoundary
+public import ComplexGeometry.Algebra.Homological.Resolution.InjectiveSequence
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.DirectImage.HigherImageSequence
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # A common presentation of the first direct image on the entire base

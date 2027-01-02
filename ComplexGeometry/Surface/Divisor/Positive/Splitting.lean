@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Index.IndexTheorem
-public import ComplexGeometry.Surface.Intersection.MovingSquare
-public import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
+import ComplexGeometry.Surface.Intersection.Index.IndexTheorem
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # A positive divisor cannot split into two nonzero orthogonal parts

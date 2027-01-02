@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Disc.Trace.DiscMoments
-public import ComplexGeometry.Analysis.Disc.Root.DiscStability
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # The generic number of distinct roots avoiding a second equation

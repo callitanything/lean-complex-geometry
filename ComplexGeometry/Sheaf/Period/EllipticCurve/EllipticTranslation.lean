@@ -1,11 +1,15 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.SquareIntertwining
+import ComplexGeometry.Algebra.LinearMap.SquareIntertwining
 public import ComplexGeometry.Torus.Affine
-public import ComplexGeometry.Torus.EllipticCurve.Multiplication
-public import ComplexGeometry.Sheaf.Finite.Cover.CompactCoverTrace
-public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticIrregularity
+import ComplexGeometry.Torus.EllipticCurve.Multiplication
+import ComplexGeometry.Sheaf.Finite.Cover.CompactCoverTrace
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.Sheaf.Period.EllipticCurve.EllipticIrregularity
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+import ComplexGeometry.Torus.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Translation invariance of first holomorphic cohomology on an elliptic curve

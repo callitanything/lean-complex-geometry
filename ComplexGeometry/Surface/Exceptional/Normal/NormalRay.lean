@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Normal.NormalModel
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import Mathlib.Geometry.Manifold.Algebra.Monoid
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # A transverse holomorphic line in every direction of the blow-up

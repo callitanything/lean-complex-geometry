@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Charts.ChartEquations
+import ComplexGeometry.Analysis.Gluing.Charts.ChartEquations
 public import ComplexGeometry.Analysis.Gluing.Charts.ChartLimit
 public import ComplexGeometry.Analysis.Gluing.Charts.ChartNormalization
+import Mathlib.Analysis.Normed.Group.AddTorsor
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Estimates from injective evaluation

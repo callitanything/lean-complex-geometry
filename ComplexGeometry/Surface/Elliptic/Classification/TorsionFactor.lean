@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.FiberTorsionGenus
-public import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
-public import ComplexGeometry.Fibration.Stein.Factorization
+import ComplexGeometry.Surface.Elliptic.Classification.FiberTorsionGenus
+import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
+import ComplexGeometry.Fibration.Stein.Factorization
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Surjections onto curves from surfaces of finite canonical order

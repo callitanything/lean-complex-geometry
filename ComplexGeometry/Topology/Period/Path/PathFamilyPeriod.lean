@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
+import ComplexGeometry.Topology.Period.Path.LocalPeriod
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Testing periods on a continuous family of paths

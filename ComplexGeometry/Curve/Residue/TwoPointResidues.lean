@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.LinearSeries.WronskianQuotient
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Curve.LinearSeries.WronskianQuotient
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+import ComplexGeometry.Curve.Degree.DegreeOneZero
+import ComplexGeometry.Curve.Degree.SimpleZerosDegree
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The two simple residues attached to a degree-zero line on a compact curve

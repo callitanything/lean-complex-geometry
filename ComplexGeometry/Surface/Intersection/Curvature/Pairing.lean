@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.LineBundle.Curvature.TensorProduct
-public import ComplexGeometry.LineBundle.Euler.EulerOperations
-public import ComplexGeometry.Surface.Period.Pointwise.Positive
-public import ComplexGeometry.LineBundle.Basic
-public import ComplexGeometry.Manifold.Function.HolomorphicLog
+import ComplexGeometry.LineBundle.Curvature.TensorProduct
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+public import ComplexGeometry.LineBundle.Curvature.Closedness
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.Period.Pointwise.Representatives
+import ComplexGeometry.LineBundle.Euler.TensorAdditivity
+import ComplexGeometry.Surface.Intersection.Curvature.UnitLocus
+import ComplexGeometry.Surface.Period.Pointwise.Orthogonality
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Representatives for the surface intersection form

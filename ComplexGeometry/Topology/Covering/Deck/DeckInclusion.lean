@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
 public import Mathlib.GroupTheory.Index
 import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Covering.Deck
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Inclusion of deck groups in a tower of covers

@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderPresentation
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderPresentation
 public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+import ComplexGeometry.Divisor.Weight.WeightedValues
 
 /-!
 # Detecting proportionality on a single fiber

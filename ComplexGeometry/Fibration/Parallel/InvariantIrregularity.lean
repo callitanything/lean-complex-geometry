@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Parallel.Irregularity
-public import ComplexGeometry.Fibration.Parallel.RegularRationalSections
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelEvaluation
+import ComplexGeometry.Fibration.Parallel.Irregularity
+import ComplexGeometry.Fibration.Parallel.RegularRationalSections
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelEvaluation
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+import ComplexGeometry.Fibration.LocalProduct.RegularProducts
 
 /-!
 # Detecting excess irregularity by an invariant rational class

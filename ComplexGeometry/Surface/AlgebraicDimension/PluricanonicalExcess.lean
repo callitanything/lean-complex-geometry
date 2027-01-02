@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
-public import ComplexGeometry.Surface.Intersection.AntiEffective
+import ComplexGeometry.LineBundle.Tensor.PowerHomDimension
+import ComplexGeometry.Surface.Intersection.AntiEffective
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.NegativePower
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The top cohomology term in the lower estimate for plurigenera

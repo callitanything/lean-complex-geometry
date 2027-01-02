@@ -1,8 +1,13 @@
 module
-public import ComplexGeometry.Curve.Sphere.Branched.SphereFraction
+import ComplexGeometry.Curve.Sphere.Branched.SphereFraction
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+public import ComplexGeometry.Curve.Sphere.Charts
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import ComplexGeometry.Curve.Sphere.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
 /-! # A dihedral rational map of the Riemann sphere -/
 

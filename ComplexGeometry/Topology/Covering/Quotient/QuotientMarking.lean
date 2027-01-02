@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Topology.Covering.Deck.CoverEquivalence
 public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+public import ComplexGeometry.Topology.Covering.Deck.DeckAction
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # Identifying the two groups of a conjugacy of quotient coverings

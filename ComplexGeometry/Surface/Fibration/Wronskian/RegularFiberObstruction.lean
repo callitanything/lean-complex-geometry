@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Wronskian.CohomologyGrowth
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
+import ComplexGeometry.Surface.Fibration.Wronskian.CohomologyGrowth
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Surface.Fibration.Divisor.NefCanonicalGenus
+import ComplexGeometry.Surface.Fibration.Wronskian.TwistedEstimate
+import ComplexGeometry.Surface.Intersection.NegativePower
 
 /-!
 # The cohomological obstruction from one connected regular fiber

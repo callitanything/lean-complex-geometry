@@ -1,7 +1,8 @@
 module
-public import ComplexGeometry.Surface.Elliptic.Period.LocalFiberPower
-public import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
-public import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Surface.Elliptic.Period.LocalFiberPower
+import ComplexGeometry.Surface.Elliptic.Equality.SmoothSupportPrimitive
+import ComplexGeometry.Manifold.Product.ProductDifferential
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
 
 /-! # A regular local power coordinate for a smooth primitive fiber -/
 

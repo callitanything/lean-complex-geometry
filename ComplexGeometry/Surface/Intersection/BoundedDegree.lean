@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.MemberEstimate
+import ComplexGeometry.Surface.Intersection.MemberEstimate
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Intersection.NonnegativeSystems
 
 /-!
 # Uniform bounds for sections of line bundles of bounded degree

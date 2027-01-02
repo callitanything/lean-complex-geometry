@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Lift.TransportCoveringLift
-public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscRoot
+import ComplexGeometry.Topology.Covering.Lift.TransportCoveringLift
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscRoot
+public import ComplexGeometry.Analysis.HalfPlane.PuncturedDiscPower
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
 
 /-!
 # Connected fibers of a continuous root on the punctured disc

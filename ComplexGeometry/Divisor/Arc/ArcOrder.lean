@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.LocalDivisibility
+import ComplexGeometry.Divisor.Equation.LocalDivisibility
 public import ComplexGeometry.Curve.Germ.CurveOrder
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.LineBundle.Section.Ratio
 
 /-!
 # Order of a section along a holomorphic arc

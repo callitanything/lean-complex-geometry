@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.Divisor.Meridian.IntrinsicMeridians
-public import ComplexGeometry.Divisor.Meridian.TransverseKernel
-public import ComplexGeometry.Divisor.Meridian.IndependentMeridians
+import ComplexGeometry.Divisor.Meridian.TransverseKernel
+import ComplexGeometry.Divisor.Meridian.IndependentMeridians
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.Divisor.Component.ComponentLocus
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The kernel on first homology of a hypersurface complement

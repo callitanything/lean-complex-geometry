@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Components.CoveringComponent
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.Covering.Basic
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Prescribing a lift in a chosen component

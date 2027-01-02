@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Ring.Order
 import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import ComplexGeometry.Manifold.Canonical.Section.PowerOperations
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
 
 /-!
 # The identity theorem for canonical powers

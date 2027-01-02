@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.HolomorphicSecondVanishing
-public import ComplexGeometry.Sheaf.DirectImage.FrameImage
+import ComplexGeometry.Surface.Fibration.DirectImage.HolomorphicSecondVanishing
+import ComplexGeometry.Sheaf.DirectImage.FrameImage
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstBoundary
+import ComplexGeometry.Divisor.Equation.LocalContraction
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberSecondImage
 
 /-!
 # Vanishing of the obstruction to restriction on a full surface fiber

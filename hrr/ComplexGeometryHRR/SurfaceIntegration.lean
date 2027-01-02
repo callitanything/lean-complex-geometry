@@ -4,6 +4,9 @@ public import ComplexGeometryHRR.CohomologyPairingComparison
 public import ComplexGeometryHRR.CompactIntegration
 public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Index
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 @[expose] public section
 

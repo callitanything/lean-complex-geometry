@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Curve.Branch.BranchConductor
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
+import ComplexGeometry.Curve.Branch.BranchConductor
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Germ.CurveGermParameter
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Normalization.DeltaInvariant
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
+public import ComplexGeometry.Surface.Normalization.TotalDelta
 
 /-!
 # A jet bound for normalization defects on a compact curve

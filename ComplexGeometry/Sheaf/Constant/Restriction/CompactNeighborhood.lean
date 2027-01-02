@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConstant
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConstant
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductConstant
+public import ANNS.ChapterII.CechBaseSingular
 
 /-!
 # Vanishing of a degree-one constant class near a compact subset

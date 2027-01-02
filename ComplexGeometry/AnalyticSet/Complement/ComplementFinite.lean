@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
-public import ComplexGeometry.Topology.Homology.DegreeOne.FiniteFirstHomology
+import ComplexGeometry.AnalyticSet.Complement.AnalyticHomology
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import Mathlib.RingTheory.Finiteness.Defs
 
 /-!
 # Finite generation from a nonempty analytic complement

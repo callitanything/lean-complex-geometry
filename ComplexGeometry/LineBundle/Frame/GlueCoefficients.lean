@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Gluing coefficients on a refinement of the line cover

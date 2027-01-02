@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Analysis.MeanValue.MeanRigidity
+import ComplexGeometry.Analysis.MeanValue.MeanRigidity
 public import ComplexGeometry.Analysis.MeanValue.DiscKernel
 
 /-!

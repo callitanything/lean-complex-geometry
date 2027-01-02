@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
-public import ComplexGeometry.Surface.Blowup.Transform.TotalTransform
+import ComplexGeometry.Divisor.DefiningSection.DefiningDivision
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Orders of products on discs and powers at points

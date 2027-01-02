@@ -1,9 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
 public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
-public import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.LineBundle.Meromorphic.PencilLine
+import ComplexGeometry.Surface.Blowup.Transform.TransformIntersection
 
 /-!
 # Class and arithmetic genus of the full fiber divisor

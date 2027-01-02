@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterRank
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import Mathlib.GroupTheory.Index
+public import Mathlib.Algebra.Module.Hom
+public import Mathlib.Algebra.Module.LinearMap.Defs
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Torsor.Defs
+import Mathlib.Data.EReal.Operations
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.MetricSpace.Bounded
+public import ComplexGeometry.Algebra.Character.CharacterRank
 
 /-!
 # Pulling back real characters

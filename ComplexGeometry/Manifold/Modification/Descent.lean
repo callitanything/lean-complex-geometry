@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Extension.CountableExtension
+import ComplexGeometry.Manifold.Extension.CountableExtension
 public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
-public import ComplexGeometry.Topology.Excision.ProperCollapse
+import ComplexGeometry.Topology.Excision.ProperCollapse
 
 /-!
 # Holomorphic descent under a modification with finite center

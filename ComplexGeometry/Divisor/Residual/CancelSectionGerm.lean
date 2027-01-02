@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Local.LengthAdditivity
+public import ComplexGeometry.LineBundle.Stalk.LineStalk
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import ComplexGeometry.Divisor.LineBundle.DivisorFrames
 
 /-!

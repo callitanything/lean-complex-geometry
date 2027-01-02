@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Two.Classification
-public import ComplexGeometry.Surface.MinimalModel.Meromorphic
+import ComplexGeometry.Surface.AlgebraicDimension.Two.Classification
+import ComplexGeometry.Surface.MinimalModel.Meromorphic
 public import ComplexGeometry.Surface.MinimalModel.Invariants
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.ProjectivePlane.Charts
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
 
 /-!
 # Classification of every minimal model in algebraic dimension two

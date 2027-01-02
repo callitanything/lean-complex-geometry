@@ -1,8 +1,10 @@
 module
 public import ComplexGeometry.LineBundle.Section.Power.FlatJacobian
-public import ComplexGeometry.LineBundle.Section.Jacobian.RatioDifferential
-public import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
+import ComplexGeometry.LineBundle.Section.Jacobian.RatioDifferential
+import ComplexGeometry.LineBundle.Morphism.CompositionDifferential
 public import ComplexGeometry.Manifold.OneForm.Holomorphic.WedgeCurve
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+import ComplexGeometry.Manifold.Open.OpenDifferential
 
 /-! # A flat coefficient at a transverse zero -/
 

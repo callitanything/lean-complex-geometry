@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelExtension
-public import ComplexGeometry.Topology.FiberBundle.Exact.ProductDeformation
-public import ComplexGeometry.Topology.FiberBundle.LocalProduct.NormalizedProduct
+import ComplexGeometry.Topology.FiberBundle.Exact.ProductDeformation
+import ComplexGeometry.Topology.FiberBundle.LocalProduct.NormalizedProduct
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Cohomology on a contractible product chart

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Cycle.SheetSum
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionPullback
+import ComplexGeometry.Surface.Intersection.Cycle.SheetSum
+import ComplexGeometry.Surface.Intersection.Local.IntersectionPullback
+public import ComplexGeometry.Surface.Intersection.Local.IntersectionAlgebra
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
 
 /-!
 # Intersection numbers under local biholomorphisms with a constant number of sheets

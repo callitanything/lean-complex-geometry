@@ -1,8 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Pullback.Basic
 public import ComplexGeometry.Curve.Point.Divisor
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # The Cartier divisor of a fiber of a map to a curve

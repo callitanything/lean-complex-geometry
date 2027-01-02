@@ -1,11 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.ProjectivePlane.RationalNet
-public import ComplexGeometry.Surface.Ruled.Rational.RulingNet
-public import ComplexGeometry.Surface.Classification.Table.NegativeBetti
+import ComplexGeometry.Surface.ProjectivePlane.RationalNet
+import ComplexGeometry.Surface.Ruled.Rational.RulingNet
+import ComplexGeometry.Surface.Classification.Table.NegativeBetti
 import ComplexGeometry.Surface.Classification.Table.RulingDimension
 import ComplexGeometry.LineBundle.Cohomology.SerreDuality
 import ComplexGeometry.Topology.Excision.ProperCollapse
+public import ComplexGeometry.Surface.Classification.Table.Negative
+import ComplexGeometry.Fibration.Connected.GeneralFibers
 
 /-!
 # Rationality for a ruling with base of genus zero

@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Canonical.PowerPullback
+import ComplexGeometry.Surface.Elliptic.Canonical.PowerPullback
 public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+import ComplexGeometry.Surface.Fibration.Intersection.FiberNumericalClass
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-!
 # Vanishing of the canonical square on a relatively minimal elliptic surface

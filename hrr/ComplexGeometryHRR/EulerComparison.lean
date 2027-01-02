@@ -3,6 +3,7 @@ module
 public import AtiyahSinger.Topology.EulerRootProduct
 public import ComplexGeometryHRR.OrientationSign
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 @[expose] public section
 

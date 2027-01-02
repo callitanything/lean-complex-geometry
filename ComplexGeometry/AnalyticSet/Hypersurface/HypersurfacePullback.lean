@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Pulling back a hypersurface by a local biholomorphism

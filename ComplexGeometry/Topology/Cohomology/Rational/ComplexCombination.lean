@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.AreaPrimitive
 public import ANNS.ChapterI.IntegralOrdinaryCoefficientMaps
+public import ANNS.ChapterII.SingularEdgeCover
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
 
 /-!
 # Complex linear combinations of rational singular cocycles

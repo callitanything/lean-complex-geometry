@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Immersion
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Slices in holomorphic coordinates

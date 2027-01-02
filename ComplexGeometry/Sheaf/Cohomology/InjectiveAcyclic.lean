@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Sheaf.Coherent.Grauert
 public import ComplexGeometry.Sheaf.Cohomology.Basic
 public import Oka.FiniteCohomology
 public import Oka.ModuleFlasque

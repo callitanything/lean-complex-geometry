@@ -1,11 +1,15 @@
 module
 
-public import ComplexGeometry.Algebra.Character.CharacterOrder
-public import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
-public import ComplexGeometry.Manifold.Quotient.DeckDescent
+import ComplexGeometry.Algebra.Character.CharacterOrder
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Manifold.Quotient.DeckDescent
 public import ComplexGeometry.Manifold.Canonical.Descent.VolumeCharacter
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import Mathlib.Topology.Covering.Deck
+public import ComplexGeometry.Manifold.Canonical.Ring.Order
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Canonical.Section.PowerIdentity
 
 /-!
 # The canonical order of an unramified quotient

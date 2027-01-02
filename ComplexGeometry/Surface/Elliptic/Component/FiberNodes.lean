@@ -1,8 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.FiberGraph
-public import ComplexGeometry.Surface.Elliptic.Component.LocalConfiguration
-public import ComplexGeometry.Surface.Fibration.Intersection.ComponentNode
+import ComplexGeometry.Surface.Elliptic.Component.FiberGraph
+import ComplexGeometry.Surface.Elliptic.Component.LocalConfiguration
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentNode
+public import ComplexGeometry.Curve.Branch.OrdinaryDoublePoint
+public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Divisor.Reduced.ReducedMultiplicity
+import ComplexGeometry.Surface.Divisor.Component.LocalSupport
+import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ComponentLocal
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-! # Nodal intersections in elliptic fibers with at least four components -/
 

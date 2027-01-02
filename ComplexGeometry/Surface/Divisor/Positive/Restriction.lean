@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Morphism.GlobalSectionMap
-public import ComplexGeometry.Divisor.LineBundle.LocalPower
-public import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
-public import ComplexGeometry.Sheaf.Stalk.StalkSectionGlue
+import ComplexGeometry.LineBundle.Morphism.GlobalSectionMap
+import ComplexGeometry.Divisor.LineBundle.LocalPower
+import ComplexGeometry.Sheaf.Stalk.StalkSectionGlue
+public import ComplexGeometry.Divisor.Structure.DivisorStalk
+public import ComplexGeometry.Manifold.Germ.ScalarGerm
+public import ComplexGeometry.Sheaf.Support.FiniteSupport
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Sheaf.LocallyFree
 
 /-!
 # From a compatible family of ambient germs to sections on a thickened divisor

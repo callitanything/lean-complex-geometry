@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Rational.RationalGluing
+import ComplexGeometry.Sheaf.Period.Rational.RationalGluing
 public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelRestriction
+public import ComplexGeometry.Sheaf.Period.Rational.RationalParallel
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.ProductBasis
 
 /-!
 # Sections of the first rational direct image on an arbitrary open set

@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Primitive.PrimitivePeriodFrame
-public import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveHolomorphicFrame
-public import ComplexGeometry.Fibration.Plane.PuncturePaths
+import ComplexGeometry.Sheaf.Period.Primitive.PrimitivePeriodFrame
+import ComplexGeometry.Sheaf.Period.Primitive.PrimitiveHolomorphicFrame
+import ComplexGeometry.Fibration.Plane.PuncturePaths
+public import ComplexGeometry.Fibration.IntegralFrame.Basic
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Manifold.Chart.ChartCovers
 
 /-!
 # Trivializing the integral local system using one holomorphic generator

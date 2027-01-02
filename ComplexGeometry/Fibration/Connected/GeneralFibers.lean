@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.CodiscreteFibers
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Recovering all connected fibers from the complement of a discrete set

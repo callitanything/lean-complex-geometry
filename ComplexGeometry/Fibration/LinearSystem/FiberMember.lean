@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.LinearSystem.Dimension
-public import ComplexGeometry.Fibration.LinearSystem.FiberGrowth
+import ComplexGeometry.Fibration.LinearSystem.Dimension
+import ComplexGeometry.Fibration.LinearSystem.FiberGrowth
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Tensor.Local
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
 # A member containing a full fiber over a genus-one base

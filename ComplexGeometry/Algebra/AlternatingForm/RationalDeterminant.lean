@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.AlternatingForm.IntegralTriple
+import ComplexGeometry.Algebra.AlternatingForm.IntegralTriple
 public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Data.Rat.Defs
 
 /-!
 # Rational determinants on a free abelian group of rank three

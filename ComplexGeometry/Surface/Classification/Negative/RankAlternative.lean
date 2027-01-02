@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
-public import ComplexGeometry.Surface.Intersection.RankOne.Fibration
-public import ComplexGeometry.Surface.Intersection.Adjoint.HalfIntegral
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.Intersection.RankOne.Fibration
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Rational fibers or numerical rank one

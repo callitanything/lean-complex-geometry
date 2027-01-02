@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Product.ProductCharts
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Swapping factors and rescaling time by a holomorphic unit

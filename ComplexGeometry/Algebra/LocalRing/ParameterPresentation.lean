@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.ParameterQuotient
-public import ComplexGeometry.Algebra.LinearMap.QuotientIndex
+import ComplexGeometry.Algebra.LocalRing.ParameterQuotient
+import ComplexGeometry.Algebra.LinearMap.QuotientIndex
 public import Mathlib.LinearAlgebra.Dimension.Localization
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.RingTheory.Finiteness.Cardinality
+public import ComplexGeometry.Algebra.LocalRing.ParameterAction
 
 /-!
 # Specialization of a finitely generated module over a principal ideal domain

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Smooth.SmoothComponents
+import ComplexGeometry.AnalyticSet.Smooth.SmoothComponents
+public import ComplexGeometry.AnalyticSet.Smooth.SmoothHypersurface
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
 
 /-!
 # A connected smooth component as a local representative of the whole hypersurface

@@ -7,6 +7,10 @@ public import ComplexGeometry.Sheaf.HolomorphicDeRham.TangentSheaf
 import ComplexGeometryHRR.TangentSheafIso
 public import ComplexGeometryHRR.TensorPresentation
 public import ComplexGeometryHRR.ThreefoldLine
+import ComplexGeometry.LineBundle.Sheaf.LocalFrames
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import AtiyahSinger.Topology.EvenCohomologyRing
 
 public section
 

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Linear
+import ComplexGeometry.Surface.Inoue.Upper.Linear
 public import ComplexGeometry.Surface.Inoue.Upper.Family.Conjugacy
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Equivariance
+import ComplexGeometry.Manifold.Open.OpenScalar
+import ComplexGeometry.Surface.Inoue.Action.Diagonal
+import ComplexGeometry.Surface.Inoue.HeightBound
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # An equivariant holomorphic lift is constant or triangular affine

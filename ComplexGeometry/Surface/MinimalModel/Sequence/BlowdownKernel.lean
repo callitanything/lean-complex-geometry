@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.ExceptionalAxis
-public import ComplexGeometry.LineBundle.Section.Differential.Normal
+import ComplexGeometry.Surface.Blowup.Transform.ExceptionalAxis
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Surface.Blowup.PointBlowupAtlas
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Fibration.RegularFiber.FiberDifferential
+import ComplexGeometry.Surface.Blowup.Canonical.Exceptional
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # The kernel of the differential of the blowdown along the exceptional line

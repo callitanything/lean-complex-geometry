@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
-public import ComplexGeometry.LineBundle.Canonical.JacobianRegular
-public import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.LineBundle.Canonical.JacobianRegular
+import ComplexGeometry.LineBundle.Section.Compact
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-!
 # Maps onto a curve of genus one without ramification

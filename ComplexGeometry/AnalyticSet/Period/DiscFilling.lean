@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # The necessary period test on discs filling in the ambient manifold

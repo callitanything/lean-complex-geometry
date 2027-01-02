@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.AnalyticSet.Hypersurface.ContainedHypersurface
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
 
 /-!
 # Removing one component of an effective divisor

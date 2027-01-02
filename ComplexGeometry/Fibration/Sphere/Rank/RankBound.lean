@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Rank.FirstRankBound
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstRank
+import ComplexGeometry.Sheaf.Fiber.Rank.FirstRankBound
+import ComplexGeometry.Fibration.Sphere.Rank.FirstRank
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Sheaf.FrameCover
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Fibration.Sphere.Rank.FirstLocallyFree
 
 /-!
 # A single smooth fiber bounds the rank over the whole sphere

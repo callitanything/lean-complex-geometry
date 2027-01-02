@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.Character.IntegralMultiple
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralPeriodInjection
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+import ComplexGeometry.Algebra.Character.IntegralMultiple
+import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
+public import ComplexGeometry.Topology.Cohomology.Integral.RationalPeriods
+import ComplexGeometry.Topology.Period.Character.CochainCharacters
 
 /-!
 # Rational classes in degree one have integral multiples when homology is finitely generated

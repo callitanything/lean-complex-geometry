@@ -1,5 +1,10 @@
 module
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.OneCurveMinimalPower
+public import ComplexGeometry.Curve.Point.Kernel
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.ReduceModChar
+import ComplexGeometry.LineBundle.Frame.FrameIso
 
 /-!
 # Successive section maps on cohomology

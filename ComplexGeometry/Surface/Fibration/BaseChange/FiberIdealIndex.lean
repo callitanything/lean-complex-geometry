@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstBoundary
-public import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
+import ComplexGeometry.Surface.Fibration.Divisor.FiberGenus
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
 
 /-!
 # The dimension of the cokernel and the obstruction to fiber restriction

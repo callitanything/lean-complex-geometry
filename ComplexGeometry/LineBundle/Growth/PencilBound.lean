@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.SectionIncrement
-public import ComplexGeometry.Algebra.Polynomial.GrowthOnSupport
+import ComplexGeometry.Divisor.Structure.SectionIncrement
+import ComplexGeometry.Algebra.Polynomial.GrowthOnSupport
+public import ComplexGeometry.LineBundle.Section.Operations
 
 /-!
 # A pencil without base points bounds the growth of the complete systems

@@ -1,9 +1,19 @@
 module
 
-public import ComplexGeometry.LineBundle.Curvature.Maximum
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
 public import ComplexGeometry.LineBundle.Pullback.Basic
 public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import ComplexGeometry.LineBundle.Curvature.Weight
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+public import ComplexGeometry.LineBundle.Curvature.Maximum
+import ComplexGeometry.LineBundle.Picard.Pullback
 
 /-!
 # The fiber norm of a section pulled back to a curve

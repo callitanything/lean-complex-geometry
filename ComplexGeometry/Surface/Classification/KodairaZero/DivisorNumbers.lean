@@ -1,11 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Classification.KodairaZero.PluricanonicalPart
-public import ComplexGeometry.Surface.Classification.KodairaZero.BettiEquality
-public import ComplexGeometry.Surface.Classification.KodairaZero.AdjointVanishing
-public import ComplexGeometry.Surface.Classification.KodairaZero.TopNumbers
-public import ComplexGeometry.Surface.Classification.KodairaZero.SuccessorNumbers
-public import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+import ComplexGeometry.Surface.Classification.KodairaZero.PluricanonicalPart
+import ComplexGeometry.Surface.Classification.KodairaZero.BettiEquality
+import ComplexGeometry.Surface.Classification.KodairaZero.AdjointVanishing
+import ComplexGeometry.Surface.Classification.KodairaZero.TopNumbers
+import ComplexGeometry.Surface.Classification.KodairaZero.SuccessorNumbers
+import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Nonempty pluricanonical divisors force two independent periods

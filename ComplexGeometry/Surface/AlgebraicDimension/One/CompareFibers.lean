@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.One.Descent
-public import ComplexGeometry.Manifold.Meromorphic.PullbackLaws
+import ComplexGeometry.Manifold.Meromorphic.PullbackLaws
+public import ComplexGeometry.Manifold.Meromorphic.Pullback
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Fiber sets and functions on the base after descent to a minimal model

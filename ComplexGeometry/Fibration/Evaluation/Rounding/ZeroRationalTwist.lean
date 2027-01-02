@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+import ComplexGeometry.Curve.Divisor.DivisorClass
 
 /-!
 # Clearing an empty rational divisor

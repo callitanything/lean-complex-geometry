@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.LineBundle.Canonical.CanonicalOpenEquiv
 public import ComplexGeometry.Topology.Map.Finite.FiniteTube
 public import ComplexGeometry.Manifold.Open.OpenDifferential
+public import ComplexGeometry.Curve.Trace.DifferentialTrace
+public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
 public import ComplexGeometry.Curve.Trace.DifferentialTraceGerm
 
 /-!

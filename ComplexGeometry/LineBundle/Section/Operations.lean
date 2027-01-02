@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Basic
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Tensor products and integral powers of line bundles

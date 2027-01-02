@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Degree.DegreeOneZero
-public import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
+import ComplexGeometry.AnalyticSet.Regular.SimpleEquation
 public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.Curve.Degree.Basic
+import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
 
 /-!
 # The degree of a line with a section having only simple zeros

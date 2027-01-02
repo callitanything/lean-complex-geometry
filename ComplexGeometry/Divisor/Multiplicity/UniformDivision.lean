@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Divisor.Equation.PowerDivisibility
-public import ComplexGeometry.Divisor.Multiplicity.MaximalDivision
-public import ComplexGeometry.LineBundle.Bundle
+import ComplexGeometry.Divisor.Equation.PowerDivisibility
+import ComplexGeometry.Divisor.Multiplicity.MaximalDivision
+import ComplexGeometry.LineBundle.Bundle
 public import Mathlib.RingTheory.Artinian.Module
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.LineBundle.Section.Ratio
+import ComplexGeometry.Divisor.Arc.FiniteArc
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A uniform bound on division by a section with a zero

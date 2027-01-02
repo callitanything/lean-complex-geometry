@@ -1,10 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.NumericalPart
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalSquare
-public import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
-public import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
-public import ComplexGeometry.Surface.Adjunction.DivisorClassEuler
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.NumericalPart
+import ComplexGeometry.Surface.Elliptic.Adjunction.AdjointEuler
+import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+import ComplexGeometry.Surface.Adjunction.DivisorClassEuler
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.CanonicalDegree
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.Intersection
+import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
 
 /-!
 # Effective divisors of nonnegative square in algebraic dimension zero

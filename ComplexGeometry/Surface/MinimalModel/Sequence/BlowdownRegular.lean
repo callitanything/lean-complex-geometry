@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdown
+import ComplexGeometry.Surface.Blowup.Canonical.Jacobian
+import ComplexGeometry.Surface.Blowup.Canonical.Modification
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A point blow-down is a local biholomorphism exactly on singleton fibers

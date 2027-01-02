@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
-public import ComplexGeometry.Divisor.Residual.DivisorFactorSequence
-public import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactCurveCohomology
+import ComplexGeometry.Divisor.Residual.DivisorFactorSequence
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactComponentInduction
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.Sheaf.Coherent.CompactCohomologyBounds
+import ComplexGeometry.Sheaf.Cohomology.CohomologySegments
 
 /-!
 # Cohomology bounds for a compact divisor on a surface

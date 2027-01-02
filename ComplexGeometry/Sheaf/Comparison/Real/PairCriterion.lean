@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.RealRepresentative
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodCriterion
+import ComplexGeometry.Sheaf.Comparison.Real.RealRepresentative
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodCriterion
+public import ComplexGeometry.Sheaf.Comparison.Real.CechScalar
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
+import ComplexGeometry.Sheaf.Comparison.Real.CechCombination
+import ComplexGeometry.Sheaf.Comparison.Real.CechRefinement
 
 /-!
 # Testing a real dependence modulo periods by imaginary primitives

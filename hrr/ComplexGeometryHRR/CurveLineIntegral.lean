@@ -2,6 +2,9 @@ module
 public import ComplexGeometryHRR.ThreefoldLine
 import ComplexGeometryHRR.CurveConvention
 public import ComplexGeometryHRR.OrientationSignValues
+import ComplexGeometry.Curve.Euler.CurveEulerDegree
+public import ComplexGeometry.Curve.Degree.Basic
+import ComplexGeometry.Surface.Intersection.Euler.LocalProduct
 /-!
 # The first Chern number of a line on a curve
 

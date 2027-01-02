@@ -1,12 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.IrreduciblePrimitive
-public import ComplexGeometry.Surface.Blowup.Pencil.IrreducibleTransform
-public import ComplexGeometry.Surface.Blowup.Pencil.StrictFiber
-public import ComplexGeometry.Surface.Blowup.Pencil.FiberLine
-public import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
-public import ComplexGeometry.Surface.Divisor.Component.IrreducibleDegreeOne
-public import ComplexGeometry.Surface.Elliptic.Classification.FiberTest
+import ComplexGeometry.Surface.Divisor.Component.IrreduciblePrimitive
+import ComplexGeometry.Surface.Blowup.Pencil.IrreducibleTransform
+import ComplexGeometry.Surface.Blowup.Pencil.StrictFiber
+import ComplexGeometry.Surface.Blowup.Pencil.FiberLine
+import ComplexGeometry.Surface.Divisor.Component.PositiveDegreeOne
+import ComplexGeometry.Surface.Divisor.Component.IrreducibleDegreeOne
+import ComplexGeometry.Surface.Elliptic.Classification.FiberTest
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Blowup.Pencil.Resolution
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Elliptic.Basic
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Reduced irreducible fibers and the elliptic fibration criterion

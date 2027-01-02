@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.FullPeriods
-public import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
-public import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.OneForm.FullPeriods
+import ComplexGeometry.Surface.AlgebraicDimension.CanonicalZeroCase
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
 
 /-!
 # A positive-genus image in the residual curve test

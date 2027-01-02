@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricCotangentHomeomorph
+public import AtiyahSinger.Geometry.CotangentSupport
 
 @[expose] public section
 

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.ComplementBettiAdd
-public import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+import ComplexGeometry.Divisor.Meridian.ComplementBettiAdd
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
 public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.Divisor.Meridian.TransverseLocus
+public import ComplexGeometry.LineBundle.Chern.Basic
 
 /-!
 # Removing disjoint smooth hypersurfaces with torsion Chern classes

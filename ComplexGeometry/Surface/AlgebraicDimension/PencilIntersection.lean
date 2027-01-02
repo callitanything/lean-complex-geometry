@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.BoundedDivisorIntersection
-public import ComplexGeometry.Surface.Divisor.Component.ComponentRestrictionBound
-public import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
-public import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+import ComplexGeometry.Surface.AlgebraicDimension.BoundedDivisorIntersection
+import ComplexGeometry.Surface.Divisor.Component.ComponentRestrictionBound
+import ComplexGeometry.Surface.Divisor.Component.ComponentProperness
+import ComplexGeometry.Surface.Intersection.Cycle.ProperIntersection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # Numerical triviality and absence of base points for pencils

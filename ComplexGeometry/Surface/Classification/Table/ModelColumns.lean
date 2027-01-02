@@ -1,8 +1,18 @@
 module
 
 public import ComplexGeometry.Surface.Classification.Table.Columns
-public import ComplexGeometry.Surface.Classification.Table.BoundsByClass
-public import ComplexGeometry.Surface.MinimalModel.Meromorphic
+import ComplexGeometry.Surface.Classification.Table.BoundsByClass
+import ComplexGeometry.Surface.MinimalModel.Meromorphic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.Table.Membership
+import ComplexGeometry.Curve.Topology.CurveBetti
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.Classification.ClassDimensions
+import ComplexGeometry.Surface.Classification.PositiveDimension
+import ComplexGeometry.Surface.Classification.Table.RulingDimension
+import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.Ruled.BaseBetti
+import ComplexGeometry.Surface.AlgebraicDimension.One.Recognition
 
 /-!
 # Algebraic dimension and first Betti number on the original surface

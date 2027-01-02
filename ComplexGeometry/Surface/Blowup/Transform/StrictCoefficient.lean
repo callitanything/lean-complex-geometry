@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Transform.StrictTransform
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # The total transform identity in fixed holomorphic frames

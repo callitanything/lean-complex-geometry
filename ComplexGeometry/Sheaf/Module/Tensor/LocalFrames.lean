@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleReindex
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleLocalTest
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleReindex
 public import ComplexGeometry.Sheaf.Module.Rank.LocalFrames
-public import ComplexGeometry.Sheaf.Module.Tensor.Frame
+import ComplexGeometry.Sheaf.Module.Tensor.Frame
+public import ComplexGeometry.Sheaf.Module.Tensor.Basic
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleCoordinates
 
 /-!
 # Local frames of a tensor product

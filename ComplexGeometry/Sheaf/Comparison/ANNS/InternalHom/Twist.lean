@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.DualLine
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Canonical.CanonicalLine
+public import ComplexGeometry.Sheaf.Comparison.ANNS.LineBundles
 
 /-!
 # The dualizing twist as a bundle of linear maps

@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.Divisor.TangentMap
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Surface.OneForm.Divisor.Divisibility
+import ComplexGeometry.Surface.OneForm.Divisor.Contraction
+import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
 /-!
 # Enlarging the divisor along a curve of zeros of the tangent map

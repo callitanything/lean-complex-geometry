@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.RationalExtension.Exact
 public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
-public import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
+import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
+public import ComplexGeometry.Sheaf.Module.RationalExtension.PairFormulas
 
 /-!
 # Trivializing the rational cocycle with a lift of the unit

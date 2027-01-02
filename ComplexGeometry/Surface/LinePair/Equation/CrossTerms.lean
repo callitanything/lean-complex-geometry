@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Period.Potential.RealDC
+public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
+public import TauCeti.Geometry.Manifold.IsManifold.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Signs of the mixed wedge products

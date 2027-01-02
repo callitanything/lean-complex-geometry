@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Affine.FixedPoint
+import ComplexGeometry.Algebra.Affine.FixedPoint
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Determinant
 
 /-!
 # Rigidity of the linear part of a free volume-preserving action

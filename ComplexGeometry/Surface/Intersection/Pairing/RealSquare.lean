@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Intersection.Pairing.RealIntersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Symmetry of cup evaluation with real values on a compact surface

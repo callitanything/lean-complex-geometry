@@ -1,13 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Parametrization
-public import ComplexGeometry.Surface.Period.Potential.RealDC
-public import ComplexGeometry.Surface.Period.Trace.Criterion
+import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Parametrization
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Geometry.Manifold.DeRham.Basic
-public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+public import ComplexGeometry.Surface.Period.Pointwise.Trace
+public import ComplexGeometry.Surface.Period.Potential.CauchyRiemann
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Local solutions of the complex primitive equation

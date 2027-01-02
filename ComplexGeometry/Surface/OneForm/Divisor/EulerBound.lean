@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.Divisor.EulerTest
-public import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
+import ComplexGeometry.Surface.OneForm.Divisor.EulerTest
+import ComplexGeometry.Surface.Intersection.Twisted.EulerBound
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.OneForm.Wedge
+public import TauCeti.Geometry.Manifold.Morse.CWModel
 
 /-!
 # The Euler inequality for divisors of holomorphic one-forms

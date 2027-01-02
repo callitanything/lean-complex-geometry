@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.LineBundle.Sheaf.FrameCover
 public import ComplexGeometry.Sheaf.DirectImage.Local.LocalComparison
+public import ComplexGeometry.LineBundle.Frame.LocalFrame
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # Reconstruct a line bundle from local frames of a holomorphic module

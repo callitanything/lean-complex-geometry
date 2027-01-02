@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.RationalOpenClass
-public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelExtension
 public import Mathlib.Topology.Homotopy.LocallyContractible
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Passing from cycles on a tube to their restrictions on fibers

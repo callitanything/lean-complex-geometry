@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
-public import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantDegree
+import ComplexGeometry.LineBundle.Picard.Order
+public import ComplexGeometry.Surface.Elliptic.Period.PeriodData
 
 /-!
 # Torsion of the first direct image from the period discriminant

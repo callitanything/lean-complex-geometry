@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
 public import ANNS.ChapterIII.FormOverlap
 public import ANNS.ChapterIII.MetricTransform
 public import ANNS.ChapterIII.SmoothFunctionAction

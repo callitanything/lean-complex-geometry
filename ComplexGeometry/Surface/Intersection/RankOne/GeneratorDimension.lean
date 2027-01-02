@@ -1,8 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.MemberGenus
-public import ComplexGeometry.Surface.Divisor.Component.IrreducibleDegreeOne
-public import ComplexGeometry.Divisor.Structure.SectionIncrement
+import ComplexGeometry.Surface.Intersection.RankOne.MemberGenus
+import ComplexGeometry.Surface.Divisor.Component.IrreducibleDegreeOne
+import ComplexGeometry.Divisor.Structure.SectionIncrement
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.Surface.Normalization.IrreducibleGenus
 
 /-!
 # Dimensions of the two possible square-one linear systems

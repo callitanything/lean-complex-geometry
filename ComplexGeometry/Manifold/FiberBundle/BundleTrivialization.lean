@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.FiberBundle.BundleChart
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 
 /-!
 # A holomorphic bundle chart as a biholomorphism over the chosen open set

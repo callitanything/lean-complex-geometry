@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Divisor.Weight.WeightedTensor
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # A distinguished factor in a weighted product of sections

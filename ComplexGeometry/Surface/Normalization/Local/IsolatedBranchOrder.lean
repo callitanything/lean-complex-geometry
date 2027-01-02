@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Branch.BranchGermLength
-public import ComplexGeometry.Manifold.Modification.FiberVanishing
+import ComplexGeometry.Manifold.Modification.FiberVanishing
 public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Fibration.RegularFiber.FiberPullback
+import ComplexGeometry.Curve.Germ.CurveDivisibility
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
 
 /-!
 # Testing isolation after normalization

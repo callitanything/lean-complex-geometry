@@ -1,8 +1,10 @@
 module
-public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
+import ComplexGeometry.Algebra.AlternatingForm.PlaneWedgeRank
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.LocallyConstant
+import ComplexGeometry.Manifold.OneForm.Holomorphic.LocallyConstant
+public import ComplexGeometry.Algebra.AlternatingForm.PlaneWedge
+public import Mathlib.Topology.LocallyConstant.Basic
 
 /-! # Restriction of a degenerate differential wedge -/
 

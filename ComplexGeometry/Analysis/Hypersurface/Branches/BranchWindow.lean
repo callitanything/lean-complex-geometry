@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSeparation
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermSeparation
+import ComplexGeometry.Analysis.Hypersurface.Reduced.GermProducts
 public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import SeveralComplexVariables.AnalyticGerm
 
 /-!
 # Dense simple points on a chosen local branch

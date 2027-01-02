@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Meromorphic.PencilMap
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Curve.Sphere.Basic
 
 /-!
 # Individual members of a nonconstant pencil

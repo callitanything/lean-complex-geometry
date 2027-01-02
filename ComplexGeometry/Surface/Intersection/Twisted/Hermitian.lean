@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Twisted.EulerSum
-public import ComplexGeometry.Surface.Intersection.Twisted.EulerSign
-public import ComplexGeometry.Surface.LinePair.Frame.Euler
+import ComplexGeometry.Surface.Intersection.Twisted.EulerSum
+import ComplexGeometry.Surface.Intersection.Twisted.EulerSign
+import ComplexGeometry.Surface.LinePair.Frame.Euler
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.Intersection.Twisted.Area
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Manifold.Topology.ComplexEulerNumber
 
 /-!
 # The intersection bound in a Hermitian model

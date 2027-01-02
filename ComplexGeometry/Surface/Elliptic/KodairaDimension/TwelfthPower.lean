@@ -4,7 +4,16 @@ public import ComplexGeometry.Surface.Elliptic.KodairaDimension.DegreeZero
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Effective
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.GenusZero
 import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.Plurigenera
+import ComplexGeometry.Topology.Excision.ProperCollapse
 public import ComplexGeometry.Surface.Elliptic.RegularFiber
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedDivisor
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberDenominator
 
 /-!
 # The twelfth canonical power of an elliptic surface over a rational curve

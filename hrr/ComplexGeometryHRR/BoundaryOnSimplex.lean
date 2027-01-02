@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.Winding.Period
+public import ComplexGeometry.Topology.Cohomology.Evaluation.BoundaryEvaluation
+public import ComplexGeometry.Topology.Cohomology.Evaluation.RelativeEvaluation
 
 @[expose] public section
 

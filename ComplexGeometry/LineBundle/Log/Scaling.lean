@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Log.Basic
 public import ComplexGeometry.Manifold.Product.ComplexProductModel
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Scaling a holomorphic logarithm of transition functions on a product

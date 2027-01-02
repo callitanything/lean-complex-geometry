@@ -2,8 +2,8 @@ module
 
 public import ComplexGeometry.Surface.Bielliptic.Group.Data
 public import ComplexGeometry.Torus.Quotient
-public import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
-public import ComplexGeometry.Algebra.GroupAction.PairIteration
+import ComplexGeometry.Manifold.Canonical.Descent.StandardVolume
+import ComplexGeometry.Torus.Basic
 
 /-!
 # Free actions on the product torus of a bi-elliptic surface

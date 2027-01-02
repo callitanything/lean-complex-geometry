@@ -1,15 +1,14 @@
 module
 
-public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Global
-public import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Transitions
-public import ComplexGeometry.Surface.Period.Potential.LocalPotential
-public import ComplexGeometry.Surface.Period.Potential.RealDC
-public import ComplexGeometry.Surface.Period.Trace.Criterion
+import ComplexGeometry.Manifold.DifferentialForm.ComplexPrimitive.Global
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Geometry.Manifold.DeRham.Basic
-public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Period.Pointwise.Trace
+public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
+import ComplexGeometry.Surface.Period.Potential.LocalDefect
 
 /-!
 # The global complex Hessian and its sign at a maximum

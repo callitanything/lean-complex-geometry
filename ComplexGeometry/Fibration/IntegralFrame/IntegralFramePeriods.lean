@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Integral.SectionPeriods
+import ComplexGeometry.Sheaf.Period.Integral.SectionPeriods
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalIntegralMap
-public import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
+import ComplexGeometry.Sheaf.Module.Frame.FrameCoefficient
+public import ComplexGeometry.Sheaf.Period.Gluing.IntegralPeriods
 
 /-!
 # Periods computed in the frame defined by an integral section

@@ -1,9 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Group.LevelCharacters
-public import ComplexGeometry.Surface.Inoue.Map.Orientation
+import ComplexGeometry.Surface.Inoue.Map.Orientation
 public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineChange
 public import ComplexGeometry.Surface.Inoue.Upper.Abelianization
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealAffineCharacter
 
 /-!
 # Real affine actions expanding in the given direction

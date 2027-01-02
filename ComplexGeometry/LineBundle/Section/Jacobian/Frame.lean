@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Differential.PowerFrame
+import ComplexGeometry.LineBundle.Section.Differential.PowerFrame
 public import ComplexGeometry.Algebra.AlternatingForm.WeightedWedge
+public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.LineBundle.Section.Operations
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.LineBundle.Section.Differential.ProductDifferential
 
 /-!
 # Change of frame for a weighted Jacobian

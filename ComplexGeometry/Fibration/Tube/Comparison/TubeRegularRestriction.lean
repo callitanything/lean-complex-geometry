@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Filling.TubeRestriction
-public import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantRationalPullback
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Fibration.Tube.Filling.TubeRestriction
+import ComplexGeometry.Fibration.LocalProduct.RegularFiberContractible
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantRationalPullback
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Restriction of constant-sheaf cohomology to a regular fiber of a disc tube

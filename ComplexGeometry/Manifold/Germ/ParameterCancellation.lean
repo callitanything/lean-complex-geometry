@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Germ.CurveGermParameter
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Cancellation by a parameter and by a nonzero germ on a curve

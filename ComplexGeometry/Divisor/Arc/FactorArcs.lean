@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometry.Divisor.Factorization.FactorCover
 public import ComplexGeometry.Divisor.Weight.WeightedOrder
+import ComplexGeometry.LineBundle.Section.AssociatedSections
+import ComplexGeometry.Manifold.Open.LocalOpenTarget
 
 /-!
 # Transverse arcs after shrinking the covered open

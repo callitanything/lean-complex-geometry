@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 import ComplexGeometry.Manifold.Hermitian.BundleCoordinatesInternal
 public import ComplexGeometry.Manifold.Hermitian.Coordinates
 public import ANNS.ChapterIII.CompactDolbeaultHodge
 public import ANNS.ChapterIII.BundleBaseChange
+import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
 
 /-!
 # The orthogonal decomposition of forms on a compact Hermitian manifold

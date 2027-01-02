@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
-public import ComplexGeometry.LineBundle.Log.LogHomClass
-public import ComplexGeometry.LineBundle.Log.LogTrivial
+import ComplexGeometry.LineBundle.Log.LogHomClass
+import ComplexGeometry.LineBundle.Log.LogTrivial
 public import ComplexGeometry.LineBundle.Picard.Basic
 
 /-!

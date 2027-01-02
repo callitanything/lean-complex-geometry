@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientLift
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
+import ComplexGeometry.Sheaf.Fiber.Evaluation.FiberCoefficientLift
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantTubeEdge
 public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
-public import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+import ComplexGeometry.Fibration.Tube.Comparison.TubeCycle
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Frame.LocalFrame
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Representing a class on a tube by one holomorphic section

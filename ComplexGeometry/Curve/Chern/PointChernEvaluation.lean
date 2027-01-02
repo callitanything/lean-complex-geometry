@@ -1,11 +1,15 @@
 module
 
-public import ComplexGeometry.Topology.Orientation.Curve.CurveBoundary
+import ComplexGeometry.Topology.Orientation.Curve.CurveBoundary
 public import ComplexGeometry.Topology.Orientation.Curve.CurveFundamentalClass
-public import ComplexGeometry.Topology.Excision.ExcisionLift
-public import ComplexGeometry.Curve.Chern.PointLogEvaluation
-public import ComplexGeometry.Topology.Winding.Exponential
-public import ComplexGeometry.Curve.Chern.DivisorChern
+import ComplexGeometry.Topology.Excision.ExcisionLift
+import ComplexGeometry.Curve.Chern.PointLogEvaluation
+import ComplexGeometry.Topology.Winding.Exponential
+import ComplexGeometry.Curve.Chern.DivisorChern
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.LineBundle.Chern.Periods
+public import ComplexGeometry.Topology.Orientation.Curve.CircleCoordinate
+public import ComplexGeometry.Topology.Winding.Circle
 
 /-!
 # Evaluation of the exponential Chern class on the complex fundamental class

@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
+public import ComplexGeometry.Fibration.Stein.CurveQuotientChart
+public import ComplexGeometry.Topology.Map.Components.FiberComponentSpace
+import ComplexGeometry.Topology.Covering.Quotient.QuotientCoordinate
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Transport a scalar quotient chart from an open subset

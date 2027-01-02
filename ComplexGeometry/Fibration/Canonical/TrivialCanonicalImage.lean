@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalCanonicalImage
-public import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
-public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
-public import ComplexGeometry.Curve.Picard.Pullback
+import ComplexGeometry.Fibration.VerticalDivisor.VerticalCanonicalImage
+import ComplexGeometry.Fibration.Evaluation.Floor.RemainderClass
+public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
 
 /-!
 # Splitting a trivial canonical power into its two factors

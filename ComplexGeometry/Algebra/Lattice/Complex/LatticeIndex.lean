@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticeTrace
 public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.RingTheory.Complex
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # The index of multiplication on a complex lattice

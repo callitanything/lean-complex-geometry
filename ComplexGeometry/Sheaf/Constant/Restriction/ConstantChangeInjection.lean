@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
 public import ANNS.ChapterII.CechBaseSingular
+import ComplexGeometry.Algebra.GroupAction.TranslationRetraction
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
+import ComplexGeometry.Sheaf.Period.Exponential.LocallyConstantPrimitive
+import ComplexGeometry.Sheaf.Comparison.Real.CechRealInjection
 
 /-!
 # Injectivity under change of constant coefficients in degree one

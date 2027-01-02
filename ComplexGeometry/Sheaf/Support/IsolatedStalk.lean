@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Open.Restriction.OpenCohomologyGerm
-public import ComplexGeometry.Manifold.Chart.ChartCovers
+import ComplexGeometry.Sheaf.Open.Restriction.OpenCohomologyGerm
+import ComplexGeometry.Manifold.Chart.ChartCovers
 public import Oka.StalkFiniteness
+public import ComplexGeometry.Sheaf.Support.DiscreteStalks
+import ComplexGeometry.Sheaf.Function.HolomorphicAtlas
+import ComplexGeometry.Sheaf.Stalk.StalkExact
 
 /-!
 # Finite dimension of an isolated stalk without global hypotheses on the support

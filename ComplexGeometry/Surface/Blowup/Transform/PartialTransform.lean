@@ -1,12 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Transform.StrictIntersection
-public import ComplexGeometry.Divisor.Equation.PowerDivisibility
-public import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
-public import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
-public import ComplexGeometry.LineBundle.Meromorphic.PullbackSections
-public import ComplexGeometry.Divisor.Residual.CancelSectionGerm
-public import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Divisor.Equation.PowerDivisibility
+import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import ComplexGeometry.LineBundle.Meromorphic.PullbackSections
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+public import ComplexGeometry.Surface.Exceptional.ExceptionalMultiplicity
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Division by any admissible exceptional power

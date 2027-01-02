@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometryHRR.RankTwoDeterminant
 public import ComplexGeometryHRR.SurfaceEvenIntersection
+import AtiyahSinger.Geometry.CotangentSupport
+public import ANNS.ChapterIII.SerreMetricExistence
+public import AtiyahSinger.Topology.CompactManifoldPairing
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 @[expose] public section
 

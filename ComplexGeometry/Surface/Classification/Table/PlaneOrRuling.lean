@@ -1,7 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.CharacteristicNumbers
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Surface.Classification.Table.Negative
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.NegativeBetti
+import ComplexGeometry.Surface.Ruled.Numerical.CharacteristicNumbers
 public import ComplexGeometry.Surface.ProjectivePlane.RationalDimension
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 
 /-!
 # Separating the plane from a ruling of genus zero

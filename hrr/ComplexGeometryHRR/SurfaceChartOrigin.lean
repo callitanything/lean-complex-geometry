@@ -3,6 +3,9 @@ module
 public import ComplexGeometryHRR.CenteredChart
 public import ComplexGeometryHRR.HolomorphicOrientation
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+import ComplexGeometry.Surface.Orientation.Coordinates
+import Mathlib.Data.Nat.Choose.Multinomial
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometryHRR.MetricConjugateFiber
+public import ANNS.ChapterIII.BundlePresentation
+public import AtiyahSinger.Topology.ModelBundleTopology
 
 @[expose] public section
 

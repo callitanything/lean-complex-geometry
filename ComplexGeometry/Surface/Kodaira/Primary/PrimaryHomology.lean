@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Central.SplitAbelianization
-public import ComplexGeometry.Algebra.Lattice.Complex.PlaneQuotient
-public import ComplexGeometry.Surface.EllipticBundle.Betti
-public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import ComplexGeometry.Algebra.GroupExtension.Central.SplitAbelianization
+import ComplexGeometry.Algebra.Lattice.Complex.PlaneQuotient
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Algebra.GroupExtension.Central.CentralRank
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Integral first homology of a primary Kodaira surface

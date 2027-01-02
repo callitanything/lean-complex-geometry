@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Coordinates.Basic
+import ComplexGeometry.Manifold.Canonical.Coordinates.Basic
 public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Regularity of a determinant from evaluation on fixed vectors

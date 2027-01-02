@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.Pullback
-public import ComplexGeometry.Surface.MinimalModel.Invariants
-public import ComplexGeometry.Manifold.Canonical.Ring.AlgebraicDimensionZero
+import ComplexGeometry.Manifold.Meromorphic.Pullback
+import ComplexGeometry.Manifold.Canonical.Ring.AlgebraicDimensionZero
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.MinimalModel.Basic
+import ComplexGeometry.Surface.MinimalModel.Existence
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Algebraic dimension zero passes to every minimal model

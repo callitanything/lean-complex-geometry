@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Differential.ZeroSet
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
 
 /-!
 # Comparing the differentials of two product expressions

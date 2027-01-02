@@ -1,9 +1,17 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Cover.Homology
-public import ComplexGeometry.Torus.Fundamental
-public import ComplexGeometry.Surface.Hopf.Group
-public import ComplexGeometry.Surface.Hopf.PuncturedCover
+import ComplexGeometry.Torus.Fundamental
+import ComplexGeometry.Surface.Hopf.Group
+import ComplexGeometry.Surface.Hopf.PuncturedCover
+public import ComplexGeometry.Manifold.PuncturedSpace.PuncturedProjection
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import ComplexGeometry.Topology.Betti.Basic
+public import TauCeti.Geometry.Manifold.Instances.HopfManifold
+import ComplexGeometry.Surface.Hopf.Basic
+import ComplexGeometry.Surface.Hopf.Fundamental
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologyStructure
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Integral first homology of complex tori and Hopf manifolds

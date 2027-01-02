@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Manifold.Hermitian.Bundle
 public import ComplexGeometry.Sheaf.Dolbeault.BundleComparison
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormHarmonic
 
 /-!
 # Harmonic representatives with bundle coefficients

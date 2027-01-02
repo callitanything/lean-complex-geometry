@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Setting the second local coordinate equal to zero

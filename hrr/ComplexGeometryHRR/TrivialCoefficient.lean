@@ -4,6 +4,7 @@ public import ComplexGeometryHRR.ActualBundleHRR
 public import ComplexGeometry.Sheaf.Comparison.ANNS.LocalFrames
 public import ANNS.ChapterIII.TrivialLineSheaf
 public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.LineBundle.Section.Operations
 
 @[expose] public section
 

@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Fibration.BaseChange.Tube.RootTubeSubmersion
-public import ComplexGeometry.Fibration.BaseChange.Tube.TubeRoot
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import ComplexGeometry.Fibration.BaseChange.Parameter.RootParameterFibers
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.Curve.OpenCurveParameter
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # Properness and connected fibers after taking roots on a coordinate tube

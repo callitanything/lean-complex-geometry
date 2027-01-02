@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.ResolutionSequence
+import ComplexGeometry.Surface.Resolution.ResolutionSequence
+public import ComplexGeometry.Divisor.Multiplicity.SmoothSupportAt
+public import ComplexGeometry.Surface.Adjunction.SequenceAdjunction
+import ComplexGeometry.LineBundle.Section.FiniteMultiplicity
+import ComplexGeometry.Surface.Resolution.ResolveMaximum
 
 /-!
 # Resolution of the support of an effective divisor on a complex surface

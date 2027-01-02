@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.RegularFiber.RegularFiberSurjection
-public import ComplexGeometry.Topology.Map.Connected.SurjectiveTube
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Fibration.RegularFiber.RegularFiberSurjection
+import ComplexGeometry.Topology.Map.Connected.SurjectiveTube
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Detecting fiberwise surjectivity by pullback on regular fibers

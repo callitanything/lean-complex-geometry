@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.GroupAction.Proper.IntegerDisplacement
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.Instances.Int
 
 /-! # Proper discontinuity with finite integer fibers -/
 

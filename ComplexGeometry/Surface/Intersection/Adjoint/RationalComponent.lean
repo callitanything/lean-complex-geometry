@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.Component
-public import ComplexGeometry.Surface.Exceptional.RationalIntersection
+import ComplexGeometry.Surface.Intersection.Adjoint.Component
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.Intersection.Adjoint.Effective
+import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Normalization.IrreducibleGenus
 
 /-!
 # Rational components with trivial normal line

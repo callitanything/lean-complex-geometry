@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.SectionAlong
+public import ANNS.ChapterII.CechBaseSections
+import ANNS.ChapterII.CechBaseExt
 
 /-!
 # Testing maps from the inverse image on a neighborhood

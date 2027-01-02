@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Complement.AnalyticSetPaths
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
-public import ComplexGeometry.Curve.Topology.CurveHomology
+import ComplexGeometry.AnalyticSet.Complement.AnalyticSetPaths
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Manifold.Topology.SimplyConnectedOpen
+import ComplexGeometry.Topology.Covering.Components.ProjectedLoops
+import ComplexGeometry.Topology.Homology.DegreeOne.HomologySurjection
+import ComplexGeometry.Topology.Map.Connected.DenseFibers
 
 /-!
 # Paths and first homology for proper maps to curves

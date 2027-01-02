@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Existence
+public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+public import ComplexGeometry.Surface.MinimalModel.Basic
+import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Invariants preserved by the map to a minimal model

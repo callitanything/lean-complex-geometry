@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Divisor.NormalBundle.NormalLine
+public import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
+public import ComplexGeometry.Divisor.Hypersurface.ImmersionAdjunction
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Invariance of the normal quotient under changes of line presentation

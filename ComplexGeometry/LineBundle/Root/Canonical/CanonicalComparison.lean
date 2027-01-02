@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Canonical.CanonicalComponent
-public import ComplexGeometry.LineBundle.Root.Cover.PointedEquiv
+import ComplexGeometry.LineBundle.Root.Canonical.CanonicalComponent
+import ComplexGeometry.LineBundle.Root.Cover.PointedEquiv
+public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
 
 /-!
 # Canonical root components at arbitrary positive exponents

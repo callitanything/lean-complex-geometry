@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Extension.Hartogs
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Descent of holomorphic functions over an exceptional set of codimension at least two

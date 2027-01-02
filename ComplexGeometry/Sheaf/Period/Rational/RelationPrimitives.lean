@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
+import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
 
 /-!
 # Simultaneous primitives of a family of coefficient maps

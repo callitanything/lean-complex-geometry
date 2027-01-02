@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Analysis.Cousin.ExteriorCauchy
+import ComplexGeometry.Analysis.Cousin.ExteriorCauchy
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import ComplexGeometry.Analysis.Cauchy.AnnulusCauchy
 
 /-!
 # A scalar Cousin decomposition in reciprocal slope coordinates

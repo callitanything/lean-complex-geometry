@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Basic
+import ComplexGeometry.Surface.Inoue.Upper.Betti
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-!
 # Constraints on the two diagonal entries of Inoue transformations

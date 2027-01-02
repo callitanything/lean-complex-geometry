@@ -2,7 +2,10 @@ module
 
 public import ComplexGeometry.Surface.Classification.Basic
 public import ComplexGeometry.Surface.Elliptic.Fibers
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # Elliptic fibrations on complex surfaces

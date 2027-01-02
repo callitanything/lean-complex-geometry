@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.Cover.FrameImage
+import ComplexGeometry.LineBundle.Root.Cover.FrameImage
+public import ComplexGeometry.LineBundle.Root.Local
 
 /-!
 # The two points over the same base point of a square root cover

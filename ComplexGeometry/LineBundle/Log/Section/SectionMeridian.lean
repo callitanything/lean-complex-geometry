@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Log.Section.SectionLogWinding
 public import ComplexGeometry.Topology.Winding.Order
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Evaluating the integral class on small meridians

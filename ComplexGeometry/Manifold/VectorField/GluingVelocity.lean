@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Gluing fixed-chart continuations of a velocity field

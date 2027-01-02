@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.SheafCharacteristicNumber
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.Dolbeault
 
 public section
 

@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Germ.RestrictedLinear
-public import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
+public import ComplexGeometry.Sheaf.Module.Local.ModuleStalk
+public import ComplexGeometry.Sheaf.Open.Restriction.RestrictedSections
 
 /-!
 # The action of a morphism on the ambient stalks

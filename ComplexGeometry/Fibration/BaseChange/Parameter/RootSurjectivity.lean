@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeImage
-public import ComplexGeometry.Fibration.BaseChange.Tube.TubeRoot
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeImage
+import ComplexGeometry.Fibration.BaseChange.Tube.TubeRoot
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.LineBundle.Root.Presentation.Basic
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
 
 /-!
 # Surjectivity on every component of the central fiber of the root cover

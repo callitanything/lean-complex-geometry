@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.Period.LogCountable
+import ComplexGeometry.LineBundle.Log.Period.LogCountable
 public import Mathlib.Analysis.Real.Cardinality
+public import ComplexGeometry.LineBundle.Log.LogClass
+public import ComplexGeometry.LineBundle.Picard.Basic
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # Vanishing from countably many exponential classes

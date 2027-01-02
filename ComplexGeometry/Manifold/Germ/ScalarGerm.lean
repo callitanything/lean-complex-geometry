@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Germ.AnalyticChart
+public import ComplexGeometry.Manifold.Function.Basic
 
 /-!
 # Germs of holomorphic scalars on open neighborhoods

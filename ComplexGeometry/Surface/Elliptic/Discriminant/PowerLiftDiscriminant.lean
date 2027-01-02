@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantOpenRange
-public import ComplexGeometry.Manifold.VectorField.VelocityLift
-public import ComplexGeometry.Surface.Fibration.VerticalField.DenseVelocityKernel
+import ComplexGeometry.Surface.Elliptic.Discriminant.DiscriminantOpenRange
+import ComplexGeometry.Manifold.VectorField.VelocityLift
+import ComplexGeometry.Surface.Fibration.VerticalField.DenseVelocityKernel
+public import ComplexGeometry.Surface.Elliptic.Discriminant.RegularDiscriminant
+import ComplexGeometry.Surface.Elliptic.Flow.VerticalFieldChange
 
 /-!
 # Discriminant at a multiple fiber via an unramified cover

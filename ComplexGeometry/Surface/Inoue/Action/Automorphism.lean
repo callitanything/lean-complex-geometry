@@ -2,6 +2,12 @@ module
 
 public import ComplexGeometry.Manifold.Quotient.BiholomorphismGroup
 public import ComplexGeometry.Surface.Inoue.Map.Biholomorphism
+public import ComplexGeometry.Surface.Inoue.Map.Maps
+public import ComplexGeometry.Surface.Inoue.Map.Degree
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The normalizer and the automorphism group of an Inoue surface

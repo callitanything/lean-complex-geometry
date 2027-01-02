@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Manifold.Covering.Basic
-public import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
-public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+import ComplexGeometry.Manifold.Covering.Basic
+import ComplexGeometry.Topology.Covering.Quotient.CoverSeparation
+import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Covering.Deck
+public import Mathlib.Topology.Covering.Quotient
 
 /-!
 # Existence of a holomorphic universal covering

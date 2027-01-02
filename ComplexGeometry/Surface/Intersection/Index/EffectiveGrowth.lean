@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.MovingGrowth
-public import ComplexGeometry.LineBundle.Growth.Powers
+import ComplexGeometry.Surface.AlgebraicDimension.MovingGrowth
+import ComplexGeometry.LineBundle.Growth.Powers
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Growth of powers of an effective line of positive square

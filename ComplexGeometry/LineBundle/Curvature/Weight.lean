@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.LineBundle.Curvature.Gauge
-public import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
+import ComplexGeometry.Manifold.OneForm.Integral.SmoothPeriodCorrection
+public import ComplexGeometry.LineBundle.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import ComplexGeometry.LineBundle.Curvature.Logarithm
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import TauCeti.Geometry.Manifold.Complex.Orientation
 
 /-!
 # A system of smooth weights with the prescribed transition law

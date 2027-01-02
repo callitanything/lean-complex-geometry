@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Local.GeneratorRelations
-public import ComplexGeometry.Sheaf.Support.PointCancellation
+import ComplexGeometry.Sheaf.Support.PointCancellation
+public import ComplexGeometry.Curve.Chart.SingleParameter
+public import ComplexGeometry.Sheaf.Support.PointSupport
+import ComplexGeometry.Curve.Germ.CurveFactor
 
 /-!
 # Repeated division of a relation by a local parameter

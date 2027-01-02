@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Algebra.Period.BasisAction
 public import ComplexGeometry.Topology.Cohomology.Rational.PeriodCup
-public import ComplexGeometry.Topology.Cohomology.Rational.RankOneSign
+import ComplexGeometry.Topology.Cohomology.Rational.RankOneSign
 
 /-!
 # Absolute period area is invariant under homeomorphisms

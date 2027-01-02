@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
-public import ComplexGeometry.Manifold.Germ.GermPersistence
+import ComplexGeometry.Manifold.Germ.GermPersistence
+public import ComplexGeometry.Manifold.Germ.HolomorphicGerms
 
 /-!
 # Unique continuation for a holomorphic one-form

@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.FiberDegree
-public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Component.FiberGraph
 
 /-! # Cycle and four-branch cases for elliptic fiber component graphs -/
 

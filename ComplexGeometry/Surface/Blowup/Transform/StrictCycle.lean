@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Blowup.Numerical.InfinitelyNear
 public import ComplexGeometry.Surface.Blowup.Transform.StrictSequence
+public import ComplexGeometry.Surface.Intersection.Cycle.Basic
+import ComplexGeometry.Surface.Blowup.Numerical.Cycle
+import ComplexGeometry.Surface.Blowup.Transform.StrictGenus
+import ComplexGeometry.Surface.Intersection.Cycle.CycleFiber
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Finite maps on the strict transforms and transport of intersection cycles

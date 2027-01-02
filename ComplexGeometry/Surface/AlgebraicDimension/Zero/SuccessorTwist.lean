@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Cohomology.TwistCohomology
-public import ComplexGeometry.LineBundle.Meromorphic.AdjointPower
+import ComplexGeometry.Surface.Divisor.Cohomology.TwistCohomology
+public import ComplexGeometry.LineBundle.Cohomology.Basic
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Vanishing in degree two around the successor power of an adjoint line

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Adjunction
-public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
-public import ComplexGeometry.LineBundle.Tensor.Evaluation
+import ComplexGeometry.Fibration.DirectImage.Adjunction
+import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+import ComplexGeometry.LineBundle.Tensor.Evaluation
+public import ComplexGeometry.Fibration.DirectImage.Map
+public import ComplexGeometry.LineBundle.Morphism.Iso
 
 /-!
 # The line presenting a direct image is unique with its evaluation

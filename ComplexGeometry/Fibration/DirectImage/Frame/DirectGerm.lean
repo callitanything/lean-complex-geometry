@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.Frame.DirectFrame
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
 import ComplexGeometry.Sheaf.Support.SupportGerm
+public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # Nonzero germs of a direct image

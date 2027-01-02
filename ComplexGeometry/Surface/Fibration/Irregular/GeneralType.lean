@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.IrregularityOne
-public import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
+import ComplexGeometry.Surface.OneForm.IrregularityOne
+import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
 
 /-!
 # High genus of the period fibers in irregularity one

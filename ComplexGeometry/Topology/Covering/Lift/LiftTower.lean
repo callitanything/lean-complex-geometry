@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
-public import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+import ComplexGeometry.Topology.Covering.Deck.LiftedDeck
+import ComplexGeometry.Topology.Covering.Deck.UniversalDeck
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Covering.Deck
+public import Mathlib.Topology.Covering.Quotient
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 
 /-!
 # Lifting a universal covering through a connected cover

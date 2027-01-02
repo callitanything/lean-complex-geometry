@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Component.FiberCycle
-public import ComplexGeometry.Algebra.IntersectionMatrix.BalancedArms
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedArms
+public import ComplexGeometry.Surface.Divisor.Connected.ConnectedCurveGraph
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Component.FiberGraph
 
 /-! # Disjoint descending arms in elliptic fiber component graphs -/
 

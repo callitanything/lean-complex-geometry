@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Period.OpenPrimitive
-public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+import ComplexGeometry.Manifold.OneForm.Period.OpenPrimitive
+import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # A local potential is constant on the critical locus near each critical point

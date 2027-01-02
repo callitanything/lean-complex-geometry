@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Branch.BranchPair
-public import ComplexGeometry.Surface.Normalization.Branch.DoubleBranches
-public import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
+import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The two axes in branch coordinates

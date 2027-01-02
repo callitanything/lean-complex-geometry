@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
+public import ComplexGeometry.Sheaf.Module.Coordinates.TupleCoordinates
 
 /-!
 # Evaluating the entries of a section in a finite frame

@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Cover.CharacteristicNumbers
-public import ComplexGeometry.Surface.Cover.RootEuler
+import ComplexGeometry.Surface.Cover.CharacteristicNumbers
+import ComplexGeometry.Surface.Cover.RootEuler
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.LineBundle.Root.RootCover
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Topology.Betti.Euler
+import ComplexGeometry.LineBundle.Root.Cover.Euler
+import ComplexGeometry.Surface.AlgebraicDimension.RiemannRoch
 
 /-!
 # Noether's equality for full cyclic covers

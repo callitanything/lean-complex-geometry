@@ -1,11 +1,20 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Curvature.PositiveClass
-public import ComplexGeometry.Surface.Intersection.Positive.LineBundle
-public import ComplexGeometry.LineBundle.Chern.Lifting
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.ResidualCase
-public import ComplexGeometry.Surface.Intersection.Pairing.RealIntersection
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.ModelAlternatives
+import ComplexGeometry.Surface.Intersection.Curvature.PositiveClass
+import ComplexGeometry.LineBundle.Chern.Lifting
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.ResidualCase
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.LinePair.Modification.Frame
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Sheaf.Comparison.ANNS.LineCohomology
+import ComplexGeometry.Sheaf.Duality.Dimensions
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
+import ComplexGeometry.Surface.LinePair.Modification.Obstruction
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
 
 /-!
 # A positive integral class or a pair of lines

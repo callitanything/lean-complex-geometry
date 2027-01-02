@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Adjunction.SmoothFiberOrder
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Pullback.PullbackConstant
+import ComplexGeometry.LineBundle.Tensor.Local
 
 /-!
 # Torsion of an adjoint pullback from a factorization along a fiber

@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Topology.Cohomology.Linear.RetractClass
-public import ComplexGeometry.Topology.PointReplacement.PointCup
+import ComplexGeometry.Topology.PointReplacement.PointCup
+public import ComplexGeometry.Topology.Cohomology.Support.SupportedCup
+public import ComplexGeometry.Topology.Cohomology.Support.SupportedPoint
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+import ComplexGeometry.Topology.Cohomology.Support.SupportedTop
 
 /-!
 # Evaluation of a cup product supported on an embedded manifold

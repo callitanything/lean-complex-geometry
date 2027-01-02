@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
-public import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerTest
-public import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerRatio
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerTest
+import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerRatio
 import ComplexGeometry.Manifold.Chart.ChartCovers
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+import ComplexGeometry.Fibration.Evaluation.Power.DirectImage
 
 /-!
 # Evaluation of all powers from connected general fibers

@@ -2,6 +2,13 @@ module
 
 public import ComplexGeometry.Topology.Cohomology.Real.Coefficients
 public import ComplexGeometry.Topology.Cohomology.Linear.CupValues
+public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 
 /-!
 # Real-valued products of integral classes with arbitrary real weights

@@ -1,5 +1,10 @@
 module
 
+public import ANNS.ChapterII.InternalHomSheaf
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Atlas
+import Mathlib.Data.Nat.Choose.Multinomial
 public import ComplexGeometry.Sheaf.Comparison.ANNS.InternalHom.Scalar
 
 /-!

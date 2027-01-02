@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstComparison
-public import ComplexGeometry.Sheaf.DirectImage.Projection.FirstProjectionNatural
+import ComplexGeometry.Sheaf.DirectImage.Projection.FirstProjectionNatural
+public import ComplexGeometry.Sheaf.Open.Restriction.ResolutionComparison
 
 /-!
 # The additive map to the first higher direct image of a module

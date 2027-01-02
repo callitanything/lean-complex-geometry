@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Residue.NormalizedFiberResidue
-public import ComplexGeometry.Fibration.PuncturedDisc.OpenPuncturedTransfer
+import ComplexGeometry.Surface.Elliptic.Residue.NormalizedFiberResidue
+import ComplexGeometry.Fibration.PuncturedDisc.OpenPuncturedTransfer
+public import ComplexGeometry.Fibration.Residue.FiberResidueValue
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
+public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalTrace
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 
 /-!
 # Regular fiber residues near every base point

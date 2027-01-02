@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.LineBundle.Modification.HartogsPullback
+import ComplexGeometry.LineBundle.Modification.HartogsPullback
 public import ComplexGeometry.LineBundle.Pullback.PullbackUnit
 public import Oka.LocalImage
 

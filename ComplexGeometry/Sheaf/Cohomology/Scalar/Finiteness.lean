@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Scalar.Connecting
+import ComplexGeometry.Sheaf.Cohomology.Scalar.Connecting
 public import Mathlib.RingTheory.Finiteness.Finsupp
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import ComplexGeometry.Sheaf.Cohomology.Scalar.Maps
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Complex.Order
+import Mathlib.Data.EReal.Inv
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Finiteness for scalar cohomology of a quotient or an extension

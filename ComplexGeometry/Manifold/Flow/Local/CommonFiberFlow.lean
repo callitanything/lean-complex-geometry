@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Local.CompactFiberFlow
+import ComplexGeometry.Manifold.Flow.Local.CompactFiberFlow
+public import ComplexGeometry.Manifold.Flow.Local.FiberFlowAt
 
 /-!
 # Gluing local flows over an open set of the base

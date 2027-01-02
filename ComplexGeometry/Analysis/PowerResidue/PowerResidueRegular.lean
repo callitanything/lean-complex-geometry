@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Analysis.PowerResidue.PowerResidueRelations
+public import ComplexGeometry.Analysis.PowerResidue.Basic
 
 /-!
 # The residue formula at all regular values of a power

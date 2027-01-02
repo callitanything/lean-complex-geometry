@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Equation.Product
-public import ComplexGeometry.Surface.LinePair.Equation.Scalars
+import ComplexGeometry.Surface.LinePair.Equation.Product
+import ComplexGeometry.Surface.LinePair.Equation.Scalars
+public import ComplexGeometry.Surface.LinePair.Equation.AntiInvariant
+public import ComplexGeometry.Surface.LinePair.Equation.Projection
+public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 
 /-!
 # Exterior derivatives of projected forms

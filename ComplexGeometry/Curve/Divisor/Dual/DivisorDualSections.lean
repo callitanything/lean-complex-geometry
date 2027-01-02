@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Divisor.LineBundle.DivisorHom
+import ComplexGeometry.Divisor.LineBundle.DivisorHom
 public import ComplexGeometry.Curve.Canonical.OneFormCoordinates
 public import ComplexGeometry.Curve.Divisor.WeilComparison
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Twist
+public import ComplexGeometry.Curve.Divisor.Section.DivisorSections
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Meromorphic one-forms as maps to the canonical line

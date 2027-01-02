@@ -3,6 +3,29 @@ module
 public import ComplexGeometry.Fibration.Bielliptic.Irregularity
 public import ComplexGeometry.Surface.Bielliptic.Classification.Irregularity
 public import ComplexGeometry.Fibration.RegularValue.DiscreteCriticalValues
+public import ComplexGeometry.Algebra.Lattice.Complex.NormalizedPeriodPair
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.BaseChange.Root.PowerNormalization
+public import ComplexGeometry.Fibration.Bielliptic.Fiber.Pair
+public import ComplexGeometry.Fibration.RegularValue.RegularValues
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerDualQuotient
+public import ComplexGeometry.Algebra.Character.TransferExtension
+public import ComplexGeometry.Analysis.MeanValue.CompactDifference
+public import ComplexGeometry.Analysis.MeanValue.DiscDerivative
+public import ComplexGeometry.Analysis.MeanValue.RadialMean
+public import ComplexGeometry.Analysis.ZeroSet.DirectionGerm
+public import ComplexGeometry.Curve.SerreDuality.Basic
+public import ComplexGeometry.Fibration.PuncturedDisc.RegularDiscCover
+public import ComplexGeometry.Fibration.Sphere.Edge.FrameConsequences
+public import ComplexGeometry.LineBundle.Log.Period.LogCountable
+public import ComplexGeometry.Sheaf.Coherent.CartanSerre
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import Mathlib.Algebra.Module.LocalizedModule.Int
+public import Mathlib.RingTheory.Finiteness.Quotient
+public import TauCeti.Geometry.Manifold.Instances.HopfManifold
 
 /-!
 # Bi-elliptic reduction over the sphere with vanishing second Betti number

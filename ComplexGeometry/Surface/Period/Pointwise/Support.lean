@@ -1,9 +1,11 @@
 module
 
 public import ComplexGeometry.Surface.Period.Pointwise.Integral
-public import ComplexGeometry.Surface.Period.Trace.Criterion
+import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Exact changes of representatives and the support of a pairing

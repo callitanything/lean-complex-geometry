@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.ProjectivePlane.Charts
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Holomorphic changes of coordinates on the projective plane

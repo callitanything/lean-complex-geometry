@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Sheaf.Module.Coordinates.TupleValue
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleRestriction
 
 /-!
 # Transition formula for the coordinates of a section at a point

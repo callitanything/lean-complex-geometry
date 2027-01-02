@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Affine.AffineReading
+import ComplexGeometry.Fibration.Section.Chart.FiberReading
 
 /-!
 # Reconstructing an affine section from chart solutions

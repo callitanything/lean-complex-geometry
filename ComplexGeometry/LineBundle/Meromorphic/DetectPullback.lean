@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.RepresentPullback
+import ComplexGeometry.Manifold.Meromorphic.RepresentPullback
 public import ComplexGeometry.LineBundle.Meromorphic.MeromorphicQuotient
-public import ComplexGeometry.Manifold.Meromorphic.Field
+import ComplexGeometry.Manifold.Meromorphic.Field
+public import ComplexGeometry.Manifold.Meromorphic.PullbackRelation
+import ComplexGeometry.Manifold.Germ.GermPersistence
+import ComplexGeometry.Manifold.Meromorphic.FractionIdentity
 
 /-!
 # Detecting a meromorphic quotient on one open set

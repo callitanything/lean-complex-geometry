@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Euler.TensorEuler
+import ComplexGeometry.LineBundle.Euler.TensorEuler
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Additive
+public import ComplexGeometry.LineBundle.Euler.LineEulerClass
+public import ComplexGeometry.LineBundle.Section.Operations
 
 /-!
 # Additivity of the Euler class of complex line cocycles

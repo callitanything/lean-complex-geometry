@@ -1,8 +1,11 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
-public import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
-public import ComplexGeometry.Curve.Germ.CurveOrder
+import ComplexGeometry.AnalyticSet.Component.ComponentRegularLocus
+import ComplexGeometry.Curve.Germ.CurveOrder
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
+import ComplexGeometry.AnalyticSet.Equation.ReducedSimpleEquation
 
 /-!
 # Orders along transverse arcs are independent of the reduced equation

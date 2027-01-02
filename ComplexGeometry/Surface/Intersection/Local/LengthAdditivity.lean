@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.PairLength
-public import ComplexGeometry.Surface.Intersection.Local.IsolatedLength
+import ComplexGeometry.Algebra.LocalRing.PairLength
+import ComplexGeometry.Surface.Intersection.Local.IsolatedLength
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.Surface.Intersection.Local.IntersectionStalk
 
 /-!
 # Local intersection multiplicities of sums of effective divisors

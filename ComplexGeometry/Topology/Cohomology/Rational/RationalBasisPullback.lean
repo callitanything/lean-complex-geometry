@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.BijectiveRangeMultiples
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafLift
+import ComplexGeometry.Algebra.AbelianGroup.BijectiveRangeMultiples
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralSheafLift
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
 # Checking rational pullbacks with two integral classes

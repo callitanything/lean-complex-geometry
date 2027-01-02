@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Tensor.EvaluationChange
-public import ComplexGeometry.Fibration.DirectImage.Adjunction
+import ComplexGeometry.LineBundle.Tensor.EvaluationChange
+import ComplexGeometry.Fibration.DirectImage.Adjunction
 public import ComplexGeometry.LineBundle.Sheaf.IsoSheaf
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.LineBundle.Tensor.Adjoint
 
 /-!
 # Transport of evaluation under a change of direct image presentation

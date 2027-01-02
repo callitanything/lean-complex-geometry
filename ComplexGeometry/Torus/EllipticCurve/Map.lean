@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Torus.MapLift
+import ComplexGeometry.Torus.MapLift
 public import ComplexGeometry.Surface.EllipticBundle.Coordinates
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 
 /-!
 # Nonconstant holomorphic maps of elliptic curves are local biholomorphisms

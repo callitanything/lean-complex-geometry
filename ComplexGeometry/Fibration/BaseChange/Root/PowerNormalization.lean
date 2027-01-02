@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Fibration.BaseChange.Root.RootNormalization
-public import ComplexGeometry.Fibration.DirectImage.Frame.PuncturedBaseChange
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Fibration.DirectImage.Frame.PuncturedBaseChange
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+public import ComplexGeometry.Fibration.BaseChange.Root.RootBaseChange
 
 /-!
 # Normalization of the power base change by the root cover

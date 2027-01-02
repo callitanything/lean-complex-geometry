@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.RankOne.Homology
-public import ComplexGeometry.Surface.Intersection.RankOne.Structure
+import ComplexGeometry.Surface.Intersection.RankOne.Homology
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Intersection.RankOne.PositiveSquare
 
 /-!
 # A generator of positive degree on every irreducible curve

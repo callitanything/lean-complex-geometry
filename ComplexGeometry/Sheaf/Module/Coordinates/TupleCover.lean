@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleReindex
-public import ComplexGeometry.Sheaf.Module.Rank.ConnectedRank
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleReindex
+import ComplexGeometry.Sheaf.Module.Rank.ConnectedRank
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
 
 /-!
 # A cover by finite frames of prescribed rank

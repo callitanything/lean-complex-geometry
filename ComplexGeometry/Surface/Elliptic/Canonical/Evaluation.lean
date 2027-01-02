@@ -1,8 +1,16 @@
 module
 
 public import ComplexGeometry.Surface.Elliptic.Fibers
-public import ComplexGeometry.Surface.Elliptic.Canonical.GeometricRatio
-public import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
+import ComplexGeometry.Surface.Elliptic.Canonical.GeometricRatio
+import ComplexGeometry.Fibration.Canonical.CanonicalFiberFormula
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLine
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Manifold.Canonical.Ring.Plurigenus
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Fibration.Divisor.VerticalCanonicalFactor
 
 /-!
 # Direct images for elliptic surfaces and coefficients on the primitive fibers

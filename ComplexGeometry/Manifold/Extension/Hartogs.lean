@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Path.CodimensionTwo
+import ComplexGeometry.Analysis.Hypersurface.Path.CodimensionTwo
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Removing a closed set locally contained in a plane of complex codimension two

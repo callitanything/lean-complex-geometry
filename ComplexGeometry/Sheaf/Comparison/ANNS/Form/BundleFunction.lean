@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Bundle
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Function
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionComparison
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FunctionForms
 
 /-!
 # Bundle values in degree zero

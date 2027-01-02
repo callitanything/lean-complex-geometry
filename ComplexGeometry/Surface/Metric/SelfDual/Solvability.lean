@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Metric.SelfDual.Reduction
 public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Hodge.Decomposition
+public import ComplexGeometry.Surface.Metric.SelfDual.SolutionMetric
 
 /-!
 # Solvability on a real four-manifold

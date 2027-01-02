@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Divisor.Meridian.TransversePeriods
-public import ComplexGeometry.Topology.Cohomology.Integral.RationalPeriods
+import ComplexGeometry.Divisor.Meridian.TransversePeriods
+import ComplexGeometry.Topology.Cohomology.Integral.RationalPeriods
+public import ComplexGeometry.Divisor.Meridian.TransverseMeridian
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalHomologyMap
 
 /-!
 # Independence of positive meridians in a complement

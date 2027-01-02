@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.VanishingIntersection
-public import ComplexGeometry.Surface.Classification.Table.EulerRows
-public import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Surface.Classification.Table.VanishingIntersection
+public import ComplexGeometry.Surface.Classification.Table.Membership
+public import ComplexGeometry.Surface.MinimalModel.MinimalSurface
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.Morse.CWModel
+import ComplexGeometry.Surface.Classification.Table.EulerBetti
 
 /-!
 # Rows with vanishing Euler and rational canonical classes

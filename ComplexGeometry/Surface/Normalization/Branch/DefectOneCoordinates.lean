@@ -1,8 +1,20 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Branch.DefectOneDifferential
-public import ComplexGeometry.Surface.Intersection.Local.TransverseLength
-public import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
+import ComplexGeometry.Surface.Normalization.Branch.DefectOneDifferential
+import ComplexGeometry.Surface.Intersection.Local.TransverseLength
+import ComplexGeometry.Surface.Intersection.Equation.CenteredPair
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
+public import ComplexGeometry.Curve.Normalization.LocalDefect
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Curve.Germ.CurveGermParameter
+import ComplexGeometry.Surface.Intersection.Equation.LengthOne
+import ComplexGeometry.Surface.Intersection.Equation.PairDifferential
+import ComplexGeometry.Surface.Normalization.Branch.DefectOneParameters
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-! # Coordinates at a one-branch defect-one point -/
 

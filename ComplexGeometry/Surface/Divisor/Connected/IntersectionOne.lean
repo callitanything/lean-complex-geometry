@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ComponentDegreeSign
+import ComplexGeometry.Surface.Divisor.Component.ComponentDegreeSign
+public import ComplexGeometry.Surface.Divisor.Connected.NumericalConnectedness
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Surface.Divisor.Component.DegreeOneComponent
+import ComplexGeometry.Surface.Divisor.Component.DegreeOneDivisor
 
 /-!
 # An intersection of degree one with a numerically connected curve

@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Classification.GeneralType
-public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
-public import ComplexGeometry.Manifold.Canonical.Growth.TaylorBound
+import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+import ComplexGeometry.Manifold.Canonical.Growth.TaylorBound
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # General type on the source of a surjection

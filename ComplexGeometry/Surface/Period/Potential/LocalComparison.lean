@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Period.Potential.SquaredNorm
+public import ComplexGeometry.Surface.Period.Potential.LocalPotential
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Surface.Period.Potential.Gluing
 
 /-!
 # Comparing imaginary differences from squared norms

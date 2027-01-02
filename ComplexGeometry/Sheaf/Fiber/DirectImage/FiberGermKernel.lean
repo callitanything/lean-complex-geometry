@@ -1,8 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantFiber
-public import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConstant
-public import ComplexGeometry.Fibration.Curve.PulledParameter
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConstant
+import ComplexGeometry.Fibration.Curve.PulledParameter
 
 /-!
 # Vanishing of germs and restriction to a proper fiber

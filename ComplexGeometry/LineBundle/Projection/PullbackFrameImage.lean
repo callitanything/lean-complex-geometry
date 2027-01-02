@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.DirectImage.FrameImage
 public import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
+public import ComplexGeometry.LineBundle.Frame.LocalFrame
 public import ComplexGeometry.LineBundle.Pullback.Basic
 
 /-!

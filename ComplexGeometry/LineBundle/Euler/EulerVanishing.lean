@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Euler.TangentEulerRestriction
-public import ComplexGeometry.Manifold.Topology.ComplexDuality
+import ComplexGeometry.LineBundle.Euler.TangentEulerRestriction
+import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import ComplexGeometry.Divisor.NormalBundle.NormalProjection
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
+public import ComplexGeometry.Topology.Betti.Basic
+public import TauCeti.Geometry.Manifold.IsManifold.Basic
+public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 
 /-!
 # Vanishing of the integral tangent Euler class

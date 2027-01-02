@@ -1,7 +1,12 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Rational.TwistedCech
-public import ComplexGeometry.Sheaf.Period.Rational.CupRepresentatives
+import ComplexGeometry.Sheaf.Period.Rational.CupRepresentatives
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Topology.Cohomology.Cech.CupTransition
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Topology.Cohomology.Cech.CupCechClass
 
 /-!
 # A holomorphic basis with two lifts for the same triangular transition

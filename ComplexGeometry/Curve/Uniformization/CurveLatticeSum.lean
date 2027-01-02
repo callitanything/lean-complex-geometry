@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Analysis.Lattice.Sum.AnalyticLatticeSum
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Analysis.Lattice.Sum.AnalyticLatticeSum
+public import ComplexGeometry.Analysis.Lattice.Sum.InversePowers
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # Holomorphic lattice sums on a complex curve

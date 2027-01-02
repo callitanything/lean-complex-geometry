@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Basic
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
-public import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
+import ComplexGeometry.Algebra.AlternatingForm.CovectorChange
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 /-!

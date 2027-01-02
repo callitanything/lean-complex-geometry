@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Topology.Lattice.StablePeriodPair
-public import ComplexGeometry.Manifold.Flow.Period.PeriodIsolation
+import ComplexGeometry.Topology.Lattice.StablePeriodPair
+import ComplexGeometry.Manifold.Flow.Period.PeriodIsolation
+public import ComplexGeometry.Manifold.Flow.Global.TimePeriods
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Manifold.Flow.Period.PeriodGraph
 
 /-!
 # Local holomorphic bases for the entire period group

@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.Germ.CommonCurveCoordinate
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Complex.Basic
+import ComplexGeometry.Manifold.Chart.ChartDifferential
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.Derivative.LocalInverseCharts
 
 /-!
 # A local holomorphic left inverse for an immersion

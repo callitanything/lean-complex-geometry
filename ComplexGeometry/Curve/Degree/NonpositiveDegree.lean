@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Curve.Degree.Basic
-public import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
+import ComplexGeometry.Curve.RiemannRoch.EffectiveDegree
 import ComplexGeometry.LineBundle.Section.Compact
 
 /-!

@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Pairing.NumericalChernTorsion
-public import ComplexGeometry.LineBundle.Exponential.ChernTorsionLog
-public import ComplexGeometry.Surface.AlgebraicDimension.One.FiberGenus
-public import ComplexGeometry.Curve.Divisor.Section.EffectivePullback
+import ComplexGeometry.Surface.Intersection.Pairing.NumericalChernTorsion
+import ComplexGeometry.LineBundle.Exponential.ChernTorsionLog
+import ComplexGeometry.Surface.AlgebraicDimension.One.FiberGenus
+import ComplexGeometry.Curve.Divisor.Section.EffectivePullback
+public import ComplexGeometry.Curve.Point.Divisor
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
 
 /-!
 # Torsion of a full fiber class in algebraic dimension at most one

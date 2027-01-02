@@ -2,6 +2,17 @@ module
 
 public import ComplexGeometry.Surface.EllipticBundle.Torus
 public import ComplexGeometry.Surface.Bielliptic.Presentation.Cover
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import ComplexGeometry.Surface.Classification.CoverClasses
+public import ComplexGeometry.Surface.EllipticBundle.Order
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Tactic.TypeStar
+public import ComplexGeometry.Algebra.GroupExtension.Central.SplitLattices
+public import ComplexGeometry.Surface.EllipticBundle.Period.CommutativePeriods
+public import ComplexGeometry.Surface.Kodaira.Ascent
+public import ComplexGeometry.Torus.ProductTorus
 
 /-!
 # A torus cover of every bi-elliptic surface

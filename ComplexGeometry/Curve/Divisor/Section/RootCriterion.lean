@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Divisor.Section.DenseComparison
+import ComplexGeometry.Curve.Divisor.Section.DenseComparison
 public import ComplexGeometry.LineBundle.Section.Power.Root
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Curve.Divisor.ZeroDivisorComparison
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+public import ComplexGeometry.Curve.Divisor.Section.EffectiveDivisor
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Roots of sections on a curve

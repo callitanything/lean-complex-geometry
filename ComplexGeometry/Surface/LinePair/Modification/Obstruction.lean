@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Modification.LargeSquare
+import ComplexGeometry.Surface.LinePair.Modification.LargeSquare
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.LinePair.Modification.Frame
+import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # The obstruction to comparing squares

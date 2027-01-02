@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.LineBundle.Section.Restriction
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Germ.AnalyticChart
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
 # Simultaneous coefficient germs along a finite fiber

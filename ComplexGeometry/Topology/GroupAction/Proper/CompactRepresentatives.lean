@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.GroupTheory.Index
 

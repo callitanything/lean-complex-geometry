@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
-public import ComplexGeometry.Divisor.Reduced.ReducedPowerIso
+import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import ComplexGeometry.Divisor.Reduced.ReducedPowerIso
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 @[expose] public noncomputable section
 open Function Filter Set TopologicalSpace IsManifold Module

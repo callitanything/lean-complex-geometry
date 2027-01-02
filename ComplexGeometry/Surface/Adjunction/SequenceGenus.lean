@@ -2,6 +2,9 @@ module
 
 public import ComplexGeometry.Surface.Blowup.Transform.StrictSequence
 public import ComplexGeometry.Surface.Adjunction.SmoothCover
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Surface.Blowup.Numerical.RiemannRoch
+import ComplexGeometry.Surface.Blowup.Transform.StrictGenus
 
 /-!
 # Arithmetic genus under successive point blow-ups

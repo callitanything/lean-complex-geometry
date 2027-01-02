@@ -1,7 +1,11 @@
 module
 
 public import ComplexGeometry.Fibration.Residue.Trace.Pairing
-public import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+import ComplexGeometry.Fibration.RegularValue.CodiscreteRegular
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Fibration.Connected.CodiscreteFibers
+import ComplexGeometry.Fibration.Residue.Sum.RegularResidueSum
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # The trace kills lifted principal parts even over the exceptional values

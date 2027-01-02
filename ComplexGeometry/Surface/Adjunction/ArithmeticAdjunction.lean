@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.DivisorResolution
-public import ComplexGeometry.Surface.Adjunction.MultipleDivisorGenus
+import ComplexGeometry.Surface.Resolution.DivisorResolution
+import ComplexGeometry.Surface.Adjunction.MultipleDivisorGenus
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Adjunction.DivisorRiemannRoch
+import ComplexGeometry.LineBundle.Twist.Basic
 
 /-!
 # Arithmetic adjunction for arbitrary effective divisors on compact surfaces

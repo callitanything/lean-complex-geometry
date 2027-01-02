@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.Section.SectionLogOrder
-public import ComplexGeometry.LineBundle.Log.Basic
+import ComplexGeometry.LineBundle.Log.Section.SectionLogOrder
+public import ComplexGeometry.AnalyticSet.Meridian.Local.Basic
+public import ComplexGeometry.LineBundle.Continuous.ContinuousFrame
 
 /-!
 # A period detecting the image of a disc meeting a divisor

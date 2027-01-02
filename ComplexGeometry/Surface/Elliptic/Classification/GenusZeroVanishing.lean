@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroCohomology
+import ComplexGeometry.Surface.Elliptic.Classification.GenusZeroCohomology
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
 
 /-!
 # Vanishing criteria from the Euler characteristic over a genus zero base

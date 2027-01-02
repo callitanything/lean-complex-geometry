@@ -1,6 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Local.ProductTimeCoordinate
+import ComplexGeometry.Manifold.Flow.Local.ProductTimeCoordinate
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import ComplexGeometry.Analysis.Cauchy.ParameterPrimitive
 
 /-!
 # Holomorphic primitives in a prescribed direction

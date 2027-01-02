@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Sheaf.Comparison.Real.SquaredNorm
-public import ComplexGeometry.Sheaf.Period.Primitive.FixedCocycle
+public import ANNS.ChapterII.TransitionEdges
+public import ComplexGeometry.Sheaf.Comparison.Real.SquareImaginary
+import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
 
 /-!
 # Holomorphic cochains from local primitives with constant jumps

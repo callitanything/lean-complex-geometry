@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Ring.RingPullback
+import ComplexGeometry.Manifold.Canonical.Section.PowerDescent
+import ComplexGeometry.Manifold.Canonical.Section.PowerHartogs
 
 /-!
 # Canonical ring of a modification

@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.IndependentPeriod
-public import ComplexGeometry.Algebra.Lattice.Complex.PlaneTorsion
+import ComplexGeometry.Algebra.Lattice.Complex.IndependentPeriod
+import ComplexGeometry.Algebra.Lattice.Complex.PlaneTorsion
 public import ComplexGeometry.Surface.Bielliptic.Group.MixedPeriods
 
 /-!

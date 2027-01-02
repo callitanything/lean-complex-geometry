@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.Stein.RankOne.ScalarFiber
+import ComplexGeometry.Fibration.Stein.RankOne.ScalarFiber
+public import ComplexGeometry.Fibration.Stein.RankOne.ScalarSlice
 
 /-!
 # A compact neighborhood of a fiber within a scalar slice

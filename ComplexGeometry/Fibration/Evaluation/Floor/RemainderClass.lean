@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Floor.FloorRemainder
-public import ComplexGeometry.Fibration.VerticalDivisor.VerticalPlurigenus
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Fibration.VerticalDivisor.VerticalPlurigenus
+import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.LineBundle.Canonical.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Divisor.LineBundle.Pullback.DivisorPullbackFrame
 
 /-!
 # Factorization of the canonical class through the remaining line

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
+import ComplexGeometry.Algebra.Lattice.Complex.LatticePeriodPair
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 
 /-!
 # Scaling a full lattice in the complex plane

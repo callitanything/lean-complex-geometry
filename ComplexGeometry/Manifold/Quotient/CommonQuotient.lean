@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Manifold.Quotient.QuotientModels
+import ComplexGeometry.Manifold.Quotient.QuotientModels
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Identifying quotients by the fibers of local diffeomorphisms

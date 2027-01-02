@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.Algebra.Homological.Boundary.DerivedShift
-public import ComplexGeometry.Sheaf.DirectImage.Vanishing.AcyclicDirectImage
+public import ComplexGeometry.Sheaf.Coherent.Grauert
+public import ComplexGeometry.Sheaf.Cohomology.CohomologyShift
+public import ComplexGeometry.Sheaf.Derived.Presentation.FirstBoundaryRows
+import ComplexGeometry.Sheaf.Cohomology.InjectiveAcyclic
 public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.ModuleFirstEdge
+public import ComplexGeometry.Sheaf.DirectImage.Vanishing.AcyclicDirectImage
 
 /-!
 # Shifting the cohomology of the first syzygy on the base

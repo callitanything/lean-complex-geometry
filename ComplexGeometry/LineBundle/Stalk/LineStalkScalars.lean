@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
+import ComplexGeometry.Sheaf.Stalk.StalkScalarAction
 public import ComplexGeometry.Divisor.Structure.DivisorStalk
+public import ComplexGeometry.Sheaf.InverseImage.Germ.GermProduct
 
 /-!
 # Scalar action in a frame and in a restricted line

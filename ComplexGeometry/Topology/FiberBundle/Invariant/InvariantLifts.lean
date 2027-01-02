@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMonodromy
+import ComplexGeometry.Topology.FiberBundle.Transport.LiftComparison
+import ComplexGeometry.Topology.Homotopy.HomotopicMaps
 
 /-!
 # Invariant functionals on two families of lifts

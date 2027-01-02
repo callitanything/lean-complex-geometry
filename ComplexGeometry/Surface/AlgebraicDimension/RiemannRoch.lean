@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.EffectiveCriterion
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Adjunction.RiemannRochSubgroup
+import ComplexGeometry.LineBundle.Meromorphic.HomogeneousProducts
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Adjunction.ArithmeticAdjunction
+import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
+import ComplexGeometry.Surface.Blowup.Numerical.RiemannRoch
 
 /-!
 # Surface Riemann–Roch for every line in algebraic dimension two

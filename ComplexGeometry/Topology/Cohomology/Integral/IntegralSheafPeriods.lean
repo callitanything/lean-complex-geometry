@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
+public import ANNS.ChapterII.CechBaseSingular
+public import ComplexGeometry.Topology.Cohomology.Integral.RationalPeriods
+public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 
 /-!
 # Natural rationalization from integral sheaf cohomology to singular cohomology

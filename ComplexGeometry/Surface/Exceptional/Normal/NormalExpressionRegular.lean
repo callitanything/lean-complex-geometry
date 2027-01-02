@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressionChart
+public import ComplexGeometry.Surface.Exceptional.Normal.NormalExpressions
+import ComplexGeometry.Analysis.Gluing.Arc.InverseArc
+import ComplexGeometry.Surface.Exceptional.Coordinates.NormalInfinity
 
 /-!
 # Holomorphicity on the model tube including the reciprocal chart

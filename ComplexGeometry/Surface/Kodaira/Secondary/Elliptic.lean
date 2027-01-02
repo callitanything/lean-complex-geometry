@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Secondary.CurveMap
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+import ComplexGeometry.Surface.Kodaira.Secondary.CurveMap
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Surface.Classification.EllipticSurfaceClasses
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
 
 /-!
 # Recognition of the secondary Kodaira case on an elliptic fibration

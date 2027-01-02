@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.CompactLift
-public import ComplexGeometry.Manifold.Submersion.SubmersionSection
-public import ComplexGeometry.Manifold.Derivative.LocalInverse
+import ComplexGeometry.Manifold.VectorField.CompactLift
+import ComplexGeometry.Manifold.Submersion.SubmersionSection
+import ComplexGeometry.Manifold.Derivative.LocalInverse
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # A continuous field transverse to one regular fiber and supported away from critical points

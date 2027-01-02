@@ -1,8 +1,17 @@
 module
 
-public import ComplexGeometry.Algebra.Period.BoundedColumns
+import ComplexGeometry.Algebra.Period.BoundedColumns
 public import Mathlib.Topology.Instances.Int
 public import Mathlib.Topology.Instances.Real.Lemmas
+public import ComplexGeometry.Algebra.Period.RationalAction
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Data.EReal.Inv
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Finiteness of integral matrices stabilizing period relations

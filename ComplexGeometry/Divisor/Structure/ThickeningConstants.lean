@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Divisor.Structure.ThickeningRestriction
+import ComplexGeometry.Divisor.Structure.ThickeningRestriction
 public import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
 
 /-!

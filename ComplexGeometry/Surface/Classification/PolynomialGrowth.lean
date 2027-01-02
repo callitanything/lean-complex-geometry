@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Classification.PositiveGrowth
-public import ComplexGeometry.Manifold.Canonical.Growth.StrictEstimates
+import ComplexGeometry.Surface.Classification.PositiveGrowth
+import ComplexGeometry.Manifold.Canonical.Growth.StrictEstimates
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+import ComplexGeometry.Surface.Classification.ProperlyElliptic
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # The positive cases of the plurigenus growth criterion for surfaces

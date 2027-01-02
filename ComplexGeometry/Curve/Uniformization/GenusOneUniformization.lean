@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.Curve.Uniformization.CurveTorusOrbit
-public import ComplexGeometry.Curve.Canonical.DualCurveFrame
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Curve.Uniformization.CurveTorusOrbit
+import ComplexGeometry.Curve.Canonical.DualCurveFrame
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
 public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Flow.Local.HolomorphicTrajectory
+public import ComplexGeometry.Torus.TranslationProjection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The lattice quotient of a compact connected genus one curve

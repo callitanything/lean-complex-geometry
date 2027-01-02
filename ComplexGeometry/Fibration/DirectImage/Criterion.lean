@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Power.OrderZeroImage
-public import ComplexGeometry.Fibration.Evaluation.EvaluationOrder
-public import ComplexGeometry.Fibration.DirectImage.Adjunction
+import ComplexGeometry.Fibration.Evaluation.Power.OrderZeroImage
+import ComplexGeometry.Fibration.Evaluation.EvaluationOrder
+import ComplexGeometry.Fibration.DirectImage.Adjunction
+public import ComplexGeometry.Fibration.DirectImage.Map
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.FiberRatio
+import ComplexGeometry.Fibration.Evaluation.Ratio.FirstFiberOrder
 
 /-!
 # A numerical criterion for a direct image comparison

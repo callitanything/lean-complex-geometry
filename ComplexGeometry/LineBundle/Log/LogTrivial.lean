@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.LogPrimitive
-public import ComplexGeometry.LineBundle.Log.LogPullback
-public import ComplexGeometry.LineBundle.Section.Trivial
+import ComplexGeometry.LineBundle.Log.LogPrimitive
+import ComplexGeometry.LineBundle.Log.LogPullback
+public import ComplexGeometry.LineBundle.Log.LogClass
 
 /-!
 # Triviality from a vanishing additive logarithm class

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Comparison
-public import ComplexGeometry.Surface.MinimalModel.Reduction
+import ComplexGeometry.Surface.MinimalModel.Comparison
+public import ComplexGeometry.Surface.MinimalModel.Basic
+import ComplexGeometry.Surface.MinimalModel.Existence
+import ComplexGeometry.Surface.MinimalModel.Factorization
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Uniqueness of minimal models in nonnegative Kodaira dimension

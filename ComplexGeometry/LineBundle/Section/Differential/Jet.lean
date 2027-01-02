@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Curve.Germ.VanishingOrder
 public import ComplexGeometry.Curve.Point.Evaluation
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 

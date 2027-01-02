@@ -2,6 +2,10 @@
 
 If you use `import ComplexGeometry`, keep it. This page lists changes that affect users who import individual modules or who use declarations that were removed, renamed or changed.
 
+## Import the modules you use directly
+
+`import ComplexGeometry` exposes the same declarations as before. `import ComplexGeometryHRR` exposes the same modules of the optional package but fewer modules of the core and of other libraries. If you also use names from the core, add `import ComplexGeometry`. Individual modules now re-export fewer of their own imports. If you import modules individually and a name or an instance is no longer found, add an import of the module that defines it. The links in [First steps](FirstSteps.md) and the [selected declarations](Tests/interface.txt) help to find that module.
+
 ## Update arguments and coefficient types
 
 Names in this section are relative to `ComplexGeometry` unless they start with `IndexInterop`. The links go to the definitions and comparison results.

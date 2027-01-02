@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeOperations
+public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.AnalyticSet.Component.ContainedComponents
+import ComplexGeometry.Divisor.Reduced.ReducedUnion
+import ComplexGeometry.Surface.Divisor.Component.ComponentSum
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
+import ComplexGeometry.Surface.Normalization.Euler
 
 /-!
 # Symmetry of the intersection of compact divisors on any complex surface

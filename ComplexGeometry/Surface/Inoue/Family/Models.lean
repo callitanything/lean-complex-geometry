@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Bundle
+public import ComplexGeometry.Surface.Inoue.Basic
+public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyOpen
+import ComplexGeometry.Surface.Inoue.Upper.Height
 
 /-!
 # Product and varying local models for families of Inoue surfaces

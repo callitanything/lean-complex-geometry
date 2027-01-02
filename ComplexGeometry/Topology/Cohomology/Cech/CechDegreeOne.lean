@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CechCochainDescent
+public import ANNS.ChapterII.SingularEdgeCover
+public import ComplexGeometry.Topology.Homology.Singular.SingularSimplices
 
 /-!
 # The sign of the comparison in degree one

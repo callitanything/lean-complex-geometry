@@ -1,8 +1,14 @@
 module
+import ComplexGeometry.LineBundle.Morphism.Opposite
+public import ComplexGeometry.Divisor.Restriction.CoefficientKernel
+public import ComplexGeometry.Divisor.Structure.DivisorEuler
+import ComplexGeometry.Curve.Divisor.Section.DivisorUnit
+import ComplexGeometry.LineBundle.Cohomology.SerreDuality
+import ComplexGeometry.LineBundle.Cohomology.ThreeTermEuler
+import ComplexGeometry.LineBundle.Section.Compact
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Sheaf.Cohomology.Connecting.Basic
 public import ComplexGeometry.Surface.AlgebraicDimension.Zero.PeriodRestriction
-public import ComplexGeometry.Surface.Divisor.Connected.ConnectedReducedDivisor
-public import ComplexGeometry.Surface.Divisor.Connected.NumericallyConnectedUnit
-public import ComplexGeometry.LineBundle.Morphism.Opposite
 
 /-!
 # Cohomological consequences of divisor restriction

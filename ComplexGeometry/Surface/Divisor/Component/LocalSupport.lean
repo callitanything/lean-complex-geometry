@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Connected.SupportConnected
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisor
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! # The local support of a compact divisor -/
 

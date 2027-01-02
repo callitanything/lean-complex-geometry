@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Surface.Exceptional.ExceptionalDegree
 public import Mathlib.LinearAlgebra.Prod
+import ComplexGeometry.Surface.Contraction.Descent.Homology
 
 /-!
 # Integral splitting by the projection and the exceptional degree

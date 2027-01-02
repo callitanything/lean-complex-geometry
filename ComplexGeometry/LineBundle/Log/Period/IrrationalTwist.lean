@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.IrrationalPeriods
-public import ComplexGeometry.LineBundle.Exponential.Kernel
+import ComplexGeometry.Sheaf.Comparison.Real.IrrationalPeriods
+import ComplexGeometry.LineBundle.Exponential.Kernel
+public import ComplexGeometry.LineBundle.Exponential.Class
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
 
 /-!
 # Infinite order of an irrational twist

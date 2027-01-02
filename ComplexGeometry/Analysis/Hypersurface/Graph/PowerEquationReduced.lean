@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Analysis.Hypersurface.Graph.PowerEquationPrime
-public import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
+import ComplexGeometry.Analysis.Hypersurface.Graph.PowerEquationPrime
+import ComplexGeometry.Analysis.Hypersurface.Reduced.ReducedGerm
+public import ComplexGeometry.Analysis.Hypersurface.Graph.PowerEquation
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import SeveralComplexVariables.AnalyticGerm.Factorization
 
 /-!
 # Reducedness of the power base change away from identically zero germs

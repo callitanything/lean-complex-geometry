@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Factorization.CompactFactorCover
-public import ComplexGeometry.Fibration.Curve.PulledParameter
+import ComplexGeometry.Divisor.Factorization.CompactFactorCover
+import ComplexGeometry.Fibration.Curve.PulledParameter
+public import ComplexGeometry.Curve.Chart.CurveParameter
+public import ComplexGeometry.Divisor.Factorization.FactorCover
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
 /-!
 # Presentations of vertical sections around one fiber

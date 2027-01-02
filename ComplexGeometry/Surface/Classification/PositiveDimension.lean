@@ -1,8 +1,17 @@
 module
 
 public import ComplexGeometry.Surface.Classification.GeneralType
-public import ComplexGeometry.Surface.Classification.PolynomialGrowth
-public import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+import ComplexGeometry.Surface.Classification.PolynomialGrowth
+import ComplexGeometry.Surface.AlgebraicDimension.DimensionBounds
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+public import ComplexGeometry.Surface.MinimalModel.Invariants
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.Surface.Classification.CanonicalPencil
+import ComplexGeometry.Surface.Classification.PositiveGrowth
+import ComplexGeometry.Surface.Classification.ProperlyElliptic
+import ComplexGeometry.Surface.MinimalModel.GeneralType
 
 /-!
 # The two classes of positive Kodaira dimension

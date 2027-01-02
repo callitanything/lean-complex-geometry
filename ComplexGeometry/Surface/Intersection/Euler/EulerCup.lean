@@ -1,9 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Euler.EulerGerm
-public import ComplexGeometry.Topology.Orientation.Product.RetractCup
-public import ComplexGeometry.Manifold.Topology.SmoothRetraction
-public import ComplexGeometry.Manifold.Immersion.RetractionGerm
+import ComplexGeometry.Surface.Intersection.Euler.EulerGerm
+import ComplexGeometry.Topology.Orientation.Product.RetractCup
+import ComplexGeometry.Manifold.Topology.SmoothRetraction
+import ComplexGeometry.Manifold.Immersion.RetractionGerm
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.LineBundle.Euler.LineEulerClass
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
+public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
+public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 
 /-!
 # Evaluation on a curve by cupping with the Euler class of its divisor bundle

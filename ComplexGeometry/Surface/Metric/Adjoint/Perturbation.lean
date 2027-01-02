@@ -1,12 +1,19 @@
 module
 
 public import ComplexGeometry.Surface.Metric.Adjoint.Transfer
-public import ComplexGeometry.Surface.Intersection.Positive.Rank
-public import ComplexGeometry.Surface.Period.Trace.Charts
+import ComplexGeometry.Surface.Period.Trace.Charts
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+public import ComplexGeometry.Topology.Betti.Basic
+public import TauCeti.Analysis.Calculus.CoordinateDeriv
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+import ComplexGeometry.Surface.Metric.Adjoint.Forms
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # A perturbed adjoint equation on a complex surface

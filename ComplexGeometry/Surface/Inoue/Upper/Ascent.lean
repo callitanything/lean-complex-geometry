@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.ExpandingCover
-public import ComplexGeometry.Topology.Covering.Quotient.IntermediateGroup
-public import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import ComplexGeometry.Topology.Covering.Quotient.IntermediateGroup
+import ComplexGeometry.Manifold.Covering.Lift.HolomorphicLift
+import TauCeti.Topology.Algebra.ConstMulAction
 
 /-!
 # Passing to a finite cover of an expanding quotient

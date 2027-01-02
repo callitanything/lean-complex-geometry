@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Analysis.Jet.Independence
-public import ComplexGeometry.Algebra.Polynomial.ExponentSums
-public import ComplexGeometry.Algebra.Polynomial.HomogeneousValues
+import ComplexGeometry.Analysis.Jet.Independence
+import ComplexGeometry.Algebra.Polynomial.ExponentSums
+import ComplexGeometry.Algebra.Polynomial.HomogeneousValues
+public import ComplexGeometry.Algebra.Polynomial.ExponentBox
+public import ComplexGeometry.Analysis.Jet.Initial
+public import Mathlib.RingTheory.AlgebraicIndependent.Defs
 
 /-!
 # Algebraic independence from affine independence of initial exponents

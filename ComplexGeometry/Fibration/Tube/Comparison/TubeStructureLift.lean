@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.StructureResolution.StructureLiftRestriction
-public import ComplexGeometry.Sheaf.Function.StructureComparison
+import ComplexGeometry.Sheaf.StructureResolution.StructureLiftRestriction
+import ComplexGeometry.Sheaf.Function.StructureComparison
 public import ComplexGeometry.Fibration.Tube.Filling.TubeFrame
+public import ComplexGeometry.Sheaf.Open.Structure.OpenStructureBoundary
+public import ComplexGeometry.Sheaf.StructureResolution.StructureLift
 
 /-!
 # Common representatives on smaller tubes

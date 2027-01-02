@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Component.DisjointComponents
-public import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
+import ComplexGeometry.AnalyticSet.Component.DisjointComponents
+import ComplexGeometry.AnalyticSet.Component.HypersurfaceComponents
 public import Mathlib.Data.Set.Card.Arithmetic
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.AnalyticSet.Hypersurface.Basic
 
 /-!
 # Counting components on compact disjoint unions

@@ -3,7 +3,7 @@ module
 public import ComplexGeometry.LineBundle.Root.Basic
 public import ComplexGeometry.LineBundle.Section.Trivial
 public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.LocalPullback
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.LocalPullback
 import ComplexGeometry.Manifold.Extension.RootRegularity
 import Mathlib.Analysis.Complex.CoveringMap
 

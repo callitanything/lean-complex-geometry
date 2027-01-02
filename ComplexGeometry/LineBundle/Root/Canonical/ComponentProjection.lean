@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Projection.ProjectionDimension
-public import ComplexGeometry.AnalyticSet.Component.ComponentDecomposition
+import ComplexGeometry.LineBundle.Projection.ProjectionDimension
+public import ComplexGeometry.LineBundle.Projection.FiniteCover
+public import ComplexGeometry.Manifold.Canonical.Cover.ComponentVolume
+import ComplexGeometry.AnalyticSet.Component.ComponentDecomposition
 
 /-!
 # Twisted decomposition for the chosen component of a root cover

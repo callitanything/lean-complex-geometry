@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Period.InvariantClass
+import ComplexGeometry.Surface.Fibration.Period.InvariantClass
 public import ComplexGeometry.Topology.FiberBundle.Transport.FiberSquare
+public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
+public import ComplexGeometry.Topology.FiberBundle.Transport.FiberMotion
 
 /-!
 # Trivial action on first cohomology after change of base

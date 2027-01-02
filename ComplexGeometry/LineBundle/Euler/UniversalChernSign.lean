@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Degree.CurveChernEuler
-public import ComplexGeometry.LineBundle.Chern.Simultaneous
-public import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+import ComplexGeometry.Curve.Degree.CurveChernEuler
+import ComplexGeometry.LineBundle.Chern.Simultaneous
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.LineBundle.Chern.Difference
+import ComplexGeometry.Curve.Euler.CurveEulerDegree
 
 /-!
 # Calibration by the hyperplane line on the Riemann sphere

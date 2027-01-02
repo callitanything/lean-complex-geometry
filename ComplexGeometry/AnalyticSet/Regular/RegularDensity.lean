@@ -4,7 +4,7 @@ public import ComplexGeometry.Fibration.RegularValue.ComplexSard
 public import ComplexGeometry.Manifold.Open.ProperRestriction
 public import ComplexGeometry.AnalyticSet.AnalyticRank
 public import ComplexGeometry.Fibration.RegularValue.RegularValues
-import Mathlib.Topology.Baire.LocallyCompactRegular
+public import Mathlib.Topology.Baire.LocallyCompactRegular
 
 /-!
 # Density of regular values in any pair of complex dimensions

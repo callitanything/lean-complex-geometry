@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.Residue.ResidueIso
-public import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageLine
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
+import ComplexGeometry.Surface.Elliptic.Residue.ResidueIso
+import ComplexGeometry.Surface.Fibration.Canonical.CanonicalImageLine
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLine
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Duality of the direct images in genus one

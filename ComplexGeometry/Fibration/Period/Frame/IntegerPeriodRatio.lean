@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.AbelianGroup.IndependentPair
-public import ComplexGeometry.Sheaf.Comparison.Real.IrrationalPeriods
-public import ComplexGeometry.Topology.Cohomology.Integral.IntegralPeriodInjection
-public import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
+import ComplexGeometry.Algebra.AbelianGroup.IndependentPair
+import ComplexGeometry.Sheaf.Comparison.Real.IrrationalPeriods
+import ComplexGeometry.Topology.Cohomology.Integral.IntegralPeriodInjection
+import ComplexGeometry.Sheaf.Comparison.Real.RealHolomorphic
+public import ComplexGeometry.Algebra.AbelianGroup.IntegerBasisPair
+public import ComplexGeometry.Sheaf.Comparison.Real.SingularHolomorphic
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
 
 /-!
 # Non-real ratio for the holomorphic images of an integral basis

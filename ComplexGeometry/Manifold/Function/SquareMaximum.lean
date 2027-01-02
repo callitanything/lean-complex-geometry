@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Function.RealMaximum
-public import ComplexGeometry.Manifold.Germ.AnalyticChart
+import ComplexGeometry.Manifold.Function.RealMaximum
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 /-!
 # A maximum principle for a squared modulus with a harmonic correction

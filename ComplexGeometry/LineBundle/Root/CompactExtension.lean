@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.CompactLocalSection
-public import ComplexGeometry.LineBundle.Root.Lift
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.CompactLocalSection
+import ComplexGeometry.LineBundle.Root.Lift
 public import ComplexGeometry.LineBundle.Section.Restriction
+public import ComplexGeometry.LineBundle.Root.Basic
 
 /-!
 # Extending a continuous root on a compact set to a holomorphic root nearby

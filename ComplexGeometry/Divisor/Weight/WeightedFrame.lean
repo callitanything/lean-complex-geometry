@@ -1,8 +1,8 @@
 module
 
-public import ComplexGeometry.Divisor.Weight.WeightedPower
+import ComplexGeometry.Divisor.Weight.WeightedPower
 public import ComplexGeometry.LineBundle.Section.ScalarSection
-public import ComplexGeometry.LineBundle.Section.Trivial
+public import ComplexGeometry.Divisor.Weight.WeightedTensor
 
 /-!
 # Retaining component weights when multiplying by a frame

@@ -1,6 +1,14 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Equation.Components
+public import ComplexGeometry.Surface.LinePair.Equation.Connection
+import ComplexGeometry.Surface.LinePair.Equation.Scalars
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import ComplexGeometry.Surface.LinePair.Equation.Primitive
+import ComplexGeometry.Surface.Metric.SelfDual.Projection
+import Mathlib.Analysis.Distribution.TemperateGrowth
 
 /-!
 # The correction term for the perturbed adjoint

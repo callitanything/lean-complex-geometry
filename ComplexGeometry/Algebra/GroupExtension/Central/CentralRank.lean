@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Algebra.GroupExtension.Central.ExtensionRank
-public import ComplexGeometry.Algebra.GroupExtension.Central.TwoGenerators
+import ComplexGeometry.Algebra.GroupExtension.Central.ExtensionRank
+import ComplexGeometry.Algebra.GroupExtension.Central.TwoGenerators
+public import ComplexGeometry.Algebra.Affine.UpperHalfPlane.RealCharacters
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import ComplexGeometry.Algebra.Character.CharacterExtension
+import ComplexGeometry.Algebra.Lattice.Complex.LatticeFunctionals
+import Mathlib.LinearAlgebra.Dimension.Localization
 
 /-!
 # Character ranks for central extensions of two lattices

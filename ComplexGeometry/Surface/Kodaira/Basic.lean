@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Map.Image
-public import ComplexGeometry.Surface.Kodaira.SecondaryKodaira
+import ComplexGeometry.Surface.Kodaira.Map.Image
+public import ComplexGeometry.Algebra.Affine.FiberMap
+public import ComplexGeometry.Surface.Intersection.Curve.EmbeddedElliptic
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Surface.Kodaira.Group.PlaneDeck
+import ComplexGeometry.Surface.Kodaira.Map.MapTower
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryAffine
 
 /-!
 # Holomorphic maps of primary and secondary Kodaira surfaces

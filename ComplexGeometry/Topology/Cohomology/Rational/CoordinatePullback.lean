@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RestrictedClasses
+import ComplexGeometry.Topology.Cohomology.Rational.RestrictedClasses
 public import ComplexGeometry.Topology.Cohomology.Rational.RationalPullback
 public import ANNS.ChapterII.SingularEdgeSpaces
+public import ComplexGeometry.Topology.Cohomology.Rational.OrdinaryCocycles
 
 /-!
 # Pullback and restriction of rational cochains to integral simplices

@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Topology.Covering.Basic
 
 /-!
 # Open maps with a constant finite number of points in each fiber

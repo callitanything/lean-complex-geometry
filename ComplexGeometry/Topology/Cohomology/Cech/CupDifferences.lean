@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Cech.CupPrimitive
-public import ComplexGeometry.Topology.Cohomology.Cech.EdgeConstancy
+import ComplexGeometry.Topology.Cohomology.Cech.EdgeConstancy
+public import ComplexGeometry.Topology.Cohomology.Cech.EdgePrimitive
 
 /-!
 # Differences of the three local primitives on an overlap

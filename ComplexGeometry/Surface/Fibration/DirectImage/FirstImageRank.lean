@@ -1,7 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLocallyFree
-public import ComplexGeometry.Sheaf.Module.Coordinates.TupleFiberRank
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageLocallyFree
+import ComplexGeometry.Sheaf.Module.Coordinates.TupleFiberRank
+public import ComplexGeometry.Divisor.Structure.DivisorModule
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Module.Local.ModuleFiber
+public import ComplexGeometry.Sheaf.Module.Rank.FreeTuple
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.PicardGroup
+import ComplexGeometry.Sheaf.Module.Tuple.TupleFiberBasis
+import ComplexGeometry.Surface.Fibration.DirectImage.FirstImageSpecialization
 
 /-!
 # Constant dimension on complete fibers without compactness of the base

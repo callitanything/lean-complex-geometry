@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.LineBundle.Section.Power.IntegralFlatFrames
 public import ANNS.ChapterI.DiscreteCousin
+import ComplexGeometry.Manifold.Canonical.Section.PowerRestriction
 
 /-!
 # The multiplier covering of two flat line bundles

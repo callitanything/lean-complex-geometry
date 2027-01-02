@@ -3,6 +3,8 @@ module
 public import ComplexGeometry.Sheaf.HolomorphicDeRham.Gradient
 public import ComplexGeometry.Sheaf.Cohomology.Scalar.Constants
 public import ANNS.ChapterII.TransitionExact
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.Basic
+import ComplexGeometry.Manifold.OneForm.Holomorphic.LocallyConstant
 
 /-!
 # The kernel of the differential on holomorphic functions

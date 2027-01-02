@@ -2,9 +2,16 @@ module
 
 public import ComplexGeometry.Surface.Period.Pointwise.Support
 public import ComplexGeometry.Surface.Intersection.Positive.Rank
-public import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+public import ComplexGeometry.Surface.Period.Pointwise.Integral
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.ReduceModChar
+public import ComplexGeometry.Surface.Period.Trace.Criterion
+import TauCeti.Geometry.Manifold.DeRham.Map
 
 /-!
 # Simultaneous pairings of two-forms

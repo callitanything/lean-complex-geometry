@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.LineBundle.Presentation
-public import ComplexGeometry.LineBundle.Root.Cover.IrreduciblePower
+import ComplexGeometry.LineBundle.Root.Cover.IrreduciblePower
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
 
 /-!
 # Sections supported on an irreducible divisor in arbitrary presentations

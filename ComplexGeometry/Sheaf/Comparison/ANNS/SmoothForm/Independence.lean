@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Differential
 public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Coefficients
-public import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Evaluation
+import ComplexGeometry.Sheaf.Comparison.ANNS.FormSheaf.Evaluation
 public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Dolbeault
 public import ComplexGeometry.Sheaf.Module.Tensor.Maps
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Form.Regular
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Global
 
 /-!
 # The Dolbeault comparison does not depend on linear coordinates

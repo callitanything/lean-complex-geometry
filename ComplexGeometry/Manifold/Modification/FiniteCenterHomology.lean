@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Modification.PunctureHomology
-public import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
+import ComplexGeometry.Manifold.Modification.PunctureHomology
+import ComplexGeometry.Manifold.Modification.FiniteCenterCanonical
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Topology.Betti.Basic
+public import ComplexGeometry.Topology.Homology.Singular.SingularMap
+import ComplexGeometry.AnalyticSet.AnalyticLoci
+import ComplexGeometry.AnalyticSet.AnalyticSubsetTrace
 
 /-!
 # Integral first homology under modifications with finite center

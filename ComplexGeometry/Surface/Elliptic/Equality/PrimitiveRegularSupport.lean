@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Primitive.IrreduciblePrimitive
-public import ComplexGeometry.Divisor.DefiningSection.Basic
+import ComplexGeometry.Surface.Fibration.Primitive.IrreduciblePrimitive
+public import ComplexGeometry.Surface.Fibration.Primitive.PrimitiveDivisor
+import ComplexGeometry.AnalyticSet.Regular.RegularCriterion
 
 /-!
 # The primitive divisor of a connected smooth support

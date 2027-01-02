@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Manifold.UpperHalfPlane.UpperDeveloping
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import ComplexGeometry.Topology.Period.Character.PeriodEvaluation
+import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
+import ComplexGeometry.Manifold.UpperHalfPlane.DiscDeveloping
+import ComplexGeometry.Topology.Period.Character.CoverPeriod
+import ComplexGeometry.Topology.Period.Path.LocalPeriod
 
 /-!
 # Periods of a holomorphic upper half-plane atlas

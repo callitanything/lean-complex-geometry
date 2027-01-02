@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Affine.CoverLine
 public import ComplexGeometry.Topology.Covering.Quotient.CoverSlice
 public import ComplexGeometry.Manifold.Covering.Lift.LiftAtlas
+public import ComplexGeometry.Manifold.UpperHalfPlane.AffineSection
+public import ComplexGeometry.Topology.Covering.Deck.CoverBranches
 
 /-!
 # Holomorphic sections on the preimage of an embedded submanifold

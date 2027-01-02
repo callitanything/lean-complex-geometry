@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageCohomology
+import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberImageCohomology
 public import ComplexGeometry.Surface.Fibration.BaseChange.FiberImageParameter
-public import ComplexGeometry.Surface.Fibration.BaseChange.FiberSecondQuotient
+import ComplexGeometry.Sheaf.Stalk.StalkIsomorphism
+import ComplexGeometry.Surface.Divisor.Cohomology.CompactDivisorCohomology
+import ComplexGeometry.Surface.Fibration.BaseChange.FiberFirstCohomology
 
 /-!
 # All higher images of a full fiber in degrees at least two

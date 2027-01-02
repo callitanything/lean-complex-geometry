@@ -1,6 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.Multiplicity.PlaneMultiplicity
+import ComplexGeometry.Surface.Resolution.Multiplicity.PlaneMultiplicity
+public import ComplexGeometry.Analysis.PlaneCurve.VerticalCenter
+public import ComplexGeometry.Divisor.Equation.PlaneEquation
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+import ComplexGeometry.Divisor.Arc.PlaneArcOrder
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Finite contact at a nonsmooth point of a divisor

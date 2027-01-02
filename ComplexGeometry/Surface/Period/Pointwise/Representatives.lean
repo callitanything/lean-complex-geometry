@@ -1,12 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Period.Pointwise.Nonpositive
-public import ComplexGeometry.Surface.Period.Pointwise.Orthogonality
-public import ComplexGeometry.Surface.Intersection.Positive.Orientation
+import ComplexGeometry.Surface.Period.Pointwise.Orthogonality
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import ComplexGeometry.Surface.Period.Trace.Criterion
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+public import ComplexGeometry.Surface.Intersection.Positive.Proportionality
+public import ComplexGeometry.Surface.Period.Pointwise.Cutoff
+public import ComplexGeometry.Surface.Period.Pointwise.Integral
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Matching pairings on representatives

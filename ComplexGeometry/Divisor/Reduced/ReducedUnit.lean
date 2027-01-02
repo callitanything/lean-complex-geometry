@@ -1,7 +1,6 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
 
 /-!
 # A reduced equation multiplied by a unit

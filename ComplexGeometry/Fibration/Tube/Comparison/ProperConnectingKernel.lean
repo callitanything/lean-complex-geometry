@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Fiber.DirectImage.FiberGermKernel
 public import ComplexGeometry.Sheaf.InverseImage.Along.ProjectionAlong
+import ComplexGeometry.Fibration.Curve.PulledParameter
+import ComplexGeometry.Sheaf.Cohomology.Compact.CompactConnecting
 
 /-!
 # Vanishing of a connecting class on a compact fiber

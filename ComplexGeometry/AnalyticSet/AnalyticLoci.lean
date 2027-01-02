@@ -4,6 +4,7 @@ public import ComplexGeometry.AnalyticSet.Basic
 public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
 public import Mathlib.Topology.DiscreteSubset
 import Mathlib.Analysis.Analytic.Constructions
+import ComplexGeometry.Manifold.Chart.ChartFunctions
 
 /-!
 # Analytic loci of holomorphic equations

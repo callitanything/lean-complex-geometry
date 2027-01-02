@@ -3,6 +3,9 @@ module
 public import ComplexGeometry.Fibration.Evaluation.Rounding.SectionGrowth
 public import ComplexGeometry.Surface.Elliptic.Canonical.FibrationFormula
 public import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.Elliptic.KodairaDimension.Degree
+import ComplexGeometry.Fibration.Evaluation.Rounding.RoundedLineDegree
 
 /-!
 # Plurigenera in all large degrees of a relatively minimal elliptic surface

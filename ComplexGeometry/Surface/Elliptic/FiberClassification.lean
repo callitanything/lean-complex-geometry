@@ -2,6 +2,11 @@ module
 
 public import ComplexGeometry.Surface.Elliptic.Multiple.TypeConstraint
 public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import ComplexGeometry.Surface.Elliptic.Component.SmallFiberType
+import ComplexGeometry.Surface.Elliptic.Component.FiberGraph
+import ComplexGeometry.Surface.Elliptic.Component.FiberLargeClassification
+import ComplexGeometry.Surface.Elliptic.Component.PairIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
 
 /-! # Classification of fibers of a relatively minimal elliptic fibration -/
 

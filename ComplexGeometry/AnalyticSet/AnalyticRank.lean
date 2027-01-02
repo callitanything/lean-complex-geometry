@@ -1,10 +1,11 @@
 module
 
-public import ComplexGeometry.AnalyticSet.AnalyticOperations
+import ComplexGeometry.AnalyticSet.AnalyticOperations
 public import ComplexGeometry.Manifold.Chart.ChartDifferential
 import ComplexGeometry.Algebra.LinearMap.Minors
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import ComplexGeometry.AnalyticSet.Basic
 
 /-!
 # Analyticity of the rank loci of a holomorphic map

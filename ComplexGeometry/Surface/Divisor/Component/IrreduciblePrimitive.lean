@@ -1,10 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
-public import ComplexGeometry.Divisor.Reduced.ReducedPowerIso
-public import ComplexGeometry.Divisor.Reduced.ReducedUnit
-public import ComplexGeometry.Surface.Normalization.Intersection
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Surface.Divisor.Component.ReducedCurveLine
+import ComplexGeometry.Divisor.Reduced.ReducedPowerIso
+import ComplexGeometry.Divisor.Reduced.ReducedUnit
+import ComplexGeometry.Surface.Normalization.Intersection
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.AnalyticSet.AnalyticComponents
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
 
 /-!
 # An irreducible divisor pairing to one is reduced

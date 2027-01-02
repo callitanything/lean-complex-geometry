@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Growth.TaylorBound
-public import ComplexGeometry.Algebra.Polynomial.QuadraticLower
+import ComplexGeometry.Manifold.Canonical.Growth.TaylorBound
+import ComplexGeometry.Algebra.Polynomial.QuadraticLower
 public import ComplexGeometry.Surface.Classification.Basic
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # From a quadratic lower estimate to Kodaira dimension two

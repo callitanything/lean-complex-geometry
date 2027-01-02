@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.LineBundle.Section.Power.DevelopingProper
-public import ComplexGeometry.Topology.Covering.Components.SimplyConnectedBase
-public import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
+import ComplexGeometry.LineBundle.Section.Power.DevelopingProper
+import ComplexGeometry.Topology.Covering.Components.SimplyConnectedBase
+import ComplexGeometry.Topology.PuncturedSpace.SimplyConnected
+public import ComplexGeometry.LineBundle.Section.Power.DevelopingMap
+public import ComplexGeometry.Topology.PuncturedSpace.WeightedHeight
 
 /-! # A punctured-plane covering from two flat sections -/
 

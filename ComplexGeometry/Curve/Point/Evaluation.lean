@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Curve.Point.Section
-public import ComplexGeometry.LineBundle.Bundle
+import ComplexGeometry.LineBundle.Bundle
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Kernel of evaluation and the change in dimension at one point

@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeInvariants
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
 
 /-!
 # Bound on the first invariant cohomology of a fiber

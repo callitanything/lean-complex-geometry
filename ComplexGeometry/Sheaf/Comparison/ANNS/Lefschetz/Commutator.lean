@@ -5,6 +5,7 @@ public import ANNS.ChapterIII.LefschetzCount
 public import ANNS.ChapterIII.RealAlternatingExpansion
 public import ANNS.ChapterIII.FrameOneOne
 public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Wedge
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Fiber
 
 /-!
 # The Lefschetz commutator of a Hermitian metric

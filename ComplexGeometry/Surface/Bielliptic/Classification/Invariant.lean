@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Classification.Holonomy
-public import ComplexGeometry.Surface.Bielliptic.Group.Homology
+import ComplexGeometry.Surface.Bielliptic.Classification.Holonomy
+import ComplexGeometry.Surface.Bielliptic.Group.Homology
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+public import Mathlib.GroupTheory.Torsion
+import ComplexGeometry.Surface.Bielliptic.Classification.ProductQuotient
+import ComplexGeometry.Surface.Bielliptic.Presentation.Cover
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
+import ComplexGeometry.Surface.EllipticBundle.Order
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
 
 /-!
 # The bi-elliptic type is determined by the fundamental group

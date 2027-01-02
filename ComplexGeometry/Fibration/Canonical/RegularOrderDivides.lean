@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.DirectImage.TrivialRegularFiber
 import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.LineBundle.Picard.Basic
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Divisibility of the canonical order by a regular fiber order

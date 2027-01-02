@@ -1,7 +1,19 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.EulerCover
-public import ComplexGeometry.LineBundle.Root.Cover.CharacterSummand
+import ComplexGeometry.LineBundle.Root.Cover.CharacterSummand
+public import ComplexGeometry.LineBundle.Chern.Basic
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Classification.Basic
+public import Mathlib.Topology.Covering.Deck
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.LineBundle.Root.Component.Degree
+import ComplexGeometry.LineBundle.Root.Cover.BettiCover
+import ComplexGeometry.LineBundle.Root.Cover.Euler
+import ComplexGeometry.LineBundle.Root.RootCover
+import ComplexGeometry.Manifold.Meromorphic.CoverDimension
+import ComplexGeometry.Surface.Kodaira.Secondary.CoverBettiExclusions
 
 /-!
 # Detecting high cohomology of a two-torsion line on a connected double cover

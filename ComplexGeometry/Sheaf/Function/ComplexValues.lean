@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.DegreeOne.FirstCechRepresentative
 public import ComplexGeometry.Topology.Connectedness.LocalImaginaryMinimum
 public import ANNS.ChapterII.CechLerayComparison
 public import ANNS.ChapterII.TopologicalComparisonCochains

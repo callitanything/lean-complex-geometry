@@ -2,6 +2,8 @@ module
 
 public import ComplexGeometryHRR.AntiPart
 public import ComplexGeometryHRR.DolbeaultSymbolEvaluation
+import ComplexGeometry.Analysis.Dolbeault.ChartSmooth
+public import ComplexGeometry.Analysis.Dolbeault.RealAtlas
 
 @[expose] public section
 

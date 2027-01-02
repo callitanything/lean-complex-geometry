@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Continuous.DualCoefficient
-public import ComplexGeometry.Curve.Sphere.LineBundle.Point
+import ComplexGeometry.LineBundle.Continuous.DualCoefficient
+import ComplexGeometry.Curve.Sphere.LineBundle.Point
+public import ComplexGeometry.Curve.Sphere.LineBundle.LinearForm
+public import ComplexGeometry.LineBundle.Section.Operations
 
 /-!
 # A continuous dual section with one prescribed zero

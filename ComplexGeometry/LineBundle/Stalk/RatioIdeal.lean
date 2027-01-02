@@ -1,8 +1,7 @@
 module
 
 public import ComplexGeometry.LineBundle.Stalk.LineStalk
-public import ComplexGeometry.LineBundle.Section.Ratio
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # The equation of a level of a section ratio

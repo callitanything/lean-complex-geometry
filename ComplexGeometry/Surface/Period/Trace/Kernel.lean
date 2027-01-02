@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Period.Trace.Cokernel
+import ComplexGeometry.Surface.Period.Trace.Cokernel
+public import ComplexGeometry.Surface.Period.Trace.Operator
+import ComplexGeometry.Surface.Period.Potential.Curvature
 
 /-!
 # The maximum principle for the trace operator

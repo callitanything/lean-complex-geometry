@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Curve.Sphere.ChartComparison
-public import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Curve.Sphere.ChartComparison
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.RiemannRoch
 import TauCeti.Geometry.Manifold.Complex.Analytic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Finite holomorphic maps from compact curves to the Riemann sphere

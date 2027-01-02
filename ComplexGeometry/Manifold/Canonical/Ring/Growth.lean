@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.Canonical.Section.Products
-public import ComplexGeometry.Algebra.Polynomial.IndependentMonomials
-public import ComplexGeometry.Algebra.Polynomial.PolynomialGrowth
-public import ComplexGeometry.Algebra.Polynomial.TranscendenceBound
+import ComplexGeometry.Manifold.Canonical.Section.Products
+import ComplexGeometry.Algebra.Polynomial.IndependentMonomials
+import ComplexGeometry.Algebra.Polynomial.PolynomialGrowth
+import ComplexGeometry.Algebra.Polynomial.TranscendenceBound
 public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
 
 /-!

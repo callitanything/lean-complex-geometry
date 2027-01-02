@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Blowup.Lift.ParametrizedLift
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The divisor of a point along a parametrized curve on a surface

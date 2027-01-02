@@ -1,7 +1,17 @@
 module
 
-public import ComplexGeometry.Fibration.Evaluation.Power.IntrinsicPowerOrder
-public import ComplexGeometry.Fibration.Canonical.CanonicalCurveDimension
+import ComplexGeometry.Fibration.Evaluation.Power.IntrinsicPowerOrder
+import ComplexGeometry.Fibration.Canonical.CanonicalCurveDimension
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+public import ComplexGeometry.Fibration.Evaluation.EvaluationHom
+public import ComplexGeometry.Fibration.Evaluation.Ratio.ClearedLine
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerRatio
+import ComplexGeometry.Fibration.Evaluation.Power.EvaluationPowerTest
+import ComplexGeometry.Fibration.Evaluation.Rounding.ZeroRoundingLoss
 
 /-!
 # Canonical order and evaluation at the common denominator

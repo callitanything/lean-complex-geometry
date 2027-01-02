@@ -1,6 +1,6 @@
 module
 
-public import ComplexGeometry.Algebra.Homological.Boundary.BoundarySquare
+import ComplexGeometry.Algebra.Homological.Boundary.BoundarySquare
 public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicOpenFirst
 public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicOpenUnit
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue

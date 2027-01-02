@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.ArmLengths
-public import ComplexGeometry.Algebra.IntersectionMatrix.SpanningPath
+import ComplexGeometry.Algebra.IntersectionMatrix.ArmLengths
+import ComplexGeometry.Algebra.IntersectionMatrix.SpanningPath
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedClassification
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedDegree
+import ComplexGeometry.Algebra.IntersectionMatrix.BalancedGraph
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Equal-weight edges in positive balanced graphs -/
 

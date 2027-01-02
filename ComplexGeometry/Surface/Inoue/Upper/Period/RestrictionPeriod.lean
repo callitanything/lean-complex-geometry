@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.Inoue.Upper.Family.FamilyOpen
+public import ComplexGeometry.Surface.Inoue.Period.LocalUpperPeriod
+public import ComplexGeometry.Surface.Inoue.Upper.Family.PatchRestriction
+public import ComplexGeometry.Surface.Inoue.Upper.LogPeriod
+import ComplexGeometry.Manifold.Chart.SimplyConnectedChart
 
 /-!
 # Connectivity and comparison with the periods on each open set

@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Analysis.Disc.Trace.DiscPolynomial
 import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+import ComplexGeometry.Analysis.Disc.Root.DiscStability
 
 /-!
 # Analytic elementary symmetric functions of the roots in a disc

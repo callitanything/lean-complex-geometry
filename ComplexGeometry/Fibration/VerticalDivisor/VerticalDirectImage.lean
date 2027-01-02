@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Section.VerticalTubeMap
+import ComplexGeometry.Fibration.Tube.Section.VerticalTubeMap
 public import ComplexGeometry.LineBundle.Projection.PushforwardComparison
 public import ComplexGeometry.Fibration.DirectImage.CurveDirectImage
-public import ComplexGeometry.Fibration.VerticalDivisor.WholeFiberOrder
+public import ComplexGeometry.Fibration.VerticalDivisor.VerticalComparison
 
 /-!
 # Direct image of a vertical divisor

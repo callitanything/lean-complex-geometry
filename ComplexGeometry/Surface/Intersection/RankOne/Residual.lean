@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Adjoint.Component
-public import ComplexGeometry.LineBundle.Presentation
+import ComplexGeometry.Surface.Intersection.Adjoint.Component
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.Divisor.Residual.CancelSectionGerm
+import ComplexGeometry.LineBundle.Section.Identity
 
 /-!
 # Removing the components of strictly negative degree

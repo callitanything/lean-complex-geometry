@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Ruled.Numerical.PullbackCohomology
-public import ComplexGeometry.Surface.Classification.Table.RulingDimension
-public import ComplexGeometry.Surface.Ruled.Rational.FiberDegreeOne
+import ComplexGeometry.Surface.Ruled.Numerical.PullbackCohomology
+import ComplexGeometry.Surface.Classification.Table.RulingDimension
+import ComplexGeometry.Surface.Ruled.Rational.FiberDegreeOne
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.LineBundle.Cohomology.HolomorphicEuler
+public import ComplexGeometry.Manifold.FiberBundle.Basic
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Curve.Degree.CurveEulerChar
+import ComplexGeometry.Surface.Ruled.Rational.FiberNumbers
 
 /-!
 # The structure sheaf and degree-one lines on a ruling

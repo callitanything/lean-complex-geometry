@@ -1,11 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.Local.IntersectionBranch
-public import ComplexGeometry.Divisor.Multiplicity.MaximalDivision
-public import ComplexGeometry.Divisor.Equation.DivisorClosure
-public import ComplexGeometry.AnalyticSet.Smooth.SmoothComponents
-public import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
-public import ComplexGeometry.Surface.Resolution.Multiplicity.MultiplicityProduct
+import ComplexGeometry.Surface.Intersection.Local.IntersectionBranch
+import ComplexGeometry.Divisor.Equation.DivisorClosure
+import ComplexGeometry.Divisor.Multiplicity.MultiplicityOne
+public import ComplexGeometry.Divisor.DefiningSection.Basic
+public import ComplexGeometry.LineBundle.Section.Differential.Multiplicity
+public import ComplexGeometry.Surface.Intersection.Length.IntersectionSequence
+import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Manifold.Embedding.SliceAtlas
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # The residual divisor along a connected smooth curve

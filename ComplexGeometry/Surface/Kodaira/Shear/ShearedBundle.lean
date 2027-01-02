@@ -1,7 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.EllipticBundle.Adapted
-public import ComplexGeometry.Manifold.Quotient.PartialQuotient
+import ComplexGeometry.Manifold.Quotient.PartialQuotient
+public import ComplexGeometry.Surface.EllipticBundle.Basic
+import ComplexGeometry.Manifold.Product.ProductCharts
 
 /-!
 # Holomorphic elliptic bundles from local coordinates on the universal cover

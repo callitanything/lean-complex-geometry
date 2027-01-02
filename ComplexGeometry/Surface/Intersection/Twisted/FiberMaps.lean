@@ -1,5 +1,10 @@
 module
 
+public import ComplexGeometry.Algebra.AlternatingForm.SurfaceVector
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Tactic.Positivity.Finset
 public import ComplexGeometry.Surface.Intersection.Twisted.Complement
 
 /-!

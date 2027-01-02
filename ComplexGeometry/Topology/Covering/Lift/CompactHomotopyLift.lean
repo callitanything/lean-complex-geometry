@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.Topology.PointReplacement.PointTransport
+import ComplexGeometry.Topology.PointReplacement.PointTransport
 public import Mathlib.Topology.Homotopy.Path
 public import Mathlib.Topology.Order.ProjIcc
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberProductChart
 
 /-!
 # Lifting a homotopy with compact parameter space through local products

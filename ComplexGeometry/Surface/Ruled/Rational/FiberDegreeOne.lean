@@ -1,9 +1,16 @@
 module
 
-public import ComplexGeometry.Algebra.LinearMap.IsotropicDegree
-public import ComplexGeometry.Surface.Intersection.RankOne.Homology
-public import ComplexGeometry.Surface.Intersection.Adjoint.Sections
-public import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+import ComplexGeometry.Algebra.LinearMap.IsotropicDegree
+import ComplexGeometry.Surface.Intersection.RankOne.Homology
+import ComplexGeometry.Surface.Intersection.Adjoint.Sections
+import ComplexGeometry.LineBundle.Sheaf.TrivialModuleIso
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Sheaf.Coherent.CartanSerre
+import ComplexGeometry.Surface.AlgebraicDimension.ThreeTermFormula
+import ComplexGeometry.Surface.Intersection.NegativePower
 
 /-!
 # A line of degree one against an isotropic class of canonical degree minus two

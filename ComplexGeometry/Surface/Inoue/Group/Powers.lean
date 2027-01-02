@@ -1,7 +1,6 @@
 module
 
 public import ComplexGeometry.Surface.Inoue.Group.Action
-public import ComplexGeometry.Surface.Inoue.Group.IntegralMatrixPower
 
 /-!
 # Iterating the shear conjugation and recovering the central offsets

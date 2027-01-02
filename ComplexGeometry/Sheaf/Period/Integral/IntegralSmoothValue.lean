@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFiberValue
+import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFiberValue
 public import ComplexGeometry.Sheaf.InverseImage.Restriction.RestrictionSmooth
+public import ComplexGeometry.Sheaf.Coefficient.Map.CoefficientFirstToHolomorphic
 
 /-!
 # From an integral class on the reduced fiber to a smooth fiber value

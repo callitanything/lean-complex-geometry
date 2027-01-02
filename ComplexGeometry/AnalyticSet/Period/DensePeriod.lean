@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Hypersurface.ChartDensity
-public import ComplexGeometry.AnalyticSet.Period.DisplacedPeriod
-public import ComplexGeometry.AnalyticSet.Period.DiscCriterion
+import ComplexGeometry.AnalyticSet.Hypersurface.ChartDensity
+import ComplexGeometry.AnalyticSet.Period.DisplacedPeriod
+import ComplexGeometry.AnalyticSet.Period.DiscCriterion
+public import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
+public import ComplexGeometry.Topology.Period.Path.LocalPeriodTest
+import ComplexGeometry.Manifold.Covering.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Extending periods through a hypersurface using its dense part

@@ -1,6 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.KodairaCriteria
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+public import ComplexGeometry.Surface.Elliptic.Fibers
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Fibration.Connected.SingleRegularFiber
+import ComplexGeometry.LineBundle.Picard.Order
+import ComplexGeometry.Manifold.Canonical.Ring.Torsion
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.SectionPeriod
+import ComplexGeometry.Manifold.Canonical.Ring.GrowthMultiples
 
 /-!
 # Nonzero effective pluricanonical divisors on elliptic surfaces

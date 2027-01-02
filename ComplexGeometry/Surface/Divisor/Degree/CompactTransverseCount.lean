@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
-public import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactProperIntersection
+import ComplexGeometry.Surface.Intersection.Local.RepeatedIntersection
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.Surface.Intersection.Local.IsolatedLength
+import ComplexGeometry.Surface.Intersection.Local.TransverseLength
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Finite transverse intersections with a compact divisor

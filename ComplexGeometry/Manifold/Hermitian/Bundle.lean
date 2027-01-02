@@ -1,6 +1,5 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 import ComplexGeometry.Manifold.Hermitian.BundleCoordinatesInternal
 public import ComplexGeometry.Manifold.Hermitian.Decomposition
 public import ComplexGeometry.Sheaf.Dolbeault.Bundle

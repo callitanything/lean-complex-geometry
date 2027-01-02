@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Sheaf.Constant.Restriction.CompactNeighborhood
-public import ComplexGeometry.Algebra.LinearMap.IntegralProjection
+import ComplexGeometry.Sheaf.Constant.Restriction.CompactNeighborhood
+import ComplexGeometry.Algebra.LinearMap.IntegralProjection
 public import ComplexGeometry.Sheaf.Constant.Restriction.IntegralRelation
 
 /-!

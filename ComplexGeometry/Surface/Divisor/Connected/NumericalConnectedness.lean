@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Divisor.Connected.ResidualIntersection
+import ComplexGeometry.Surface.Divisor.Connected.ResidualIntersection
+public import ComplexGeometry.Divisor.Multiplicity.MaximalVanishing
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Adjunction.SurfaceEulerDifference
 
 /-!
 # Numerical connectedness of compact effective divisors on complex surfaces

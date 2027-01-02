@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.ExchangeBlowdowns
-public import ComplexGeometry.Manifold.Canonical.Section.Descent
+import ComplexGeometry.Surface.MinimalModel.Sequence.ExchangeBlowdowns
+import ComplexGeometry.Manifold.Canonical.Section.Descent
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownCurve
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Factoring a map to a minimal surface through any first contraction

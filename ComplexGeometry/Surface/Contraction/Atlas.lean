@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Surface.Contraction.Chart
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
 
 /-!
 # A chart family for the contraction

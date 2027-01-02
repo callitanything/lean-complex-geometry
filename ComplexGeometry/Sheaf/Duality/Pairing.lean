@@ -1,7 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Duality.Bundle
-public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
+import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.EncodingNaturality
+public import ComplexGeometry.Sheaf.Comparison.ANNS.Bundle.FormDolbeault
 
 /-!
 # The duality pairing by integration

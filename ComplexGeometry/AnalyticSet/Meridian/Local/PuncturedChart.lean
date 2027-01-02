@@ -1,7 +1,7 @@
 module
 
-public import ComplexGeometry.Fibration.PuncturedDisc.PuncturedDiscLift
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+public import ComplexGeometry.Analysis.HalfPlane.UpperDisc
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # A product neighborhood in the complement of a smooth hypersurface

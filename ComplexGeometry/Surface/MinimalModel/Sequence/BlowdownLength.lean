@@ -1,7 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
-public import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
+import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownComposition
+import ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti
+public import ComplexGeometry.Surface.MinimalModel.Sequence.BlowdownSequence
+public import ComplexGeometry.Topology.Betti.Basic
+import ComplexGeometry.Topology.Betti.BettiDuality
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
+import TauCeti.Geometry.Manifold.Complex.FiniteCWType
 
 /-!
 # Length of a sequence of point blow-downs

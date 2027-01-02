@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometry.Surface.Contraction.Model
+import ComplexGeometry.Surface.Blowup.PointBlowupManifold
+import ComplexGeometry.Surface.Contraction.Manifold
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Lifting the contraction to the blow-up of its center

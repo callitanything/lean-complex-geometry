@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Resolution.Equation.PlaneInverse
+import ComplexGeometry.Surface.Resolution.Equation.PlaneInverse
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import ComplexGeometry.Surface.Blowup.PointIncidence
+public import Mathlib.Analysis.Calculus.DSlope
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import ComplexGeometry.Analysis.Cauchy.ParameterDivision
 
 /-!
 # The divided coordinate change on a blow-up chart

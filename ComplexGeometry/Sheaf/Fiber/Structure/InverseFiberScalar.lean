@@ -1,9 +1,9 @@
 module
 
-public import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingScalarAlong
-public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarRestrict
+import ComplexGeometry.Sheaf.InverseImage.Along.ConnectingScalarAlong
+import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarRestrict
 public import ComplexGeometry.Sheaf.Fiber.Structure.InverseFiberEvaluation
-public import ComplexGeometry.Sheaf.Module.Scalar.LocalScalarNaturality
+public import ComplexGeometry.Sheaf.InverseImage.Along.LocalScalarAlong
 
 /-!
 # Multiplication by base functions before and after restriction

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Gluing.Majorant.RecursiveCoefficients
-public import ComplexGeometry.Analysis.Gluing.Majorant.NonlinearSum
+import ComplexGeometry.Analysis.Gluing.Majorant.RecursiveCoefficients
+import ComplexGeometry.Analysis.Gluing.Majorant.NonlinearSum
+public import ComplexGeometry.Analysis.Gluing.Majorant.NonlinearBlocks
 
 /-!
 # A convergent scalar majorant for analytic gluing

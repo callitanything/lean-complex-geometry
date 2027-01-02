@@ -1,6 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.LinePair.Section.Connection
+import ComplexGeometry.Surface.LinePair.Equation.FiniteSum
+import ComplexGeometry.Surface.LinePair.Equation.Product
+import ComplexGeometry.Surface.LinePair.Equation.Wedge
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Derivatives of rows and parallelism

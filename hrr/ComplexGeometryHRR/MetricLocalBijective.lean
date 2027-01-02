@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometryHRR.MetricLocalContinuity
+public import ANNS.ChapterIII.FrameBaseMetric
 
 @[expose] public section
 

@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.LineBundle.Morphism.HomOnOfFrame
-public import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
+import ComplexGeometry.LineBundle.Morphism.HomOnOfFrame
+import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
 public import ComplexGeometry.Sheaf.DirectImage.Local.LocalComparison
 public import ComplexGeometry.Sheaf.Module.Hom.Basic
+public import ComplexGeometry.LineBundle.Morphism.Basic
+public import ComplexGeometry.LineBundle.Sheaf.Basic
 
 /-!
 # Homomorphisms of line bundles and of their modules

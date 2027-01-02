@@ -4,6 +4,7 @@ public import ComplexGeometryHRR.ChernWeil.SphereLine
 public import ComplexGeometryHRR.ChernWeil.SplitDomain
 public import AtiyahSinger.Topology.EvenCohomologyNaturality
 public import AtiyahSinger.Topology.EvenCohomologyPolynomialEvaluation
+public import Mathlib.RingTheory.HopkinsLevitzki
 
 /-!
 # Trace classes of an orthogonal sum of lines

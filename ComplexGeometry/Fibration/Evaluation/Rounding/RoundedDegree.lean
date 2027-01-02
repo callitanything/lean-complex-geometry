@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Fibration.Evaluation.Ratio.RationalDegree
+public import ComplexGeometry.Curve.Divisor.DivisorDegree
 
 /-!
 # Sharp degree bound for a rounded rational divisor

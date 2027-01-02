@@ -1,9 +1,14 @@
 module
 
 public import ComplexGeometry.LineBundle.Tensor.FrameSections
-public import ComplexGeometry.LineBundle.Sheaf.LocalFrames
 public import ComplexGeometry.Sheaf.DirectImage.Local.LocalComparison
 public import ComplexGeometry.Sheaf.Module.Tensor.Frame
+public import ComplexGeometry.LineBundle.Section.Operations
+public import ComplexGeometry.LineBundle.Sheaf.Basic
+public import ComplexGeometry.Sheaf.Module.Tensor.Basic
+import ComplexGeometry.LineBundle.Sheaf.RecoverFrame
+import ComplexGeometry.Sheaf.Module.Coordinates.FrameTuple
+public import ComplexGeometry.LineBundle.Sheaf.LocalFrames
 
 /-!
 # Tensor products of line bundles and of their modules

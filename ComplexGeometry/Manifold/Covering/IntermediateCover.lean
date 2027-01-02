@@ -1,10 +1,15 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Quotient.NormalQuotient
-public import ComplexGeometry.Topology.GroupAction.Proper.ProperQuotient
-public import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Covering.Quotient.NormalQuotient
+import ComplexGeometry.Topology.GroupAction.Proper.ProperQuotient
+import ComplexGeometry.Topology.Map.LocalHomeomorphism.FiniteFibers
+import ComplexGeometry.Topology.Covering.Deck.CoverTower
 public import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Covering.Deck
+public import Mathlib.Topology.Covering.Quotient
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Topology.Covering.Quotient.IntermediateQuotient
 
 /-!
 # Finite intermediate covers of a compact manifold

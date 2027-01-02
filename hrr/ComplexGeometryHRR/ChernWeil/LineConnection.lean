@@ -5,6 +5,9 @@ public import ComplexGeometry.LineBundle.Curvature.Closedness
 public import ComplexGeometry.LineBundle.Bundle
 public import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
 public import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
+public import ComplexGeometry.LineBundle.Curvature.Logarithm
+public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+public import ComplexGeometry.Surface.Period.Potential.SmoothExtension
 
 /-!
 # The Chern connection of a holomorphic line bundle with a metric

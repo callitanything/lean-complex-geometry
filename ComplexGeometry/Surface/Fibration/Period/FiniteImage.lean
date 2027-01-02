@@ -1,10 +1,17 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Period.Rigidity
-public import ComplexGeometry.Surface.Fibration.Period.MarkedCoordinates
-public import ComplexGeometry.Topology.Cohomology.Rational.PeriodStabilizer
+import ComplexGeometry.Surface.Fibration.Period.Rigidity
+import ComplexGeometry.Surface.Fibration.Period.MarkedCoordinates
+import ComplexGeometry.Topology.Cohomology.Rational.PeriodStabilizer
 public import ComplexGeometry.Topology.FiberBundle.Transport.ReturnHomotopy
-public import ComplexGeometry.Topology.PointReplacement.IntegralCollapse
+import ComplexGeometry.Topology.PointReplacement.IntegralCollapse
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Curve.Period.MarkedArea
+import ComplexGeometry.Curve.Period.TopDimension
+import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Surface.Fibration.Period.Equations
+import ComplexGeometry.Topology.Cohomology.Rational.IntegralCoordinates
+import ComplexGeometry.Topology.Cohomology.Rational.RationalHomeomorph
 
 /-!
 # Finiteness of the cohomological action for a smooth family of curves

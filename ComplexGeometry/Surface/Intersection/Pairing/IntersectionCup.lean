@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.Topology.Duality.FourManifold.IntegralProduct
-public import ComplexGeometry.Surface.Intersection.Euler.EulerCup
-public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionEuler
+import ComplexGeometry.Surface.Intersection.Euler.EulerCup
+import ComplexGeometry.Surface.Intersection.Pairing.IntersectionEuler
+public import ComplexGeometry.LineBundle.Euler.LineEulerClass
+public import ComplexGeometry.Manifold.Topology.ComplexDuality
+public import ComplexGeometry.Surface.Intersection.Curve.CurveIntersection
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Analytic intersection numbers as integral cup products on a compact complex surface

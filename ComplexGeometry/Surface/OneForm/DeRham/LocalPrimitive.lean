@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Surface.OneForm.DeRham.Gradient
-public import ComplexGeometry.Surface.OneForm.DeRham.Primitive
+import ComplexGeometry.Surface.OneForm.DeRham.Gradient
+import ComplexGeometry.Surface.OneForm.DeRham.Primitive
+public import ComplexGeometry.Surface.OneForm.DeRham.ChartChange
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # Local holomorphic primitives of closed one-forms on complex surfaces

@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Algebra.IntersectionMatrix.BoundarySlope
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # An explicit error bound on the negative side of the isotropic ray

@@ -1,6 +1,7 @@
 module
 
 public import ComplexGeometry.Manifold.Canonical.Section.Power
+public import ComplexGeometry.Manifold.Canonical.Coordinates.Basic
 
 /-!
 # From top forms to canonical coefficients and back

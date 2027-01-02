@@ -2,7 +2,7 @@ module
 
 public import ComplexGeometry.Topology.Duality.FourManifold.RealProduct
 public import ComplexGeometry.Surface.Intersection.Pairing.IntersectionCup
-public import ComplexGeometry.Manifold.Topology.CompactHomology
+import ComplexGeometry.Manifold.Topology.CompactHomology
 
 /-!
 # Real cup evaluation and the integral intersection matrix of a complex surface

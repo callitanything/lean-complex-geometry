@@ -1,6 +1,7 @@
 module
 public import ComplexGeometry.LineBundle.Exponential.Class
 public import ComplexGeometry.Sheaf.Constant.Holomorphic.ConstantHolomorphicClass
+import ComplexGeometry.LineBundle.Exponential.AnalyticLogCochain
 
 /-!
 # Integral transition cocycles and their exponential line bundles

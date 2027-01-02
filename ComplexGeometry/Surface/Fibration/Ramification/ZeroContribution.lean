@@ -1,8 +1,12 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.Ramification.Fiber
-public import ComplexGeometry.Surface.Fibration.Intersection.WeightedRadical
+import ComplexGeometry.Surface.Fibration.Intersection.WeightedRadical
 public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Euler.EulerOperations
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.ZariskiLemma
 
 /-!
 # When a fiber contributes no numerical correction

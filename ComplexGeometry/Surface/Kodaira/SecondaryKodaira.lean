@@ -1,7 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Kodaira.Primary.PrimaryDescent
-public import ComplexGeometry.Surface.Kodaira.Order
+import ComplexGeometry.Surface.Kodaira.Primary.PrimaryDescent
+import ComplexGeometry.Surface.Kodaira.Order
+public import ComplexGeometry.Manifold.Canonical.Cover.Unramified
+public import ComplexGeometry.Surface.Kodaira.Group.Fundamental
+public import ComplexGeometry.Surface.Kodaira.Tower
+import ComplexGeometry.Manifold.Canonical.Cover.Components
+import ComplexGeometry.Manifold.Canonical.Cover.CyclicCover
+import ComplexGeometry.Manifold.Canonical.Descent.CoverNorm
+import ComplexGeometry.Surface.EllipticBundle.Betti
+import ComplexGeometry.Surface.EllipticBundle.Order
 
 /-!
 # Secondary Kodaira surfaces

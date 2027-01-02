@@ -1,6 +1,16 @@
 module
 
-public import ComplexGeometry.Surface.LinePair.Coefficient.Wedge
+import ComplexGeometry.Surface.LinePair.Coefficient.Wedge
+public import ComplexGeometry.Surface.LinePair.Coefficient.ChartCoefficient
+public import ComplexGeometry.Surface.LinePair.Equation.Parallel
+import ComplexGeometry.Surface.LinePair.Coefficient.Basis
+import ComplexGeometry.Surface.LinePair.Coefficient.LocalEquation
+import ComplexGeometry.Surface.LinePair.Equation.Primitive
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.ReduceModChar
+import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 
 /-!
 # Holomorphicity of a chart coefficient

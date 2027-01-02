@@ -1,9 +1,12 @@
 module
 
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
-public import ComplexGeometry.Sheaf.Comparison.Real.PeriodCriterion
-public import ComplexGeometry.Sheaf.Comparison.Real.PairRepresentatives
-public import ComplexGeometry.Algebra.LinearMap.CodimensionOne
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodDimension
+import ComplexGeometry.Sheaf.Comparison.Real.PeriodCriterion
+import ComplexGeometry.Sheaf.Comparison.Real.PairRepresentatives
+import ComplexGeometry.Algebra.LinearMap.CodimensionOne
+public import ComplexGeometry.Sheaf.Comparison.Real.ImaginaryPrimitive
+public import ComplexGeometry.Sheaf.Comparison.Real.RealPeriodImage
+public import ComplexGeometry.Topology.Betti.Basic
 
 /-!
 # The Betti number bound from pairs of holomorphic Čech cocycles

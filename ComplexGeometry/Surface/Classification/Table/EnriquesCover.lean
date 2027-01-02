@@ -1,9 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Classification.Table.EulerRecognition
-public import ComplexGeometry.Surface.Cover.EnriquesEuler
-public import ComplexGeometry.Surface.Classification.CanonicalComponent
-public import ComplexGeometry.Surface.MinimalModel.Torsion
+import ComplexGeometry.Surface.Classification.Table.EulerRecognition
+import ComplexGeometry.Surface.Cover.EnriquesEuler
+import ComplexGeometry.Surface.Classification.CanonicalComponent
+import ComplexGeometry.Surface.MinimalModel.Torsion
+public import ComplexGeometry.Manifold.Canonical.Cover.RootComponent
+public import ComplexGeometry.Surface.Classification.Table.Membership
 
 /-!
 # Recognition of K3 surfaces on the components of an Enriques root cover

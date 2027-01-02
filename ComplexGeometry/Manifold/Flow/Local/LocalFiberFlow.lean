@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Manifold.Flow.Local.FiberFlowAt
+import ComplexGeometry.Manifold.Embedding.SliceCoordinates
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # Local translation in a time coordinate

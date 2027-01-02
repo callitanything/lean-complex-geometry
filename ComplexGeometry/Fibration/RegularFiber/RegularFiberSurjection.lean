@@ -1,10 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.NonconstantPullback
+import ComplexGeometry.Topology.Cohomology.Rational.NonconstantPullback
 public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeCohomology
-public import ComplexGeometry.Fibration.RegularFiber.Basic
-public import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
-public import ComplexGeometry.Fibration.Curve.CurveSurjection
+import ComplexGeometry.Fibration.RegularFiber.Basic
+import ComplexGeometry.Fibration.Tube.Filling.TubeProjection
+import ComplexGeometry.Fibration.Curve.CurveSurjection
 
 /-!
 # Surjections to curves on compact regular fibers

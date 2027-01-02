@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.Intersection
-public import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
-public import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+import ComplexGeometry.Surface.Fibration.Ramification.Intersection
+import ComplexGeometry.Surface.Fibration.Intersection.BaseDegree
+import ComplexGeometry.Curve.Canonical.CurveCanonicalDegree
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Fibration.Ramification.Divisor
+import ComplexGeometry.Surface.Divisor.Degree.CompactDegreeIntersection
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Intersection.Pairing.WeightedTensor
+import ComplexGeometry.LineBundle.Picard.TorsionLocalExtension
 
 /-!
 # The relative tangent line and its intersection term

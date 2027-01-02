@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.OneForm.Holomorphic.Differential
 public import TauCeti.Analysis.Calculus.ContDiff.ContinuousAlternatingMap
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+import ComplexGeometry.Manifold.OneForm.Holomorphic.Coordinates
 
 /-!
 # Holomorphic alternating forms near a point

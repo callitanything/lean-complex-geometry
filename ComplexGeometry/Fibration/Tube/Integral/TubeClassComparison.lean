@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.Fibration.Tube.Comparison.ProjectionTube
-public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlongSquare
+import ComplexGeometry.Fibration.Tube.Comparison.ProjectionTube
+import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlongSquare
+public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantDirectImage
+public import ComplexGeometry.Sheaf.InverseImage.Along.ClassAlong
 
 /-!
 # Comparing local representatives on every map into a smaller tube

@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
-public import ComplexGeometry.Divisor.Factorization.SinglePresentation
+import ComplexGeometry.AnalyticSet.Meridian.Local.TransverseParameter
+import ComplexGeometry.Divisor.Factorization.SinglePresentation
 public import ComplexGeometry.Fibration.Canonical.ProportionalFiber
+import ComplexGeometry.Divisor.Weight.WeightedFrame
 
 /-!
 # Reading a ratio directly from a frame and a regular point

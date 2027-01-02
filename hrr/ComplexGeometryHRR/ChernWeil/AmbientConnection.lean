@@ -1,6 +1,9 @@
 module
 
 public import ComplexGeometryHRR.ChernWeil.ConnectionForm
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The ambient connection of a direct summand

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.DirectImage.Determinant.FirstDeterminant
-public import ComplexGeometry.LineBundle.Determinant.DeterminantDegree
+import ComplexGeometry.Sheaf.DirectImage.Determinant.FirstDeterminant
+import ComplexGeometry.LineBundle.Determinant.DeterminantDegree
+public import ComplexGeometry.Curve.Degree.Basic
+public import ComplexGeometry.LineBundle.Determinant.DeterminantLine
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
 
 /-!
 # A lower bound on the degree from one fiber

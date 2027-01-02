@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Analysis.Cousin.Growth
 public import Mathlib.Analysis.Analytic.Constructions
+public import ComplexGeometry.Analysis.Cousin.AffinePartition
+public import ComplexGeometry.Analysis.Cousin.GrowthPartition
 
 /-!
 # Linear transition functions and the normal quotient along a rational curve

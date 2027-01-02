@@ -1,9 +1,17 @@
 module
 
 public import ComplexGeometry.Sheaf.Period.Integral.IntegralFirstSections
-public import ComplexGeometry.Fibration.Sphere.Rank.ReducedDetection
-public import ComplexGeometry.Fibration.Sphere.Period.ConstantSphereValue
-public import ComplexGeometry.Sheaf.DirectImage.Curve.CurveCoefficientSection
+import ComplexGeometry.Fibration.Sphere.Rank.ReducedDetection
+import ComplexGeometry.Fibration.Sphere.Period.ConstantSphereValue
+import ComplexGeometry.Sheaf.DirectImage.Curve.CurveCoefficientSection
+public import ComplexGeometry.Curve.Sphere.Charts
+public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientLift
+import ComplexGeometry.Curve.Sphere.Basic
+import ComplexGeometry.Curve.Topology.CurveHomology
+import ComplexGeometry.Fibration.RegularFiber.FiberHypersurface
+import ComplexGeometry.Manifold.Chart.ManifoldContractibleBasis
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import ComplexGeometry.Fibration.Tube.Detection.ConstantRegular
 
 /-!
 # A nonzero locally integral class is nonzero on every reduced fiber

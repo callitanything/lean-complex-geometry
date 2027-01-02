@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Module.Frame.RestrictedFrame
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.Topology.Sheaves.Sheaf
+import Mathlib.Tactic.Positivity.Finset
+public import ComplexGeometry.Sheaf.Module.Frame.RestrictedFrame
 
 /-!
 # Changing scalars along an isomorphism of sheaves of rings

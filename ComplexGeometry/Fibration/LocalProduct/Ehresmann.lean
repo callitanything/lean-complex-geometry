@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Chart.CoordinateBall
-public import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Manifold.Chart.CoordinateBall
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
 public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
 import ANNS.ChapterI.EhresmannFibration
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
 
 /-!
 # Tubes of a proper holomorphic submersion

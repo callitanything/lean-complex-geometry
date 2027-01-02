@@ -1,8 +1,15 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Irregular.ShiftComponent
-public import ComplexGeometry.Surface.Intersection.EffectiveShift
+import ComplexGeometry.Surface.Fibration.Irregular.ShiftComponent
+import ComplexGeometry.Surface.Intersection.EffectiveShift
 public import Mathlib.Data.Nat.Find
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Fibration.Intersection.FiberPowers
+import ComplexGeometry.Surface.Fibration.Irregular.EllipticComponent
 
 /-!
 # Maximality prevents an effective divisor in the canonical direction

@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlasPullback
-public import ComplexGeometry.Surface.Inoue.FiberwiseInoue
-public import ComplexGeometry.Topology.Period.Cocycle.PeriodRange
+import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlasPullback
+import ComplexGeometry.Topology.Period.Cocycle.PeriodRange
+public import ComplexGeometry.Manifold.UpperHalfPlane.UpperAtlasPeriod
+public import ComplexGeometry.Surface.Inoue.Family.Germ
+import ComplexGeometry.Surface.Inoue.Action.Diagonal
 
 /-!
 # Computing the height period on an Inoue surface

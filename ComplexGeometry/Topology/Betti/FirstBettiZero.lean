@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
-public import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
-public import ComplexGeometry.Sheaf.Constant.Restriction.ConstantChangeInjection
+import ComplexGeometry.Topology.Cohomology.Rational.RationalSheafComparison
+import ComplexGeometry.Topology.Cohomology.Rational.RationalCohomologyRank
+import ComplexGeometry.Sheaf.Constant.Restriction.ConstantChangeInjection
+public import ANNS.ChapterII.TopologicalComparisonCochains
+public import ComplexGeometry.Topology.Betti.Basic
+public import Mathlib.Topology.Homotopy.LocallyContractible
 
 /-!
 # Vanishing of integral cohomology in degree one

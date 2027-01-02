@@ -1,6 +1,10 @@
 module
 
 public import ComplexGeometry.Sheaf.Cohomology.Connecting.BoundaryLiftTransfer
+public import ComplexGeometry.Algebra.Homological.Boundary.FirstBoundaryIso
+public import Oka.LocalImage
+public import Mathlib.Combinatorics.Matroid.Init
+public import ComplexGeometry.Sheaf.Cohomology.Connecting.BoundaryLift
 
 /-!
 # A simultaneous lift comparison for an injective middle term

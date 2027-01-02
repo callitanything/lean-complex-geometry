@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.Fibration.Sphere.Rank.FirstValueExt
-public import ComplexGeometry.Fibration.Sphere.Rational.ParallelEdge
-public import ComplexGeometry.Fibration.Parallel.ParallelPunctures
+import ComplexGeometry.Fibration.Sphere.Rank.FirstValueExt
+import ComplexGeometry.Fibration.Sphere.Rational.ParallelEdge
+public import ComplexGeometry.Curve.Sphere.Basic
+public import ComplexGeometry.Fibration.RegularFiber.Basic
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicFirstValue
+public import ComplexGeometry.Sheaf.Period.Rational.RationalHolomorphic
+public import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelFiberClasses
+import ComplexGeometry.Topology.FiberBundle.Parallel.ParallelRestriction
 
 /-!
 # Unique realization of parallel classes, including the unpunctured sphere

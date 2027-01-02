@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Analysis.Dolbeault.RealCovectorTransition
+import ComplexGeometry.Analysis.Dolbeault.RealCovectorTransition
+public import ComplexGeometry.Analysis.Dolbeault.MetricTransition
 
 /-! # Coordinate changes of the actual real-covector Dolbeault symbol -/
 

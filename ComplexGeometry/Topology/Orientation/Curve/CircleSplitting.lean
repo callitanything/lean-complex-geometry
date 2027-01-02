@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Algebra.CharZero.Defs
 public import ComplexGeometry.Topology.Homology.MayerVietoris.MayerVietorisLoop
 public import ComplexGeometry.Topology.Orientation.Curve.CircleArcs
 public import TauCeti.AlgebraicTopology.Singular.Sphere
+public import ComplexGeometry.Topology.Homology.DegreeOne.Hurewicz
 
 /-!
 # The Mayer–Vietoris boundary of one positive turn

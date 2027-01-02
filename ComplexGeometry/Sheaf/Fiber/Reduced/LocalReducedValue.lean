@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Sheaf.Coefficient.Map.LocalCoefficientSection
+public import ComplexGeometry.Sheaf.Constant.Holomorphic.HolomorphicReducedValue
+import ComplexGeometry.Sheaf.Coefficient.Module.ModuleCoefficientValue
 
 /-!
 # Evaluation of sections over an open set on a reduced fiber

@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Extension.DiscreteHartogs
-public import ComplexGeometry.LineBundle.Section.Identity
+import ComplexGeometry.Manifold.Extension.DiscreteHartogs
+import ComplexGeometry.LineBundle.Section.Identity
+public import ComplexGeometry.LineBundle.Basic
+public import ComplexGeometry.Manifold.Extension.Hartogs
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # A hypersurface is the closure of its complement outside a closed set of codimension two

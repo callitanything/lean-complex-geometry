@@ -1,9 +1,10 @@
 module
 
-public import ComplexGeometry.Sheaf.Period.EllipticCurve.SectionDetection
+import ComplexGeometry.Sheaf.Period.EllipticCurve.SectionDetection
 public import ComplexGeometry.Manifold.Product.ComplexProductMap
-public import ComplexGeometry.Manifold.Product.ProductFiber
-public import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+import ComplexGeometry.Manifold.Product.ProductFiber
+import ComplexGeometry.Sheaf.Open.Structure.HolomorphicPullbackComp
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # Detecting degree-one cohomology on the slices of a product

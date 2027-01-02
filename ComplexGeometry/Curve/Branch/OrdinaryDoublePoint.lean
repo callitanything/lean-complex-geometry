@@ -1,6 +1,11 @@
 module
 
-public import ComplexGeometry.Curve.Branch.BranchAxes
+import ComplexGeometry.Curve.Branch.BranchAxes
+public import ComplexGeometry.Curve.Normalization.Basic
+public import ComplexGeometry.Curve.Normalization.Defect.EqualValues
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Surface.Normalization.Branch.DoubleBranches
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Ordinary double points on reduced curves

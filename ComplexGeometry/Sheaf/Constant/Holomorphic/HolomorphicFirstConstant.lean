@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.LogCoboundary
-public import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
-public import ComplexGeometry.LineBundle.Log.LogPullback
+import ComplexGeometry.LineBundle.Log.LogCoboundary
+import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
+import ComplexGeometry.LineBundle.Log.LogPullback
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
 
 /-!
 # First cohomology of the structure sheaf along a constant map

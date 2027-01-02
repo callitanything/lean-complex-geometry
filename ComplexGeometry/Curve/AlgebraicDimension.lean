@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Manifold.Meromorphic.Pullback
-public import ComplexGeometry.Curve.LinearSeries.SeparatingPair
-public import ComplexGeometry.Fibration.Connected.GeneralFibers
+import ComplexGeometry.Manifold.Meromorphic.Pullback
+import ComplexGeometry.Curve.LinearSeries.SeparatingPair
+import ComplexGeometry.Fibration.Connected.GeneralFibers
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+import ComplexGeometry.LineBundle.Meromorphic.ReducedPencil
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # A lower bound on algebraic dimension from a surjection onto a compact curve

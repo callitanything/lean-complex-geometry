@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
+public import ComplexGeometry.Manifold.Hermitian.InnerProduct
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.Fiber
+public import ComplexGeometry.Sheaf.Comparison.ANNS.SmoothForm.TypeDecomposition
 public import ComplexGeometry.Manifold.Hermitian.Del
+public import ComplexGeometry.Manifold.Hermitian.ModelCoordinates
 public import ComplexGeometry.Manifold.Hermitian.Pointwise
 
 /-!

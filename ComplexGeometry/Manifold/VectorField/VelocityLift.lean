@@ -1,6 +1,9 @@
 module
 
-public import ComplexGeometry.Manifold.VectorField.RelatedVelocity
+import ComplexGeometry.Manifold.VectorField.RelatedVelocity
+public import ComplexGeometry.Manifold.Chart.ChartDifferential
+public import ComplexGeometry.Manifold.VectorField.ChartVelocity
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Transport of nowhere vanishing holomorphic fields to an unramified cover

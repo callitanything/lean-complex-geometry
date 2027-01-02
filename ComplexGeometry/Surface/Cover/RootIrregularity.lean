@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Cover.RootThreeTerms
-public import ComplexGeometry.Surface.Intersection.RankOne.Structure
+import ComplexGeometry.Surface.Cover.RootThreeTerms
+import ComplexGeometry.Surface.Intersection.RankOne.Structure
+public import ComplexGeometry.LineBundle.Root.Local
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import ComplexGeometry.Surface.Intersection.Pairing.Torsion
 
 /-!
 # Irregularity of a connected root cover in the negative rank one case

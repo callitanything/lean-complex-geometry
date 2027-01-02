@@ -2,6 +2,7 @@ module
 
 public import ComplexGeometry.Sheaf.Dolbeault.BundleComparison
 public import ComplexGeometry.Sheaf.Dolbeault.BundleZeroCoordinates
+import ComplexGeometry.Sheaf.Comparison.ANNS.Form.BundleFunction
 
 /-!
 # Coordinate comparisons for bundle-valued Dolbeault cohomology

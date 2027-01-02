@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Intersection.HorizontalComponent
-public import ComplexGeometry.Surface.Normalization.Genus
-public import ComplexGeometry.Curve.Degree.NonpositiveDegree
+import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+public import ComplexGeometry.Surface.Normalization.CompactNormalization
 
 /-!
 # The fiber intersects every horizontal component positively

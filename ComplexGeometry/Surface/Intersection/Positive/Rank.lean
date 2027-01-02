@@ -1,8 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Metric.SelfDual.ClosedForm
-public import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
-public import ComplexGeometry.Surface.Intersection.Pairing.SurfacePairing
+import ComplexGeometry.Manifold.OneForm.Cohomology.DeRhamPeriods
+public import ComplexGeometry.Topology.Homology.DegreeOne.FirstHomology
+public import TauCeti.Geometry.Manifold.Complex.Orientation
+public import TauCeti.Geometry.Manifold.DeRham.Basic
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The rank comparison with de Rham cohomology

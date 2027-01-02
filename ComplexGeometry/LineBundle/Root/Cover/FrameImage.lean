@@ -1,8 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Root.RootCover
-public import ComplexGeometry.Manifold.Covering.Lift.LocalLift
+import ComplexGeometry.Manifold.Covering.Lift.LocalLift
 public import ComplexGeometry.LineBundle.Projection.FrameSheaf
+public import ComplexGeometry.LineBundle.Root.Action
+public import ComplexGeometry.LineBundle.Root.Local
 
 /-!
 # Direct image of functions on the whole root covering

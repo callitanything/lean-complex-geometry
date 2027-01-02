@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
+import ComplexGeometry.Topology.FiberBundle.Restriction.TubeProper
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Finite maps and the enumeration of fibers on an open tube

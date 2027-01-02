@@ -1,7 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.Normalization.Branch.CompactBranchDegree
-public import ComplexGeometry.Surface.Normalization.Local.LocalComponentSum
+import ComplexGeometry.Surface.Normalization.Branch.CompactBranchDegree
+import ComplexGeometry.Surface.Normalization.Local.LocalComponentSum
+public import ComplexGeometry.Surface.Divisor.Degree.CompactDivisorDegree
+import ComplexGeometry.Surface.Intersection.Local.IsolatedLength
+import ComplexGeometry.Divisor.Component.NegativeRestriction
 
 /-!
 # Intersection lengths on compact curves without a compact ambient surface

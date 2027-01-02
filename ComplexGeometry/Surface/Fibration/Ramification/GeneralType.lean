@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.Fibration.Ramification.EulerTest
-public import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
-public import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+import ComplexGeometry.Surface.Fibration.Ramification.EulerTest
+import ComplexGeometry.Surface.Fibration.Divisor.GeneralTypeGenus
+import ComplexGeometry.Surface.MinimalModel.CanonicalDegrees
+public import ComplexGeometry.Curve.RiemannRoch.Basic
+public import ComplexGeometry.Surface.Classification.GeneralType
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Fibration.Canonical.CanonicalEffectivity
+import ComplexGeometry.LineBundle.Twist.Basic
+import ComplexGeometry.Surface.Intersection.Pairing.WeightedTensor
 
 /-!
 # The fibration estimate in general type

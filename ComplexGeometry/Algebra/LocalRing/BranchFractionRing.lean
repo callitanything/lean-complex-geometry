@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Algebra.LocalRing.BranchMultiplier
+import ComplexGeometry.Algebra.LocalRing.BranchMultiplier
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 
 /-!
 # The total ring of fractions of a subalgebra separating all branches

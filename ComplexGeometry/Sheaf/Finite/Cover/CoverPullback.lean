@@ -1,7 +1,9 @@
 module
 
-public import ComplexGeometry.LineBundle.Log.Period.LogAverage
-public import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
+import ComplexGeometry.LineBundle.Log.Period.LogAverage
+import ComplexGeometry.LineBundle.Exponential.ExponentiateCech
+public import ComplexGeometry.Sheaf.Function.HolomorphicCohomology
+public import Mathlib.Topology.Covering.Basic
 
 /-!
 # Finite unramified covers detect first cohomology of the structure sheaf

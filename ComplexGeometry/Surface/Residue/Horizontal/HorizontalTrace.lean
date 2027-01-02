@@ -1,8 +1,10 @@
 module
 
 public import ComplexGeometry.Surface.Residue.Horizontal.HorizontalPrincipalParts
-public import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidueOrder
-public import ComplexGeometry.Fibration.Residue.PrincipalParts.Value
+import ComplexGeometry.Fibration.Residue.Pairing.FirstImageResidueOrder
+import ComplexGeometry.Fibration.Residue.PrincipalParts.Value
+public import ComplexGeometry.Fibration.Residue.PrincipalParts.Trace
+import ComplexGeometry.Manifold.Embedding.EmbeddedDifferential
 
 /-!
 # The trace and its order criterion for the chosen horizontal curve

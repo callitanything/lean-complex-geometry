@@ -1,7 +1,10 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Meridian.Local.MeridianBox
-public import ComplexGeometry.AnalyticSet.Meridian.Local.PuncturedChart
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # A product box in a prescribed hypersurface chart

@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Sheaf.Cohomology.Connecting.BoundaryLift
+import ComplexGeometry.Sheaf.Cohomology.Connecting.BoundaryLift
 public import ComplexGeometry.Algebra.Homological.Boundary.FirstBoundaryIso
+public import Oka.LocalImage
 
 /-!
 # Transferring a representative to a second presentation

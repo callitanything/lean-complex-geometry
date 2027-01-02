@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Curve.AlgebraicDimension
-public import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
-public import ComplexGeometry.Manifold.Modification.Descent
+import ComplexGeometry.Curve.AlgebraicDimension
+import ComplexGeometry.Surface.AlgebraicDimension.One.EllipticFactor
+import ComplexGeometry.Manifold.Modification.Descent
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Manifold.Modification.FiniteCenterModification
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.Meromorphic.Pullback
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
 # Descent of the elliptic fibration through a holomorphic surjection

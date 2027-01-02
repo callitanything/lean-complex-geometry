@@ -1,7 +1,12 @@
 module
 
-public import ComplexGeometry.Curve.LinearSeries.PencilIsomorphism
-public import ComplexGeometry.Surface.Ruled.CompareSections
+import ComplexGeometry.Curve.LinearSeries.PencilIsomorphism
+import ComplexGeometry.Surface.Ruled.CompareSections
+public import ComplexGeometry.Surface.Exceptional.Basic
+import ComplexGeometry.Surface.Ruled.FiberPoint
+import ComplexGeometry.Surface.Ruled.SectionDivisor
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # A holomorphic ratio supplying a coordinate on every rational fiber

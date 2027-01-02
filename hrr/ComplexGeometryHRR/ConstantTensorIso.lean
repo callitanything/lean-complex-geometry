@@ -9,6 +9,10 @@ Apache 2.0. Here both factors live over the same base, and the result is an isom
 module
 
 public import ComplexGeometryHRR.FiniteTensorContinuity
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+public import AtiyahSinger.Topology.BundleTensor
+public import AtiyahSinger.Topology.ModelBundleTopology
 
 @[expose] public section
 

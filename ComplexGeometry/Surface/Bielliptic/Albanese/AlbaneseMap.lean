@@ -1,7 +1,13 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Albanese.UniversalProperty
-public import ComplexGeometry.Surface.Bielliptic.Albanese.Submersion
+import ComplexGeometry.Surface.Bielliptic.Albanese.UniversalProperty
+import ComplexGeometry.Surface.Bielliptic.Albanese.Submersion
+public import ComplexGeometry.Surface.Classification.Basic
+public import ComplexGeometry.Surface.EllipticBundle.Coordinates
+public import ComplexGeometry.Torus.Albanese.Basic
+import ComplexGeometry.Surface.Bielliptic.Albanese.Projection
+import ComplexGeometry.Surface.Bielliptic.Group.Deck
+import ComplexGeometry.Surface.Bielliptic.Presentation.ProductCover
 
 /-!
 # A submersive Albanese map for any bi-elliptic surface

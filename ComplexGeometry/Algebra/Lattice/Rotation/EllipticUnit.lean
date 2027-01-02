@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Algebra.Lattice.Complex.LatticeTrace
-public import ComplexGeometry.Algebra.Lattice.Rotation.RootRealPart
+import ComplexGeometry.Algebra.Lattice.Complex.LatticeTrace
+import ComplexGeometry.Algebra.Lattice.Rotation.RootRealPart
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Orders of linear automorphisms of elliptic curves

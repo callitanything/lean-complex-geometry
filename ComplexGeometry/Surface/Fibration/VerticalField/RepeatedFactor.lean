@@ -1,6 +1,8 @@
 module
 
 public import ComplexGeometry.Surface.Fibration.VerticalField.ReducedDifferential
+import ComplexGeometry.Manifold.Product.ProductDifferential
+import ComplexGeometry.Surface.Fibration.VerticalField.PowerDifferential
 
 /-!
 # Divisibility of the derivative by the repeated factors

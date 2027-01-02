@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Elliptic.LocalProduct.GenusOneBundle
-public import ComplexGeometry.Surface.Elliptic.KodairaDimension.PositiveGenus
+import ComplexGeometry.Surface.Elliptic.LocalProduct.GenusOneBundle
+import ComplexGeometry.Surface.Elliptic.KodairaDimension.PositiveGenus
+public import ComplexGeometry.Surface.Elliptic.Basic
+public import ComplexGeometry.Surface.MinimalModel.RelativeMinimality
+import ComplexGeometry.Surface.Elliptic.Discriminant.EulerBound
+import ComplexGeometry.Surface.Elliptic.Multiple.MultipleFiberEquality
 
 /-!
 # The nonpositive Kodaira case over a curve of positive genus

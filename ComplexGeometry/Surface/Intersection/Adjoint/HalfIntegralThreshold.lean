@@ -1,8 +1,14 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
-public import ComplexGeometry.Surface.Fibration.Rational.FiberCriterion
-public import ComplexGeometry.Surface.Intersection.Adjoint.HalfIntegral
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.SerreComparison
+import ComplexGeometry.Surface.Fibration.Rational.FiberCriterion
+import ComplexGeometry.Surface.Intersection.Adjoint.HalfIntegral
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Elliptic.Period.FiberMultiplicity
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+public import ComplexGeometry.Surface.MinimalModel.CanonicalSquare
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The half-integral threshold and the rational fiber alternative

@@ -1,8 +1,13 @@
 module
 
-public import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
-public import ComplexGeometry.Fibration.Connected.FiberTrace
-public import ComplexGeometry.Surface.Inoue.Upper.Period.PeriodComparison
+import ComplexGeometry.AnalyticSet.Period.AnalyticExtension
+import ComplexGeometry.Fibration.Connected.FiberTrace
+public import ComplexGeometry.AnalyticSet.Complement.AnalyticComplement
+public import ComplexGeometry.Surface.Inoue.Upper.Family.Patch
+public import ComplexGeometry.Topology.FiberBundle.LocalProduct.FiberTube
+public import ComplexGeometry.Topology.Period.Cocycle.PeriodPotential
+import ComplexGeometry.Surface.Inoue.Upper.Period.RestrictionPeriod
+import ComplexGeometry.Topology.Betti.BettiCharacter
 
 /-!
 # Log-height periods across singular fibers

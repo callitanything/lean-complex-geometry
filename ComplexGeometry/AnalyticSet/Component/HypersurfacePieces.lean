@@ -1,8 +1,9 @@
 module
 
 public import ComplexGeometry.AnalyticSet.Equation.PieceEquations
-public import ComplexGeometry.AnalyticSet.Equation.ReducedSimpleEquation
+import ComplexGeometry.AnalyticSet.Equation.ReducedSimpleEquation
 public import Mathlib.Topology.LocallyFinite
+public import ComplexGeometry.AnalyticSet.Equation.ReducedEquation
 
 /-!
 # Closures of locally labeled regular parts form a locally finite family

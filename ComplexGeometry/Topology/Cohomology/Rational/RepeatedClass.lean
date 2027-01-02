@@ -1,6 +1,7 @@
 module
 
-public import ComplexGeometry.Topology.Cohomology.Rational.FourFaces
+import ComplexGeometry.Topology.Cohomology.Rational.FourFaces
+public import ComplexGeometry.Topology.Cohomology.Rational.Cup
 
 /-!
 # The fourfold product with its middle class repeated

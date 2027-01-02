@@ -1,7 +1,8 @@
 module
 
-public import ComplexGeometry.Manifold.Flow.Local.LocalFiberFlow
+import ComplexGeometry.Manifold.Flow.Local.LocalFiberFlow
 public import Mathlib.Topology.Maps.Proper.Basic
+public import ComplexGeometry.Manifold.Flow.Local.FiberFlowAt
 
 /-!
 # A common time disc for local solutions near a compact fiber

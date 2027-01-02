@@ -1,8 +1,10 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.EffectiveCriterion
-public import ComplexGeometry.LineBundle.Presentation
-public import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+import ComplexGeometry.Curve.Divisor.ZeroDivisorOperations
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Intersection.Pairing.LineIntersection
+import ComplexGeometry.Surface.AlgebraicDimension.BigDivisor
+import ComplexGeometry.Surface.AlgebraicDimension.PositivePencil
 
 /-!
 # Representing every holomorphic line by a difference of effective divisors

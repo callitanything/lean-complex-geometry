@@ -1,9 +1,13 @@
 module
 
-public import ComplexGeometry.LineBundle.Growth.EffectiveComparison
-public import ComplexGeometry.LineBundle.Tensor.Power
+import ComplexGeometry.LineBundle.Growth.EffectiveComparison
+import ComplexGeometry.LineBundle.Tensor.Power
 public import ComplexGeometry.LineBundle.Canonical.Basic
-public import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
+public import ComplexGeometry.LineBundle.Morphism.Divisibility
+public import ComplexGeometry.Manifold.Canonical.Ring.KodairaDimension
+import ComplexGeometry.LineBundle.Section.Identity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import ComplexGeometry.Manifold.Canonical.Ring.PlurigenusPeriod
 
 /-!
 # Bounding adjoint powers by a single plurigenus

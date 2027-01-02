@@ -1,10 +1,12 @@
 module
 
-public import ComplexGeometry.Surface.Intersection.StripComponent
+import ComplexGeometry.Surface.Intersection.StripComponent
 public import ComplexGeometry.Surface.Normalization.CompactNormalization
-public import ComplexGeometry.Surface.Normalization.Genus
-public import ComplexGeometry.Curve.Degree.NonpositiveDegree
-public import ComplexGeometry.LineBundle.Picard.Pullback
+import ComplexGeometry.Surface.Normalization.Genus
+import ComplexGeometry.Curve.Degree.NonpositiveDegree
+import ComplexGeometry.LineBundle.Picard.Pullback
+public import ComplexGeometry.Surface.Intersection.NefOnCurves
+import ComplexGeometry.LineBundle.Picard.Order
 
 /-!
 # Equality after restricting the residual section to the normalization

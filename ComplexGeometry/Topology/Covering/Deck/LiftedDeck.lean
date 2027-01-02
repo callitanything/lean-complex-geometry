@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Topology.Covering.Deck.DeckAction
-public import ComplexGeometry.Topology.Covering.Deck.CoverTower
+import ComplexGeometry.Topology.Covering.Deck.DeckAction
+public import Mathlib.Topology.Covering.Deck
+public import Mathlib.Topology.Covering.Quotient
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # The deck sequence in a tower of regular coverings

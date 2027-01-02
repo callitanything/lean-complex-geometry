@@ -1,8 +1,11 @@
 module
 
-public import ComplexGeometry.Divisor.Reduced.ReducedDivision
-public import ComplexGeometry.LineBundle.Tensor.Adjoint
-public import ComplexGeometry.Surface.Ruled.Rational.SectionJump
+import ComplexGeometry.Divisor.Reduced.ReducedDivision
+import ComplexGeometry.LineBundle.Tensor.Adjoint
+public import ComplexGeometry.Divisor.Reduced.ReducedSection
+import ComplexGeometry.LineBundle.Bundle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.RingTheory.PicardGroup
 
 /-!
 # Two sections separated on a reduced divisor

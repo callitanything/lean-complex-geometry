@@ -1,6 +1,8 @@
 module
 
-public import ComplexGeometry.Surface.Bielliptic.Albanese.Projection
+public import ComplexGeometry.Surface.Bielliptic.Presentation.Quotient
+public import ComplexGeometry.Surface.EllipticBundle.Period.BundlePeriods
+import Mathlib.RingTheory.Finiteness.Prod
 
 /-!
 # The differential of the horizontal projection is everywhere onto

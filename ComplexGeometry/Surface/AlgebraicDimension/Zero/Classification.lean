@@ -1,7 +1,18 @@
 module
 
-public import ComplexGeometry.Surface.AlgebraicDimension.Zero.AdjointAlternative
-public import ComplexGeometry.Surface.LinePair.Section.Smoothness
+import ComplexGeometry.Surface.AlgebraicDimension.Zero.AdjointAlternative
+import ComplexGeometry.Surface.LinePair.Section.Smoothness
+public import ComplexGeometry.Manifold.Meromorphic.AlgebraicDimension
+public import ComplexGeometry.Surface.Classification.AnalyticClasses
+public import ComplexGeometry.Surface.Exceptional.Basic
+public import ComplexGeometry.Surface.TorusCover.TorusRecognition
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import ComplexGeometry.Manifold.OneForm.Integral.RealRestriction
+import ComplexGeometry.Surface.LinePair.Frame.SquareFrame
+import ComplexGeometry.Surface.LinePair.Section.Nonzero
+import Mathlib.Analysis.Normed.Algebra.GelfandRadius
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The three types of minimal surfaces of algebraic dimension zero

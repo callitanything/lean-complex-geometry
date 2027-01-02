@@ -1,7 +1,11 @@
 module
 
-public import ComplexGeometry.Surface.Residue.Evaluation.TransverseNondivision
-public import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+import ComplexGeometry.Surface.Residue.Evaluation.TransverseNondivision
+import ComplexGeometry.Surface.Fibration.Intersection.FiberIntersection
+public import ComplexGeometry.AnalyticSet.Arc.TransverseArc
+public import ComplexGeometry.Divisor.Arc.ArcOrder
+public import ComplexGeometry.Fibration.VerticalDivisor.FiberDivisorSection
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Finding a transverse test for a whole fiber

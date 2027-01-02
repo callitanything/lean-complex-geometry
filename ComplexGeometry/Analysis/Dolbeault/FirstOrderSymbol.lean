@@ -1,7 +1,7 @@
 module
 
 public import ComplexGeometry.Analysis.Dolbeault.FirstOrderBridge
-public import ComplexGeometry.Analysis.Dolbeault.LocalSymbol
+import ComplexGeometry.Analysis.Dolbeault.LocalSymbol
 
 /-! # The normal-coframe symbol of the actual Dolbeault commutator -/
 
