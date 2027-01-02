@@ -31,6 +31,9 @@ structure HermitianMetric extends
   /-- Multiplication by `i` preserves the inner product. -/
   inner_I (x : M) (v w : E) : inner x (Complex.I • v : E) (Complex.I • w : E) = inner x v w
 
+/-- The smooth Riemannian metric underlying a Hermitian metric. -/
+add_decl_doc HermitianMetric.toContMDiffRiemannianMetric
+
 namespace HermitianMetric
 variable {E M} [FiniteDimensional ℂ E] (g : HermitianMetric E M)
 
@@ -51,6 +54,7 @@ def fundamentalForm : TauCeti.SmoothForm 𝓘(ℝ, E) M ℝ 2 :=
   letI : FiniteDimensional ℝ E := FiniteDimensional.complexToReal E
   (J₀).kahlerTwoForm g.inner_J
 
+/-- The value of the fundamental form is `ω(v, w) = g(iv, w)`. -/
 theorem fundamentalForm_apply (x : M) (v w : E) :
     g.fundamentalForm.val x ![v, w] = g.inner x (Complex.I • v : E) w := by
   let : RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x) :=

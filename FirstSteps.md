@@ -11,6 +11,7 @@ Start with the [manifold variables and imports](#set-up-the-manifold). The examp
 | Use a Mathlib holomorphic line bundle | [Turn it into a line cocycle](#from-a-mathlib-line-bundle-to-its-cohomology) |
 | Form $H^q(X,L)$ and prove it is finite-dimensional | [Sections and cohomology](#from-a-mathlib-line-bundle-to-its-cohomology) |
 | Apply Serre duality to $L$ | [Duality and sections in degree zero](#recover-a-class-for-a-line-bundle) |
+| Show that $H^q(X,K_X\otimes L)=0$ for a positive $L$ | [Kodaira vanishing](#vanishing-for-a-positive-line-bundle) |
 | Pass from $c_1(L)$ to de Rham cohomology | [Integral first Chern classes](#compute-an-integral-first-chern-class) and, on a connected manifold, [a curvature representative](hrr/README.md#from-integral-classes-to-the-degree-of-a-line-bundle) in the optional package |
 | Find Hodge numbers on a compact Kähler manifold | [Hodge decomposition and symmetry](#hodge-pieces-and-the-kähler-class) |
 | Apply hard Lefschetz | [Cup powers of the Kähler class](#hard-lefschetz) |
@@ -69,6 +70,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Tensor products and duals of the sheaves of line bundle sections | [ComplexGeometry.LineBundle.Section.BundleOperations](ComplexGeometry/LineBundle/Section/BundleOperations.lean) |
 | Pulling back a Mathlib line bundle | [ComplexGeometry.LineBundle.Section.BundlePullback](ComplexGeometry/LineBundle/Section/BundlePullback.lean) |
 | Finiteness of sheaf cohomology | [ComplexGeometry.Sheaf.Coherent.CartanSerre](ComplexGeometry/Sheaf/Coherent/CartanSerre.lean) |
+| Vanishing for positive line bundles | [ComplexGeometry.Manifold.Hermitian.KodairaVanishing](ComplexGeometry/Manifold/Hermitian/KodairaVanishing.lean) and, on the sphere, [ComplexGeometry.Curve.Sphere.LineBundle.FubiniStudy](ComplexGeometry/Curve/Sphere/LineBundle/FubiniStudy.lean) |
 | Recognizing an elliptic fibration | [ComplexGeometry.Surface.Elliptic.RegularFiber](ComplexGeometry/Surface/Elliptic/RegularFiber.lean) |
 | Kodaira fiber types | [ComplexGeometry.Surface.Elliptic.FiberClassification](ComplexGeometry/Surface/Elliptic/FiberClassification.lean) |
 | Rational ruled surfaces | [ComplexGeometry.Surface.Ruled.Rational.RationalRuling](ComplexGeometry/Surface/Ruled/Rational/RationalRuling.lean) |
@@ -734,6 +736,41 @@ example (f : ContMDiffMap 𝓘(ℂ,E) 𝓘(ℂ,E) X X ∞)
   LineCocycle.ofBundlePullbackIso_sections E V f s
 end
 ```
+
+## Vanishing for a positive line bundle
+
+Let `L` be a line cocycle, for example `LineCocycle.ofBundle E V`. A metric on it is a term `a` of `SurfaceAnalysis.Curvature.Weight L`, which gives the norm $e^{u_i}\lvert c\rvert$ of a vector with coefficient $c$ in the frame of $i$. If its curvature form is positive, the groups $H^q(X,K_X\otimes L)$ vanish for $q\gt0$, and more generally $H^q(X,\Omega_X^p\otimes L)$ vanishes for $p+q\gt n$. No Kähler metric is needed as input.
+
+```lean
+example {ι : Type*} {L : LineCocycle E X ι} (a : SurfaceAnalysis.Curvature.Weight L)
+    (ha : a.IsPositive) (q : ℕ) (hq : 0 < q) :
+    Subsingleton (((canonicalLine E X).tensor L).cohomology q) :=
+  kodaira_vanishing a ha hq
+
+example {ι : Type*} {L : LineCocycle E X ι} (a : SurfaceAnalysis.Curvature.Weight L)
+    (ha : a.IsPositive) (p q : ℕ) (hpq : Module.finrank ℂ E < p + q) :
+    Subsingleton (moduleCohomology (HolomorphicForm.coefficientSheaf p L.moduleSheaf) q) :=
+  nakano_vanishing a ha hpq
+```
+
+Every line cocycle on a compact Hausdorff manifold has a metric, by `SurfaceAnalysis.Curvature.weight_exists`. Positivity must be proved for the metric at hand. The condition `a.IsPositive` says that $\theta(v,iv)\gt0$ for the curvature form $\theta=$ `a.form` and all nonzero tangent vectors $v$.
+
+On the Riemann sphere the line bundle `hyperplane` of degree one has the metric `hyperplaneWeight` with weight $-\tfrac12\log(1+\lvert z\rvert^2)$. Its curvature form is positive and is the fundamental form of the Kähler metric `fubiniStudyMetric`. The group in the first example can also be computed from Riemann–Roch, since $K\otimes\mathcal O(1)$ has degree $-1$.
+
+```lean
+section SpherePositivity
+open RiemannSphere
+open scoped RiemannSphere
+
+example : Subsingleton (((canonicalLine ℂ RiemannSphere).tensor hyperplane).cohomology 1) :=
+  kodaira_vanishing hyperplaneWeight isPositive_hyperplaneWeight one_pos
+
+example : fubiniStudyMetric.fundamentalForm = hyperplaneWeight.form ∧ fubiniStudyMetric.IsKahler :=
+  ⟨fundamentalForm_fubiniStudyMetric, isKahler_fubiniStudyMetric⟩
+end SpherePositivity
+```
+
+The [vanishing theorems](MainTheorems.md#kodaira-and-nakano-vanishing) also describe the operator that appears in the proof.
 
 ## Recognize an elliptic fibration
 

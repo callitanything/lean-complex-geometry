@@ -5,7 +5,7 @@ This guide selects results from the [library](README.md). Unless otherwise speci
 - **Surfaces** · [Enriques–Kodaira classification](#ten-classes-of-compact-complex-surfaces) · [Hopf surfaces](#hopf-surfaces) · [Minimal models](#minimal-models-of-compact-complex-surfaces) · [Plurigenera](#growth-of-plurigenera-on-compact-complex-manifolds) · [Euler numbers](#euler-numbers-of-compact-complex-surfaces)
 - **Elliptic surfaces** · [Algebraic dimension one](#compact-complex-surfaces-of-algebraic-dimension-one) · [Kodaira fibers](#kodaira-fiber-types) · [Canonical bundle formula](#canonical-bundle-formula-for-relatively-minimal-compact-elliptic-surfaces) · [Elliptic bundles](#holomorphic-elliptic-bundles-over-elliptic-curves)
 - **Curves and divisors** · [Riemann–Roch and residue duality](#line-bundles-on-compact-riemann-surfaces) · [Smooth hypersurfaces](#smooth-hypersurfaces-and-their-divisor-lines) · [Intersections and adjunction](#effective-divisors-on-compact-complex-surfaces)
-- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Hard Lefschetz theorem](#the-hard-lefschetz-theorem) · [Lefschetz theorem on (1,1)-classes](#the-lefschetz-theorem-on-11-classes) · [Hodge index theorem](#the-hodge-index-theorem) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
+- **Complex manifolds** · [Proper maps and coherent sheaves](#analytic-sets-and-coherent-sheaves-on-complex-manifolds) · [Dolbeault cohomology](#harmonic-representatives-and-the-dolbeault-index) · [De Rham cohomology](#de-rham-cohomology-and-periods) · [Smooth forms of type (p,q)](#smooth-forms-of-type-pq) · [Hermitian metrics and the decomposition of forms](#hermitian-metrics-and-the-decomposition-of-forms) · [Kähler identities](#kähler-identities) · [Hodge decomposition](#hodge-decomposition) · [Del-delbar lemma](#the-del-delbar-lemma) · [Hard Lefschetz theorem](#the-hard-lefschetz-theorem) · [Lefschetz theorem on (1,1)-classes](#the-lefschetz-theorem-on-11-classes) · [Hodge index theorem](#the-hodge-index-theorem) · [Kodaira and Nakano vanishing](#kodaira-and-nakano-vanishing) · [Serre duality](#serre-duality-on-compact-complex-manifolds) · [Hirzebruch–Riemann–Roch and Noether’s formula](#hirzebruchriemannroch-and-noethers-formula) · [Chern forms of a connection](#chern-forms-of-a-connection)
 
 ## Ten classes of compact complex surfaces
 
@@ -544,6 +544,36 @@ $$
 $$
 
 by [`surfaceRealIntersectionForm_eq_integrated`](ComplexGeometry/Surface/Orientation/ProductPeriod.lean). This uses the compatibility of the exterior product with the cup product, and `deRhamPeriod_surfaceFundamentalClass` in the same file: the period of a closed four-form on the fundamental class is its integral. The signature of the intersection form on all of $H^2(X,\mathbb R)$ is not stated.
+
+### Kodaira and Nakano vanishing
+
+Let $L$ be a holomorphic line bundle on a compact Hausdorff complex manifold $X$ of dimension $n$. A [metric](ComplexGeometry/LineBundle/Curvature/Weight.lean) on $L$ has weights $u_i$ and norm $e^{u_i}\lvert c\rvert$ in the frame of $i$. Its [curvature form](ComplexGeometry/LineBundle/Curvature/Closedness.lean) is $\theta=-2i\partial\bar\partial u_i$. The metric is [positive](ComplexGeometry/LineBundle/Curvature/Positive.lean) if $\theta(v,iv)\gt0$ for $v\neq0$. For a positive metric [`nakano_vanishing`](ComplexGeometry/Manifold/Hermitian/KodairaVanishing.lean) states that
+
+$$
+H^q(X,\Omega_X^p\otimes L)=0\qquad(p+q\gt n),
+$$
+
+and `kodaira_vanishing` in the same file is the case $H^q(X,K_X\otimes L)=0$ for $q\gt0$. The input is the positive metric on $L$. No Kähler metric is assumed, since $\theta$ is the fundamental form of one. The manifold may be disconnected. See the [example](FirstSteps.md#vanishing-for-a-positive-line-bundle).
+
+On the Riemann sphere, [`hyperplaneWeight`](ComplexGeometry/Curve/Sphere/LineBundle/FubiniStudy.lean) is the metric on $\mathcal O(1)$ with weight $-\tfrac12\log(1+\lvert z\rvert^2)$. Its curvature form is the Fubini–Study form $\tfrac{i\,dz\wedge d\bar z}{(1+\lvert z\rvert^2)^2}$, which is positive, and `fubiniStudyMetric` is the Kähler metric with this fundamental form. The dual $\mathcal O(-1)$ has no positive metric, because $H^1(\mathbb P^1,K\otimes\mathcal O(-1))$ has dimension two.
+
+The proof uses the Bochner–Kodaira–Nakano identity. Let $g$ be a Kähler metric on a complex manifold, which need not be compact, and let $E$ be the bundle of a locally free sheaf of fixed finite rank with a metric. Write $\partial_h+\bar\partial$ for its Chern connection, $\Theta$ for the curvature, and $\Lambda$ for the adjoint of the product with the fundamental form. On forms of type $(p,q)$ with values in $E$, [`bochner_kodaira_nakano`](ComplexGeometry/Manifold/Hermitian/BundleLaplacian.lean) states that
+
+$$
+\bar\partial\bar\partial^*+\bar\partial^*\bar\partial=\partial_h\partial_h^*+\partial_h^*\partial_h+[i\Theta,\Lambda].
+$$
+
+For a line bundle $E=L$ with the metric above and every Hermitian metric $g$, [`bundleCurvatureOperator_apply`](ComplexGeometry/Manifold/Hermitian/BundleLefschetz.lean) states that
+
+$$
+[i\Theta,\Lambda]v=\theta\wedge\Lambda v-\Lambda(\theta\wedge v)
+$$
+
+on forms of type $(p,q)$ with $p,q\gt0$. If $p=0$ or $q=0$, then $\Lambda v=0$ and the operator is $v\mapsto-\Lambda(\theta\wedge v)$, by `bundleCurvatureOperator_apply_of_eq_zero`. The same file shows that $\Lambda$ is the pointwise adjoint of the product with the fundamental form, and that for the trivial line bundle with weight zero the harmonic forms and, on a compact Hausdorff manifold, the $\bar\partial$-Laplacian are the scalar ones.
+
+If $\theta$ is the fundamental form of $g$, then $[i\Theta,\Lambda]$ is multiplication by $p+q-n$. This is [`bundleCurvatureOperator_eq_smul`](ComplexGeometry/Manifold/Hermitian/KodairaVanishing.lean).
+
+For the classical statements, see Demailly, [*Complex analytic and differential geometry*](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf), VII (1.3) on p. 330 and VII (3.3) a) on p. 334, and Huybrechts, Proposition 5.2.2 on p. 239. Huybrechts assumes that $X$ is Kähler.
 
 ### Hirzebruch–Riemann–Roch and Noether's formula
 
