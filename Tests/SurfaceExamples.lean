@@ -16100,7 +16100,7 @@ example {ι κ : Type} (L : LineCocycle E X ι) (K : LineCocycle E X κ)
     (hσ : ∀ c, deRhamPeriodEquiv E X 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 σ) c = L.chernPeriods c)
     (hτ : ∀ c, deRhamPeriodEquiv E X 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 τ) c = K.chernPeriods c) :
     integrated X hE σ.val τ.val = L.intersectionNumber hE K := by
-  rw [← deRhamIntersectionForm_mk]
+  rw [← deRhamIntersectionForm_realDeRhamClass]
   exact period_product_eq_intersectionNumber hE L K _ _ hσ hτ
 
 /-- On the real classes of type `(1, 1)` orthogonal to a class of positive square, only zero has
@@ -16875,3 +16875,105 @@ example (z : IntegralHomology M 2) :
   exact L.kronecker_firstChernLift z
 
 end IntegralChernClient
+
+section RealDeRhamClassExamples
+
+open ComplexGeometry TauCeti
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+universe u3f2 v3f2
+variable (E : Type u3f2) (X : Type v3f2) [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) 2 X] (k : ℕ)
+example : Function.Surjective (realDeRhamClass E X k) := realDeRhamClass_surjective E X k
+example (σ τ : closedForms 𝓘(ℝ, E) X k) :
+    realDeRhamClass E X k σ = realDeRhamClass E X k τ ↔
+      σ.val - τ.val ∈ exactForms 𝓘(ℝ, E) X k := realDeRhamClass_eq_iff E X k σ τ
+
+end RealDeRhamClassExamples
+
+section RealIntersectionConversionExamples
+
+open CategoryTheory ComplexGeometry ComplexGeometry.Singular TauCeti
+open scoped Manifold ContDiff MonoidalCategory TensorProduct TauCeti.ComplexManifold
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
+  [CompactSpace X] (hE : Module.finrank ℂ E = 2)
+variable (a b : IntegralCohomology X 2) (r s : ℝ)
+example : surfaceRealIntersectionForm X hE
+    (toRealValues X 2 r (integralEvaluationEquiv X 2 a))
+    (toRealValues X 2 s (integralEvaluationEquiv X 2 b)) =
+    r * s * (surfaceIntersectionForm X hE (integralEvaluationEquiv X 2 a)
+      (integralEvaluationEquiv X 2 b) : ℝ) :=
+  realIntersectionForm_toRealValues _ _ _ _ _ _
+example : surfaceRealIntersectionForm X hE
+    (toRealValues X 2 1 (integralEvaluationEquiv X 2 a))
+    (toRealValues X 2 1 (integralEvaluationEquiv X 2 b)) =
+    (surfaceIntersectionForm X hE (integralEvaluationEquiv X 2 a)
+      (integralEvaluationEquiv X 2 b) : ℝ) := by
+  have h := realIntersectionForm_toRealValues
+    (complexFundamentalOrientation X (r := 1) hE) (real_dimension_of_complex (r := 1) hE)
+    (integralEvaluationEquiv X 2 a) (integralEvaluationEquiv X 2 b) 1 1
+  rw [one_mul, one_mul] at h
+  exact h
+section Cup
+variable (p q n : ℕ) (h : p + q = n) (α : IntegralCohomology X p) (β : IntegralCohomology X q)
+example := cup_toRealValues X p q n h (integralEvaluationEquiv X p α)
+  (integralEvaluationEquiv X q β) r s
+example := cup_toRealValues X p q n h (integralEvaluationEquiv X p α)
+  (integralEvaluationEquiv X q β) 1 1
+end Cup
+
+end RealIntersectionConversionExamples
+
+section SurfaceProductExamples
+
+open ComplexGeometry ComplexGeometry.Singular TauCeti SurfaceAnalysis.Pointwise
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+universe u3f2 v3f2
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X] [T2Space X]
+  [CompactSpace X] (hE : Module.finrank ℂ E = 2)
+variable {ι : Type u3f2} {κ : Type v3f2} (L : LineCocycle E X ι) (K : LineCocycle E X κ)
+example : (L.tensor K).intersectionNumber hE L =
+    L.intersectionNumber hE L + K.intersectionNumber hE L :=
+  L.intersectionNumber_tensor_left hE K L
+example {s : L.sections} {t : K.sections}
+    (hs : Dense {x | s.val x ≠ 0}) (hf : (LineCocycle.commonZeros s t).Finite) :
+    L.intersectionNumber hE K = ∑ y ∈ hf.toFinset, (LineCocycle.localIntersection s t y : ℤ) :=
+  LineCocycle.intersectionNumber_eq_sum_commonZeros hE hs hf
+example [ConnectedSpace X] (a b : deRhamCohomology 𝓘(ℝ,E) X 2)
+    (ha : ∀ c, deRhamPeriodEquiv E X 2 a c = (L.chernPeriods c : ℝ))
+    (hb : ∀ c, deRhamPeriodEquiv E X 2 b c = (K.chernPeriods c : ℝ)) :
+    deRhamPeriodEquiv E X 4 (deRhamProduct 𝓘(ℝ,E) X 2 2 a b) (surfaceFundamentalClass X hE) =
+      L.intersectionNumber hE K := period_product_eq_intersectionNumber hE L K a b ha hb
+example [ConnectedSpace X] (σ τ : closedForms 𝓘(ℝ,E) X 2) :
+    deRhamIntersectionForm X hE (deRhamCohomology.mk 𝓘(ℝ,E) 2 σ)
+      (deRhamCohomology.mk 𝓘(ℝ,E) 2 τ) = integrated X hE σ.val τ.val := by
+  change deRhamIntersectionForm X hE (realDeRhamClass E X 2 σ)
+    (realDeRhamClass E X 2 τ) = _
+  exact deRhamIntersectionForm_realDeRhamClass hE σ τ
+
+example [ConnectedSpace X] (σ : closedForms 𝓘(ℝ,E) X 4) :
+    deRhamPeriodEquiv E X 4 (deRhamCohomology.mk 𝓘(ℝ,E) 4 σ) (surfaceFundamentalClass X hE) =
+      integralTopForm (surfaceOrientation E X hE) σ.val.val := by
+  change deRhamPeriodEquiv E X 4 (realDeRhamClass E X 4 σ) (surfaceFundamentalClass X hE) = _
+  exact deRhamPeriod_surfaceFundamentalClass hE σ
+example [ConnectedSpace X] (σ τ : closedForms 𝓘(ℝ,E) X 2) :
+    surfaceRealIntersectionForm X hE
+      (deRhamRestriction E 2 (deRhamCohomology.mk 𝓘(ℝ,E) 2 σ))
+      (deRhamRestriction E 2 (deRhamCohomology.mk 𝓘(ℝ,E) 2 τ)) =
+      integrated X hE σ.val τ.val := by
+  change surfaceRealIntersectionForm X hE (deRhamRestriction E 2 (realDeRhamClass E X 2 σ))
+    (deRhamRestriction E 2 (realDeRhamClass E X 2 τ)) = _
+  exact surfaceRealIntersectionForm_eq_integrated hE σ τ
+section Curve
+open CurveOrientation
+variable {B : Type} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B]
+  [T2Space B] [CompactSpace B] [ConnectedSpace B]
+example (σ : closedForms 𝓘(ℝ,ℂ) B 2) :
+    deRhamPeriodEquiv ℂ B 2 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ) (curveFundamentalClass B) =
+      integralTopForm (realOrientation B) σ.val.val := by
+  change deRhamPeriodEquiv ℂ B 2 (realDeRhamClass ℂ B 2 σ) (curveFundamentalClass B) = _
+  exact deRhamPeriod_curveFundamentalClass σ
+end Curve
+
+end SurfaceProductExamples

@@ -12,7 +12,7 @@ On a compact connected Kähler surface the intersection form is positive on the 
 negative definite on the real classes of type `(1, 1)` which are orthogonal to it.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -33,12 +33,20 @@ theorem fundamentalPeriod_injective [ConnectedSpace X] :
   exact topClass_eq_zero_of_integral_eq_zero (surfaceOrientation E X hE) σ
     ((deRhamPeriod_surfaceFundamentalClass hE σ).symm.trans ha)
 
+private theorem intersectionForm_mk [ConnectedSpace X]
+    (σ τ : closedForms 𝓘(ℝ, E) X 2) :
+    deRhamIntersectionForm X hE (deRhamCohomology.mk 𝓘(ℝ, E) 2 σ)
+      (deRhamCohomology.mk 𝓘(ℝ, E) 2 τ) = integrated X hE σ.val τ.val := by
+  change deRhamIntersectionForm X hE (realDeRhamClass E X 2 σ)
+    (realDeRhamClass E X 2 τ) = _
+  exact deRhamIntersectionForm_realDeRhamClass hE σ τ
+
 namespace HermitianMetric
 
 variable {g : HermitianMetric E X} (hg : g.IsKahler)
 
 /-- The Kähler class as a real de Rham class. -/
-def IsKahler.realClass : deRhamCohomology 𝓘(ℝ, E) X 2 :=
+@[expose] def IsKahler.realClass : deRhamCohomology 𝓘(ℝ, E) X 2 :=
   deRhamCohomology.mk 𝓘(ℝ, E) 2
     ⟨g.fundamentalForm, (mem_closedForms_iff_mextDerivₗ_eq_zero _ _).mpr hg⟩
 
@@ -62,7 +70,7 @@ theorem realClass_mem_realHodgePiece : hg.realClass ∈ realHodgePiece E X 2 1 :
 /-- The Kähler class has positive square. -/
 theorem intersectionForm_realClass_pos [ConnectedSpace X] :
     0 < deRhamIntersectionForm X hE hg.realClass hg.realClass := by
-  rw [IsKahler.realClass, deRhamIntersectionForm_mk, integrated_square]
+  rw [IsKahler.realClass, intersectionForm_mk, integrated_square]
   have hs : IsSmoothForm 𝓘(ℝ, E) 0 (surfaceSquare E g.fundamentalForm.val) := by
     rw [square_wedge, ← SmoothForm.coe_wedge]
     exact (SmoothForm.wedge g.fundamentalForm g.fundamentalForm).isSmoothForm.of_le (by simp)
@@ -131,7 +139,7 @@ theorem intersectionForm_neg [ConnectedSpace X] {a : deRhamCohomology 𝓘(ℝ, 
     exact (SmoothForm.wedge β.val β.val).isSmoothForm.of_le (by simp)
   have hβ₀ : β.val.val ≠ 0 := fun h ↦ hne (by
     rw [← hβa, show β = 0 from Subtype.ext (Subtype.ext h), LinearMap.map_zero])
-  rw [← hβa, deRhamIntersectionForm_mk, integrated_square]
+  rw [← hβa, intersectionForm_mk, integrated_square]
   exact trace_integral hE β.val.val hi hs (fun i x ↦ f x i) hf hf₀ hβ₀
 
 end HermitianMetric

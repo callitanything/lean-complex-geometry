@@ -7,7 +7,7 @@ public import ComplexGeometry.Topology.Cohomology.Real.IntegralSpan
 # The intersection pairing with real cochain values
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Set
 
@@ -24,7 +24,7 @@ variable {X E : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
 
 /-- Evaluation of the real-valued cup product on the integral fundamental
 class. The linear maps record additivity over the chain coefficient ring. -/
-def realIntersectionForm :
+@[expose] def realIntersectionForm :
     (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ (ModuleCat.of ℤ ℝ) 2 →ₗ[ℤ]
       (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ (ModuleCat.of ℤ ℝ) 2 →ₗ[ℤ] ℝ :=
   let ev := o.evalFundamentalClass hd (ModuleCat.of ℤ ℝ) (ContinuousMap.id X)
@@ -38,6 +38,7 @@ theorem realIntersectionForm_apply
         ((TopCat.of X).singularCup ℤ (ModuleCat.uliftTensorSelfIso ℤ).inv
           realMultiplication 2 2 4 rfl a b) := rfl
 
+/-- The real intersection of weighted integral classes is their integral intersection multiplied by the two weights. -/
 theorem realIntersectionForm_toRealValues
     (a b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ integerCoefficients.{0} 2) (r s : ℝ) :
     realIntersectionForm o hd (toRealValues X 2 r a) (toRealValues X 2 s b) =

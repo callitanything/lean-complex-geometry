@@ -11,7 +11,7 @@ The standard product charts of Mathlib use a model type synonym.
 Use them locally for a product model of the form `F × D`.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Module Set IsManifold
 open scoped Manifold ContDiff Topology
@@ -25,7 +25,7 @@ variable (F D X B : Type*)
   [TopologicalSpace B] [ChartedSpace D B]
 
 /-- Use the product atlas with the ordinary product of the model spaces. -/
-@[instance_reducible]
+@[expose, instance_reducible]
 def productCharts : ChartedSpace (F × D) (X × B) :=
   prodChartedSpace F X D B
 
@@ -33,6 +33,7 @@ attribute [local instance] productCharts
 
 variable {F D X B}
 
+/-- The product of two complex manifolds is a complex manifold for the ordinary product model. -/
 theorem isManifold_product [IsManifold 𝓘(ℂ, F) ∞ X] [IsManifold 𝓘(ℂ, D) ∞ B] :
     IsManifold 𝓘(ℂ, F × D) ∞ (X × B) := by
   rw [modelWithCornersSelf_prod]

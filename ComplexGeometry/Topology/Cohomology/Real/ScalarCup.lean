@@ -7,7 +7,7 @@ public import ComplexGeometry.Topology.Cohomology.Linear.CupValues
 # Real-valued products of integral classes with arbitrary real weights
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Set
 
@@ -20,6 +20,7 @@ attribute [local instance] MonoidalPreadditive.monoidalLinearInt
 
 variable (X : Type) [TopologicalSpace X]
 
+/-- The cup product of classes with real weights $r$ and $s$ has weight $rs$. -/
 theorem cup_toRealValues (p q n : ℕ) (h : p + q = n)
     (a : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ integerCoefficients.{0} p)
     (b : (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ integerCoefficients.{0} q)

@@ -20,6 +20,7 @@ variable (W D F B : Type*) [NormedAddCommGroup W] [NormedSpace ℂ W]
 
 attribute [local instance] productCharts
 
+/-- The second projection from a product with nonempty fiber is a holomorphic fiber bundle. -/
 theorem isHolomorphicFiberBundle_product_snd [Nonempty F] :
     IsHolomorphicFiberBundle (W × D) D W F (Prod.snd : F × B → B) := by
   refine ⟨contMDiff_product_snd, fun b ↦ ⟨(Classical.arbitrary F,b),rfl⟩, fun b ↦ ?_⟩

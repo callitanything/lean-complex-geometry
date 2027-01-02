@@ -32,6 +32,8 @@ For any minimal model $M$, [`MinimalModel.hasClass_iff_matches`](ComplexGeometry
 
 The proof treats algebraic dimensions [zero](ComplexGeometry/Surface/AlgebraicDimension/Zero/Classification.lean), [one](#compact-complex-surfaces-of-algebraic-dimension-one) and [two](ComplexGeometry/Surface/AlgebraicDimension/Two/KodairaDimension.lean) separately. In algebraic dimension zero the minimal model is of class VII, a K3 surface or a complex torus.
 
+The [product of two Riemann spheres](FirstSteps.md#the-riemann-sphere-and-its-square) illustrates how to use the classification. Projecting to the second factor gives a sphere bundle over a genus-zero curve. The Kodaira dimension and first Betti number identify the rational row.
+
 ## Hopf surfaces
 
 Let $X$ be a compact connected complex surface of [class VII](ComplexGeometry/Surface/Classification/Basic.lean), so $\kappa(X)=-\infty$ and $b_1(X)=1$. If $b_2(X)=0$ and $X$ contains a compact analytic curve, then $X$ is a Hopf surface.
@@ -184,6 +186,15 @@ Let $p:X\to Y$ and $q:X\to Z$ be two reductions of a compact connected complex s
 See [`MinimalModel.comparison_of_hasClass`](ComplexGeometry/Surface/Classification/EnriquesKodaira.lean) or, for nonnegative Kodaira dimension, [`MinimalModel.existsUnique_equiv`](ComplexGeometry/Surface/MinimalModel/Uniqueness.lean).
 
 ## Effective divisors on compact complex surfaces
+
+### Cup products and intersection numbers on a surface
+
+Let $X$ be a compact Hausdorff complex surface. The intersection number of two line bundles is the pairing of their integral Euler classes. Suppose $X$ is connected. Then the first Chern classes give the same number. If closed real two-forms $\sigma$ and $\tau$ have the respective first Chern periods, then
+$$
+L\cdot K=\int_X \sigma\wedge\tau.
+$$
+
+Use [the comparison for line bundles](ComplexGeometry/Surface/Intersection/Pairing/LineIntersection.lean), [the period formula](ComplexGeometry/Surface/Intersection/Pairing/DeRham.lean), and [the integration formula](ComplexGeometry/Surface/Orientation/ProductPeriod.lean). The [examples](FirstSteps.md#compute-an-intersection-number) show both coefficient conversions.
 
 ### Local intersection formula for divisors with finite intersection
 

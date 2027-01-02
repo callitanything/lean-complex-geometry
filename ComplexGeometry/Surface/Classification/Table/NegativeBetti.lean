@@ -8,7 +8,7 @@ public import ComplexGeometry.Surface.ProjectivePlane.FirstHomology
 # Separating the negative rows by their first Betti numbers
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -23,9 +23,14 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
-omit [CompactSpace X] in
+omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [CompactSpace X] [T2Space X] [ConnectedSpace X] in
+/-- The first integral homology of a rational surface is trivial. -/
 theorem IsRationalSurface.subsingleton_firstHomology (h : IsRationalSurface E X) :
     Subsingleton (FirstHomology X) := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ h.1.dimension
+  let : IsManifold 𝓘(ℂ,E) ∞ X := h.1.manifold
+  let : T2Space X := h.1.hausdorff
+  let : ConnectedSpace X := h.1.connected
   obtain ⟨hX,Y,t,c,a,hT,hK,hC,⟨Z,t',c',a',ht,hk,hc,f,g,hf,hg⟩,⟨e⟩⟩ := h
   let := ProjectivePlane.subsingleton_firstHomology
   let : Subsingleton (FirstHomology Y) :=
@@ -34,7 +39,8 @@ theorem IsRationalSurface.subsingleton_firstHomology (h : IsRationalSurface E X)
     (hg.bijective_firstHomology_map hX.dimension.ge).injective.subsingleton
   exact (hf.bijective_firstHomology_map hX.dimension.ge).surjective.subsingleton
 
-omit [CompactSpace X] in
+omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [CompactSpace X] [T2Space X] [ConnectedSpace X] in
+/-- A rational surface has first Betti number zero. -/
 theorem IsRationalSurface.firstBettiNumber_eq_zero (h : IsRationalSurface E X) :
     firstBettiNumber X = 0 := by
   let := h.subsingleton_firstHomology

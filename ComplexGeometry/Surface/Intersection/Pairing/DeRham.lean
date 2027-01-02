@@ -14,7 +14,7 @@ The topological intersection form of a compact complex surface, evaluated on the
 closed two-forms, is the period of their exterior product on the fundamental class.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -30,7 +30,7 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
 
 variable (E) in
 /-- The class with real values on integral chains of a real de Rham class. -/
-def deRhamRestriction (k : ℕ) (a : deRhamCohomology 𝓘(ℝ, E) X k) :
+@[expose] def deRhamRestriction (k : ℕ) (a : deRhamCohomology 𝓘(ℝ, E) X k) :
     (TopCat.of X).singularCohomology integerCoefficients.{0} ℤ (ModuleCat.of ℤ ℝ) k :=
   restriction (deRhamHom 𝓘(ℝ, E) X k a)
 
@@ -44,7 +44,7 @@ theorem kronecker_deRhamRestriction {k : ℕ} (a : deRhamCohomology 𝓘(ℝ, E)
 variable (hE : finrank ℂ E = 2)
 
 /-- Evaluation of a de Rham class of degree four on the fundamental class. -/
-def fundamentalPeriod : deRhamCohomology 𝓘(ℝ, E) X 4 →ₗ[ℝ] ℝ where
+@[expose] def fundamentalPeriod : deRhamCohomology 𝓘(ℝ, E) X 4 →ₗ[ℝ] ℝ where
   toFun a := deRhamPeriodEquiv E X 4 a (surfaceFundamentalClass X hE)
   map_add' a b := by rw [map_add]; rfl
   map_smul' c a := by rw [map_smul]; rfl
@@ -52,7 +52,7 @@ def fundamentalPeriod : deRhamCohomology 𝓘(ℝ, E) X 4 →ₗ[ℝ] ℝ where
 variable (X) in
 /-- The intersection form on de Rham classes of degree two. By
 `deRhamIntersectionForm_eq_surfaceRealIntersectionForm` it is the topological intersection form. -/
-def deRhamIntersectionForm : LinearMap.BilinForm ℝ (deRhamCohomology 𝓘(ℝ, E) X 2) :=
+@[expose] def deRhamIntersectionForm : LinearMap.BilinForm ℝ (deRhamCohomology 𝓘(ℝ, E) X 2) :=
   (deRhamProduct 𝓘(ℝ, E) X 2 2).compr₂ (fundamentalPeriod hE)
 
 /-- **The intersection form on de Rham classes** is the topological intersection form. -/
@@ -74,7 +74,7 @@ theorem deRhamIntersectionForm_comm (a b : deRhamCohomology 𝓘(ℝ, E) X 2) :
 
 /-- A de Rham class with the periods of the first Chern class of a line bundle restricts to the
 real values of the integral class. -/
-theorem deRhamRestriction_eq_of_chernPeriods {ι : Type} (L : LineCocycle E X ι)
+theorem deRhamRestriction_eq_of_chernPeriods {ι : Type*} (L : LineCocycle E X ι)
     (a : deRhamCohomology 𝓘(ℝ, E) X 2)
     (h : ∀ c, deRhamPeriodEquiv E X 2 a c = (L.chernPeriods c : ℝ)) :
     deRhamRestriction E 2 a =
@@ -90,7 +90,7 @@ theorem deRhamRestriction_eq_of_chernPeriods {ι : Type} (L : LineCocycle E X ι
 
 /-- On a connected surface, the intersection number of two line bundles is the period of the product
 of two de Rham classes with the periods of their first Chern classes. -/
-theorem period_product_eq_intersectionNumber [ConnectedSpace X] {ι κ : Type}
+theorem period_product_eq_intersectionNumber [ConnectedSpace X] {ι : Type*} {κ : Type*}
     (L : LineCocycle E X ι) (K : LineCocycle E X κ) (a b : deRhamCohomology 𝓘(ℝ, E) X 2)
     (ha : ∀ c, deRhamPeriodEquiv E X 2 a c = (L.chernPeriods c : ℝ))
     (hb : ∀ c, deRhamPeriodEquiv E X 2 b c = (K.chernPeriods c : ℝ)) :

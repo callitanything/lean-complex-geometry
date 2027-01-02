@@ -30,6 +30,7 @@ variable {E X B : Type} {ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ 
 
 variable [ConnectedSpace X]
 
+/-- On a connected compact Hausdorff complex surface, the Chern and Euler intersection pairings agree. The two sign changes cancel. -/
 theorem surfaceIntersectionForm_firstChernLift (h : finrank ℂ E = 2)
     (L : LineCocycle E X ι) (K : LineCocycle E X κ) :
     surfaceIntersectionForm X h (integralEvaluationEquiv X 2 L.firstChernLift)

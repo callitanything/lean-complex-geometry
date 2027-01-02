@@ -38,7 +38,7 @@ python3 -I check.py --cache
 
 This fetches the Mathlib cache, builds the core, audits axioms, checks examples, and compares the public interface with its recorded baseline. Use `python3 -I check.py` for subsequent checks or `lake build` for an incremental build. Add `--timings` to the checker to see the time spent in each stage.
 
-After the first build, try these declarations in a Lean file in the package. For complete examples with manifold variables, Dolbeault classes, and Hodge numbers, see [First steps](FirstSteps.md). For individual imports, see the [module guide](MIGRATION.md#explore-the-library).
+After the first build, try these declarations in a Lean file in the package. [Find a worked example](FirstSteps.md#find-a-worked-example) for topics ranging from the cohomology of a line bundle to the classification of a surface. For individual imports, see the [module guide](MIGRATION.md#explore-the-library).
 
 ```lean
 module

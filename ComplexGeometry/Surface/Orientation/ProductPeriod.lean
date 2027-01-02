@@ -18,7 +18,7 @@ found on the product of two projective lines. The product of the two pullbacks o
 integral one has integral one, and its period is the intersection number of two fibers.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -333,8 +333,10 @@ theorem deRhamPeriod_surfaceFundamentalClass {E X : Type} [NormedAddCommGroup E]
     [FiniteDimensional ℂ E] [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
     [T2Space X] [CompactSpace X] [ConnectedSpace X] (hE : finrank ℂ E = 2)
     (σ : closedForms 𝓘(ℝ, E) X 4) :
-    deRhamPeriodEquiv E X 4 (deRhamCohomology.mk 𝓘(ℝ, E) 4 σ) (surfaceFundamentalClass X hE) =
+    deRhamPeriodEquiv E X 4 (realDeRhamClass E X 4 σ) (surfaceFundamentalClass X hE) =
       integralTopForm (surfaceOrientation E X hE) σ.val.val := by
+  change deRhamPeriodEquiv E X 4 (deRhamCohomology.mk 𝓘(ℝ, E) 4 σ)
+    (surfaceFundamentalClass X hE) = _
   obtain ⟨c, hc⟩ := SphereCollapse.exists_period_eq_mul_integral
   have h : ∀ (B : Type) [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ) ∞ B] [T2Space B]
       [CompactSpace B] [ConnectedSpace B], c = 1 := by
@@ -354,22 +356,23 @@ theorem surfaceRealIntersectionForm_eq_integrated {E X : Type} [NormedAddCommGro
     [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X] [ConnectedSpace X]
     (hE : finrank ℂ E = 2) (σ τ : closedForms 𝓘(ℝ, E) X 2) :
     surfaceRealIntersectionForm X hE
-        (deRhamRestriction E 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 σ))
-        (deRhamRestriction E 2 (deRhamCohomology.mk 𝓘(ℝ, E) 2 τ)) =
+        (deRhamRestriction E 2 (realDeRhamClass E X 2 σ))
+        (deRhamRestriction E 2 (realDeRhamClass E X 2 τ)) =
       integrated X hE σ.val τ.val := by
   rw [← deRhamIntersectionForm_eq_surfaceRealIntersectionForm]
-  change deRhamPeriodEquiv E X 4 (deRhamProduct 𝓘(ℝ, E) X 2 2 _ _) _ = _
+  change deRhamPeriodEquiv E X 4 (deRhamProduct 𝓘(ℝ, E) X 2 2
+    (deRhamCohomology.mk 𝓘(ℝ, E) 2 σ) (deRhamCohomology.mk 𝓘(ℝ, E) 2 τ)) _ = _
   rw [deRhamProduct_mk]
   refine (deRhamPeriod_surfaceFundamentalClass hE _).trans ?_
   rw [integrated_apply, SmoothForm.coe_wedge]
 
 /-- On a connected surface the intersection form is the integral of the exterior product. -/
-theorem deRhamIntersectionForm_mk {E X : Type} [NormedAddCommGroup E]
+theorem deRhamIntersectionForm_realDeRhamClass {E X : Type} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace X] [ChartedSpace E X]
     [IsManifold 𝓘(ℂ, E) ∞ X] [T2Space X] [CompactSpace X] [ConnectedSpace X]
     (hE : finrank ℂ E = 2) (σ τ : closedForms 𝓘(ℝ, E) X 2) :
-    deRhamIntersectionForm X hE (deRhamCohomology.mk 𝓘(ℝ, E) 2 σ)
-      (deRhamCohomology.mk 𝓘(ℝ, E) 2 τ) = integrated X hE σ.val τ.val := by
+    deRhamIntersectionForm X hE (realDeRhamClass E X 2 σ)
+      (realDeRhamClass E X 2 τ) = integrated X hE σ.val τ.val := by
   rw [deRhamIntersectionForm_eq_surfaceRealIntersectionForm]
   exact surfaceRealIntersectionForm_eq_integrated hE σ τ
 

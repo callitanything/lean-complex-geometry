@@ -8,7 +8,7 @@ public import ComplexGeometry.Surface.Ruled.BaseBetti
 # Rational surfaces and holomorphically ruled surfaces
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -25,14 +25,14 @@ variable (E X : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
 /-- Bimeromorphic equivalence witnessed by a common smooth compact surface.
 The two arrows start on the common surface. Each arrow is proper,
 holomorphic and invertible away from a finite set in its target. -/
-def HasCommonModification (Y : Type) [TopologicalSpace Y] [ChartedSpace E Y] : Prop :=
+@[expose] def HasCommonModification (Y : Type) [TopologicalSpace Y] [ChartedSpace E Y] : Prop :=
   ∃ (Z : Type) (_ : TopologicalSpace Z) (_ : ChartedSpace E Z)
     (_ : IsManifold 𝓘(ℂ,E) ∞ Z) (_ : T2Space Z) (_ : CompactSpace Z) (_ : ConnectedSpace Z)
     (f : Z → X) (g : Z → Y), IsModificationOffFinite E f ∧ IsModificationOffFinite E g
 
 /-- A rational surface, using a common modification with the projective
 plane. The auxiliary copy of the plane uses the same model space as X. -/
-def IsRationalSurface : Prop :=
+@[expose] def IsRationalSurface : Prop :=
   IsCompactComplexSurface E X ∧
     ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : ChartedSpace E Y)
       (_ : IsManifold 𝓘(ℂ,E) ∞ Y) (_ : T2Space Y) (_ : CompactSpace Y) (_ : ConnectedSpace Y),
@@ -40,7 +40,7 @@ def IsRationalSurface : Prop :=
 
 /-- A holomorphic projective line bundle over a compact connected curve
 of genus g. The local product condition includes the projection. -/
-def IsRuledSurface (g : ℕ) : Prop :=
+@[expose] def IsRuledSurface (g : ℕ) : Prop :=
   IsCompactComplexSurface E X ∧
     ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace ℂ B) (_ : IsManifold 𝓘(ℂ) ∞ B)
       (_ : T2Space B) (_ : CompactSpace B) (_ : ConnectedSpace B) (_ : Nontrivial B)
@@ -57,9 +57,13 @@ theorem isRationalSurface_of_plane (d : finrank ℂ E = 2)
     ⟨X,_,_,inferInstance,inferInstance,inferInstance,inferInstance,id,id,
       IsModificationOffFinite.id E X,IsModificationOffFinite.id E X⟩,⟨e⟩⟩
 
-omit [CompactSpace X] [ConnectedSpace X] in
+omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ X] [CompactSpace X] [T2Space X] [ConnectedSpace X] in
+/-- A rational surface has Kodaira dimension minus infinity. Its surface structure supplies the manifold and finite-dimensional assumptions. -/
 theorem IsRationalSurface.kodairaDimension_eq_bot (h : IsRationalSurface E X) :
-    kodairaDimension E X = ⊥ := by
+    @kodairaDimension E X _ _ _ _ h.1.manifold = ⊥ := by
+  let : FiniteDimensional ℂ E := Module.finite_of_finrank_eq_succ h.1.dimension
+  let : IsManifold 𝓘(ℂ,E) ∞ X := h.1.manifold
+  let : T2Space X := h.1.hausdorff
   obtain ⟨hX,Y,t,c,a,hT,hK,hC,⟨Z,t',c',a',ht,hk,hc,f,g,hf,hg⟩,⟨e⟩⟩ := h
   rw [← hf.kodairaDimension_eq hX.dimension.ge, hg.kodairaDimension_eq hX.dimension.ge]
   exact ProjectivePlane.kodairaDimension_eq_bot_of_plane e hX.dimension

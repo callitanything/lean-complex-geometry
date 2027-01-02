@@ -234,9 +234,12 @@ For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWe
 
 Write the exponential first Chern class as `L.firstChernLift`. For a connected, locally compact, second-countable Hausdorff base, `index_chern_lift` identifies it with `indexChern L` over $\mathbb Z$. On a compact connected complex manifold, `lineChern_eq_firstChernLift` describes its rational image in degree two. The [curvature formula](ComplexGeometryHRR/ChernWeil/ChernType.lean) represents the complex image of $c_1(L)$ by the curvature form divided by $2\pi$. The class is independent of the weight `a`. The integral criterion applies to torsion classes as well, even though their complex images vanish.
 
+For a [Mathlib line bundle](../FirstSteps.md#from-a-mathlib-line-bundle-to-its-cohomology) `V`, use `LineCocycle.ofBundle E V` in place of `L`. The example below imports `ComplexGeometry.LineBundle.Section.OfBundle` for this conversion. You can also import the full `ComplexGeometry` package alongside `ComplexGeometryHRR`.
+
 ~~~lean
 module
 import ComplexGeometryHRR
+import ComplexGeometry.LineBundle.Section.OfBundle
 import ComplexGeometry.Curve.Sphere.LineBundle.Picard
 
 open ComplexGeometry IndexInterop
@@ -250,6 +253,18 @@ example {ι : Type*} {L : LineCocycle E X ι} (a : SurfaceAnalysis.Curvature.Wei
     (2 * Real.pi : ℂ)⁻¹ • deRhamClass E X 2 (ChernWeil.complexCurvatureForm a) =
       integralDeRhamClass E L.firstChernLift :=
   ChernWeil.deRhamClass_complexCurvatureForm a
+
+section
+open Bundle
+variable (V : X → Type) [TopologicalSpace (TotalSpace ℂ V)]
+  [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
+  [FiberBundle ℂ V] [VectorBundle ℂ ℂ V] [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℂ, E)]
+
+example (a : SurfaceAnalysis.Curvature.Weight (LineCocycle.ofBundle E V)) :
+    integralDeRhamClass E (LineCocycle.ofBundle E V).firstChernLift =
+      (2 * Real.pi : ℂ)⁻¹ • deRhamClass E X 2 (ChernWeil.complexCurvatureForm a) :=
+  (ChernWeil.deRhamClass_complexCurvatureForm a).symm
+end
 
 example (a : Singular.IntegralCohomology X 2) :
     (∃ L : LineCocycle E X X, L.firstChernLift = a) ↔

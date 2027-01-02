@@ -1,5 +1,6 @@
 module
 
+public import ComplexGeometry.Manifold.OneForm.Cohomology.RealDeRhamClass
 public import ComplexGeometry.Curve.Chern.PointChernEvaluation
 public import ComplexGeometry.Curve.Orientation.PointPeriod
 public import ComplexGeometry.Manifold.OneForm.Cohomology.TopIntegral
@@ -12,7 +13,7 @@ The period of a closed two-form on the fundamental class is its integral for the
 orientation. In particular a form that is positive for this orientation has positive period.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function IsManifold Set
 open scoped Manifold ContDiff Topology TauCeti.ComplexManifold
@@ -40,8 +41,10 @@ theorem deRhamClass_eq_integral_smul {σ τ : closedForms 𝓘(ℝ,ℂ) B 2}
 /-- **The orientation of the fundamental class.** The period of a closed two-form on the
 fundamental class is its integral for the complex orientation. -/
 theorem deRhamPeriod_curveFundamentalClass (σ : closedForms 𝓘(ℝ,ℂ) B 2) :
-    deRhamPeriodEquiv ℂ B 2 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ) (curveFundamentalClass B) =
+    deRhamPeriodEquiv ℂ B 2 (realDeRhamClass ℂ B 2 σ) (curveFundamentalClass B) =
       integralTopForm (realOrientation B) σ.val.val := by
+  change deRhamPeriodEquiv ℂ B 2 (deRhamCohomology.mk 𝓘(ℝ, ℂ) 2 σ)
+    (curveFundamentalClass B) = _
   obtain ⟨c⟩ := nonempty_coordinateRadius (Classical.arbitrary B)
   have h := c.period_pointForm (curveFundamentalClass B)
   rw [LineCocycle.chernPeriods_curveFundamentalClass, LineCocycle.degree_divisor,
@@ -68,6 +71,7 @@ theorem deRhamPeriod_curveFundamentalClass_pos (σ : closedForms 𝓘(ℝ,ℂ) B
     0 < deRhamPeriodEquiv ℂ B 2 (deRhamCohomology.mk 𝓘(ℝ,ℂ) 2 σ) (curveFundamentalClass B) := by
   have h1 (x : B) : 0 ≤ σ.val.val x ![(1 : ℂ), Complex.I] := by
     simpa only [mul_one] using h x 1
+  change 0 < deRhamPeriodEquiv ℂ B 2 (realDeRhamClass ℂ B 2 σ) (curveFundamentalClass B)
   rw [deRhamPeriod_curveFundamentalClass]
   refine integralTopForm_pos _ (σ.val.isSmoothForm.of_le (by simp))
     (isClosed_tsupport _).isCompact (fun x b hb ↦ ?_) ?_
