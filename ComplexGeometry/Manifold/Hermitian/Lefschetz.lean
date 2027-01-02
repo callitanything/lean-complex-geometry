@@ -27,12 +27,12 @@ section Commutator
 
 variable {W : Type} [AddCommGroup W] [Module ℂ W] {A B C : Module.End ℂ W} {c : ℂ} {v : W}
 
-theorem apply_right_of_commutator (h : A * B - B * A = c • C) (hA : A v = 0) (hC : C v = 0) :
+private theorem apply_right_of_commutator (h : A * B - B * A = c • C) (hA : A v = 0) (hC : C v = 0) :
     A (B v) = 0 := by
   have h₁ : A (B v) - B (A v) = c • C v := LinearMap.congr_fun h v
   rwa [hA, hC, map_zero, sub_zero, smul_zero] at h₁
 
-theorem apply_left_of_commutator (h : A * B - B * A = c • C) (hB : B v = 0) (hC : C v = 0) :
+private theorem apply_left_of_commutator (h : A * B - B * A = c • C) (hB : B v = 0) (hC : C v = 0) :
     B (A v) = 0 := by
   have h₁ : A (B v) - B (A v) = c • C v := LinearMap.congr_fun h v
   rwa [hB, hC, map_zero, zero_sub, smul_zero, neg_eq_zero] at h₁

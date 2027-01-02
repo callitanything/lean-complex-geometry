@@ -86,7 +86,7 @@ theorem read_restrict (j : V ≤ U) (v : onOpen N U) :
   funext x
   exact ((C.basis (C.indexAt x.val)).value_restrict v j (C.mem_domain x.val) x.property).symm
 
-theorem localCoeffEquiv_read (iU : U ≤ C.domain i) (v : onOpen N U) :
+private theorem localCoeffEquiv_read (iU : U ≤ C.domain i) (v : onOpen N U) :
     C.line.localCoeffEquiv iU (C.read U v) = (C.basis i).coeff iU v := by
   ext x
   refine (C.line.localCoeffEquiv_apply iU (C.read U v) x).trans ?_

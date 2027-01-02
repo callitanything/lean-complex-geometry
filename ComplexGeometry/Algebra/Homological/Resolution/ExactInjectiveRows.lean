@@ -19,7 +19,7 @@ namespace InjectiveHorseshoe
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-theorem exact_post {A B D P : C} (f : A ⟶ B) (g : B ⟶ D) (w : f ≫ g = 0)
+private theorem exact_post {A B D P : C} (f : A ⟶ B) (g : B ⟶ D) (w : f ≫ g = 0)
     (h : (ShortComplex.mk f g w).Exact) (i : D ⟶ P) [Mono i] :
     (ShortComplex.mk f (g ≫ i) (by rw [← Category.assoc,w,zero_comp])).Exact := by
   let φ : ShortComplex.mk f g w ⟶ ShortComplex.mk f (g ≫ i)
@@ -30,7 +30,7 @@ theorem exact_post {A B D P : C} (f : A ⟶ B) (g : B ⟶ D) (w : f ≫ g = 0)
   have : Mono φ.τ₃ := inferInstanceAs (Mono i)
   exact (exact_iff_of_epi_of_isIso_of_mono φ).mp h
 
-theorem exact_pre {A B D P : C} (f : A ⟶ B) (g : B ⟶ D) (w : f ≫ g = 0)
+private theorem exact_pre {A B D P : C} (f : A ⟶ B) (g : B ⟶ D) (w : f ≫ g = 0)
     (h : (ShortComplex.mk f g w).Exact) (u : P ⟶ A) [Epi u] :
     (ShortComplex.mk (u ≫ f) g (by rw [Category.assoc,w,comp_zero])).Exact := by
   let φ : ShortComplex.mk (u ≫ f) g (by rw [Category.assoc,w,comp_zero]) ⟶

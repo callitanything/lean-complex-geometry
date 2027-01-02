@@ -372,7 +372,6 @@ run_cmd do
 #print axioms ComplexGeometry.canonicalLineModuleIso_hom_app
 #print axioms ComplexGeometry.LineCocycle.bundleCoord
 #print axioms ComplexGeometry.LineCocycle.bundleFactor
-#print axioms ComplexGeometry.LineCocycle.bundleFactor_mul
 #print axioms ComplexGeometry.LineCocycle.ofBundle
 #print axioms ComplexGeometry.LineCocycle.ofBundle_coeff
 #print axioms ComplexGeometry.LineCocycle.mem_ofBundle_sections_iff
@@ -534,7 +533,6 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.isOpen_nonzero
 #print axioms ComplexGeometry.LineCocycle.isClosed_equal
 #print axioms ComplexGeometry.LineCocycle.eq_of_dense
-#print axioms ComplexGeometry.LineCocycle.eq_zero_on_frame
 #print axioms ComplexGeometry.LineCocycle.isClosed_locallyZero
 #print axioms ComplexGeometry.LineCocycle.eq_zero_of_eventuallyEq
 #print axioms ComplexGeometry.LineCocycle.dense_nonzero
@@ -1612,7 +1610,6 @@ run_cmd do
 #print axioms ComplexGeometry.HolomorphicModule.FrameCover.value_mem
 #print axioms ComplexGeometry.HolomorphicModule.FrameCover.read
 #print axioms ComplexGeometry.HolomorphicModule.FrameCover.read_restrict
-#print axioms ComplexGeometry.HolomorphicModule.FrameCover.localCoeffEquiv_read
 #print axioms ComplexGeometry.HolomorphicModule.FrameCover.bijective_read
 #print axioms ComplexGeometry.HolomorphicModule.FrameCover.locally_bijective
 #print axioms ComplexGeometry.HolomorphicModule.FrameCover.moduleIso
@@ -1663,7 +1660,6 @@ run_cmd do
 #print axioms ComplexGeometry.ParametricCharts.Converges.eval
 #print axioms ComplexGeometry.ParametricCharts.Converges.point
 #print axioms ComplexGeometry.ParametricCharts.Converges.overlap
-#print axioms ComplexGeometry.ParametricCharts.Approximates.solves
 #print axioms ComplexGeometry.ParametricCharts.Approximates.tendsto_zero_on_overlap
 #print axioms ComplexGeometry.ParametricCharts.Approximates.exists_limit
 #print axioms ComplexGeometry.ParametricCharts.not_normalized_of_zero_limit
@@ -2542,8 +2538,6 @@ run_cmd do
 #print axioms ComplexGeometry.kodairaDimension_pos_iff
 #print axioms ComplexGeometry.kodairaDimension_eq_zero_of_torsion
 #print axioms ComplexGeometry.kodairaDimension_eq_zero_of_opposite
-#print axioms ComplexGeometry.HasCodimTwoCharts.transfer_leftInverse
-#print axioms ComplexGeometry.HasCodimTwoCharts.transfer_rightInverse
 #print axioms ComplexGeometry.HasCodimTwoCharts.pluricanonicalPullback_bijective
 #print axioms ComplexGeometry.HasCodimTwoCharts.canonicalRingPullback_bijective
 #print axioms ComplexGeometry.HasCodimTwoCharts.plurigenus_eq
@@ -3164,7 +3158,6 @@ run_cmd do
 #print axioms ComplexGeometry.IsHolomorphicFiberCoordinate.exists_preimage
 #print axioms ComplexGeometry.IsHolomorphicFiberCoordinate.reparametrize
 #print axioms ComplexGeometry.IsHolomorphicFiberCoordinate.exists_change
-#print axioms ComplexGeometry.EllipticCoordinates.characterPullback_vertical_eq_bot
 #print axioms ComplexGeometry.EllipticCoordinates.firstBettiNumber_eq
 #print axioms ComplexGeometry.EllipticCoordinates.firstBettiNumber_of_nontrivial
 #print axioms ComplexGeometry.EllipticCoordinates.central_of_trivial
@@ -3174,7 +3167,6 @@ run_cmd do
 #print axioms ComplexGeometry.EllipticCoordinates.nilpotent_of_trivial
 #print axioms ComplexGeometry.HasEllipticBundle.firstBettiNumber_cases
 #print axioms ComplexGeometry.IsPrimaryKodairaSurface.nilpotent_noncommutative
-#print axioms ComplexGeometry.eq_of_continuous_pow_eq_one
 #print axioms ComplexGeometry.EllipticCoordinates.slope
 #print axioms ComplexGeometry.EllipticCoordinates.slope_spec
 #print axioms ComplexGeometry.EllipticCoordinates.slope_pow
@@ -3194,7 +3186,6 @@ run_cmd do
 #print axioms ComplexGeometry.EllipticCoordinates.vertical_eq_iff
 #print axioms ComplexGeometry.EllipticCoordinates.exists_fiber_preimage
 #print axioms ComplexGeometry.EllipticCoordinates.surjective
-#print axioms ComplexGeometry.EllipticCoordinates.covering_coord
 #print axioms ComplexGeometry.EllipticCoordinates.quotient
 #print axioms ComplexGeometry.EllipticCoordinates.fundamentalGroup
 #print axioms ComplexGeometry.EllipticCoordinates.fst_sub_mem
@@ -3563,7 +3554,6 @@ run_cmd do
 #print axioms ComplexGeometry.BiellipticData.fiber_lattice
 #print axioms ComplexGeometry.BiellipticData.period_dvd
 #print axioms ComplexGeometry.BiellipticData.type_of_rotation
-#print axioms ComplexGeometry.independent_square_periods
 #print axioms ComplexGeometry.BiellipticType.nonempty
 #print axioms ComplexGeometry.BiellipticType
 #print axioms ComplexGeometry.BiellipticType.one_lt
@@ -3887,7 +3877,6 @@ run_cmd do
 #print axioms ComplexGeometry.InoueMData.linear_injective
 #print axioms ComplexGeometry.InoueMData.ofPeriods
 #print axioms ComplexGeometry.InoueMData.ofPeriods_lattice
-#print axioms ComplexGeometry.InoueMData.norm_ne
 #print axioms ComplexGeometry.InoueMData.action_free
 #print axioms ComplexGeometry.InoueMData.rank_one
 #print axioms ComplexGeometry.InoueMData.firstBettiNumber_eq_one
@@ -3965,7 +3954,6 @@ run_cmd do
 #print axioms ComplexGeometry.UpperExtension.time
 #print axioms ComplexGeometry.UpperExtension.continuous_time
 #print axioms ComplexGeometry.UpperExtension.time_zpow
-#print axioms ComplexGeometry.UpperExtension.exists_height
 #print axioms ComplexGeometry.UpperExtension.proper
 #print axioms ComplexGeometry.UpperExtension.free
 #print axioms ComplexGeometry.UpperExtension.compact_of_level
@@ -4048,7 +4036,6 @@ run_cmd do
 #print axioms ComplexGeometry.ShearLattice.quadratic
 #print axioms ComplexGeometry.ShearLattice.offset
 #print axioms ComplexGeometry.ShearLattice.element
-#print axioms ComplexGeometry.ShearLattice.offset_add
 #print axioms ComplexGeometry.ShearLattice.cast_add
 #print axioms ComplexGeometry.ShearLattice.one
 #print axioms ComplexGeometry.ShearLattice.mul
@@ -4262,9 +4249,6 @@ run_cmd do
 #print axioms ComplexGeometry.InouePlus.degree_level
 #print axioms ComplexGeometry.InouePlus.degree_step
 #print axioms ComplexGeometry.InouePlus.deform
-#print axioms ComplexGeometry.InouePlus.deform_t
-#print axioms ComplexGeometry.InouePlus.deform_level
-#print axioms ComplexGeometry.InouePlus.deform_step
 #print axioms ComplexGeometry.InouePlus.deform_range
 #print axioms ComplexGeometry.InouePlus.toBase
 #print axioms ComplexGeometry.InouePlus.toFamily
@@ -4393,7 +4377,6 @@ run_cmd do
 #print axioms ComplexGeometry.InouePresentation.automorphismEquiv_apply
 #print axioms ComplexGeometry.IsInoueSurface.solvable_biholomorphismGroup
 #print axioms ComplexGeometry.InouePresentation.nontrivial
-#print axioms ComplexGeometry.InouePresentation.nonconstant_of_affine
 #print axioms ComplexGeometry.InouePresentation.exists_nonconstant_iff
 #print axioms ComplexGeometry.InouePresentation.lift_biholomorphism
 #print axioms ComplexGeometry.InouePresentation.biholomorphic_iff
@@ -5302,7 +5285,6 @@ run_cmd do
 #print axioms ComplexGeometry.HasInoueFibersOn
 
 #print axioms ComplexGeometry.RealOneForm.Closed
-#print axioms ComplexGeometry.RealOneForm.LocallyExact.smooth_symmetric
 #print axioms ComplexGeometry.RealOneForm.LocallyExact.closed
 #print axioms ComplexGeometry.RealOneForm.LocallyExact.extDeriv_eq_zero
 #print axioms ComplexGeometry.oneFormPeriod
@@ -6066,7 +6048,6 @@ run_cmd do
 #print axioms ComplexGeometry.PointBlowup.injective_mfderiv_exceptional
 #print axioms ComplexGeometry.PointBlowup.isEmbeddedRationalCurve
 #print axioms ComplexGeometry.PointBlowup.isSmoothHypersurface
-#print axioms ComplexGeometry.PointBlowup.image_lift
 #print axioms ComplexGeometry.PointBlowup.dense_image_lift
 #print axioms ComplexGeometry.PointBlowup.awayDiffeomorph
 #print axioms ComplexGeometry.PointBlowup.isLocalDiffeomorphAt_blowdown
@@ -7108,7 +7089,6 @@ run_cmd do
 #print axioms ComplexGeometry.Singular.planeChart_localOrientation
 #print axioms ComplexGeometry.Singular.real_det_pos_plane
 #print axioms ComplexGeometry.Singular.surface_localOrientation
-#print axioms ComplexGeometry.hasFDerivAt_of_modelDifferential
 #print axioms ComplexGeometry.bijective_pair_of_splitting
 #print axioms ComplexGeometry.modelDifferential_comp_of_retraction
 #print axioms ComplexGeometry.IsRegularEquationAt.modelDifferential_comp
@@ -7118,7 +7098,6 @@ run_cmd do
 #print axioms ComplexGeometry.LineCocycle.IsDefiningSection.localEval_retraction
 #print axioms ComplexGeometry.LineCocycle.IsDefiningSection.eval_cup_eulerClass
 #print axioms ComplexGeometry.Singular.mulRight
-#print axioms ComplexGeometry.Singular.mulRight_tmul
 #print axioms ComplexGeometry.Singular.mulRight_one
 #print axioms ComplexGeometry.Singular.mulRight_int
 #print axioms ComplexGeometry.Singular.int_mul_swap
@@ -7205,8 +7184,6 @@ run_cmd do
 #print axioms ComplexGeometry.ProjectiveGrowth.weight_pow
 #print axioms ComplexGeometry.ProjectiveGrowth.low
 #print axioms ComplexGeometry.ProjectiveGrowth.high
-#print axioms ComplexGeometry.ProjectiveGrowth.norm_denom
-#print axioms ComplexGeometry.ProjectiveGrowth.denom_ne
 #print axioms ComplexGeometry.ProjectiveGrowth.contDiff_low
 #print axioms ComplexGeometry.ProjectiveGrowth.contDiff_high
 #print axioms ComplexGeometry.ProjectiveGrowth.low_add_high
@@ -7662,7 +7639,6 @@ run_cmd do
 #print axioms ComplexGeometry.Contraction.projection
 #print axioms ComplexGeometry.Contraction.mapsTo_curve
 #print axioms ComplexGeometry.Contraction.relativeMap
-#print axioms ComplexGeometry.Contraction.isOpenEmbedding_off
 #print axioms ComplexGeometry.Contraction.isIso_relativeMap
 #print axioms ComplexGeometry.Contraction.simplyConnected_range
 #print axioms ComplexGeometry.Contraction.bijective_relativeIntegralMap
@@ -8328,8 +8304,6 @@ run_cmd do
 #print axioms ComplexGeometry.atlas_finiteDimensional_of_compactSupport
 #print axioms ComplexGeometry.finiteDimensional_of_section_quotient
 #print axioms ComplexGeometry.open_scalar_eq
-#print axioms ComplexGeometry.isolated_of_stalk
-#print axioms ComplexGeometry.compactSupport_open_of_stalk
 #print axioms ComplexGeometry.IsCoherent.finiteDimensional_moduleStalk_of_isolated
 #print axioms ComplexGeometry.IsCoherent.finiteDimensional_moduleStalk_of_discrete
 #print axioms ComplexGeometry.holomorphicGerms.finiteDimensional_fiberQuotient_of_isolated
@@ -9236,7 +9210,6 @@ run_cmd do
 #print axioms ComplexGeometry.CurveResolution.closedEmbedding_inclusion
 #print axioms ComplexGeometry.CurveResolution.injective_mfderiv_inclusion
 #print axioms ComplexGeometry.CurveResolution.range_inclusion
-#print axioms ComplexGeometry.CurveResolution.strict_zero
 #print axioms ComplexGeometry.CurveResolution.normalization
 #print axioms ComplexGeometry.CurveResolution.isCurveNormalization
 #print axioms ComplexGeometry.CurveResolution.weight
@@ -10349,7 +10322,6 @@ run_cmd do
 #print axioms ComplexGeometry.holomorphicGerms.ExtendsEqualValues.exists_branch_coordinate
 #print axioms ComplexGeometry.IsBranchCoordinate.along
 #print axioms ComplexGeometry.IsBranchCoordinate.across
-#print axioms ComplexGeometry.IsBranchCoordinate.surjective_pair
 #print axioms ComplexGeometry.IsBranchCoordinate.localDiffeomorph
 #print axioms ComplexGeometry.IsBranchCoordinate.axis_subset
 #print axioms ComplexGeometry.IsBranchCoordinate.product_zero
@@ -10498,8 +10470,6 @@ run_cmd do
 #print axioms ComplexGeometry.InjectiveHorseshoe.differential
 #print axioms ComplexGeometry.InjectiveHorseshoe.inclusion_differential
 #print axioms ComplexGeometry.InjectiveHorseshoe.differential_differential
-#print axioms ComplexGeometry.InjectiveHorseshoe.exact_post
-#print axioms ComplexGeometry.InjectiveHorseshoe.exact_pre
 #print axioms ComplexGeometry.InjectiveHorseshoe.exact_inclusion
 #print axioms ComplexGeometry.InjectiveHorseshoe.exact_differential
 #print axioms ComplexGeometry.InjectiveHorseshoe.complex
@@ -11717,7 +11687,6 @@ run_cmd do
 #print axioms ComplexGeometry.isProperMap_clopen_part
 #print axioms ComplexGeometry.fiber_component_subset_clopen_part
 #print axioms ComplexGeometry.FiberComponentSpace.saturated_clopen_part
-#print axioms ComplexGeometry.FiberComponentSpace.isOpen_image_clopen_part
 #print axioms ComplexGeometry.FiberComponentSpace.isClosedMap_project
 #print axioms ComplexGeometry.FiberComponentSpace.isProperMap_project
 #print axioms ComplexGeometry.FiberComponentSpace.t2Space
@@ -11922,7 +11891,6 @@ run_cmd do
 #print axioms ComplexGeometry.IsEntireFiberFlow.mem
 #print axioms ComplexGeometry.IsEntireFiberFlow.holomorphic
 #print axioms ComplexGeometry.IsEntireFiberFlow.trajectory
-#print axioms ComplexGeometry.IsEntireFiberFlow.undo
 #print axioms ComplexGeometry.IsEntireFiberFlow.mem_periods_iff
 #print axioms ComplexGeometry.IsEntireFiberFlow.sub_mem_periods_iff
 #print axioms ComplexGeometry.IsEntireFiberFlow.periods_translate
@@ -14635,9 +14603,6 @@ run_cmd do
 #print axioms ComplexGeometry.SurfaceAnalysis.Twist.vanish_dual
 #print axioms ComplexGeometry.SurfaceAnalysis.Twist.rows_nonzero
 #print axioms ComplexGeometry.SurfaceAnalysis.Twist.RawPair.rows
-#print axioms ComplexGeometry.SurfaceAnalysis.pair_smooth
-#print axioms ComplexGeometry.SurfaceAnalysis.raw_of_frame
-#print axioms ComplexGeometry.SurfaceAnalysis.no_empty_pair
 #print axioms ComplexGeometry.IsMinimalSurface.classification_of_algebraicDimension_zero
 #print axioms ComplexGeometry.MinimalModel.classification_of_algebraicDimension_zero
 #print axioms ComplexGeometry.recognition_of_algebraicDimension_zero
@@ -15526,7 +15491,6 @@ run_cmd do
 -- Dolbeault operator index.
 #print axioms ComplexGeometry.DolIndex.complex
 #print axioms ComplexGeometry.DolIndex.harmonicDol
-#print axioms ComplexGeometry.DolIndex.harmonic_vanish
 #print axioms ComplexGeometry.DolIndex.kernel_finite
 #print axioms ComplexGeometry.DolIndex.cokernel_finite
 #print axioms ComplexGeometry.DolIndex.index_eq_sum

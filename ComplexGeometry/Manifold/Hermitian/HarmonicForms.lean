@@ -59,7 +59,7 @@ omit [T2Space M] in
 theorem formInner_zero_right (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k) : g.formInner φ 0 = 0 := by
   rw [formInner_symm, formInner_zero_left, map_zero]
 
-theorem eq_zero_of_formInner_re {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k}
+private theorem eq_zero_of_formInner_re {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k}
     (h : (g.formInner φ φ).re = 0) : φ = 0 := by
   refine (g.formInner_self_eq_zero).mp (Complex.ext h ?_)
   exact Complex.conj_eq_iff_im.mp (g.formInner_symm φ φ).symm

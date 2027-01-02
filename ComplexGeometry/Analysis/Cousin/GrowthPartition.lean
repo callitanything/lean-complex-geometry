@@ -36,11 +36,11 @@ def low (x : ℂ) : ℂ := 1 / (1 + x * conj x)
 
 def high (x : ℂ) : ℂ := conj x / (1 + x * conj x)
 
-theorem norm_denom (x : ℂ) : ‖1 + x * conj x‖ = 1 + ‖x‖ ^ 2 := by
+private theorem norm_denom (x : ℂ) : ‖1 + x * conj x‖ = 1 + ‖x‖ ^ 2 := by
   rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, ← Complex.ofReal_one, ← Complex.ofReal_add]
   exact Complex.norm_of_nonneg (by positivity)
 
-theorem denom_ne (x : ℂ) : 1 + x * conj x ≠ 0 := by
+private theorem denom_ne (x : ℂ) : 1 + x * conj x ≠ 0 := by
   rw [← norm_pos_iff, norm_denom]
   positivity
 

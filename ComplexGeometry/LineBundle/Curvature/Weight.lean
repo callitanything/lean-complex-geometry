@@ -29,7 +29,7 @@ local notation "J" => 𝓘(ℂ)
 variable {x : M}
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M] in
-theorem log_norm_smooth {g : M → ℂ} (h : ∀ᶠ y in 𝓝 x, ContMDiffAt R D ∞ g y) (hne : g x ≠ 0) :
+private theorem log_norm_smooth {g : M → ℂ} (h : ∀ᶠ y in 𝓝 x, ContMDiffAt R D ∞ g y) (hne : g x ≠ 0) :
     ContMDiffAt R 𝓘(ℝ) ∞ (fun y ↦ Real.log ‖g y‖) x := by
   obtain ⟨z,hz⟩ := branch h hne
   apply (reCLM.contMDiffAt.comp x hz.self_of_nhds.1).congr_of_eventuallyEq

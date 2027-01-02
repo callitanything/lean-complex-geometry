@@ -49,7 +49,7 @@ theorem eq_of_dense {s t : L.sections} {U : Set M} (hU : Dense U)
 
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) ∞ M]
 
-theorem eq_zero_on_frame (s : L.sections) (i : ι) (U : Opens M)
+private theorem eq_zero_on_frame (s : L.sections) (i : ι) (U : Opens M)
     (hi : U ≤ L.domain i) [PreconnectedSpace U] {x : M}
     (hx : x ∈ U) (h : s.val =ᶠ[𝓝 x] 0) : EqOn s.val 0 U := by
   let u : U := ⟨x, hx⟩

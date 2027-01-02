@@ -56,7 +56,7 @@ def complexCup (k l : ℕ) :
       ComplexValuedCohomology X (k + l) :=
   (TopCat.of X).singularCup ℝ (λ_ (ModuleCat.of ℝ ℝ)).inv complexMultiplication k l (k + l) rfl
 
-theorem toComplexValues_add (n : ℕ) (z w : ℂ)
+private theorem toComplexValues_add (n : ℕ) (z w : ℂ)
     (a : RealCohomology X n) :
     toComplexValues X n (z + w) a = toComplexValues X n z a + toComplexValues X n w a := by
   have hc : complexCoefficient (z + w) = complexCoefficient z + complexCoefficient w := by
@@ -76,7 +76,7 @@ theorem toComplexValues_add (n : ℕ) (z w : ℂ)
       (ChainComplex.linearYonedaObjMap_f_hom_apply ℝ K _ i u)).symm
   exact ConcreteCategory.congr_hom ((congrArg (homologyMap · n) h).trans (homologyMap_add _ _ n)) a
 
-theorem toComplexValues_neg (n : ℕ) (z : ℂ)
+private theorem toComplexValues_neg (n : ℕ) (z : ℂ)
     (a : RealCohomology X n) :
     toComplexValues X n (-z) a = -toComplexValues X n z a := by
   have h0 := toComplexValues_add X n 0 0 a

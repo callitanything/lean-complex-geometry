@@ -38,7 +38,7 @@ theorem fderiv_scalar (f : Scalar D) (hz : z ∈ D) (v : H n) : fderiv ℝ f.val
   rw [Jacobian.expansion (scalar_diff f hz)]
   simp [partial_hol _ _ hz, partial_anti _ _ hz, Frame.hol, Frame.anti, OneOne.e]
 
-theorem contDiffOn_realize (w : Local D) :
+private theorem contDiffOn_realize (w : Local D) :
     ContDiffOn ℝ ∞ (fun z ↦ realize d (evaluate D z w)) D := by
   induction w using TensorProduct.inductionOn with
   | tmul f a =>
@@ -156,7 +156,7 @@ def displayForm (a : Alg n) : E [⋀^Fin (p + q + 1)]→L[ℝ] ℂ :=
     (e.toContinuousLinearMap.restrictScalars ℝ)
 
 omit [FiniteDimensional ℂ E] in
-theorem displayForm_add (a b : Alg n) :
+private theorem displayForm_add (a b : Alg n) :
     displayForm e p q (a + b) = displayForm e p q a + displayForm e p q b := by
   simp only [displayForm, map_add]
   rfl
@@ -168,18 +168,18 @@ def sidePart (s : Side) (v : (trivialData E M e).Form ⊤ p q) (x : M) :
   displayForm e p q (evaluate (n := n) (pointDisplay e x).domain (e (chartAt E x x))
     (onForms (pointDisplay e x).domain s (coordinateForm e v x)))
 
-theorem isOfType_sidePart_hol (v : (trivialData E M e).Form ⊤ p q) (x : M) :
+private theorem isOfType_sidePart_hol (v : (trivialData E M e).Form ⊤ p q) (x : M) :
     (sidePart e .hol v x).IsOfType ((J₀).toEndomorphism x) (p + 1) q :=
   isOfType_comp e (by omega)
     (evaluate_type (hol_shift _ (Form.degree v (pointDisplay e x) le_top 0))
     ((pointDisplay e x).to_domain (mem_pointDisplay e (mem_chart_source E x)))) x
 
-theorem isOfType_sidePart_anti (v : (trivialData E M e).Form ⊤ p q) (x : M) :
+private theorem isOfType_sidePart_anti (v : (trivialData E M e).Form ⊤ p q) (x : M) :
     (sidePart e .anti v x).IsOfType ((J₀).toEndomorphism x) p (q + 1) :=
   isOfType_comp e rfl (evaluate_type (anti_shift _ (Form.degree v (pointDisplay e x) le_top 0))
     ((pointDisplay e x).to_domain (mem_pointDisplay e (mem_chart_source E x)))) x
 
-theorem mextDeriv_split (v : (trivialData E M e).Form ⊤ p q) (x : M) :
+private theorem mextDeriv_split (v : (trivialData E M e).Form ⊤ p q) (x : M) :
     TauCeti.mextDeriv (toSmoothForm e v).val x = sidePart e .hol v x + sidePart e .anti v x := by
   refine (mextDeriv_toSmoothForm e v x).trans ?_
   rw [map_add]

@@ -61,7 +61,7 @@ theorem isSmoothHypersurface : IsSmoothHypersurface ℂ E (range (exceptional e 
     (isClosedEmbedding_exceptional e a) (injective_mfderiv_exceptional e a)
 
 omit [T1Space X] [IsManifold 𝓘(ℂ, E) ∞ X] in
-theorem image_lift :
+private theorem image_lift :
     lift e a '' {a}ᶜ = (range (exceptional e a))ᶜ := by
   rw [range_exceptional]
   ext p

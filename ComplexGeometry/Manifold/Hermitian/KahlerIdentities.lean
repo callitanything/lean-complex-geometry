@@ -59,7 +59,7 @@ theorem laplacian_algebra (ha : a * a = 0) (hb : b * b = 0)
         noncomm_ring
     _ = _ := by rw [h₁, h₃, add_zero, add_zero, ← hz, two_smul]
 
-theorem curvature_term {w : R} (hw : w = 0) :
+private theorem curvature_term {w : R} (hw : w = 0) :
     (Complex.I • w) * l - l * (Complex.I • w) = 0 := by
   rw [hw, smul_zero, zero_mul, mul_zero, sub_zero]
 
@@ -76,7 +76,7 @@ local notation "J₀" => TauCeti.SmoothAlmostComplexStructure.ofComplexManifold 
 
 section Kahler
 
-theorem hol_val (v : (trivialData E M 𝐞).MixedForm ⊤) (x : M) :
+private theorem hol_val (v : (trivialData E M 𝐞).MixedForm ⊤) (x : M) :
     (Hodge.hol (constantMetric E M) ⊤ v).val ⟨pointDisplay 𝐞 x, le_top⟩ 0 =
       onForms (pointDisplay 𝐞 x).domain .hol (v.val ⟨pointDisplay 𝐞 x, le_top⟩ 0) := by
   change holOp ((constantMetric E M).Γ (pointDisplay 𝐞 x)) _ 0 = _
@@ -103,7 +103,7 @@ theorem exists_typed_coordinates {φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ k} 
   obtain rfl := hφ.add_eq
   exact ⟨_, totalCoordinates_typed ⟨φ, hφ⟩⟩
 
-theorem lowerE_one (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1) :
+private theorem lowerE_one (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1) :
     Hodge.lowerE g.toFundamental (trivialData E M 𝐞) ⊤ (totalCoordinates 1 φ) = 0 := by
   refine LinearMap.congr_fun (linearMap_ext_typed
     (f := Hodge.lowerE g.toFundamental (trivialData E M 𝐞) ⊤ ∘ₗ totalCoordinates 1)
@@ -235,13 +235,13 @@ theorem lefschetzAdjoint_del_one (φ : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 1) 
     Hodge.hol _ _ (Hodge.lowerE _ _ _ (totalCoordinates 1 φ))
   rw [h₀, map_zero, sub_zero]
 
-theorem holDag_function (f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0) :
+private theorem holDag_function (f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0) :
     Hodge.holDag g.toFundamental (trivialData E M 𝐞) ⊤ (totalCoordinates 0 f) = 0 := by
   obtain ⟨v, hv⟩ := exists_typed_coordinates (TauCeti.SmoothForm.isOfType_zero_zero f J₀)
   rw [hv]
   exact Hodge.holDag_zero g.toFundamental (q := 0) v.property.2
 
-theorem antiDag_function (f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0) :
+private theorem antiDag_function (f : TauCeti.SmoothForm 𝓘(ℝ, E) M ℂ 0) :
     Hodge.antiDag g.toFundamental (constantMetric E M) ⊤ (totalCoordinates 0 f) = 0 := by
   obtain ⟨v, hv⟩ := exists_typed_coordinates (TauCeti.SmoothForm.isOfType_zero_zero f J₀)
   rw [hv]

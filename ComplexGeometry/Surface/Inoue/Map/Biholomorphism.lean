@@ -32,7 +32,7 @@ theorem nontrivial (hp : InouePresentation E H p) : Nontrivial X := by
 variable (hp : InouePresentation E H p) (hq : InouePresentation D K q)
 include hp hq
 
-theorem nonconstant_of_affine {A : UpperAffine} {f : X → Y}
+private theorem nonconstant_of_affine {A : UpperAffine} {f : X → Y}
     (he : q ∘ A.toDiffeomorph = f ∘ p) : ¬ ∃ y, ∀ x, f x = y := by
   have := hq.nontrivial
   obtain ⟨a, b, hab⟩ := exists_pair_ne Y

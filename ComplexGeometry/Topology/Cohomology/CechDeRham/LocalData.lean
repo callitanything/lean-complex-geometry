@@ -38,7 +38,7 @@ def inclusionSimplex (V : Opens M) : singularSet V ⟶ singularSet M :=
   TopCat.toSSet.map (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem coe_extendSimplex {V : Opens M} {k : ℕ} (s : SmoothSimplex 𝓘(ℝ, E) V k) :
+private theorem coe_extendSimplex {V : Opens M} {k : ℕ} (s : SmoothSimplex 𝓘(ℝ, E) V k) :
     (extendSimplex s).val = (inclusionSimplex V).app _ s.val := by
   have h := congrArg (fun f ↦ f.app (op ⦋k⦌) s) (smoothSingularSubcomplexMap_ι
     (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) (φ := (Subtype.val : V → M)) contMDiff_subtypeVal)
@@ -60,7 +60,7 @@ def toPiece {p k : ℕ} (t : Fin (p + 1) → ι) {V : Opens M}
   ⟨(inclusionSimplex V).app _ s.val, (mem_piece t _).mpr fun y ↦ h _ (s.val.down.hom y).property⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem cochain_congr {p k : ℕ} (b : Cochain (patches U) ℝ k p) {t t' : Fin (p + 1) → ι}
+private theorem cochain_congr {p k : ℕ} (b : Cochain (patches U) ℝ k p) {t t' : Fin (p + 1) → ι}
     (ht : t = t') {x : piece U t _⦋k⦌} {y : piece U t' _⦋k⦌} (h : x.val = y.val) :
     b t x = b t' y := by
   subst ht
@@ -80,7 +80,7 @@ theorem differential_piece {p k : ℕ} (b : Cochain (patches U) ℝ k p) (t : Fi
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem apply_toPiece_zero {p : ℕ} (q : Cochain (patches U) ℝ 0 p) (t : Fin (p + 1) → ι)
+private theorem apply_toPiece_zero {p : ℕ} (q : Cochain (patches U) ℝ 0 p) (t : Fin (p + 1) → ι)
     {V : Opens M} (h : ∀ x ∈ V, x ∈ meet U t) (r : SmoothSimplex 𝓘(ℝ, E) V 0) :
     q t (toPiece t h r) = pointValue q t (SmoothSimplex.equiv₀ 𝓘(ℝ, E) V r).val := by
   obtain ⟨v, rfl⟩ := (SmoothSimplex.equiv₀ 𝓘(ℝ, E) V).symm.surjective r
@@ -89,7 +89,7 @@ theorem apply_toPiece_zero {p : ℕ} (q : Cochain (patches U) ℝ 0 p) (t : Fin 
   exact congrArg ((inclusionSimplex V).app (op ⦋0⦌)) (SmoothSimplex.coe_equiv₀_symm v)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem faceSum_toPiece (q : Cochain (patches U) ℝ 0 1) (t : Fin 2 → ι) {V : Opens M}
+private theorem faceSum_toPiece (q : Cochain (patches U) ℝ 0 1) (t : Fin 2 → ι) {V : Opens M}
     (h : ∀ x ∈ V, x ∈ meet U t) (s : SmoothSimplex 𝓘(ℝ, E) V 1) :
     faceSum (A := (smoothSingularSubcomplex 𝓘(ℝ, E) V : SSet)) (fun s ↦ q t (toPiece t h s)) s =
       pointValue q t (oppositeVertex (N := V) s 0).val -
@@ -99,7 +99,7 @@ theorem faceSum_toPiece (q : Cochain (patches U) ℝ 0 1) (t : Fin 2 → ι) {V 
   rw [faceSum_one, h₀ 0, h₀ 1]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem faceSum_extend {k : ℕ} (w : SmoothSimplex 𝓘(ℝ, E) M k → ℝ) {V : Opens M}
+private theorem faceSum_extend {k : ℕ} (w : SmoothSimplex 𝓘(ℝ, E) M k → ℝ) {V : Opens M}
     (s : SmoothSimplex 𝓘(ℝ, E) V (k + 1)) :
     faceSum (A := (smoothSingularSubcomplex 𝓘(ℝ, E) V : SSet)) (fun s ↦ w (extendSimplex s)) s =
       faceSum (A := (smoothSingularSubcomplex 𝓘(ℝ, E) M : SSet)) w (extendSimplex s) := by
@@ -124,7 +124,7 @@ def memberFunction (b : Cochain (patches U) ℝ 1 0) (w : SmoothSimplex 𝓘(ℝ
   b (fun _ ↦ i) (toPiece (V := U i) _ (mem_meet_const i) s) - w (extendSimplex (V := U i) s)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-theorem integral_eq_faceSum_memberFunction (σ : closedForms 𝓘(ℝ, E) M 2)
+private theorem integral_eq_faceSum_memberFunction (σ : closedForms 𝓘(ℝ, E) M 2)
     {z : SC (G := ℝ) (singularSet M) 2} {b : Cochain (patches U) ℝ 1 0}
     (h₁ : augmentation (patches U) ℝ 2 (restrict (union (patches U)).ι 2 z).val =
       ANNS.Integral.CechSimplicial.differential (patches U) ℝ 1 0 b)
@@ -165,7 +165,7 @@ def includeSimplex {V W : Opens M} (h : V ≤ W) {k : ℕ} (s : SmoothSimplex �
   (smoothSingularSubcomplexMap (Opens.inclusion h) (contMDiff_inclusion h)).app _ s
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem coe_includeSimplex {V W : Opens M} (h : V ≤ W) {k : ℕ} (s : SmoothSimplex 𝓘(ℝ, E) V k) :
+private theorem coe_includeSimplex {V W : Opens M} (h : V ≤ W) {k : ℕ} (s : SmoothSimplex 𝓘(ℝ, E) V k) :
     (includeSimplex h s).val = (TopCat.toSSet.map (TopCat.ofHom
       ⟨Opens.inclusion h, (contMDiff_inclusion (I := 𝓘(ℝ, E)) (n := ∞) h).continuous⟩)).app _
         s.val :=
@@ -173,14 +173,14 @@ theorem coe_includeSimplex {V W : Opens M} (h : V ≤ W) {k : ℕ} (s : SmoothSi
     (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) (φ := Opens.inclusion h) (contMDiff_inclusion h))
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem extend_include {V W : Opens M} (h : V ≤ W) {k : ℕ} (s : SmoothSimplex 𝓘(ℝ, E) V k) :
+private theorem extend_include {V W : Opens M} (h : V ≤ W) {k : ℕ} (s : SmoothSimplex 𝓘(ℝ, E) V k) :
     extendSimplex (includeSimplex h s) = extendSimplex s := by
   refine Subtype.ext ?_
   rw [coe_extendSimplex, coe_extendSimplex, coe_includeSimplex]
   rfl
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem member_include (g : ∀ i, SmoothSimplex 𝓘(ℝ, E) (U i : Opens M) 0 → ℝ) (i : ι)
+private theorem member_include (g : ∀ i, SmoothSimplex 𝓘(ℝ, E) (U i : Opens M) 0 → ℝ) (i : ι)
     {V : Opens M} (h : V ≤ U i) (r : SmoothSimplex 𝓘(ℝ, E) V 0) :
     g i (includeSimplex h r) = memberValue g i (SmoothSimplex.equiv₀ 𝓘(ℝ, E) V r).val := by
   obtain ⟨v, rfl⟩ := (SmoothSimplex.equiv₀ 𝓘(ℝ, E) V).symm.surjective r
@@ -191,14 +191,14 @@ theorem member_include (g : ∀ i, SmoothSimplex 𝓘(ℝ, E) (U i : Opens M) 0 
   exact (SmoothSimplex.coe_equiv₀_symm (I := 𝓘(ℝ, E)) (⟨v.val, h v.property⟩ : U i)).symm
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-theorem integral_include {V W : Opens M} (h : V ≤ W) {k : ℕ} (s : SmoothSimplex 𝓘(ℝ, E) V k)
+private theorem integral_include {V W : Opens M} (h : V ≤ W) {k : ℕ} (s : SmoothSimplex 𝓘(ℝ, E) V k)
     (β : SmoothForm 𝓘(ℝ, E) W ℝ k) : (includeSimplex h s).integral β.val =
       s.integral (SmoothForm.mpullback (Opens.inclusion h) (contMDiff_inclusion h) β).val := by
   rw [SmoothForm.coe_mpullback]
   exact SmoothSimplex.integral_smoothSingularSubcomplexMap_app (contMDiff_inclusion h) s β.val
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem faceSum_include (g : ∀ i, SmoothSimplex 𝓘(ℝ, E) (U i : Opens M) 0 → ℝ) (i : ι)
+private theorem faceSum_include (g : ∀ i, SmoothSimplex 𝓘(ℝ, E) (U i : Opens M) 0 → ℝ) (i : ι)
     {V : Opens M} (h : V ≤ U i) (s : SmoothSimplex 𝓘(ℝ, E) V 1) :
     faceSum (A := (smoothSingularSubcomplex 𝓘(ℝ, E) (U i : Opens M) : SSet)) (g i)
       (includeSimplex h s) = memberValue g i (oppositeVertex (N := V) s 0).val -
@@ -212,7 +212,7 @@ theorem faceSum_include (g : ∀ i, SmoothSimplex 𝓘(ℝ, E) (U i : Opens M) 0
   rw [faceSum_one, h₀ 0, h₀ 1]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem memberFunction_sub {b : Cochain (patches U) ℝ 1 0} {q : Cochain (patches U) ℝ 0 1}
+private theorem memberFunction_sub {b : Cochain (patches U) ℝ 1 0} {q : Cochain (patches U) ℝ 0 1}
     (h₂ : coboundary (patches U) ℝ 1 0 b =
       ANNS.Integral.CechSimplicial.differential (patches U) ℝ 0 1 q)
     (w : SmoothSimplex 𝓘(ℝ, E) M 1 → ℝ) (i j : ι)
@@ -248,7 +248,7 @@ theorem memberFunction_sub {b : Cochain (patches U) ℝ 1 0} {q : Cochain (patch
   exact hr _ _ _
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem pointValue_coboundary {q : Cochain (patches U) ℝ 0 1} {c : A (GX (TopCat.of M) ℝ) U 2}
+private theorem pointValue_coboundary {q : Cochain (patches U) ℝ 0 1} {c : A (GX (TopCat.of M) ℝ) U 2}
     (h₃ : coboundary (patches U) ℝ 0 1 q = -embed U ℝ 2 c) (t : Fin 3 → ι) (x : M)
     (hx : x ∈ meet U t) : pointValue q ![t 1, t 2] x - pointValue q ![t 0, t 2] x +
       pointValue q ![t 0, t 1] x = -(c t).val ⟨x, hx⟩ := by

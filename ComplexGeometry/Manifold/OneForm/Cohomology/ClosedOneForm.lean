@@ -36,7 +36,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {z : F} {f : F �
 
 namespace LocallyExact
 
-theorem smooth_symmetric (h : α.LocallyExact)
+private theorem smooth_symmetric (h : α.LocallyExact)
     (hf : ∀ᶠ y in 𝓝 z, ContMDiffAt 𝓘(ℝ,F) 𝓘(ℝ,E) ∞ f y) :
     ContDiffAt ℝ ∞ (α.coeff f) z ∧
       ∀ v w : F, fderiv ℝ (α.coeff f) z v w = fderiv ℝ (α.coeff f) z w v := by

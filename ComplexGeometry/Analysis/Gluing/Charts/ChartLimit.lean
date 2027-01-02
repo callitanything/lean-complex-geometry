@@ -49,7 +49,7 @@ theorem Converges.overlap (h : P.Converges l f g) (hl : (l : Filter ℂ) ≤ �
     (h.eval (P.mem_interior i j _ ho)
       ((P.analytic_coord i j _ ho).continuousAt.tendsto.comp ht))
 
-theorem Approximates.solves (h : P.Approximates l t f d) (hl : (l : Filter ℂ) ≤ 𝓝 t)
+private theorem Approximates.solves (h : P.Approximates l t f d) (hl : (l : Filter ℂ) ≤ 𝓝 t)
     (hg : ∀ i, AnalyticOnNhd ℂ (g i) (interior (P.K i)))
     (hc : P.Converges l f g) : P.Solves t d g := by
   refine ⟨hg, fun i j x hx ho ↦ ?_⟩

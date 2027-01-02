@@ -18,7 +18,7 @@ open scoped Manifold ContDiff
 
 namespace ComplexGeometry
 
-theorem eq_of_continuous_pow_eq_one {D : Type*} [TopologicalSpace D] [PreconnectedSpace D]
+private theorem eq_of_continuous_pow_eq_one {D : Type*} [TopologicalSpace D] [PreconnectedSpace D]
     {a : D → ℂ} (ha : Continuous a) {n : ℕ} [NeZero n] (hp : ∀ x, a x ^ n = 1) (x y : D) :
     a x = a y := by
   let S := range (fun z : rootsOfUnity n ℂ ↦ (z.val : ℂ))

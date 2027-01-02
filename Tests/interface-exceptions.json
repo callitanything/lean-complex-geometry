@@ -1,7 +1,42 @@
 [
   {
+    "name": "ANNS.ChapterII.OrderedCech.Comparison.A",
+    "reason": "The group of Čech cochains of a cover. The library has no name of its own for Čech cocycles.",
+    "declarations": [
+      "ComplexGeometry.Singular.exists_local_data"
+    ]
+  },
+  {
+    "name": "ANNS.ChapterII.OrderedCech.Comparison.cl",
+    "reason": "The class of a Čech cocycle. The library has no name of its own for Čech cocycles.",
+    "declarations": [
+      "ComplexGeometry.Singular.exists_local_data"
+    ]
+  },
+  {
+    "name": "ANNS.ChapterII.OrderedCech.Comparison.d",
+    "reason": "The Čech differential. The library has no name of its own for Čech cocycles.",
+    "declarations": [
+      "ComplexGeometry.Singular.exists_local_data"
+    ]
+  },
+  {
+    "name": "ANNS.ChapterII.OrderedCech.TopologicalComparison.GX",
+    "reason": "The constant sheaf used as coefficients. The library has no name of its own for Čech cocycles.",
+    "declarations": [
+      "ComplexGeometry.Singular.exists_local_data"
+    ]
+  },
+  {
     "name": "ANNS.ChapterIII.ComplexGeometry.HolBundle.Object.V",
     "reason": "The fiber family of a bundle object. It appears only in the types of the presentations trivialLine and trivialData, where Lean infers it."
+  },
+  {
+    "name": "ANNS.ChapterIII.ComplexGeometry.HolBundle.Presentation.Hodge.l2",
+    "reason": "The inner product of bundle-valued forms. The library has its own name only for scalar forms.",
+    "declarations": [
+      "ComplexGeometry.HermitianMetric.l2_dbar"
+    ]
   },
   {
     "name": "TauCeti.SmoothAlmostComplexStructure.del",

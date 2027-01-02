@@ -53,11 +53,11 @@ theorem value_displayFundamentalForm (x : M) :
 theorem type_pointForm (x : M) : ofType 1 1 (g.pointForm x) :=
   g.type_pointFormInCoordinates 𝐞 x
 
-theorem realize_pointForm (x : M) (v w : H 𝐧) : realize 2 (g.pointForm x) ![v, w] =
+private theorem realize_pointForm (x : M) (v w : H 𝐧) : realize 2 (g.pointForm x) ![v, w] =
     (g.inner x (Complex.I • (𝐞).symm v : E) ((𝐞).symm w) : ℂ) :=
   g.realize_pointFormInCoordinates 𝐞 x v w
 
-theorem positive_pointForm (x : M) : Fundamental.Positive (g.pointForm x) :=
+private theorem positive_pointForm (x : M) : Fundamental.Positive (g.pointForm x) :=
   g.positive_pointFormInCoordinates 𝐞 x
 
 /-- An admitted chart with the constant frame. -/
@@ -65,7 +65,7 @@ theorem positive_pointForm (x : M) : Fundamental.Positive (g.pointForm x) :=
     (trivialData E M 𝐞).Display :=
   (trivialData E M 𝐞).display ⟨𝐧, d⟩ hd ((trivialData E M 𝐞).localFrame ())
 
-theorem exteriorIn_pointForm (d : OpenPartialHomeomorph M (H 𝐧))
+private theorem exteriorIn_pointForm (d : OpenPartialHomeomorph M (H 𝐧))
     (hd : (coordinateAtlas E M 𝐞).Admits ⟨𝐧, d⟩) {z : H 𝐧} (hz : z ∈ d.target) :
     (pure E M 𝐞).exteriorIn g.pointForm d z =
       evaluate (n := 𝐧) (chartDisplay d hd).domain z
@@ -86,7 +86,7 @@ theorem form_toFundamental (x : M) (v w : E) :
   rw [ppForm_toFundamental, realize_pointForm, fundamentalForm_apply, (𝐞).symm_apply_apply,
     (𝐞).symm_apply_apply]
 
-theorem toSmoothForm_displayFundamentalForm :
+private theorem toSmoothForm_displayFundamentalForm :
     toSmoothForm 𝐞 g.displayFundamentalForm = g.complexFundamentalForm :=
   congrArg Subtype.val ((formEquiv 𝐞 1 1).apply_symm_apply _)
 

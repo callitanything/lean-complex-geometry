@@ -11,7 +11,7 @@ public section
 
 namespace ComplexGeometry
 
-theorem independent_square_periods {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (k l : ℕ) :
+private theorem independent_square_periods {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (k l : ℕ) :
     k • (1 / (n : ℂ)) + l • (Complex.I / (m : ℂ)) ∈ squareLattice ↔ n ∣ k ∧ m ∣ l := by
   classical
   let z : ℂ := k • (1 / (n : ℂ)) + l • (Complex.I / (m : ℂ))

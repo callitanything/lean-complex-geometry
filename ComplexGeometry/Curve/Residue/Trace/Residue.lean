@@ -35,7 +35,7 @@ def chartCoefficient {V : Opens M} (s : (L.restrict V).sections) (p : ι) (z : O
   HolomorphicDeRham.representative ((L.restrict V).coeff s.val p) (z.symm w)
 
 omit [T2Space M] [CompactSpace M] in
-theorem analyticAt_chartCoefficient {V : Opens M} (s : ((canonicalLine ℂ M).restrict V).sections)
+private theorem analyticAt_chartCoefficient {V : Opens M} (s : ((canonicalLine ℂ M).restrict V).sections)
     (p : M) {w : ℂ} (hw : w ∈ (chartAt ℂ p).target) (hV : (chartAt ℂ p).symm w ∈ V) :
     AnalyticAt ℂ (chartCoefficient (canonicalLine ℂ M) s p (chartAt ℂ p)) w := by
   let z := chartAt ℂ p

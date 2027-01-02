@@ -1140,10 +1140,7 @@
     ],
     "derivableInstance": [],
     "letBinding": [],
-    "shortVendorName": [
-      "ComplexGeometry.HermitianMetric.l2_dbar",
-      "ComplexGeometry.Singular.exists_local_data"
-    ],
+    "shortVendorName": [],
     "splitting": [
       "ComplexGeometry.BlowupAt.coordinateEquiv",
       "ComplexGeometry.BlowupAt.coordinateEquiv_blowdown",
@@ -1177,5 +1174,6 @@
     "undocumented": 13680,
     "unusedArgument": 36,
     "unusedData": 593
-  }
+  },
+  "visibleInternal": 18106
 }

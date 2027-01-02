@@ -41,7 +41,7 @@ abbrev relativeMap :
 
 variable [T2Space X]
 
-theorem isOpenEmbedding_off : Topology.IsOpenEmbedding (fun x : ↥((range i)ᶜ) ↦ D.projection x) :=
+private theorem isOpenEmbedding_off : Topology.IsOpenEmbedding (fun x : ↥((range i)ᶜ) ↦ D.projection x) :=
   D.outside.symm.isOpenEmbedding_restrict
 
 variable [IsManifold 𝓘(ℂ,E) ∞ X]
