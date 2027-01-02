@@ -62,6 +62,7 @@ For a smaller import, use the module corresponding to the example you need. For 
 | Self-intersection and genus | [ComplexGeometry.Surface.Adjunction.AdjunctionGenus](ComplexGeometry/Surface/Adjunction/AdjunctionGenus.lean) |
 | Local order of contact | [ComplexGeometry.Surface.Intersection.Local.LocalIntersection](ComplexGeometry/Surface/Intersection/Local/LocalIntersection.lean) |
 | Blow up a point | [ComplexGeometry.Surface.Blowup.AtPoint](ComplexGeometry/Surface/Blowup/AtPoint.lean), [ComplexGeometry.Surface.MinimalModel.Sequence.PointBlowdownBetti](ComplexGeometry/Surface/MinimalModel/Sequence/PointBlowdownBetti.lean), [ComplexGeometry.Surface.MinimalModel.CanonicalSquare](ComplexGeometry/Surface/MinimalModel/CanonicalSquare.lean) |
+| The canonical line and top forms | [ComplexGeometry.LineBundle.Canonical.HolomorphicOpenCanonical](ComplexGeometry/LineBundle/Canonical/HolomorphicOpenCanonical.lean), [ComplexGeometry.LineBundle.Canonical.Jacobian](ComplexGeometry/LineBundle/Canonical/Jacobian.lean), [ComplexGeometry.LineBundle.Sheaf.LocallyFree](ComplexGeometry/LineBundle/Sheaf/LocallyFree.lean), [ComplexGeometry.Sheaf.HolomorphicForm.CanonicalCoefficients](ComplexGeometry/Sheaf/HolomorphicForm/CanonicalCoefficients.lean), and [ComplexGeometry.Sheaf.HolomorphicForm.TopBasisChange](ComplexGeometry/Sheaf/HolomorphicForm/TopBasisChange.lean) |
 | Integrate a top-degree class | [ComplexGeometry.Sheaf.Duality.TopTrace](ComplexGeometry/Sheaf/Duality/TopTrace.lean) |
 | Pair classes of complementary degrees | [ComplexGeometry.Sheaf.Duality.TopPairing](ComplexGeometry/Sheaf/Duality/TopPairing.lean) |
 | Evaluate the pairing on forms | [ComplexGeometry.Sheaf.Duality.BundleEvaluation](ComplexGeometry/Sheaf/Duality/BundleEvaluation.lean) |
@@ -963,6 +964,44 @@ example (d : Module.finrank ℂ E = 2) (a : X)
       BlowupAt.blowdown d a x :=
   BlowupAt.coordinateEquiv_blowdown d a e x
 ```
+
+## The canonical line and top forms
+
+For integer powers of the canonical line $K_X$, start with `(canonicalLine E X).power m`. On an open set, `canonicalLineEquivOn` identifies its sections with `canonicalPower` by keeping the same coefficients. Restricting the canonical line to an open submanifold also preserves these values. A local biholomorphism acts on $K_X^m$ by pullback with the $m$th power of the Jacobian determinant. This works for negative $m$ because the determinant never vanishes.
+
+```lean
+section
+open TopologicalSpace HolomorphicForm
+
+example (m : ℤ) (U : Opens X)
+    (s : ((canonicalLine E X).power m).sectionsOn U) (x : U) :
+    (canonicalLineEquivOn E X m U s).val x = s.val x := rfl
+
+example (U : Opens X) (s : (canonicalLine E X).sectionsOn U) (x : U) :
+    (canonicalOpenEquiv E U s).val x = s.val x :=
+  canonicalOpenEquiv_apply U s x
+
+example {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y]
+    [IsManifold 𝓘(ℂ, E) ∞ Y] {f : X → Y}
+    (hf : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ∞ f) (x : X) :
+    (jacobianPowerIso hf (-1)).hom.val x = mapJacobian E f x (f x) x ^ (-1 : ℤ) :=
+  jacobianPowerIso_apply hf (-1) x
+
+example {n : ℕ} (e e' : Module.Basis (Fin n) ℂ E)
+    (U : Opens X) (w : sections E n U) (x : U) :
+    (topSectionsEquiv e' U w).val x =
+      e.det e' * (topSectionsEquiv e U w).val x :=
+  topEquiv_change e e' (w.val x)
+
+example {n : ℕ} (e e' : Module.Basis (Fin n) ℂ E)
+    (q : ℕ) (z : moduleCohomology (HolomorphicForm.moduleSheaf E X n) q) :
+    moduleCohomologyMap q (topIso X e').hom z =
+      (e.det e') • moduleCohomologyMap q (topIso X e).hom z :=
+  topIso_cohomology_change e e' q z
+end
+```
+
+Use $\Omega_X^n$ for the [trace](#integrate-a-top-degree-class). To compare it with $K_X$, `HolomorphicForm.topIso X e` evaluates a top form on an ordered basis `e`. The last two examples give the same determinant factor on sections and on cohomology. With values in a line $L$, `coefficientLineIso_formTensor` gives $\omega_x(e)b(x)$ for $\omega\otimes b$ in $K_X\otimes L$.
 
 ## Integrate a top-degree class
 

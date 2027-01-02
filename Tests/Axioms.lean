@@ -17286,3 +17286,22 @@ run_cmd do
 #print axioms ComplexGeometry.CurveDivisor.zeroDivisorOfDense_canonicalSection
 #print axioms ComplexGeometry.CurveDivisor.tensorIso_canonicalSections
 #print axioms ComplexGeometry.CurveDivisor.toWeil_le_iff
+
+#print axioms ComplexGeometry.canonicalPower
+#print axioms ComplexGeometry.powerPullback
+#print axioms ComplexGeometry.mapJacobian
+#print axioms ComplexGeometry.HolomorphicForm.topEquiv
+#print axioms ComplexGeometry.HolomorphicForm.topIso_inv_app
+#print axioms ComplexGeometry.HolomorphicForm.coefficientLineIso
+#print axioms ComplexGeometry.HolomorphicForm.formTensor
+#print axioms ComplexGeometry.HolomorphicForm.coefficientSheaf
+#print axioms ComplexGeometry.HolomorphicForm.restrict_formTensor
+#print axioms ComplexGeometry.HolomorphicForm.smul_formTensor
+#print axioms ComplexGeometry.HolomorphicForm.formTensor_smul
+#print axioms ComplexGeometry.HolomorphicForm.coordinateBases_det
+#print axioms ComplexGeometry.HolomorphicForm.topIso_hom_change
+#print axioms ComplexGeometry.HolomorphicForm.topIso_cohomology_change
+#print axioms ComplexGeometry.HolomorphicOpen.ambientOpen
+#print axioms ComplexGeometry.HolomorphicOpen.ambientOpen_mem
+#print axioms ComplexGeometry.HolomorphicOpen.upEquiv_apply
+#print axioms ComplexGeometry.HolomorphicOpen.upEquiv_symm_apply

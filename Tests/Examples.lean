@@ -10832,4 +10832,141 @@ end OneForms
 
 end OneFormComparisons
 
+section CanonicalRepresentationExamples
+
+open ComplexGeometry CategoryTheory Opposite TopologicalSpace Module
+open scoped ContDiff Manifold
+
+section OpenInLargeUniverse
+variable {X : Type 1} [TopologicalSpace X] (E : Type*) [NormedAddCommGroup E]
+  [NormedSpace ℂ E] [ChartedSpace E X] (U : Opens X) (V : Opens U)
+example (x : V) : (HolomorphicOpen.upEquiv E U V x).val = x.val.val :=
+  HolomorphicOpen.upEquiv_apply E U V x
+example (x : HolomorphicOpen.ambientOpen U V) :
+    ((HolomorphicOpen.upEquiv E U V).symm x).val.val = x.val :=
+  HolomorphicOpen.upEquiv_symm_apply E U V x
+end OpenInLargeUniverse
+
+section CanonicalPower
+variable {E X Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℂ,E) ∞ Y]
+  (U : Opens X) (V : Opens U) (m : ℤ)
+example (s : ((canonicalLine E X).power m).sectionsOn U) (x : U) :
+    ((canonicalLineModuleIso E X m).hom.val.app (op U) s : canonicalPower E U m).val x = s.val x :=
+  canonicalLineModuleIso_hom_app E X m U s x
+example (s : ((canonicalLine E X).power (0 : ℤ)).sectionsOn U) (x : U) :
+    ((canonicalLineModuleIso E X 0).hom.val.app (op U) s : canonicalPower E U 0).val x = s.val x :=
+  canonicalLineModuleIso_hom_app E X 0 U s x
+example (s : ((canonicalLine E X).power (-1 : ℤ)).sectionsOn U) (x : U) :
+    ((canonicalLineModuleIso E X (-1)).hom.val.app (op U) s : canonicalPower E U (-1)).val x = s.val x :=
+  canonicalLineModuleIso_hom_app E X (-1) U s x
+example (s : (canonicalLine E X).sectionsOn (HolomorphicOpen.ambientOpen U V)) (x : V) :
+    ((HolomorphicOpen.canonicalIso E U).hom.val.app (op V) s : (canonicalLine E U).sectionsOn V).val x =
+      s.val (HolomorphicOpen.upEquiv E U V x) := HolomorphicOpen.canonicalIso_hom_apply E U V s x
+example (s : (canonicalLine E U).sectionsOn V) (x : HolomorphicOpen.ambientOpen U V) :
+    ((HolomorphicOpen.canonicalIso E U).inv.val.app (op V) s :
+      (canonicalLine E X).sectionsOn (HolomorphicOpen.ambientOpen U V)).val x =
+      s.val ((HolomorphicOpen.upEquiv E U V).symm x) := HolomorphicOpen.canonicalIso_inv_apply E U V s x
+example {f : X → Y} (hf : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) ∞ f)
+    (s : canonicalPower E Y (-1)) :
+    ((jacobianPowerIso hf (-1)).sectionsEquiv
+      (((canonicalLine E Y).power (-1)).pullbackSections hf.contMDiff s)).val =
+        powerPullback E f (-1) s.val := jacobianPowerIso_pullbackSections hf (-1) s
+end CanonicalPower
+
+section Coefficients
+open HolomorphicForm HolomorphicModule
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {n : ℕ} (e : Basis (Fin n) ℂ E) {ι : Type*} (L : LineCocycle E X ι)
+  (U W : Opens X) (h : W ≤ U) (w : sections E n U) (b : L.sectionsOn U) (y : U)
+example : ((coefficientLineIso e L).hom.val.app (op U) (formTensor (N := L.moduleSheaf) w b) :
+      ((canonicalLine E X).tensor L).sectionsOn U).val y = w.val y e * b.val y :=
+  coefficientLineIso_formTensor e L w b y
+example : HolomorphicModule.restrict (coefficientSheaf n L.moduleSheaf) h (formTensor w b) =
+    formTensor (HolomorphicForm.restrict h w) (HolomorphicModule.restrict L.moduleSheaf h b) :=
+  restrict_formTensor (N := L.moduleSheaf) h w b
+end Coefficients
+
+section PreviousOpenNotation
+variable {X : Type} [TopologicalSpace X] (U : Opens X) (V : Opens U)
+example : HolomorphicOpen.ambientOpen U V = Oka.Stein.Open.up U V := rfl
+end PreviousOpenNotation
+
+section BasisChange
+open HolomorphicForm
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  {n : ℕ} (e e' : Basis (Fin n) ℂ E) (q : ℕ)
+  (z : moduleCohomology (moduleSheaf E X n) q)
+example : (topIso X e').hom =
+    (topIso X e).hom ≫ scalarEnd (canonicalLine E X).moduleSheaf (e.det e') := topIso_hom_change e e'
+example : moduleCohomologyMap q (topIso X e').hom z =
+    (e.det e') • moduleCohomologyMap q (topIso X e).hom z := topIso_cohomology_change e e' q z
+end BasisChange
+
+section OpenJacobian
+variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  (U : Opens X) (s : (canonicalLine E X).sectionsOn U)
+example : (jacobianIso (isLocalDiffeomorph_subtypeVal (𝕜 := ℂ) (E := E) U)).sectionsEquiv s =
+    canonicalOpenEquiv E U s := jacobianIso_subtypeVal_sectionsEquiv U s
+end OpenJacobian
+
+end CanonicalRepresentationExamples
+
+section CanonicalCoordinateComparison
+
+open ComplexGeometry ComplexGeometry.HolomorphicForm ComplexGeometry.ANNSComparison
+open ComplexGeometry.SerreDuality Module
+open scoped ContDiff Manifold
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ,E) ∞ X]
+  [T2Space X] [CompactSpace X] {n : ℕ} (a a' : E ≃L[ℂ] (Fin n → ℂ))
+example : (coordinateBasis a).det (coordinateBasis a') =
+    LinearMap.det (a.toContinuousLinearMap ∘L a'.symm.toContinuousLinearMap).toLinearMap := by
+  exact coordinateBases_det a a'
+example (x : moduleCohomology (moduleSheaf E X n) n) :
+    canonicalTrace E X a (moduleCohomologyMap n (topIso X (coordinateBasis a)).hom x) =
+      canonicalTrace E X a' (moduleCohomologyMap n (topIso X (coordinateBasis a')).hom x) := by
+  rw [← topTrace_eq_canonicalTrace E X a x, ← topTrace_eq_canonicalTrace E X a' x]
+
+end CanonicalCoordinateComparison
+
+section CanonicalCoordinateScaling
+
+open ComplexGeometry ComplexGeometry.HolomorphicForm ComplexGeometry.ANNSComparison Module
+open scoped ContDiff Manifold
+
+private noncomputable def coordOne : ℂ ≃L[ℂ] (Fin 1 → ℂ) :=
+  (ContinuousLinearEquiv.funUnique (Fin 1) ℂ ℂ).symm
+
+private noncomputable def coordDouble : ℂ ≃L[ℂ] (Fin 1 → ℂ) :=
+  (LinearEquiv.smulOfNeZero ℂ ℂ (2 : ℂ) (by norm_num)).toContinuousLinearEquiv.trans coordOne
+
+example : (coordinateBasis coordOne).det (coordinateBasis coordDouble) = (1 / 2 : ℂ) := by
+  change ((Pi.basisFun ℂ (Fin 1)).map coordOne.symm.toLinearEquiv).det
+    ((Pi.basisFun ℂ (Fin 1)).map coordDouble.symm.toLinearEquiv) = _
+  rw [coordinateBases_det]
+  have h : (coordOne.toContinuousLinearMap ∘L coordDouble.symm.toContinuousLinearMap).toLinearMap =
+      (1 / 2 : ℂ) • (LinearMap.id : (Fin 1 → ℂ) →ₗ[ℂ] (Fin 1 → ℂ)) := by
+    ext v i
+    fin_cases i
+    simp [coordOne, coordDouble, LinearEquiv.smulOfNeZero, LinearEquiv.smulOfUnit, DistribMulAction.toLinearEquiv, Units.smul_def]
+  rw [h, LinearMap.det_smul, LinearMap.det_id, mul_one]
+  norm_num
+
+open ComplexGeometry.SerreDuality
+variable (X : Type) [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) ∞ X]
+  [T2Space X] [CompactSpace X] [ConnectedSpace X]
+example (y : (canonicalLine ℂ X).cohomology 1) :
+    canonicalTrace ℂ X coordDouble y = 2 * canonicalTrace ℂ X coordOne y := by
+  rw [canonicalTrace_eq_serreTrace coordDouble, canonicalTrace_eq_serreTrace coordOne]
+  simp [coordDouble, coordOne, LinearEquiv.smulOfNeZero, LinearEquiv.smulOfUnit,
+    DistribMulAction.toLinearEquiv, Units.smul_def]
+  ring
+
+end CanonicalCoordinateScaling
+
 end ComplexGeometry.Tests

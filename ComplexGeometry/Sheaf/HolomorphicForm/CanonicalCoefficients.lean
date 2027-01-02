@@ -52,8 +52,8 @@ variable {ι : Type*} (L : LineCocycle E X ι)
 
 /-- The value is the evaluation of the form times the section. -/
 theorem coefficientLineIso_formTensor (w : sections E n U) (b : L.sectionsOn U) (y : U) :
-    (show ((canonicalLine E X).tensor L).sectionsOn U from
-      (coefficientLineIso e L).hom.val.app (op U) (formTensor (N := L.moduleSheaf) w b)).val y =
+    ((coefficientLineIso e L).hom.val.app (op U) (formTensor (N := L.moduleSheaf) w b) :
+      ((canonicalLine E X).tensor L).sectionsOn U).val y =
         w.val y e * b.val y := by
   have h := (congrArg (((canonicalLine E X).tensorModuleIso L).hom.val.app (op U))
     (coefficientTopIso_formTensor e L.moduleSheaf w b)).trans

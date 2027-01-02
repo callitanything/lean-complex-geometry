@@ -13,7 +13,7 @@ canonical line in its preferred frames. A change of the basis multiplies
 the comparison by a constant determinant.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Filter Set TopologicalSpace IsManifold
 open scoped ContDiff Manifold Topology
@@ -35,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 /-- Evaluation on the basis. The inverse uses the determinant form. TauCeti's
 `Module.Basis.topFormEquiv` is not used, because its definition is not exposed
 and values would not reduce by computation. -/
-def topEquiv : (E [⋀^Fin n]→L[ℂ] ℂ) ≃L[ℂ] ℂ :=
+@[expose] def topEquiv : (E [⋀^Fin n]→L[ℂ] ℂ) ≃L[ℂ] ℂ :=
   ContinuousLinearEquiv.ofContinuousLinearMap
     (ContinuousAlternatingMap.apply ℂ E ℂ e)
     ((ContinuousLinearMap.id ℂ ℂ).smulRight e.continuousDet)
@@ -47,6 +47,7 @@ def topEquiv : (E [⋀^Fin n]→L[ℂ] ℂ) ≃L[ℂ] ℂ :=
       change α e * e.continuousDet v = α v
       rw [Basis.continuousDet_apply,α.apply_eq_det_mul e v,mul_comm])
 
+/-- The top-form equivalence evaluates the form on the given basis. -/
 theorem topEquiv_apply (α : E [⋀^Fin n]→L[ℂ] ℂ) : topEquiv e α = α e := rfl
 
 /-- A change of basis multiplies the evaluation by a constant determinant. -/
@@ -93,7 +94,7 @@ theorem mem_sections_iff_top (s : U → E [⋀^Fin n]→L[ℂ] ℂ) :
   exact ⟨fun hs y ↦ (h y).mp (hs y.val y.property),fun hs x hx ↦ (h ⟨x,hx⟩).mpr (hs ⟨x,hx⟩)⟩
 
 /-- Top forms and sections of the canonical line, by evaluation on the basis. -/
-def topSectionsEquiv (U : Opens X) :
+@[expose] def topSectionsEquiv (U : Opens X) :
     sections E n U ≃ₗ[HolomorphicFunction E U] (canonicalLine E X).sectionsOn U where
   toFun s := ⟨fun y ↦ topEquiv e (s.val y),(mem_sections_iff_top e s.val).mp s.property⟩
   invFun t := ⟨fun y ↦ (topEquiv e).symm (t.val y),by
@@ -107,17 +108,19 @@ def topSectionsEquiv (U : Opens X) :
 variable (X) in
 /-- The sheaf of top forms is the sheaf of canonical sections. The
 isomorphism evaluates a form on the given basis. -/
-def topIso : moduleSheaf E X n ≅ (canonicalLine E X).moduleSheaf :=
+@[expose] def topIso : moduleSheaf E X n ≅ (canonicalLine E X).moduleSheaf :=
   (SheafOfModules.forget _).preimageIso (PresheafOfModules.isoMk
     (fun V ↦ (topSectionsEquiv (E := E) e V.unop).toModuleIso)
     (by intro A B f; ext; rfl))
 
+/-- On an open set the top-form sheaf map is the comparison of sections. -/
 theorem topIso_hom_app (U : Opens X) (s : sections E n U) :
     (topIso X e).hom.val.app (op U) s = topSectionsEquiv e U s := by
   change (((SheafOfModules.forget _).map (topIso X e).hom).app (op U)) s = _
   simp only [topIso,Functor.preimageIso_hom,Functor.map_preimage]
   rfl
 
+/-- On an open set the inverse sheaf map is the inverse comparison of sections. -/
 theorem topIso_inv_app (U : Opens X) (t : (canonicalLine E X).sectionsOn U) :
     (topIso X e).inv.val.app (op U) t = (topSectionsEquiv e U).symm t := by
   change (((SheafOfModules.forget _).map (topIso X e).inv).app (op U)) t = _
