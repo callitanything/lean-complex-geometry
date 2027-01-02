@@ -169,7 +169,8 @@ theorem kahlerClass_mem_hodgePiece : hg.kahlerClass ∈ hodgePiece E M 2 1 1 := 
     g.isOfType_complexFundamentalForm
   exact (mem_hodgePiece (a := hg.kahlerClass) (by norm_num)).mpr ⟨hg.closedForm, h, rfl⟩
 
-/-- The product with the Kähler class sends `H^{p,q}` to `H^{p+1,q+1}`. -/
+/-- On a compact Hausdorff Kähler manifold, the product with the Kähler class sends `H^{p,q}` to
+`H^{p+1,q+1}`. -/
 theorem classLefschetz_mem_hodgePiece {p q k : ℕ} (h : p + q = k) {a : ComplexDeRham E M k}
     (ha : a ∈ hodgePiece E M k p q) :
     classLefschetz hg.kahlerClass k a ∈ hodgePiece E M (k + 2) (p + 1) (q + 1) := by
@@ -208,8 +209,9 @@ theorem lefschetz_injective {k r : ℕ} (h : k + r ≤ finrank ℂ E) :
     Function.Injective (Lefschetz.iterate (classLefschetz hg.kahlerClass) k r) := by
   exact Lefschetz.iterate_injective (class_commutator hg) k r h
 
-/-- **The hard Lefschetz theorem.** On a compact Kähler manifold of dimension `n` with Kähler class
-`κ` the product with `κ ^ (n - k)` is bijective from degree `k` to degree `2 * n - k`. -/
+/-- **The hard Lefschetz theorem.** On a compact Hausdorff Kähler manifold of dimension `n` with
+Kähler class `κ`, for `k ≤ n` the product with `κ ^ (n - k)` is bijective from degree `k` to degree
+`2 * n - k`. The target degree is written `k + 2 * (n - k)`. -/
 theorem hard_lefschetz {k : ℕ} (hk : k ≤ finrank ℂ E) : Function.Bijective
     (Lefschetz.iterate (classLefschetz hg.kahlerClass) k (finrank ℂ E - k)) := by
   have hi := lefschetz_injective hg (k := k) (r := finrank ℂ E - k) (by omega)

@@ -91,8 +91,9 @@ theorem topDualityEquiv_line {q l : ℕ} (h : q + l = n) (x : L.cohomology q)
       (coordinateBasis e) (moduleDual L.moduleSheaf)).hom ≫ (dualLineIso E M L).hom) y
   rw [moduleCohomologyMap_comp]
 
-/-- The original top-cohomology duality is recovered by transporting a global
-section back to top-form coefficients. -/
+/-- On a compact Hausdorff complex manifold of dimension `n`, `topCohomologyEquiv` is `(-1)^n` times
+`topDualityEquiv` after the section `s` is carried to top-form coefficients by the inverse of
+`lineTopSectionsEquiv`. This is the case `q = n` of `topDualityEquiv_line`. -/
 theorem topCohomologyEquiv_eq_topDuality (x : L.cohomology n)
     (s : (L.homLine (canonicalLine E M)).sections) :
     L.topCohomologyEquiv e x s = (-1 : ℂ) ^ n *

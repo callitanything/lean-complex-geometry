@@ -54,8 +54,10 @@ namespace LineCocycle
 
 variable {ι : Type*} (L : LineCocycle ℂ B ι)
 
-/-- The exponential first Chern class evaluates to the negative of the
-degree on TauCeti's fundamental class. -/
+/-- On a compact connected Hausdorff curve, the exponential first Chern class evaluates to the
+negative of the degree on `TauCeti.complexFundamentalClass B`. That class is the negative of
+`curveFundamentalClass B`, on which the value is the degree, by
+`chernPeriods_curveFundamentalClass`. -/
 theorem chernPeriods_complexFundamentalClass :
     L.chernPeriods (complexFundamentalClass B) = -L.degree := by
   have h := (chernPeriods_eq_mul_degree_iff (complexFundamentalClass B) (-1)).mpr

@@ -427,8 +427,8 @@ theorem curvature_lineChernConnection (i : ι) :
     Complex.I_mul_I, neg_one_mul, neg_neg]
   rfl
 
-/-- **The first Chern form of the Chern connection** is the curvature form of the metric divided by
-`2π`. -/
+/-- **The first Chern form of the Chern connection** of a metric on a holomorphic line bundle over a
+compact Hausdorff complex manifold is the curvature form of the metric divided by `2π`. -/
 theorem connectionChernForm_lineChernConnection [CompactSpace M] :
     (connectionChernForm (lineChernConnection a) (isComplexLinear_lineChernConnection a) 1).val =
       (2 * Real.pi : ℂ)⁻¹ • SmoothForm.mapCoeff Complex.ofRealCLM a.form := by

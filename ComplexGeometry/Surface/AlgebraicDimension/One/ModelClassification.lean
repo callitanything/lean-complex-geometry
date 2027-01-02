@@ -24,9 +24,10 @@ variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 include ha
 
-/-- The surface type and the canonical order here refer to the target
-of the projection. The Kodaira dimension and first Betti number can be
-read on the source, with any number of blowups. -/
+/-- The possible minimal models of a compact connected Hausdorff complex surface `X` of algebraic
+dimension one. The surface type and the canonical order refer to the minimal model `M.Space`. The
+Kodaira dimension and first Betti number are those of `X`, which may be obtained from `M.Space` by
+any number of blowups. -/
 theorem classification_of_algebraicDimension_one :
     IsProperlyEllipticSurface E M.Space ∨ IsClassVII E M.Space ∨
       (kodairaDimension E X = 0 ∧
@@ -39,8 +40,9 @@ theorem classification_of_algebraicDimension_one :
   rw [M.kodairaDimension_eq,M.firstBettiNumber_eq]
   exact M.minimal.classification_of_algebraicDimension_one (M.algebraicDimension_eq_one ha)
 
-/-- In particular, the numerical conditions do not depend on a choice
-of minimal model, including the case of Kodaira dimension minus infinity. -/
+/-- For a compact connected Hausdorff complex surface `X` of algebraic dimension one, the Kodaira
+dimension and first Betti number of `X` determine the type of its minimal model. The equivalences
+use the assumption on the algebraic dimension. -/
 theorem recognition_of_algebraicDimension_one :
     (IsProperlyEllipticSurface E M.Space ↔ kodairaDimension E X = 1) ∧
       (IsClassVII E M.Space ↔ kodairaDimension E X = ⊥) ∧

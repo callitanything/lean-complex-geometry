@@ -25,7 +25,8 @@ variable {E M : Type} {ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [F
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M]
   [CompactSpace M] [ConnectedSpace M]
 
-/-- The complex curvature form divided by $2\pi$ represents the integral first Chern class. -/
+/-- On a compact connected Hausdorff complex manifold, the complex curvature form of a metric on
+`L`, divided by $2\pi$, represents the image of `L.firstChernLift` in complex de Rham cohomology. -/
 theorem deRhamClass_complexCurvatureForm {L : LineCocycle E M ι} (a : Weight L) :
     (2 * Real.pi : ℂ)⁻¹ • deRhamClass E M 2 (complexCurvatureForm a) =
       integralDeRhamClass E L.firstChernLift := by

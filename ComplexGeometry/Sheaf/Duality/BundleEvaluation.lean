@@ -157,9 +157,10 @@ in the dual module. -/
     (moduleCohomologyEquiv l
       (HolomorphicForm.coefficientTopIso (coordinateBasis (modelCoordinates E)) (moduleDual N))).symm
 
-/-- Compare Dolbeault classes of the dual of the recovered bundle with those of
-the bundle recovered from the dual frames. The construction identifies their
-classes through sheaf cohomology. -/
+/-- On a compact Hausdorff complex manifold of dimension `n`, compare Dolbeault classes of type
+`(n, l)` of the dual of the recovered bundle with those of the bundle recovered from the dual
+frames. Only the holomorphic degree `n` is covered. Corresponding classes have the same image in
+sheaf cohomology, by `dualBundleRecoveredEquiv_apply`. -/
 @[expose] def dualBundleRecoveredEquiv (l : ℕ) :
     dualBundleDolbeaultCohomology E M N hf (Module.finrank ℂ E) l ≃ₗ[ℂ]
       bundleDolbeaultCohomology E M (moduleDual N) hf.moduleDual (Module.finrank ℂ E) l :=

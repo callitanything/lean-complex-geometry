@@ -194,8 +194,9 @@ variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensiona
   (e : Trivialization G (π G E)) [MemTrivializationAtlas e]
   {ι : Type} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℂ G)
 
-/-- **The Chern form and the determinant.** In every frame `cₖ(∇)` is the part of degree `2k` of
-`det (1 + i/2π Ω)`, where `Ω` is the matrix of curvature forms in a basis of the model fiber. -/
+/-- **The Chern form and the determinant.** For a smooth complex linear connection over a compact
+Hausdorff manifold, `cₖ(∇)` is in every frame the part of degree `2k` of `det (1 + i/2π Ω)`, where
+`Ω` is the matrix of curvature forms in a basis of the model fiber. -/
 theorem det_curvature_eq_connectionChernForm (k : ℕ) :
     evenPart k (1 + formMatrix b (Complex.I / (2 * Real.pi)) 1
       (curvature (frameConnectionForm cov e))).det =

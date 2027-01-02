@@ -47,7 +47,8 @@ theorem intersectionNumber_eq_sum_commonZeros :
   by_contra he
   exact hy (by simp [localIntersection_eq_zero s t y he])
 
-/-- Under the density and finiteness hypotheses, the number of common zeros is at most the intersection number. -/
+/-- If the nonzero locus of `s` is dense and `s` and `t` have finitely many common zeros, the number
+of common zeros is at most the intersection number. -/
 theorem ncard_commonZeros_le_intersectionNumber :
     ((commonZeros s t).ncard : ℤ) ≤ L.intersectionNumber h K := by
   rw [intersectionNumber_eq_sum_commonZeros h hs hf,Set.ncard_eq_toFinset_card _ hf]
@@ -58,11 +59,13 @@ theorem ncard_commonZeros_le_intersectionNumber :
     omega
   simpa using Finset.sum_le_sum h₁
 
-/-- Under the density and finiteness hypotheses, the intersection number is nonnegative. -/
+/-- If the nonzero locus of `s` is dense and `s` and `t` have finitely many common zeros, the
+intersection number is nonnegative. -/
 theorem intersectionNumber_nonneg : 0 ≤ L.intersectionNumber h K :=
   (Int.natCast_nonneg _).trans (ncard_commonZeros_le_intersectionNumber h hs hf)
 
-/-- Under the density and finiteness hypotheses, the intersection number vanishes exactly when there are no common zeros. -/
+/-- If the nonzero locus of `s` is dense and `s` and `t` have finitely many common zeros, the
+intersection number vanishes exactly when there are no common zeros. -/
 theorem intersectionNumber_eq_zero_iff :
     L.intersectionNumber h K = 0 ↔ commonZeros s t = ∅ := by
   constructor
@@ -76,7 +79,8 @@ theorem intersectionNumber_eq_zero_iff :
     exact Finset.sum_eq_zero (fun y hy ↦ (show y ∈ (∅ : Set X) from
       he ▸ hf.mem_toFinset.mp hy).elim)
 
-/-- Under the density and finiteness hypotheses, the intersection number is positive exactly when there is a common zero. -/
+/-- If the nonzero locus of `s` is dense and `s` and `t` have finitely many common zeros, the
+intersection number is positive exactly when there is a common zero. -/
 theorem intersectionNumber_pos_iff :
     0 < L.intersectionNumber h K ↔ (commonZeros s t).Nonempty := by
   rw [← Set.ne_empty_iff_nonempty, Ne,← intersectionNumber_eq_zero_iff h hs hf]

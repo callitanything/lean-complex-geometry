@@ -130,7 +130,9 @@ theorem compact_mixed (v : P.MixedForm ⊤) : Hodge.Compact v :=
 
 variable [MeasurableSpace M] [BorelSpace M]
 
-/-- The adjoint identity for forms in coordinate displays, with values in a bundle. -/
+/-- The adjoint identity `⟨∂̄u, w⟩ = ⟨u, ∂̄*w⟩` for forms in coordinate displays with values in a
+bundle, on a compact Hausdorff complex manifold with its Borel measurable structure. Here `∂̄*` is
+`Hodge.dagger G h p q`. -/
 theorem l2_dbar (G : Fundamental.Metric (pure E M 𝐞)) (h : P.Metric)
     (u : P.Form ⊤ p q) (w : P.Form ⊤ p (q + 1)) :
     Hodge.l2 G h (P.asMixed ⊤ p (q + 1) (P.dbar ⊤ p q u)) (P.asMixed ⊤ p (q + 1) w) =
@@ -139,7 +141,8 @@ theorem l2_dbar (G : Fundamental.Metric (pure E M 𝐞)) (h : P.Metric)
 
 end Adjoint
 
-/-- **The adjoint identity** `⟨∂̄φ, ψ⟩ = ⟨φ, ∂̄*ψ⟩`. -/
+/-- **The adjoint identity** `⟨∂̄φ, ψ⟩ = ⟨φ, ∂̄*ψ⟩` for scalar forms on a compact Hausdorff complex
+manifold. -/
 theorem l2Inner_delBar (φ : typedForms E M p q) (ψ : typedForms E M p (q + 1)) :
     g.l2Inner (typedDelBar E M p q φ) ψ = g.l2Inner φ (g.delBarAdjoint ψ) := by
   let := borel M

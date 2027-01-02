@@ -144,9 +144,10 @@ theorem isPowerForm_connectionPowerForm (k : ℕ) :
     IsPowerForm cov k (connectionPowerForm cov hc k) :=
   (existsUnique_isPowerForm cov hc k).choose_spec.1
 
-/-- The `k`-th Chern form of a connection. It is defined by Newton's identities from the power sums
-`tr ((i/2π Ω)^k)`. By `det_curvature_eq_connectionChernForm` it is the part of degree `2k` of
-`det (1 + i/2π Ω)` in every frame. -/
+/-- The `k`-th Chern form of a smooth complex linear connection on a bundle over a compact Hausdorff
+manifold. It is defined by Newton's identities from the power sums `tr ((i/2π Ω)^k)`. By
+`det_curvature_eq_connectionChernForm` it is the part of degree `2k` of `det (1 + i/2π Ω)` in every
+frame. -/
 @[expose] def connectionChernForm (k : ℕ) : complexClosedForms F M (2 * k) :=
   newtonForm (connectionPowerForm cov hc) k
 
@@ -154,7 +155,8 @@ theorem isPowerForm_connectionPowerForm (k : ℕ) :
 theorem connectionChernForm_zero : connectionChernForm cov hc 0 = closedOne _ M :=
   newtonForm_zero _
 
-/-- The first Chern form is `i/2π tr Ω` in every frame. -/
+/-- The first Chern form of a smooth complex linear connection over a compact Hausdorff manifold is
+`i/2π tr Ω` in every frame. -/
 theorem connectionChernForm_one
     (e : Trivialization G (π G E))
     [MemTrivializationAtlas e] : SmoothForm.mpullback (frameInclusion (F := F) e)

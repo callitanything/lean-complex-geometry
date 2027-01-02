@@ -43,10 +43,11 @@ variable {E ι : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [ConnectedSpace M] [LocallyCompactSpace M] [SecondCountableTopology M]
   (L : LineCocycle E M ι)
 
-/-- Comparison of the exponential and Euler classes in every dimension.
-The coefficient is forced by a line of degree one on the second factor of a
-product. The argument applies unchanged to a line with torsion Chern class.
-Paracompactness follows from the Hausdorff, locally compact, second-countable assumptions. -/
+/-- The first Chern class of the exponential sequence is the negative of the Euler class, on a
+connected, locally compact, second-countable Hausdorff complex manifold of any dimension. The
+equality is in integral cohomology and includes torsion. The coefficient is forced by a line of
+degree one on the second factor of a product. Paracompactness follows from the topological
+assumptions. -/
 theorem firstChernLift_eq_neg_eulerClass_of_connected :
     integralEvaluationEquiv M 2 L.firstChernLift = -L.eulerClass := by
   have := ChartedSpace.secondCountable_of_sigmaCompact ℂ RiemannSphere

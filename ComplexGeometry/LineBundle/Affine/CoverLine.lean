@@ -30,8 +30,10 @@ variable {T M G : Type*} [TopologicalSpace T] [TopologicalSpace M]
   (D : CoverBranches p G) (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
   [ChartedSpace E M] (ρ : G →* RealUpperAffine)
 
-/-- On an overlap, the coordinate in branch j is obtained from the
-coordinate in branch i by acting with the change from i to j. -/
+/-- The line cocycle given by the linear part of an affine action on the branches of a covering. Its
+factor from `i` to `j` at `x` is the coefficient `a` of `ρ (D.change i j x)`, where `D.change i j x`
+carries the lift in branch `i` to the lift in branch `j`, by `change_smul`. The translation part is
+not used here. It is `CoverBranches.offset`. -/
 def line : LineCocycle E M M where
   domain := D.domain
   indexAt := id

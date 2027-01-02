@@ -31,14 +31,24 @@ namespace LineCocycle
 open SerreDuality
 
 set_option maxHeartbeats 1400000 in
-/-- Serre duality for complementary cohomological degrees on a compact complex manifold. -/
+/-- Serre duality in complementary degrees `q + l = n` on a compact Hausdorff complex manifold of
+dimension `n`, from `H^q(L)` to the dual of `H^l(Hom(L, K))`, where `K` is the canonical line. It
+depends on the linear coordinates `e`. For fixed classes,
+`SerreDuality.serreCohomologyEquiv_line_change` gives the determinant by which a change of
+coordinates multiplies the value. By `SerreDuality.topDualityEquiv_line` the coordinate-free
+`SerreDuality.topDualityEquiv` is `(-1)^q` times this map, after evaluation of top forms in `e`. -/
 def serreCohomologyEquiv {n q l : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) (h : q + l = n) :
     L.cohomology q ≃ₗ[ℂ] Module.Dual ℂ ((L.homLine (canonicalLine E X)).cohomology l) :=
   (groupComparison E X e L.moduleSheaf q).symm.trans
     ((groupEquiv (ANNSComparison.pure E X e) (bundleIso E X e L) h).trans
       (groupDualLine E X e L l).symm.dualMap)
 
-/-- Identify top cohomology with the dual of the space of canonical-valued homomorphisms. -/
+/-- On a compact Hausdorff complex manifold of dimension `n`, identify `H^n(L)` with the dual of the
+space of homomorphisms from `L` to the canonical line. This is `serreCohomologyEquiv` with `l = 0`,
+and it depends on the linear coordinates `e` by the determinant in
+`SerreDuality.topCohomologyEquiv_line_change`. It is `(-1)^n` times `SerreDuality.topDualityEquiv`
+after sections are carried to top-form coefficients in `e`, by
+`SerreDuality.topCohomologyEquiv_eq_topDuality`. -/
 def topCohomologyEquiv {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) :
     L.cohomology n ≃ₗ[ℂ] Module.Dual ℂ (L.homLine (canonicalLine E X)).sections :=
   (L.serreCohomologyEquiv e (Nat.add_zero n)).trans

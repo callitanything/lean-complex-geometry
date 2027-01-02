@@ -30,7 +30,8 @@ namespace FirstCohomology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (A : Type u) [AddCommGroup A]
 
-/-- Pullback induced on singular cochains. -/
+/-- The pullback on singular cohomology in degree one along a continuous map `f : X → Y`, from the
+cohomology of `Y` to that of `X`. -/
 abbrev map (f : C(X, Y)) : FirstCohomology Y A →+ FirstCohomology X A :=
   (TopCat.singularCohomologyMap (R := Singular.integerCoefficients.{u}) (k := ℤ)
     (M := ModuleCat.of.{u} ℤ A) (TopCat.ofHom f) 1).hom.toAddMonoidHom

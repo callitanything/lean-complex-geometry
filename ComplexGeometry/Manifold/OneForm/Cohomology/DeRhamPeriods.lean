@@ -32,8 +32,9 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [T2Space M] [SigmaCompactSpace M]
 
 variable (E M) in
-/-- The periods of a de Rham class on integral homology, in every degree. The
-manifold need not be compact, connected or oriented. -/
+/-- The periods of a real de Rham class on integral homology, in every degree, on a σ-compact
+Hausdorff smooth manifold with a finite-dimensional real model. The manifold need not be compact,
+connected or oriented. The model and the manifold lie in `Type`. -/
 def deRhamPeriodEquiv (k : ℕ) :
     deRhamCohomology 𝓘(ℝ,E) M k ≃ₗ[ℝ] (IntegralHomology M k →+ ℝ) :=
   (LinearEquiv.ofBijective (deRhamHom 𝓘(ℝ,E) M k) (bijective_deRhamHom 𝓘(ℝ,E) M k)).trans
