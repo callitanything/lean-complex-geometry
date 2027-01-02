@@ -34,6 +34,7 @@ theorem eulerNumber_tensor (K : LineCocycle ℂ B κ) :
 
 variable [ConnectedSpace B]
 
+/-- On a compact connected complex curve, the Euler number equals the degree. -/
 theorem eulerNumber_eq_degree : L.eulerNumber = L.degree := by
   obtain ⟨D, hD, t, ht⟩ := L.exists_common_effective_twist (Classical.choice inferInstance)
   have h := (L.tensor (line D)).eulerNumber_eq_degree_of_section ht
@@ -41,6 +42,7 @@ theorem eulerNumber_eq_degree : L.eulerNumber = L.degree := by
     (line D).eulerNumber_eq_degree_of_section (canonicalSection_ne_zero D hD)] at h
   exact add_right_cancel h
 
+/-- On a compact connected complex curve, the Euler class vanishes exactly when the degree is zero. -/
 theorem eulerClass_eq_zero_iff_degree_eq_zero :
     L.eulerClass = 0 ↔ L.degree = 0 := by
   have he := (bijective_evalFundamentalClass (complexHomologicalOrientation B)

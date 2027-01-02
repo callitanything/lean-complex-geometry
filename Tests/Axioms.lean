@@ -17305,3 +17305,7 @@ run_cmd do
 #print axioms ComplexGeometry.HolomorphicOpen.ambientOpen_mem
 #print axioms ComplexGeometry.HolomorphicOpen.upEquiv_apply
 #print axioms ComplexGeometry.HolomorphicOpen.upEquiv_symm_apply
+
+#print axioms ComplexGeometry.period_integralDeRhamClass
+#print axioms ComplexGeometry.integralDeRhamClass_add
+#print axioms ComplexGeometry.curveFundamentalClass

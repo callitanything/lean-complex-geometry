@@ -496,6 +496,12 @@ $$
 
 Neither statement mentions coordinates, and both depend on the metric only through $\kappa$. The product with $\kappa$ sends $H^{p,q}(X)$ to $H^{p+1,q+1}(X)$ by `classLefschetz_mem_hodgePiece`. The decomposition of $P^k$ by types and the description of $P^k$ as the kernel of the adjoint of the product with $\kappa$ are not stated.
 
+### Integral first Chern classes
+
+Use [`L.firstChernLift`](ComplexGeometry/LineBundle/Chern/Comparison.lean) with `Singular.IntegralCohomology X 2`. The [integral comparison](ComplexGeometry/Topology/Cohomology/Integral/IntegralCohomology.lean) sends it to the exponential class `L.firstChern`. It preserves pullbacks and evaluation on integral cycles. The [examples](FirstSteps.md#compute-an-integral-first-chern-class) include a tensor product and a line of degree one on the Riemann sphere.
+
+To evaluate the same integral class in the convention used for Euler classes, use [`Singular.integralEvaluationEquiv`](ComplexGeometry/Topology/Cohomology/Linear/AbelianGroups.lean). This equivalence identifies two scalar actions of $\mathbb Z$. For a connected, locally compact, second-countable Hausdorff base the image of `L.firstChernLift` is [`-L.eulerClass`](ComplexGeometry/LineBundle/Euler/UniversalChernSign.lean). Both sides are integral classes.
+
 ### The Lefschetz theorem on (1,1)-classes
 
 Let $X$ be a Hausdorff complex manifold that is $\sigma$-compact, for example compact, and let $a\in H^2(X,\mathbb Z)$. Its class in $H^2_{\mathrm{dR}}(X,\mathbb C)$ is [`integralDeRhamClass`](ComplexGeometry/LineBundle/Chern/OneOneClass.lean), the class whose periods are the values of $a$ on integral homology. If this class contains a closed form of type $(1,1)$, then [`lefschetz_one_one`](ComplexGeometry/LineBundle/Chern/OneOneClass.lean) gives a holomorphic line bundle $L$ with

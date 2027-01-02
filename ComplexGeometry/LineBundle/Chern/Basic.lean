@@ -40,6 +40,7 @@ theorem firstChern_eq_iff_gauge :
   have b := K.centeredIso.gaugeRelated
   exact ⟨fun h ↦ a.symm.trans (h.trans b),fun h ↦ a.trans (h.trans b.symm)⟩
 
+/-- Two first Chern classes agree exactly when the line of homomorphisms is continuously trivial. -/
 theorem firstChern_eq_iff :
     L.firstChern = K.firstChern ↔ (L.homLine K).IsContinuouslyTrivial :=
   (L.firstChern_eq_iff_gauge K).trans (L.gaugeRelated_iff K)

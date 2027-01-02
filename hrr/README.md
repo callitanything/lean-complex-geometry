@@ -230,6 +230,48 @@ example {E : M → Type} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace �
 
 For a holomorphic line bundle, [`period_weight_form`](ComplexGeometryHRR/ChernWeil/LineClass.lean) gives the periods of the curvature form of a metric, and [`exists_firstChern_iff_mem_hodgePiece`](ComplexGeometryHRR/ChernWeil/ChernType.lean) characterizes the first Chern classes of holomorphic line bundles on a compact connected complex manifold as the integral classes of type $(1,1)$. The norms and the real bundle structure on the fibers of a line bundle are scoped instances, so use `open scoped IndexInterop.ChernWeil`.
 
+### From integral classes to the degree of a line bundle
+
+Write the exponential first Chern class as `L.firstChernLift`. For a connected, locally compact, second-countable Hausdorff base, `index_chern_lift` identifies it with `indexChern L` over $\mathbb Z$. On a compact connected complex manifold, `lineChern_eq_firstChernLift` describes its rational image in degree two. The [curvature formula](ComplexGeometryHRR/ChernWeil/ChernType.lean) represents the complex image of $c_1(L)$ by the curvature form divided by $2\pi$. The class is independent of the weight `a`. The integral criterion applies to torsion classes as well, even though their complex images vanish.
+
+~~~lean
+module
+import ComplexGeometryHRR
+import ComplexGeometry.Curve.Sphere.LineBundle.Picard
+
+open ComplexGeometry IndexInterop
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+  [CompactSpace X] [ConnectedSpace X] [T2Space X]
+
+example {ι : Type*} {L : LineCocycle E X ι} (a : SurfaceAnalysis.Curvature.Weight L) :
+    (2 * Real.pi : ℂ)⁻¹ • deRhamClass E X 2 (ChernWeil.complexCurvatureForm a) =
+      integralDeRhamClass E L.firstChernLift :=
+  ChernWeil.deRhamClass_complexCurvatureForm a
+
+example (a : Singular.IntegralCohomology X 2) :
+    (∃ L : LineCocycle E X X, L.firstChernLift = a) ↔
+      integralDeRhamClass E a ∈ hodgePiece E X 2 1 1 :=
+  IndexInterop.ChernWeil.exists_firstChern_iff_mem_hodgePiece a
+
+variable {C : Type} [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ) ∞ C]
+  [CompactSpace C] [ConnectedSpace C] [T2Space C]
+
+example {ι : Type*} (L : LineCocycle ℂ C ι) :
+    evenIntegral ℂ C (lineChern ℂ C L) = (L.degree : ℚ) :=
+  evenIntegral_lineChern L
+
+open RiemannSphere
+open scoped ComplexGeometry.RiemannSphere
+
+example : evenIntegral ℂ RiemannSphere (lineChern ℂ RiemannSphere hyperplane) = 1 := by
+  rw [evenIntegral_lineChern, degree_hyperplane, Int.cast_one]
+~~~
+
+The fundamental class used for the degree of a curve is `curveFundamentalClass`. The [orientation conventions](../Conventions.md) explain why the integral of the hyperplane class on the Riemann sphere is positive.
+
 ### The index theorem alone
 
 ~~~lean

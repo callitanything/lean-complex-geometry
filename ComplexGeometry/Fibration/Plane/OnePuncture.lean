@@ -24,7 +24,7 @@ private noncomputable def onePunctureHomeomorph : V ≃ₜ ({e b}ᶜ : Set ℂ) 
     simpa only [Set.mem_compl_iff, Set.mem_singleton_iff, e.injective.ne_iff] using hv y)
 
 theorem firstBettiNumber_one_puncture : firstBettiNumber V = 1 := by
-  rw [firstBettiNumber_eq_of_homeomorph _ (onePunctureHomeomorph e b hv),
+  rw [firstBettiNumber_eq_of_homeomorph _ ⟨onePunctureHomeomorph e b hv⟩,
     firstBettiNumber_punctured_plane (Set.finite_singleton _)]
   simp
 

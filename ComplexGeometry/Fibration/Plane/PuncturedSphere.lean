@@ -20,7 +20,7 @@ include hs hn
 theorem firstBettiNumber_punctured_sphere :
     firstBettiNumber ↥(Sᶜ : Set RiemannSphere) = ((Nat.card S - 1 : ℕ) : ℕ∞) := by
   obtain ⟨A, hA, hcard, ⟨e⟩⟩ := RiemannSphere.exists_punctured_plane hs hn
-  rw [firstBettiNumber_eq_of_homeomorph _ e, firstBettiNumber_punctured_plane hA, hcard]
+  rw [firstBettiNumber_eq_of_homeomorph _ ⟨e⟩, firstBettiNumber_punctured_plane hA, hcard]
   simp
 
 theorem nonempty_basis_punctured_sphere :

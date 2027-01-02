@@ -32,7 +32,7 @@ theorem IsBiellipticSurface.of_diffeomorph (h : IsBiellipticSurface E X)
   let := hY.compact
   let := hY.connected
   refine ⟨hY, ?_, h.2.2.of_compact_localDiffeomorph h.1.dimension e.symm.isLocalDiffeomorph⟩
-  rw [firstBettiNumber_eq_of_homeomorph _ e.toHomeomorph.symm]
+  rw [firstBettiNumber_eq_of_homeomorph _ ⟨e.toHomeomorph.symm⟩]
   exact h.2.1
 
 end ComplexGeometry

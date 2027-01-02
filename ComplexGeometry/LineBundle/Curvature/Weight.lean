@@ -39,7 +39,9 @@ theorem log_norm_smooth {g : M → ℂ} (h : ∀ᶠ y in 𝓝 x, ContMDiffAt R D
 
 variable {ι : Type*} (L : LineCocycle E M ι)
 
+/-- Smooth local weights whose differences are logarithms of the transition-function norms. -/
 structure Weight where
+  /-- The real weight on each domain of the line cocycle. -/
   u : ι → M → ℝ
   smooth : ∀ i x, x ∈ L.domain i → ContMDiffAt 𝓘(ℝ,E) 𝓘(ℝ) ∞ (u i) x
   glue : ∀ i j x, x ∈ L.domain i → x ∈ L.domain j →
@@ -51,6 +53,7 @@ theorem factor_smooth {i j : ι} (hi : x ∈ L.domain i) (hj : x ∈ L.domain j)
   (L.regular i j x ⟨hi,hj⟩).contMDiffAt
     (((L.domain i).isOpen.inter (L.domain j).isOpen).mem_nhds ⟨hi,hj⟩)
 
+/-- Every line cocycle on a compact Hausdorff complex manifold admits smooth weights. -/
 theorem weight_exists [CompactSpace M] [T2Space M] : Nonempty (Weight L) := by
   let v : ι → M → ℝ := fun i y ↦ Real.log ‖L.factor i (L.indexAt y) y‖
   have hr (i j : ι) (x : M) (hi : x ∈ L.domain i) (hj : x ∈ L.domain j) :

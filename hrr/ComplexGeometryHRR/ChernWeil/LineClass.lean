@@ -19,7 +19,7 @@ open Filter TopologicalSpace
 open ComplexGeometry.SurfaceAnalysis.Curvature
 open scoped Bundle Manifold ContDiff Topology TauCeti.ComplexManifold
 
-variable {E M ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable {E M : Type} {ι : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M]
   (L : LineCocycle E M ι)
 
